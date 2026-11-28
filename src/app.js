@@ -27,16 +27,7 @@
     catch (err) { S.r = null; S.e = null; console.error(err); }
     status();
   }
-  function status() {
-    const el = $('#topstatus');
-    if (!S.r) { el.textContent = 'The model has no solution at these inputs. Reset them on the Mathematical model page.'; el.className = 'topstatus bad'; return; }
-    const fs = window.FS.build(S.r);
-    const hx = S.r.hx.concat(S.r.pc), tight = hx.reduce((a, b) => b.dTmin < a.dTmin ? b : a);
-    const ok = fs.checks.filter(c => c.group !== 'Note'), nOk = ok.filter(c => c.ok).length;
-    const nm = { 'NGPC-LP': 'NG precooler, LP', 'NGPC-MP': 'NG precooler, MP', 'RPC-LP': 'refrigerant precooler, LP', 'RPC-MP': 'refrigerant precooler, MP', LCHX: 'liquefaction SWHE', SCHX: 'subcooling SWHE', PCHX1: 'precooling, MP', PCHX2: 'precooling, LP' };
-    el.innerHTML = `<span title="Total compressor shaft power at 1 kmol/s feed">Compression <b class="measured">${f2(S.r.Wcomp / 1e6)} MW</b></span><span title="Smallest temperature difference between hot and cold streams in any exchanger">Tightest exchanger <b class="measured">${f2(tight.dTmin)} K</b> <span class="muted">(${nm[tight.id] || tight.id})</span></span><a href="#streams" class="chip ${nOk === ok.length ? 'ok' : 'bad'}" title="Phase, superheat and pinch checks on every unit">${nOk}/${ok.length} physical checks pass</a>`;
-    el.className = 'topstatus';
-  }
+  function status() {}
   const listeners = [];
   function onChange(fn) { listeners.push(fn); }
   let pending = null;

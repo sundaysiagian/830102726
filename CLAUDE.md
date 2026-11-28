@@ -23,8 +23,8 @@ session by reading this file, then only the `context/` files the task needs.
   "updated", "revised", "now", "fixed", "previously", status chips like that, or
   before/after framing anywhere on the site. Out-of-scope items are described by the
   model boundary (upstream / downstream / outside the model).
-- Navigation is an unnumbered list. Keep pages compact and dense; plain labels in the
-  top bar (no bare "feasible" chips).
+- Navigation is an unnumbered list. Keep pages compact and dense. The top bar holds only
+  the logo and title: no status readouts.
 - Title "TA2627.01.038", subtitle "LNG Control". ITB logo kept.
 - Minimal, functional, no AI-looking styling (no eyebrow labels, no gradient cards).
   Planned redesign: compact three-column workbench for technical pages (SIMPUL-style),
