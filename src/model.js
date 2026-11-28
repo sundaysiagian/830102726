@@ -19,8 +19,12 @@
     dTsup: 10, eta: 0.9, dPhot: 0.5, dPcold: 0.2, dPsw: 0.5,
     condensePR: false, // if true: PR high pressure set so PR leaves the SW condenser as saturated liquid
     lngExpander: false, etaExp: 0.8, Pflash: 1.3,
+    product: 'schx', // model boundary ends at the subcooling SWHE outlet (scrub column and NRU outside the model)
     srExpander: false,
-    makeup: { pr: 0, lr: 0, sr: 0 } // fraction of each inventory replaced by NG taken at NG1/NG2/NG3
+    // ratio-controlled make-up, as the fraction r of each loop inventory replaced at steady state:
+    // LR from NG at the liquefaction SWHE inlet, SR from NG at the subcooling SWHE inlet, PR from System 27
+    makeup: { pr: 0, lr: 0, sr: 0 },
+    zS27: [0, 0, 0.5, 0.5] // System 27 make-up (C2/C3 from fractionation): placeholder composition, to confirm
   };
 
   // Feasible base case used by this project: Jensen & Skogestad data with LR and SR compositions and the
@@ -87,7 +91,7 @@
     const ngS = Tng.map((T, k) => Th.stateTP(ng.z, T, Png(k)));
 
     // refrigerant compositions with optional make-up from NG streams (NG1 -> PR, NG2 -> LR, NG3 -> SR)
-    const zPR = mixComp(p.pr.z, ngS[2].phase === '2P' ? ngS[2].y : ng.z, p.makeup.pr);
+    const zPR = mixComp(p.pr.z, p.zS27, p.makeup.pr);
     const zLR = mixComp(p.lr.z, ng.z, p.makeup.lr);
     const zSR = mixComp(p.sr.z, ng.z, p.makeup.sr);
 
@@ -159,14 +163,9 @@
       { id: 'LCHX', k: 2, hot: [['ng', ng.F], ['lr', F.lr], ['sr', F.sr]], cold: cLR, Fc: F.lr },
       { id: 'SCHX', k: 3, hot: [['ng', ng.F], ['sr', F.sr]], cold: cSR, Fc: F.sr }
     ];
-    const hxOut = HX.map(h => {
-      const Tlo = Tng[h.k + 1];
-      const hot = h.hot.map(([key, Fl]) => key === 'ng'
-        ? { z: ng.z, F: Fl, Tlo, Thi: Tng[h.k], Pa: Png(h.k + 1), Pb: Png(h.k) }
-        : { z: zz[key], F: Fl, Tlo, Thi: Tb(h.k), Pa: hp(key, h.k + 1), Pb: hp(key, h.k) });
+    function exch(id, hot, Tlo, cs, Fc) {
       const Thi = Math.max(...hot.map(s => s.Thi));
       const hc = curve(hot, Tlo, Thi);
-      const cs = h.cold;
       // cold curve: from valve outlet (Tv) to Tout, pressure from Pv to Pl
       const Tv = cs.vout.T, To = cs.Tout;
       const cc = [];
@@ -175,7 +174,7 @@
         const T = Tv + (To - Tv) * k / N;
         const P = cs.Pv + (cs.out.P - cs.Pv) * k / N;
         let H = k === 0 ? Hv : Th.stateTP(cs.z, T, P).H;
-        cc.push([T, h.Fc * (H - Hv)]);
+        cc.push([T, Fc * (H - Hv)]);
       }
       // make monotone (numerical noise near phase boundaries)
       for (let k = 1; k < cc.length; k++) if (cc[k][1] < cc[k - 1][1]) cc[k][1] = cc[k - 1][1];
@@ -188,12 +187,28 @@
         const d = interpT(hc, Q) - interpT(cc, Q);
         if (d < dTmin) { dTmin = d; Qpinch = Q; }
       }
-      return { id: h.id, hot: hc, cold: cc, Qhot: Qh, Qcold: Qc, dTmin, Qpinch, superheat: cs.Tout - cs.Tdew, Tdew: cs.Tdew, Tout: cs.Tout, Tvalve: cs.vout.T, vfValve: cs.vout.beta };
+      return { id, hot: hc, cold: cc, Qhot: Qh, Qcold: Qc, dTmin, Qpinch, superheat: cs.Tout - cs.Tdew, Tdew: cs.Tdew, Tout: cs.Tout, Tvalve: cs.vout.T, vfValve: cs.vout.beta, Fc };
+    }
+    const hotSpec = (key, Fl, k) => key === 'ng'
+      ? { z: ng.z, F: Fl, Tlo: Tng[k + 1], Thi: Tng[k], Pa: Png(k + 1), Pb: Png(k) }
+      : { z: zz[key], F: Fl, Tlo: Tng[k + 1], Thi: Tb(k), Pa: hp(key, k + 1), Pb: hp(key, k) };
+    const hxOut = HX.map(h => exch(h.id, h.hot.map(([key, Fl]) => hotSpec(key, Fl, h.k)), Tng[h.k + 1], h.cold, h.Fc));
+
+    // Hammerfest layout: precooling is two plate-fin exchangers, one for NG and one for LR + SR (+ PR liquid),
+    // each with PR boiling at MP and at LP. Same outlet temperatures, so the PR flow splits by duty.
+    const pcSplit = [];
+    [[0, cPR1, F.pr1, F.pr, 'MP'], [1, cPR2, F.pr2, F.pr2, 'LP']].forEach(([k, cs, Ftot, Fprhot, lev]) => {
+      const dQ = (key, Fl) => Fl * (key === 'ng' ? dhNG(k) : dhHot(key, k));
+      const Qng = dQ('ng', ng.F), Qref = dQ('lr', F.lr) + dQ('sr', F.sr) + dQ('pr', Fprhot);
+      const Fng = Ftot * Qng / (Qng + Qref);
+      pcSplit.push(Object.assign(exch('NGPC-' + lev, [hotSpec('ng', ng.F, k)], Tng[k + 1], cs, Fng), { level: lev, unit: 'NG precooler', Q: Qng }));
+      pcSplit.push(Object.assign(exch('RPC-' + lev, [hotSpec('lr', F.lr, k), hotSpec('sr', F.sr, k), hotSpec('pr', Fprhot, k)], Tng[k + 1], cs, Ftot - Fng), { level: lev, unit: 'Refrigerant precooler', Q: Qref }));
     });
 
     // product side (real-plant option): LNG expander then end flash at Pflash
     let lng = { F: ng.F, z: ng.z, T: Tng[4], P: Png(4), W: 0, flashFrac: 0 };
-    if (p.lngExpander) {
+    if (p.product === 'schx') { /* product is the subcooled liquid leaving the subcooling SWHE */ }
+    else if (p.lngExpander) {
       const e = Th.expand(ng.z, Tng[4], Png(4), p.Pflash * 1e5, p.etaExp);
       lng = { F: ng.F * (1 - e.out.beta), z: e.out.x, T: e.out.T, P: p.Pflash * 1e5, W: ng.F * e.w, flashFrac: e.out.beta, gas: e.out.y };
     } else {
@@ -216,7 +231,7 @@
     };
 
     return {
-      p, warn, F, comp, pts, Wcomp, Wexp, swDuty, hx: hxOut, ng: ngS, PhPR,
+      p, warn, F, comp, pts, Wcomp, Wexp, swDuty, hx: hxOut, pc: pcSplit, ng: ngS, PhPR,
       z: zz, cold: { pr1: cPR1, pr2: cPR2, lr: cLR, sr: cSR }, lng,
       ok: warn.length === 0 && hxOut.every(h => h.dTmin > 0)
     };
@@ -253,6 +268,6 @@
     return { Wshaft, Wrec, Wel, QfuelLHV, QfuelHHV, mmbtuH, costFuel, co2, costCO2, lngMMBtu, revenue, J: costFuel + costCO2 - revenue, e };
   }
 
-  root.MFC = { NOMINAL, BASE, run, econ, ECON, bubbleP, clone };
+  root.MFC = { NOMINAL, BASE, run, econ, ECON, bubbleP, clone, K };
   if (typeof module !== 'undefined') module.exports = root.MFC;
 })(typeof window !== 'undefined' ? window : globalThis);

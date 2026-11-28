@@ -43,7 +43,7 @@
   }
 
   // ---------------- routing ----------------
-  const pages = ['goal', 'problem', 'method', 'plant', 'equipment', 'phase', 'model', 'optimize', 'control', 'plan', 'sources'];
+  const pages = ['goal', 'problem', 'method', 'plant', 'streams', 'equipment', 'phase', 'model', 'optimize', 'control', 'plan', 'sources'];
   const rendered = {};
   function route() {
     const [pg, sub] = (location.hash.slice(1) || 'goal').split('/');
@@ -152,8 +152,8 @@
     const path = (pts, cls) => C.s('path', { d: 'M' + pts.map(p => p.join(',')).join('L'), class: 'bfdln ' + (cls || ''), fill: 'none', 'marker-end': 'url(#bfdarr)' }, svg);
     const rows = [
       [['Inlet, slug catcher', 'out'], ['CO₂ removal', 'out'], ['Dehydration', 'out'], ['Mercury removal', 'out']],
-      [['Precooling to −50 °C', 'pr'], ['Scrub column (HHC)', 'out'], ['Liquefaction to −80 °C', 'lr'], ['Subcooling to −155 °C', 'sr']],
-      [['LNG expander', 'lng'], ['N₂ removal column', 'lng'], ['LNG storage, export', 'out'], ['End-flash gas to fuel', 'fuel']],
+      [['Precooling to −50 °C', 'pr'], ['Scrub column (removed)', 'out'], ['Liquefaction to −80 °C', 'lr'], ['Subcooling to −155 °C', 'sr']],
+      [['LNG expander', 'out'], ['N₂ removal column', 'out'], ['LNG storage, export', 'out'], ['End-flash gas to fuel', 'out']],
       [['Fractionation, make-up', 'out'], ['Seawater heat sink', 'sw'], ['Compressor motors 127 MW', 'gt'], ['5 gas-turbine generators', 'gt']]
     ];
     for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) { if (r === 2 && c === 2) continue; const [x, y] = pos(c, r); path([[x + bw, y + bh / 2], [x + bw + gx - 2, y + bh / 2]]); }
@@ -494,7 +494,7 @@
       const sm = $('#hxsmall'); sm.innerHTML = '';
       S.r.hx.forEach(x => { const d = h('div', { class: 'sm' }); sm.appendChild(d); compositePlot(d, x, 230); d.insertBefore(h('h3', {}, `${x.id}: min ΔT ${f2(x.dTmin)} K`), d.firstChild); });
       const minus = S.r.hx.filter(x => x.dTmin <= 0).map(x => x.id);
-      warn.innerHTML = reading('Total shaft power', f3(S.r.Wcomp / 1e6), 'MW', 'lead') + reading('Expander power recovered', f3(S.r.Wexp / 1e6), 'MW') + reading('End-flash vapour', f2(S.r.lng.flashFrac * 100), '%') + reading('Flows PR / LR / SR', `${f0(S.r.F.pr)} / ${f0(S.r.F.lr)} / ${f0(S.r.F.sr)}`, 'mol/s') + (minus.length ? `<p class="warn">Temperature cross in ${minus.join(', ')}: infeasible.</p>` : '') + S.r.warn.map(w => `<p class="warn">${w}</p>`).join('');
+      warn.innerHTML = reading('Total shaft power', f3(S.r.Wcomp / 1e6), 'MW', 'lead') + reading('Expander power recovered', f3(S.r.Wexp / 1e6), 'MW') + reading('LNG product', `${f1(S.r.lng.T - K)} °C, ${f1(S.r.lng.P / 1e5)} bar`, '') + reading('Flows PR / LR / SR', `${f0(S.r.F.pr)} / ${f0(S.r.F.lr)} / ${f0(S.r.F.sr)}`, 'mol/s') + (minus.length ? `<p class="warn">Temperature cross in ${minus.join(', ')}: infeasible.</p>` : '') + S.r.warn.map(w => `<p class="warn">${w}</p>`).join('');
     };
     onChange(draw); draw();
     // validation
@@ -543,6 +543,7 @@
   };
 
   // ================= METHOD =================
+  R.streams = function () { window.STREAMS({ h, $, C, DATA, reading, getR: () => S.r, onChange, f0, f1, f2 }); };
   R.method = function () { window.METHOD({ h, $, slider, toggle, reading, C, DATA, f0, f1, f2, f3 }); };
 
   // ================= CONTROL =================

@@ -110,13 +110,13 @@ vars_html = """
 """
 
 diffs = [
- ['Refrigerant make-up from the gas', 'Ratio controllers draw gas (light gas, NG2, NG3) into the PR, LR and SR loops. The paper keeps compositions fixed.', 'modelled as make-up fraction', 'part'],
- ['Heavy-hydrocarbon (scrub) column', 'Sits between the two precooling passes. Outside the modelled scope.', 'out of scope', 'defer'],
- ['Two precooling cores with thermosiphon drums', 'NG precooler and refrigerant precooler, each with an MP and an LP drum. The paper lumps them as PCHX1 and PCHX2 by pressure level.', 'equivalent in the model', 'ok'],
+ ['Three ratio controls (refrigerant make-up)', 'NG at the liquefaction SWHE inlet into LR, NG at the subcooling SWHE inlet into SR, and a stream from System 27 into the PR line; one valve per ratio. The paper keeps compositions fixed.', 'modelled as make-up fraction', 'part'],
+ ['Heavy-hydrocarbon (scrub) column', 'Removed from the P&amp;ID and the model: a distillation column is a separate modelling problem. The feed is taken as already scrubbed.', 'removed', 'defer'],
+ ['Two precooling cores with thermosiphon drums', 'NG precooler and refrigerant precooler, each with an MP and an LP drum. The paper lumps them as NG1A and NG1B by pressure level; the model splits each level into the two cores by duty and checks each pinch.', 'modelled', 'ok'],
  ['Liquid expanders with generators', 'On the subcooled SR and on the LNG, each with a JT bypass. The paper uses valves only.', 'modelled (toggle)', 'ok'],
- ['Nitrogen removal column and end flash', 'LNG is flashed to about 1.3 bar; N₂-rich gas goes to fuel. The paper stops at −155 °C, 55 bar.', 'single-flash approximation', 'part'],
+ ['Nitrogen removal column and end flash', 'Removed. The product is the subcooled liquid leaving the subcooling SWHE (−155 °C), as in the paper.', 'removed', 'defer'],
  ['Electric drives powered by own gas', 'Five LM6000 gas-turbine generators; fuel is our own gas. The paper prices electricity.', 'in J', 'ok'],
- ['Precooling refrigerant shared with systems 26 and 27', 'Some PR goes to other systems and returns. Not in the paper.', 'not yet modelled', 'defer']
+ ['Make-up from System 27', 'A separate stream (different composition from PR) enters the precooling line under ratio control. Composition still to confirm.', 'placeholder composition', 'part']
 ]
 
 sliceText = {
@@ -198,7 +198,7 @@ plan = {
   {'n': 'Phase behaviour vs composition, seawater', 's': [1, 14], 'e': [1, 15], 'c': 'g-proc'},
   {'n': 'Design review', 's': [1, 15], 'e': [1, 15], 'c': 'g-proc', 'ms': True},
   {'n': 'Equation-oriented model in CasADi (SRK, HX cells)', 's': [1, 15], 'e': [1, 19], 'c': 'g-proc'},
-  {'n': 'Add real-plant units: take-offs, expanders, NRU', 's': [1, 17], 'e': [1, 20], 'c': 'g-proc'},
+  {'n': 'Add real-plant units: ratio controls, separators, two precooling cores', 's': [1, 17], 'e': [1, 20], 'c': 'g-proc'},
   {'n': 'Validate vs Jensen & Skogestad and plant facts', 's': [1, 18], 'e': [1, 20], 'c': 'g-proc'},
   {'n': 'IPOPT multi-start, loss contour maps, active sets', 's': [1, 19], 'e': [2, 2], 'c': 'g-proc'},
   {'n': 'Control', 'grp': True, 's': [2, 2], 'e': [2, 2], 'c': 'g-ctrl', 'hide': True},
@@ -259,7 +259,7 @@ stamp_end = css.index('*/', css.index('waive')) + 2
 css_all = css[:stamp_end] + '\n' + tokens.replace('color-scheme: dark;', 'color-scheme: light;') + '\n' + base + '\n' + css[stamp_end:]
 import re as _re
 css_all = _re.sub(r'/\*.*?\*/', '', css_all, flags=_re.S)  # no tool stamps or comments in the delivered file
-js = ''.join(open(SRC + f).read() + '\n' for f in ['thermo.js', 'model.js', 'charts.js', 'pid.js', 'content.js', 'methods.js', 'method.js', 'app.js'])
+js = ''.join(open(SRC + f).read() + '\n' for f in ['thermo.js', 'model.js', 'flowsheet.js', 'charts.js', 'pid.js', 'content.js', 'methods.js', 'method.js', 'streams.js', 'app.js'])
 html = html.replace('/*{{CSS}}*/', css_all).replace('{{LOGO}}', logo)
 html = html.replace('/*{{DATA}}*/', 'window.APPDATA = ' + json.dumps(DATA, ensure_ascii=False) + ';')
 html = html.replace('/*{{JS}}*/', js)

@@ -26,13 +26,14 @@
     <li><a href="#problem" data-nav="problem">2. Problem</a></li>
     <li><a href="#method" data-nav="method">3. Method</a></li>
     <li><a href="#plant" data-nav="plant">4. P&amp;ID (System 25)</a></li>
-    <li><a href="#equipment" data-nav="equipment">5. Equipment</a></li>
-    <li><a href="#phase" data-nav="phase">6. Phase behaviour</a></li>
-    <li><a href="#model" data-nav="model">7. Mathematical model</a></li>
-    <li><a href="#optimize" data-nav="optimize">8. Optimisation</a></li>
-    <li><a href="#control" data-nav="control">9. Control</a></li>
-    <li><a href="#plan" data-nav="plan">10. Plan (B300 to B500)</a></li>
-    <li><a href="#sources" data-nav="sources">11. Sources</a></li>
+    <li><a href="#streams" data-nav="streams">5. Stream map (P, T, heat)</a></li>
+    <li><a href="#equipment" data-nav="equipment">6. Equipment</a></li>
+    <li><a href="#phase" data-nav="phase">7. Phase behaviour</a></li>
+    <li><a href="#model" data-nav="model">8. Mathematical model</a></li>
+    <li><a href="#optimize" data-nav="optimize">9. Optimisation</a></li>
+    <li><a href="#control" data-nav="control">10. Control</a></li>
+    <li><a href="#plan" data-nav="plan">11. Plan (B300 to B500)</a></li>
+    <li><a href="#sources" data-nav="sources">12. Sources</a></li>
   </ol>
 </nav>
 
@@ -50,7 +51,7 @@
       <dl class="terms">
         <dt>p<sub>gas</sub> Q<sub>fuel</sub></dt><dd>Compressors run on electricity from gas turbines that burn our own processed gas. Gas burnt is gas not sold, so it is priced at the gas price, $9/MMBtu.</dd>
         <dt>p<sub>CO₂</sub> m<sub>CO₂</sub></dt><dd>Burning the fuel emits CO₂ that we pay for (EU ETS). This penalty is why electrification pays off.</dd>
-        <dt>p<sub>LNG</sub> Ė<sub>LNG</sub></dt><dd>Value of the LNG leaving the plant. With feed rate fixed it only changes through the end flash.</dd>
+        <dt>p<sub>LNG</sub> Ė<sub>LNG</sub></dt><dd>Value of the LNG leaving the subcooling SWHE (the model boundary). With feed rate fixed it is fixed too, so J is decided on the power side.</dd>
         <dt>P<sub>grid</sub> = 0</dt><dd>Mainland power exists but is limited. The base case sets it to zero.</dd>
       </dl>
     </div>
@@ -141,6 +142,19 @@
   <div class="pidwrap"><div id="pid" class="pid"></div><aside id="pidinfo" class="pidinfo" aria-live="polite"></aside></div>
   <div class="legend" id="pidlegend"></div>
   <p class="caption">Source: Statoil drawing “Snøhvit, System 25, simplified flowsheet, LNG” (SAT a.s, rev 0). Equipment carries descriptive names. Live values come from the model (base case), whose structure follows Jensen &amp; Skogestad; where the drawing has more units than the model (two precooling cores, expanders, NRU), the closest model state is shown.</p>
+</section>
+
+<!-- ============ STREAM MAP ============ -->
+<section class="page" id="page-streams" data-page="streams" hidden>
+  <h1>Stream map: pressure, temperature, heat</h1>
+  <p class="lead">Every stream inside the model boundary, from the feed at 61.5 bar and 11 °C to LNG at −155 °C leaving the subcooling SWHE. Each loop is drawn in the pressure–temperature plane: compression goes up, expansion goes down, coolers and exchangers move left. All numbers come from the steady-state model, base case.</p>
+  <div class="wb3">
+    <aside class="panel" id="smleft"></aside>
+    <div class="figure"><div id="smpt"></div><h3>Heat and power per unit</h3><div id="smheat"></div></div>
+    <aside class="panel" id="smright"></aside>
+  </div>
+  <h2>All streams</h2>
+  <div class="figure wide" id="smtable"></div>
 </section>
 
 <!-- ============ EQUIPMENT ============ -->

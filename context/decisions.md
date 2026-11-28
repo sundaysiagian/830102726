@@ -2,6 +2,18 @@
 
 Newest first. Each entry: date, decision, why, source (feedback file or paper).
 
+## 2026-11-28 (27 Nov corrections, see context/spec-2026-11-27.md)
+- **Model boundary ends at the subcooling SWHE outlet.** Scrub column, NRU, end flash
+  and LNG expander removed from model and P&ID.
+- **Precooling split into NG precooler and refrigerant precooler**, PR at MP and LP in
+  each, split by duty; pinch checked per core (lowest: NG precooler LP, 0.39 K).
+- **Flash separators reported** (β, vapour/liquid flows and destinations) and automatic
+  phase checks at valve inlets, compressor suctions and PR condenser outlet.
+- **Three ratio controls**: NG → LR at the liquefaction SWHE, NG → SR at the subcooling
+  SWHE, System 27 → PR. One valve per ratio, on the make-up line.
+- **Stream map page** (P–T loops, heat and power per unit, energy balance closure).
+- Gate vs Jensen & Skogestad 2006 passed: 10.860 vs 10.896 MW.
+
 ## 2026-11-28
 - **Website hosted on Vercel from this private repo**, link handed to Pak Risvan in
   person. Why: supervisors can follow changes live without PDFs. He agreed.
