@@ -1,0 +1,53 @@
+tahap 1:
+1. paham proses likuefaksi gas
+2. batasannya apa, titik criticalnya, kenapa harus 3 stage, karena tidak ada satupun yg menurunkan -162 secara sekaligus
+3. Batasan dari setiap siklus apa, termasuk setiap siklusnya apa
+4. memodelkan terlebih dulu, karena kalua tidak melewati proses itu, mengidentifikasi constraintnya, stancenya ngga dapet. harus dimodelkan dulu
+5. belajar memodelkannya, mungkin ga langsung tiga siklus, satu siklus aja dulu: kompresor, turunkan suhu, lalu expander/joule-Thomson (untuk menurunkan suhu secara cepat)
+6. turbine extender ini akan memberikan energi. permainan optimasinya yang menarik, kompresor memainkan energi, tapi JT menghasilkan energi sembari menurunkan suhu secara cepat. ini satu siklus aja dulu
+7. baru dari satu siklus menjadi dua siklus. mereka pakai GPROM modelnya, mau memodelkan sesimple atau sekompleks apa
+8. pemodelan mereka grid-based, missal distillation column itu banyak sekali
+9. Andreas dan jaske itu modelnya simple, nah kalo pemodelan, itu bisa refer ke andreas jewerhegelen dan yohaes jaske, ambil model, lalu bikin mobil, lalu bikin CV, MV, constraint berdasarkan punya mereka
+10. verifikasi yang 13 CV dan seterusnya
+
+tahap 2:
+1. memaksimalkan revenue, mengurangi operational loss
+2. SOC itu ada goal untuk meminimalisir loss, tapi loss dari apa, loss dari nilai optimum
+3. dapet fungsi objektif, dapet nilai optimum, identifikasi CV, lalu gapnya itu lossnya
+4. in practice, untuk mendapat nilai optimum hamper mustahil. apakah di kilang semua titik ada sensornya? 
+5. harus punya cukup data agar bisa mengestimasi sebuah parameter (observability harus full) untuk bia mengestimasi sebua parameter. berapa anyak sensor harus dipasang? biayanya gede sekali, perawatannya gede sekali. pendekatannya adalah menemukan CV supaya bisa memebawa kilang ke titik mendekati optimal. 
+
+CARI TITIK OPTIMALNYA
+
+UTK MAMPU MENGESTIMASI, PERLU BANYAK SENSOR DIPASANG, DIMANA AJA VALUE YANG HARUS KITA DAPAT DI LAPANGAN ATAU DI KILANG LNG
+
+APAKAH SESUAI DENGAN REALITA, KITA ILANGIN
+
+tahap 3:
+1. pemodelan
+2. baru nanti di fine tune dan diskusi
+3. utk objective function, ada output, outputnya LNG, tolak ukurnya DTU, 1 DTU 9$, nanti outputnya dikonversi ke DTU -> 9$, dapat revenue, lalu costnya paling banyak compressor, berapa energi sebuah kompresor utk ngepump atau ngekompres gasnya
+
+keywordnya FUNGSI OBJEKTIF
+
+keywordnya ESTIMATOR
+
+CONTROLLABILITY
+
+OBSERVABILITY
+
+salah satu 
+
+multivariable control systems Sigurd
+
+persamaan proses, Panjang ke Bawah
+
+DEI
+
+ada algebraic dan discrete
+
+ada algebraic ada discretenya juga
+
+constraintsnya bilang aja process constraints
+
+kompresor dimanipulasi

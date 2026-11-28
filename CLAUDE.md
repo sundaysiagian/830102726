@@ -38,11 +38,17 @@ session by reading this file, then only the `context/` files the task needs.
 - `site/`     what Vercel serves. Never edit by hand, never read it back.
 - `context/`  project memory: project.md, decisions.md, open-questions.md,
               feedback/, papers/ (one note per paper)
-- `papers/`   PDFs. Read once, write a note in `context/papers/`, then use the note.
+- `papers/`   research PDFs. Read once, write a note in `context/papers/`, then use the
+              note. Index: `context/papers/README.md`.
+- `course/`   ITB rules: CEP050 topic proposal, Pedoman TA Capstone, Washington Accord,
+              PPA slides (`course/ppa/`), digests per document (`course/notes/`).
+- `submissions/` submitted B100 (002) and B200 (001). Reference only: their method
+              (scenario-based) was rejected; do not reuse it.
 
 ## Workflow
 1. Edit `src/`, `data/` or `build.py` with small edits.
 2. `python3 build.py`
+   Live site: https://ta2627-01-038.vercel.app (private link, handed to supervisors).
 3. Commit as `sundaysiagian <sundaisy742753@gmail.com>` (Vercel Hobby only deploys
    commits authored by the owner) and push to `main`. Vercel redeploys in ~1 min.
 4. Log supervisor-driven changes in `context/decisions.md`.

@@ -8,6 +8,15 @@ Newest first. Each entry: date, decision, why, source (feedback file or paper).
 - **Repo is the project memory** (CLAUDE.md + context/). Why: avoid rebuilding
   context every session.
 
+## Supervision 1 (Sep 2026, context/feedback/bimbingan-1-notes.txt)
+- Understand liquefaction first: why 3 stages (no single cycle reaches −162 °C), the
+  limits of each cycle.
+- **Model before choosing CVs**; start with one cycle (compressor, cooler, JT/expander),
+  then two, then three. Base it on Verheyleweghen & Jäschke's simple model.
+- Objective: LNG output valued per MMBtu (9 USD), cost mainly compressor energy.
+- Keywords he gave: objective function, estimator, controllability, observability,
+  Skogestad's Multivariable Feedback Control.
+
 ## 2026-11-27
 - **Added Method menu** based on Skogestad (2000, 2004), APC1/APC2/Course 1 slides,
   Jacobsen & Skogestad (2011), Dirza & Skogestad (2024).
