@@ -34,6 +34,37 @@ Newest first. Each entry: date, decision, why, source (feedback file or paper).
   is tapped on the P&ID. Optional stream T/P labels on the P&ID lines.
 - Touch devices (iPhone, Android): tap instead of hover, drag to pan, pinch to zoom.
 
+## 2026-11-28 (evening): equation-oriented MFC model and optimisation (optim/mfc/)
+- **SRK in CasADi** (optim/mfc/srk.py, eo.py): state blocks V, L, 2P, dew, bub. Checked
+  against thermo.js at 240 points (max |dH| 3e-4 J/mol, |dS| 8e-7 J/mol/K):
+  `python3 -m optim.mfc.tests.check_states`.
+- **Whole MFC as one EO model** (optim/mfc/mfc.py): section energy balances, valves, dew
+  points (superheat >= 10 K), compressors (eta 0.9), PR mixing, each section in N = 32
+  equal-duty intervals. Reproduces the site model at the base case (10.8604 MW, flows,
+  approaches). Every optimum is re-run in the site model at the same decision variables
+  (optim/mfc/js/bridge.js) and agrees to 1e-4 MW.
+- **Phase regimes**: each state has a fixed kind from the site flash at the current point;
+  trust-region steps; a state crossing a dew/bubble point gets a validity constraint
+  (T <= T_bub or T >= T_dew), stops on it, and switches regime next step. A step is
+  accepted only if every state agrees with the site flash. The general complementarity
+  flash ('any') gave spurious single-phase solutions and is not used.
+  IPOPT bound_push must be tiny (1e-9), otherwise near-zero vapour fractions are pushed off.
+  Root-type (inflection) tests are dropped for dense single roots near the critical region.
+- **Two problems**:
+  1. Operation of the given plant: UA of each section <= base-case UA (sum dQ/LMTD,
+     Chen). Optimum 10.708 MW (-1.4 %). Active: 4 superheats, 4 UA, PR Pl = 2 bar, LNG -155.
+     Close to Jensen & Skogestad's active set (they also have LR, SR Pl = 2 bar active).
+  2. Area-free bound, dT >= 0.9 K at every node (0.9 = smallest base approach, [assumed]):
+     10.071 MW (-7.3 %) but needs ~2.5x the plant's total UA. Cycles released one at a
+     time (PR, LR, SR) as continuation.
+- **Composition support fixed** within the optimisation (PR has no N2/C1, LR no N2, SR no
+  C3), as in the base case. `allcomp=True` exists to test adding them (not yet run).
+- **Multi-start** (area-free problem, N = 16): starts that converge reach 10.070-10.071 MW,
+  the same optimum as from the base case; two starts stopped early (old code, before the
+  dense-root fix).
+- Site: Model page, section "MFC model in CasADi + IPOPT"; Case menu has "Optimal operation"
+  and "Lower bound" (data/eo.json from `python3 -m optim.mfc.summary`).
+
 ## 2026-11-28
 - **Website hosted on Vercel from this private repo**, link handed to Pak Risvan in
   person. Why: supervisors can follow changes live without PDFs. He agreed.

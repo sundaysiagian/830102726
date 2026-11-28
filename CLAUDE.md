@@ -77,8 +77,9 @@ session by reading this file, then only the `context/` files the task needs.
   context/briefing-2026-11-28-id.md. Open questions: context/open-questions.md.
 - Work branch `work`, merge to `main` only after `python3 tools/verify.py` shows 0 errors.
 - Done: Verheyleweghen's code ported to CasADi + IPOPT (`optim/vh2015/`), reproduces the
-  thesis. Next (Risvan, 28 Nov): step parameters toward System 25 (continuation), one
-  cycle at a time. Then 13-DOF MFC model,
-  multi-start, SOC. Identify the outlet that balances each ratio-control make-up.
+  thesis. Full MFC as an equation-oriented CasADi model (`optim/mfc/`, see its run.py,
+  operation.py, lossmap.py, multistart.py; decisions.md 28 Nov evening). Operation optimum
+  (plant UA) 10.708 MW; area-free bound 10.071 MW; both checked by the site model.
+  Next: loss maps over the operating DOF, then SOC (CV candidates, loss with fixed setpoints). Identify the outlet that balances each ratio-control make-up.
   Precomputed data/ (regions, contours) were made before the product-boundary change;
   compressor power is unaffected, regenerate when the CasADi model exists.

@@ -47,13 +47,14 @@ def point_from_site(params=None):
 
 
 class MFC:
-    def __init__(self, pt, base, N=16, dTmin=0.9, dTsup=10.0, free=None, kinds=None, sup_eq=False, box=None, near=0.0, allcomp=False, ua=None):
+    def __init__(self, pt, base, N=16, dTmin=0.9, dTsup=10.0, free=None, kinds=None, sup_eq=False, box=None, near=0.0, allcomp=False, ua=None, hold=None):
         """pt: primary point (from point_from_site or a previous solution); base: a site run (fixed data).
         free: set of groups left free: 'Tng1'..'Tng4' (NG after PCHX1, PCHX2, LCHX, SCHX), 'P_pr', 'P_lr', 'P_sr', 'z_pr', 'z_lr', 'z_sr'
         (flows, temperatures inside the cycles and nodes are always free)."""
         self.pt, self.base, self.N, self.dTmin, self.dTsup = pt, base, N, dTmin, dTsup
         self.free = free if free is not None else {'Tng1', 'Tng2', 'Tng3', 'Tng4', 'P_pr', 'P_lr', 'P_sr', 'z_pr', 'z_lr', 'z_sr'}
         self.kinds = kinds or {}
+        self.hold = hold or {}     # primary variables held at given values ('Tng1', 'pr.Ph', ...)
         self.ua = ua               # {section: UA limit, MW/K}: the plant's exchanger size (operation problem)
         self.allcomp = allcomp     # every component may enter every refrigerant (support check)
         self.near = near           # guard single-phase states this close (K) to a phase boundary
@@ -142,6 +143,7 @@ class MFC:
             v = pt['Tng'][k]
             lb, ub = (100, -155 + K0) if k == 4 else (120, 300)
             if self.box: lb, ub = max(lb, v - self.box['T']), min(ub, v + self.box['T'])
+            if f'Tng{k}' in self.hold: v = lb = ub = self.hold[f'Tng{k}']
             V[f'Tng{k}'] = nlp.var(f'Tng{k}', v, *((v, v) if f'Tng{k}' not in fr else (lb, ub)))
             Tng.append(V[f'Tng{k}'])
         self.Tng = Tng
@@ -156,6 +158,7 @@ class MFC:
                     lb, ub = (2.0, 60.0)
                     if self.box: lb, ub = max(lb, v - self.box['P']), min(ub, v + self.box['P'])
                 else: lb = ub = v
+                if f'{c}.{n}' in self.hold: v = lb = ub = self.hold[f'{c}.{n}']
                 P[c][n] = V[f'{c}.{n}'] = nlp.var(f'{c}.{n}', v, lb, ub)
         for c in ('pr', 'sr'):
             nlp.ineq(P[c]['Ph'] - P[c]['Pm'], 1.0, INF, c + '.Ph>Pm'); nlp.ineq(P[c]['Pm'] - P[c]['Pl'], 1.0, INF, c + '.Pm>Pl')
@@ -257,7 +260,8 @@ class MFC:
             nlp.ineq(Thi - Thp, 0, INF, f'{sid}.ordhN'); nlp.ineq(cs['Tout'] - Tcp, 0, INF, f'{sid}.ordcN')
             # UA needed: sum over intervals of dQ / LMTD (Chen's smooth approximation of the LMTD)
             dTs = [Tlo - cs['Tv']] + [a - b for a, b in rec] + [Thi - cs['Tout']]
-            lm = lambda a, b: (a * b * (a + b) / 2) ** (1 / 3)
+            pos = lambda a: 0.5 * (a + ca.sqrt(a * a + 1e-4))      # smooth max(a, 0): defined during iterations
+            lm = lambda a, b: (pos(a) * pos(b) * (pos(a) + pos(b)) / 2) ** (1 / 3)
             UA = sum((Q / N) / lm(dTs[j], dTs[j + 1]) for j in range(N))
             if self.ua and sid in self.ua: nlp.ineq(UA - self.ua[sid], -INF, 0, sid + '.UA')
             self.sec[sid] = {'Q': Q, 'nodes': rec, 'Tlo': Tlo, 'Thi': Thi, 'cold': ck, 'UA': UA}
@@ -345,6 +349,11 @@ class MFC:
         o.update(opts or {})
         st = self.nlp.solve(o)
         return st
+
+    def max_violation(self):
+        g = ca.Function('g', [ca.vertcat(*self.nlp.x)], [ca.vertcat(*self.nlp.g)])(self.nlp.sol)
+        g = np.array(g).ravel()
+        return float(np.max(np.maximum(np.array(self.nlp.lbg) - g, 0) + np.maximum(g - np.array(self.nlp.ubg), 0)))
 
     def infeas_at_init(self):
         g = ca.Function('g', [ca.vertcat(*self.nlp.x)], [ca.vertcat(*self.nlp.g)])(self.nlp.x0)
@@ -436,7 +445,7 @@ def site_dew_init(z, Td, P):
     return {'x': z, 'uL': 0.01, 'uV': 0.8}
 
 
-def solve_stage(pt, base, free, N=16, dTmin=0.9, dTsup=10.0, log=print, box0=None, max_iter=60, tolW=2e-4, near=0.0, allcomp=False, ua=None):
+def solve_stage(pt, base, free, N=16, dTmin=0.9, dTsup=10.0, log=print, box0=None, max_iter=60, tolW=2e-4, near=0.0, allcomp=False, ua=None, hold=None, max_fail=99):
     """Trust-region continuation. Each step optimises inside a box around the current point. Phase
     kinds come from the site model at the current point; a state that crossed a phase boundary in a
     rejected step gets a validity constraint (T <= bubble point for liquid, T >= dew point for vapour),
@@ -444,10 +453,13 @@ def solve_stage(pt, base, free, N=16, dTmin=0.9, dTsup=10.0, log=print, box0=Non
     A step is accepted only if every state agrees with the site flash. Stops when W changes by less than
     tolW (MW) inside a box that does not bind, or three accepted steps in a row change W by less than tolW."""
     box = dict(box0 or {'T': 4.0, 'P': 1.0, 'z': 0.02})
-    Wc = None; hist = []; m = None; small = 0; kinds = {}
+    Wc = None; hist = []; m = None; small = 0; kinds = {}; nfail = 0
     for it in range(max_iter):
-        mi = MFC(pt, base, N=N, dTmin=dTmin, dTsup=dTsup, free=free, box=box, kinds=dict(kinds), near=near, allcomp=allcomp, ua=ua)
+        mi = MFC(pt, base, N=N, dTmin=dTmin, dTsup=dTsup, free=free, box=box, kinds=dict(kinds), near=near, allcomp=allcomp, ua=ua, hold=hold)
         st = mi.solve()
+        for _ in range(2):   # restoration sometimes ends on a feasible point but reports failure: restart from it
+            if st in ('Solve_Succeeded', 'Solved_To_Acceptable_Level') or not np.all(np.isfinite(mi.nlp.sol)) or mi.max_violation() > 1e-6: break
+            mi.nlp.x0 = list(mi.nlp.sol); st = mi.solve()
         okst = st in ('Solve_Succeeded', 'Solved_To_Acceptable_Level')
         bad = mi.phase_check() if okst else ['not solved']
         if okst and not bad:
@@ -475,6 +487,8 @@ def solve_stage(pt, base, free, N=16, dTmin=0.9, dTsup=10.0, log=print, box0=Non
                 for b in new: kinds[b[0]] = b[1] + '!'
                 log(f'  it {it}: {st}, {len(bad)} states crossed a phase boundary {[b[0] for b in new]}; guarded, retry')
                 continue
+            nfail += 1
+            if nfail >= max_fail: break
             log(f'  it {it}: {st}, {len(bad)} states left their phase {bad[:3]}; box halved')
             box = {k: v / 2 for k, v in box.items()}
             if box['T'] < 0.02: break

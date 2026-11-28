@@ -654,6 +654,17 @@
     const act = cols.slice(1).map(([n, x]) => `<b>${n}</b>: ${x.active.join('; ')}. ${(b.W_site - x.W_site).toFixed(3)} MW (${(100 * (b.W_site - x.W_site) / b.W_site).toFixed(1)} %) below the base case, with ${(uat(x) / uat(b)).toFixed(2)} times the total UA of the plant.`).join('<br>');
     $('#eotab').innerHTML = `<table class="tbl"><thead><tr><th></th>${cols.map(c => `<th class="num">${c[0]}</th>`).join('')}<th></th></tr></thead><tbody>${rows}</tbody></table><p class="caption">Active constraints. ${act}</p>`;
     const ex = $('#eoextra'); ex.innerHTML = '';
+    (E.lossmaps || []).forEach(L => {
+      const lab = v => v.startsWith('Tng') ? ({ Tng1: 'NG after PCHX1 (°C)', Tng2: 'NG after PCHX2 (°C)', Tng3: 'NG after LCHX (°C)' })[v] : v.replace('sr.Pm', 'SR middle pressure (bar)').replace('lr.Pl', 'LR low pressure (bar)');
+      const cv = (v, a) => v.startsWith('Tng') ? a - K : a;
+      const vals = Object.values(L.cells).filter(c => c.loss != null).map(c => c.loss * 1000);
+      const d = h('div', { class: 'figure' }); ex.appendChild(d);
+      const f = C.heat(d, { xs: L.xs.map(a => cv(L.x, a)), ys: L.ys.map(a => cv(L.y, a)), xlab: lab(L.x), ylab: lab(L.y), height: 330, vmin: 0, vmax: Math.max(1, ...vals),
+        cell: (i, j) => { const c = L.cells[i + ',' + j]; const ok = c && c.loss != null; return { v: ok ? c.loss * 1000 : 0, bad: !ok, tip: ok ? `loss ${(c.loss * 1000).toFixed(1)} kW (W = ${c.W.toFixed(4)} MW)` : (c ? 'no feasible operation with the plant UA' : 'not computed') }; } });
+      Object.entries(L.cells).forEach(([k, c]) => { if (c.loss == null) return; const [i, j] = k.split(',').map(Number); C.s('text', { x: f.x(cv(L.x, L.xs[i])), y: f.y(cv(L.y, L.ys[j])) + 4, class: 'barlab', 'text-anchor': 'middle' }, f.svg).textContent = (c.loss * 1000).toFixed(0); });
+      C.s('circle', { cx: f.x(cv(L.x, L.centre[0])), cy: f.y(cv(L.y, L.centre[1])), r: 5, class: 'pt s-ink' }, f.plot);
+      d.appendChild(h('p', { class: 'caption' }, `Loss (kW) of the operation problem when ${lab(L.x).split(' (')[0]} and ${lab(L.y).split(' (')[0]} are held at the grid values and every other operating variable is re-optimised (compositions fixed, plant UA, LNG at −155 °C, N = ${L.N}). Dot: the optimum, W* = ${L.Wstar.toFixed(3)} MW. Hatched: no operating point meets the plant UA there.`));
+    });
     if (E.sweep && E.sweep.length && lb) {
       const d = h('div', { class: 'figure' }); ex.appendChild(d);
       const sp = [[0.9, lb.W]].concat(E.sweep.map(x => [x.dTmin, x.W]));

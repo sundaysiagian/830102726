@@ -60,7 +60,14 @@ def main():
         r = json.load(open(p))
         sweep.append({'dTmin': r['dTmin_spec'], 'W': r['W_MW'], 'W_site': r['site']['W_MW'], 'active': active_set(r, r['dTmin_spec'])})
     sweep.sort(key=lambda x: x['dTmin'])
-    out = {'stages': st, 'multistart': ms, 'sweep': sweep}
+    maps = {}
+    for p in sorted(glob.glob(os.path.join(OUT, 'loss_*_p*.json'))):
+        r = json.load(open(p)); key = f"{r['x']}|{r['y']}|{r['N']}|{r['xs'][0]:.3f}|{len(r['xs'])}"
+        m = maps.setdefault(key, {'x': r['x'], 'y': r['y'], 'xs': r['xs'], 'ys': r['ys'], 'N': r['N'], 'Wstar': r['Wstar'], 'centre': r['centre'], 'cells': {}})
+        for c in r['cells']: m['cells'][f"{c['i']},{c['j']}"] = {'W': c['W'], 'loss': c['loss']}
+        cc = len(r['xs']) // 2
+        m['cells'].setdefault(f'{cc},{cc}', {'W': r['Wstar'], 'loss': 0.0})
+    out = {'stages': st, 'multistart': ms, 'sweep': sweep, 'lossmaps': list(maps.values())}
     os.makedirs(os.path.join(ROOT, 'data'), exist_ok=True)
     json.dump(out, open(os.path.join(ROOT, 'data', 'eo.json'), 'w'), indent=1)
     print('wrote data/eo.json:', [(s['key'], round(s['W'], 4)) for s in st], len(ms), 'multistart', len(sweep), 'sweep')
