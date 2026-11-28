@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="TA2627.01.038 LNG Control: Hammerfest LNG (Snøhvit) System 25 mixed fluid cascade liquefaction. Objective function, P&amp;ID, equipment physics, phase behaviour, a working SRK model, optimisation and control.">
+<title>TA2627.01.038 · LNG Control</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>/*{{CSS}}*/</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#goal" aria-label="TA2627.01.038 LNG Control, start page">
+    <img src="{{LOGO}}" alt="ITB logo" width="28" height="38">
+    <span class="brandtext"><b>TA2627.01.038</b><span>LNG Control</span></span>
+  </a>
+  <div class="topstatus" id="topstatus" aria-live="polite">Loading the thermodynamic model</div>
+  <button class="btn menu" id="menubtn" aria-expanded="false" aria-controls="sidenav">Menu</button>
+</header>
+<div class="shell">
+<nav class="sidenav" id="sidenav" aria-label="Sections">
+  <ol>
+    <li><a href="#goal" data-nav="goal">1. Goal</a></li>
+    <li><a href="#problem" data-nav="problem">2. Problem</a></li>
+    <li><a href="#method" data-nav="method">3. Method</a></li>
+    <li><a href="#plant" data-nav="plant">4. P&amp;ID (System 25)</a></li>
+    <li><a href="#equipment" data-nav="equipment">5. Equipment</a></li>
+    <li><a href="#phase" data-nav="phase">6. Phase behaviour</a></li>
+    <li><a href="#model" data-nav="model">7. Mathematical model</a></li>
+    <li><a href="#optimize" data-nav="optimize">8. Optimisation</a></li>
+    <li><a href="#control" data-nav="control">9. Control</a></li>
+    <li><a href="#plan" data-nav="plan">10. Plan (B300 to B500)</a></li>
+    <li><a href="#sources" data-nav="sources">11. Sources</a></li>
+  </ol>
+</nav>
+
+<main id="main">
+<noscript><p class="panel">This page computes the plant model in your browser. Please enable JavaScript.</p></noscript>
+
+<!-- ============ GOAL ============ -->
+<section class="page" id="page-goal" data-page="goal">
+  <h1>Liquefaction at the lowest cost per hour</h1>
+  <p class="lead">J is the goal: fuel gas burnt plus CO₂ paid, minus LNG sold.</p>
+  <div class="eqblock">{{EQ:J}}</div>
+  <div class="cols2">
+    <div>
+      <h2>What each term means</h2>
+      <dl class="terms">
+        <dt>p<sub>gas</sub> Q<sub>fuel</sub></dt><dd>Compressors run on electricity from gas turbines that burn our own processed gas. Gas burnt is gas not sold, so it is priced at the gas price, $9/MMBtu.</dd>
+        <dt>p<sub>CO₂</sub> m<sub>CO₂</sub></dt><dd>Burning the fuel emits CO₂ that we pay for (EU ETS). This penalty is why electrification pays off.</dd>
+        <dt>p<sub>LNG</sub> Ė<sub>LNG</sub></dt><dd>Value of the LNG leaving the plant. With feed rate fixed it only changes through the end flash.</dd>
+        <dt>P<sub>grid</sub> = 0</dt><dd>Mainland power exists but is limited. The base case sets it to zero.</dd>
+      </dl>
+    </div>
+    <div>
+      <h2>From MW to MMBtu to dollars</h2>
+      <div id="convchain" class="figure"></div>
+      <p class="caption">Live: model compressor power at the current operating point. Each row is one conversion; values update when you change any input below or on the Model page.</p>
+    </div>
+  </div>
+  <h2>Inputs and their sources</h2>
+  <div class="inputs" id="econinputs"></div>
+  <div class="cols2">
+    <div class="panel">
+      <h2 class="ph">At model scale (1 kmol/s feed, Jensen &amp; Skogestad size)</h2>
+      <div id="econmodel" class="readings"></div>
+    </div>
+    <div class="panel">
+      <h2 class="ph">Scaled to Hammerfest (127 MW of compressor power)</h2>
+      <div id="econplant" class="readings"></div>
+      <p class="caption" id="econcheck"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROBLEM ============ -->
+<section class="page" id="page-problem" data-page="problem" hidden>
+  <h1>One plant, three refrigeration cycles, conditions that keep changing</h1>
+  <p class="lead">Hammerfest LNG on Melkøya liquefies Snøhvit gas with the Mixed Fluid Cascade (MFC) process. Three refrigerant loops cool the gas in steps: precooling to about −50 °C, liquefaction to about −80 °C and subcooling to −155 °C, all at about 60 bar.</p>
+  <div id="bfd" class="figure wide"></div>
+  <p class="caption">Block flow of the plant around System 25. Grey blocks are outside our scope. Numbers from Oil &amp; Gas Journal (2007), Equinor and GE, see Sources.</p>
+  <div class="cols2">
+    <div>
+      <h2>Why the optimum moves</h2>
+      <ul class="tight">
+        <li><b>Seawater temperature</b> sets the condensing pressure of the precooling refrigerant, so it sets compressor work.</li>
+        <li><b>Feed rate and composition</b> change the duty of every exchanger.</li>
+        <li><b>Available power</b> from the gas turbines caps the compressors.</li>
+        <li><b>Refrigerant composition</b> drifts and is adjusted through the ratio take-offs.</li>
+      </ul>
+      <p>The figure on the right is computed by our model: the precooling refrigerant must condense at seawater temperature, so a warmer sea means a higher pressure and more power.</p>
+    </div>
+    <div>
+      <div id="swcurve" class="figure"></div>
+      <p class="caption">Total compressor power versus seawater temperature, with PR high pressure set to its bubble pressure at the cooler outlet (base case, 1 kmol/s feed).</p>
+    </div>
+  </div>
+  <h2>Academic model versus the real plant</h2>
+  <p>Jensen &amp; Skogestad (2006) is the starting model. The real System 25 has more than the paper.</p>
+  <div id="difftable"></div>
+</section>
+
+<!-- ============ METHOD ============ -->
+<section class="page" id="page-method" data-page="method" hidden>
+  <h1>From the cost to the control structure</h1>
+  <p class="lead">Skogestad’s procedure turns the cost J into a control structure in seven steps. Scenarios have a place in it, as a test set, not as the method.</p>
+
+  <h2>Skogestad’s plantwide procedure</h2>
+  <p>Steps S1 to S4 decide what to control from the economics; S5 to S7 decide how the control layers deliver it <a class="cite" href="#sources">[22]</a><a class="cite" href="#sources">[34]</a>. Each step has one question, one method and one result that the next step needs.</p>
+  <div id="proc" class="figure wide"></div>
+  <div class="panel" id="procinfo" aria-live="polite"></div>
+
+  <h2>Active-constraint regions of System 25</h2>
+  <p>Step S2 asks which constraints are active and where that set changes, because each set needs its own control structure. A scenario set solves the plant at a few chosen disturbance values: it gives the optimum at those points, not the borders between them. Jacobsen and Skogestad locate each border directly, by solving for the disturbance value at which a constraint becomes active <a class="cite" href="#sources">[32]</a>, and did so for a mixed-refrigerant LNG cycle over feed rate and ambient temperature <a class="cite" href="#sources">[33]</a>. The map applies this to System 25: P<sub>m</sub> optimal at every point, seawater temperature and feed rate on the axes, available power on the slider. Click a point to see its active set.</p>
+  <div class="toolbar" id="rgbar"></div>
+  <div class="cols2 wideleft">
+    <div><div id="rgmap" class="figure"></div><div class="legend" id="rglegend"></div></div>
+    <div class="panel" id="rginfo" aria-live="polite"></div>
+  </div>
+  <div class="cols2">
+    <div><div id="rgcurve" class="figure"></div></div>
+    <div>
+      <h3>Why three seawater levels cannot place the border</h3>
+      <p>While the warm end limits, P<sub>m</sub>* rises by about 0.2 bar per kelvin; at 9.4 °C the cold end takes over and P<sub>m</sub>* stops rising. A test grid at 4, 7 and 11 °C sees that 11 °C behaves differently, but the border could be anywhere in a 4 K interval, and three points cannot tell a kink from a curve. A root search on the active set places it at 9.41 °C with 8 optimisations.</p>
+      <p>The power border slopes because the power needed rises with seawater (10.33 MW at 4 °C, 10.75 MW at 11 °C, 11.53 MW at 18 °C at 1 kmol/s feed), so the largest feed under a fixed power limit falls as the sea warms. Feed rate does not move the warm/cold border: every flow in the model scales with feed, so that border is vertical, the simplest case in Jacobsen and Skogestad’s procedure.</p>
+    </div>
+  </div>
+
+  <h2>Where a scenario set belongs</h2>
+  <p>Skogestad’s loss evaluation does use a finite set of disturbance combinations <a class="cite" href="#sources">[16]</a>. The difference is what is held fixed: the controlled variables, not the optimiser’s answer.</p>
+  <div id="scentable"></div>
+</section>
+
+<!-- ============ PLANT ============ -->
+<section class="page" id="page-plant" data-page="plant" hidden>
+  <h1>System 25 flowsheet</h1>
+  <p class="lead">Hover a line for its live temperature, pressure and phase from the model. Click any equipment to open its page.</p>
+  <div class="toolbar" id="pidbar"></div>
+  <div class="pidwrap"><div id="pid" class="pid"></div><aside id="pidinfo" class="pidinfo" aria-live="polite"></aside></div>
+  <div class="legend" id="pidlegend"></div>
+  <p class="caption">Source: Statoil drawing “Snøhvit, System 25, simplified flowsheet, LNG” (SAT a.s, rev 0). Equipment carries descriptive names. Live values come from the model (base case), whose structure follows Jensen &amp; Skogestad; where the drawing has more units than the model (two precooling cores, expanders, NRU), the closest model state is shown.</p>
+</section>
+
+<!-- ============ EQUIPMENT ============ -->
+<section class="page" id="page-equipment" data-page="equipment" hidden>
+  <h1>What each unit does, physically</h1>
+  <div class="eqlayout">
+    <nav class="eqmenu" id="eqmenu" aria-label="Equipment types"></nav>
+    <article class="eqarticle" id="eqbody"></article>
+  </div>
+</section>
+
+<!-- ============ PHASE ============ -->
+<section class="page" id="page-phase" data-page="phase" hidden>
+  <h1>Where each stream boils and condenses</h1>
+  <p class="lead">A mixture does not boil at one temperature. Between its bubble line and dew line it is two-phase. Every limit in the plant (superheat, full condensation, pinch) sits on these lines, and the lines move when the composition moves.</p>
+  <div class="cols2 wideleft">
+    <div>
+      <div id="envplot" class="figure"></div>
+      <div class="legend" id="envlegend"></div>
+    </div>
+    <div class="panel" id="envctl"></div>
+  </div>
+  <div class="cols2">
+    <div class="panel">
+      <h2 class="ph">Seawater temperature and condensing pressure</h2>
+      <p>For the precooling refrigerant to leave the seawater condenser fully liquid, its pressure must be at least its bubble pressure at the cooler outlet temperature.</p>
+      <div id="bubP" class="figure"></div>
+    </div>
+    <div class="panel">
+      <h2 class="ph">What to read from the envelope</h2>
+      <ul class="tight">
+        <li>Suction state right of the dew line by ≥ 10 K: the compressor gets dry vapour.</li>
+        <li>After the seawater cooler left of the bubble line: PR is fully condensed.</li>
+        <li>After a JT valve inside the envelope: the refrigerant boils as it absorbs heat.</li>
+        <li>NG at 60 bar runs above or close to its cricondenbar: no sharp boiling point.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MODEL ============ -->
+<section class="page" id="page-model" data-page="model" hidden>
+  <h1>Mathematical model</h1>
+  <p class="lead">A continuous model lets every physical limit enter the optimiser as an equation and lets the loss be mapped. Below are the equations, the variables and a working steady-state version running in this page.</p>
+  <h2>Run the model</h2>
+  <div class="cols2 wideleft">
+    <div>
+      <div id="wbars" class="figure"></div>
+      <div id="hxsmall" class="smallmult"></div>
+    </div>
+    <div class="panel" id="modelctl"></div>
+  </div>
+  <h2>Check against Jensen &amp; Skogestad (2006)</h2>
+  <div class="cols2">
+    <div><div id="valbars" class="figure"></div></div>
+    <div id="valtext"></div>
+  </div>
+  <h2>Equations</h2>
+  <div class="eqgrid">
+    <div class="eqcard"><h3>Thermodynamics (SRK equation of state)</h3>{{EQ:srk}}<p>Same equation of state family as Jensen &amp; Skogestad. N₂, CH₄, C₂H₆, C₃H₈; constants from CoolProp; checked against the GERG-2008 reference equation (bubble and dew points within about 1 K).</p></div>
+    <div class="eqcard"><h3>Phase equilibrium</h3>{{EQ:vle}}</div>
+    <div class="eqcard"><h3>Enthalpy and entropy</h3>{{EQ:h}}</div>
+    <div class="eqcard"><h3>Multistream heat exchanger e</h3>{{EQ:hx}}<p>Cooling curves are discretised in cells n = 1…N. The pinch constraint must hold in every cell, not only at the ends.</p></div>
+    <div class="eqcard"><h3>Compressor c</h3>{{EQ:comp}}</div>
+    <div class="eqcard"><h3>JT valve and liquid expander</h3>{{EQ:valve}}</div>
+    <div class="eqcard"><h3>Seawater cooler and condenser</h3>{{EQ:sw}}</div>
+    <div class="eqcard"><h3>Splitters, mixers, drums, take-offs</h3>{{EQ:mix}}</div>
+    <div class="eqcard"><h3>Power island and economics</h3>{{EQ:gt}}</div>
+  </div>
+  <h2>Variables</h2>
+  <div id="vars"></div>
+</section>
+
+<!-- ============ OPTIMISE ============ -->
+<section class="page" id="page-optimize" data-page="optimize" hidden>
+  <h1>Formulation, loss maps and the global optimum</h1>
+  <div class="cols2">
+    <div>
+      <h2>Formulation</h2>
+      {{EQ:opt}}
+      <p>All model equations enter as equality constraints h = 0 and every physical limit as an inequality g ≤ 0. The optimiser (IPOPT through CasADi) then respects them at every iterate with exact derivatives. Checking limits on a grid afterwards can accept points the model would reject.</p>
+    </div>
+    <div>
+      <h2>Loss</h2>
+      {{EQ:loss}}
+      <p>The loss is how much more a decision u costs than the best decision for the same disturbance d. It is zero at the optimum and positive everywhere else. Self-optimising control (page 9) picks controlled variables whose constant setpoints keep this loss small when d changes.</p>
+    </div>
+  </div>
+  <h2>Contour maps of the loss</h2>
+  <div class="toolbar" id="optbar"></div>
+  <div class="cols2 wideleft">
+    <div><div id="contour" class="figure"></div><div class="legend" id="contlegend"></div></div>
+    <div class="panel" id="conttext"></div>
+  </div>
+
+  <h2>Local or global optimum</h2>
+  <p>A gradient-based solver (SLSQP, IPOPT) only walks downhill from where it starts, so the starting point decides which optimum it reports. Click anywhere on the map to start a search. The landscape is an illustrative two-variable function, not the plant. Each plant slice above has one optimum; the full 13-variable problem still needs a multi-start check.</p>
+  <div class="toolbar" id="lgbar"></div>
+  <div class="cols2 wideleft">
+    <div><div id="lgplot" class="figure"></div><div class="legend" id="lglegend"></div></div>
+    <div class="panel" id="lginfo" aria-live="polite"></div>
+  </div>
+
+  <h2>Limits inside the optimiser</h2>
+  <p>An optimiser pushes the design until it touches whatever limit it can see. If it sees the approach temperature only at a few points, it stops where those points say “fine”, and the true minimum can already be negative. Data from the model: the subcooling exchanger, whose pinch sits mid-exchanger, with the NG temperature after liquefaction as the decision.</p>
+  <div class="toolbar" id="aubar"></div>
+  <div class="cols2">
+    <div><div id="auprof" class="figure"></div></div>
+    <div><div id="aucost" class="figure"></div></div>
+  </div>
+  <div id="auinfo" class="panel" aria-live="polite"></div>
+</section>
+
+
+<!-- ============ CONTROL ============ -->
+<section class="page" id="page-control" data-page="control" hidden>
+  <h1>Keeping the plant at the optimum</h1>
+  <p class="lead">Optimisation says where the plant should run. Control keeps it there while seawater, feed and available power change. Feedback on the right variables comes first; real-time optimisation is added on top only if feedback alone loses too much.</p>
+
+  <h2>Decision layers</h2>
+  <p>Skogestad splits plant decisions by time scale. Each layer receives setpoints from the one above and returns measurements. Click a layer.</p>
+  <div class="cols2 wideleft">
+    <div id="hier" class="figure"></div>
+    <div class="panel" id="hierinfo" aria-live="polite"></div>
+  </div>
+  <div id="compare"></div>
+
+  <h2>Operating policies on System 25</h2>
+  <p>Decision u: precooling medium pressure P<sub>m</sub>. Disturbance d: seawater temperature (sets the cooler outlets and the feed gas temperature). Each cell is a full model solution; colour is the loss L = J(u,d) − J*(d). The lines are operating policies: what P<sub>m</sub> each one would choose as the sea warms and cools.</p>
+  <div class="toolbar" id="lossbar"></div>
+  <div class="cols2 wideleft">
+    <div><div id="lossmap" class="figure"></div><div class="legend" id="losslegend"></div></div>
+    <div class="panel" id="lossinfo" aria-live="polite"></div>
+  </div>
+  <div class="cols2">
+    <div><div id="losscurve" class="figure"></div></div>
+    <div id="losstext"></div>
+  </div>
+
+  <p class="caption">The full procedure, step by step, is on page 3 (Method).</p>
+</section>
+
+<!-- ============ PLAN ============ -->
+<section class="page" id="page-plan" data-page="plan" hidden>
+  <h1>Plan, B300 to B500</h1>
+  <p class="lead">Process engineering first, then control. Dates follow the Pedoman TA schedule; week 1 dates are assumed.</p>
+  <div class="toolbar" id="ganttbar"></div>
+  <div id="gantt" class="figure wide"></div>
+</section>
+
+<!-- ============ SOURCES ============ -->
+<section class="page" id="page-sources" data-page="sources" hidden>
+  <h1>Sources</h1>
+  <ol class="sources" id="sourcelist"></ol>
+</section>
+</main>
+</div>
+<script>/*{{DATA}}*/</script>
+<script>/*{{JS}}*/</script>
+</body>
+</html>

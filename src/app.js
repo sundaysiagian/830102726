@@ -1,0 +1,590 @@
+/* LNG Control explainer: routing, live model, pages. */
+(function () {
+  'use strict';
+  const Th = window.Thermo, M = window.MFC, C = window.Charts, PID = window.PID, CT = window.CONTENT, DATA = window.APPDATA;
+  const K = 273.15;
+  const $ = (q, el = document) => el.querySelector(q);
+  const h = (tag, attrs = {}, html) => { const e = document.createElement(tag); for (const k in attrs) { if (k === 'class') e.className = attrs[k]; else if (k.startsWith('on')) e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); } if (html !== undefined) e.innerHTML = html; return e; };
+  const f1 = v => (+v).toFixed(1), f2 = v => (+v).toFixed(2), f3 = v => (+v).toFixed(3), f0 = v => Math.round(+v).toLocaleString('en-US');
+  const tC = T => f1(T - K) + ' °C';
+  const pB = P => f2(P / 1e5) + ' bar';
+  const phaseName = s => s.phase === '2P' ? `two-phase, ${f1(s.beta * 100)} % vapour` : s.phase === 'L' ? 'liquid / dense liquid' : 'vapour / dense gas';
+
+  // ---------------- state ----------------
+  const S = {
+    caseKey: 'base',
+    over: {},          // user overrides (Tsw, Tng, toggles, compositions)
+    econ: {},          // user economics overrides
+    r: null, e: null,
+    scale: 127 // MW Hammerfest compressor power (OGJ 2007)
+  };
+  function params() {
+    const base = S.caseKey === 'base' ? M.clone(M.BASE) : {};
+    return Object.assign(base, M.clone(S.over));
+  }
+  function recompute() {
+    try { S.r = M.run(params()); S.e = M.econ(S.r, S.econ); }
+    catch (err) { S.r = null; S.e = null; console.error(err); }
+    status();
+  }
+  function status() {
+    const el = $('#topstatus');
+    if (!S.r) { el.textContent = 'Model failed at this operating point. Reset the inputs on the Model page.'; el.className = 'topstatus bad'; return; }
+    const minDT = Math.min(...S.r.hx.map(x => x.dTmin));
+    el.innerHTML = `<span>${S.caseKey === 'base' ? 'Base case' : 'Jensen &amp; Skogestad published point'}</span><span class="measured">W = ${f3(S.r.Wcomp / 1e6)} MW</span><span class="measured">min ΔT = ${f2(minDT)} K</span><span class="chip ${S.r.ok ? 'ok' : 'bad'}">${S.r.ok ? 'feasible' : 'infeasible'}</span>`;
+    el.className = 'topstatus';
+  }
+  const listeners = [];
+  function onChange(fn) { listeners.push(fn); }
+  let pending = null;
+  function changed() {
+    clearTimeout(pending);
+    pending = setTimeout(() => { recompute(); listeners.forEach(fn => { try { fn(); } catch (e) { console.error(e); } }); }, 60);
+  }
+
+  // ---------------- routing ----------------
+  const pages = ['goal', 'problem', 'method', 'plant', 'equipment', 'phase', 'model', 'optimize', 'control', 'plan', 'sources'];
+  const rendered = {};
+  function route() {
+    const [pg, sub] = (location.hash.slice(1) || 'goal').split('/');
+    const page = pages.includes(pg) ? pg : 'goal';
+    document.querySelectorAll('.page').forEach(p => p.hidden = p.dataset.page !== page);
+    document.querySelectorAll('[data-nav]').forEach(a => { if (a.dataset.nav === page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    if (!rendered[page]) { rendered[page] = true; R[page] && R[page](sub); }
+    else if (page === 'equipment') R.equipment(sub);
+    if (page === 'plant' && sub) highlightEq(sub);
+    $('#sidenav').classList.remove('open'); $('#menubtn').setAttribute('aria-expanded', 'false');
+    window.scrollTo(0, 0);
+  }
+
+  // ---------------- input widgets ----------------
+  function slider(parent, o) {
+    const id = 'in' + Math.random().toString(36).slice(2);
+    const w = h('div', { class: 'field' });
+    w.innerHTML = `<label for="${id}">${o.label}</label><div class="fieldrow"><input type="range" id="${id}" min="${o.min}" max="${o.max}" step="${o.step}" value="${o.value}"><output class="measured" for="${id}"></output></div>${o.note ? `<p class="fieldnote">${o.note}</p>` : ''}`;
+    const inp = $('input', w), out = $('output', w);
+    const show = () => { out.textContent = (o.fmt ? o.fmt(+inp.value) : inp.value) + (o.unit ? ' ' + o.unit : ''); };
+    inp.addEventListener('input', () => { show(); o.on(+inp.value); });
+    show(); parent.appendChild(w);
+    return { set: v => { inp.value = v; show(); }, el: inp };
+  }
+  function toggle(parent, o) {
+    const id = 'tg' + Math.random().toString(36).slice(2);
+    const w = h('div', { class: 'field check' });
+    w.innerHTML = `<input type="checkbox" id="${id}" ${o.value ? 'checked' : ''}><label for="${id}">${o.label}</label>${o.note ? `<p class="fieldnote">${o.note}</p>` : ''}`;
+    $('input', w).addEventListener('change', e => o.on(e.target.checked));
+    parent.appendChild(w); return w;
+  }
+  function number(parent, o) {
+    const id = 'nm' + Math.random().toString(36).slice(2);
+    const w = h('div', { class: 'field num' });
+    w.innerHTML = `<label for="${id}">${o.label}</label><input type="number" id="${id}" value="${o.value}" step="${o.step || 'any'}" ${o.disabled ? 'disabled' : ''}><span class="unit">${o.unit || ''}</span>${o.src ? `<p class="fieldnote">${o.src}</p>` : ''}`;
+    $('input', w).addEventListener('change', e => { const v = parseFloat(e.target.value); if (isFinite(v)) o.on(v); });
+    parent.appendChild(w); return w;
+  }
+  function reading(label, value, unit, cls = '') { return `<div class="reading ${cls}"><span class="rl">${label}</span><span class="rv measured">${value}</span><span class="ru">${unit || ''}</span></div>`; }
+
+  const R = {};
+
+  // ================= GOAL =================
+  R.goal = function () {
+    const box = $('#econinputs');
+    const E = M.ECON;
+    const items = [
+      ['pGas', 'Gas price p_gas', 'USD/MMBtu', 'Project assumption'],
+      ['etaGT', 'Gas turbine efficiency η_GT (LHV)', '–', 'GE LM6000 data: 39–41 % LHV simple cycle, ISO [6]'],
+      ['hhvLhv', 'HHV / LHV of natural gas', '–', '54.0 / 48.7 MJ/kg, Engineering ToolBox [8]'],
+      ['efCO2', 'CO₂ emission factor', 'kg/MMBtu (HHV)', 'US EPA GHG emission factors hub [9]'],
+      ['pCO2eur', 'CO₂ price p_CO₂', 'EUR/t', 'EU ETS Dec-26 EUA, Platts 6 Nov 2026 [10]'],
+      ['usdPerEur', 'Exchange rate', 'USD per EUR', 'mid-November 2026 [11]'],
+      ['etaDrive', 'Motor + drive efficiency', '–', 'Assumption: 1 means drive losses are ignored'],
+      ['mmbtuPerMWh', 'Energy conversion', 'MMBtu per MWh', '1 Btu = 1055.056 J']
+    ];
+    for (const [k, label, unit, src] of items) number(box, { label, unit, value: S.econ[k] ?? E[k], src, on: v => { S.econ[k] = v; changed(); } });
+    number(box, { label: 'Mainland grid power P_grid', unit: 'MW', value: 0, src: 'Base case: no mainland supply', disabled: true, on: () => {} });
+    const draw = () => {
+      if (!S.e) return;
+      const e = S.e;
+      chain($('#convchain'), e);
+      $('#econmodel').innerHTML = reading('Compressor shaft power', f3(e.Wshaft), 'MW') + reading('Fuel gas', f1(e.mmbtuH), 'MMBtu/h') + reading('Fuel cost', f0(e.costFuel), 'USD/h') + reading('CO₂', f2(e.co2), 't/h') + reading('CO₂ cost', f0(e.costCO2), 'USD/h') + reading('LNG value', f0(e.revenue), 'USD/h') + reading('J (negative = net value created)', f0(e.J), 'USD/h', 'lead');
+      const k = S.scale / e.Wshaft;
+      const yearH = 8000;
+      $('#econplant').innerHTML = reading('Compressor power', f0(S.scale), 'MW') + reading('Fuel gas', f0(e.mmbtuH * k), 'MMBtu/h') + reading('Fuel cost', f0(e.costFuel * k), 'USD/h') + reading('CO₂', f1(e.co2 * k), 't/h') + reading('CO₂ cost', f0(e.costCO2 * k), 'USD/h') + reading('Fuel + CO₂ per year (8000 h)', f0((e.costFuel + e.costCO2) * k * yearH / 1e6), 'million USD');
+      $('#econcheck').textContent = `Cross-check: compressors alone emit about ${f0(e.co2 * k * yearH / 1000)} kt CO₂ per year at ${f0(yearH)} h. Equinor expects electrification to cut about 850 kt per year for the whole plant, which also includes other power users and process heat, so the compressors are roughly ${f0(e.co2 * k * yearH / 1000 / 850 * 100)} % of it.`;
+    };
+    onChange(draw); draw();
+  };
+  function chain(el, e) {
+    const steps = [
+      ['Shaft power', f3(e.Wshaft) + ' MW', '÷ η_drive'],
+      ['Electric power', f3(e.Wel) + ' MW', '÷ η_GT'],
+      ['Fuel, LHV', f2(e.QfuelLHV) + ' MW', '× HHV/LHV'],
+      ['Fuel, HHV', f2(e.QfuelHHV) + ' MW', '× 3.412'],
+      ['Fuel', f1(e.mmbtuH) + ' MMBtu/h', '× $9'],
+      ['Fuel cost', '$' + f0(e.costFuel) + ' /h', '']
+    ];
+    let html = '<ol class="chain">';
+    steps.forEach(([a, b, op], i) => { html += `<li><span class="cl">${a}</span><span class="cv measured">${b}</span>${op ? `<span class="op">${op}</span>` : ''}</li>`; });
+    html += `</ol><ol class="chain sub"><li><span class="cl">Fuel</span><span class="cv measured">${f1(e.mmbtuH)} MMBtu/h</span><span class="op">× ${f2(e.e.efCO2)} kg/MMBtu</span></li><li><span class="cl">CO₂</span><span class="cv measured">${f2(e.co2)} t/h</span><span class="op">× €${f2(e.e.pCO2eur)} × ${f2(e.e.usdPerEur)}</span></li><li><span class="cl">CO₂ cost</span><span class="cv measured">$${f0(e.costCO2)} /h</span></li></ol>`;
+    el.innerHTML = html;
+  }
+
+  // ================= PROBLEM =================
+  R.problem = function () {
+    bfd($('#bfd'));
+    const el = $('#swcurve'); el.innerHTML = '<p class="loading">Computing 9 operating points…</p>';
+    setTimeout(() => {
+      const pts = [], php = [];
+      for (let t = 2; t <= 18; t += 2) {
+        const r = M.run(Object.assign(M.clone(M.BASE), { condensePR: true, Tsw: t }));
+        pts.push([t, r.Wcomp / 1e6]); php.push([t, r.PhPR]);
+      }
+      C.lines(el, { xlim: [2, 18], ylim: [Math.min(...pts.map(p => p[1])) * 0.98, Math.max(...pts.map(p => p[1])) * 1.02], xlab: 'Seawater cooler outlet temperature (°C)', ylab: 'Total compressor power (MW)', series: [{ pts, cls: 's-accent' }, { pts: pts.map((p, i) => [p[0], p[1], i % 2 === 0 ? f1(php[i][1]) + ' bar' : '']), type: 'points', cls: 's-accent', labels: true }], height: 300 });
+    }, 50);
+    const rows = DATA.diffs.map(d => `<li><b>${d[0]}</b><span>${d[1]}</span><span class="chip ${d[3]}">${d[2]}</span></li>`).join('');
+    $('#difftable').innerHTML = `<ol class="diffs">${rows}</ol>`;
+  };
+  function bfd(el) {
+    const W = 1080, H = 430, bw = 222, bh = 56, gx = 44, gy = 44, x0 = 30, y0 = 16;
+    const svg = C.s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'bfd', role: 'img', 'aria-label': 'Block flow diagram of Hammerfest LNG' });
+    const defs = C.s('defs', {}, svg); const mk = C.s('marker', { id: 'bfdarr', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, defs); C.s('path', { d: 'M0,0L10,5L0,10z', class: 'arrowhead' }, mk);
+    const pos = (c, r) => [x0 + c * (bw + gx), y0 + r * (bh + gy)];
+    const path = (pts, cls) => C.s('path', { d: 'M' + pts.map(p => p.join(',')).join('L'), class: 'bfdln ' + (cls || ''), fill: 'none', 'marker-end': 'url(#bfdarr)' }, svg);
+    const rows = [
+      [['Inlet, slug catcher', 'out'], ['CO₂ removal', 'out'], ['Dehydration', 'out'], ['Mercury removal', 'out']],
+      [['Precooling to −50 °C', 'pr'], ['Scrub column (HHC)', 'out'], ['Liquefaction to −80 °C', 'lr'], ['Subcooling to −155 °C', 'sr']],
+      [['LNG expander', 'lng'], ['N₂ removal column', 'lng'], ['LNG storage, export', 'out'], ['End-flash gas to fuel', 'fuel']],
+      [['Fractionation, make-up', 'out'], ['Seawater heat sink', 'sw'], ['Compressor motors 127 MW', 'gt'], ['5 gas-turbine generators', 'gt']]
+    ];
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) { if (r === 2 && c === 2) continue; const [x, y] = pos(c, r); path([[x + bw, y + bh / 2], [x + bw + gx - 2, y + bh / 2]]); }
+    for (let r = 0; r < 2; r++) { const [x, y] = pos(3, r); const [x1] = pos(0, r + 1); path([[x + bw / 2, y + bh], [x + bw / 2, y + bh + gy / 2], [x1 + bw / 2, y + bh + gy / 2], [x1 + bw / 2, y + bh + gy - 2]]); }
+    { const [x, y] = pos(1, 2); const [x3] = pos(3, 2); path([[x + bw / 2, y], [x + bw / 2, y - 8], [x3 + bw / 2, y - 8], [x3 + bw / 2, y - 2]], 'fuel'); }
+    { const [x, y] = pos(3, 2); path([[x + bw / 2, y + bh], [x + bw / 2, y + bh + gy - 2]], 'fuel'); }
+    { const [x, y] = pos(3, 3); path([[x, y + bh / 2], [x - gx + 2, y + bh / 2]], 'gt'); }
+    rows.forEach((row, r) => row.forEach(([t, cls], c) => { const [x, y] = pos(c, r); C.s('rect', { x, y, width: bw, height: bh, rx: 6, class: 'bfdbox ' + cls }, svg); C.s('text', { x: x + 12, y: y + bh / 2 + 5, class: 'bfdtx' }, svg).textContent = t; }));
+    C.s('text', { x: x0, y: H - 8, class: 'bfdnote' }, svg).textContent = 'Coloured blocks: System 25 and its utilities. Dashed grey: outside our scope. 4.3 Mt LNG per year; 234 kWh per tonne of LNG.';
+    el.innerHTML = ''; el.appendChild(svg);
+  }
+
+  // ================= PLANT (P&ID) =================
+  let pidSvg = null;
+  R.plant = function (sub) {
+    const bar = $('#pidbar');
+    const layers = [['pr', 'Precooling (blue)'], ['lr', 'Liquefaction (purple)'], ['sr', 'Subcooling (red)'], ['gas', 'Feed gas and LNG'], ['hhc', 'Heavy hydrocarbons (out of scope)'], ['to', 'Ratio take-offs']];
+    layers.forEach(([k, lab]) => toggle(bar, { label: lab, value: true, on: v => pidSvg && pidSvg.classList.toggle('hide-' + k, !v) }));
+    toggle(bar, { label: 'Animate flow', value: false, on: v => pidSvg && pidSvg.classList.toggle('anim', v) });
+    drawPID($('#pid'));
+    const zb = h('div', { class: 'zoombar' });
+    const zoom = f => { const vb = pidView; const cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2; vb.w = Math.min(PID.W, Math.max(300, vb.w * f)); vb.h = vb.w * PID.H / PID.W; vb.x = cx - vb.w / 2; vb.y = cy - vb.h / 2; applyView(); };
+    [['Zoom in', () => zoom(0.75)], ['Zoom out', () => zoom(1 / 0.75)], ['Fit sheet', () => { Object.assign(pidView, { x: 0, y: 0, w: PID.W, h: PID.H }); applyView(); }]].forEach(([t, fn]) => { const b = h('button', { class: 'btn', type: 'button' }, t); b.addEventListener('click', fn); zb.appendChild(b); });
+    zb.appendChild(h('span', { class: 'fieldnote' }, 'Drag the drawing to pan.'));
+    bar.appendChild(zb);
+    $('#pidlegend').innerHTML = [['feed', 'Light feed gas (yellow)'], ['lng', 'NG after liquefaction, LNG (gold)'], ['pr', 'Precooling refrigerant'], ['lr', 'Liquefaction refrigerant'], ['sr', 'Subcooling refrigerant'], ['hhc', 'Heavy hydrocarbons'], ['fuel', 'End-flash / fuel gas'], ['sw', 'Seawater']].map(([c, l]) => `<span><i class="key s-${c}"></i>${l}</span>`).join('');
+    pidInfo(null);
+    onChange(() => pidInfo(currentInfo));
+    if (sub) highlightEq(sub);
+  };
+  let currentInfo = null;
+  const pidView = { x: 0, y: 0, w: 0, h: 0 };
+  function applyView() { if (pidSvg) pidSvg.setAttribute('viewBox', `${pidView.x} ${pidView.y} ${pidView.w} ${pidView.h}`); }
+  function drawPID(el) {
+    Object.assign(pidView, { x: 0, y: 0, w: PID.W, h: PID.H });
+    const svg = C.s('svg', { viewBox: `0 0 ${PID.W} ${PID.H}`, class: 'pidsvg', role: 'img', 'aria-label': 'System 25 flowsheet' });
+    const defs = C.s('defs', {}, svg);
+    ['feed', 'lng', 'pr', 'lr', 'sr', 'hhc', 'fuel'].forEach(c => { const mk = C.s('marker', { id: 'ar-' + c, viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 5, markerHeight: 5, orient: 'auto' }, defs); C.s('path', { d: 'M0,0L10,5L0,10z', class: 'mk s-' + c }, mk); });
+    // shaded precooling area and boundary frames like the original
+    C.s('rect', { x: 200, y: 480, width: 575, height: 300, class: 'zone' }, svg);
+    C.s('rect', { x: 540, y: 790, width: 1250, height: 330, class: 'zone' }, svg);
+    C.s('rect', { x: 20, y: 40, width: 1780, height: 1290, class: 'sheet' }, svg);
+    const lay = { feed: 'gas', lng: 'gas', fuel: 'gas', pr: 'pr', lr: 'lr', sr: 'sr', hhc: 'hhc' };
+    for (const l of PID.L) {
+      if (l.hidden) continue;
+      const d = 'M' + l.pts.map(p => p.join(',')).join('L');
+      const g = C.s('g', { class: 'ln-g layer-' + lay[l.cls] }, svg);
+      C.s('path', { d, class: 'pl s-' + l.cls + (l.thin ? ' thin' : ''), 'marker-end': l.arrow ? `url(#ar-${l.cls})` : null }, g);
+      const hit = C.s('path', { d, class: 'hit', tabindex: 0 }, g);
+      const info = { kind: 'line', l };
+      hit.addEventListener('mouseenter', () => pidInfo(info)); hit.addEventListener('focus', () => pidInfo(info));
+      hit.addEventListener('click', () => pidInfo(info, true));
+    }
+    for (const e of PID.E) {
+      const layer = { comp: 0 }[e.type];
+      const cls = e.id.startsWith('pr') || e.id.startsWith('td') || e.id.startsWith('lv') || e.id.startsWith('pc') ? 'pr' : e.id.startsWith('lr') || e.id === 'lchx' ? 'lr' : e.id.startsWith('sr') || e.id === 'schx' ? 'sr' : e.type === 'hhc' || ['reflux', 'refluxpump', 'reboiler', 'botpump'].includes(e.id) ? 'hhc' : e.type === 'takeoff' ? 'to' : 'gas';
+      const g = C.s('g', { class: `eq eq-${e.type} layer-${cls}`, tabindex: 0, role: 'button', 'aria-label': e.name, 'data-id': e.id }, svg);
+      drawEq(g, e);
+      const info = { kind: 'eq', e };
+      g.addEventListener('mouseenter', () => pidInfo(info)); g.addEventListener('focus', () => pidInfo(info));
+      g.addEventListener('click', () => { pidInfo(info, true); });
+      g.addEventListener('keydown', ev => { if (ev.key === 'Enter') location.hash = 'equipment/' + e.eq; });
+      g.addEventListener('dblclick', () => { location.hash = 'equipment/' + e.eq; });
+    }
+    for (const t of PID.T) { const tx = C.s('text', { x: t.x, y: t.y, class: 'pidtx' + (t.small ? ' small' : '') }, svg); tx.textContent = t.s; }
+    // title block
+    C.s('rect', { x: 1430, y: 1230, width: 360, height: 90, class: 'tblock' }, svg);
+    const tb = C.s('text', { x: 1445, y: 1265, class: 'pidtx' }, svg); tb.textContent = 'Snøhvit, System 25 (LNG)';
+    const tb2 = C.s('text', { x: 1445, y: 1298, class: 'pidtx small' }, svg); tb2.textContent = 'Statoil, SAT a.s, rev 0, rebuilt';
+    el.innerHTML = ''; el.appendChild(svg); pidSvg = svg;
+    let drag = null;
+    svg.addEventListener('pointerdown', ev => { if (ev.button !== 0) return; drag = { x: ev.clientX, y: ev.clientY, vx: pidView.x, vy: pidView.y, moved: false }; });
+    window.addEventListener('pointermove', ev => { if (!drag) return; const k = pidView.w / svg.getBoundingClientRect().width; const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true; pidView.x = drag.vx - dx * k; pidView.y = drag.vy - dy * k; if (drag.moved) applyView(); });
+    window.addEventListener('pointerup', () => { drag = null; });
+  }
+  function drawEq(g, e) {
+    const S_ = C.s;
+    const lab = (x, y, t, a = 'middle') => { const tx = S_('text', { x, y, class: 'eqlab', 'text-anchor': a }, g); tx.textContent = t; };
+    switch (e.type) {
+      case 'cooler': case 'cooler2':
+        S_('circle', { cx: e.x, cy: e.y, r: 18, class: 'eqbody' }, g);
+        S_('path', { d: `M${e.x - 11},${e.y}l5,-8l6,16l6,-16l5,8`, class: 'eqline sw' }, g);
+        if (e.type === 'cooler') S_('path', { d: `M${e.x - 34},${e.y + 1}L${e.x + 34},${e.y + 1}`, class: 'pl s-sw thin', 'marker-end': 'url(#ar-pr)' }, g);
+        break;
+      case 'pfhe': S_('rect', { x: e.x, y: e.y, width: e.w, height: e.h, class: 'eqbody hxbox' }, g); lab(e.x + e.w / 2, e.y + e.h / 2 + 7, e.id === 'pc-ng' ? 'NG' : 'LR + SR'); break;
+      case 'swhe': {
+        S_('rect', { x: e.x, y: e.y, width: e.w, height: e.h, class: 'eqbody hxbox' }, g);
+        const n = e.coils.length; e.coils.forEach((c, i) => { const cx = e.x + 15 + i * ((e.w - 30) / Math.max(1, n - 1)); let d = `M${cx},${e.y + e.h - 4}`; for (let k = 0; k < 6; k++) d += `l${k % 2 ? -7 : 7},-${(e.h - 8) / 6}`; S_('path', { d, class: 'pl thin s-' + c }, g); });
+        lab(e.x + e.w / 2, e.y + e.h + 16, e.id === 'lchx' ? 'Liquefaction SWHE' : 'Subcooling SWHE'); break;
+      }
+      case 'drumV': { const hh = e.h || 56; S_('rect', { x: e.x - 12, y: e.y - hh / 2, width: 24, height: hh, rx: 10, class: 'eqbody' }, g); break; }
+      case 'drumH': S_('rect', { x: e.x - 40, y: e.y - 14, width: 80, height: 28, rx: 13, class: 'eqbody' }, g); break;
+      case 'auxhx': S_('rect', { x: e.x - 36, y: e.y - 14, width: 22, height: 28, class: 'eqbody' }, g); S_('rect', { x: e.x - 12, y: e.y - 30, width: 22, height: 60, rx: 9, class: 'eqbody' }, g); break;
+      case 'comp': S_('path', { d: `M${e.x - 16},${e.y - 18}L${e.x + 16},${e.y - 8}L${e.x + 16},${e.y + 8}L${e.x - 16},${e.y + 18}z`, class: 'eqbody' }, g); g.appendChild(S_('title')).textContent = e.name; { const t = S_('text', { x: e.x, y: e.below ? e.y + 44 : e.y - 26, class: 'eqlab pw', 'text-anchor': 'middle', 'data-pw': e.pw }, g); t.textContent = ''; } break;
+      case 'motor': S_('circle', { cx: e.x, cy: e.y, r: 13, class: 'eqbody' }, g); lab(e.x, e.y + 5, 'M'); break;
+      case 'valve': { const v = e.v; const d = v ? `M${e.x - 8},${e.y - 10}L${e.x + 8},${e.y - 10}L${e.x - 8},${e.y + 10}L${e.x + 8},${e.y + 10}z` : `M${e.x - 10},${e.y - 8}L${e.x - 10},${e.y + 8}L${e.x + 10},${e.y - 8}L${e.x + 10},${e.y + 8}z`; S_('path', { d, class: 'eqbody' }, g); break; }
+      case 'turb': S_('path', { d: `M${e.x - 18},${e.y - 30}L${e.x + 6},${e.y - 12}L${e.x + 6},${e.y + 12}L${e.x - 18},${e.y + 34}z`, class: 'eqbody' }, g); S_('line', { x1: e.x + 6, y1: e.y, x2: e.x + 36, y2: e.y, class: 'eqline' }, g); S_('circle', { cx: e.x + 54, cy: e.y, r: 18, class: 'eqbody' }, g); lab(e.x + 54, e.y + 5, 'G'); break;
+      case 'column': S_('rect', { x: e.x - 18, y: e.y - 100, width: 36, height: 200, rx: 14, class: 'eqbody' }, g); S_('path', { d: `M${e.x - 18},${e.y - 70}L${e.x + 18},${e.y - 30}M${e.x + 18},${e.y - 70}L${e.x - 18},${e.y - 30}`, class: 'eqline' }, g); lab(e.x + 30, e.y + 70, 'NRU, 1.3 bar', 'start'); break;
+      case 'hhc': S_('rect', { x: e.x - 15, y: e.y - 95, width: 30, height: 190, rx: 12, class: 'eqbody' }, g); for (let k = 0; k < 7; k++) S_('line', { x1: e.x - 15, x2: e.x + 15, y1: e.y - 70 + k * 22, y2: e.y - 70 + k * 22, class: 'eqline' }, g); lab(e.x - 22, e.y + 110, 'Scrub column', 'start'); break;
+      case 'pump': S_('circle', { cx: e.x, cy: e.y, r: 12, class: 'eqbody' }, g); break;
+      case 'exch': case 'exch2': S_('rect', { x: e.x - 30, y: e.y - 17, width: 60, height: 34, class: 'eqbody' }, g); break;
+      case 'takeoff': S_('circle', { cx: e.x, cy: e.y, r: 16, class: 'eqbody takeoff' }, g); lab(e.x, e.y + 7, 'FF'); break;
+      case 'gtgbox': S_('rect', { x: e.x - 70, y: e.y - 40, width: 200, height: 80, rx: 8, class: 'eqbody gtg' }, g); lab(e.x + 30, e.y - 8, 'Power island'); lab(e.x + 30, e.y + 14, '5 × GTG, fuel = own gas'); break;
+    }
+  }
+  function stateOf(key) { return S.r && key ? S.r.pts[key] : null; }
+  function pidInfo(info, sticky) {
+    const el = $('#pidinfo'); if (!el) return;
+    if (sticky) currentInfo = info;
+    if (!info) { el.innerHTML = '<p class="muted">Hover a line or a unit. Click to keep it here; double-click a unit to open its page.</p>'; updatePw(); return; }
+    if (info.kind === 'line') {
+      const st = stateOf(info.l.st);
+      el.innerHTML = `<h3>${info.l.name}</h3>` + (st ? reading('Temperature', f1(st.T - K), '°C') + reading('Pressure', f2(st.P / 1e5), 'bar') + `<p class="phase">${phaseName(st)}</p><p class="caption">Model state <code>${info.l.st}</code>, base case.</p>` : '<p class="muted">No model state for this line (outside the model boundary or a local loop).</p>');
+    } else {
+      const e = info.e, c = CT.EQ[e.eq];
+      let extra = '';
+      if (e.pw && S.r) { const cp = S.r.comp[e.pw]; extra = reading('Shaft power', f3(cp.W / 1e6), 'MW') + reading('Suction', `${f1(cp.T1 - K)} °C, ${f2(cp.P1)}`, 'bar') + reading('Discharge', `${f1(cp.T2 - K)} °C, ${f2(cp.P2)}`, 'bar'); }
+      if ((e.id === 'lchx' || e.id === 'schx' || e.id.startsWith('pc-')) && S.r) {
+        const ids = e.id === 'lchx' ? ['LCHX'] : e.id === 'schx' ? ['SCHX'] : ['PCHX1', 'PCHX2'];
+        extra = ids.map(id => { const x = S.r.hx.find(q => q.id === id); return reading(id + ' duty', f2(x.Qhot / 1e6), 'MW') + reading(id + ' min ΔT', f2(x.dTmin), 'K', x.dTmin > 0 ? '' : 'bad'); }).join('');
+      }
+      el.innerHTML = `<h3>${e.name}</h3><p>${c ? c.what.split('. ')[0] + '.' : ''}</p>${extra}<p><a href="#equipment/${e.eq}">Open the ${c ? c.title.toLowerCase() : 'equipment'} page</a></p>`;
+    }
+    updatePw();
+  }
+  function updatePw() { if (!pidSvg || !S.r) return; pidSvg.querySelectorAll('[data-pw]').forEach(t => { const c = S.r.comp[t.dataset.pw]; t.textContent = c ? f2(c.W / 1e6) + ' MW' : ''; }); }
+  function highlightEq(eqKey) {
+    if (!pidSvg) return;
+    pidSvg.querySelectorAll('.eq').forEach(g => g.classList.remove('hl'));
+    PID.E.filter(e => e.eq === eqKey || e.id === eqKey).forEach(e => { const g = pidSvg.querySelector(`[data-id="${e.id}"]`); if (g) g.classList.add('hl'); });
+  }
+
+  // ================= EQUIPMENT =================
+  R.equipment = function (sub) {
+    const key = CT.EQ[sub] ? sub : CT.ORDER[0];
+    const menu = $('#eqmenu');
+    menu.innerHTML = CT.ORDER.map(k => `<a href="#equipment/${k}" ${k === key ? 'aria-current="page"' : ''}>${CT.EQ[k].title}</a>`).join('');
+    const c = CT.EQ[key];
+    const body = $('#eqbody');
+    body.innerHTML = `<h2>${c.title}</h2><p class="count">${c.count}</p><p class="lead">${c.what}</p>
+      <h3>How it works</h3><ul class="tight">${c.physics.map(x => `<li>${x}</li>`).join('')}</ul>
+      <div class="cols2"><div><h3>Inputs</h3><ul class="tight">${c.inputs.map(x => `<li>${x}</li>`).join('')}</ul></div><div><h3>Outputs</h3><ul class="tight">${c.outputs.map(x => `<li>${x}</li>`).join('')}</ul></div></div>
+      <h3>Constraints, and why they exist</h3><ol class="cons">${c.constraints.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol>
+      <h3>Phase behaviour</h3><p>${c.phase}</p>
+      <p><a href="#plant/${key}">Show these units on the P&amp;ID</a></p>
+      <div id="eqcalc"></div>`;
+    if (c.calc) calcWidget($('#eqcalc'), c.calc);
+  };
+
+  function calcWidget(el, kind) {
+    el.innerHTML = '<h3>Live calculation</h3>';
+    const wrap = h('div', { class: 'cols2 wideleft' }); el.appendChild(wrap);
+    const fig = h('div', { class: 'figure' }), ctl = h('div', { class: 'panel' });
+    wrap.append(fig, ctl);
+    if (kind === 'compressor') {
+      let which = 'lr', sup = 10, eta = 0.9;
+      const sel = h('div', { class: 'field' }); sel.innerHTML = '<label for="csel">Compressor</label><select id="csel"><option value="pr1">PR, LP casing</option><option value="pr2">PR, HP casing</option><option value="lr" selected>LR</option><option value="sr1">SR, stage 1</option><option value="sr2">SR, stage 2</option></select>';
+      ctl.appendChild(sel);
+      slider(ctl, { label: 'Suction superheat', min: 0, max: 30, step: 1, value: 10, unit: 'K', on: v => { sup = v; run(); } });
+      slider(ctl, { label: 'Isentropic efficiency', min: 0.6, max: 0.95, step: 0.01, value: 0.9, fmt: v => v.toFixed(2), on: v => { eta = v; run(); } });
+      const out = h('div', { class: 'readings' }); ctl.appendChild(out);
+      $('#csel', sel).addEventListener('change', e => { which = e.target.value; run(); });
+      function run() {
+        if (!S.r) return;
+        const cp = S.r.comp[which];
+        const key = which.startsWith('pr') ? 'pr' : which.startsWith('lr') ? 'lr' : 'sr';
+        const z = S.r.z[key];
+        const P1 = cp.P1 * 1e5, P2 = cp.P2 * 1e5;
+        const Td = Th.satT(z, P1, 'dew');
+        const T1 = which === 'pr2' || which === 'sr2' ? cp.T1 : (isFinite(Td) ? Td + sup : cp.T1);
+        const rr = Th.compress(z, T1, P1, P2, eta);
+        const W = cp.flow * rr.w / 1e6;
+        out.innerHTML = reading('Flow', f0(cp.flow), 'mol/s') + reading('Pressure ratio', f2(P2 / P1), '') + reading('Dew point at suction', isFinite(Td) ? f1(Td - K) : '–', '°C') + reading('Suction temperature', f1(T1 - K), '°C') + reading('Discharge temperature', f1(rr.out.T - K), '°C') + reading('Shaft power', f3(W), 'MW', 'lead') + (sup < 10 && !(which === 'pr2' || which === 'sr2') ? '<p class="warn">Superheat below 10 K: violates the suction constraint.</p>' : '');
+        // W vs superheat curve
+        const pts = []; for (let s = 0; s <= 30; s += 3) { const r2 = Th.compress(z, (isFinite(Td) ? Td : cp.T1) + s, P1, P2, eta); pts.push([s, cp.flow * r2.w / 1e6]); }
+        C.lines(fig, { xlim: [0, 30], ylim: [Math.min(...pts.map(p => p[1])) * 0.98, Math.max(...pts.map(p => p[1])) * 1.02], xlab: 'Suction superheat (K)', ylab: 'Shaft power (MW)', series: [{ pts, cls: 's-accent' }, { pts: [[sup, W]], type: 'points', cls: 's-accent' }], annotations: [{ type: 'vline', x: 10, cls: 'limit', text: 'limit 10 K', ty: pts[0][1] }], height: 280 });
+      }
+      run(); onChange(run);
+    } else if (kind === 'seawater') {
+      ctl.innerHTML = '<p>Bubble pressure of the precooling refrigerant at the cooler outlet temperature. Below this pressure the PR would leave the condenser partly vapour.</p>';
+      const out = h('div', { class: 'readings' }); ctl.appendChild(out);
+      let t = 11;
+      slider(ctl, { label: 'Cooler outlet temperature', min: 0, max: 25, step: 0.5, value: 11, unit: '°C', on: v => { t = v; run(); } });
+      function run() {
+        const z = S.r ? S.r.z.pr : M.NOMINAL.pr.z;
+        const pts = []; for (let T = 0; T <= 25; T += 2.5) pts.push([T, M.bubbleP(z, T + K) / 1e5]);
+        const pb = M.bubbleP(z, t + K) / 1e5;
+        C.lines(fig, { xlim: [0, 25], ylim: [0, Math.max(...pts.map(p => p[1])) * 1.1], xlab: 'Cooler outlet temperature (°C)', ylab: 'Minimum PR condensing pressure (bar)', series: [{ pts, cls: 's-pr' }, { pts: [[t, pb]], type: 'points', cls: 's-accent' }], height: 280 });
+        out.innerHTML = reading('Minimum condensing pressure', f2(pb), 'bar') + reading('Compressor discharge (+ 0.5 bar cooler drop)', f2(pb + 0.5), 'bar');
+      }
+      run(); onChange(run);
+    } else if (kind.startsWith('hx:')) {
+      const ids = kind.slice(3).split('|');
+      let cur = ids[0];
+      if (ids.length > 1) { const sel = h('div', { class: 'field' }); sel.innerHTML = `<label for="hxsel">Exchanger</label><select id="hxsel">${ids.map(i => `<option>${i}</option>`).join('')}</select>`; ctl.appendChild(sel); $('#hxsel', sel).addEventListener('change', e => { cur = e.target.value; run(); }); }
+      const out = h('div', { class: 'readings' }); ctl.appendChild(out);
+      ctl.appendChild(h('p', { class: 'caption' }, 'Composite curves: all hot streams together (cooling) and the boiling refrigerant (heating) against the heat transferred. The vertical gap is the local temperature difference; its minimum is the pinch.'));
+      function run() { if (!S.r) return; const x = S.r.hx.find(q => q.id === cur); compositePlot(fig, x, 300); out.innerHTML = reading('Duty', f3(x.Qhot / 1e6), 'MW') + reading('Minimum ΔT (pinch)', f2(x.dTmin), 'K', x.dTmin > 0 ? '' : 'bad') + reading('Refrigerant after valve', `${f1(x.Tvalve - K)} °C, ${f1(x.vfValve * 100)} % vapour`, '') + reading('Refrigerant outlet (dew + superheat)', f1(x.Tout - K), '°C'); }
+      run(); onChange(run);
+    } else if (kind === 'valve') {
+      let key = 'lr', Pout = 2.2;
+      const sel = h('div', { class: 'field' }); sel.innerHTML = '<label for="vsel">Refrigerant</label><select id="vsel"><option value="pr">PR (from −51.5 °C)</option><option value="lr" selected>LR (from LCHX outlet)</option><option value="sr">SR (from −155 °C)</option></select>'; ctl.appendChild(sel);
+      const sl = slider(ctl, { label: 'Pressure after the valve', min: 1.2, max: 10, step: 0.1, value: 2.2, unit: 'bar', on: v => { Pout = v; run(); } });
+      const out = h('div', { class: 'readings' }); ctl.appendChild(out);
+      $('#vsel', sel).addEventListener('change', e => { key = e.target.value; run(); });
+      function run() {
+        if (!S.r) return;
+        const z = S.r.z[key];
+        const inp = key === 'pr' ? S.r.pts.prSub2 : key === 'lr' ? S.r.pts.lr3 : S.r.pts.sr4;
+        const v = Th.valve(z, inp.T, inp.P, Pout * 1e5);
+        out.innerHTML = reading('Inlet', `${f1(inp.T - K)} °C, ${f2(inp.P / 1e5)} bar`, '') + reading('Outlet temperature', f1(v.out.T - K), '°C') + reading('Vapour fraction after valve', f1(v.out.beta * 100), '%');
+        envPlot(fig, z, [[inp.T - K, inp.P / 1e5, 'valve inlet'], [v.out.T - K, Pout, 'after valve']], 300, true);
+      }
+      run(); onChange(run);
+    } else if (kind === 'expander') {
+      let eta = 0.8, P2 = 1.3;
+      slider(ctl, { label: 'Expander efficiency', min: 0.5, max: 0.9, step: 0.01, value: 0.8, fmt: v => v.toFixed(2), note: 'Assumption, no plant data yet.', on: v => { eta = v; run(); } });
+      slider(ctl, { label: 'Outlet pressure', min: 1.1, max: 5, step: 0.1, value: 1.3, unit: 'bar', note: '1.3 bar read from the NRU column on the P&ID.', on: v => { P2 = v; run(); } });
+      const out = h('div', { class: 'readings' }); ctl.appendChild(out);
+      function run() {
+        if (!S.r) return;
+        const z = S.r.p.ng.z, st = S.r.pts.ng4;
+        const v = Th.valve(z, st.T, st.P, P2 * 1e5), x = Th.expand(z, st.T, st.P, P2 * 1e5, eta);
+        const F = S.r.p.ng.F;
+        out.innerHTML = reading('Valve: end-flash vapour', f2(v.out.beta * 100), '%') + reading('Expander: end-flash vapour', f2(x.out.beta * 100), '%') + reading('Extra LNG with expander', f1((v.out.beta - x.out.beta) * F), 'mol/s') + reading('Power recovered', f0(F * x.w / 1e3), 'kW') + reading('Outlet temperature (expander)', f1(x.out.T - K), '°C');
+        C.bars(fig, { groups: ['End-flash vapour (%)', 'Outlet temperature below −150 °C (K)'], series: [{ label: 'JT valve', cls: 's-muted', vals: [v.out.beta * 100, -(v.out.T - K) - 150] }, { label: 'Liquid expander', cls: 's-accent', vals: [x.out.beta * 100, -(x.out.T - K) - 150] }], valueLabels: true, ylab: 'value', height: 260 });
+      }
+      run(); onChange(run);
+    } else if (kind === 'takeoff') {
+      let loop = 'lr', r = 0;
+      const sel = h('div', { class: 'field' }); sel.innerHTML = '<label for="tsel">Refrigerant loop</label><select id="tsel"><option value="pr">PR (make-up from light gas)</option><option value="lr" selected>LR (from NG2)</option><option value="sr">SR (from NG3)</option></select>'; ctl.appendChild(sel);
+      const sl = slider(ctl, { label: 'Make-up fraction r', min: 0, max: 0.3, step: 0.01, value: 0, fmt: v => v.toFixed(2), on: v => { r = v; run(); } });
+      const out = h('div', { class: 'readings' }); ctl.appendChild(out);
+      $('#tsel', sel).addEventListener('change', e => { loop = e.target.value; run(); });
+      function run() {
+        if (!S.r) return;
+        const base = params();
+        const z0 = (base[loop] || M.NOMINAL[loop]).z;
+        const zg = S.r.p.ng.z;
+        const z1 = Th.norm(z0.map((v, i) => (1 - r) * v + r * zg[i]));
+        const mk = { pr: 0, lr: 0, sr: 0 }; mk[loop] = r;
+        const rr = M.run(Object.assign(base, { makeup: mk }));
+        out.innerHTML = `<p class="fieldnote">Composition N₂ / C₁ / C₂ / C₃</p><p class="measured">${z1.map(v => f3(v)).join(' / ')}</p>` + reading('Total compressor power', f3(rr.Wcomp / 1e6), 'MW') + rr.hx.map(x => reading(x.id + ' min ΔT', f2(x.dTmin), 'K', x.dTmin > 0 ? '' : 'bad')).join('');
+        envCompare(fig, z0, z1, 300);
+      }
+      run(); onChange(run);
+    } else if (kind === 'econ') {
+      ctl.innerHTML = '<p>The full calculator with sources is on the Goal page.</p><p><a href="#goal">Open the objective function</a></p>';
+      const run = () => { if (S.e) chain(fig, S.e); }; run(); onChange(run);
+    }
+  }
+
+  function compositePlot(el, x, height) {
+    const hot = x.hot.map(([T, Q]) => [Q / 1e6, T - K]), cold = x.cold.map(([T, Q]) => [Q / 1e6, T - K]);
+    const all = hot.concat(cold);
+    const Qp = x.Qpinch / 1e6;
+    const interp = (c, Q) => { for (let i = 1; i < c.length; i++) if (Q <= c[i][0] + 1e-12) { const [q0, t0] = c[i - 1], [q1, t1] = c[i]; return t0 + (t1 - t0) * (Q - q0) / Math.max(1e-12, q1 - q0); } return c[c.length - 1][1]; };
+    C.lines(el, { xlim: [0, Math.max(...all.map(p => p[0])) * 1.02], ylim: [Math.min(...all.map(p => p[1])) - 3, Math.max(...all.map(p => p[1])) + 3], xlab: 'Heat transferred (MW)', ylab: 'Temperature (°C)', series: [{ pts: hot, cls: 's-hot', label: 'Hot composite' }, { pts: cold, cls: 's-cold', label: 'Boiling refrigerant' }], annotations: [{ type: 'seg', x1: Qp, x2: Qp, y1: interp(cold, Qp), y2: interp(hot, Qp), cls: 'limit', text: `pinch ${f2(x.dTmin)} K` }], legend: true, height });
+  }
+
+  function envelopeData(z) { return Th.envelope(z, 0.8e5, 90e5, 34); }
+  function envPlot(el, z, points, height, logY = true) {
+    const env = envelopeData(z);
+    const bub = env.bub.map(([T, P]) => [T - K, P / 1e5]), dew = env.dew.map(([T, P]) => [T - K, P / 1e5]);
+    const xs = bub.concat(dew).map(p => p[0]).concat(points.map(p => p[0]));
+    C.lines(el, { xlim: [Math.floor(Math.min(...xs) / 10) * 10 - 5, Math.ceil(Math.max(...xs) / 10) * 10 + 30], ylim: [0.8, 90], logY, xlab: 'Temperature (°C)', ylab: 'Pressure (bar, log)', series: [{ pts: bub, cls: 's-bub', label: 'Bubble line' }, { pts: dew, cls: 's-dew', label: 'Dew line' }, { pts: points, type: 'points', cls: 's-accent', labels: true, r: 5 }], legend: true, height });
+  }
+  function envCompare(el, z0, z1, height) {
+    const a = envelopeData(z0), b = envelopeData(z1);
+    const m = arr => arr.map(([T, P]) => [T - K, P / 1e5]);
+    const all = m(a.bub).concat(m(a.dew), m(b.bub), m(b.dew));
+    C.lines(el, { xlim: [Math.floor(Math.min(...all.map(p => p[0])) / 10) * 10, Math.ceil(Math.max(...all.map(p => p[0])) / 10) * 10], ylim: [0.8, 90], logY: true, xlab: 'Temperature (°C)', ylab: 'Pressure (bar, log)', series: [{ pts: m(a.bub), cls: 's-bub faint', label: 'Before: bubble' }, { pts: m(a.dew), cls: 's-dew faint', label: 'Before: dew' }, { pts: m(b.bub), cls: 's-bub', label: 'After make-up: bubble' }, { pts: m(b.dew), cls: 's-dew', label: 'After make-up: dew' }], legend: true, height });
+  }
+
+  // ================= PHASE =================
+  R.phase = function () {
+    const ctl = $('#envctl');
+    let stream = 'lr';
+    const sel = h('div', { class: 'field' }); sel.innerHTML = '<label for="esel">Stream</label><select id="esel"><option value="ng">Natural gas feed</option><option value="pr">Precooling refrigerant (PR)</option><option value="lr" selected>Liquefaction refrigerant (LR)</option><option value="sr">Subcooling refrigerant (SR)</option></select>';
+    ctl.appendChild(sel);
+    const comps = h('div'); ctl.appendChild(comps);
+    const out = h('div', { class: 'readings' }); ctl.appendChild(out);
+    let z = null;
+    function baseZ(s) { return s === 'ng' ? M.NOMINAL.ng.z : (params()[s] || M.NOMINAL[s]).z; }
+    function setStream(s) {
+      stream = s; z = baseZ(s).slice();
+      comps.innerHTML = '<p class="fieldnote">Mole fractions. Methane, ethane and propane are set; nitrogen takes the rest. Moving them changes only this plot, not the plant model.</p>';
+      ['C1', 'C2', 'C3'].forEach((name, i) => slider(comps, { label: Th.NAME[name], min: 0, max: 0.98, step: 0.005, value: z[i + 1], fmt: v => v.toFixed(3), on: v => { z[i + 1] = v; const s3 = z[1] + z[2] + z[3]; z[0] = Math.max(0, 1 - s3); draw(); } }));
+      const rb = h('button', { class: 'btn', type: 'button' }, 'Reset to model composition'); rb.addEventListener('click', () => setStream(stream)); comps.appendChild(rb);
+      draw();
+    }
+    function draw() {
+      if (!S.r) return;
+      const P = S.r.pts;
+      const opPts = {
+        ng: [['feed', P.feed], ['after PCHX2', P.ng2], ['after LCHX', P.ng3], ['after SCHX', P.ng4]],
+        pr: [['discharge', P.prDis], ['after SW cooler', P.prLiq], ['after JT (MP)', P.prJT1], ['after JT (LP)', P.prJT2], ['MP suction', P.prMPv], ['LP suction', P.prLPv]],
+        lr: [['discharge', P.lrDis], ['after SW cooler', P.lrSW], ['after precooling', P.lr2], ['after JT', P.lrJT], ['suction', P.lrRet]],
+        sr: [['stage 2 discharge', P.srDis2], ['after SW cooler', P.srSW], ['after LCHX', P.sr3], ['after JT', P.srJT], ['suction', P.srRet]]
+      }[stream].map(([n, s]) => [s.T - K, s.P / 1e5, n]);
+      envPlot($('#envplot'), z, opPts, 420);
+      const Pl = stream === 'ng' ? 61.5e5 : stream === 'pr' ? 2e5 : 2e5;
+      const td = Th.satT(z, Pl, 'dew'), tb = Th.satT(z, Pl, 'bub');
+      out.innerHTML = reading(`Dew point at ${f1(Pl / 1e5)} bar`, isFinite(td) ? f1(td - K) : 'none', '°C') + reading(`Bubble point at ${f1(Pl / 1e5)} bar`, isFinite(tb) ? f1(tb - K) : 'none', '°C') + (stream !== 'ng' ? reading('Bubble pressure at 11 °C', f2(M.bubbleP(z, 11 + K) / 1e5), 'bar') : '');
+      $('#envlegend').textContent = 'Points are operating states from the model (base case). The dew line moves left when the mixture gets lighter. Close to the critical point the two lines are not traced to where they meet.';
+    }
+    $('#esel', sel).addEventListener('change', e => setStream(e.target.value));
+    setStream('lr');
+    onChange(draw);
+    // bubble pressure curves for the three refrigerants
+    const bp = $('#bubP');
+    setTimeout(() => {
+      const ser = ['pr', 'lr'].map(k => { const zz = (params()[k] || M.NOMINAL[k]).z; const pts = []; for (let T = 0; T <= 20; T += 2.5) pts.push([T, M.bubbleP(zz, T + K) / 1e5]); return { pts, cls: 's-' + k, label: k.toUpperCase() + ' bubble pressure' }; });
+      C.lines(bp, { xlim: [0, 20], ylim: [0, Math.max(...ser.flatMap(s => s.pts.map(p => p[1]).filter(isFinite))) * 1.1], xlab: 'Temperature (°C)', ylab: 'Bubble pressure (bar)', series: ser, legend: true, height: 260 });
+      bp.appendChild(h('p', { class: 'caption' }, 'LR needs far more than its 20.6 bar to condense at seawater temperature, so it leaves the cooler as vapour and condenses in precooling. SR is lighter still.'));
+    }, 30);
+  };
+
+  // ================= MODEL =================
+  R.model = function () {
+    const ctl = $('#modelctl');
+    const caseSel = h('div', { class: 'field' }); caseSel.innerHTML = '<label for="casesel">Case</label><select id="casesel"><option value="base" selected>Base case (feasible, compositions moved within ±0.1)</option><option value="js">Jensen &amp; Skogestad published point</option></select>';
+    ctl.appendChild(caseSel);
+    $('#casesel', caseSel).addEventListener('change', e => { S.caseKey = e.target.value; changed(); });
+    const p0 = () => params();
+    slider(ctl, { label: 'Seawater cooler outlet temperature', min: 2, max: 20, step: 0.5, value: 11, unit: '°C', on: v => { S.over.Tsw = v; changed(); } });
+    toggle(ctl, { label: 'Set PR pressure by full condensation at that temperature', value: false, note: 'Active constraint: PR leaves the condenser as saturated liquid.', on: v => { S.over.condensePR = v; changed(); } });
+    slider(ctl, { label: 'NG after PCHX2', min: -60, max: -42, step: 0.5, value: -51.5, unit: '°C', on: v => { S.over.Tng = [-17.3, v, (S.over.Tng || p0().Tng)[2], -155]; changed(); } });
+    slider(ctl, { label: 'NG after LCHX', min: -86, max: -66, step: 0.5, value: -74.9, unit: '°C', on: v => { S.over.Tng = [-17.3, (S.over.Tng || p0().Tng)[1], v, -155]; changed(); } });
+    slider(ctl, { label: 'Superheat at every compressor suction', min: 5, max: 20, step: 0.5, value: 10, unit: 'K', on: v => { S.over.dTsup = v; changed(); } });
+    toggle(ctl, { label: 'LNG liquid expander (real plant)', value: false, on: v => { S.over.lngExpander = v; changed(); } });
+    toggle(ctl, { label: 'SR liquid expander (real plant)', value: false, on: v => { S.over.srExpander = v; changed(); } });
+    const warn = h('div', { class: 'warns' }); ctl.appendChild(warn);
+    const draw = () => {
+      if (!S.r) { warn.innerHTML = '<p class="warn">The model did not converge at this point.</p>'; return; }
+      const cp = S.r.comp;
+      C.bars($('#wbars'), { groups: ['PR LP', 'PR HP', 'LR', 'SR 1', 'SR 2'], series: [{ label: 'Shaft power (MW)', cls: 's-accent', vals: ['pr1', 'pr2', 'lr', 'sr1', 'sr2'].map(k => cp[k].W / 1e6) }], valueLabels: true, ylab: 'MW', height: 240 });
+      const sm = $('#hxsmall'); sm.innerHTML = '';
+      S.r.hx.forEach(x => { const d = h('div', { class: 'sm' }); sm.appendChild(d); compositePlot(d, x, 230); d.insertBefore(h('h3', {}, `${x.id}: min ΔT ${f2(x.dTmin)} K`), d.firstChild); });
+      const minus = S.r.hx.filter(x => x.dTmin <= 0).map(x => x.id);
+      warn.innerHTML = reading('Total shaft power', f3(S.r.Wcomp / 1e6), 'MW', 'lead') + reading('Expander power recovered', f3(S.r.Wexp / 1e6), 'MW') + reading('End-flash vapour', f2(S.r.lng.flashFrac * 100), '%') + reading('Flows PR / LR / SR', `${f0(S.r.F.pr)} / ${f0(S.r.F.lr)} / ${f0(S.r.F.sr)}`, 'mol/s') + (minus.length ? `<p class="warn">Temperature cross in ${minus.join(', ')}: infeasible.</p>` : '') + S.r.warn.map(w => `<p class="warn">${w}</p>`).join('');
+    };
+    onChange(draw); draw();
+    // validation
+    const v = DATA.validation;
+    C.bars($('#valbars'), { groups: ['PR LP', 'PR HP', 'LR', 'SR 1', 'SR 2', 'Total ÷ 4'], series: [{ label: 'Jensen & Skogestad (MW)', cls: 's-muted', vals: v.js }, { label: 'This model, same inputs (MW)', cls: 's-accent', vals: v.ours }], valueLabels: true, ylab: 'MW', height: 280 });
+    $('#valtext').innerHTML = DATA.validationText;
+    $('#vars').innerHTML = DATA.vars;
+  };
+
+  // ================= OPTIMISE =================
+  R.optimize = function () {
+    const bar = $('#optbar');
+    let key = 'A', lim = 0.5;
+    const sel = h('div', { class: 'field' }); sel.innerHTML = '<label for="ssel">Slice</label><select id="ssel"><option value="A">A: NG temperatures between the cycles</option><option value="B">B: LR composition (±0.1 bounds)</option><option value="C">C: PR composition and medium pressure</option></select>';
+    bar.appendChild(sel);
+    $('#ssel', sel).addEventListener('change', e => { key = e.target.value; draw(); });
+    slider(bar, { label: 'Minimum approach ΔT_min', min: 0, max: 3, step: 0.1, value: 0.5, unit: 'K', on: v => { lim = v; draw(); } });
+    function draw() {
+      const s = DATA.contours[key];
+      let best = null;
+      const feas = (c) => c[3] === 1 && c[2].every(d => d >= lim) && isFinite(c[0]);
+      s.grid.forEach((row, j) => row.forEach((c, i) => { if (feas(c) && (!best || c[0] < best.v)) best = { v: c[0], i, j }; }));
+      const vals = []; s.grid.forEach(row => row.forEach(c => { if (feas(c)) vals.push(c[0]); }));
+      const vmin = best ? best.v : 0, vmax = vals.length ? Math.max(...vals) : 1;
+      const f = C.heat($('#contour'), {
+        xs: s.xs, ys: s.ys, xlab: s.xlab, ylab: s.ylab, height: 440, vmin, vmax,
+        cell: (i, j) => { const c = s.grid[j][i]; const ok = feas(c); return { v: c[0], bad: !ok, tip: `${s.xlab}: ${s.xs[i]}\n${s.ylab}: ${s.ys[j]}\nfuel + CO₂ cost: ${f0(c[0])} USD/h\nloss: ${ok ? f0(c[0] - vmin) : '–'} USD/h\nmin ΔT per exchanger: ${c[2].map(d => f2(d)).join(', ')} K` + (ok ? '' : '\ninfeasible') }; }
+      });
+      // paths
+      s.paths.forEach((p, k) => {
+        C.s('polyline', { points: p.map(q => f.x(q[0]) + ',' + f.y(q[1])).join(' '), class: 'nmpath' }, f.plot);
+        C.s('circle', { cx: f.x(p[0][0]), cy: f.y(p[0][1]), r: 4, class: 'nmstart' }, f.plot);
+        C.s('circle', { cx: f.x(p[p.length - 1][0]), cy: f.y(p[p.length - 1][1]), r: 5, class: 'nmend' }, f.plot);
+      });
+      const mark = (pt, cls, label) => { C.s('rect', { x: f.x(pt[0]) - 5, y: f.y(pt[1]) - 5, width: 10, height: 10, class: cls }, f.plot); C.s('text', { x: f.x(pt[0]) + 8, y: f.y(pt[1]) + 4, class: 'ptlab' }, f.svg).textContent = label; };
+      if (s.js) mark(s.js, 'jsmark', 'J&S 2006');
+      mark(s.nom, 'nommark', 'base');
+      if (best) { C.s('circle', { cx: f.x(s.xs[best.i]), cy: f.y(s.ys[best.j]), r: 8, class: 'bestmark' }, f.plot); }
+      $('#contlegend').innerHTML = '<span><i class="key heatkey"></i>Loss, low to high (USD/h)</span><span><i class="key hatchkey"></i>Infeasible: temperature cross or ΔT below the limit</span><span><i class="key s-path"></i>Multi-start local searches (Nelder–Mead), start ○ end ●</span><span><i class="key bestkey"></i>Best grid point</span>';
+      const ends = s.paths.map(p => p[p.length - 1]);
+      const spread = Math.max(...ends.map(a => Math.max(...ends.map(b => Math.hypot((a[0] - b[0]) / (s.xs[s.xs.length - 1] - s.xs[0]), (a[1] - b[1]) / (s.ys[s.ys.length - 1] - s.ys[0]))))));
+      $('#conttext').innerHTML = `<h3>${s.title}</h3>` + reading('Feasible grid points', vals.length + ' of ' + s.xs.length * s.ys.length, '') + (best ? reading('Best grid point', `${s.xs[best.i]}, ${s.ys[best.j]}`, '') + reading('Its fuel + CO₂ cost', f0(best.v), 'USD/h') : '<p class="warn">No feasible point at this ΔT_min.</p>') + reading('Spread of local-search end points', f1(spread * 100), '% of the box') + `<p>${DATA.sliceText[key]}</p><p class="caption">Each cell is one full model solution (1 kmol/s feed). Colour is the loss L = J − J* inside this slice. The searches use a penalty on ΔT_min = ${s.dTlim} K (computed offline); IPOPT in CasADi replaces them in the next step. A 2-D slice cannot prove there is no other optimum in the full 13-variable problem.</p>`;
+    }
+    draw();
+    window.OPTX({ h, $, slider, toggle, reading, C, DATA, f0, f1, f2, f3 });
+  };
+
+  // ================= METHOD =================
+  R.method = function () { window.METHOD({ h, $, slider, toggle, reading, C, DATA, f0, f1, f2, f3 }); };
+
+  // ================= CONTROL =================
+  R.control = function () { window.CONTROL({ h, $, slider, toggle, reading, C, DATA, f0, f1, f2, f3 }); };
+
+  // ================= PLAN =================
+  R.plan = function () {
+    const bar = $('#ganttbar');
+    let w1 = DATA.plan.w1a, w1b = DATA.plan.w1b;
+    const date = (label, v, on) => { const id = 'd' + Math.random().toString(36).slice(2); const d = h('div', { class: 'field num' }); d.innerHTML = `<label for="${id}">${label}</label><input type="date" id="${id}" value="${v}">`; $('input', d).addEventListener('change', e => on(e.target.value)); bar.appendChild(d); };
+    date('EL4090 week 1 starts (assumed)', w1, v => { w1 = v; draw(); });
+    date('EL4091 week 1 starts (assumed)', w1b, v => { w1b = v; draw(); });
+    function draw() { gantt($('#gantt'), DATA.plan.tasks, w1, w1b); }
+    draw();
+  };
+  function gantt(el, tasks, w1, w1b) {
+    const d0 = new Date(w1 + 'T00:00:00'), d1 = new Date(w1b + 'T00:00:00');
+    const toDate = (sem, wk) => new Date((sem === 1 ? d0 : d1).getTime() + (wk - 1) * 7 * 864e5);
+    const rows = tasks.map(t => ({ ...t, a: toDate(t.s[0], t.s[1]), b: new Date(toDate(t.e[0], t.e[1]).getTime() + 7 * 864e5) }));
+    const tmin = new Date(Math.min(...rows.map(r => r.a))), tmax = new Date(Math.max(...rows.map(r => r.b)));
+    const W = 1100, rowH = 26, top = 46, left = 330, H = top + rows.length * rowH + 30;
+    const x = d => left + (d - tmin) / (tmax - tmin) * (W - left - 20);
+    const svg = C.s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'gantt', role: 'img', 'aria-label': 'Gantt chart' });
+    // month grid
+    const m = new Date(tmin.getFullYear(), tmin.getMonth(), 1);
+    while (m <= tmax) { const xx = x(m); if (xx >= left) { C.s('line', { x1: xx, x2: xx, y1: 30, y2: H - 20, class: 'grid' }, svg); C.s('text', { x: xx + 4, y: 24, class: 'tick' }, svg).textContent = m.toLocaleString('en-GB', { month: 'short', year: 'numeric' }); } m.setMonth(m.getMonth() + 1); }
+    const today = new Date('2026-11-27T00:00:00'); C.s('line', { x1: x(today), x2: x(today), y1: 30, y2: H - 20, class: 'today' }, svg); C.s('text', { x: x(today) + 4, y: H - 8, class: 'tick' }, svg).textContent = 'today, 27 Nov';
+    rows.forEach((r, i) => {
+      const y = top + i * rowH;
+      C.s('text', { x: 10, y: y + 17, class: 'glab' + (r.grp ? ' grp' : '') }, svg).textContent = r.n;
+      if (r.grp) { /* group header */ }
+      else if (r.ms) { C.s('path', { d: `M${x(r.a)},${y + 4}l9,9l-9,9l-9,-9z`, class: 'ms ' + r.c }, svg); }
+      else C.s('rect', { x: x(r.a), y: y + 5, width: Math.max(4, x(r.b) - x(r.a)), height: rowH - 10, rx: 3, class: 'gbar ' + r.c + (r.done ? ' done' : '') }, svg);
+    });
+    el.innerHTML = ''; el.appendChild(svg);
+    C.legend(el, [{ label: 'Process engineering', cls: 'g-proc' }, { label: 'Control (after the plant is right)', cls: 'g-ctrl' }, { label: 'Hardware and documents', cls: 'g-doc' }, { label: 'Done', cls: 'g-proc done' }]);
+  }
+
+  R.sources = function () { $('#sourcelist').innerHTML = DATA.sources.map(s => `<li>${s}</li>`).join(''); };
+
+  // ---------------- boot ----------------
+  $('#menubtn').addEventListener('click', () => { const nav = $('#sidenav'); const o = nav.classList.toggle('open'); $('#menubtn').setAttribute('aria-expanded', String(o)); });
+  window.addEventListener('hashchange', route);
+  setTimeout(() => { recompute(); route(); }, 0);
+})();

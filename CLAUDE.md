@@ -1,0 +1,57 @@
+# TA2627.01.038 · LNG Control
+
+ITB EE final-year capstone (EL4090/EL4091). Plantwide optimisation and control of
+Hammerfest LNG (Snøhvit) **System 25**, a three-cycle mixed fluid cascade (MFC):
+precooling (PR), liquefaction (LR), subcooling (SR).
+
+This repo is the team's project website **and** the project's memory. Start every
+session by reading this file, then only the `context/` files the task needs.
+
+## People
+- GOY (Bennaya Siagian, GitHub `sundaysiagian`): controls / optimisation / SOC side. Owner of this repo.
+- A teammate handles the process / chemical engineering side.
+- Pak Risvan Dirza: industrial supervisor. Busy, interrupts with questions, wants
+  goal → problem → method → result, graphs over tables, physics understood properly.
+  Does not use Claude; views the site through a private link handed to him in person.
+- Pak Rahmat: Monev evaluator. Also in the group: Pak Nur Ahmadi, Pak Anggera Bayuwindra.
+
+## Rules for the website
+- Presentation style, not a report of "what we did". No "Pak Risvan", no revision or
+  response framing, no checklists of corrections on the site itself. Feedback history
+  lives in `context/feedback/`, not on the pages.
+- Title "TA2627.01.038", subtitle "LNG Control". ITB logo kept.
+- Minimal, functional, no AI-looking styling (no eyebrow labels, no gradient cards).
+  Planned redesign: compact three-column workbench for technical pages (SIMPUL-style),
+  dense single-column reading pages for explanations.
+- The P&ID is redrawn from a restricted Statoil drawing. Never publish the repo or
+  the site publicly. Site is `noindex`.
+- Presentation scripts for the team are written in Bahasa Indonesia.
+
+## Repo layout
+- `src/`      page HTML/CSS/JS (thermo.js SRK EoS, model.js flowsheet model, pid.js
+              P&ID, content.js equipment text, method.js S1–S7 + region map,
+              methods.js optimisation demos + control, app.js router)
+- `data/`     precomputed JSON (regions, contours, SOC grid, audit grid)
+- `tools/`    Node scripts that regenerate `data/`
+- `build.py`  builds everything into one file: `site/index.html` (needs python3,
+              latex2mathml, Pillow, node). Sources list and plan/Gantt live in build.py.
+- `site/`     what Vercel serves. Never edit by hand, never read it back.
+- `context/`  project memory: project.md, decisions.md, open-questions.md,
+              feedback/, papers/ (one note per paper)
+- `papers/`   PDFs. Read once, write a note in `context/papers/`, then use the note.
+
+## Workflow
+1. Edit `src/`, `data/` or `build.py` with small edits.
+2. `python3 build.py`
+3. Commit as `sundaysiagian <sundaisy742753@gmail.com>` (Vercel Hobby only deploys
+   commits authored by the owner) and push to `main`. Vercel redeploys in ~1 min.
+4. Log supervisor-driven changes in `context/decisions.md`.
+
+## Current status (2026-11-28)
+- Site menus: Goal, Problem, Method, P&ID, Equipment, Phase behaviour, Mathematical
+  model, Optimisation, Control, Plan (Gantt), Sources.
+- Model: SRK, N2/C1/C2/C3, sequential JS model. Next: CasADi + IPOPT equation-oriented
+  model with 13 DOF, multi-start, then self-optimizing control.
+- Pending: Risvan's corrections from the 27 Nov progress report (not yet filed);
+  content/params split (`content/`, `params.json`); SIMPUL-style redesign;
+  Literature and Decisions pages.

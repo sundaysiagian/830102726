@@ -1,0 +1,25 @@
+# Decisions log
+
+Newest first. Each entry: date, decision, why, source (feedback file or paper).
+
+## 2026-11-28
+- **Website hosted on Vercel from this private repo**, link handed to Pak Risvan in
+  person. Why: supervisors can follow changes live without PDFs. He agreed.
+- **Repo is the project memory** (CLAUDE.md + context/). Why: avoid rebuilding
+  context every session.
+
+## 2026-11-27
+- **Added Method menu** based on Skogestad (2000, 2004), APC1/APC2/Course 1 slides,
+  Jacobsen & Skogestad (2011), Dirza & Skogestad (2024).
+  Why: scenario-based methodology was criticised as wrong.
+- **Scenarios reframed**: not a way to find the optimum or control structure (they
+  miss region borders and local/global optima); valid as disturbance set D for loss
+  evaluation (CVs fixed) and as the B500 test set.
+- **Active-constraint region map** by border search (bisection on seawater
+  temperature) instead of a 27-point grid.
+- **Constraints inside the optimiser**, not audited afterwards. Source:
+  feedback/2026-11-earlier-risvan-notes.md.
+- **Presentation order**: goal → problem → method → result; graphs over tables.
+  Same source.
+- **Grid power set to zero**, compressors powered by on-site gas turbines burning
+  plant gas. Same source.
