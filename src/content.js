@@ -50,23 +50,24 @@
       what: 'Cools the feed gas and the two colder refrigerants from seawater temperature to about −50 °C, using the precooling refrigerant boiling at two pressure levels.',
       physics: [
         'Each hot stream releases Q = F·(h_in − h_out). The boiling PR absorbs the same Q (energy balance per exchanger).',
+        'Two separate cores at Hammerfest: the NG precooler (NG only) and the refrigerant precooler (LR, SR and PR liquid). The model splits the PR flow between them by duty and checks each pinch separately.',
         'Two pressure levels (MP ≈ 6.5 bar, LP ≈ 2 bar in Jensen & Skogestad) give two boiling temperature ranges. This follows the cooling curve of the gas more closely than one level, so less temperature difference is wasted.',
         'Thermosiphon drums: liquid PR flows by gravity from the drum into the core, partly boils, and the two-phase mixture rises back to the drum. The level-control valve that fills the drum is where the pressure drops: it works as the JT valve.',
         'Temperature difference along the exchanger: ΔT(Q) = T_hot(Q) − T_cold(Q). Its minimum (the pinch) must stay positive everywhere, not only at the ends.'
       ],
       inputs: ['Hot: feed gas, PR liquid, LR vapour, SR vapour (all at ≈ T_sw)', 'Cold: PR from the MP and LP drums'],
-      outputs: ['NG at ≈ −50 °C to the scrub column / liquefaction', 'LR partly or fully condensed, SR partly condensed', 'MP and LP PR vapour to the compressor suction drums'],
+      outputs: ['NG at ≈ −50 °C to the liquefaction SWHE', 'LR partly or fully condensed, SR partly condensed', 'MP and LP PR vapour to the compressor suction drums'],
       constraints: [
         ['Minimum approach ΔT_min > 0 along the whole exchanger', 'A temperature cross makes the specified duty impossible. In practice a few kelvin are needed for a finite area.'],
         ['PR vapour superheat ≥ 10 K at the exchanger outlet', 'Protects the compressor (see compressors).'],
         ['Maximum temperature difference between streams', 'Brazed aluminium cores crack under large local thermal stress.'],
         ['Drum levels between limits', 'Too low: dry core; too high: liquid carried to the compressor.']
       ],
-      phase: 'NG: gas cools; at about −50 °C and 60 bar its heaviest components start to condense (our SRK model gives ≈ 4 % liquid at −51.5 °C). This is exactly why the scrub column sits here. LR condenses, SR partly condenses, PR boils.',
+      phase: 'NG: gas cools; at about −50 °C and 60 bar its heaviest components start to condense (our SRK model gives ≈ 4 % liquid at −51.5 °C). In the plant the scrub column removes them here; in our model the feed is taken as already scrubbed. LR condenses, SR partly condenses, PR boils.',
       calc: 'hx:PCHX1|PCHX2'
     },
     lchx: {
-      title: 'Liquefaction exchanger (spiral-wound)',
+      title: 'Liquefaction SWHE (spiral-wound)',
       count: '1 on the sheet (left box with purple, red and yellow coils)',
       what: 'Liquefies the light gas from about −50 °C to about −80 °C at about 60 bar. The liquefaction refrigerant (LR) boils on the shell side; NG, LR and SR flow in the tube bundles.',
       physics: [
@@ -75,9 +76,9 @@
         'At 60 bar the gas is above its cricondenbar, so it does not boil or condense at one temperature; its enthalpy drops continuously and its density rises from gas-like to liquid-like.'
       ],
       inputs: ['NG (light gas, yellow) at ≈ −50 °C', 'LR liquid and SR (two-phase/liquid) from precooling', 'LR after the JT valve to the shell side'],
-      outputs: ['NG2 at ≈ −80 °C (gold: composition changes after this point because of the take-offs and later the end flash)', 'SR subcooled to ≈ −80 °C', 'Evaporated LR to the LR suction drum'],
+      outputs: ['Liquefied NG at ≈ −75 °C (gold) to the subcooling SWHE', 'SR subcooled to ≈ −80 °C', 'Evaporated LR to the LR suction drum'],
       constraints: [
-        ['ΔT_min > 0 along the exchanger', 'In our recomputation of the Jensen & Skogestad point this exchanger has a −2.3 K cross at the warm end (see Model).'],
+        ['ΔT_min > 0 along the exchanger', 'Published Jensen & Skogestad compositions give a −2.3 K cross with our SRK model; the base case moves LR/SR compositions within ±0.1 so every approach is positive (0.97 K here).'],
         ['LR superheat ≥ 10 K at the shell outlet', 'Compressor protection.'],
         ['Separator level', 'Feeds liquid and vapour to the shell distributor in the right ratio.']
       ],
@@ -85,15 +86,15 @@
       calc: 'hx:LCHX'
     },
     schx: {
-      title: 'Subcooling exchanger (spiral-wound)',
+      title: 'Subcooling SWHE (spiral-wound)',
       count: '1 on the sheet (right box with red and yellow coils)',
       what: 'Subcools the liquefied gas from about −80 °C to −155 °C so that very little flashes when the pressure is let down to storage.',
       physics: [
         'Same construction as the liquefaction exchanger. The subcooling refrigerant (N₂/methane/ethane) is subcooled in its tube bundle, expanded in the liquid expander (and JT bypass), separated, and boils on the shell side.',
-        'The colder the LNG leaves, the less end-flash gas forms in the expander and NRU, but the more work the SR compressor needs.'
+        'The colder the LNG leaves, the less gas flashes later (end flash, outside our boundary), but the more work the SR compressor needs.'
       ],
       inputs: ['NG2 at ≈ −80 °C', 'SR from the liquefaction exchanger', 'SR after expander/JT to the shell side'],
-      outputs: ['NG3: subcooled LNG at −155 °C', 'Evaporated SR to the SR suction drum'],
+      outputs: ['LNG product: subcooled liquid at −155 °C, the model boundary', 'Evaporated SR to the SR suction drum'],
       constraints: [
         ['T_LNG ≤ −155 °C', 'Product specification at the outlet (active constraint: colder costs power, warmer gives too much flash).'],
         ['ΔT_min > 0', 'Feasibility of the exchanger.'],
@@ -126,7 +127,7 @@
       what: 'A hydraulic turbine replaces part of the pressure drop of a valve. It takes work out of the liquid, so the liquid leaves colder and with less flash than after a valve, and the generator returns electricity.',
       physics: [
         'Isentropic expansion with efficiency η: h_out = h_in − η·(h_in − h_out,s). Recovered power W = F·(h_in − h_out).',
-        'Compared with a valve (h_out = h_in), lower outlet enthalpy means a lower vapour fraction: more LNG product and less end-flash gas.',
+        'Compared with a valve (h_out = h_in), lower outlet enthalpy means a lower vapour fraction after expansion.',
         'This is one of the practical differences from the academic MFC model of Jensen & Skogestad, which uses valves only.'
       ],
       inputs: ['Subcooled liquid at high pressure', 'Speed / load set by the generator'],
@@ -135,7 +136,7 @@
         ['Outlet stays mostly liquid', 'Vapour inside the turbine reduces efficiency and can damage it; the bypass valve takes the rest of the pressure drop.'],
         ['Speed limits', 'Generator and bearing limits.']
       ],
-      phase: 'Liquid → liquid with a small vapour fraction. In our model the LNG expander cuts the end-flash fraction from 6.6 % (valve) to 4.7 %.',
+      phase: 'Liquid → liquid with a small vapour fraction. The LNG expander sits after our model boundary; the SR expander is a toggle (off in the base case, the JT valve takes the full drop).',
       calc: 'expander'
     },
     drum: {
@@ -187,15 +188,15 @@
       calc: null
     },
     takeoff: {
-      title: 'Ratio take-offs: refrigerant make-up from the gas',
-      count: '3: light gas → PR, NG2 → LR, NG3 → SR. Take-off points are approximate.',
-      what: 'Part of the process gas is drawn off with a flow-ratio controller and added to a refrigerant loop. This tops up losses and lets operations shift the refrigerant composition, which the academic model keeps fixed.',
+      title: 'Ratio controls: refrigerant make-up',
+      count: '3 ratio controllers (FF), one valve each: NG → LR at the liquefaction SWHE, NG → SR at the subcooling SWHE, System 27 → PR on the precooling line',
+      what: 'A flow-fraction (ratio) controller keeps the make-up flow proportional to the refrigerant circulation: setpoint F_make-up = r · F_refrigerant. The measured flow is the “wild” flow; the controller moves one valve, on the make-up line. Make-up replaces refrigerant lost through seals and vents and is how operations move the loop composition, which the academic model treats as a fixed design choice.',
       physics: [
         'Mixing: the new loop composition is z_new = (1 − r)·z_ref + r·z_gas, where r is the fraction of the loop inventory replaced.',
         'The gas is methane-rich, so adding it lowers the bubble and dew temperatures of the refrigerant at a given pressure (a lighter mixture).',
         'A lighter refrigerant boils colder at the same pressure but needs a higher pressure to condense: every phase limit (superheat, full condensation, approach temperature) moves with r.'
       ],
-      inputs: ['Gas from NG1 / NG2 / NG3', 'Ratio setpoint (take-off flow / gas flow)'],
+      inputs: ['FF-1: NG at the liquefaction SWHE inlet; FF-2: NG at the subcooling SWHE inlet; FF-3: System 27 make-up (C₂/C₃ from fractionation, composition to confirm)', 'Ratio setpoint r', 'Measured refrigerant circulation (wild flow)'],
       outputs: ['Refrigerant loop with a shifted composition'],
       constraints: [
         ['Composition bounds', 'Each mole fraction may move within ±0.1 of its base value. A ±0.01 box is too tight: 3 of 5 coordinates end on its edge.'],
@@ -224,6 +225,6 @@
       calc: 'econ'
     }
   };
-  const ORDER = ['compressor', 'swcooler', 'pfhe', 'lchx', 'schx', 'jtvalve', 'expander', 'drum', 'nru', 'takeoff', 'gtg', 'scrub'];
+  const ORDER = ['compressor', 'swcooler', 'pfhe', 'lchx', 'schx', 'jtvalve', 'drum', 'takeoff', 'expander', 'gtg'];
   root.CONTENT = { EQ, ORDER };
 })(typeof window !== 'undefined' ? window : globalThis);

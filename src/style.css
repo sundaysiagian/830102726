@@ -373,3 +373,18 @@ math { font-size: 1.05em; }
 .pl.s-s27 { stroke: var(--s-s27); } .mk.s-s27 { fill: var(--s-s27); }
 .eqtbl td:nth-child(2) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .iotbl td { font-size: var(--text-xs); }
+
+/* control tags and ratio controls on the P&ID */
+.ctag .ctbub { fill: var(--color-paper); stroke-width: 1.6; }
+.ctag.act .ctbub { stroke: var(--color-ink); }
+.ctag.soc .ctbub { stroke: var(--color-accent); stroke-dasharray: 3 2; }
+.ctag .cttx { font-size: 10px; font-weight: 600; fill: var(--color-ink); pointer-events: none; }
+.ctlead { stroke: var(--color-muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.ctag:hover .ctbub, .ctag:focus .ctbub { stroke-width: 2.6; }
+.pl.s-sig { stroke: var(--color-muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.tagkey { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 1.6px solid var(--color-ink); vertical-align: -2px; margin-right: 4px; background: var(--color-paper); }
+.tagkey.soc { border-color: var(--color-accent); border-style: dashed; } .tagkey.ratio { border-color: var(--s-feed); }
+.pidsvg.hide-ctl .layer-ctl { display: none; }
+.eqlist { padding-left: 1.4em; font-size: var(--text-sm); } .eqlist li { margin: 2px 0; }
+.eqtbl td:nth-child(2) { text-align: left; white-space: normal; }
+.iotbl td { vertical-align: top; }

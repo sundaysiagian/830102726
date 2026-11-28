@@ -162,9 +162,17 @@ sources = [
  'Jacobsen, M. G. &amp; Skogestad, S. (2011). Active constraint regions for optimal operation of a simple LNG process (PRICO): five regions over feed rate and ambient temperature, two control structures. 2nd Trondheim Gas Technology Conference. <a href="https://www.sintef.no/globalassets/project/trondheim_gts/presentasjoner/active-constraint-regions-for-a-simple-lng-process.pdf">Slides</a>',
  'Skogestad, S. (2004). Control structure design for complete chemical plants. Comput. Chem. Eng. 28, 219–234: the top-down and bottom-up plantwide procedure. <a href="https://skoge.folk.ntnu.no/publications/2004/control_structure_design_cce/">Page</a>',
  'Dirza, R. &amp; Skogestad, S. (2024). Primal–dual feedback-optimizing control with override for real-time optimization. J. Process Control 138, 103208. <a href="https://folk.ntnu.no/skoge/publications/2024/dirza-primal-dual-with-override-JPC-2024/dirza-JPC-2024.pdf">PDF</a>',
- 'Jensen, J. B. &amp; Skogestad, S. (2007). Optimal operation of simple refrigeration cycles, Part II: Selection of controlled variables. Comput. Chem. Eng. 31, 1590–1601.'
+ 'Jensen, J. B. &amp; Skogestad, S. (2007). Optimal operation of simple refrigeration cycles, Part II: Selection of controlled variables. Comput. Chem. Eng. 31, 1590–1601.',
+ 'Seborg, D. E., Edgar, T. F., Mellichamp, D. A. &amp; Doyle, F. J. (2011). Process Dynamics and Control, 3rd ed. Wiley: feedforward and ratio control (ratio station on the manipulated stream, wild stream measured).',
+ 'Rachford, H. H. &amp; Rice, J. D. (1952). Procedure for use of electronic digital computers in calculating flash vaporization hydrocarbon equilibrium. J. Petroleum Technology 4(10) (the Rachford–Rice equation for the vapour fraction).',
+ 'Schmidt, W. P., Vujcich, D. &amp; Butler, C. R. (2023). LNG: built to perform. Air Products, reprinted from LNG Industry: coil-wound vs brazed aluminium heat exchangers in LNG liquefaction. <a href="https://www.airproducts.co.uk/-/media/files/en/lng/lng-built-to-perform-jan2023.pdf">PDF</a>',
+ 'Chart Industries. Brazed aluminium heat exchangers in LNG processes (BAHX: plate-fin cores, surface area per volume 6–10× a coil-wound exchanger). <a href="https://files.chartindustries.com/BAHX-LNG-process.pdf">PDF</a>',
+ 'Smith, J. M., Van Ness, H. C. &amp; Abbott, M. M. (2005). Introduction to Chemical Engineering Thermodynamics, 7th ed. McGraw-Hill: steady-flow energy balance, throttling (isenthalpic), isentropic compressor and turbine efficiency.'
 ]
 critSrc = {'S2000': 16, 'S2004': 17, 'APC2': 22, 'C1': 23, 'IPOPT': 24, 'CASADI': 25, 'SLSQP': 26, 'DARBY': 27, 'HALV': 28, 'ALSTAD': 29, 'JS2009': 30, 'EQSHIP': 31, 'JAC2011': 32, 'JACLNG': 33, 'S2004b': 34, 'DIRZA': 35, 'JS2007': 36}
+_keys = ['JS2006','OGJ2007','LINDE','EQSF','GE2004','GELM6000','MECH','ETB','EPA','PLATTS','FX','KPMG','COOLPROP','NIST','SOAVE','S2000','S2004','VERH2015','STATOIL25','HLNG2010','PEDOMAN','APC','C1','IPOPT','CASADI','SLSQP','DARBY','HALV','ALSTAD','JS2009','EQSHIP','JAC2011','JACLNG','S2004b','DIRZA','JS2007','SEBORG','RR','AIRPROD','CHART','SVNA']
+assert len(_keys) == len(sources), (len(_keys), len(sources))
+critSrc.update({k: n + 1 for n, k in enumerate(_keys)})
 layers = [
  {'name': 'Scheduling', 'time': 'weeks', 'short': 'production plan, maintenance, cargoes', 'what': 'Plans what to produce and when, and when units stop for maintenance. Time scales from {S2000}.', 'lng': 'LNG carriers call at Melkøya about every five days {EQSHIP}; turbine and compressor maintenance windows.', 'us': 'Out of scope.'},
  {'name': 'Site-wide optimisation', 'time': 'day', 'short': 'plant-wide targets and energy balance', 'what': 'Sets plant-wide targets: feed rate, which units run, energy and fuel balance.', 'lng': 'How much gas to liquefy given gas-turbine power, fuel gas balance and the cargo plan.', 'us': 'Outside this project; it sets disturbances such as feed rate and the power cap.'},
@@ -259,7 +267,7 @@ stamp_end = css.index('*/', css.index('waive')) + 2
 css_all = css[:stamp_end] + '\n' + tokens.replace('color-scheme: dark;', 'color-scheme: light;') + '\n' + base + '\n' + css[stamp_end:]
 import re as _re
 css_all = _re.sub(r'/\*.*?\*/', '', css_all, flags=_re.S)  # no tool stamps or comments in the delivered file
-js = ''.join(open(SRC + f).read() + '\n' for f in ['thermo.js', 'model.js', 'flowsheet.js', 'charts.js', 'pid.js', 'content.js', 'methods.js', 'method.js', 'streams.js', 'app.js'])
+js = ''.join(open(SRC + f).read() + '\n' for f in ['thermo.js', 'model.js', 'flowsheet.js', 'charts.js', 'pid.js', 'content.js', 'eqx.js', 'methods.js', 'method.js', 'streams.js', 'app.js'])
 html = html.replace('/*{{CSS}}*/', css_all).replace('{{LOGO}}', logo)
 html = html.replace('/*{{DATA}}*/', 'window.APPDATA = ' + json.dumps(DATA, ensure_ascii=False) + ';')
 html = html.replace('/*{{JS}}*/', js)

@@ -170,7 +170,7 @@
   let pidSvg = null;
   R.plant = function (sub) {
     const bar = $('#pidbar');
-    const layers = [['pr', 'Precooling (blue)'], ['lr', 'Liquefaction (purple)'], ['sr', 'Subcooling (red)'], ['gas', 'Feed gas and LNG'], ['hhc', 'Heavy hydrocarbons (out of scope)'], ['to', 'Ratio take-offs']];
+    const layers = [['pr', 'Precooling (blue)'], ['lr', 'Liquefaction (purple)'], ['sr', 'Subcooling (red)'], ['gas', 'Feed gas and LNG'], ['to', 'Ratio controls (FF) and System 27'], ['ctl', 'Control structure (CV ↔ MV)']];
     layers.forEach(([k, lab]) => toggle(bar, { label: lab, value: true, on: v => pidSvg && pidSvg.classList.toggle('hide-' + k, !v) }));
     toggle(bar, { label: 'Animate flow', value: false, on: v => pidSvg && pidSvg.classList.toggle('anim', v) });
     drawPID($('#pid'));
@@ -179,7 +179,7 @@
     [['Zoom in', () => zoom(0.75)], ['Zoom out', () => zoom(1 / 0.75)], ['Fit sheet', () => { Object.assign(pidView, { x: 0, y: 0, w: PID.W, h: PID.H }); applyView(); }]].forEach(([t, fn]) => { const b = h('button', { class: 'btn', type: 'button' }, t); b.addEventListener('click', fn); zb.appendChild(b); });
     zb.appendChild(h('span', { class: 'fieldnote' }, 'Drag the drawing to pan.'));
     bar.appendChild(zb);
-    $('#pidlegend').innerHTML = [['feed', 'Light feed gas (yellow)'], ['lng', 'NG after liquefaction, LNG (gold)'], ['pr', 'Precooling refrigerant'], ['lr', 'Liquefaction refrigerant'], ['sr', 'Subcooling refrigerant'], ['hhc', 'Heavy hydrocarbons'], ['fuel', 'End-flash / fuel gas'], ['sw', 'Seawater']].map(([c, l]) => `<span><i class="key s-${c}"></i>${l}</span>`).join('');
+    $('#pidlegend').innerHTML = [['feed', 'Feed gas (yellow)'], ['lng', 'NG after liquefaction, LNG (gold)'], ['pr', 'Precooling refrigerant (PR)'], ['lr', 'Liquefaction refrigerant (LR)'], ['sr', 'Subcooling refrigerant (SR)'], ['s27', 'From System 27 (make-up, own composition)'], ['sw', 'Seawater']].map(([c, l]) => `<span><i class="key s-${c}"></i>${l}</span>`).join('') + '<span><i class="tagkey act"></i>Active constraint: CV held at its limit</span><span><i class="tagkey soc"></i>Unconstrained DOF: self-optimizing CV to select</span><span><i class="tagkey ratio"></i>Ratio controller (FF)</span>';
     pidInfo(null);
     onChange(() => pidInfo(currentInfo));
     if (sub) highlightEq(sub);
@@ -191,12 +191,12 @@
     Object.assign(pidView, { x: 0, y: 0, w: PID.W, h: PID.H });
     const svg = C.s('svg', { viewBox: `0 0 ${PID.W} ${PID.H}`, class: 'pidsvg', role: 'img', 'aria-label': 'System 25 flowsheet' });
     const defs = C.s('defs', {}, svg);
-    ['feed', 'lng', 'pr', 'lr', 'sr', 'hhc', 'fuel'].forEach(c => { const mk = C.s('marker', { id: 'ar-' + c, viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 5, markerHeight: 5, orient: 'auto' }, defs); C.s('path', { d: 'M0,0L10,5L0,10z', class: 'mk s-' + c }, mk); });
+    ['feed', 'lng', 'pr', 'lr', 'sr', 's27', 'sig'].forEach(c => { const mk = C.s('marker', { id: 'ar-' + c, viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 5, markerHeight: 5, orient: 'auto' }, defs); C.s('path', { d: 'M0,0L10,5L0,10z', class: 'mk s-' + c }, mk); });
     // shaded precooling area and boundary frames like the original
     C.s('rect', { x: 200, y: 480, width: 575, height: 300, class: 'zone' }, svg);
     C.s('rect', { x: 540, y: 790, width: 1250, height: 330, class: 'zone' }, svg);
     C.s('rect', { x: 20, y: 40, width: 1780, height: 1290, class: 'sheet' }, svg);
-    const lay = { feed: 'gas', lng: 'gas', fuel: 'gas', pr: 'pr', lr: 'lr', sr: 'sr', hhc: 'hhc' };
+    const lay = { feed: 'gas', lng: 'gas', fuel: 'gas', pr: 'pr', lr: 'lr', sr: 'sr', s27: 'to', sig: 'to' };
     for (const l of PID.L) {
       if (l.hidden) continue;
       const d = 'M' + l.pts.map(p => p.join(',')).join('L');
@@ -209,7 +209,7 @@
     }
     for (const e of PID.E) {
       const layer = { comp: 0 }[e.type];
-      const cls = e.id.startsWith('pr') || e.id.startsWith('td') || e.id.startsWith('lv') || e.id.startsWith('pc') ? 'pr' : e.id.startsWith('lr') || e.id === 'lchx' ? 'lr' : e.id.startsWith('sr') || e.id === 'schx' ? 'sr' : e.type === 'hhc' || ['reflux', 'refluxpump', 'reboiler', 'botpump'].includes(e.id) ? 'hhc' : e.type === 'takeoff' ? 'to' : 'gas';
+      const cls = e.type === 'takeoff' || e.id.startsWith('rv-') ? 'to' : e.id.startsWith('pr') || e.id.startsWith('td') || e.id.startsWith('lv') || e.id.startsWith('pc') ? 'pr' : e.id.startsWith('lr') || e.id === 'lchx' ? 'lr' : e.id.startsWith('sr') || e.id === 'schx' ? 'sr' : e.type === 'hhc' || ['reflux', 'refluxpump', 'reboiler', 'botpump'].includes(e.id) ? 'hhc' : e.type === 'takeoff' ? 'to' : 'gas';
       const g = C.s('g', { class: `eq eq-${e.type} layer-${cls}`, tabindex: 0, role: 'button', 'aria-label': e.name, 'data-id': e.id }, svg);
       drawEq(g, e);
       const info = { kind: 'eq', e };
@@ -217,6 +217,14 @@
       g.addEventListener('click', () => { pidInfo(info, true); });
       g.addEventListener('keydown', ev => { if (ev.key === 'Enter') location.hash = 'equipment/' + e.eq; });
       g.addEventListener('dblclick', () => { location.hash = 'equipment/' + e.eq; });
+    }
+    for (const t of PID.G || []) {
+      const g = C.s('g', { class: `ctag ${t.kind} layer-ctl`, tabindex: 0, role: 'button', 'aria-label': `${t.t}: ${t.cv}` }, svg);
+      C.s('line', { x1: t.x, y1: t.y, x2: t.ax, y2: t.ay, class: 'ctlead' }, g);
+      C.s('circle', { cx: t.x, cy: t.y, r: 13, class: 'ctbub' }, g);
+      const tt = C.s('text', { x: t.x, y: t.y + 4, class: 'cttx', 'text-anchor': 'middle' }, g); tt.textContent = t.t;
+      const info = { kind: 'tag', t };
+      g.addEventListener('mouseenter', () => pidInfo(info)); g.addEventListener('focus', () => pidInfo(info)); g.addEventListener('click', () => pidInfo(info, true));
     }
     for (const t of PID.T) { const tx = C.s('text', { x: t.x, y: t.y, class: 'pidtx' + (t.small ? ' small' : '') }, svg); tx.textContent = t.s; }
     // title block
@@ -255,7 +263,8 @@
       case 'hhc': S_('rect', { x: e.x - 15, y: e.y - 95, width: 30, height: 190, rx: 12, class: 'eqbody' }, g); for (let k = 0; k < 7; k++) S_('line', { x1: e.x - 15, x2: e.x + 15, y1: e.y - 70 + k * 22, y2: e.y - 70 + k * 22, class: 'eqline' }, g); lab(e.x - 22, e.y + 110, 'Scrub column', 'start'); break;
       case 'pump': S_('circle', { cx: e.x, cy: e.y, r: 12, class: 'eqbody' }, g); break;
       case 'exch': case 'exch2': S_('rect', { x: e.x - 30, y: e.y - 17, width: 60, height: 34, class: 'eqbody' }, g); break;
-      case 'takeoff': S_('circle', { cx: e.x, cy: e.y, r: 16, class: 'eqbody takeoff' }, g); lab(e.x, e.y + 7, 'FF'); break;
+      case 'takeoff': S_('circle', { cx: e.x, cy: e.y, r: 16, class: 'eqbody takeoff' }, g); lab(e.x, e.y + 5, e.id.startsWith('ff-') ? 'FF' : 'FF'); break;
+      case 'boundary': S_('path', { d: `M${e.x - 12},${e.y - 10}L${e.x + 12},${e.y - 10}L${e.x},${e.y + 10}z`, class: 'eqbody' }, g); break;
       case 'gtgbox': S_('rect', { x: e.x - 70, y: e.y - 40, width: 200, height: 80, rx: 8, class: 'eqbody gtg' }, g); lab(e.x + 30, e.y - 8, 'Power island'); lab(e.x + 30, e.y + 14, '5 × GTG, fuel = own gas'); break;
     }
   }
@@ -264,6 +273,17 @@
     const el = $('#pidinfo'); if (!el) return;
     if (sticky) currentInfo = info;
     if (!info) { el.innerHTML = '<p class="muted">Hover a line or a unit. Click to keep it here; double-click a unit to open its page.</p>'; updatePw(); return; }
+    if (info.kind === 'tag') {
+      const t = info.t, kindName = { act: 'Active constraint', soc: 'Unconstrained degree of freedom', reg: 'Regulatory loop' }[t.kind];
+      el.innerHTML = `<h3>${t.t}: ${kindName}</h3>${reading('Controlled variable (CV)', t.cv, '')}${reading('Manipulated variable (MV)', t.mv, '')}<p class="caption">${t.note.replace('[JS2006]', `<a class="cite" href="#sources">[${DATA.critSrc.JS2006}]</a>`)}</p><p class="caption">Jensen &amp; Skogestad count 26 MVs, 12 active constraints and 13 unconstrained DOF, of which 4 remain in operation when compositions are fixed.</p>`;
+      updatePw(); return;
+    }
+    if (info.e && /^(ff-|rv-)/.test(info.e.id)) {
+      const n = info.e.id.endsWith('27') || info.e.id === 'ff-3' ? 3 : +info.e.id.slice(-1);
+      const rc = window.FS.build(S.r).ratio[n - 1];
+      el.innerHTML = `<h3>${rc.id}: ratio control at the ${rc.at.toLowerCase()}</h3>${reading('Measured (wild) flow', rc.wild, '')}${reading('Make-up from', rc.from, '')}${reading('Into', rc.to, '')}${reading('Manipulated', rc.valve, '')}${reading('Make-up ratio r (base case)', f2(rc.r), '')}<p class="caption">FF = flow-fraction (ratio) controller: setpoint F<sub>make-up</sub> = r · F<sub>wild</sub>. One valve, on the make-up line. At steady state the make-up only replaces losses; changing r is how the loop composition is moved. ${n === 3 ? 'System 27 composition is a placeholder (50 % C₂ / 50 % C₃) until confirmed.' : ''}</p><p><a href="#equipment/takeoff">Open the ratio-control page</a></p>`;
+      updatePw(); return;
+    }
     if (info.kind === 'line') {
       const st = stateOf(info.l.st);
       el.innerHTML = `<h3>${info.l.name}</h3>` + (st ? reading('Temperature', f1(st.T - K), '°C') + reading('Pressure', f2(st.P / 1e5), 'bar') + `<p class="phase">${phaseName(st)}</p><p class="caption">Model state <code>${info.l.st}</code>, base case.</p>` : '<p class="muted">No model state for this line (outside the model boundary or a local loop).</p>');
@@ -298,10 +318,36 @@
       <div class="cols2"><div><h3>Inputs</h3><ul class="tight">${c.inputs.map(x => `<li>${x}</li>`).join('')}</ul></div><div><h3>Outputs</h3><ul class="tight">${c.outputs.map(x => `<li>${x}</li>`).join('')}</ul></div></div>
       <h3>Constraints, and why they exist</h3><ol class="cons">${c.constraints.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol>
       <h3>Phase behaviour</h3><p>${c.phase}</p>
+      <div id="eqx"></div>
       <p><a href="#plant/${key}">Show these units on the P&amp;ID</a></p>
       <div id="eqcalc"></div>`;
+    eqxRender($('#eqx'), key);
     if (c.calc) calcWidget($('#eqcalc'), c.calc);
   };
+  const citeTok = t => t.replace(/\[assumed\]/g, '<span class="chip part">assumed</span>').replace(/\[([A-Z0-9a-z]+)\]/g, (m, k) => DATA.critSrc[k] ? `<a class="cite" href="#sources">[${DATA.critSrc[k]}]</a>` : m);
+  function eqxRender(el, key) {
+    const x = (window.EQX || {})[key]; if (!x) { el.innerHTML = ''; return; }
+    const draw = () => {
+      if (!S.r) return;
+      const fs = window.FS.build(S.r);
+      const sl = id => { const s = fs.stream(id); return s ? `${s.name}: ${f1(s.T - K)} °C, ${f2(s.P / 1e5)} bar, ${f0(s.F)} mol/s, ${s.phase === 'V' ? 'vapour' : s.phase === 'L' ? 'liquid' : f1(s.vf * 100) + ' % vapour'}` : id; };
+      let io = '';
+      if (x.units.length) {
+        io = `<table class="tbl iotbl"><thead><tr><th>Unit</th><th>In</th><th>Out</th><th class="num">Duty / power</th></tr></thead><tbody>${x.units.map(id => { const u = fs.units.find(q => q.id === id); if (!u) return ''; const hot = (u.ins || []).map(sl).join('<br>'), out = (u.outs || []).map(sl).join('<br>'); const cold = u.cold ? `<br><span class="muted">Cold side: ${sl(u.cold[0])} → ${sl(u.cold[1])}</span>` : ''; return `<tr><td>${u.name}${u.Fc ? `<br><span class="muted">PR flow ${f0(u.Fc)} mol/s</span>` : ''}</td><td>${hot}</td><td>${out}${cold}</td><td class="num">${u.W ? f3(u.W / 1e6) + ' MW shaft' : u.Q ? f2(u.Q / 1e6) + ' MW' : '–'}${u.dTmin != null ? `<br>min ΔT ${f2(u.dTmin)} K` : ''}${u.ratio ? `<br>ratio ${f2(u.ratio)}` : ''}</td></tr>`; }).join('')}</tbody></table>`;
+      } else if (x.special === 'separators') {
+        io = `<table class="tbl iotbl"><thead><tr><th>Separator</th><th>Feed</th><th class="num">β</th><th>Vapour → </th><th>Liquid → </th></tr></thead><tbody>${fs.separators.map(p => `<tr><td>${p.name}</td><td>${f1(p.T - K)} °C, ${f2(p.P / 1e5)} bar</td><td class="num">${f1(p.beta * 100)} %</td><td>${f0(p.V)} mol/s → ${p.vapTo}</td><td>${f0(p.L)} mol/s → ${p.liqTo}</td></tr>`).join('')}</tbody></table>`;
+      } else if (x.special === 'ratio') {
+        io = `<table class="tbl iotbl"><thead><tr><th>Controller</th><th>Measured (wild)</th><th>Make-up from</th><th>Valve</th><th class="num">r</th></tr></thead><tbody>${fs.ratio.map(q => `<tr><td>${q.id}, ${q.at}</td><td>${q.wild}</td><td>${q.from}<br><span class="muted">z = ${q.z.map(v => f3(v)).join(' / ')}</span></td><td>${q.valve}</td><td class="num">${f2(q.r)}</td></tr>`).join('')}</tbody></table>`;
+      }
+      el.innerHTML = `<h3>Model equations (steady state)</h3><ol class="eqlist">${x.eqs.map(e => `<li>${citeTok(e)}</li>`).join('')}</ol>
+        <h3>Parameters</h3><table class="tbl eqtbl"><thead><tr><th>Parameter</th><th>Value</th><th>Source</th></tr></thead><tbody>${x.params.map(([a, b, c]) => `<tr><td>${a}</td><td>${b}</td><td>${citeTok(c)}</td></tr>`).join('')}</tbody></table>
+        ${io ? `<h3>Numbers in → out (base case, 1 kmol/s feed)</h3>${io}` : ''}
+        <h3>Plausible in a real plant?</h3><p>${citeTok(x.plaus)}</p>`;
+    };
+    eqxDraw = draw; draw();
+    if (!eqxHooked) { eqxHooked = true; onChange(() => eqxDraw && eqxDraw()); }
+  }
+  let eqxDraw = null, eqxHooked = false;
 
   function calcWidget(el, kind) {
     el.innerHTML = '<h3>Live calculation</h3>';

@@ -10,27 +10,12 @@
   const eq = (type, id, x, y, o = {}) => E.push(Object.assign({ type, id, x, y }, o));
   const tx = (x, y, s, o = {}) => T.push(Object.assign({ x, y, s }, o));
 
-  // ---------- Feed and heavy-hydrocarbon removal (left) ----------
+  // ---------- Feed (left). Scrub column removed from scope: feed goes straight to liquefaction ----------
   ln('feed', [[60, 268], [235, 268], [235, 300]], { name: 'Dry feed gas from pretreatment', st: 'feed', arrow: true });
   eq('cooler', 'feed-sw', 235, 318, { eq: 'swcooler', name: 'Feed gas seawater cooler' });
   ln('feed', [[235, 336], [235, 572]], { name: 'Feed gas to NG precooler', st: 'feed', arrow: true });
-  ln('feed', [[215, 600], [125, 600], [125, 1025], [150, 1025]], { name: 'Precooled feed to scrub column', st: 'ng1', arrow: true });
-  ln('feed', [[170, 945], [170, 640], [215, 640]], { name: 'Scrub column overhead back to NG precooler', st: 'ng1', arrow: true });
-  ln('feed', [[235, 670], [235, 820], [322, 820]], { name: 'Partially condensed gas to reflux drum', st: 'ng2', arrow: true });
-  ln('feed', [[345, 798], [345, 780], [450, 780], [450, 1065], [735, 1065], [735, 1012]], { name: 'Light gas (yellow) to liquefaction exchanger = NG1 in the model', st: 'ng2', arrow: true, key: 'ng1line' });
-  ln('feed', [[455, 1065], [455, 1150]], { name: 'Line to flare (Fakkel)', arrow: true, thin: true });
-  eq('hhc', 'scrub', 165, 1040, { eq: 'scrub', name: 'Scrub column (heavy-hydrocarbon removal)' });
-  eq('drumV', 'reflux', 345, 830, { eq: 'scrub', name: 'Scrub column reflux drum', h: 64 });
-  eq('pump', 'refluxpump', 320, 965, { eq: 'scrub', name: 'Reflux pump' });
-  eq('exch', 'reboiler', 212, 1095, { eq: 'scrub', name: 'Scrub column reboiler (hot oil)' });
-  eq('pump', 'botpump', 205, 1175, { eq: 'scrub', name: 'Bottoms pump' });
-  ln('hhc', [[345, 862], [345, 965], [337, 965]], { name: 'Reflux liquid', thin: true });
-  ln('hhc', [[303, 965], [190, 965]], { name: 'Reflux to column top', arrow: true, thin: true });
-  ln('hhc', [[180, 1125], [196, 1125], [212, 1110]], { name: 'Reboiler circuit', thin: true });
-  ln('hhc', [[165, 1135], [165, 1175], [190, 1175]], { name: 'Column bottoms', thin: true });
-  ln('hhc', [[220, 1175], [300, 1175], [300, 1225], [340, 1225]], { name: 'Condensate (heavy hydrocarbons) to fractionation', arrow: true, thin: true });
-  tx(60, 255, 'Dry feed gas'); tx(300, 1245, 'Condensate to fractionation', { small: true });
-
+  ln('feed', [[235, 670], [235, 780], [450, 780], [450, 1065], [735, 1065], [735, 1012]], { name: 'Precooled NG to liquefaction SWHE tube side', st: 'ng2', arrow: true, key: 'ng1line' });
+  tx(60, 255, 'Dry feed gas');
   // ---------- Precooling cycle (blue) ----------
   eq('pfhe', 'pc-ng', 215, 570, { w: 75, h: 100, eq: 'pfhe', name: 'NG precooler (plate-fin, two PR pressure levels)' });
   eq('pfhe', 'pc-ref', 470, 570, { w: 150, h: 100, eq: 'pfhe', name: 'Refrigerant precooler (plate-fin): cools LR and SR' });
@@ -78,8 +63,12 @@
   ln('pr', [[1017, 185], [818, 185]], { name: 'PR between seawater coolers', st: 'prDis', arrow: true });
   ln('pr', [[782, 185], [690, 185], [690, 200]], { name: 'Condensed PR to accumulator', st: 'prLiq', arrow: true });
   ln('pr', [[345, 760], [345, 790], [430, 790]], { name: 'PR to other systems (refrigerant to 26-/27- exchangers)', thin: true, arrow: true });
-  ln('pr', [[800, 525], [905, 525], [905, 545]], { name: 'PR returning from other systems', thin: true, arrow: true });
-  tx(430, 805, 'PR to systems 26 / 27', { small: true }); tx(760, 518, 'PR from system 27', { small: true });
+  ln('s27', [[770, 525], [838, 525]], { name: 'From System 27: refrigerant make-up (different composition from PR)' });
+  ln('s27', [[862, 525], [905, 525], [905, 545]], { name: 'From System 27 after ratio valve, into the precooling line', arrow: true });
+  eq('valve', 'rv-27', 850, 525, { eq: 'takeoff', name: 'Ratio valve FF-3: System 27 make-up into PR' });
+  eq('takeoff', 'ff-3', 850, 488, { eq: 'takeoff', name: 'FF-3 ratio controller: System 27 make-up / PR circulation' });
+  ln('sig', [[850, 504], [850, 515]], { name: 'FF-3 output to its valve' });
+  tx(430, 805, 'PR to systems 26 / 27', { small: true }); tx(700, 545, 'From System 27', { small: true });
 
   // ---------- Liquefaction cycle (purple) ----------
   eq('comp', 'lr-k', 1355, 625, { eq: 'compressor', name: 'LR compressor', pw: 'lr' });
@@ -123,30 +112,47 @@
 
   // ---------- LNG path (gold) ----------
   ln('lng', [[740, 930], [740, 905], [790, 905], [790, 1060], [1018, 1060], [1018, 1012]], { name: 'NG2 (liquefied) to subcooling exchanger', st: 'ng3', arrow: true, key: 'ng2line' });
-  ln('lng', [[1018, 930], [1018, 900], [1265, 900], [1265, 1040]], { name: 'NG3 = subcooled LNG (−155 °C) to NRU reboiler', st: 'ng4', arrow: true, key: 'ng3line' });
-  eq('exch2', 'nru-reb', 1198, 1057, { eq: 'nru', name: 'NRU reboiler heated by LNG' });
-  ln('lng', [[1265, 1075], [1265, 1140], [1218, 1140], [1210, 1158]], { name: 'LNG to liquid expander', st: 'ng4', arrow: true });
-  eq('turb', 'lng-exp', 1200, 1180, { eq: 'expander', name: 'LNG liquid expander with generator' });
-  eq('valve', 'lng-byp', 1300, 1250, { eq: 'jtvalve', name: 'LNG JT bypass valve' });
-  ln('lng', [[1205, 1215], [1205, 1265], [1390, 1265], [1390, 935], [1530, 935]], { name: 'LNG after expander to NRU column top', st: 'lng', arrow: true });
-  eq('column', 'nru', 1550, 990, { eq: 'nru', name: 'Nitrogen removal (NRU) column, about 1.3 bar' });
-  ln('lng', [[1530, 1040], [1440, 1040], [1440, 1060], [1232, 1060]], { name: 'Column liquid to reboiler', thin: true, arrow: true });
-  ln('lng', [[1198, 1075], [1198, 1095], [1450, 1095], [1450, 1060], [1530, 1060]], { name: 'Reboiled vapour back to column', thin: true, arrow: true });
-  ln('lng', [[1550, 1090], [1550, 1160], [1580, 1160]], { name: 'LNG product to storage', st: 'lng', arrow: true });
-  eq('drumV', 'lng-pump', 1595, 1160, { eq: 'nru', name: 'LNG to storage (rundown)', h: 44 });
-  ln('fuel', [[1550, 890], [1550, 885], [1672, 885]], { name: 'N2-rich end-flash gas from column top', arrow: true });
-  eq('cooler2', 'nru-hx', 1690, 885, { eq: 'nru', name: 'End-flash gas exchanger (cold recovery)' });
-  ln('fuel', [[1708, 885], [1790, 885]], { name: 'Warm end-flash gas to fuel gas / compressor (system 27)', arrow: true });
-  ln('fuel', [[1300, 885], [1520, 885], [1520, 830]], { name: 'Fuel gas / flare connection', thin: true, arrow: true });
-  tx(1720, 875, 'Fuel gas', { small: true }); tx(1600, 1195, 'LNG to storage', { small: true });
+  ln('lng', [[1018, 930], [1018, 900], [1265, 900], [1265, 1100]], { name: 'LNG product, −155 °C, leaves the model boundary', st: 'ng4', arrow: true, key: 'ng3line' });
+  eq('boundary', 'lng-out', 1265, 1125, { eq: 'schx', name: 'Model boundary: LNG product (end flash, NRU and storage are outside the model)' });
+  tx(1285, 1130, 'LNG product (to end flash / NRU / storage, outside the model)', { small: true });
 
-  // ---------- Ratio take-offs (refrigerant make-up) ----------
-  eq('takeoff', 'to-pr', 450, 1000, { eq: 'takeoff', name: 'Ratio take-off: light gas → precooling refrigerant make-up' });
-  eq('takeoff', 'to-lr', 790, 960, { eq: 'takeoff', name: 'Ratio take-off at NG2 → liquefaction refrigerant make-up' });
-  eq('takeoff', 'to-sr', 1150, 900, { eq: 'takeoff', name: 'Ratio take-off at NG3 → subcooling refrigerant make-up' });
+  // ---------- Ratio controls (one valve per ratio, on the make-up line) ----------
+  // FF-1: NG at the liquefaction SWHE inlet -> LR loop
+  ln('feed', [[620, 1065], [620, 1058]], { name: 'NG take-off to LR make-up', thin: true });
+  eq('valve', 'rv-1', 620, 1043, { eq: 'takeoff', name: 'Ratio valve FF-1: NG make-up into LR', v: true });
+  ln('feed', [[620, 1030], [620, 1021]], { name: 'NG make-up joins the LR line', thin: true, arrow: true });
+  eq('takeoff', 'ff-1', 582, 1043, { eq: 'takeoff', name: 'FF-1 ratio controller: NG make-up / LR circulation (liquefaction SWHE)' });
+  ln('sig', [[598, 1043], [610, 1043]], { name: 'FF-1 output to its valve' });
+  // FF-2: liquefied NG at the subcooling SWHE inlet -> SR loop
+  ln('lng', [[790, 990], [797, 990]], { name: 'NG take-off to SR make-up', thin: true });
+  eq('valve', 'rv-2', 808, 990, { eq: 'takeoff', name: 'Ratio valve FF-2: NG make-up into SR' });
+  ln('lng', [[819, 990], [825, 990]], { name: 'NG make-up joins the SR line', thin: true, arrow: true });
+  eq('takeoff', 'ff-2', 808, 953, { eq: 'takeoff', name: 'FF-2 ratio controller: NG make-up / SR circulation (subcooling SWHE)' });
+  ln('sig', [[808, 969], [808, 980]], { name: 'FF-2 output to its valve' });
 
   // ---------- Power island (off-sheet) ----------
   eq('gtgbox', 'gtg', 160, 150, { eq: 'gtg', name: 'Power island: 5 gas-turbine generators (outside System 25)' });
 
-  root.PID = { L, E, T, W: 1820, H: 1340 };
+  // ---------- Control structure (Skogestad): CV ↔ MV tags ----------
+  // kind: 'act' = active constraint, 'soc' = unconstrained DOF (self-optimizing CV still to select), 'reg' = regulatory
+  const G = [];
+  const tag = (id, x, y, t, kind, ax, ay, cv, mv, note) => G.push({ id, x, y, t, kind, ax, ay, cv, mv, note });
+  tag('sh1', 262, 528, 'SH', 'act', 280, 552, 'Superheat of the MP PR vapour = 10 K', 'PR MP level/choke valve', 'Active: less superheat saves power, but the suction must stay dry [JS2006].');
+  tag('sh2', 262, 735, 'SH', 'act', 282, 708, 'Superheat of the LP PR vapour = 10 K', 'PR LP level/choke valve', 'Active, as above.');
+  tag('sh3', 628, 930, 'SH', 'act', 650, 905, 'Superheat of LR leaving the liquefaction SWHE = 10 K', 'LR JT valve', 'Active, as above.');
+  tag('sh4', 1000, 1282, 'SH', 'act', 970, 1255, 'Superheat of SR leaving the subcooling SWHE = 10 K', 'SR JT valve / expander', 'Active, as above.');
+  tag('pc1', 1000, 590, 'PC', 'act', 977, 570, 'PR low pressure = 2 bar', 'Active charge (PR inventory in the accumulator)', 'Active: lowest allowed pressure minimises compression work [JS2006].');
+  tag('pc2', 1380, 800, 'PC', 'act', 1357, 785, 'LR low pressure = 2 bar', 'Active charge (LR inventory)', 'Active, as above.');
+  tag('pc3', 1555, 760, 'PC', 'act', 1580, 740, 'SR low pressure = 2 bar', 'Active charge (SR inventory)', 'Active, as above.');
+  tag('sw1', 1062, 160, 'SW', 'act', 1048, 172, 'PR condenser outlet at minimum temperature', 'Seawater flow (fully open)', 'Active: maximum cooling is always optimal [JS2006].');
+  tag('sw2', 1402, 215, 'SW', 'act', 1388, 228, 'LR cooler outlet at minimum temperature', 'Seawater flow (fully open)', 'Active.');
+  tag('sw3', 1642, 525, 'SW', 'act', 1628, 538, 'SR intercooler outlet at minimum temperature', 'Seawater flow (fully open)', 'Active.');
+  tag('sw4', 1692, 275, 'SW', 'act', 1678, 288, 'SR aftercooler outlet at minimum temperature', 'Seawater flow (fully open)', 'Active.');
+  tag('tc1', 1300, 960, 'TC', 'act', 1265, 960, 'LNG temperature = −155 °C', 'SR compressor stage 1 speed', 'Active: colder than needed costs power [JS2006].');
+  tag('so1', 182, 600, 'TC', 'soc', 215, 600, 'NG temperature after the MP level (−17 °C)', 'PR compressor (HP casing) speed', 'Unconstrained DOF: the CV must be chosen by self-optimizing control (B300). Pairing illustrative.');
+  tag('so2', 182, 655, 'TC', 'soc', 215, 655, 'NG temperature after the LP level (−52 °C)', 'PR compressor (LP casing) speed', 'Unconstrained DOF, as above.');
+  tag('so3', 765, 878, 'TC', 'soc', 740, 905, 'NG temperature after the liquefaction SWHE (−75 °C)', 'LR compressor speed', 'Unconstrained DOF, as above.');
+  tag('so4', 1580, 515, 'PC', 'soc', 1615, 532, 'SR intermediate pressure (28 bar)', 'SR compressor stage 2 speed', 'Unconstrained DOF, as above.');
+
+  root.PID = { L, E, T, G, W: 1820, H: 1340 };
 })(typeof window !== 'undefined' ? window : globalThis);
