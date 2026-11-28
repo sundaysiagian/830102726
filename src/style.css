@@ -429,3 +429,10 @@ body { font-size: 0.9375rem; line-height: 1.5; }
 .stlab { font-size: 15px; fill: var(--color-ink); paint-order: stroke; stroke: var(--color-paper); stroke-width: 4px; pointer-events: none; font-variant-numeric: tabular-nums; }
 .pidsvg:not(.show-num) .stlab { display: none; }
 .pidinfo .us { border: none; padding: 0; background: none; } .pidinfo .us-row { grid-template-columns: minmax(0, 1fr); } .pidinfo .us-unit::before, .pidinfo .us-unit::after { content: none; } .pidinfo .us-cold { grid-template-columns: minmax(0, 1fr); } .pidinfo .usarr { display: none; }
+
+/* merged pages: parts separated by a rule, not by pages */
+.part + .part { margin-top: var(--space-2xl, 3rem); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule-2); }
+.part > * + * { margin-top: var(--space-sm); }
+.part > h2, .part > .cols2, .part > .eqgrid, .part > .toolbar { margin-top: var(--space-lg); }
+.part > h2.parth { margin-top: 0; font-size: var(--text-xl); max-width: none; }
+.fold summary { cursor: pointer; font-weight: 600; font-size: var(--text-md); padding: var(--space-xs) 0; } .fold[open] summary { margin-bottom: var(--space-xs); }

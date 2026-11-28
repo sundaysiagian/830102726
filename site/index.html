@@ -491,11 +491,18 @@ body { font-size: 0.9375rem; line-height: 1.5; }
 .stlab { font-size: 15px; fill: var(--color-ink); paint-order: stroke; stroke: var(--color-paper); stroke-width: 4px; pointer-events: none; font-variant-numeric: tabular-nums; }
 .pidsvg:not(.show-num) .stlab { display: none; }
 .pidinfo .us { border: none; padding: 0; background: none; } .pidinfo .us-row { grid-template-columns: minmax(0, 1fr); } .pidinfo .us-unit::before, .pidinfo .us-unit::after { content: none; } .pidinfo .us-cold { grid-template-columns: minmax(0, 1fr); } .pidinfo .usarr { display: none; }
+
+
+.part + .part { margin-top: var(--space-2xl, 3rem); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule-2); }
+.part > * + * { margin-top: var(--space-sm); }
+.part > h2, .part > .cols2, .part > .eqgrid, .part > .toolbar { margin-top: var(--space-lg); }
+.part > h2.parth { margin-top: 0; font-size: var(--text-xl); max-width: none; }
+.fold summary { cursor: pointer; font-weight: 600; font-size: var(--text-md); padding: var(--space-xs) 0; } .fold[open] summary { margin-bottom: var(--space-xs); }
 </style>
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="#goal" aria-label="TA2627.01.038 LNG Control, start page">
+  <a class="brand" href="#overview" aria-label="TA2627.01.038 LNG Control, start page">
     <img src="data:image/png;base64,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" alt="ITB logo" width="28" height="38">
     <span class="brandtext"><b>TA2627.01.038</b><span>LNG Control</span></span>
   </a>
@@ -504,17 +511,11 @@ body { font-size: 0.9375rem; line-height: 1.5; }
 <div class="shell">
 <nav class="sidenav" id="sidenav" aria-label="Sections">
   <ul>
-    <li><a href="#goal" data-nav="goal">Goal</a></li>
-    <li><a href="#problem" data-nav="problem">Problem</a></li>
-    <li><a href="#method" data-nav="method">Method</a></li>
-    <li><a href="#plant" data-nav="plant">P&amp;ID (System 25)</a></li>
-    <li><a href="#streams" data-nav="streams">Stream map</a></li>
-    <li><a href="#equipment" data-nav="equipment">Equipment</a></li>
-    <li><a href="#phase" data-nav="phase">Phase behaviour</a></li>
-    <li><a href="#model" data-nav="model">Mathematical model</a></li>
-    <li><a href="#optimize" data-nav="optimize">Optimisation</a></li>
-    <li><a href="#control" data-nav="control">Control</a></li>
-    <li><a href="#plan" data-nav="plan">Plan (B300 to B500)</a></li>
+    <li><a href="#overview" data-nav="overview">Goal and problem</a></li>
+    <li><a href="#plant" data-nav="plant">Plant: P&amp;ID, streams, units</a></li>
+    <li><a href="#model" data-nav="model">Thermodynamics and model</a></li>
+    <li><a href="#method" data-nav="method">Method, optimisation, control</a></li>
+    <li><a href="#plan" data-nav="plan">Plan</a></li>
     <li><a href="#sources" data-nav="sources">Sources</a></li>
   </ul>
 </nav>
@@ -522,8 +523,8 @@ body { font-size: 0.9375rem; line-height: 1.5; }
 <main id="main">
 <noscript><p class="panel">This page computes the plant model in your browser. Please enable JavaScript.</p></noscript>
 
-<!-- ============ GOAL ============ -->
-<section class="page" id="page-goal" data-page="goal">
+<section class="page" id="page-overview" data-page="overview">
+<div class="part" id="sec-goal">
   <h1>Liquefaction at the lowest cost per hour</h1>
   <p class="lead">J is the goal: fuel gas burnt plus CO₂ paid, minus LNG sold.</p>
   <div class="eqblock"><div class="eqs"><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>J</mi><mo>&#x0003D;</mo><msub><mi>p</mi><mrow><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi></mrow></mrow></msub><mspace width="0.167em" /><msub><mover><mrow><mi>Q</mi></mrow><mo>&#x002D9;</mo></mover><mrow><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">l</mi></mrow></mrow></msub><mo>&#x0002B;</mo><msub><mi>p</mi><mrow><mrow><mi mathvariant="normal">C</mi><msub><mi mathvariant="normal">O</mi><mn>2</mn></msub></mrow></mrow></msub><mspace width="0.167em" /><msub><mover><mrow><mi>m</mi></mrow><mo>&#x002D9;</mo></mover><mrow><mrow><mi mathvariant="normal">C</mi><msub><mi mathvariant="normal">O</mi><mn>2</mn></msub></mrow></mrow></msub><mo>&#x02212;</mo><msub><mi>p</mi><mrow><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">G</mi></mrow></mrow></msub><mspace width="0.167em" /><msub><mover><mrow><mi>E</mi></mrow><mo>&#x002D9;</mo></mover><mrow><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">G</mi></mrow></mrow></msub></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover><mrow><mi>Q</mi></mrow><mo>&#x002D9;</mo></mover><mrow><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">l</mi></mrow></mrow></msub><mspace width="0.167em" /><mo stretchy="false">[</mo><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">B</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">u</mi><mo>&#x0002F;</mo><mi mathvariant="normal">h</mi></mrow><mo stretchy="false">]</mo><mo>&#x0003D;</mo><mn>3.412</mn><mo>&#x000B7;</mo><mfrac><mrow><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">V</mi></mrow></mrow><mrow><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">V</mi></mrow></mrow></mfrac><mo>&#x000B7;</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msub><mi>&#x003B7;</mi><mrow><mi>G</mi><mi>T</mi></mrow></msub></mrow></mfrac><mrow><mo stretchy="true" fence="true" form="prefix">&#x00028;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>c</mi></msub><msub><mi>W</mi><mi>c</mi></msub></mrow><mrow><msub><mi>&#x003B7;</mi><mrow><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">e</mi></mrow></mrow></msub></mrow></mfrac><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>x</mi></msub><msub><mi>W</mi><mi>x</mi></msub><mo>&#x02212;</mo><msub><mi>P</mi><mrow><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub><mo stretchy="true" fence="true" form="postfix">&#x00029;</mo></mrow><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>P</mi><mrow><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover><mrow><mi>m</mi></mrow><mo>&#x002D9;</mo></mover><mrow><mrow><mi mathvariant="normal">C</mi><msub><mi mathvariant="normal">O</mi><mn>2</mn></msub></mrow></mrow></msub><mo>&#x0003D;</mo><mi>E</mi><mi>F</mi><mo>&#x000B7;</mo><msub><mover><mrow><mi>Q</mi></mrow><mo>&#x002D9;</mo></mover><mrow><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">l</mi></mrow></mrow></msub><mo>&#x0002C;</mo><mspace width="1em" /><mi>E</mi><mi>F</mi><mo>&#x0003D;</mo><mn>53.06</mn><mtext>&#x000A0;</mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">g</mi><mo>&#x0002F;</mo><mi mathvariant="normal">M</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">B</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">u</mi></mrow><mo>&#x0002C;</mo><mspace width="1em" /><msub><mi>p</mi><mrow><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">s</mi></mrow></mrow></msub><mo>&#x0003D;</mo><mn>9</mn><mtext>&#x000A0;</mtext><mrow><mi mathvariant="normal">U</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">D</mi><mo>&#x0002F;</mo><mi mathvariant="normal">M</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">B</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">u</mi></mrow></mrow></math></div></div>
@@ -556,11 +557,9 @@ body { font-size: 0.9375rem; line-height: 1.5; }
       <p class="caption" id="econcheck"></p>
     </div>
   </div>
-</section>
-
-<!-- ============ PROBLEM ============ -->
-<section class="page" id="page-problem" data-page="problem" hidden>
-  <h1>One plant, three refrigeration cycles, conditions that keep changing</h1>
+</div>
+<div class="part" id="sec-problem">
+  <h2 class="parth">One plant, three refrigeration cycles, conditions that keep changing</h2>
   <p class="lead">Hammerfest LNG on Melkøya liquefies Snøhvit gas with the Mixed Fluid Cascade (MFC) process. Three refrigerant loops cool the gas in steps: precooling to about −50 °C, liquefaction to about −80 °C and subcooling to −155 °C, all at about 60 bar.</p>
   <div id="bfd" class="figure wide"></div>
   <p class="caption">Block flow of the plant around System 25. Grey blocks are outside our scope. Numbers from Oil &amp; Gas Journal (2007), Equinor and GE, see Sources.</p>
@@ -583,73 +582,39 @@ body { font-size: 0.9375rem; line-height: 1.5; }
   <h2>Academic model versus the real plant</h2>
   <p>Jensen &amp; Skogestad (2006) is the starting model; System 25 has more units than the paper. The model boundary runs from the feed after pretreatment to the LNG leaving the subcooling SWHE.</p>
   <div id="difftable"></div>
+</div>
 </section>
 
-<!-- ============ METHOD ============ -->
-<section class="page" id="page-method" data-page="method" hidden>
-  <h1>From the cost to the control structure</h1>
-  <p class="lead">Skogestad’s procedure turns the cost J into a control structure in seven steps. Scenarios have a place in it, as a test set, not as the method.</p>
-
-  <h2>Skogestad’s plantwide procedure</h2>
-  <p>Steps S1 to S4 decide what to control from the economics; S5 to S7 decide how the control layers deliver it <a class="cite" href="#sources">[22]</a><a class="cite" href="#sources">[34]</a>. Each step has one question, one method and one result that the next step needs.</p>
-  <div id="proc" class="figure wide"></div>
-  <div class="panel" id="procinfo" aria-live="polite"></div>
-
-  <h2>Active-constraint regions of System 25</h2>
-  <p>Step S2 asks which constraints are active and where that set changes, because each set needs its own control structure. A scenario set solves the plant at a few chosen disturbance values: it gives the optimum at those points, not the borders between them. Jacobsen and Skogestad locate each border directly, by solving for the disturbance value at which a constraint becomes active <a class="cite" href="#sources">[32]</a>, and did so for a mixed-refrigerant LNG cycle over feed rate and ambient temperature <a class="cite" href="#sources">[33]</a>. The map applies this to System 25: P<sub>m</sub> optimal at every point, seawater temperature and feed rate on the axes, available power on the slider. Click a point to see its active set.</p>
-  <div class="toolbar" id="rgbar"></div>
-  <div class="cols2 wideleft">
-    <div><div id="rgmap" class="figure"></div><div class="legend" id="rglegend"></div></div>
-    <div class="panel" id="rginfo" aria-live="polite"></div>
-  </div>
-  <div class="cols2">
-    <div><div id="rgcurve" class="figure"></div></div>
-    <div>
-      <h3>Why three seawater levels cannot place the border</h3>
-      <p>While the warm end limits, P<sub>m</sub>* rises by about 0.2 bar per kelvin; at 9.4 °C the cold end takes over and P<sub>m</sub>* stops rising. A test grid at 4, 7 and 11 °C sees that 11 °C behaves differently, but the border could be anywhere in a 4 K interval, and three points cannot tell a kink from a curve. A root search on the active set places it at 9.41 °C with 8 optimisations.</p>
-      <p>The power border slopes because the power needed rises with seawater (10.33 MW at 4 °C, 10.75 MW at 11 °C, 11.53 MW at 18 °C at 1 kmol/s feed), so the largest feed under a fixed power limit falls as the sea warms. Feed rate does not move the warm/cold border: every flow in the model scales with feed, so that border is vertical, the simplest case in Jacobsen and Skogestad’s procedure.</p>
-    </div>
-  </div>
-
-  <h2>Where a scenario set belongs</h2>
-  <p>Skogestad’s loss evaluation does use a finite set of disturbance combinations <a class="cite" href="#sources">[16]</a>. The difference is what is held fixed: the controlled variables, not the optimiser’s answer.</p>
-  <div id="scentable"></div>
-</section>
-
-<!-- ============ PLANT ============ -->
 <section class="page" id="page-plant" data-page="plant" hidden>
-  <h1>System 25 flowsheet</h1>
+<div class="part" id="sec-plant">
+  <h1>System 25: flowsheet, streams and units</h1>
   <p class="lead">Select a line for its temperature, pressure and phase from the model, a unit for its numbers, or a tag for its controlled and manipulated variable. Each unit links to its equipment page.</p>
   <div class="toolbar" id="pidbar"></div>
   <div class="pidwrap"><div id="pid" class="pid"></div><aside id="pidinfo" class="pidinfo" aria-live="polite"></aside></div>
   <div class="legend" id="pidlegend"></div>
   <p class="caption">Redrawn from the Statoil drawing “Snøhvit, System 25, simplified flowsheet, LNG” (SAT a.s, rev 0) <a class="cite" href="#sources">[19]</a>. Model boundary: feed after pretreatment to LNG leaving the subcooling SWHE; scrub column, nitrogen removal, end flash and storage are outside it. Live values come from the steady-state model (base case). Control tags follow the degree-of-freedom analysis of Jensen &amp; Skogestad <a class="cite" href="#sources">[1]</a>; the pairings of the four unconstrained degrees of freedom are illustrative until self-optimizing control selects the CVs.</p>
-</section>
-
-<!-- ============ STREAM MAP ============ -->
-<section class="page" id="page-streams" data-page="streams" hidden>
-  <h1>Stream map: pressure, temperature, heat</h1>
+</div>
+<div class="part" id="sec-streams">
+  <h2 class="parth">Stream map: pressure, temperature, heat</h2>
   <p class="lead">Every stream inside the model boundary, from the feed at 61.5 bar and 11 °C to LNG at −155 °C leaving the subcooling SWHE. Each loop is drawn in the pressure–temperature plane: compression goes up, expansion goes down, coolers and exchangers move left. All numbers come from the steady-state model, base case.</p>
   <div class="wb3">
     <aside class="panel" id="smleft"></aside>
     <div class="figure"><div id="smpt"></div><h3>Heat and power per unit</h3><div id="smheat"></div></div>
     <aside class="panel" id="smright"></aside>
   </div>
-  <h2>All streams</h2>
-  <div class="figure wide" id="smtable"></div>
-</section>
-
-<!-- ============ EQUIPMENT ============ -->
-<section class="page" id="page-equipment" data-page="equipment" hidden>
-  <h1>What each unit does, physically</h1>
+  <details class="fold"><summary>All streams: T, P, flow, phase, enthalpy</summary><div class="figure wide" id="smtable"></div></details>
+</div>
+<div class="part" id="sec-equipment">
+  <h2 class="parth">What each unit does, physically</h2>
   <div class="eqlayout">
     <nav class="eqmenu" id="eqmenu" aria-label="Equipment types"></nav>
     <article class="eqarticle" id="eqbody"></article>
   </div>
+</div>
 </section>
 
-<!-- ============ PHASE ============ -->
-<section class="page" id="page-phase" data-page="phase" hidden>
+<section class="page" id="page-model" data-page="model" hidden>
+<div class="part" id="sec-phase">
   <h1>Where each stream boils and condenses</h1>
   <p class="lead">A mixture does not boil at one temperature. Between its bubble line and dew line it is two-phase. Every limit in the plant (superheat, full condensation, pinch) sits on these lines, and the lines move when the composition moves.</p>
   <div class="cols2 wideleft">
@@ -675,11 +640,9 @@ body { font-size: 0.9375rem; line-height: 1.5; }
       </ul>
     </div>
   </div>
-</section>
-
-<!-- ============ MODEL ============ -->
-<section class="page" id="page-model" data-page="model" hidden>
-  <h1>Mathematical model</h1>
+</div>
+<div class="part" id="sec-model">
+  <h2 class="parth">Mathematical model</h2>
   <p class="lead">A continuous model lets every physical limit enter the optimiser as an equation and lets the loss be mapped. Below are the equations, the variables and a working steady-state version running in this page.</p>
   <h2>Steady state, not dynamic</h2>
   <div class="cols2">
@@ -724,11 +687,41 @@ body { font-size: 0.9375rem; line-height: 1.5; }
   </div>
   <h2>Variables</h2>
   <div id="vars"></div>
+</div>
 </section>
 
-<!-- ============ OPTIMISE ============ -->
-<section class="page" id="page-optimize" data-page="optimize" hidden>
-  <h1>Formulation, loss maps and the global optimum</h1>
+<section class="page" id="page-method" data-page="method" hidden>
+<div class="part" id="sec-method">
+  <h1>From the cost to the control structure</h1>
+  <p class="lead">Skogestad’s procedure turns the cost J into a control structure in seven steps. Scenarios have a place in it, as a test set, not as the method.</p>
+
+  <h2>Skogestad’s plantwide procedure</h2>
+  <p>Steps S1 to S4 decide what to control from the economics; S5 to S7 decide how the control layers deliver it <a class="cite" href="#sources">[22]</a><a class="cite" href="#sources">[34]</a>. Each step has one question, one method and one result that the next step needs.</p>
+  <div id="proc" class="figure wide"></div>
+  <div class="panel" id="procinfo" aria-live="polite"></div>
+
+  <h2>Active-constraint regions of System 25</h2>
+  <p>Step S2 asks which constraints are active and where that set changes, because each set needs its own control structure. A scenario set solves the plant at a few chosen disturbance values: it gives the optimum at those points, not the borders between them. Jacobsen and Skogestad locate each border directly, by solving for the disturbance value at which a constraint becomes active <a class="cite" href="#sources">[32]</a>, and did so for a mixed-refrigerant LNG cycle over feed rate and ambient temperature <a class="cite" href="#sources">[33]</a>. The map applies this to System 25: P<sub>m</sub> optimal at every point, seawater temperature and feed rate on the axes, available power on the slider. Click a point to see its active set.</p>
+  <div class="toolbar" id="rgbar"></div>
+  <div class="cols2 wideleft">
+    <div><div id="rgmap" class="figure"></div><div class="legend" id="rglegend"></div></div>
+    <div class="panel" id="rginfo" aria-live="polite"></div>
+  </div>
+  <div class="cols2">
+    <div><div id="rgcurve" class="figure"></div></div>
+    <div>
+      <h3>Why three seawater levels cannot place the border</h3>
+      <p>While the warm end limits, P<sub>m</sub>* rises by about 0.2 bar per kelvin; at 9.4 °C the cold end takes over and P<sub>m</sub>* stops rising. A test grid at 4, 7 and 11 °C sees that 11 °C behaves differently, but the border could be anywhere in a 4 K interval, and three points cannot tell a kink from a curve. A root search on the active set places it at 9.41 °C with 8 optimisations.</p>
+      <p>The power border slopes because the power needed rises with seawater (10.33 MW at 4 °C, 10.75 MW at 11 °C, 11.53 MW at 18 °C at 1 kmol/s feed), so the largest feed under a fixed power limit falls as the sea warms. Feed rate does not move the warm/cold border: every flow in the model scales with feed, so that border is vertical, the simplest case in Jacobsen and Skogestad’s procedure.</p>
+    </div>
+  </div>
+
+  <h2>Where a scenario set belongs</h2>
+  <p>Skogestad’s loss evaluation does use a finite set of disturbance combinations <a class="cite" href="#sources">[16]</a>. The difference is what is held fixed: the controlled variables, not the optimiser’s answer.</p>
+  <div id="scentable"></div>
+</div>
+<div class="part" id="sec-optimize">
+  <h2 class="parth">Formulation, loss maps and the global optimum</h2>
   <div class="cols2">
     <div>
       <h2>Formulation</h2>
@@ -764,12 +757,9 @@ body { font-size: 0.9375rem; line-height: 1.5; }
     <div><div id="aucost" class="figure"></div></div>
   </div>
   <div id="auinfo" class="panel" aria-live="polite"></div>
-</section>
-
-
-<!-- ============ CONTROL ============ -->
-<section class="page" id="page-control" data-page="control" hidden>
-  <h1>Keeping the plant at the optimum</h1>
+</div>
+<div class="part" id="sec-control">
+  <h2 class="parth">Keeping the plant at the optimum</h2>
   <p class="lead">Optimisation says where the plant should run. Control keeps it there while seawater, feed and available power change. Feedback on the right variables comes first; real-time optimisation is added on top only if feedback alone loses too much.</p>
 
   <h2>Decision layers</h2>
@@ -793,23 +783,26 @@ body { font-size: 0.9375rem; line-height: 1.5; }
   </div>
 
   <p class="caption">The full procedure, step by step, is on page 3 (Method).</p>
+</div>
 </section>
 
-<!-- ============ PLAN ============ -->
 <section class="page" id="page-plan" data-page="plan" hidden>
+<div class="part" id="sec-plan">
   <h1>Plan, B300 to B500</h1>
   <p class="lead">Process engineering first, then control. Dates follow the Pedoman TA schedule; week 1 dates are assumed.</p>
   <div class="toolbar" id="ganttbar"></div>
   <div id="gantt" class="figure wide"></div>
+</div>
 </section>
 
-<!-- ============ SOURCES ============ -->
 <section class="page" id="page-sources" data-page="sources" hidden>
+<div class="part" id="sec-sources">
   <h1>Sources</h1>
   <p class="lead">Every number on the pages carries a bracketed reference to this list. Values marked <span class="chip part">assumed</span> have no source yet and are listed below.</p>
   <ol class="sources" id="sourcelist"></ol>
   <h2>Assumptions still to confirm</h2>
   <div id="assumelist"></div>
+</div>
 </section>
 </main>
 </div>
@@ -2680,18 +2673,22 @@ body { font-size: 0.9375rem; line-height: 1.5; }
   }
 
   // ---------------- routing ----------------
-  const pages = ['goal', 'problem', 'method', 'plant', 'streams', 'equipment', 'phase', 'model', 'optimize', 'control', 'plan', 'sources'];
+  const pages = ['overview', 'plant', 'model', 'method', 'plan', 'sources'];
+  const PARTS = { overview: ['goal', 'problem'], plant: ['plant', 'streams', 'equipment'], model: ['phase', 'model'], method: ['method', 'optimize', 'control'], plan: ['plan'], sources: ['sources'] };
+  const ALIAS = {}; for (const [pg, parts] of Object.entries(PARTS)) parts.forEach(pt => { ALIAS[pt] = pg; });
   const rendered = {};
   function route() {
-    const [pg, sub] = (location.hash.slice(1) || 'goal').split('/');
-    const page = pages.includes(pg) ? pg : 'goal';
+    const [key, sub] = (location.hash.slice(1) || 'overview').split('/');
+    const page = pages.includes(key) ? key : ALIAS[key] || 'overview';
+    const part = PARTS[page].includes(key) ? key : null;
     document.querySelectorAll('.page').forEach(p => p.hidden = p.dataset.page !== page);
     document.querySelectorAll('[data-nav]').forEach(a => { if (a.dataset.nav === page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    if (!rendered[page]) { rendered[page] = true; R[page] && R[page](sub); }
-    else if (page === 'equipment') R.equipment(sub);
-    if (page === 'plant' && sub) highlightEq(sub);
+    if (!rendered[page]) { rendered[page] = true; PARTS[page].forEach(pt => { try { R[pt] && R[pt](pt === key ? sub : undefined); } catch (e) { console.error(e); } }); }
+    else if (key === 'equipment' && sub) R.equipment(sub);
+    if (key === 'plant' && sub) highlightEq(sub);
     $('#sidenav').classList.remove('open'); $('#menubtn').setAttribute('aria-expanded', 'false');
-    window.scrollTo(0, 0);
+    const target = part && part !== PARTS[page][0] ? document.getElementById('sec-' + part) : null;
+    if (target) requestAnimationFrame(() => target.scrollIntoView({ block: 'start' })); else window.scrollTo(0, 0);
   }
 
   // ---------------- input widgets ----------------

@@ -38,18 +38,22 @@
   }
 
   // ---------------- routing ----------------
-  const pages = ['goal', 'problem', 'method', 'plant', 'streams', 'equipment', 'phase', 'model', 'optimize', 'control', 'plan', 'sources'];
+  const pages = ['overview', 'plant', 'model', 'method', 'plan', 'sources'];
+  const PARTS = { overview: ['goal', 'problem'], plant: ['plant', 'streams', 'equipment'], model: ['phase', 'model'], method: ['method', 'optimize', 'control'], plan: ['plan'], sources: ['sources'] };
+  const ALIAS = {}; for (const [pg, parts] of Object.entries(PARTS)) parts.forEach(pt => { ALIAS[pt] = pg; });
   const rendered = {};
   function route() {
-    const [pg, sub] = (location.hash.slice(1) || 'goal').split('/');
-    const page = pages.includes(pg) ? pg : 'goal';
+    const [key, sub] = (location.hash.slice(1) || 'overview').split('/');
+    const page = pages.includes(key) ? key : ALIAS[key] || 'overview';
+    const part = PARTS[page].includes(key) ? key : null;
     document.querySelectorAll('.page').forEach(p => p.hidden = p.dataset.page !== page);
     document.querySelectorAll('[data-nav]').forEach(a => { if (a.dataset.nav === page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    if (!rendered[page]) { rendered[page] = true; R[page] && R[page](sub); }
-    else if (page === 'equipment') R.equipment(sub);
-    if (page === 'plant' && sub) highlightEq(sub);
+    if (!rendered[page]) { rendered[page] = true; PARTS[page].forEach(pt => { try { R[pt] && R[pt](pt === key ? sub : undefined); } catch (e) { console.error(e); } }); }
+    else if (key === 'equipment' && sub) R.equipment(sub);
+    if (key === 'plant' && sub) highlightEq(sub);
     $('#sidenav').classList.remove('open'); $('#menubtn').setAttribute('aria-expanded', 'false');
-    window.scrollTo(0, 0);
+    const target = part && part !== PARTS[page][0] ? document.getElementById('sec-' + part) : null;
+    if (target) requestAnimationFrame(() => target.scrollIntoView({ block: 'start' })); else window.scrollTo(0, 0);
   }
 
   // ---------------- input widgets ----------------

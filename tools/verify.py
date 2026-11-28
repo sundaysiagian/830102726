@@ -4,7 +4,7 @@ import sys, os
 from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 U = 'file://' + ROOT + '/site/index.html'
-PAGES = ['goal', 'problem', 'method', 'plant', 'streams', 'equipment', 'phase', 'model', 'optimize', 'control', 'plan', 'sources']
+PAGES = ['overview', 'plant', 'model', 'method', 'plan', 'sources', 'equipment/lchx', 'streams', 'goal']
 shots = sys.argv[1].split(',') if len(sys.argv) > 1 else []
 errs = []
 with sync_playwright() as p:
