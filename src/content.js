@@ -69,13 +69,13 @@
     lchx: {
       title: 'Liquefaction SWHE (spiral-wound)',
       count: '1 on the sheet (left box with purple, red and yellow coils)',
-      what: 'Liquefies the light gas from about −50 °C to about −80 °C at about 60 bar. The liquefaction refrigerant (LR) boils on the shell side; NG, LR and SR flow in the tube bundles.',
+      what: 'Liquefies the precooled gas from about −50 °C to about −80 °C at about 60 bar. The liquefaction refrigerant (LR) boils on the shell side; NG, LR and SR flow in the tube bundles.',
       physics: [
         'Spiral-wound exchanger: many tubes wound around a core, shell-side refrigerant falls as a film and evaporates.',
         'LR loop inside the exchanger: LR is subcooled in its own tube bundle, flashed in the JT valve, separated in the drum, and both phases are fed to the top of the shell where they boil while flowing down. This is a self-refrigerating loop.',
         'At 60 bar the gas is above its cricondenbar, so it does not boil or condense at one temperature; its enthalpy drops continuously and its density rises from gas-like to liquid-like.'
       ],
-      inputs: ['NG (light gas, yellow) at ≈ −50 °C', 'LR liquid and SR (two-phase/liquid) from precooling', 'LR after the JT valve to the shell side'],
+      inputs: ['Precooled NG (yellow) at ≈ −52 °C, 96 % vapour', 'LR liquid and SR (two-phase/liquid) from precooling', 'LR after the JT valve to the shell side'],
       outputs: ['Liquefied NG at ≈ −75 °C (gold) to the subcooling SWHE', 'SR subcooled to ≈ −80 °C', 'Evaporated LR to the LR suction drum'],
       constraints: [
         ['ΔT_min > 0 along the exchanger', 'Published Jensen & Skogestad compositions give a −2.3 K cross with our SRK model; the base case moves LR/SR compositions within ±0.1 so every approach is positive (0.97 K here).'],

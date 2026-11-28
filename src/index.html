@@ -199,6 +199,22 @@
 <section class="page" id="page-model" data-page="model" hidden>
   <h1>Mathematical model</h1>
   <p class="lead">A continuous model lets every physical limit enter the optimiser as an equation and lets the loss be mapped. Below are the equations, the variables and a working steady-state version running in this page.</p>
+  <h2>Steady state, not dynamic</h2>
+  <div class="cols2">
+    <div>
+      <p>Every balance in this model has its accumulation term set to zero. For a unit with holdup M the dynamic mass balance is dM/dt = Σ F<sub>in</sub> − Σ F<sub>out</sub>, and the energy balance d(Mu)/dt = Σ F<sub>in</sub>h<sub>in</sub> − Σ F<sub>out</sub>h<sub>out</sub> + Q − W. At steady state both left-hand sides are zero, so the model is a set of algebraic equations: no time, no holdups, no valve dynamics.</p>
+      <p>That is enough for two things: understanding the plant (what goes in and out of every unit, which limits are active) and finding the optimal operating point, because the economics are set by the steady state <a class="cite" href="#sources">[1]</a><a class="cite" href="#sources">[16]</a>. A dynamic model is needed only to tune the PID loops of the regulatory layer, which comes after the controlled variables are chosen.</p>
+    </div>
+    <div class="panel">
+      <h3 class="ph">What runs in this page</h3>
+      <ul class="tight">
+        <li><b>thermo.js</b>: SRK equation of state <a class="cite" href="#sources">[15]</a>; flashes at (T, P), (P, h) and (P, s); dew and bubble points; Rachford–Rice for the vapour fraction <a class="cite" href="#sources">[38]</a>. Constants from CoolProp <a class="cite" href="#sources">[13]</a>.</li>
+        <li><b>model.js</b>: the flowsheet, solved sequentially from the cold end: each exchanger energy balance gives one refrigerant flow, then compressors and coolers follow.</li>
+        <li><b>flowsheet.js</b>: streams, units, separators, ratio controllers, physical checks and the energy-balance closure, from one model run.</li>
+        <li><b>Next, CasADi + IPOPT</b> <a class="cite" href="#sources">[25]</a><a class="cite" href="#sources">[24]</a>: the same equations written as residuals h(x, u, d) = 0 and limits g ≤ 0, solved together by an interior-point method, so constraints sit inside the optimiser.</li>
+      </ul>
+    </div>
+  </div>
   <h2>Run the model</h2>
   <div class="cols2 wideleft">
     <div>
@@ -308,7 +324,10 @@
 <!-- ============ SOURCES ============ -->
 <section class="page" id="page-sources" data-page="sources" hidden>
   <h1>Sources</h1>
+  <p class="lead">Every number on the pages carries a bracketed reference to this list. Values marked <span class="chip part">assumed</span> have no source yet and are listed below.</p>
   <ol class="sources" id="sourcelist"></ol>
+  <h2>Assumptions still to confirm</h2>
+  <div id="assumelist"></div>
 </section>
 </main>
 </div>

@@ -53,11 +53,17 @@ session by reading this file, then only the `context/` files the task needs.
    commits authored by the owner) and push to `main`. Vercel redeploys in ~1 min.
 4. Log supervisor-driven changes in `context/decisions.md`.
 
-## Current status (2026-11-28)
-- Site menus: Goal, Problem, Method, P&ID, Equipment, Phase behaviour, Mathematical
-  model, Optimisation, Control, Plan (Gantt), Sources.
-- Model: SRK, N2/C1/C2/C3, sequential JS model. Next: CasADi + IPOPT equation-oriented
-  model with 13 DOF, multi-start, then self-optimizing control.
-- Pending: Risvan's corrections from the 27 Nov progress report (not yet filed);
-  content/params split (`content/`, `params.json`); SIMPUL-style redesign;
-  Literature and Decisions pages.
+## Current status (2026-11-28, after the 27 Nov corrections)
+- Site menus: Goal, Problem, Method, P&ID, Stream map, Equipment, Phase behaviour,
+  Mathematical model, Optimisation, Control, Plan (Gantt), Sources (+ assumptions list).
+- Model boundary: feed → precooling (NG precooler + refrigerant precooler) → liquefaction
+  SWHE → subcooling SWHE → LNG product. Scrub column and NRU removed.
+  `src/flowsheet.js` derives streams, units, separators, ratio controls, checks.
+  `src/eqx.js` holds per-equipment equations, parameters ([KEY] cites, [assumed]).
+- Gate: 10.860 vs 10.896 MW (Jensen & Skogestad 2006); energy balance closes.
+- How the corrections were read: context/spec-2026-11-27.md. Team briefing (ID):
+  context/briefing-2026-11-28-id.md. Open questions: context/open-questions.md.
+- Work branch `work`, merge to `main` only after `python3 tools/verify.py` shows 0 errors.
+- Next: CasADi + IPOPT equation-oriented model (13 DOF), multi-start, then SOC.
+  Precomputed data/ (regions, contours) were made before the product-boundary change;
+  compressor power is unaffected, regenerate when the CasADi model exists.

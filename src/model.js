@@ -90,7 +90,7 @@
     const Png = k => (ng.P - p.dPhot * k) * 1e5;
     const ngS = Tng.map((T, k) => Th.stateTP(ng.z, T, Png(k)));
 
-    // refrigerant compositions with optional make-up from NG streams (NG1 -> PR, NG2 -> LR, NG3 -> SR)
+    // refrigerant compositions with ratio-controlled make-up (System 27 -> PR, NG -> LR, NG -> SR)
     const zPR = mixComp(p.pr.z, p.zS27, p.makeup.pr);
     const zLR = mixComp(p.lr.z, ng.z, p.makeup.lr);
     const zSR = mixComp(p.sr.z, ng.z, p.makeup.sr);

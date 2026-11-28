@@ -430,7 +430,7 @@
       run(); onChange(run);
     } else if (kind === 'takeoff') {
       let loop = 'lr', r = 0;
-      const sel = h('div', { class: 'field' }); sel.innerHTML = '<label for="tsel">Refrigerant loop</label><select id="tsel"><option value="pr">PR (make-up from light gas)</option><option value="lr" selected>LR (from NG2)</option><option value="sr">SR (from NG3)</option></select>'; ctl.appendChild(sel);
+      const sel = h('div', { class: 'field' }); sel.innerHTML = '<label for="tsel">Refrigerant loop</label><select id="tsel"><option value="pr">FF-3: PR, make-up from System 27</option><option value="lr" selected>FF-1: LR, make-up from NG at the liquefaction SWHE</option><option value="sr">FF-2: SR, make-up from NG at the subcooling SWHE</option></select>'; ctl.appendChild(sel);
       const sl = slider(ctl, { label: 'Make-up fraction r', min: 0, max: 0.3, step: 0.01, value: 0, fmt: v => v.toFixed(2), on: v => { r = v; run(); } });
       const out = h('div', { class: 'readings' }); ctl.appendChild(out);
       $('#tsel', sel).addEventListener('change', e => { loop = e.target.value; run(); });
@@ -438,7 +438,7 @@
         if (!S.r) return;
         const base = params();
         const z0 = (base[loop] || M.NOMINAL[loop]).z;
-        const zg = S.r.p.ng.z;
+        const zg = loop === 'pr' ? S.r.p.zS27 : S.r.p.ng.z;
         const z1 = Th.norm(z0.map((v, i) => (1 - r) * v + r * zg[i]));
         const mk = { pr: 0, lr: 0, sr: 0 }; mk[loop] = r;
         const rr = M.run(Object.assign(base, { makeup: mk }));
@@ -628,7 +628,14 @@
     C.legend(el, [{ label: 'Process engineering', cls: 'g-proc' }, { label: 'Control (after the plant is right)', cls: 'g-ctrl' }, { label: 'Hardware and documents', cls: 'g-doc' }, { label: 'Done', cls: 'g-proc done' }]);
   }
 
-  R.sources = function () { $('#sourcelist').innerHTML = DATA.sources.map(s => `<li>${s}</li>`).join(''); };
+  R.sources = function () {
+    $('#sourcelist').innerHTML = DATA.sources.map(s => `<li>${s}</li>`).join('');
+    const rows = [];
+    for (const [k, x] of Object.entries(window.EQX || {})) for (const [a, b, c] of x.params) if (c.includes('[assumed]')) rows.push([CT.EQ[k] ? CT.EQ[k].title : k, a, b, k]);
+    rows.push(['Model scope', 'Product = liquid leaving the subcooling SWHE; N₂ stays in the product', '2.75 % N₂', 'schx']);
+    rows.push(['Liquefaction SWHE', '“3 streams” read as the three tube streams cooled (NG, LR, SR)', '–', 'lchx']);
+    $('#assumelist').innerHTML = `<table class="tbl"><thead><tr><th>Where</th><th>Assumption</th><th>Value</th></tr></thead><tbody>${rows.map(([w, a, b, k]) => `<tr><td><a href="#equipment/${k}">${w}</a></td><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table>`;
+  };
 
   // ---------------- boot ----------------
   $('#menubtn').addEventListener('click', () => { const nav = $('#sidenav'); const o = nav.classList.toggle('open'); $('#menubtn').setAttribute('aria-expanded', String(o)); });
