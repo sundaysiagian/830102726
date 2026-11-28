@@ -3,6 +3,7 @@
   'use strict';
   const Th = window.Thermo, M = window.MFC, C = window.Charts, PID = window.PID, CT = window.CONTENT, DATA = window.APPDATA;
   const K = 273.15;
+  const HOVER = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches; // touch screens: no hover handlers (iOS would swallow the first tap)
   const $ = (q, el = document) => el.querySelector(q);
   const h = (tag, attrs = {}, html) => { const e = document.createElement(tag); for (const k in attrs) { if (k === 'class') e.className = attrs[k]; else if (k.startsWith('on')) e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); } if (html !== undefined) e.innerHTML = html; return e; };
   const f1 = v => (+v).toFixed(1), f2 = v => (+v).toFixed(2), f3 = v => (+v).toFixed(3), f0 = v => Math.round(+v).toLocaleString('en-US');
@@ -177,7 +178,7 @@
     onChange(() => pidInfo(currentInfo));
     if (sub) highlightEq(sub);
   };
-  let currentInfo = null;
+  let currentInfo = null, dragMoved = false;
   const pidView = { x: 0, y: 0, w: 0, h: 0 };
   function applyView() { if (pidSvg) pidSvg.setAttribute('viewBox', `${pidView.x} ${pidView.y} ${pidView.w} ${pidView.h}`); }
   function drawPID(el) {
@@ -197,8 +198,8 @@
       C.s('path', { d, class: 'pl s-' + l.cls + (l.thin ? ' thin' : ''), 'marker-end': l.arrow ? `url(#ar-${l.cls})` : null }, g);
       const hit = C.s('path', { d, class: 'hit', tabindex: 0 }, g);
       const info = { kind: 'line', l };
-      hit.addEventListener('mouseenter', () => pidInfo(info)); hit.addEventListener('focus', () => pidInfo(info));
-      hit.addEventListener('click', () => pidInfo(info, true));
+      if (HOVER) hit.addEventListener('mouseenter', () => pidInfo(info)); hit.addEventListener('focus', () => pidInfo(info));
+      hit.addEventListener('click', () => { if (!dragMoved) pidInfo(info, true); });
     }
     for (const e of PID.E) {
       const layer = { comp: 0 }[e.type];
@@ -206,8 +207,8 @@
       const g = C.s('g', { class: `eq eq-${e.type} layer-${cls}`, tabindex: 0, role: 'button', 'aria-label': e.name, 'data-id': e.id }, svg);
       drawEq(g, e);
       const info = { kind: 'eq', e };
-      g.addEventListener('mouseenter', () => pidInfo(info)); g.addEventListener('focus', () => pidInfo(info));
-      g.addEventListener('click', () => { pidInfo(info, true); });
+      if (HOVER) g.addEventListener('mouseenter', () => pidInfo(info)); g.addEventListener('focus', () => pidInfo(info));
+      g.addEventListener('click', () => { if (!dragMoved) pidInfo(info, true); });
       g.addEventListener('keydown', ev => { if (ev.key === 'Enter') location.hash = 'equipment/' + e.eq; });
       g.addEventListener('dblclick', () => { location.hash = 'equipment/' + e.eq; });
     }
@@ -217,7 +218,7 @@
       C.s('circle', { cx: t.x, cy: t.y, r: 13, class: 'ctbub' }, g);
       const tt = C.s('text', { x: t.x, y: t.y + 4, class: 'cttx', 'text-anchor': 'middle' }, g); tt.textContent = t.t;
       const info = { kind: 'tag', t };
-      g.addEventListener('mouseenter', () => pidInfo(info)); g.addEventListener('focus', () => pidInfo(info)); g.addEventListener('click', () => pidInfo(info, true));
+      if (HOVER) g.addEventListener('mouseenter', () => pidInfo(info)); g.addEventListener('focus', () => pidInfo(info)); g.addEventListener('click', () => { if (!dragMoved) pidInfo(info, true); });
     }
     for (const t of PID.T) { const tx = C.s('text', { x: t.x, y: t.y, class: 'pidtx' + (t.small ? ' small' : '') }, svg); tx.textContent = t.s; }
     // title block
@@ -225,10 +226,29 @@
     const tb = C.s('text', { x: 1445, y: 1265, class: 'pidtx' }, svg); tb.textContent = 'Snøhvit, System 25 (LNG)';
     const tb2 = C.s('text', { x: 1445, y: 1298, class: 'pidtx small' }, svg); tb2.textContent = 'Statoil, SAT a.s, rev 0, rebuilt';
     el.innerHTML = ''; el.appendChild(svg); pidSvg = svg;
-    let drag = null;
-    svg.addEventListener('pointerdown', ev => { if (ev.button !== 0) return; drag = { x: ev.clientX, y: ev.clientY, vx: pidView.x, vy: pidView.y, moved: false }; });
-    window.addEventListener('pointermove', ev => { if (!drag) return; const k = pidView.w / svg.getBoundingClientRect().width; const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true; pidView.x = drag.vx - dx * k; pidView.y = drag.vy - dy * k; if (drag.moved) applyView(); });
-    window.addEventListener('pointerup', () => { drag = null; });
+    const ptrs = new Map(); let drag = null, pinch = null;
+    const toSvg = (cx, cy) => { const r = svg.getBoundingClientRect(); return [pidView.x + (cx - r.left) / r.width * pidView.w, pidView.y + (cy - r.top) / r.height * pidView.h]; };
+    svg.addEventListener('pointerdown', ev => {
+      if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+      ptrs.set(ev.pointerId, [ev.clientX, ev.clientY]); dragMoved = false;
+      if (ptrs.size === 1) drag = { x: ev.clientX, y: ev.clientY, vx: pidView.x, vy: pidView.y };
+      if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), w: pidView.w, c: toSvg((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) }; drag = null; }
+    });
+    window.addEventListener('pointermove', ev => {
+      if (!ptrs.has(ev.pointerId)) return; ptrs.set(ev.pointerId, [ev.clientX, ev.clientY]);
+      if (pinch && ptrs.size >= 2) {
+        const [a, b] = [...ptrs.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+        const w = Math.min(PID.W, Math.max(250, pinch.w * pinch.d / Math.max(d, 1))); const hgt = w * PID.H / PID.W;
+        const fx = (pinch.c[0] - pidView.x) / pidView.w, fy = (pinch.c[1] - pidView.y) / pidView.h;
+        Object.assign(pidView, { x: pinch.c[0] - fx * w, y: pinch.c[1] - fy * hgt, w, h: hgt }); dragMoved = true; applyView(); return;
+      }
+      if (!drag) return;
+      const k = pidView.w / svg.getBoundingClientRect().width; const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > 6) dragMoved = true;
+      if (dragMoved) { pidView.x = drag.vx - dx * k; pidView.y = drag.vy - dy * k; applyView(); }
+    });
+    const up = ev => { ptrs.delete(ev.pointerId); if (ptrs.size < 2) pinch = null; if (!ptrs.size) drag = null; };
+    window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
   }
   function drawEq(g, e) {
     const S_ = C.s;
@@ -265,7 +285,7 @@
   function pidInfo(info, sticky) {
     const el = $('#pidinfo'); if (!el) return;
     if (sticky) currentInfo = info;
-    if (!info) { el.innerHTML = '<p class="muted">Hover a line or a unit. Click to keep it here; double-click a unit to open its page.</p>'; updatePw(); return; }
+    if (!info) { el.innerHTML = '<p class="muted">' + (HOVER ? 'Hover a line, a unit or a tag; click to keep it here.' : 'Tap a line, a unit or a tag. Drag to pan, pinch to zoom.') + '</p>'; updatePw(); return; }
     if (info.kind === 'tag') {
       const t = info.t, kindName = { act: 'Active constraint', soc: 'Unconstrained degree of freedom', reg: 'Regulatory loop' }[t.kind];
       el.innerHTML = `<h3>${t.t}: ${kindName}</h3>${reading('Controlled variable (CV)', t.cv, '')}${reading('Manipulated variable (MV)', t.mv, '')}<p class="caption">${t.note.replace('[JS2006]', `<a class="cite" href="#sources">[${DATA.critSrc.JS2006}]</a>`)}</p><p class="caption">Jensen &amp; Skogestad count 26 MVs, 12 active constraints and 13 unconstrained DOF, of which 4 remain in operation when compositions are fixed.</p>`;

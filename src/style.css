@@ -400,3 +400,5 @@ body { font-size: 0.9375rem; line-height: 1.5; }
 .page > h2, .page > .cols2, .page > .eqgrid, .page > .toolbar { margin-top: var(--space-lg); }
 .lead { font-size: var(--text-md); }
 .tbl td, .tbl th { padding-top: 4px; padding-bottom: 4px; }
+@media (hover: none) { .pidsvg .hit { stroke-width: 44; } .ctag .ctbub { r: 18; } }
+@media (max-width: 760px) { .pidwrap .pidinfo { order: 1; } .pid { aspect-ratio: 4 / 3; } .pidsvg { height: 100%; } }
