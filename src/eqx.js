@@ -127,9 +127,9 @@
       params: [
         ['FF-1 source: NG at the liquefaction SWHE inlet', 'feed composition N₂ / C₁ / C₂ / C₃ 0.0275 / 0.888 / 0.057 / 0.0275', '[JS2006]'],
         ['FF-2 source: NG at the subcooling SWHE inlet', 'same composition (no separation in the model NG path)', '[JS2006]'],
-        ['FF-3 source: System 27 (refrigerant make-up from fractionation)', '0 / 0 / 0.5 / 0.5, placeholder', '[assumed]'],
+        ['FF-3 source: System 27 (nitrogen removal), liquefied product without N₂', '0 / 0.913 / 0.059 / 0.028 (feed with N₂ taken out)', '[STATOIL25]'],
         ['Base-case ratios r', '0 / 0 / 0', '[assumed]'],
-        ['Refrigerant make-up supplied from fractionation at Hammerfest', 'C₁ / C₂ / C₃', '[HLNG2010]']
+        ['Outlet that keeps each loop inventory constant (vent / bleed)', 'to be identified on the drawing', '[assumed]']
       ],
       units: [],
       special: 'ratio',

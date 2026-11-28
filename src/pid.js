@@ -63,7 +63,7 @@
   ln('pr', [[1017, 185], [818, 185]], { name: 'PR between seawater coolers', st: 'prDis', arrow: true });
   ln('pr', [[782, 185], [690, 185], [690, 200]], { name: 'Condensed PR to accumulator', st: 'prLiq', arrow: true });
   ln('pr', [[345, 760], [345, 790], [430, 790]], { name: 'PR to other systems (refrigerant to 26-/27- exchangers)', thin: true, arrow: true });
-  ln('s27', [[770, 525], [838, 525]], { name: 'From System 27: refrigerant make-up (different composition from PR)' });
+  ln('s27', [[770, 525], [838, 525]], { name: 'From System 27 (nitrogen removal): liquefied product without N₂, composition different from PR' });
   ln('s27', [[862, 525], [905, 525], [905, 545]], { name: 'From System 27 after ratio valve, into the precooling line', arrow: true });
   eq('valve', 'rv-27', 850, 525, { eq: 'takeoff', name: 'Ratio valve FF-3: System 27 make-up into PR' });
   eq('takeoff', 'ff-3', 850, 488, { eq: 'takeoff', name: 'FF-3 ratio controller: System 27 make-up / PR circulation' });

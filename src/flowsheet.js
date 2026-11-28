@@ -129,7 +129,7 @@
     const RC = [
       { id: 'FF-1', at: 'Liquefaction SWHE inlet', wild: 'LR circulation F_LR', from: 'NG at the liquefaction SWHE inlet (precooled NG)', to: 'LR loop', r: mk.lr, z: r.p.ng.z, valve: 'Make-up valve on the NG take-off line' },
       { id: 'FF-2', at: 'Subcooling SWHE inlet', wild: 'SR circulation F_SR', from: 'NG at the subcooling SWHE inlet (liquefied NG)', to: 'SR loop', r: mk.sr, z: r.p.ng.z, valve: 'Make-up valve on the NG take-off line' },
-      { id: 'FF-3', at: 'Precooling line', wild: 'PR circulation F_PR', from: 'System 27 (refrigerant make-up from fractionation)', to: 'PR loop', r: mk.pr, z: r.p.zS27, valve: 'Make-up valve on the System 27 line' }
+      { id: 'FF-3', at: 'Precooling line', wild: 'PR circulation F_PR', from: 'System 27 (nitrogen removal): liquefied product without N₂', to: 'PR loop', r: mk.pr, z: r.p.zS27, valve: 'Make-up valve on the System 27 line' }
     ];
 
     // ---------- automatic checks ----------

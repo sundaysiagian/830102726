@@ -308,7 +308,7 @@
     if (info.e && /^(ff-|rv-)/.test(info.e.id)) {
       const n = info.e.id.endsWith('27') || info.e.id === 'ff-3' ? 3 : +info.e.id.slice(-1);
       const rc = window.FS.build(S.r).ratio[n - 1];
-      el.innerHTML = `<h3>${rc.id}: ratio control, ${rc.at}</h3>${reading('Measured (wild) flow', rc.wild, '')}${reading('Make-up from', rc.from, '')}${reading('Into', rc.to, '')}${reading('Manipulated', rc.valve, '')}${reading('Make-up ratio r (base case)', f2(rc.r), '')}<p class="caption">FF = flow-fraction (ratio) controller: setpoint F<sub>make-up</sub> = r · F<sub>wild</sub>. One valve, on the make-up line. At steady state the make-up only replaces losses; changing r is how the loop composition is moved. ${n === 3 ? 'System 27 composition is a placeholder (50 % C₂ / 50 % C₃) until confirmed.' : ''}</p><p><a href="#equipment/takeoff">Open the ratio-control page</a></p>`;
+      el.innerHTML = `<h3>${rc.id}: ratio control, ${rc.at}</h3>${reading('Measured (wild) flow', rc.wild, '')}${reading('Make-up from', rc.from, '')}${reading('Into', rc.to, '')}${reading('Manipulated', rc.valve, '')}${reading('Make-up ratio r (base case)', f2(rc.r), '')}<p class="caption">FF = flow-fraction (ratio) controller: setpoint F<sub>make-up</sub> = r · F<sub>wild</sub>. One valve, on the make-up line. At steady state the make-up only replaces losses; changing r is how the loop composition is moved. ${n === 3 ? 'System 27 is the nitrogen-removal system: this stream is liquefied product without N₂ (C₁ 91.3 %, C₂ 5.9 %, C₃ 2.8 %).' : ''}</p><p><a href="#equipment/takeoff">Open the ratio-control page</a></p>`;
       updatePw(); return;
     }
     if (info.kind === 'line') {
@@ -495,7 +495,7 @@
       run(); onChange(run);
     } else if (kind === 'takeoff') {
       let loop = 'lr', r = 0;
-      const sel = h('div', { class: 'field' }); sel.innerHTML = '<label for="tsel">Refrigerant loop</label><select id="tsel"><option value="pr">FF-3: PR, make-up from System 27</option><option value="lr" selected>FF-1: LR, make-up from NG at the liquefaction SWHE</option><option value="sr">FF-2: SR, make-up from NG at the subcooling SWHE</option></select>'; ctl.appendChild(sel);
+      const sel = h('div', { class: 'field' }); sel.innerHTML = '<label for="tsel">Refrigerant loop</label><select id="tsel"><option value="pr">FF-3: PR, make-up from System 27 (N₂-free product)</option><option value="lr" selected>FF-1: LR, make-up from NG at the liquefaction SWHE</option><option value="sr">FF-2: SR, make-up from NG at the subcooling SWHE</option></select>'; ctl.appendChild(sel);
       const sl = slider(ctl, { label: 'Make-up fraction r', min: 0, max: 0.3, step: 0.01, value: 0, fmt: v => v.toFixed(2), on: v => { r = v; run(); } });
       const out = h('div', { class: 'readings' }); ctl.appendChild(out);
       $('#tsel', sel).addEventListener('change', e => { loop = e.target.value; run(); });
@@ -697,8 +697,6 @@
     $('#sourcelist').innerHTML = DATA.sources.map(s => `<li>${s}</li>`).join('');
     const rows = [];
     for (const [k, x] of Object.entries(window.EQX || {})) for (const [a, b, c] of x.params) if (c.includes('[assumed]')) rows.push([CT.EQ[k] ? CT.EQ[k].title : k, a, b, k]);
-    rows.push(['Model scope', 'Product = liquid leaving the subcooling SWHE; N₂ stays in the product', '2.75 % N₂', 'schx']);
-    rows.push(['Liquefaction SWHE', '“3 streams” read as the three tube streams cooled (NG, LR, SR)', '–', 'lchx']);
     $('#assumelist').innerHTML = `<table class="tbl"><thead><tr><th>Where</th><th>Assumption</th><th>Value</th></tr></thead><tbody>${rows.map(([w, a, b, k]) => `<tr><td><a href="#equipment/${k}">${w}</a></td><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table>`;
   };
 

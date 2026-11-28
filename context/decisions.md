@@ -2,6 +2,16 @@
 
 Newest first. Each entry: date, decision, why, source (feedback file or paper).
 
+## 2026-11-28 (Risvan's answers, feedback/2026-11-28-risvan-answers.md)
+- Product boundary and the two-SWHE / three-stream reading **confirmed**.
+- **System 27 = nitrogen removal.** Its stream into the PR line is liquefied product
+  without N₂; model composition = feed with N₂ taken out (C₁ 0.913, C₂ 0.059, C₃ 0.028).
+- **Ratio-control outlet still to identify** (where excess refrigerant leaves each loop).
+- **Way of working (his advice):** start from a model that runs (Verheyleweghen's
+  two-stage refrigeration code, `reference/verheyleweghen-2015-matlab/`), understand it,
+  then move parameters step by step toward the actual plant (continuation), instead of
+  starting from actual plant parameters.
+
 ## 2026-11-28 (27 Nov corrections, see context/spec-2026-11-27.md)
 - **Model boundary ends at the subcooling SWHE outlet.** Scrub column, NRU, end flash
   and LNG expander removed from model and P&ID.

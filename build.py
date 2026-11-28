@@ -110,7 +110,7 @@ vars_html = """
 """
 
 diffs = [
- ['Refrigerant make-up', 'Three ratio controllers (FF), one valve each: NG into LR at the liquefaction SWHE, NG into SR at the subcooling SWHE, System 27 make-up into PR', 'Compositions fixed', 'Make-up fraction r per loop; System 27 composition is a placeholder'],
+ ['Refrigerant make-up', 'Three ratio controllers (FF), one valve each: NG into LR at the liquefaction SWHE, NG into SR at the subcooling SWHE, N₂-free product from System 27 (nitrogen removal) into PR', 'Compositions fixed', 'Make-up fraction r per loop; System 27 (nitrogen removal) supplies N₂-free product to the PR loop'],
  ['Precooling', 'Two plate-fin cores (NG; LR + SR), each with MP and LP thermosiphon drums', 'NG1A and NG1B, one per pressure level', 'Both cores; PR split by duty; pinch checked per core'],
  ['Heavy-hydrocarbon (scrub) column', 'Distillation between the precooling passes', 'Not included', 'Upstream of the boundary: feed taken as already scrubbed'],
  ['Liquid expanders', 'On the subcooled SR and on the LNG, generator driven, JT bypass', 'Valves only', 'SR expander as an option; LNG expander downstream of the boundary'],

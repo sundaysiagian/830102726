@@ -24,7 +24,7 @@
     // ratio-controlled make-up, as the fraction r of each loop inventory replaced at steady state:
     // LR from NG at the liquefaction SWHE inlet, SR from NG at the subcooling SWHE inlet, PR from System 27
     makeup: { pr: 0, lr: 0, sr: 0 },
-    zS27: [0, 0, 0.5, 0.5] // System 27 make-up (C2/C3 from fractionation): placeholder composition, to confirm
+    zS27: [0, 0.9131, 0.0586, 0.0283] // System 27 = nitrogen removal: liquefied product without N2 (feed composition with N2 taken out)
   };
 
   // Feasible base case used by this project: Jensen & Skogestad data with LR and SR compositions and the

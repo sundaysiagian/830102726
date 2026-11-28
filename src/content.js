@@ -196,7 +196,7 @@
         'The gas is methane-rich, so adding it lowers the bubble and dew temperatures of the refrigerant at a given pressure (a lighter mixture).',
         'A lighter refrigerant boils colder at the same pressure but needs a higher pressure to condense: every phase limit (superheat, full condensation, approach temperature) moves with r.'
       ],
-      inputs: ['FF-1: NG at the liquefaction SWHE inlet; FF-2: NG at the subcooling SWHE inlet; FF-3: System 27 make-up (C₂/C₃ from fractionation, composition to confirm)', 'Ratio setpoint r', 'Measured refrigerant circulation (wild flow)'],
+      inputs: ['FF-1: NG at the liquefaction SWHE inlet; FF-2: NG at the subcooling SWHE inlet; FF-3: liquefied product without N₂ from System 27 (nitrogen removal)', 'Ratio setpoint r', 'Measured refrigerant circulation (wild flow)'],
       outputs: ['Refrigerant loop with a shifted composition'],
       constraints: [
         ['Composition bounds', 'Each mole fraction may move within ±0.1 of its base value. A ±0.01 box is too tight: 3 of 5 coordinates end on its edge.'],
