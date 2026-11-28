@@ -338,7 +338,8 @@ math { font-size: 1.05em; }
 .key.rgk0 { background: var(--rg-0); height: 12px; border: 1px solid var(--color-rule); } .key.rgk1 { background: var(--rg-1); height: 12px; border: 1px solid var(--color-rule); }
 .key.rgk2 { background: var(--rg-2); height: 12px; } .key.rgk3 { background: var(--rg-3); height: 12px; }
 .key.tptkey { width: 10px; height: 10px; border-radius: 50%; background: var(--color-paper); border: 1.5px solid var(--color-ink); }
-.pt.s-ink { fill: var(--color-ink); } .key.s-ink { background: var(--color-ink); }
+.pt.s-ink { fill: var(--color-ink); } .key.s-ink { background: var(--color-ink); } .ln.s-ink { stroke: var(--color-ink); }
+.pt.s-muted { fill: var(--color-rule-2); } .key.dot.s-muted { background: var(--color-rule-2); }
 .tbl { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
 .tbl th { text-align: left; font-weight: 500; color: var(--color-ink); border-bottom: var(--rule-hair) solid var(--color-rule-2); padding: var(--space-xs) var(--space-sm) var(--space-xs) 0; vertical-align: bottom; }
 .tbl td { color: var(--color-ink-2); border-bottom: var(--rule-hair) solid var(--color-rule); padding: var(--space-xs) var(--space-sm) var(--space-xs) 0; vertical-align: top; }

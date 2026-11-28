@@ -89,7 +89,7 @@
         const x0 = f.x(i + 0.1) + j * bw;
         const r = s('rect', { x: x0, y: f.y(v), width: bw - 2, height: f.y(0) - f.y(v), class: 'bar ' + (se.cls || '') }, f.plot);
         s('title', {}, r).textContent = `${se.label}: ${fmt(v)}`;
-        if (o.valueLabels) s('text', { x: x0 + (bw - 2) / 2, y: f.y(v) - 4, class: 'barlab', 'text-anchor': 'middle' }, f.svg).textContent = fmt(v);
+        if (o.valueLabels) s('text', { x: x0 + (bw - 2) / 2, y: f.y(v) - 4, class: 'barlab', 'text-anchor': 'middle' }, f.svg).textContent = o.lfmt ? o.lfmt(v) : fmt(v);
       });
     });
     legend(el, o.series);

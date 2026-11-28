@@ -33,7 +33,8 @@ class NLP:
 
     def solve(self, opts=None, **kw):
         o = {'ipopt.print_level': 0, 'print_time': 0, 'ipopt.tol': 1e-9, 'ipopt.max_iter': 3000,
-             'ipopt.mu_strategy': 'adaptive'}
+             'ipopt.mu_strategy': 'adaptive', 'ipopt.bound_push': 1e-9, 'ipopt.bound_frac': 1e-9,
+             'ipopt.slack_bound_push': 1e-9, 'ipopt.slack_bound_frac': 1e-9}  # keep IPOPT from moving the (consistent) initial point off near-active bounds
         o.update(opts or {})
         S = ca.nlpsol('S', 'ipopt', {'x': ca.vertcat(*self.x), 'f': self.f, 'g': ca.vertcat(*self.g)}, o)
         r = S(x0=self.x0, lbx=self.lbx, ubx=self.ubx, lbg=self.lbg, ubg=self.ubg)
@@ -69,7 +70,8 @@ def state(nlp, name, z, T, P, kind='any', init=None):
         f, f1, f2 = srk.cubic(Z, A, B)
         nlp.eq(f, name + '.cubic')
         nlp.ineq(f1, 0, INF, name + '.root1')
-        nlp.ineq(f2, 0 if kind == 'V' else -INF, INF if kind == 'V' else 0, name + '.root2')
+        if not init.get('relax'):   # inflection-side test; dropped for a dense single root on the other side
+            nlp.ineq(f2, 0 if kind == 'V' else -INF, INF if kind == 'V' else 0, name + '.root2')
         h = srk.hig(zz, T) + srk.hdep(zz, T, P, Z)
         s = srk.sig(zz, T, P) + srk.sdep(zz, T, P, Z)
         return {'h': h, 's': s, 'vV': 1.0 if kind == 'V' else 0.0, 'Z': Z, 'kind': kind}
@@ -99,8 +101,11 @@ def state(nlp, name, z, T, P, kind='any', init=None):
         ZL = BL + uL; ZV = BV + uV
         fL, fL1, fL2 = srk.cubic(ZL, AL, BL); fV, fV1, fV2 = srk.cubic(ZV, AV, BV)
         nlp.eq(fL, name + '.cubicL'); nlp.eq(fV, name + '.cubicV')
-        nlp.ineq(fL1, 0, INF, name + '.rootL1'); nlp.ineq(fL2, -INF, 0, name + '.rootL2')
-        nlp.ineq(fV1, 0, INF, name + '.rootV1'); nlp.ineq(fV2, 0, INF, name + '.rootV2')
+        nlp.ineq(fL1, 0, INF, name + '.rootL1'); nlp.ineq(fV1, 0, INF, name + '.rootV1')
+        # inflection-side tests (liquid root left of Z = 1/3, vapour right); near the critical region a phase
+        # can have a single root on the other side, and the test is dropped for it
+        if not init.get('relaxL'): nlp.ineq(fL2, -INF, 0, name + '.rootL2')
+        if not init.get('relaxV'): nlp.ineq(fV2, 0, INF, name + '.rootV2')
         lpL = srk.lnphi(x, T, P, ZL); lpV = srk.lnphi(y, T, P, ZV)
         for i in present:
             nlp.eq(y[i] - ca.exp(lpL[i] - lpV[i]) * x[i], f'{name}.eqm{i}')

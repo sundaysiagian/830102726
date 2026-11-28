@@ -56,8 +56,10 @@ def main(argv):
             st = m.solve(); bad = m.phase_check()
         else:
             src = prev[sname] + (tag if prev[sname] != 'base' else '')
+            if '--cont' in argv: src = sname + tag      # continue from this stage's own last point
             pt = load(src)['point'] if os.path.exists(os.path.join(OUT, src + '.json')) else pt0
-            m, st, bad, hist = solve_stage(pt, base, STAGES[sname], N=N, dTmin=dTmin)
+            m, st, bad, hist = solve_stage(pt, base, STAGES[sname], N=N, dTmin=dTmin, near=0.5 if '--near' in argv else 0.0, max_iter=80)
+            if '--cont' in argv: hist = load(src).get('history', []) + hist
         r = m.report(); r['stage'] = sname; r['N'] = N; r['dTmin_spec'] = dTmin if sname != 'base' else None
         r['phase_mismatch'] = bad; r['history'] = hist if sname != 'base' else []; r['point'] = m.solution_point(); r['seconds'] = time.time() - t
         r['site'] = check_with_site(r)

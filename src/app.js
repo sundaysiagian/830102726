@@ -20,7 +20,8 @@
     scale: 127 // MW Hammerfest compressor power (OGJ 2007)
   };
   function params() {
-    const base = S.caseKey === 'base' ? M.clone(M.BASE) : {};
+    const eo = DATA.eo && DATA.eo.stages.find(x => x.key === (S.caseKey === 'lb' ? 'sr' : 'op'));
+    const base = S.caseKey === 'base' ? M.clone(M.BASE) : (S.caseKey === 'opt' || S.caseKey === 'lb') && eo ? Object.assign(M.clone(M.BASE), M.clone(eo.params)) : {};
     return Object.assign(base, M.clone(S.over));
   }
   function recompute() {
@@ -586,7 +587,7 @@
   // ================= MODEL =================
   R.model = function () {
     const ctl = $('#modelctl');
-    const caseSel = h('div', { class: 'field' }); caseSel.innerHTML = '<label for="casesel">Case</label><select id="casesel"><option value="base" selected>Base case (compositions within ±0.1 of the paper, all approaches positive)</option><option value="js">Jensen &amp; Skogestad published point</option></select>';
+    const caseSel = h('div', { class: 'field' }); caseSel.innerHTML = '<label for="casesel">Case</label><select id="casesel"><option value="base" selected>Base case (compositions within ±0.1 of the paper, all approaches positive)</option><option value="js">Jensen &amp; Skogestad published point</option>' + (DATA.eo && DATA.eo.stages.some(x => x.key === 'op') ? '<option value="opt">Optimal operation, exchanger sizes of the plant (CasADi + IPOPT)</option>' : '') + (DATA.eo && DATA.eo.stages.some(x => x.key === 'sr') ? '<option value="lb">Lower bound, ΔTmin 0.9 K and exchanger area free</option>' : '') + '</select>';
     ctl.appendChild(caseSel);
     $('#casesel', caseSel).addEventListener('change', e => { S.caseKey = e.target.value; changed(); });
     const p0 = () => params();
@@ -612,8 +613,61 @@
     const v = DATA.validation;
     C.bars($('#valbars'), { groups: ['PR LP', 'PR HP', 'LR', 'SR 1', 'SR 2', 'Total ÷ 4'], series: [{ label: 'Jensen & Skogestad (MW)', cls: 's-muted', vals: v.js }, { label: 'This model, same inputs (MW)', cls: 's-accent', vals: v.ours }], valueLabels: true, ylab: 'MW', height: 280 });
     $('#valtext').innerHTML = DATA.validationText;
+    eoRender();
     $('#vars').innerHTML = DATA.vars;
   };
+
+  // equation-oriented optimisation results (optim/mfc, data/eo.json)
+  function eoRender() {
+    const E = DATA.eo; if (!E || !E.stages.length || !$('#eoW')) return;
+    const by = k => E.stages.find(x => x.key === k);
+    const b = by('base'), op = by('op'), lb = by('sr');
+    const cols = [['Base case', b], ['Operation, plant UA', op], ['Area free, ΔT_min', lb]].filter(c => c[1]);
+    C.bars($('#eoW'), { groups: cols.map(c => c[0]), series: [{ label: 'Equation model (MW)', cls: 's-accent', vals: cols.map(c => c[1].W) }, { label: 'Sequential model, same point (MW)', cls: 's-muted', vals: cols.map(c => c[1].W_site) }], valueLabels: true, lfmt: v => v.toFixed(3), ylab: 'Total shaft power (MW)', ymax: Math.max(...cols.map(c => c[1].W)) * 1.08, height: 260 });
+    $('#eoW').appendChild(h('p', { class: 'caption' }, 'Total compressor shaft power. The equation model and the sequential model agree at every point.'));
+    const ser = [], ann = [];
+    if (op) { const pts = [[0, b.W]].concat(op.steps.map((w, i) => [i + 1, w])); ser.push({ pts, cls: 's-accent', label: 'Optimal operation, plant UA' }, { pts, type: 'points', cls: 's-accent', r: 2.2 }); }
+    if (lb) {
+      const pts = [[0, b.W]]; let i = 0;
+      [['PR', by('pr')], ['LR', by('lr')], ['SR', lb]].forEach(([n, y]) => { if (!y) return; ann.push({ type: 'vline', x: i + 0.5, cls: 'muted', text: n }); y.steps.forEach(w => pts.push([++i, w])); });
+      ser.push({ pts, cls: 's-ink', label: 'ΔT_min only: PR, then LR, then SR free' }, { pts, type: 'points', cls: 's-ink', r: 2.2 });
+    }
+    const ys = ser.flatMap(s => s.pts.map(p => p[1])), ymin = Math.min(...ys), ymax = Math.max(...ys);
+    ann.forEach(a => { a.ty = ymax + 0.04; });
+    const xmax = Math.max(...ser.map(s => s.pts.length - 1));
+    C.lines($('#eoConv'), { xlim: [0, xmax], ylim: [ymin - 0.05, ymax + 0.08], xlab: 'Accepted step', ylab: 'Total shaft power (MW)', series: ser, legend: true, annotations: ann, height: 260 });
+    $('#eoConv').appendChild(h('p', { class: 'caption' }, 'Power after each accepted step, starting from the base case.'));
+    const T = p => p.Tng.slice(1).map(t => t - K);
+    const cell = (v, d) => `<td class="num">${typeof v === 'number' ? v.toFixed(d) : v}</td>`;
+    const row = (lab, f, d = 2, u = '') => `<tr><td>${lab}</td>${cols.map(c => cell(f(c[1]), d)).join('')}<td>${u}</td></tr>`;
+    let rows = '';
+    ['after PCHX1', 'after PCHX2', 'after LCHX (liquefaction SWHE)', 'after SCHX (LNG)'].forEach((lab, i) => { rows += row('NG ' + lab, x => T(x.point)[i], 1, '°C'); });
+    [['pr', 'Ph', 'PR high'], ['pr', 'Pm', 'PR middle'], ['pr', 'Pl', 'PR low'], ['lr', 'Ph', 'LR high'], ['lr', 'Pl', 'LR low'], ['sr', 'Ph', 'SR high'], ['sr', 'Pm', 'SR middle'], ['sr', 'Pl', 'SR low']].forEach(([c, n, lab]) => { rows += row(lab + ' pressure', x => x.point.P[c][n], 2, 'bar'); });
+    ['pr', 'lr', 'sr'].forEach(c => { rows += row(`${c.toUpperCase()} composition N₂ / C₁ / C₂ / C₃`, x => x.point.z[c].map(v => v.toFixed(3)).join(' / '), 0, 'mole fraction'); });
+    [['pr1', 'PR MP'], ['pr2', 'PR LP'], ['lr', 'LR'], ['sr', 'SR']].forEach(([c, lab]) => { rows += row(lab + ' flow', x => x.point.F[c], 0, 'mol/s'); });
+    [['pr1', 'PR MP'], ['pr2', 'PR LP'], ['lr', 'LR'], ['sr', 'SR']].forEach(([c, lab]) => { rows += row(lab + ' superheat at the compressor', x => x.superheat[c], 1, 'K'); });
+    ['PCHX1', 'PCHX2', 'LCHX', 'SCHX'].forEach(id => { rows += row(id + ' UA', x => x.UA[id], 2, 'MW/K'); });
+    ['PCHX1', 'PCHX2', 'LCHX', 'SCHX'].forEach(id => { rows += row(id + ' minimum ΔT', x => x.dTmin_site[id], 2, 'K'); });
+    [['pr1', 'PR LP'], ['pr2', 'PR HP'], ['lr', 'LR'], ['sr1', 'SR 1'], ['sr2', 'SR 2']].forEach(([c, lab]) => { rows += row(lab + ' compressor', x => x.Wc_site[c], 3, 'MW'); });
+    rows += row('<b>Total shaft power</b>', x => x.W_site, 3, 'MW');
+    const uat = x => Object.values(x.UA).reduce((a, c) => a + c, 0);
+    const act = cols.slice(1).map(([n, x]) => `<b>${n}</b>: ${x.active.join('; ')}. ${(b.W_site - x.W_site).toFixed(3)} MW (${(100 * (b.W_site - x.W_site) / b.W_site).toFixed(1)} %) below the base case, with ${(uat(x) / uat(b)).toFixed(2)} times the total UA of the plant.`).join('<br>');
+    $('#eotab').innerHTML = `<table class="tbl"><thead><tr><th></th>${cols.map(c => `<th class="num">${c[0]}</th>`).join('')}<th></th></tr></thead><tbody>${rows}</tbody></table><p class="caption">Active constraints. ${act}</p>`;
+    const ex = $('#eoextra'); ex.innerHTML = '';
+    if (E.sweep && E.sweep.length && lb) {
+      const d = h('div', { class: 'figure' }); ex.appendChild(d);
+      const sp = [[0.9, lb.W]].concat(E.sweep.map(x => [x.dTmin, x.W]));
+      C.lines(d, { xlim: [0.5, Math.max(...sp.map(p => p[0])) + 0.25], ylim: [Math.min(...sp.map(p => p[1])) - 0.1, Math.max(...sp.map(p => p[1])) + 0.1], xlab: 'Minimum approach ΔT_min (K)', ylab: 'Optimal shaft power (MW)', series: [{ pts: sp, cls: 's-accent' }, { pts: sp, type: 'points', cls: 's-accent', r: 3.5 }], height: 240 });
+      d.appendChild(h('p', { class: 'caption' }, 'The area-free optimum for larger approach temperatures, each point started from the one to its left.'));
+    }
+    if (E.multistart && E.multistart.length) {
+      const ms = E.multistart;
+      const d = h('div', { class: 'figure' }); ex.appendChild(d);
+      C.lines(d, { xlim: [-0.5, ms.length - 0.5], xticks: ms.map((_, i) => i), xfmt: v => String(v + 1), ylim: [Math.min(...ms.map(x => x.W), lb ? lb.W : 99) - 0.15, Math.max(...ms.map(x => x.W0)) + 0.15], xlab: 'Start', ylab: 'Total shaft power (MW)', series: [{ pts: ms.map((x, i) => [i, x.W0]), type: 'points', cls: 's-muted', r: 4, label: 'at the starting point' }, { pts: ms.map((x, i) => [i, x.W]), type: 'points', cls: 's-accent', r: 4, label: 'optimum reached' }], annotations: lb ? [{ type: 'hline', y: lb.W, cls: 'muted', text: 'optimum from the base case, N = 32', tx: -0.4, ty: lb.W }] : [], legend: true, height: 240 });
+      const spread = Math.max(...ms.map(x => x.W)) - Math.min(...ms.map(x => x.W));
+      d.appendChild(h('p', { class: 'caption' }, `Multi-start of the ΔT_min problem: ${ms.length} random working plants around the base case (NG temperatures ±8 K, pressures ±12 %, compositions ±0.05), each optimised with N = ${ms[0].N} intervals. The optima spread over ${spread.toFixed(3)} MW.`));
+    }
+  }
 
   // ================= OPTIMISE =================
   R.optimize = function () {

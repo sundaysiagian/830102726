@@ -47,13 +47,16 @@ def point_from_site(params=None):
 
 
 class MFC:
-    def __init__(self, pt, base, N=16, dTmin=0.9, dTsup=10.0, free=None, kinds=None, sup_eq=False, box=None):
+    def __init__(self, pt, base, N=16, dTmin=0.9, dTsup=10.0, free=None, kinds=None, sup_eq=False, box=None, near=0.0, allcomp=False, ua=None):
         """pt: primary point (from point_from_site or a previous solution); base: a site run (fixed data).
         free: set of groups left free: 'Tng1'..'Tng4' (NG after PCHX1, PCHX2, LCHX, SCHX), 'P_pr', 'P_lr', 'P_sr', 'z_pr', 'z_lr', 'z_sr'
         (flows, temperatures inside the cycles and nodes are always free)."""
         self.pt, self.base, self.N, self.dTmin, self.dTsup = pt, base, N, dTmin, dTsup
         self.free = free if free is not None else {'Tng1', 'Tng2', 'Tng3', 'Tng4', 'P_pr', 'P_lr', 'P_sr', 'z_pr', 'z_lr', 'z_sr'}
         self.kinds = kinds or {}
+        self.ua = ua               # {section: UA limit, MW/K}: the plant's exchanger size (operation problem)
+        self.allcomp = allcomp     # every component may enter every refrigerant (support check)
+        self.near = near           # guard single-phase states this close (K) to a phase boundary
         self.box = box             # trust region around pt: {'T': K, 'P': bar, 'z': mole fraction}
         self.sup_eq = sup_eq        # superheat fixed at dTsup (reproduces the site model)
         self.dTlb = -INF if dTmin is None else dTmin
@@ -83,8 +86,14 @@ class MFC:
             else:
                 kind = fl['phase']
                 if kind == 'V' and root_num(zn, Tn, Pn, 'V')[0] < 1 / 3: kind = 'L'
+                # near a phase boundary (within +-self.near K): guard it from the start
+                elif self.near and any(site_cache(zn, Tn + d, Pn)['phase'] == '2P' for d in (-self.near, self.near)):
+                    kind = kind + '!'
+        if kind in ('L!', 'V!'):
+            guard, kind = kind[0], kind[0]
         if kind in ('V', 'L'):
-            init = {'u': root_num(zn, Tn, Pn, kind)[1]}
+            Zr, ur = root_num(zn, Tn, Pn, kind)
+            init = {'u': ur, 'relax': (Zr < 1 / 3) if kind == 'V' else (Zr > 1 / 3)}
         elif kind == 'any':
             Kw = [srk.Pc[i] / Pn * np.exp(5.373 * (1 + srk.w[i]) * (1 - srk.Tc[i] / Tn)) for i in range(4)]
             if fl['phase'] == '2P': init = {'vV': fl['beta'], 'x': fl['x'], 'y': fl['y'], 'beta': 1.0}
@@ -98,21 +107,22 @@ class MFC:
         else:
             if fl['phase'] == '2P': x0, y0, b0 = fl['x'], fl['y'], fl['beta']
             else: x0, y0, b0 = zn, zn, 0.5
-            init = {'vV': b0, 'x': x0, 'y': y0, 'uL': root_num(x0, Tn, Pn, 'L')[1], 'uV': root_num(y0, Tn, Pn, 'V')[1]}
+            ZL0, uL0 = root_num(x0, Tn, Pn, 'L'); ZV0, uV0 = root_num(y0, Tn, Pn, 'V')
+            init = {'vV': b0, 'x': x0, 'y': y0, 'uL': uL0, 'uV': uV0, 'relaxL': ZL0 > 1 / 3, 'relaxV': ZV0 < 1 / 3}
         st = state(self.nlp, name, z, T, P, kind, init)
         self.blocks.append((name, z, T, P, kind, st))
         if guard:
+            Tsn = (site.bub if guard == 'L' else site.dew)([(zn, Pn)])[0]
+            if Tsn is None or not np.isfinite(Tsn) or abs(Tsn - Tn) > 30:
+                guard = None      # no saturation point nearby (near-critical): plain single-phase block
+        if guard:
             nlp = self.nlp
             if guard == 'L':
-                Tsn = site.bub([(zn, Pn)])[0]
-                if not np.isfinite(Tsn): Tsn = Tn + 5
                 ys = site_bub_init(zn, Tsn, Pn)
                 Ts = nlp.var(name + '.Tbub', Tsn, 60, 400)
                 state(nlp, name + '.bub', z, Ts, P, 'bub', ys)
                 gap = Ts - T
             else:
-                Tsn = site.dew([(zn, Pn)])[0]
-                if not np.isfinite(Tsn): Tsn = Tn - 5
                 Ts = nlp.var(name + '.Tdewg', Tsn, 60, 400)
                 state(nlp, name + '.dewg', z, Ts, P, 'dew', site_dew_init(zn, Tsn, Pn))
                 gap = T - Ts
@@ -159,6 +169,7 @@ class MFC:
                 d = self.box['z'] if self.box else 1
                 # components absent at the current point stay absent within a stage (support of each refrigerant
                 # fixed; checked afterwards by adding a small amount, see run.py)
+                if self.allcomp: zn[c] = [max(v, 1e-5) for v in zn[c]]; zn[c] = [v / sum(zn[c]) for v in zn[c]]
                 z[c] = [nlp.var(f'{c}.z{i}', zn[c][i], max(1e-6, zn[c][i] - d), min(1, zn[c][i] + d)) if zn[c][i] > 0 else 0.0 for i in range(4)]
                 nlp.eq(sum(z[c]) - 1, c + '.sumz')
             else: z[c] = zn[c]
@@ -244,7 +255,12 @@ class MFC:
                 nlp.ineq(Th - Tc, self.dTlb, INF, f'{sid}.dT{j}')
                 rec.append((Th, Tc))
             nlp.ineq(Thi - Thp, 0, INF, f'{sid}.ordhN'); nlp.ineq(cs['Tout'] - Tcp, 0, INF, f'{sid}.ordcN')
-            self.sec[sid] = {'Q': Q, 'nodes': rec, 'Tlo': Tlo, 'Thi': Thi, 'cold': ck}
+            # UA needed: sum over intervals of dQ / LMTD (Chen's smooth approximation of the LMTD)
+            dTs = [Tlo - cs['Tv']] + [a - b for a, b in rec] + [Thi - cs['Tout']]
+            lm = lambda a, b: (a * b * (a + b) / 2) ** (1 / 3)
+            UA = sum((Q / N) / lm(dTs[j], dTs[j + 1]) for j in range(N))
+            if self.ua and sid in self.ua: nlp.ineq(UA - self.ua[sid], -INF, 0, sid + '.UA')
+            self.sec[sid] = {'Q': Q, 'nodes': rec, 'Tlo': Tlo, 'Thi': Thi, 'cold': ck, 'UA': UA}
 
         # compressors: isentropic outlet at P2, actual outlet from the efficiency
         W = {}
@@ -296,10 +312,31 @@ class MFC:
         hv = site.ph([(cs['zn'], cs['Pvn'], self.num(cs['sv']['h']))])[0]['H']
         Hc = self.pt['F'][ck] * (np.array([q['H'] for q in r]) - hv); Hc[0] = 0
         Hh = np.maximum.accumulate(Hh); Hc = np.maximum.accumulate(Hc)
-        out = {}
-        for j in range(1, N):
-            q = Qn * j / N
-            out[j] = (float(np.interp(q, Hh, Tg)), float(np.interp(q, Hc, Tc)))
+        # refine by bisection on the exact composite curves, so each node's phase label is the true one
+        q = np.array([Qn * j / N for j in range(1, N)])
+        def bisect(Hfun, lo, hi, t0):
+            a = np.maximum(lo, t0 - 2.0); b = np.minimum(hi, t0 + 2.0)
+            fa = Hfun(a) - q; fb = Hfun(b) - q
+            a = np.where(fa > 0, lo, a); b = np.where(fb < 0, hi, b)
+            for _ in range(45):
+                mid = 0.5 * (a + b); fm = Hfun(mid) - q
+                a = np.where(fm < 0, mid, a); b = np.where(fm >= 0, mid, b)
+            return 0.5 * (a + b)
+        def Hhot(Ts):
+            tot = np.zeros(len(Ts))
+            for s in hots:
+                zs = self.zn[s if s != 'pr2' else 'pr']
+                Pa, Pb = self.hotP(s, k + 1, True), self.hotP(s, k, True)
+                h0 = site_cache(zs, Tlo, Pa)['H']
+                r = site.flash([(zs, T, Pa + (Pb - Pa) * (T - Tlo) / (Thi - Tlo)) for T in Ts])
+                tot += Fn[s] * (np.array([x['H'] for x in r]) - h0)
+            return tot
+        def Hcold(Ts):
+            r = site.flash([(cs['zn'], T, cs['Pvn'] + (cs['Pcn'] - cs['Pvn']) * (T - Tv) / (Tout - Tv)) for T in Ts])
+            return self.pt['F'][ck] * (np.array([x['H'] for x in r]) - hv)
+        th0 = np.interp(q, Hh, Tg); tc0 = np.interp(q, Hc, Tc)
+        th = bisect(Hhot, Tlo, Thi, th0); tc = bisect(Hcold, Tv, Tout, tc0)
+        out = {j: (float(th[j - 1]), float(tc[j - 1])) for j in range(1, N)}
         return out
 
     # ---------- solve and check ----------
@@ -370,6 +407,7 @@ class MFC:
                'dTmin': {sid: min([v(self.Tng[k + 1]) - v(self.cold[ck]['Tv']), v(self.Tng[k]) - v(self.cold[ck]['Tout'])] + [v(a) - v(b) for a, b in self.sec[sid]['nodes']])
                          for sid, k, _, ck in SECTIONS},
                'superheat': {k: v(c['Tout']) - v(c['Tdew']) for k, c in self.cold.items()},
+               'UA': {sid: v(x['UA']) for sid, x in self.sec.items()}, 'Q': {sid: v(x['Q']) for sid, x in self.sec.items()},
                'status': self.nlp.status}
         out.update(self.solution_point())
         return out
@@ -382,17 +420,23 @@ def site_cache(z, T, P):
     return _cache[key]
 
 
+def _sat_init(x, y, T, P, d):
+    ZL, uL = root_num(x, T, P, 'L'); ZV, uV = root_num(y, T, P, 'V')
+    d.update({'uL': uL, 'uV': uV, 'relaxL': ZL > 1 / 3, 'relaxV': ZV < 1 / 3})
+    return d
+
+
 def site_dew_init(z, Td, P):
     """Incipient liquid at the dew point: the liquid of a flash just below the dew temperature."""
     for dT in (0.05, 0.2, 1.0, 3.0):
         f = site.flash([(z, Td - dT, P)])[0]
         if f['phase'] == '2P':
             x = f['x']
-            return {'x': x, 'uL': root_num(x, Td, P, 'L')[1], 'uV': root_num(z, Td, P, 'V')[1]}
+            return _sat_init(x, z, Td, P, {'x': x})
     return {'x': z, 'uL': 0.01, 'uV': 0.8}
 
 
-def solve_stage(pt, base, free, N=16, dTmin=0.9, dTsup=10.0, log=print, box0=None, max_iter=60, tolW=2e-4):
+def solve_stage(pt, base, free, N=16, dTmin=0.9, dTsup=10.0, log=print, box0=None, max_iter=60, tolW=2e-4, near=0.0, allcomp=False, ua=None):
     """Trust-region continuation. Each step optimises inside a box around the current point. Phase
     kinds come from the site model at the current point; a state that crossed a phase boundary in a
     rejected step gets a validity constraint (T <= bubble point for liquid, T >= dew point for vapour),
@@ -402,7 +446,7 @@ def solve_stage(pt, base, free, N=16, dTmin=0.9, dTsup=10.0, log=print, box0=Non
     box = dict(box0 or {'T': 4.0, 'P': 1.0, 'z': 0.02})
     Wc = None; hist = []; m = None; small = 0; kinds = {}
     for it in range(max_iter):
-        mi = MFC(pt, base, N=N, dTmin=dTmin, dTsup=dTsup, free=free, box=box, kinds=dict(kinds))
+        mi = MFC(pt, base, N=N, dTmin=dTmin, dTsup=dTsup, free=free, box=box, kinds=dict(kinds), near=near, allcomp=allcomp, ua=ua)
         st = mi.solve()
         okst = st in ('Solve_Succeeded', 'Solved_To_Acceptable_Level')
         bad = mi.phase_check() if okst else ['not solved']
@@ -422,6 +466,10 @@ def solve_stage(pt, base, free, N=16, dTmin=0.9, dTsup=10.0, log=print, box0=Non
             Wc = W
             if binding: box = {k: min(v * 1.5, b0) for (k, v), b0 in zip(box.items(), (8.0, 2.0, 0.04))}
         else:
+            if not okst:
+                inf = mi.infeas_at_init()
+                log(f'    not solved; largest violation at the start point: {inf[0]:.3g} in {inf[1]}')
+                globals()['LAST_FAIL'] = (pt, dict(kinds), dict(box))
             new = [b for b in bad if isinstance(b, tuple) and b[1] in ('L', 'V') and kinds.get(b[0]) not in ('L!', 'V!')]
             if new:
                 for b in new: kinds[b[0]] = b[1] + '!'
@@ -457,5 +505,5 @@ def site_bub_init(z, Tb, P):
         f = site.flash([(z, Tb + dT, P)])[0]
         if f['phase'] == '2P':
             y = f['y']
-            return {'y': y, 'uL': root_num(z, Tb, P, 'L')[1], 'uV': root_num(y, Tb, P, 'V')[1]}
+            return _sat_init(z, y, Tb, P, {'y': y})
     return {'y': z, 'uL': 0.01, 'uV': 0.8}

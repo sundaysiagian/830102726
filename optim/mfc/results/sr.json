@@ -1,0 +1,2024 @@
+{
+ "W_MW": 10.071432122637992,
+ "W": {
+  "PR1": 0.929488855796705,
+  "PR2": 2.281051905297811,
+  "LR": 2.5040611626498355,
+  "SR1": 3.641124757146331,
+  "SR2": 0.7157054417473089
+ },
+ "dTmin": {
+  "PCHX1": 0.8999999902714535,
+  "PCHX2": 0.8999999903489027,
+  "LCHX": 0.899999990204492,
+  "SCHX": 0.8999999901038933
+ },
+ "superheat": {
+  "pr1": 9.999999905899983,
+  "pr2": 9.99999990245945,
+  "lr": 9.999999900501734,
+  "sr": 9.999999901030321
+ },
+ "status": "Solve_Succeeded",
+ "Tng": [
+  284.15,
+  257.1225051962075,
+  229.64775713132568,
+  201.84405346799622,
+  118.15000118142441
+ ],
+ "z": {
+  "pr": [
+   0.0,
+   0.0,
+   0.38471163300758443,
+   0.6152883669924155
+  ],
+  "lr": [
+   0.0,
+   0.0417364112720477,
+   0.8619537170204761,
+   0.09630987170747625
+  ],
+  "sr": [
+   0.09784182118205358,
+   0.4688766220219709,
+   0.4332815567959756,
+   0.0
+  ]
+ },
+ "P": {
+  "pr": {
+   "Ph": 15.208499302268162,
+   "Pm": 7.009725778503259,
+   "Pl": 2.8169828945132616
+  },
+  "lr": {
+   "Ph": 19.918676909352236,
+   "Pl": 2.885679626061406
+  },
+  "sr": {
+   "Ph": 33.794063767478754,
+   "Pm": 24.160930171946422,
+   "Pl": 3.2578875949158914
+  }
+ },
+ "F": {
+  "pr1": 766.5615444226014,
+  "pr2": 433.8573610925355,
+  "lr": 559.7528833969667,
+  "sr": 820.0496617692348
+ },
+ "Tout": {
+  "pr1": 282.9267646738326,
+  "pr2": 256.222505201156,
+  "lr": 228.7477571408268,
+  "sr": 200.944053477154
+ },
+ "stage": "sr",
+ "N": 32,
+ "dTmin_spec": 0.9,
+ "history": [
+  {
+   "it": 2,
+   "W": 10.379706551195795,
+   "box": {
+    "T": 4.0,
+    "P": 1.0,
+    "z": 0.02
+   },
+   "binding": [
+    "pr.z2",
+    "pr.z3"
+   ],
+   "regimes": {
+    "ng.b2": "2P",
+    "pr.b0": "2P",
+    "PCHX1.pr30": "L!",
+    "PCHX1.pr31": "L!",
+    "PCHX2.ng1": "V!",
+    "PCHX2.lr23": "L!",
+    "PCHX2.lr24": "L!",
+    "PCHX2.lr25": "2P",
+    "LCHX.sr21": "L!",
+    "LCHX.sr22": "2P"
+   }
+  },
+  {
+   "it": 3,
+   "W": 10.370728683653628,
+   "box": {
+    "T": 6.0,
+    "P": 1.5,
+    "z": 0.03
+   },
+   "binding": [],
+   "regimes": {
+    "PCHX1.pr30": "L!",
+    "PCHX1.pr31": "L!",
+    "PCHX2.ng1": "V!",
+    "PCHX2.lr23": "L!",
+    "PCHX2.lr24": "2P",
+    "LCHX.sr21": "2P",
+    "ng.b2": "2P",
+    "PCHX2.lr25": "2P",
+    "LCHX.sr22": "2P"
+   }
+  },
+  {
+   "it": 5,
+   "W": 10.364466614625252,
+   "box": {
+    "T": 6.0,
+    "P": 1.5,
+    "z": 0.03
+   },
+   "binding": [],
+   "regimes": {
+    "pr.b0": "2P",
+    "PCHX1.pr30": "L!",
+    "PCHX1.pr31": "L!",
+    "PCHX2.ng1": "2P",
+    "PCHX2.lr23": "2P",
+    "LCHX.ng8": "L!",
+    "LCHX.sr15": "L!",
+    "LCHX.sr16": "L!",
+    "LCHX.sr17": "L!",
+    "LCHX.sr18": "L!",
+    "LCHX.sr19": "L!",
+    "LCHX.sr20": "2P",
+    "ng.b2": "2P",
+    "PCHX2.lr24": "2P",
+    "PCHX2.lr25": "2P",
+    "LCHX.sr21": "2P",
+    "LCHX.sr22": "2P"
+   }
+  },
+  {
+   "it": 6,
+   "W": 10.353447607244135,
+   "box": {
+    "T": 6.0,
+    "P": 1.5,
+    "z": 0.03
+   },
+   "binding": [],
+   "regimes": {
+    "PCHX1.pr30": "L!",
+    "PCHX1.pr31": "L!",
+    "LCHX.ng8": "L!",
+    "LCHX.sr15": "L!",
+    "LCHX.sr16": "L!",
+    "LCHX.sr17": "L!",
+    "LCHX.sr18": "L!",
+    "LCHX.sr19": "2P",
+    "ng.b2": "2P",
+    "PCHX2.ng1": "2P",
+    "PCHX2.lr23": "2P",
+    "PCHX2.lr24": "2P",
+    "PCHX2.lr25": "2P",
+    "LCHX.sr20": "2P",
+    "LCHX.sr21": "2P",
+    "LCHX.sr22": "2P"
+   }
+  },
+  {
+   "it": 7,
+   "W": 10.346698508358154,
+   "box": {
+    "T": 6.0,
+    "P": 1.5,
+    "z": 0.03
+   },
+   "binding": [],
+   "regimes": {
+    "pr.b0": "2P",
+    "PCHX1.pr30": "L!",
+    "PCHX1.pr31": "L!",
+    "LCHX.ng8": "L!",
+    "LCHX.sr15": "L!",
+    "LCHX.sr16": "L!",
+    "LCHX.sr17": "L!",
+    "LCHX.sr18": "2P",
+    "ng.b2": "2P",
+    "PCHX2.lr23": "2P",
+    "PCHX2.lr24": "2P",
+    "PCHX2.lr25": "2P",
+    "LCHX.sr19": "2P",
+    "LCHX.sr20": "2P",
+    "LCHX.sr21": "2P",
+    "LCHX.sr22": "2P"
+   }
+  },
+  {
+   "it": 8,
+   "W": 10.34012791236019,
+   "box": {
+    "T": 6.0,
+    "P": 1.5,
+    "z": 0.03
+   },
+   "binding": [],
+   "regimes": {
+    "PCHX1.pr30": "L!",
+    "PCHX1.pr31": "L!",
+    "PCHX2.ng1": "V!",
+    "LCHX.ng8": "L!",
+    "LCHX.sr15": "L!",
+    "LCHX.sr16": "L!",
+    "LCHX.sr17": "2P",
+    "ng.b2": "2P",
+    "PCHX2.lr23": "2P",
+    "PCHX2.lr24": "2P",
+    "PCHX2.lr25": "2P",
+    "LCHX.sr18": "2P",
+    "LCHX.sr19": "2P",
+    "LCHX.sr20": "2P",
+    "LCHX.sr21": "2P",
+    "LCHX.sr22": "2P"
+   }
+  },
+  {
+   "it": 10,
+   "W": 10.33421585470947,
+   "box": {
+    "T": 6.0,
+    "P": 1.5,
+    "z": 0.03
+   },
+   "binding": [],
+   "regimes": {
+    "pr.b0": "2P",
+    "PCHX1.lr21": "2P",
+    "PCHX1.pr30": "L!",
+    "PCHX1.pr31": "L!",
+    "PCHX2.ng1": "V!",
+    "PCHX2.lr22": "2P",
+    "LCHX.ng8": "L!",
+    "LCHX.sr15": "L!",
+    "LCHX.sr16": "2P",
+    "ng.b2": "2P",
+    "PCHX2.lr23": "2P",
+    "PCHX2.lr24": "2P",
+    "PCHX2.lr25": "2P",
+    "LCHX.sr17": "2P",
+    "LCHX.sr18": "2P",
+    "LCHX.sr19": "2P",
+    "LCHX.sr20": "2P",
+    "LCHX.sr21": "2P",
+    "LCHX.sr22": "2P"
+   }
+  },
+  {
+   "it": 11,
+   "W": 10.328512275090333,
+   "box": {
+    "T": 6.0,
+    "P": 1.5,
+    "z": 0.03
+   },
+   "binding": [],
+   "regimes": {
+    "PCHX1.pr30": "L!",
+    "PCHX1.pr31": "L!",
+    "PCHX2.ng1": "V!",
+    "LCHX.ng8": "L!",
+    "LCHX.sr15": "2P",
+    "ng.b2": "2P",
+    "PCHX1.lr21": "2P",
+    "PCHX2.lr22": "2P",
+    "PCHX2.lr23": "2P",
+    "PCHX2.lr24": "2P",
+    "PCHX2.lr25": "2P",
+    "LCHX.sr16": "2P",
+    "LCHX.sr17": "2P",
+    "LCHX.sr18": "2P",
+    "LCHX.sr19": "2P",
+    "LCHX.sr20": "2P",
+    "LCHX.sr21": "2P",
+    "LCHX.sr22": "2P"
+   }
+  },
+  {
+   "it": 13,
+   "W": 10.32278199830974,
+   "box": {
+    "T": 6.0,
+    "P": 1.5,
+    "z": 0.03
+   },
+   "binding": [],
+   "regimes": {
+    "pr.b0": "2P",
+    "PCHX1.pr30": "L!",
+    "PCHX1.pr31": "L!",
+    "PCHX2.ng1": "V!",
+    "LCHX.ng8": "L!",
+    "LCHX.sr10": "L!",
+    "LCHX.sr11": "L!",
+    "LCHX.sr12": "L!",
+    "LCHX.sr13": "L!",
+    "LCHX.sr14": "2P",
+    "ng.b2": "2P",
+    "PCHX1.lr21": "2P",
+    "PCHX2.lr22": "2P",
+    "PCHX2.lr23": "2P",
+    "PCHX2.lr24": "2P",
+    "PCHX2.lr25": "2P",
+    "LCHX.sr15": "2P",
+    "LCHX.sr16": "2P",
+    "LCHX.sr17": "2P",
+    "LCHX.sr18": "2P",
+    "LCHX.sr19": "2P",
+    "LCHX.sr20": "2P",
+    "LCHX.sr21": "2P",
+    "LCHX.sr22": "2P"
+   }
+  },
+  {
+   "it": 14,
+   "W": 10.31802037221881,
+   "box": {
+    "T": 6.0,
+    "P": 1.5,
+    "z": 0.03
+   },
+   "binding": [],
+   "regimes": {
+    "PCHX1.pr30": "L!",
+    "PCHX1.pr31": "L!",
+    "PCHX2.ng1": "V!",
+    "LCHX.ng8": "L!",
+    "LCHX.sr10": "L!",
+    "LCHX.sr11": "L!",
+    "LCHX.sr12": "L!",
+    "LCHX.sr13": "2P",
+    "ng.b2": "2P",
+    "PCHX1.lr21": "2P",
+    "PCHX2.lr22": "2P",
+    "PCHX2.lr23": "2P",
+    "PCHX2.lr24": "2P",
+    "PCHX2.lr25": "2P",
+    "LCHX.sr14": "2P",
+    "LCHX.sr15": "2P",
+    "LCHX.sr16": "2P",
+    "LCHX.sr17": "2P",
+    "LCHX.sr18": "2P",
+    "LCHX.sr19": "2P",
+    "LCHX.sr20": "2P",
+    "LCHX.sr21": "2P",
+    "LCHX.sr22": "2P"
+   }
+  },
+  {
+   "it": 15,
+   "W": 10.31355291079854,
+   "box": {
+    "T": 6.0,
+    "P": 1.5,
+    "z": 0.03
+   },
+   "binding": [],
+   "regimes": {
+    "pr.b0": "2P",
+    "PCHX1.pr30": "L!",
+    "PCHX1.pr31": "L!",
+    "PCHX2.ng1": "V!",
+    "LCHX.ng8": "L!",
+    "LCHX.sr10": "L!",
+    "LCHX.sr11": "L!",
+    "LCHX.sr12": "2P",
+    "ng.b2": "2P",
+    "PCHX2.lr22": "2P",
+    "PCHX2.lr23": "2P",
+    "PCHX2.lr24": "2P",
+    "PCHX2.lr25": "2P",
+    "LCHX.sr13": "2P",
+    "LCHX.sr14": "2P",
+    "LCHX.sr15": "2P",
+    "LCHX.sr16": "2P",
+    "LCHX.sr17": "2P",
+    "LCHX.sr18": "2P",
+    "LCHX.sr19": "2P",
+    "LCHX.sr20": "2P",
+    "LCHX.sr21": "2P",
+    "LCHX.sr22": "2P"
+   }
+  },
+  {
+   "it": 16,
+   "W": 10.309329398081871,
+   "box": {
+    "T": 6.0,
+    "P": 1.5,
+    "z": 0.03
+   },
+   "binding": [],
+   "regimes": {
+    "PCHX1.lr21": "V!",
+    "PCHX1.pr30": "L!",
+    "PCHX1.pr31": "L!",
+    "PCHX2.ng1": "V!",
+    "LCHX.ng8": "L!",
+    "LCHX.sr10": "L!",
+    "LCHX.sr11": "2P",
+    "ng.b2": "2P",
+    "PCHX2.lr22": "2P",
+    "PCHX2.lr23": "2P",
+    "PCHX2.lr24": "2P",
+    "PCHX2.lr25": "2P",
+    "LCHX.sr12": "2P",
+    "LCHX.sr13": "2P",
+    "LCHX.sr14": "2P",
+    "LCHX.sr15": "2P",
+    "LCHX.sr16": "2P",
+    "LCHX.sr17": "2P",
+    "LCHX.sr18": "2P",
+    "LCHX.sr19": "2P",
+    "LCHX.sr20": "2P",
+    "LCHX.sr21": "2P",
+    "LCHX.sr22": "2P"
+   }
+  },
+  {
+   "it": 17,
+   "W": 10.305367775227081,
+   "box": {
+    "T": 6.0,
+    "P": 1.5,
+    "z": 0.03
+   },
+   "binding": [],
+   "regimes": {
+    "pr.b0": "2P",
+    "PCHX1.lr21": "V!",
+    "PCHX1.pr30": "L!",
+    "PCHX1.pr31": "L!",
+    "PCHX2.ng1": "V!",
+    "LCHX.ng8": "L!",
+    "LCHX.sr10": "2P",
+    "ng.b2": "2P",
+    "PCHX2.lr22": "2P",
+    "PCHX2.lr23": "2P",
+    "PCHX2.lr24": "2P",
+    "PCHX2.lr25": "2P",
+    "LCHX.sr11": "2P",
+    "LCHX.sr12": "2P",
+    "LCHX.sr13": "2P",
+    "LCHX.sr14": "2P",
+    "LCHX.sr15": "2P",
+    "LCHX.sr16": "2P",
+    "LCHX.sr17": "2P",
+    "LCHX.sr18": "2P",
+    "LCHX.sr19": "2P",
+    "LCHX.sr20": "2P",
+    "LCHX.sr21": "2P",
+    "LCHX.sr22": "2P"
+   }
+  },
+  {
+   "it": 19,
+   "W": 10.301634040145737,
+   "box": {
+    "T": 6.0,
+    "P": 1.5,
+    "z": 0.03
+   },
+   "binding": [],
+   "regimes": {
+    "PCHX1.lr21": "V!",
+    "PCHX1.pr30": "L!",
+    "PCHX1.pr31": "L!",
+    "PCHX2.ng1": "V!",
+    "LCHX.sr6": "L!",
+    "LCHX.sr7": "L!",
+    "LCHX.ng8": "L!",
+    "LCHX.sr8": "L!",
+    "LCHX.sr9": "2P",
+    "ng.b2": "2P",
+    "PCHX2.lr22": "2P",
+    "PCHX2.lr23": "2P",
+    "PCHX2.lr24": "2P",
+    "PCHX2.lr25": "2P",
+    "LCHX.sr10": "2P",
+    "LCHX.sr11": "2P",
+    "LCHX.sr12": "2P",
+    "LCHX.sr13": "2P",
+    "LCHX.sr14": "2P",
+    "LCHX.sr15": "2P",
+    "LCHX.sr16": "2P",
+    "LCHX.sr17": "2P",
+    "LCHX.sr18": "2P",
+    "LCHX.sr19": "2P",
+    "LCHX.sr20": "2P",
+    "LCHX.sr21": "2P",
+    "LCHX.sr22": "2P"
+   }
+  },
+  {
+   "it": 20,
+   "W": 10.295046817786535,
+   "box": {
+    "T": 6.0,
+    "P": 1.5,
+    "z": 0.03
+   },
+   "binding": [],
+   "regimes": {
+    "pr.b0": "2P",
+    "PCHX1.lr21": "V!",
+    "PCHX1.pr30": "L!",
+    "PCHX1.pr31": "L!",
+    "PCHX2.ng1": "V!",
+    "LCHX.sr6": "L!",
+    "LCHX.sr7": "L!",
+    "LCHX.ng8": "L!",
+    "LCHX.sr8": "2P",
+    "ng.b2": "2P",
+    "PCHX2.lr22": "2P",
+    "PCHX2.lr23": "2P",
+    "PCHX2.lr24": "2P",
+    "PCHX2.lr25": "2P",
+    "LCHX.sr9": "2P",
+    "LCHX.sr10": "2P",
+    "LCHX.sr11": "2P",
+    "LCHX.sr12": "2P",
+    "LCHX.sr13": "2P",
+    "LCHX.sr14": "2P",
+    "LCHX.sr15": "2P",
+    "LCHX.sr16": "2P",
+    "LCHX.sr17": "2P",
+    "LCHX.sr18": "2P",
+    "LCHX.sr19": "2P",
+    "LCHX.sr20": "2P",
+    "LCHX.sr21": "2P",
+    "LCHX.sr22": "2P"
+   }
+  },
+  {
+   "it": 22,
+   "W": 10.2853739315929,
+   "box": {
+    "T": 6.0,
+    "P": 1.5,
+    "z": 0.03
+   },
+   "binding": [
+    "sr.Ph"
+   ],
+   "regimes": {
+    "PCHX1.lr21": "V!",
+    "PCHX1.pr30": "L!",
+    "PCHX1.pr31": "L!",
+    "PCHX2.ng1": "V!",
+    "PCHX2.lr21": "2P",
+    "LCHX.sr6": "L!",
+    "LCHX.sr7": "2P",
+    "LCHX.ng8": "L!",
+    "ng.b2": "2P",
+    "PCHX2.lr22": "2P",
+    "PCHX2.lr23": "2P",
+    "PCHX2.lr24": "2P",
+    "PCHX2.lr25": "2P",
+    "LCHX.sr8": "2P",
+    "LCHX.sr9": "2P",
+    "LCHX.sr10": "2P",
+    "LCHX.sr11": "2P",
+    "LCHX.sr12": "2P",
+    "LCHX.sr13": "2P",
+    "LCHX.sr14": "2P",
+    "LCHX.sr15": "2P",
+    "LCHX.sr16": "2P",
+    "LCHX.sr17": "2P",
+    "LCHX.sr18": "2P",
+    "LCHX.sr19": "2P",
+    "LCHX.sr20": "2P",
+    "LCHX.sr21": "2P",
+    "LCHX.sr22": "2P"
+   }
+  },
+  {
+   "it": 23,
+   "W": 10.280874168759192,
+   "box": {
+    "T": 8.0,
+    "P": 2.0,
+    "z": 0.04
+   },
+   "binding": [],
+   "regimes": {
+    "pr.b0": "2P",
+    "PCHX1.lr21": "V!",
+    "PCHX1.pr30": "L!",
+    "PCHX1.pr31": "L!",
+    "PCHX2.ng1": "V!",
+    "LCHX.sr6": "2P",
+    "LCHX.ng8": "L!",
+    "ng.b2": "2P",
+    "PCHX2.lr22": "2P",
+    "PCHX2.lr23": "2P",
+    "PCHX2.lr24": "2P",
+    "PCHX2.lr25": "2P",
+    "LCHX.sr7": "2P",
+    "LCHX.sr8": "2P",
+    "LCHX.sr9": "2P",
+    "LCHX.sr10": "2P",
+    "LCHX.sr11": "2P",
+    "LCHX.sr12": "2P",
+    "LCHX.sr13": "2P",
+    "LCHX.sr14": "2P",
+    "LCHX.sr15": "2P",
+    "LCHX.sr16": "2P",
+    "LCHX.sr17": "2P",
+    "LCHX.sr18": "2P",
+    "LCHX.sr19": "2P",
+    "LCHX.sr20": "2P",
+    "LCHX.sr21": "2P",
+    "LCHX.sr22": "2P"
+   }
+  },
+  {
+   "it": 25,
+   "W": 10.277959606685586,
+   "box": {
+    "T": 8.0,
+    "P": 2.0,
+    "z": 0.04
+   },
+   "binding": [],
+   "regimes": {
+    "sr.b3": "L!",
+    "PCHX1.lr21": "V!",
+    "PCHX1.pr30": "L!",
+    "PCHX1.pr31": "L!",
+    "PCHX2.ng1": "V!",
+    "PCHX2.lr21": "L!",
+    "LCHX.sr1": "L!",
+    "LCHX.sr2": "L!",
+    "LCHX.sr3": "L!",
+    "LCHX.sr4": "L!",
+    "LCHX.sr5": "2P",
+    "LCHX.ng8": "L!",
+    "PCHX2.lr22": "2P",
+    "PCHX2.lr23": "2P",
+    "PCHX2.lr24": "2P",
+    "PCHX2.lr25": "2P",
+    "LCHX.sr6": "2P",
+    "LCHX.sr7": "2P",
+    "LCHX.sr8": "2P",
+    "LCHX.sr9": "2P",
+    "LCHX.sr10": "2P",
+    "LCHX.sr11": "2P",
+    "LCHX.sr12": "2P",
+    "LCHX.sr13": "2P",
+    "LCHX.sr14": "2P",
+    "LCHX.sr15": "2P",
+    "LCHX.sr16": "2P",
+    "LCHX.sr17": "2P",
+    "LCHX.sr18": "2P",
+    "LCHX.sr19": "2P",
+    "LCHX.sr20": "2P",
+    "LCHX.sr21": "2P",
+    "LCHX.sr22": "2P"
+   }
+  },
+  {
+   "it": 26,
+   "W": 10.275243803339913,
+   "box": {
+    "T": 8.0,
+    "P": 2.0,
+    "z": 0.04
+   },
+   "binding": [],
+   "regimes": {
+    "ng.b2": "V!",
+    "pr.b0": "2P",
+    "sr.b3": "L!",
+    "PCHX1.lr21": "2P",
+    "PCHX1.pr30": "L!",
+    "PCHX1.pr31": "L!",
+    "PCHX2.ng1": "V!",
+    "PCHX2.lr21": "L!",
+    "LCHX.sr1": "L!",
+    "LCHX.sr2": "L!",
+    "LCHX.sr3": "L!",
+    "LCHX.sr4": "2P",
+    "LCHX.ng8": "L!",
+    "PCHX2.lr23": "2P",
+    "PCHX2.lr24": "2P",
+    "PCHX2.lr25": "2P",
+    "LCHX.sr5": "2P",
+    "LCHX.sr6": "2P",
+    "LCHX.sr7": "2P",
+    "LCHX.sr8": "2P",
+    "LCHX.sr9": "2P",
+    "LCHX.sr10": "2P",
+    "LCHX.sr11": "2P",
+    "LCHX.sr12": "2P",
+    "LCHX.sr13": "2P",
+    "LCHX.sr14": "2P",
+    "LCHX.sr15": "2P",
+    "LCHX.sr16": "2P",
+    "LCHX.sr17": "2P",
+    "LCHX.sr18": "2P",
+    "LCHX.sr19": "2P",
+    "LCHX.sr20": "2P",
+    "LCHX.sr21": "2P",
+    "LCHX.sr22": "2P"
+   }
+  },
+  {
+   "it": 27,
+   "W": 10.273140710074376,
+   "box": {
+    "T": 8.0,
+    "P": 2.0,
+    "z": 0.04
+   },
+   "binding": [],
+   "regimes": {
+    "ng.b2": "V!",
+    "sr.b3": "L!",
+    "PCHX1.pr30": "L!",
+    "PCHX1.pr31": "L!",
+    "PCHX2.ng1": "V!",
+    "PCHX2.lr21": "L!",
+    "PCHX2.lr22": "L!",
+    "LCHX.sr1": "L!",
+    "LCHX.sr2": "L!",
+    "LCHX.sr3": "2P",
+    "LCHX.ng8": "2P",
+    "PCHX1.lr21": "2P",
+    "PCHX2.lr23": "2P",
+    "PCHX2.lr24": "2P",
+    "PCHX2.lr25": "2P",
+    "LCHX.sr4": "2P",
+    "LCHX.sr5": "2P",
+    "LCHX.sr6": "2P",
+    "LCHX.sr7": "2P",
+    "LCHX.sr8": "2P",
+    "LCHX.sr9": "2P",
+    "LCHX.sr10": "2P",
+    "LCHX.sr11": "2P",
+    "LCHX.sr12": "2P",
+    "LCHX.sr13": "2P",
+    "LCHX.sr14": "2P",
+    "LCHX.sr15": "2P",
+    "LCHX.sr16": "2P",
+    "LCHX.sr17": "2P",
+    "LCHX.sr18": "2P",
+    "LCHX.sr19": "2P",
+    "LCHX.sr20": "2P",
+    "LCHX.sr21": "2P",
+    "LCHX.sr22": "2P"
+   }
+  },
+  {
+   "it": 28,
+   "W": 10.270067356979903,
+   "box": {
+    "T": 8.0,
+    "P": 2.0,
+    "z": 0.04
+   },
+   "binding": [],
+   "regimes": {
+    "ng.b2": "V!",
+    "pr.b0": "2P",
+    "sr.b3": "L!",
+    "PCHX1.pr30": "L!",
+    "PCHX1.pr31": "L!",
+    "PCHX2.ng1": "V!",
+    "PCHX2.lr21": "L!",
+    "PCHX2.lr22": "L!",
+    "LCHX.sr1": "L!",
+    "LCHX.sr2": "2P",
+    "PCHX1.lr21": "2P",
+    "PCHX2.lr23": "2P",
+    "PCHX2.lr24": "2P",
+    "PCHX2.lr25": "2P",
+    "LCHX.sr3": "2P",
+    "LCHX.sr4": "2P",
+    "LCHX.sr5": "2P",
+    "LCHX.sr6": "2P",
+    "LCHX.sr7": "2P",
+    "LCHX.ng8": "2P",
+    "LCHX.sr8": "2P",
+    "LCHX.sr9": "2P",
+    "LCHX.sr10": "2P",
+    "LCHX.sr11": "2P",
+    "LCHX.sr12": "2P",
+    "LCHX.sr13": "2P",
+    "LCHX.sr14": "2P",
+    "LCHX.sr15": "2P",
+    "LCHX.sr16": "2P",
+    "LCHX.sr17": "2P",
+    "LCHX.sr18": "2P",
+    "LCHX.sr19": "2P",
+    "LCHX.sr20": "2P",
+    "LCHX.sr21": "2P",
+    "LCHX.sr22": "2P"
+   }
+  },
+  {
+   "it": 30,
+   "W": 10.268821193348733,
+   "box": {
+    "T": 8.0,
+    "P": 2.0,
+    "z": 0.04
+   },
+   "binding": [],
+   "regimes": {
+    "ng.b2": "V!",
+    "sr.b3": "L!",
+    "PCHX1.pr30": "L!",
+    "PCHX1.pr31": "L!",
+    "PCHX2.ng1": "V!",
+    "PCHX2.lr21": "L!",
+    "PCHX2.lr22": "2P",
+    "LCHX.sr1": "2P",
+    "LCHX.ng31": "2P",
+    "PCHX1.lr21": "2P",
+    "PCHX2.lr23": "2P",
+    "PCHX2.lr24": "2P",
+    "PCHX2.lr25": "2P",
+    "LCHX.sr2": "2P",
+    "LCHX.sr3": "2P",
+    "LCHX.sr4": "2P",
+    "LCHX.sr5": "2P",
+    "LCHX.sr6": "2P",
+    "LCHX.sr7": "2P",
+    "LCHX.ng8": "2P",
+    "LCHX.sr8": "2P",
+    "LCHX.sr9": "2P",
+    "LCHX.sr10": "2P",
+    "LCHX.sr11": "2P",
+    "LCHX.sr12": "2P",
+    "LCHX.sr13": "2P",
+    "LCHX.sr14": "2P",
+    "LCHX.sr15": "2P",
+    "LCHX.sr16": "2P",
+    "LCHX.sr17": "2P",
+    "LCHX.sr18": "2P",
+    "LCHX.sr19": "2P",
+    "LCHX.sr20": "2P",
+    "LCHX.sr21": "2P",
+    "LCHX.sr22": "2P"
+   }
+  },
+  {
+   "it": 31,
+   "W": 10.265411014058303,
+   "box": {
+    "T": 8.0,
+    "P": 2.0,
+    "z": 0.04
+   },
+   "binding": [],
+   "regimes": {
+    "ng.b2": "V!",
+    "pr.b0": "2P",
+    "sr.b3": "2P",
+    "PCHX1.pr30": "L!",
+    "PCHX1.pr31": "L!",
+    "PCHX2.ng1": "V!",
+    "PCHX2.lr21": "L!",
+    "PCHX1.lr21": "2P",
+    "PCHX2.lr22": "2P",
+    "PCHX2.lr23": "2P",
+    "PCHX2.lr24": "2P",
+    "PCHX2.lr25": "2P",
+    "LCHX.sr1": "2P",
+    "LCHX.sr2": "2P",
+    "LCHX.sr3": "2P",
+    "LCHX.sr4": "2P",
+    "LCHX.sr5": "2P",
+    "LCHX.sr6": "2P",
+    "LCHX.sr7": "2P",
+    "LCHX.sr8": "2P",
+    "LCHX.sr9": "2P",
+    "LCHX.sr10": "2P",
+    "LCHX.sr11": "2P",
+    "LCHX.sr12": "2P",
+    "LCHX.sr13": "2P",
+    "LCHX.sr14": "2P",
+    "LCHX.sr15": "2P",
+    "LCHX.sr16": "2P",
+    "LCHX.sr17": "2P",
+    "LCHX.sr18": "2P",
+    "LCHX.sr19": "2P",
+    "LCHX.sr20": "2P",
+    "LCHX.sr21": "2P",
+    "LCHX.sr22": "2P"
+   }
+  },
+  {
+   "it": 33,
+   "W": 10.263698217444517,
+   "box": {
+    "T": 8.0,
+    "P": 2.0,
+    "z": 0.04
+   },
+   "binding": [],
+   "regimes": {
+    "ng.b2": "V!",
+    "PCHX1.pr30": "L!",
+    "PCHX1.pr31": "L!",
+    "PCHX2.ng1": "V!",
+    "PCHX2.lr21": "2P",
+    "LCHX.ng8": "L!",
+    "LCHX.ng31": "2P",
+    "SCHX.sr31": "2P",
+    "sr.b3": "2P",
+    "PCHX1.lr21": "2P",
+    "PCHX2.lr22": "2P",
+    "PCHX2.lr23": "2P",
+    "PCHX2.lr24": "2P",
+    "PCHX2.lr25": "2P",
+    "LCHX.sr1": "2P",
+    "LCHX.sr2": "2P",
+    "LCHX.sr3": "2P",
+    "LCHX.sr4": "2P",
+    "LCHX.sr5": "2P",
+    "LCHX.sr6": "2P",
+    "LCHX.sr7": "2P",
+    "LCHX.sr8": "2P",
+    "LCHX.sr9": "2P",
+    "LCHX.sr10": "2P",
+    "LCHX.sr11": "2P",
+    "LCHX.sr12": "2P",
+    "LCHX.sr13": "2P",
+    "LCHX.sr14": "2P",
+    "LCHX.sr15": "2P",
+    "LCHX.sr16": "2P",
+    "LCHX.sr17": "2P",
+    "LCHX.sr18": "2P",
+    "LCHX.sr19": "2P",
+    "LCHX.sr20": "2P",
+    "LCHX.sr21": "2P",
+    "LCHX.sr22": "2P"
+   }
+  },
+  {
+   "it": 37,
+   "W": 10.253211287324115,
+   "box": {
+    "T": 2.0,
+    "P": 0.5,
+    "z": 0.01
+   },
+   "binding": [
+    "sr.Ph"
+   ],
+   "regimes": {
+    "ng.b2": "V!",
+    "pr.b0": "2P",
+    "PCHX1.pr30": "L!",
+    "PCHX1.pr31": "L!",
+    "PCHX2.ng1": "V!",
+    "LCHX.ng8": "L!",
+    "SCHX.sr30": "2P",
+    "sr.b3": "2P",
+    "PCHX1.lr21": "2P",
+    "PCHX2.lr22": "2P",
+    "PCHX2.lr23": "2P",
+    "PCHX2.lr24": "2P",
+    "PCHX2.lr25": "2P",
+    "LCHX.sr1": "2P",
+    "LCHX.sr2": "2P",
+    "LCHX.sr3": "2P",
+    "LCHX.sr4": "2P",
+    "LCHX.sr5": "2P",
+    "LCHX.sr6": "2P",
+    "LCHX.sr7": "2P",
+    "LCHX.sr8": "2P",
+    "LCHX.sr9": "2P",
+    "LCHX.sr10": "2P",
+    "LCHX.sr11": "2P",
+    "LCHX.sr12": "2P",
+    "LCHX.sr13": "2P",
+    "LCHX.sr14": "2P",
+    "LCHX.sr15": "2P",
+    "LCHX.sr16": "2P",
+    "LCHX.sr17": "2P",
+    "LCHX.sr18": "2P",
+    "LCHX.sr19": "2P",
+    "LCHX.sr20": "2P",
+    "LCHX.sr21": "2P",
+    "LCHX.sr22": "2P",
+    "SCHX.sr31": "2P"
+   }
+  },
+  {
+   "it": 39,
+   "W": 10.24003470372032,
+   "box": {
+    "T": 3.0,
+    "P": 0.75,
+    "z": 0.015
+   },
+   "binding": [
+    "sr.Ph"
+   ],
+   "regimes": {
+    "ng.b2": "V!",
+    "PCHX1.pr30": "L!",
+    "PCHX1.pr31": "L!",
+    "PCHX2.ng1": "V!",
+    "PCHX2.lr21": "L!",
+    "LCHX.ng8": "2P",
+    "LCHX.ng31": "V!",
+    "SCHX.sr29": "2P",
+    "sr.b3": "2P",
+    "PCHX1.lr21": "2P",
+    "PCHX2.lr22": "2P",
+    "PCHX2.lr23": "2P",
+    "PCHX2.lr24": "2P",
+    "PCHX2.lr25": "2P",
+    "LCHX.sr1": "2P",
+    "LCHX.sr2": "2P",
+    "LCHX.sr3": "2P",
+    "LCHX.sr4": "2P",
+    "LCHX.sr5": "2P",
+    "LCHX.sr6": "2P",
+    "LCHX.sr7": "2P",
+    "LCHX.sr8": "2P",
+    "LCHX.sr9": "2P",
+    "LCHX.sr10": "2P",
+    "LCHX.sr11": "2P",
+    "LCHX.sr12": "2P",
+    "LCHX.sr13": "2P",
+    "LCHX.sr14": "2P",
+    "LCHX.sr15": "2P",
+    "LCHX.sr16": "2P",
+    "LCHX.sr17": "2P",
+    "LCHX.sr18": "2P",
+    "LCHX.sr19": "2P",
+    "LCHX.sr20": "2P",
+    "LCHX.sr21": "2P",
+    "LCHX.sr22": "2P",
+    "SCHX.sr30": "2P",
+    "SCHX.sr31": "2P"
+   }
+  },
+  {
+   "it": 41,
+   "W": 10.224792545859025,
+   "box": {
+    "T": 4.5,
+    "P": 1.125,
+    "z": 0.0225
+   },
+   "binding": [
+    "sr.Ph"
+   ],
+   "regimes": {
+    "ng.b2": "V!",
+    "pr.b0": "2P",
+    "PCHX1.pr30": "L!",
+    "PCHX1.pr31": "L!",
+    "PCHX2.ng1": "V!",
+    "PCHX2.lr21": "L!",
+    "LCHX.ng31": "V!",
+    "SCHX.sr27": "L!",
+    "SCHX.sr28": "2P",
+    "sr.b3": "2P",
+    "PCHX1.lr21": "2P",
+    "PCHX2.lr22": "2P",
+    "PCHX2.lr23": "2P",
+    "PCHX2.lr24": "2P",
+    "PCHX2.lr25": "2P",
+    "LCHX.sr1": "2P",
+    "LCHX.sr2": "2P",
+    "LCHX.sr3": "2P",
+    "LCHX.sr4": "2P",
+    "LCHX.sr5": "2P",
+    "LCHX.sr6": "2P",
+    "LCHX.sr7": "2P",
+    "LCHX.ng8": "2P",
+    "LCHX.sr8": "2P",
+    "LCHX.sr9": "2P",
+    "LCHX.sr10": "2P",
+    "LCHX.sr11": "2P",
+    "LCHX.sr12": "2P",
+    "LCHX.sr13": "2P",
+    "LCHX.sr14": "2P",
+    "LCHX.sr15": "2P",
+    "LCHX.sr16": "2P",
+    "LCHX.sr17": "2P",
+    "LCHX.sr18": "2P",
+    "LCHX.sr19": "2P",
+    "LCHX.sr20": "2P",
+    "LCHX.sr21": "2P",
+    "LCHX.sr22": "2P",
+    "SCHX.sr29": "2P",
+    "SCHX.sr30": "2P",
+    "SCHX.sr31": "2P"
+   }
+  },
+  {
+   "it": 42,
+   "W": 10.210102228557709,
+   "box": {
+    "T": 6.75,
+    "P": 1.6875,
+    "z": 0.03375
+   },
+   "binding": [],
+   "regimes": {
+    "ng.b2": "V!",
+    "PCHX1.pr30": "L!",
+    "PCHX1.pr31": "L!",
+    "PCHX2.ng1": "V!",
+    "PCHX2.lr21": "L!",
+    "LCHX.ng31": "V!",
+    "SCHX.sr27": "2P",
+    "sr.b3": "2P",
+    "PCHX1.lr21": "2P",
+    "PCHX2.lr22": "2P",
+    "PCHX2.lr23": "2P",
+    "PCHX2.lr24": "2P",
+    "PCHX2.lr25": "2P",
+    "LCHX.sr1": "2P",
+    "LCHX.sr2": "2P",
+    "LCHX.sr3": "2P",
+    "LCHX.sr4": "2P",
+    "LCHX.sr5": "2P",
+    "LCHX.sr6": "2P",
+    "LCHX.sr7": "2P",
+    "LCHX.ng8": "2P",
+    "LCHX.sr8": "2P",
+    "LCHX.sr9": "2P",
+    "LCHX.sr10": "2P",
+    "LCHX.sr11": "2P",
+    "LCHX.sr12": "2P",
+    "LCHX.sr13": "2P",
+    "LCHX.sr14": "2P",
+    "LCHX.sr15": "2P",
+    "LCHX.sr16": "2P",
+    "LCHX.sr17": "2P",
+    "LCHX.sr18": "2P",
+    "LCHX.sr19": "2P",
+    "LCHX.sr20": "2P",
+    "LCHX.sr21": "2P",
+    "LCHX.sr22": "2P",
+    "SCHX.sr28": "2P",
+    "SCHX.sr29": "2P",
+    "SCHX.sr30": "2P",
+    "SCHX.sr31": "2P"
+   }
+  },
+  {
+   "it": 45,
+   "W": 10.19977318437297,
+   "box": {
+    "T": 6.75,
+    "P": 1.6875,
+    "z": 0.03375
+   },
+   "binding": [
+    "sr.Ph"
+   ],
+   "regimes": {
+    "ng.b2": "V!",
+    "pr.b0": "2P",
+    "PCHX1.lr22": "2P",
+    "PCHX1.pr30": "L!",
+    "PCHX1.pr31": "L!",
+    "PCHX2.ng1": "V!",
+    "PCHX2.lr21": "L!",
+    "LCHX.ng31": "V!",
+    "SCHX.sr26": "2P",
+    "sr.b3": "2P",
+    "PCHX1.lr21": "2P",
+    "PCHX2.lr22": "2P",
+    "PCHX2.lr23": "2P",
+    "PCHX2.lr24": "2P",
+    "PCHX2.lr25": "2P",
+    "LCHX.sr1": "2P",
+    "LCHX.sr2": "2P",
+    "LCHX.sr3": "2P",
+    "LCHX.sr4": "2P",
+    "LCHX.sr5": "2P",
+    "LCHX.sr6": "2P",
+    "LCHX.sr7": "2P",
+    "LCHX.ng8": "2P",
+    "LCHX.sr8": "2P",
+    "LCHX.sr9": "2P",
+    "LCHX.sr10": "2P",
+    "LCHX.sr11": "2P",
+    "LCHX.sr12": "2P",
+    "LCHX.sr13": "2P",
+    "LCHX.sr14": "2P",
+    "LCHX.sr15": "2P",
+    "LCHX.sr16": "2P",
+    "LCHX.sr17": "2P",
+    "LCHX.sr18": "2P",
+    "LCHX.sr19": "2P",
+    "LCHX.sr20": "2P",
+    "LCHX.sr21": "2P",
+    "LCHX.sr22": "2P",
+    "SCHX.sr27": "2P",
+    "SCHX.sr28": "2P",
+    "SCHX.sr29": "2P",
+    "SCHX.sr30": "2P",
+    "SCHX.sr31": "2P"
+   }
+  },
+  {
+   "it": 47,
+   "W": 10.191296715219291,
+   "box": {
+    "T": 8.0,
+    "P": 2.0,
+    "z": 0.04
+   },
+   "binding": [],
+   "regimes": {
+    "ng.b2": "V!",
+    "PCHX1.pr30": "L!",
+    "PCHX1.pr31": "L!",
+    "PCHX2.ng1": "V!",
+    "PCHX2.lr21": "L!",
+    "LCHX.ng31": "V!",
+    "SCHX.sr25": "2P",
+    "sr.b3": "2P",
+    "PCHX1.lr21": "2P",
+    "PCHX2.lr23": "2P",
+    "PCHX2.lr24": "2P",
+    "PCHX2.lr25": "2P",
+    "LCHX.sr1": "2P",
+    "LCHX.sr2": "2P",
+    "LCHX.sr3": "2P",
+    "LCHX.sr4": "2P",
+    "LCHX.sr5": "2P",
+    "LCHX.sr6": "2P",
+    "LCHX.sr7": "2P",
+    "LCHX.ng8": "2P",
+    "LCHX.sr8": "2P",
+    "LCHX.sr9": "2P",
+    "LCHX.sr10": "2P",
+    "LCHX.sr11": "2P",
+    "LCHX.sr12": "2P",
+    "LCHX.sr13": "2P",
+    "LCHX.sr14": "2P",
+    "LCHX.sr15": "2P",
+    "LCHX.sr16": "2P",
+    "LCHX.sr17": "2P",
+    "LCHX.sr18": "2P",
+    "LCHX.sr19": "2P",
+    "LCHX.sr20": "2P",
+    "LCHX.sr21": "2P",
+    "LCHX.sr22": "2P",
+    "SCHX.sr26": "2P",
+    "SCHX.sr27": "2P",
+    "SCHX.sr28": "2P",
+    "SCHX.sr29": "2P",
+    "SCHX.sr30": "2P",
+    "SCHX.sr31": "2P"
+   }
+  },
+  {
+   "it": 49,
+   "W": 10.178331319429434,
+   "box": {
+    "T": 8.0,
+    "P": 2.0,
+    "z": 0.04
+   },
+   "binding": [],
+   "regimes": {
+    "ng.b2": "V!",
+    "pr.b0": "2P",
+    "PCHX1.lr22": "2P",
+    "PCHX1.pr30": "L!",
+    "PCHX1.pr31": "L!",
+    "PCHX2.ng1": "V!",
+    "PCHX2.lr21": "L!",
+    "PCHX2.lr22": "2P",
+    "LCHX.ng30": "2P",
+    "LCHX.ng31": "V!",
+    "SCHX.sr24": "2P",
+    "sr.b3": "2P",
+    "PCHX1.lr21": "2P",
+    "PCHX2.lr23": "2P",
+    "PCHX2.lr24": "2P",
+    "PCHX2.lr25": "2P",
+    "LCHX.sr1": "2P",
+    "LCHX.sr2": "2P",
+    "LCHX.sr3": "2P",
+    "LCHX.sr4": "2P",
+    "LCHX.sr5": "2P",
+    "LCHX.sr6": "2P",
+    "LCHX.sr7": "2P",
+    "LCHX.ng8": "2P",
+    "LCHX.sr8": "2P",
+    "LCHX.sr9": "2P",
+    "LCHX.sr10": "2P",
+    "LCHX.sr11": "2P",
+    "LCHX.sr12": "2P",
+    "LCHX.sr13": "2P",
+    "LCHX.sr14": "2P",
+    "LCHX.sr15": "2P",
+    "LCHX.sr16": "2P",
+    "LCHX.sr17": "2P",
+    "LCHX.sr18": "2P",
+    "LCHX.sr19": "2P",
+    "LCHX.sr20": "2P",
+    "LCHX.sr21": "2P",
+    "LCHX.sr22": "2P",
+    "SCHX.sr25": "2P",
+    "SCHX.sr26": "2P",
+    "SCHX.sr27": "2P",
+    "SCHX.sr28": "2P",
+    "SCHX.sr29": "2P",
+    "SCHX.sr30": "2P",
+    "SCHX.sr31": "2P"
+   }
+  },
+  {
+   "it": 53,
+   "W": 10.17574202674315,
+   "box": {
+    "T": 1.0,
+    "P": 0.25,
+    "z": 0.005
+   },
+   "binding": [
+    "sr.Ph"
+   ],
+   "regimes": {
+    "ng.b2": "V!",
+    "PCHX1.pr30": "L!",
+    "PCHX1.pr31": "L!",
+    "PCHX2.ng1": "V!",
+    "PCHX2.lr21": "L!",
+    "LCHX.ng31": "V!",
+    "sr.b3": "2P",
+    "PCHX1.lr21": "2P",
+    "PCHX1.lr22": "2P",
+    "PCHX2.lr23": "2P",
+    "PCHX2.lr24": "2P",
+    "PCHX2.lr25": "2P",
+    "LCHX.sr1": "2P",
+    "LCHX.sr2": "2P",
+    "LCHX.sr3": "2P",
+    "LCHX.sr4": "2P",
+    "LCHX.sr5": "2P",
+    "LCHX.sr6": "2P",
+    "LCHX.sr7": "2P",
+    "LCHX.ng8": "2P",
+    "LCHX.sr8": "2P",
+    "LCHX.sr9": "2P",
+    "LCHX.sr10": "2P",
+    "LCHX.sr11": "2P",
+    "LCHX.sr12": "2P",
+    "LCHX.sr13": "2P",
+    "LCHX.sr14": "2P",
+    "LCHX.sr15": "2P",
+    "LCHX.sr16": "2P",
+    "LCHX.sr17": "2P",
+    "LCHX.sr18": "2P",
+    "LCHX.sr19": "2P",
+    "LCHX.sr20": "2P",
+    "LCHX.sr21": "2P",
+    "LCHX.sr22": "2P",
+    "SCHX.sr24": "2P",
+    "SCHX.sr25": "2P",
+    "SCHX.sr26": "2P",
+    "SCHX.sr27": "2P",
+    "SCHX.sr28": "2P",
+    "SCHX.sr29": "2P",
+    "SCHX.sr30": "2P",
+    "SCHX.sr31": "2P"
+   }
+  },
+  {
+   "it": 54,
+   "W": 10.163813603988649,
+   "box": {
+    "T": 1.5,
+    "P": 0.375,
+    "z": 0.0075
+   },
+   "binding": [
+    "lr.z3",
+    "sr.Ph"
+   ],
+   "regimes": {
+    "ng.b2": "V!",
+    "pr.b0": "2P",
+    "PCHX1.pr30": "L!",
+    "PCHX1.pr31": "L!",
+    "PCHX2.ng1": "V!",
+    "PCHX2.lr21": "L!",
+    "PCHX2.lr22": "L!",
+    "LCHX.ng30": "V!",
+    "LCHX.ng31": "V!",
+    "sr.b3": "2P",
+    "PCHX1.lr21": "2P",
+    "PCHX1.lr22": "2P",
+    "PCHX2.lr24": "2P",
+    "PCHX2.lr25": "2P",
+    "LCHX.sr1": "2P",
+    "LCHX.sr2": "2P",
+    "LCHX.sr3": "2P",
+    "LCHX.sr4": "2P",
+    "LCHX.sr5": "2P",
+    "LCHX.sr6": "2P",
+    "LCHX.sr7": "2P",
+    "LCHX.ng8": "2P",
+    "LCHX.sr8": "2P",
+    "LCHX.sr9": "2P",
+    "LCHX.sr10": "2P",
+    "LCHX.sr11": "2P",
+    "LCHX.sr12": "2P",
+    "LCHX.sr13": "2P",
+    "LCHX.sr14": "2P",
+    "LCHX.sr15": "2P",
+    "LCHX.sr16": "2P",
+    "LCHX.sr17": "2P",
+    "LCHX.sr18": "2P",
+    "LCHX.sr19": "2P",
+    "LCHX.sr20": "2P",
+    "LCHX.sr21": "2P",
+    "LCHX.sr22": "2P",
+    "SCHX.sr24": "2P",
+    "SCHX.sr25": "2P",
+    "SCHX.sr26": "2P",
+    "SCHX.sr27": "2P",
+    "SCHX.sr28": "2P",
+    "SCHX.sr29": "2P",
+    "SCHX.sr30": "2P",
+    "SCHX.sr31": "2P"
+   }
+  },
+  {
+   "it": 57,
+   "W": 10.155534170819895,
+   "box": {
+    "T": 2.25,
+    "P": 0.5625,
+    "z": 0.01125
+   },
+   "binding": [
+    "sr.Ph"
+   ],
+   "regimes": {
+    "ng.b2": "V!",
+    "PCHX1.lr23": "2P",
+    "PCHX1.pr30": "L!",
+    "PCHX1.pr31": "L!",
+    "PCHX2.ng1": "V!",
+    "PCHX2.lr21": "L!",
+    "PCHX2.lr22": "L!",
+    "PCHX2.lr23": "L!",
+    "LCHX.ng30": "V!",
+    "LCHX.ng31": "V!",
+    "SCHX.sr23": "2P",
+    "sr.b3": "2P",
+    "PCHX1.lr21": "2P",
+    "PCHX1.lr22": "2P",
+    "PCHX2.lr24": "2P",
+    "PCHX2.lr25": "2P",
+    "LCHX.sr1": "2P",
+    "LCHX.sr2": "2P",
+    "LCHX.sr3": "2P",
+    "LCHX.sr4": "2P",
+    "LCHX.sr5": "2P",
+    "LCHX.sr6": "2P",
+    "LCHX.sr7": "2P",
+    "LCHX.ng8": "2P",
+    "LCHX.sr8": "2P",
+    "LCHX.sr9": "2P",
+    "LCHX.sr10": "2P",
+    "LCHX.sr11": "2P",
+    "LCHX.sr12": "2P",
+    "LCHX.sr13": "2P",
+    "LCHX.sr14": "2P",
+    "LCHX.sr15": "2P",
+    "LCHX.sr16": "2P",
+    "LCHX.sr17": "2P",
+    "LCHX.sr18": "2P",
+    "LCHX.sr19": "2P",
+    "LCHX.sr20": "2P",
+    "LCHX.sr21": "2P",
+    "LCHX.sr22": "2P",
+    "SCHX.sr24": "2P",
+    "SCHX.sr25": "2P",
+    "SCHX.sr26": "2P",
+    "SCHX.sr27": "2P",
+    "SCHX.sr28": "2P",
+    "SCHX.sr29": "2P",
+    "SCHX.sr30": "2P",
+    "SCHX.sr31": "2P"
+   }
+  },
+  {
+   "it": 0,
+   "W": 10.135302297672755,
+   "box": {
+    "T": 6.0,
+    "P": 1.5,
+    "z": 0.03
+   },
+   "binding": [
+    "sr.Ph"
+   ],
+   "regimes": {
+    "pr.b0": "2P"
+   },
+   "N": 16
+  },
+  {
+   "it": 2,
+   "W": 10.119790307729724,
+   "box": {
+    "T": 8.0,
+    "P": 2.0,
+    "z": 0.04
+   },
+   "binding": [],
+   "regimes": {
+    "PCHX1.lr12": "2P",
+    "PCHX2.lr12": "L!",
+    "PCHX2.sr12": "V!",
+    "SCHX.sr11": "2P"
+   },
+   "N": 16
+  },
+  {
+   "it": 8,
+   "W": 10.117182079370624,
+   "box": {
+    "T": 0.25,
+    "P": 0.0625,
+    "z": 0.00125
+   },
+   "binding": [
+    "pr.z2",
+    "pr.z3",
+    "lr.z1",
+    "lr.z3",
+    "sr.Ph",
+    "sr.z1"
+   ],
+   "regimes": {
+    "pr.b0": "2P",
+    "PCHX2.lr12": "L!",
+    "PCHX2.sr12": "2P",
+    "PCHX2.lr13": "L!",
+    "PCHX1.lr12": "2P",
+    "SCHX.sr11": "2P"
+   },
+   "N": 16
+  },
+  {
+   "it": 9,
+   "W": 10.113033593404577,
+   "box": {
+    "T": 0.375,
+    "P": 0.09375,
+    "z": 0.001875
+   },
+   "binding": [
+    "pr.z2",
+    "pr.z3",
+    "lr.z1",
+    "lr.z3",
+    "sr.Ph",
+    "sr.z1"
+   ],
+   "regimes": {
+    "PCHX2.lr12": "L!",
+    "PCHX2.lr13": "L!",
+    "PCHX1.lr12": "2P",
+    "PCHX2.sr12": "2P",
+    "SCHX.sr11": "2P"
+   },
+   "N": 16
+  },
+  {
+   "it": 10,
+   "W": 10.106902970389749,
+   "box": {
+    "T": 0.5625,
+    "P": 0.140625,
+    "z": 0.0028125
+   },
+   "binding": [
+    "pr.z2",
+    "pr.z3",
+    "lr.z1",
+    "lr.z3",
+    "sr.Ph",
+    "sr.z1"
+   ],
+   "regimes": {
+    "pr.b0": "2P",
+    "PCHX2.lr12": "L!",
+    "PCHX2.lr13": "L!",
+    "LCHX.ng3": "L!",
+    "PCHX1.lr12": "2P",
+    "PCHX2.sr12": "2P",
+    "SCHX.sr11": "2P"
+   },
+   "N": 16
+  },
+  {
+   "it": 11,
+   "W": 10.09933540413308,
+   "box": {
+    "T": 0.84375,
+    "P": 0.2109375,
+    "z": 0.00421875
+   },
+   "binding": [
+    "pr.z2",
+    "pr.z3",
+    "lr.z3",
+    "sr.Ph"
+   ],
+   "regimes": {
+    "PCHX2.lr12": "L!",
+    "PCHX2.lr13": "L!",
+    "LCHX.ng3": "2P",
+    "PCHX1.lr12": "2P",
+    "PCHX2.sr12": "2P",
+    "SCHX.sr11": "2P"
+   },
+   "N": 16
+  },
+  {
+   "it": 12,
+   "W": 10.08995805733331,
+   "box": {
+    "T": 1.265625,
+    "P": 0.31640625,
+    "z": 0.006328125
+   },
+   "binding": [
+    "pr.z2",
+    "pr.z3",
+    "lr.z1",
+    "lr.z3",
+    "sr.Ph",
+    "sr.z1"
+   ],
+   "regimes": {
+    "pr.b0": "2P",
+    "PCHX2.lr12": "L!",
+    "PCHX2.lr13": "L!",
+    "PCHX2.lr14": "L!",
+    "PCHX1.lr12": "2P",
+    "PCHX2.sr12": "2P",
+    "LCHX.ng3": "2P",
+    "SCHX.sr11": "2P"
+   },
+   "N": 16
+  },
+  {
+   "it": 14,
+   "W": 10.08206535672135,
+   "box": {
+    "T": 1.8984375,
+    "P": 0.474609375,
+    "z": 0.0094921875
+   },
+   "binding": [
+    "pr.z2",
+    "pr.z3",
+    "sr.Ph"
+   ],
+   "regimes": {
+    "PCHX2.lr12": "L!",
+    "PCHX2.lr13": "L!",
+    "PCHX2.lr14": "L!",
+    "SCHX.sr10": "2P",
+    "PCHX1.lr12": "2P",
+    "PCHX2.sr12": "2P",
+    "LCHX.ng3": "2P",
+    "SCHX.sr11": "2P"
+   },
+   "N": 16
+  },
+  {
+   "it": 16,
+   "W": 10.073688568301575,
+   "box": {
+    "T": 1.423828125,
+    "P": 0.35595703125,
+    "z": 0.007119140625000001
+   },
+   "binding": [
+    "pr.z2",
+    "pr.z3",
+    "lr.z1",
+    "sr.Ph"
+   ],
+   "regimes": {
+    "pr.b0": "2P",
+    "PCHX2.lr12": "L!",
+    "PCHX2.lr13": "L!",
+    "PCHX2.lr14": "L!",
+    "PCHX2.lr15": "L!",
+    "LCHX.ng14": "2P",
+    "PCHX1.lr12": "2P",
+    "PCHX2.sr12": "2P",
+    "LCHX.ng3": "2P",
+    "SCHX.sr10": "2P",
+    "SCHX.sr11": "2P"
+   },
+   "N": 16
+  },
+  {
+   "it": 17,
+   "W": 10.069043058498371,
+   "box": {
+    "T": 2.1357421875,
+    "P": 0.533935546875,
+    "z": 0.010678710937500002
+   },
+   "binding": [
+    "pr.z2",
+    "pr.z3",
+    "sr.Ph"
+   ],
+   "regimes": {
+    "PCHX1.lr13": "V!",
+    "PCHX2.lr12": "L!",
+    "PCHX2.lr13": "L!",
+    "PCHX2.lr14": "L!",
+    "PCHX2.lr15": "L!",
+    "PCHX1.lr12": "2P",
+    "PCHX2.sr12": "2P",
+    "LCHX.ng3": "2P",
+    "SCHX.sr10": "2P",
+    "SCHX.sr11": "2P"
+   },
+   "N": 16
+  },
+  {
+   "it": 18,
+   "W": 10.064834455511155,
+   "box": {
+    "T": 3.20361328125,
+    "P": 0.8009033203125,
+    "z": 0.016018066406250003
+   },
+   "binding": [
+    "sr.Ph"
+   ],
+   "regimes": {
+    "pr.b0": "2P",
+    "lr.b1": "2P",
+    "PCHX1.lr13": "V!",
+    "PCHX2.lr12": "L!",
+    "PCHX2.lr13": "L!",
+    "PCHX2.lr14": "L!",
+    "PCHX2.lr15": "L!",
+    "LCHX.ng14": "2P",
+    "PCHX1.lr12": "2P",
+    "PCHX2.sr12": "2P",
+    "LCHX.ng3": "2P",
+    "SCHX.sr10": "2P",
+    "SCHX.sr11": "2P"
+   },
+   "N": 16
+  },
+  {
+   "it": 20,
+   "W": 10.058239939684816,
+   "box": {
+    "T": 4.805419921875,
+    "P": 1.20135498046875,
+    "z": 0.024027099609375005
+   },
+   "binding": [
+    "sr.Ph"
+   ],
+   "regimes": {
+    "PCHX1.lr13": "V!",
+    "PCHX2.lr12": "L!",
+    "PCHX2.lr13": "L!",
+    "PCHX2.lr14": "L!",
+    "PCHX2.lr15": "L!",
+    "SCHX.sr9": "L!",
+    "PCHX1.lr12": "2P",
+    "LCHX.ng3": "2P",
+    "LCHX.ng14": "2P",
+    "SCHX.sr10": "2P",
+    "SCHX.sr11": "2P"
+   },
+   "N": 16
+  },
+  {
+   "it": 21,
+   "W": 10.055214536946114,
+   "box": {
+    "T": 7.2081298828125,
+    "P": 1.802032470703125,
+    "z": 0.03604064941406251
+   },
+   "binding": [],
+   "regimes": {
+    "pr.b0": "2P",
+    "lr.b1": "2P",
+    "PCHX1.lr13": "V!",
+    "PCHX2.lr12": "L!",
+    "PCHX2.sr12": "V!",
+    "PCHX2.lr13": "L!",
+    "PCHX2.lr14": "L!",
+    "PCHX2.lr15": "L!",
+    "SCHX.sr9": "2P",
+    "PCHX1.lr12": "2P",
+    "LCHX.ng3": "2P",
+    "LCHX.ng14": "2P",
+    "SCHX.sr10": "2P",
+    "SCHX.sr11": "2P"
+   },
+   "N": 16
+  },
+  {
+   "it": 22,
+   "W": 10.049292567675913,
+   "box": {
+    "T": 7.2081298828125,
+    "P": 1.802032470703125,
+    "z": 0.03604064941406251
+   },
+   "binding": [],
+   "regimes": {
+    "PCHX1.lr13": "V!",
+    "PCHX2.lr12": "L!",
+    "PCHX2.sr12": "V!",
+    "PCHX2.lr13": "L!",
+    "PCHX2.lr14": "L!",
+    "PCHX2.lr15": "L!",
+    "PCHX1.lr12": "2P",
+    "LCHX.ng3": "2P",
+    "LCHX.ng14": "2P",
+    "SCHX.sr9": "2P",
+    "SCHX.sr10": "2P",
+    "SCHX.sr11": "2P"
+   },
+   "N": 16
+  },
+  {
+   "it": 23,
+   "W": 10.049292570207747,
+   "box": {
+    "T": 7.2081298828125,
+    "P": 1.802032470703125,
+    "z": 0.03604064941406251
+   },
+   "binding": [],
+   "regimes": {
+    "pr.b0": "2P",
+    "lr.b1": "2P",
+    "PCHX1.lr13": "V!",
+    "PCHX2.lr12": "L!",
+    "PCHX2.sr12": "V!",
+    "PCHX2.lr13": "L!",
+    "PCHX2.lr14": "L!",
+    "PCHX2.lr15": "L!",
+    "PCHX1.lr12": "2P",
+    "LCHX.ng3": "2P",
+    "LCHX.ng14": "2P",
+    "SCHX.sr9": "2P",
+    "SCHX.sr10": "2P",
+    "SCHX.sr11": "2P"
+   },
+   "N": 16
+  },
+  {
+   "it": 0,
+   "W": 10.071630261026764,
+   "box": {
+    "T": 6.0,
+    "P": 1.5,
+    "z": 0.03
+   },
+   "binding": [],
+   "regimes": {
+    "PCHX1.lr25": "V!",
+    "PCHX2.c31": "V!",
+    "LCHX.ng5": "L!"
+   },
+   "N": 32
+  },
+  {
+   "it": 1,
+   "W": 10.071432122637992,
+   "box": {
+    "T": 6.0,
+    "P": 1.5,
+    "z": 0.03
+   },
+   "binding": [],
+   "regimes": {
+    "pr.b0": "2P",
+    "lr.b1": "2P",
+    "PCHX1.lr25": "2P",
+    "PCHX2.sr24": "V!",
+    "PCHX2.c31": "V!",
+    "LCHX.ng5": "L!",
+    "LCHX.ng29": "V!"
+   },
+   "N": 32
+  }
+ ],
+ "phase_mismatch": [],
+ "point": {
+  "Tng": [
+   284.15,
+   257.1225051962075,
+   229.64775713132568,
+   201.84405346799622,
+   118.15000118142441
+  ],
+  "z": {
+   "pr": [
+    0.0,
+    0.0,
+    0.38471163300758443,
+    0.6152883669924155
+   ],
+   "lr": [
+    0.0,
+    0.0417364112720477,
+    0.8619537170204761,
+    0.09630987170747625
+   ],
+   "sr": [
+    0.09784182118205358,
+    0.4688766220219709,
+    0.4332815567959756,
+    0.0
+   ]
+  },
+  "P": {
+   "pr": {
+    "Ph": 15.208499302268162,
+    "Pm": 7.009725778503259,
+    "Pl": 2.8169828945132616
+   },
+   "lr": {
+    "Ph": 19.918676909352236,
+    "Pl": 2.885679626061406
+   },
+   "sr": {
+    "Ph": 33.794063767478754,
+    "Pm": 24.160930171946422,
+    "Pl": 3.2578875949158914
+   }
+  },
+  "F": {
+   "pr1": 766.5615444226014,
+   "pr2": 433.8573610925355,
+   "lr": 559.7528833969667,
+   "sr": 820.0496617692348
+  },
+  "Tout": {
+   "pr1": 282.9267646738326,
+   "pr2": 256.222505201156,
+   "lr": 228.7477571408268,
+   "sr": 200.944053477154
+  }
+ },
+ "seconds": 3239.284863948822,
+ "site": {
+  "W_MW": 10.071434199407586,
+  "dTmin": {
+   "PCHX1": 0.9000067793068638,
+   "PCHX2": 0.8999768082971116,
+   "LCHX": 0.8999999904271192,
+   "SCHX": 0.8849269607723897
+  },
+  "F": {
+   "sr": 820.0497704769981,
+   "lr": 559.7529526341198,
+   "pr2": 433.85788465947826,
+   "pr1": 766.5614552252109,
+   "pr": 1200.4193398846892
+  },
+  "ok": true,
+  "warn": [],
+  "W": {
+   "pr1": 0.92948874849771,
+   "pr2": 2.2810516210775416,
+   "lr": 2.5040614799937426,
+   "sr1": 3.641126157658214,
+   "sr2": 0.7157061921803773
+  }
+ },
+ "UA": {
+  "PCHX1": 8.480621340465264,
+  "PCHX2": 5.688617107101296,
+  "LCHX": 3.5073104962083406,
+  "SCHX": 5.91260546071608
+ }
+}

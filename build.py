@@ -253,7 +253,9 @@ contours = json.load(open(DAT + 'contours.json'))
 socg = json.load(open(DAT + 'soc_grid.json'))
 socg = {'Pms': socg['Pms'], 'Tsws': socg['Tsws'], 'rows': socg['rows']}
 audit = json.load(open(DAT + 'audit_grid.json'))
-DATA = {'diffs': diffs, 'validation': val, 'validationText': validationText, 'vars': vars_html, 'sliceText': sliceText,
+_eo = ROOT + 'data/eo.json'
+eo = json.load(open(_eo)) if __import__('os').path.exists(_eo) else None
+DATA = {'eo': eo, 'diffs': diffs, 'validation': val, 'validationText': validationText, 'vars': vars_html, 'sliceText': sliceText,
         'sources': sources, 'plan': plan, 'contours': contours,
         'critSrc': critSrc, 'method': method, 'layers': layers, 'compare': compare, 'steps': steps, 'soc': socg, 'audit': audit}
 

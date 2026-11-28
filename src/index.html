@@ -186,6 +186,20 @@
   <h2>Reference model: two-stage refrigeration cycle in CasADi + IPOPT</h2>
   <p>Before the MFC model is written as equations for IPOPT, the method is tested on a smaller cycle that is known to solve: Verheyleweghen’s two-stage propylene refrigeration model <a class="cite" href="#sources">[18]</a>. It has 41 variables and 38 equations (6 balances with d/dt = 0, 32 algebraic relations), 3 inputs (compressor speed N, valve opening XV1, condenser air flow FCP3) and bounds on pressures, temperatures, flows and valve openings. Here it runs in CasADi <a class="cite" href="#sources">[25]</a> with IPOPT <a class="cite" href="#sources">[24]</a>: root finding for a consistent steady state, then the constrained optimisation with every equation and bound inside the solver.</p>
   <div id="vhref"><!--VH--></div>
+  <h2>MFC model in CasADi + IPOPT</h2>
+  <p>The whole cascade is one set of equations solved together: energy balance of every exchanger section, isenthalpic valves, dew points for the superheat, isentropic compressors with 90 % efficiency, the PR mixing point, and each section cut into N = 32 intervals of equal duty with T<sub>hot</sub> − T<sub>cold</sub> ≥ ΔT<sub>min</sub> at every node. The thermodynamics are the SRK functions of this page, written in CasADi so IPOPT gets exact derivatives <a class="cite" href="#sources">[25]</a><a class="cite" href="#sources">[24]</a>. At the base case the equations give the same plant as the sequential model above, to 10⁻⁵ MW.</p>
+  <p>Decision variables: NG temperature after each section (LNG at most −155 °C), high, middle and low pressure of each cycle (2–60 bar), and the composition of each refrigerant; flows, temperatures inside the cycles and node temperatures follow from the equations. Two problems are solved on the same equations:</p>
+  <ul class="tight">
+    <li><b>Optimal operation of this plant.</b> Each exchanger section keeps the size it has in the base case: UA<sub>e</sub> ≤ UA<sub>e,base</sub>, where UA<sub>e</sub> = Σ ΔQ<sub>n</sub> / LMTD<sub>n</sub> over the N intervals, as in the distributed exchanger model of Jensen &amp; Skogestad with area and U fixed <a class="cite" href="#sources">[1]</a>.</li>
+    <li><b>Lower bound for a new design.</b> Only T<sub>hot</sub> − T<sub>cold</sub> ≥ ΔT<sub>min</sub> = 0.9 K at every node, the smallest approach of the base case <span class="cite">[assumed]</span>; exchanger area is free. Here the cycles are released one at a time, precooling first.</li>
+  </ul>
+  <p>Every step optimises inside a box around the current point. A state that would cross a dew or bubble point stops on it and changes phase in the next step, and a step counts only after every state agrees with the flash of the sequential model. Each optimum is then checked by running the sequential model at the same decision variables.</p>
+  <div class="cols2">
+    <div><div id="eoW" class="figure"></div></div>
+    <div><div id="eoConv" class="figure"></div></div>
+  </div>
+  <div id="eotab"></div>
+  <div id="eoextra"></div>
 
   <div class="eqgrid">
     <div class="eqcard"><h3>Thermodynamics (SRK equation of state)</h3>{{EQ:srk}}<p>Same equation of state family as Jensen &amp; Skogestad. N₂, CH₄, C₂H₆, C₃H₈; constants from CoolProp; checked against the GERG-2008 reference equation (bubble and dew points within about 1 K).</p></div>
