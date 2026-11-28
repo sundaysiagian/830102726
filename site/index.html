@@ -2837,7 +2837,7 @@ math { font-size: 1.05em; }
     if (info.e && /^(ff-|rv-)/.test(info.e.id)) {
       const n = info.e.id.endsWith('27') || info.e.id === 'ff-3' ? 3 : +info.e.id.slice(-1);
       const rc = window.FS.build(S.r).ratio[n - 1];
-      el.innerHTML = `<h3>${rc.id}: ratio control at the ${rc.at.toLowerCase()}</h3>${reading('Measured (wild) flow', rc.wild, '')}${reading('Make-up from', rc.from, '')}${reading('Into', rc.to, '')}${reading('Manipulated', rc.valve, '')}${reading('Make-up ratio r (base case)', f2(rc.r), '')}<p class="caption">FF = flow-fraction (ratio) controller: setpoint F<sub>make-up</sub> = r · F<sub>wild</sub>. One valve, on the make-up line. At steady state the make-up only replaces losses; changing r is how the loop composition is moved. ${n === 3 ? 'System 27 composition is a placeholder (50 % C₂ / 50 % C₃) until confirmed.' : ''}</p><p><a href="#equipment/takeoff">Open the ratio-control page</a></p>`;
+      el.innerHTML = `<h3>${rc.id}: ratio control, ${rc.at}</h3>${reading('Measured (wild) flow', rc.wild, '')}${reading('Make-up from', rc.from, '')}${reading('Into', rc.to, '')}${reading('Manipulated', rc.valve, '')}${reading('Make-up ratio r (base case)', f2(rc.r), '')}<p class="caption">FF = flow-fraction (ratio) controller: setpoint F<sub>make-up</sub> = r · F<sub>wild</sub>. One valve, on the make-up line. At steady state the make-up only replaces losses; changing r is how the loop composition is moved. ${n === 3 ? 'System 27 composition is a placeholder (50 % C₂ / 50 % C₃) until confirmed.' : ''}</p><p><a href="#equipment/takeoff">Open the ratio-control page</a></p>`;
       updatePw(); return;
     }
     if (info.kind === 'line') {
