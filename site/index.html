@@ -464,6 +464,33 @@ body { font-size: 0.9375rem; line-height: 1.5; }
 .tbl td, .tbl th { padding-top: 4px; padding-bottom: 4px; }
 @media (hover: none) { .pidsvg .hit { stroke-width: 44; } .ctag .ctbub { r: 18; } }
 @media (max-width: 760px) { .pidwrap .pidinfo { order: 1; } .pid { aspect-ratio: 4 / 3; } .pidsvg { height: 100%; } }
+
+
+.sheets { display: grid; gap: var(--space-sm); }
+.us { border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-card); padding: var(--space-sm); background: var(--color-paper); }
+.us h4 { margin: 0 0 var(--space-xs); font-size: var(--text-sm); font-weight: 600; }
+.us-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(120px, 170px) minmax(0, 1fr); gap: var(--space-xs); align-items: center; }
+.us-io { display: grid; gap: 4px; }
+.us-unit { display: grid; gap: 2px; text-align: center; padding: var(--space-xs); border: 1.5px solid var(--color-ink); border-radius: 6px; font-size: var(--text-xs); position: relative; }
+.us-unit::before, .us-unit::after { content: '→'; position: absolute; top: 50%; transform: translateY(-50%); color: var(--color-muted); }
+.us-unit::before { left: -14px; } .us-unit::after { right: -14px; }
+.us-unit b { font-size: var(--text-sm); }
+.uslab { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--color-muted); }
+.sc { display: flex; gap: 6px; align-items: stretch; font-size: var(--text-xs); line-height: 1.35; padding: 3px 6px; background: var(--color-paper-2); border-radius: 4px; }
+.sc .key { flex: none; width: 4px; min-height: 24px; border-radius: 2px; display: block; } .sc > div { min-width: 0; }
+.sc b { font-weight: 600; display: block; } .sc .scn, .sc .scz { display: block; font-variant-numeric: tabular-nums; } .sc .scz { color: var(--color-muted); }
+.us-cold { display: grid; grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--space-xs); align-items: center; margin-top: var(--space-xs); }
+.usarr { color: var(--color-muted); }
+.us-eq { margin: var(--space-xs) 0 0; padding-left: 1.3em; font-size: var(--text-xs); font-variant-numeric: tabular-nums; color: var(--color-ink-2); }
+@media (max-width: 760px) {
+  .us-row { grid-template-columns: minmax(0, 1fr); }
+  .us-unit::before, .us-unit::after { content: none; }
+  .us-cold { grid-template-columns: minmax(0, 1fr); } .usarr { display: none; }
+}
+.eqhit { fill: transparent; stroke: none; pointer-events: all; }
+.stlab { font-size: 15px; fill: var(--color-ink); paint-order: stroke; stroke: var(--color-paper); stroke-width: 4px; pointer-events: none; font-variant-numeric: tabular-nums; }
+.pidsvg:not(.show-num) .stlab { display: none; }
+.pidinfo .us { border: none; padding: 0; background: none; } .pidinfo .us-row { grid-template-columns: minmax(0, 1fr); } .pidinfo .us-unit::before, .pidinfo .us-unit::after { content: none; } .pidinfo .us-cold { grid-template-columns: minmax(0, 1fr); } .pidinfo .usarr { display: none; }
 </style>
 </head>
 <body>
@@ -1381,6 +1408,8 @@ body { font-size: 0.9375rem; line-height: 1.5; }
       ['prDis', 'PR compressor discharge', 'pr', 'PR compressor HP casing', 'PR seawater condensers', 'prDis', F.pr],
       ['prLiq', 'Condensed PR', 'pr', 'PR seawater condensers + accumulator', 'Precoolers, MP section', 'prLiq', F.pr],
       ['prSub1', 'PR liquid after MP section', 'pr', 'Precoolers, MP section', 'MP valves (F_MP) and LP section (F_LP)', 'prSub1', F.pr],
+      ['prMPliq', 'PR liquid to MP valves', 'pr', 'Split after MP section', 'MP level valves', 'prSub1', F.pr1],
+      ['prLPliq', 'PR liquid to LP section', 'pr', 'Split after MP section', 'Refrigerant precooler, LP section', 'prSub1', F.pr2],
       ['prSub2', 'PR liquid after LP section', 'pr', 'Precoolers, LP section', 'LP valves', 'prSub2', F.pr2],
       ['prJT1', 'PR after MP valve', 'pr', 'MP level valves', 'MP thermosiphon drums', 'prJT1', F.pr1],
       ['prJT2', 'PR after LP valve', 'pr', 'LP level valves', 'LP thermosiphon drums', 'prJT2', F.pr2],
@@ -1390,6 +1419,7 @@ body { font-size: 0.9375rem; line-height: 1.5; }
       ['prMix', 'HP casing suction (mixed)', 'pr', 'Mixing point', 'HP casing', 'prMix', F.pr],
       ['lrDis', 'LR compressor discharge', 'lr', 'LR compressor', 'LR seawater cooler', 'lrDis', F.lr],
       ['lrSW', 'LR after seawater', 'lr', 'LR seawater cooler', 'Refrigerant precooler', 'lrSW', F.lr],
+      ['lr1', 'LR between PR levels', 'lr', 'Refrigerant precooler, MP section', 'Refrigerant precooler, LP section', 'lr1', F.lr],
       ['lr2', 'Precooled LR', 'lr', 'Refrigerant precooler', 'Liquefaction SWHE (tube)', 'lr2', F.lr],
       ['lr3', 'Subcooled LR liquid', 'lr', 'Liquefaction SWHE (tube)', 'LR JT valve', 'lr3', F.lr],
       ['lrJT', 'LR after JT valve', 'lr', 'LR JT valve', 'LR separator → shell side', 'lrJT', F.lr],
@@ -1398,6 +1428,7 @@ body { font-size: 0.9375rem; line-height: 1.5; }
       ['srIC', 'SR after intercooler', 'sr', 'SR intercooler', 'SR compressor stage 2', 'srIC', F.sr],
       ['srDis2', 'SR stage 2 discharge', 'sr', 'SR compressor stage 2', 'SR aftercooler', 'srDis2', F.sr],
       ['srSW', 'SR after seawater', 'sr', 'SR aftercooler', 'Refrigerant precooler', 'srSW', F.sr],
+      ['sr1', 'SR between PR levels', 'sr', 'Refrigerant precooler, MP section', 'Refrigerant precooler, LP section', 'sr1', F.sr],
       ['sr2', 'Precooled SR', 'sr', 'Refrigerant precooler', 'Liquefaction SWHE (tube)', 'sr2', F.sr],
       ['sr3', 'SR after liquefaction SWHE', 'sr', 'Liquefaction SWHE (tube)', 'Subcooling SWHE (tube)', 'sr3', F.sr],
       ['sr4', 'Subcooled SR liquid', 'sr', 'Subcooling SWHE (tube)', 'SR expander / JT valve', 'sr4', F.sr],
@@ -1405,39 +1436,81 @@ body { font-size: 0.9375rem; line-height: 1.5; }
       ['srRet', 'SR vapour, superheated', 'sr', 'Subcooling SWHE (shell)', 'SR compressor stage 1', 'srRet', F.sr]
     ].map(([id, name, cyc, from, to, key, Fl]) => {
       const st = P[key];
-      return { id, name, cyc, from, to, T: st.T, P: st.P, F: Fl, phase: st.phase, vf: st.phase === 'V' ? 1 : st.phase === 'L' ? 0 : st.beta, H: H(cyc, st) };
+      const zz = zOf[cyc], MW = Th.molarMass(zz);
+      return { id, name, cyc, from, to, T: st.T, P: st.P, F: Fl, phase: st.phase, vf: st.phase === 'V' ? 1 : st.phase === 'L' ? 0 : st.beta, H: H(cyc, st), z: zz, MW, m: Fl * MW / 1000 };
     });
     const s = id => S.find(x => x.id === id);
 
-    // ---------- units ----------
+    // ---------- units: every unit with its streams, result and the balance written out with numbers ----------
     const hx = id => r.hx.find(x => x.id === id) || r.pc.find(x => x.id === id);
+    const kJ = v => (v / 1e3).toFixed(2), MWf = v => (v / 1e6).toFixed(3), n0 = v => Math.round(v).toLocaleString('en-US');
     const U = [];
     const add = (o) => U.push(o);
-    const compNames = { pr1: ['PR compressor, LP casing', 'prLPv', 'prLPdis'], pr2: ['PR compressor, HP casing', 'prMix', 'prDis'], lr: ['LR compressor', 'lrRet', 'lrDis'], sr1: ['SR compressor, stage 1', 'srRet', 'srDis1'], sr2: ['SR compressor, stage 2', 'srIC', 'srDis2'] };
-    for (const [k, [name, a, b]] of Object.entries(compNames)) add({ id: k, kind: 'compressor', name, ins: [a], outs: [b], W: r.comp[k].W, ratio: r.comp[k].P2 / r.comp[k].P1 });
-    add({ id: 'swPR', kind: 'swcooler', name: 'PR seawater condensers', ins: ['prDis'], outs: ['prLiq'], Q: r.swDuty.pr });
-    add({ id: 'swLR', kind: 'swcooler', name: 'LR seawater cooler', ins: ['lrDis'], outs: ['lrSW'], Q: r.swDuty.lr });
-    add({ id: 'swSRic', kind: 'swcooler', name: 'SR intercooler', ins: ['srDis1'], outs: ['srIC'], Q: r.swDuty.srIC });
-    add({ id: 'swSRac', kind: 'swcooler', name: 'SR aftercooler', ins: ['srDis2'], outs: ['srSW'], Q: r.swDuty.srAC });
-    for (const x of r.pc) add({ id: x.id, kind: 'pfhe', name: `${x.unit}, PR at ${x.level}`, Q: x.Q, dTmin: x.dTmin, Fc: x.Fc,
-      ins: x.unit === 'NG precooler' ? [x.level === 'MP' ? 'feed' : 'ng1'] : (x.level === 'MP' ? ['lrSW', 'srSW', 'prLiq'] : ['prSub1']),
-      outs: x.unit === 'NG precooler' ? [x.level === 'MP' ? 'ng1' : 'ng2'] : (x.level === 'MP' ? ['prSub1'] : ['lr2', 'sr2', 'prSub2']),
-      cold: x.level === 'MP' ? ['prJT1', 'prMPv'] : ['prJT2', 'prLPv'] });
-    add({ id: 'LCHX', kind: 'lchx', name: 'Liquefaction SWHE', ins: ['ng2', 'lr2', 'sr2'], outs: ['ng3', 'lr3', 'sr3'], cold: ['lrJT', 'lrRet'], Q: hx('LCHX').Qhot, dTmin: hx('LCHX').dTmin });
-    add({ id: 'SCHX', kind: 'schx', name: 'Subcooling SWHE', ins: ['ng3', 'sr3'], outs: ['ng4', 'sr4'], cold: ['srJT', 'srRet'], Q: hx('SCHX').Qhot, dTmin: hx('SCHX').dTmin });
-    add({ id: 'lvMP', kind: 'jtvalve', name: 'PR level valves, MP', ins: ['prSub1'], outs: ['prJT1'] });
-    add({ id: 'lvLP', kind: 'jtvalve', name: 'PR level valves, LP', ins: ['prSub2'], outs: ['prJT2'] });
-    add({ id: 'jtLR', kind: 'jtvalve', name: 'LR JT valve', ins: ['lr3'], outs: ['lrJT'] });
-    add({ id: 'jtSR', kind: 'jtvalve', name: 'SR JT valve (expander bypassed in the base case)', ins: ['sr4'], outs: ['srJT'] });
+    const duty = (ids, sign = 1) => ids.map(([i, o, Fl]) => { const a = s(i), b = s(o), Fx = Fl ?? a.F; return { a, b, F: Fx, Q: sign * Fx * (a.H - b.H) }; });
+    const dutyLines = parts => parts.map(p => `${p.a.name} → ${p.b.name}: ${n0(p.F)} mol/s × (${kJ(p.a.H)} − (${kJ(p.b.H)})) kJ/mol = ${MWf(p.Q)} MW`);
 
+    // compressors
+    const compDef = { pr1: ['PR compressor, LP casing', 'prLPv', 'prLPdis', 'pr'], pr2: ['PR compressor, HP casing', 'prMix', 'prDis', 'pr'], lr: ['LR compressor', 'lrRet', 'lrDis', 'lr'], sr1: ['SR compressor, stage 1', 'srRet', 'srDis1', 'sr'], sr2: ['SR compressor, stage 2', 'srIC', 'srDis2', 'sr'] };
+    for (const [k, [name, i, o, cyc]] of Object.entries(compDef)) {
+      const c = r.comp[k], a = s(i), b = s(o), eta = r.p.eta, h2s = a.H + eta * (b.H - a.H);
+      const Tdew = Th.satT(zOf[cyc], a.P, 'dew');
+      add({ id: k, kind: 'compressor', name, ins: [i], outs: [o], W: c.W, ratio: c.P2 / c.P1,
+        calc: [
+          `Pressure ratio P₂/P₁ = ${(b.P / 1e5).toFixed(2)} / ${(a.P / 1e5).toFixed(2)} = ${(c.P2 / c.P1).toFixed(2)}`,
+          isFinite(Tdew) ? `Suction superheat = T₁ − T_dew(P₁) = ${(a.T - K).toFixed(1)} − (${(Tdew - K).toFixed(1)}) = ${(a.T - Tdew).toFixed(1)} K` : `Suction is above the dew point (vapour only)`,
+          `Isentropic outlet h₂ₛ = ${kJ(h2s)} kJ/mol; real outlet h₂ = h₁ + (h₂ₛ − h₁)/η = ${kJ(a.H)} + (${kJ(h2s)} − (${kJ(a.H)}))/${eta} = ${kJ(b.H)} kJ/mol`,
+          `W = F(h₂ − h₁) = ${n0(a.F)} mol/s × (${kJ(b.H)} − (${kJ(a.H)})) kJ/mol = ${MWf(c.W)} MW`,
+          `Discharge temperature from a P–H flash at ${(b.P / 1e5).toFixed(2)} bar: ${(b.T - K).toFixed(1)} °C`
+        ], param: [['η (isentropic)', eta], ['Mass flow', a.m.toFixed(1) + ' kg/s']] });
+    }
+    // PR mixer before the HP casing
+    { const a = s('prLPdis'), b = s('prMPv'), m = s('prMix');
+      add({ id: 'mixPR', kind: 'drum', name: 'PR mixing point (HP casing suction)', ins: ['prLPdis', 'prMPv'], outs: ['prMix'],
+        calc: [`Mass: ${n0(a.F)} + ${n0(b.F)} = ${n0(m.F)} mol/s`, `Energy: (${n0(a.F)} × ${kJ(a.H)} + ${n0(b.F)} × ${kJ(b.H)}) / ${n0(m.F)} = ${kJ(m.H)} kJ/mol → ${(m.T - K).toFixed(1)} °C at ${(m.P / 1e5).toFixed(2)} bar`] }); }
+    // seawater coolers
+    const swDef = [['swPR', 'PR seawater condensers (2 in series)', 'prDis', 'prLiq', r.swDuty.pr], ['swLR', 'LR seawater cooler', 'lrDis', 'lrSW', r.swDuty.lr], ['swSRic', 'SR intercooler', 'srDis1', 'srIC', r.swDuty.srIC], ['swSRac', 'SR aftercooler', 'srDis2', 'srSW', r.swDuty.srAC]];
+    for (const [id, name, i, o, Q] of swDef) { const a = s(i), b = s(o);
+      add({ id, kind: 'swcooler', name, ins: [i], outs: [o], Q,
+        calc: [`Q = F(h_in − h_out) = ${n0(a.F)} mol/s × (${kJ(a.H)} − (${kJ(b.H)})) kJ/mol = ${MWf(Q)} MW to seawater`, `Outlet ${(b.T - K).toFixed(1)} °C (seawater + approach), pressure drop ${((a.P - b.P) / 1e5).toFixed(2)} bar`, id === 'swPR' ? `Outlet vapour fraction ${(b.vf * 100).toFixed(1)} %: PR leaves condensed` : `Outlet is ${b.phase === 'V' ? 'vapour' : b.phase === 'L' ? 'liquid' : (b.vf * 100).toFixed(1) + ' % vapour'}`] }); }
+    add({ id: 'acc', kind: 'drum', name: 'PR accumulator', ins: ['prLiq'], outs: ['prLiq'], calc: [`Holds the condensed PR inventory; at steady state in = out = ${n0(F.pr)} mol/s (${s('prLiq').m.toFixed(1)} kg/s). Level does not change (dM/dt = 0).`] });
+    // precooling cores
+    const core = (x) => {
+      const isNG = x.unit === 'NG precooler', mp = x.level === 'MP';
+      const hot = isNG ? (mp ? [['feed', 'ng1']] : [['ng1', 'ng2']]) : (mp ? [['lrSW', 'lr1'], ['srSW', 'sr1'], ['prLiq', 'prSub1']] : [['lr1', 'lr2'], ['sr1', 'sr2'], ['prLPliq', 'prSub2', F.pr2]]);
+      const cin = s(mp ? 'prJT1' : 'prJT2'), cout = s(mp ? 'prMPv' : 'prLPv');
+      const parts = duty(hot);
+      const Qh = parts.reduce((t, p) => t + p.Q, 0), Qc = x.Fc * (cout.H - cin.H);
+      return { id: x.id, kind: 'pfhe', name: `${x.unit}, PR at ${x.level} (${mp ? '6.45' : '2.0'} bar)`, ins: hot.map(h => h[0]), outs: hot.map(h => h[1]), cold: [cin.id, cout.id], Fc: x.Fc, Q: Qh, dTmin: x.dTmin,
+        calc: [...dutyLines(parts), `Hot side total Q = ${MWf(Qh)} MW`, `Cold side: F_PR = Q / (h_out − h_in) = ${MWf(Qh)} MW / (${kJ(cout.H)} − (${kJ(cin.H)})) kJ/mol = ${n0(x.Fc)} mol/s`, `Check: ${n0(x.Fc)} × (${kJ(cout.H)} − (${kJ(cin.H)})) = ${MWf(Qc)} MW`, `Minimum approach along the core: ${x.dTmin.toFixed(2)} K`] };
+    };
+    for (const x of r.pc) add(core(x));
+    // main SWHEs
+    const swhe = (id, name, hot, cin, cout, Fl) => {
+      const parts = duty(hot); const Qh = parts.reduce((t, p) => t + p.Q, 0); const a = s(cin), b = s(cout);
+      return { id, kind: id === 'LCHX' ? 'lchx' : 'schx', name, ins: hot.map(h => h[0]), outs: hot.map(h => h[1]), cold: [cin, cout], Fc: Fl, Q: Qh, dTmin: hx(id).dTmin,
+        calc: [...dutyLines(parts), `Tube side total Q = ${MWf(Qh)} MW`, `Shell side: ${n0(Fl)} mol/s × (${kJ(b.H)} − (${kJ(a.H)})) kJ/mol = ${MWf(Fl * (b.H - a.H))} MW`, `Minimum approach: ${hx(id).dTmin.toFixed(2)} K; refrigerant leaves ${(b.T - K).toFixed(1)} °C = dew point + 10 K`] };
+    };
+    add(swhe('LCHX', 'Liquefaction SWHE', [['ng2', 'ng3'], ['lr2', 'lr3'], ['sr2', 'sr3']], 'lrJT', 'lrRet', F.lr));
+    add(swhe('SCHX', 'Subcooling SWHE', [['ng3', 'ng4'], ['sr3', 'sr4']], 'srJT', 'srRet', F.sr));
+    // valves
+    for (const [id, name, i, o] of [['lvMP', 'PR level valves, MP', 'prMPliq', 'prJT1'], ['lvLP', 'PR level valves, LP', 'prSub2', 'prJT2'], ['jtLR', 'LR JT valve', 'lr3', 'lrJT'], ['jtSR', 'SR JT valve', 'sr4', 'srJT']]) {
+      const a = s(i), b = s(o);
+      add({ id, kind: 'jtvalve', name, ins: [i], outs: [o], calc: [`Isenthalpic: h_out = h_in = ${kJ(a.H)} kJ/mol`, `Pressure ${(a.P / 1e5).toFixed(2)} → ${(b.P / 1e5).toFixed(2)} bar; P–H flash gives ${(b.T - K).toFixed(1)} °C and β = ${(b.vf * 100).toFixed(1)} % vapour`, `Temperature drop ${(a.T - b.T).toFixed(1)} K with no work and no heat`] });
+    }
     // ---------- flash separators (vapour/liquid split and where each phase goes) ----------
-    const sep = (id, name, feed, Fl, vapTo, liqTo, note) => { const st = s(feed); const b = st.vf; return { id, name, feed, beta: b, V: b * Fl, L: (1 - b) * Fl, T: st.T, P: st.P, vapTo, liqTo, note }; };
+    const sep = (id, name, feed, Fl, vapTo, liqTo, note) => { const st = s(feed); const f = Th.flashTP(st.z, st.T, st.P); const b = st.vf; return { id, name, feed, beta: b, V: b * Fl, L: (1 - b) * Fl, T: st.T, P: st.P, vapTo, liqTo, note, y: f.y || st.z, x: f.x || st.z, z: st.z, F: Fl }; };
     const SEP = [
       sep('sepLR', 'LR separator (after JT valve)', 'lrJT', F.lr, 'Shell side of the liquefaction SWHE (vapour distributor)', 'Shell side of the liquefaction SWHE (liquid distributor)', 'Separating first lets the shell-side distributors spread vapour and liquid evenly over the tube bundle; both phases boil/heat up together and leave as superheated vapour.'),
       sep('sepSR', 'SR separator (after expander / JT)', 'srJT', F.sr, 'Shell side of the subcooling SWHE', 'Shell side of the subcooling SWHE', 'Same as LR. A liquid expander in place of the JT valve lowers the vapour fraction here.'),
       sep('drMP', 'PR thermosiphon drums, MP', 'prJT1', F.pr1, 'HP casing side inlet (with the boil-off)', 'Precooler MP passages (thermosiphon loop)', 'Flash vapour goes straight to the compressor; liquid circulates through the precooler and boils.'),
       sep('drLP', 'PR thermosiphon drums, LP', 'prJT2', F.pr2, 'LP casing suction (with the boil-off)', 'Precooler LP passages (thermosiphon loop)', 'As MP.')
     ];
+
+    const pct = z => z.map(v => (v * 100).toFixed(1)).join(' / ');
+    for (const p of SEP) add({ id: p.id, kind: 'drum', name: p.name, ins: [p.feed], outs: [], sep: p,
+      calc: [`Total: F = V + L → ${n0(p.F)} = ${n0(p.V)} + ${n0(p.L)} mol/s (β = ${(p.beta * 100).toFixed(1)} %)`, `Feed z (N₂/C₁/C₂/C₃ %): ${pct(p.z)}`, `Vapour y: ${pct(p.y)} → ${p.vapTo}`, `Liquid x: ${pct(p.x)} → ${p.liqTo}`, `Component check, C₁: ${n0(p.F)}×${p.z[1].toFixed(3)} = ${n0(p.V)}×${p.y[1].toFixed(3)} + ${n0(p.L)}×${p.x[1].toFixed(3)} = ${(p.V * p.y[1] + p.L * p.x[1]).toFixed(1)} mol/s`] });
+    for (const [id, name, st] of [['sdMP', 'PR MP vapour to the HP casing', 'prMPv'], ['sdLP', 'PR LP suction drum', 'prLPv'], ['sdLR', 'LR suction drum', 'lrRet'], ['sdSR', 'SR suction drum', 'srRet']]) { const a = s(st);
+      add({ id, kind: 'drum', name, ins: [st], outs: [st], calc: [`Knock-out drum: ${n0(a.F)} mol/s of ${a.phase === 'V' ? 'dry vapour' : 'two-phase fluid'} at ${(a.T - K).toFixed(1)} °C, ${(a.P / 1e5).toFixed(2)} bar passes through; liquid drained = 0 at the design point`] }); }
 
     // ---------- ratio controllers (one valve per flow: the make-up line) ----------
     const mk = r.p.makeup;
@@ -2735,6 +2808,7 @@ body { font-size: 0.9375rem; line-height: 1.5; }
     const bar = $('#pidbar');
     const layers = [['pr', 'Precooling (blue)'], ['lr', 'Liquefaction (purple)'], ['sr', 'Subcooling (red)'], ['gas', 'Feed gas and LNG'], ['to', 'Ratio controls (FF) and System 27'], ['ctl', 'Control structure (CV ↔ MV)']];
     layers.forEach(([k, lab]) => toggle(bar, { label: lab, value: true, on: v => pidSvg && pidSvg.classList.toggle('hide-' + k, !v) }));
+    toggle(bar, { label: 'Stream T and P on the lines', value: false, on: v => pidSvg && pidSvg.classList.toggle('show-num', v) });
     toggle(bar, { label: 'Animate flow', value: false, on: v => pidSvg && pidSvg.classList.toggle('anim', v) });
     drawPID($('#pid'));
     const zb = h('div', { class: 'zoombar' });
@@ -2774,12 +2848,21 @@ body { font-size: 0.9375rem; line-height: 1.5; }
       const layer = { comp: 0 }[e.type];
       const cls = e.type === 'takeoff' || e.id.startsWith('rv-') ? 'to' : e.id.startsWith('pr') || e.id.startsWith('td') || e.id.startsWith('lv') || e.id.startsWith('pc') ? 'pr' : e.id.startsWith('lr') || e.id === 'lchx' ? 'lr' : e.id.startsWith('sr') || e.id === 'schx' ? 'sr' : e.type === 'hhc' || ['reflux', 'refluxpump', 'reboiler', 'botpump'].includes(e.id) ? 'hhc' : e.type === 'takeoff' ? 'to' : 'gas';
       const g = C.s('g', { class: `eq eq-${e.type} layer-${cls}`, tabindex: 0, role: 'button', 'aria-label': e.name, 'data-id': e.id }, svg);
+      if (e.type !== 'gtgbox') C.s('circle', { cx: e.type === 'pfhe' || e.type === 'swhe' ? e.x + (e.w || 0) / 2 : e.x, cy: e.type === 'pfhe' || e.type === 'swhe' ? e.y + (e.h || 0) / 2 : e.y, r: e.type === 'pfhe' || e.type === 'swhe' ? Math.max(e.w, e.h) * 0.6 : 30, class: 'eqhit' }, g);
       drawEq(g, e);
       const info = { kind: 'eq', e };
       if (HOVER) g.addEventListener('mouseenter', () => pidInfo(info)); g.addEventListener('focus', () => pidInfo(info));
       g.addEventListener('click', () => { if (!dragMoved) pidInfo(info, true); });
       g.addEventListener('keydown', ev => { if (ev.key === 'Enter') location.hash = 'equipment/' + e.eq; });
       g.addEventListener('dblclick', () => { location.hash = 'equipment/' + e.eq; });
+    }
+    for (const l of PID.L) {
+      if (l.hidden || !l.st || !S.r || !S.r.pts[l.st]) continue;
+      let best = 0, bi = 0; for (let i = 1; i < l.pts.length; i++) { const d = Math.hypot(l.pts[i][0] - l.pts[i - 1][0], l.pts[i][1] - l.pts[i - 1][1]); if (d > best) { best = d; bi = i; } }
+      if (best < 60) continue;
+      const [x0, y0] = l.pts[bi - 1], [x1, y1] = l.pts[bi], st = S.r.pts[l.st];
+      const t = C.s('text', { x: (x0 + x1) / 2 + (x0 === x1 ? 8 : 0), y: (y0 + y1) / 2 - (y0 === y1 ? 6 : 0), class: 'stlab' }, svg);
+      t.textContent = `${f1(st.T - K)} °C · ${f1(st.P / 1e5)} bar`;
     }
     for (const t of PID.G || []) {
       const g = C.s('g', { class: `ctag ${t.kind} layer-ctl`, tabindex: 0, role: 'button', 'aria-label': `${t.t}: ${t.cv}` }, svg);
@@ -2877,7 +2960,10 @@ body { font-size: 0.9375rem; line-height: 1.5; }
         const ids = e.id === 'lchx' ? ['LCHX'] : e.id === 'schx' ? ['SCHX'] : ['PCHX1', 'PCHX2'];
         extra = ids.map(id => { const x = S.r.hx.find(q => q.id === id); return reading(id + ' duty', f2(x.Qhot / 1e6), 'MW') + reading(id + ' min ΔT', f2(x.dTmin), 'K', x.dTmin > 0 ? '' : 'bad'); }).join('');
       }
-      el.innerHTML = `<h3>${e.name}</h3><p>${c ? c.what.split('. ')[0] + '.' : ''}</p>${extra}<p><a href="#equipment/${e.eq}">Open the ${c ? c.title.toLowerCase() : 'equipment'} page</a></p>`;
+      const map = { 'pr-k1': ['pr1'], 'pr-k2': ['pr2'], 'lr-k': ['lr'], 'sr-k1': ['sr1'], 'sr-k2': ['sr2'], 'pr-c1': ['swPR'], 'pr-c2': ['swPR'], 'lr-c': ['swLR'], 'sr-ic': ['swSRic'], 'sr-ac': ['swSRac'], 'pc-ng': ['NGPC-MP', 'NGPC-LP'], 'pc-ref': ['RPC-MP', 'RPC-LP'], lchx: ['LCHX'], schx: ['SCHX'], 'lng-out': ['SCHX'], lv1: ['lvMP'], lv3: ['lvMP'], lv2: ['lvLP'], lv4: ['lvLP'], 'lr-jt': ['jtLR'], 'sr-byp': ['jtSR'], 'lr-drum': ['sepLR'], 'sr-drum': ['sepSR'], td1: ['drMP'], td3: ['drMP'], td2: ['drLP'], td4: ['drLP'], 'pr-acc': ['acc'], 'pr-sd-mp': ['sdMP'], 'pr-sd-lp': ['sdLP'], 'lr-sd': ['sdLR'], 'sr-sd': ['sdSR'] };
+      let sheet = '';
+      if (S.r && map[e.id]) { const fs = window.FS.build(S.r); sheet = map[e.id].map(id => fs.units.find(u => u.id === id)).filter(Boolean).map(u => unitSheet(u, fs)).join(''); }
+      el.innerHTML = `<h3>${e.name}</h3>${sheet || `<p>${c ? c.what.split('. ')[0] + '.' : ''}</p>${extra}`}<p><a href="#equipment/${e.eq}">Open the ${c ? c.title.toLowerCase() : 'equipment'} page</a></p>`;
     }
     updatePw();
   }
@@ -2907,23 +2993,58 @@ body { font-size: 0.9375rem; line-height: 1.5; }
     if (c.calc) calcWidget($('#eqcalc'), c.calc);
   };
   const citeTok = t => t.replace(/\[assumed\]/g, '<span class="chip part">assumed</span>').replace(/\[([A-Z0-9a-z]+)\]/g, (m, k) => DATA.critSrc[k] ? `<a class="cite" href="#sources">[${DATA.critSrc[k]}]</a>` : m);
+  // ---------- unit balance sheets: inputs → unit → outputs, every number from the model ----------
+  const CYC = { ng: 's-lng', pr: 's-pr', lr: 's-lr', sr: 's-sr' };
+  const phaseTxt = s => s.phase === 'V' ? 'vapour' : s.phase === 'L' ? 'liquid' : f1(s.vf * 100) + ' % vapour';
+  const zTxt = z => z.map(v => f1(v * 100)).join(' / ');
+  function streamCard(s, Fover) {
+    if (!s) return '';
+    const Fl = Fover ?? s.F;
+    return `<div class="sc"><i class="key ${CYC[s.cyc]}"></i><div><b>${s.name}</b><span class="scn">${f1(s.T - K)} °C · ${f2(s.P / 1e5)} bar · ${f0(Fl)} mol/s (${f1(Fl * s.MW / 1000)} kg/s) · ${phaseTxt(s)}</span><span class="scz">N₂/C₁/C₂/C₃ ${zTxt(s.z)} % · h ${f2(s.H / 1e3)} kJ/mol</span></div></div>`;
+  }
+  function unitSheet(u, fs) {
+    const st = fs.stream;
+    const head = u.W ? `<b class="measured">${f3(u.W / 1e6)} MW</b> shaft power` : u.Q ? `<b class="measured">${f2(u.Q / 1e6)} MW</b> duty` : '';
+    const extra = [u.ratio ? `pressure ratio ${f2(u.ratio)}` : '', u.dTmin != null ? `min ΔT ${f2(u.dTmin)} K` : '', ...(u.param || []).map(([a, b]) => `${a} ${b}`)].filter(Boolean).join(' · ');
+    let ins = u.ins.map(i => streamCard(st(i))).join(''), outs = u.outs.map(o => streamCard(st(o))).join('');
+    if (u.sep) { const p = u.sep;
+      outs = `<div class="sc"><i class="key ${CYC[st(p.feed).cyc]}"></i><div><b>Vapour → ${p.vapTo}</b><span class="scn">${f1(p.T - K)} °C · ${f2(p.P / 1e5)} bar · ${f0(p.V)} mol/s</span><span class="scz">y = ${zTxt(p.y)} %</span></div></div><div class="sc"><i class="key ${CYC[st(p.feed).cyc]}"></i><div><b>Liquid → ${p.liqTo}</b><span class="scn">${f1(p.T - K)} °C · ${f2(p.P / 1e5)} bar · ${f0(p.L)} mol/s</span><span class="scz">x = ${zTxt(p.x)} %</span></div></div>`; }
+    const cold = u.cold ? `<div class="us-cold"><span class="uslab">Cold side</span>${streamCard(st(u.cold[0]), u.Fc)}<span class="usarr">→</span>${streamCard(st(u.cold[1]), u.Fc)}</div>` : '';
+    return `<div class="us"><h4>${u.name}</h4><div class="us-row"><div class="us-io"><span class="uslab">In</span>${ins}</div><div class="us-unit"><span>${head}</span><span class="muted">${extra}</span></div><div class="us-io"><span class="uslab">Out</span>${outs}</div></div>${cold}<ol class="us-eq">${(u.calc || []).map(c => `<li>${c}</li>`).join('')}</ol></div>`;
+  }
+  const KIND = { compressor: u => u.kind === 'compressor', swcooler: u => u.kind === 'swcooler', pfhe: u => u.kind === 'pfhe', lchx: u => u.id === 'LCHX', schx: u => u.id === 'SCHX', jtvalve: u => u.kind === 'jtvalve', drum: u => u.kind === 'drum' };
+  function specialSheets(key, fs) {
+    const r = S.r, e = S.e;
+    if (key === 'expander') {
+      const a = fs.stream('sr4'), b = fs.stream('srJT');
+      const x = Th.expand(r.z.sr, a.T, a.P, b.P, 0.8);
+      const u = { name: 'SR liquid expander (option; JT valve in the base case)', ins: ['sr4'], outs: [], W: r.F.sr * x.w,
+        calc: [`Isentropic: h₂ₛ from s(${f1(a.T - K)} °C, ${f2(a.P / 1e5)} bar) at ${f2(b.P / 1e5)} bar`, `h₂ = h₁ − η(h₁ − h₂ₛ), η = 0.80 → outlet ${f1(x.out.T - K)} °C, β = ${f1(x.out.beta * 100)} % (valve: ${f1(b.T - K)} °C, ${f1(b.vf * 100)} %)`, `Recovered power W = F(h₁ − h₂) = ${f0(r.F.sr)} mol/s × ${f2(x.w / 1e3)} kJ/mol = ${f3(r.F.sr * x.w / 1e6)} MW`] };
+      return unitSheet(u, fs).replace('<span class="uslab">Out</span>', `<span class="uslab">Out</span><div class="sc"><i class="key s-sr"></i><div><b>SR after expander</b><span class="scn">${f1(x.out.T - K)} °C · ${f2(b.P / 1e5)} bar · ${f0(r.F.sr)} mol/s · ${f1(x.out.beta * 100)} % vapour</span></div></div>`).replace('shaft power', 'recovered by the generator');
+    }
+    if (key === 'gtg' && e) {
+      return `<div class="us"><h4>Power island (5 gas-turbine generators)</h4><div class="us-row"><div class="us-io"><span class="uslab">In</span><div class="sc"><div><b>Fuel gas (own gas)</b><span class="scn">${f1(e.mmbtuH)} MMBtu/h HHV · ${f2(e.QfuelLHV)} MW LHV</span></div></div></div><div class="us-unit"><span><b class="measured">${f2(e.Wel)} MW</b> electric</span><span class="muted">η_GT ${e.e.etaGT} · grid ${e.e.Pgrid} MW</span></div><div class="us-io"><span class="uslab">Out</span><div class="sc"><div><b>Electricity to the compressor motors</b><span class="scn">${f2(e.Wel)} MW</span></div></div><div class="sc"><div><b>CO₂ to air</b><span class="scn">${f2(e.co2)} t/h · ${f0(e.costCO2)} USD/h</span></div></div></div></div><ol class="us-eq"><li>W_el = ΣW / η_drive − W_exp − P_grid = ${f3(e.Wshaft)} / ${e.e.etaDrive} − ${f3(e.Wrec)} − ${e.e.Pgrid} = ${f3(e.Wel)} MW</li><li>Q_fuel,LHV = W_el / η_GT = ${f3(e.Wel)} / ${e.e.etaGT} = ${f2(e.QfuelLHV)} MW; Q_fuel,HHV = ${e.e.hhvLhv} × ${f2(e.QfuelLHV)} = ${f2(e.QfuelHHV)} MW = ${f1(e.mmbtuH)} MMBtu/h</li><li>Fuel cost = ${f1(e.mmbtuH)} × ${e.e.pGas} = ${f0(e.costFuel)} USD/h; CO₂ = ${f1(e.mmbtuH)} × ${e.e.efCO2} kg = ${f2(e.co2)} t/h</li><li>At Hammerfest scale (×${f1(S.scale / (e.Wshaft))}): ${f0(S.scale)} MW compression</li></ol></div>`;
+    }
+    if (key === 'takeoff') {
+      return fs.ratio.map((q, i) => {
+        const loop = ['lr', 'sr', 'pr'][i], r1 = 0.05, z0 = r.z[loop], z1 = Th.norm(z0.map((v, j) => (1 - r1) * v + r1 * q.z[j]));
+        const mk = { pr: 0, lr: 0, sr: 0 }; mk[loop] = r1; let rr = null; try { rr = M.run(Object.assign(params(), { makeup: mk })); } catch (err) {}
+        const Fw = r.F[loop];
+        const Pl = loop === 'pr' ? r.p.pr.Pl : r.p[loop].Pl, td0 = Th.satT(z0, Pl * 1e5, 'dew'), td1 = Th.satT(z1, Pl * 1e5, 'dew');
+        return `<div class="us"><h4>${q.id}: ${q.at}</h4><div class="us-row"><div class="us-io"><span class="uslab">Measured (wild)</span><div class="sc"><div><b>${q.wild}</b><span class="scn">${f0(Fw)} mol/s</span></div></div><span class="uslab">Make-up source</span><div class="sc"><div><b>${q.from}</b><span class="scz">z = ${zTxt(q.z)} %</span></div></div></div><div class="us-unit"><span>Setpoint F<sub>make-up</sub> = r · F<sub>wild</sub></span><span class="muted">one valve, on the make-up line</span></div><div class="us-io"><span class="uslab">Example r = ${r1}</span><div class="sc"><div><b>${q.to}</b><span class="scz">z ${zTxt(z0)} → ${zTxt(z1)} %</span><span class="scn">dew point at ${Pl} bar ${f1(td0 - K)} → ${f1(td1 - K)} °C</span>${rr ? `<span class="scn">compression ${f3(r.Wcomp / 1e6)} → ${f3(rr.Wcomp / 1e6)} MW · min ΔT ${f2(Math.min(...rr.hx.map(x => x.dTmin)))} K</span>` : ''}</div></div></div></div><ol class="us-eq"><li>z<sub>loop</sub> = (1 − r) z<sub>loop,0</sub> + r z<sub>source</sub>; C₁: (1 − ${r1}) × ${f3(z0[1])} + ${r1} × ${f3(q.z[1])} = ${f3(z1[1])}</li><li>Base case r = ${f2(q.r)}: make-up only replaces losses, which the steady-state model does not need to size.</li></ol></div>`;
+      }).join('');
+    }
+    return '';
+  }
   function eqxRender(el, key) {
     const x = (window.EQX || {})[key]; if (!x) { el.innerHTML = ''; return; }
     const draw = () => {
       if (!S.r) return;
       const fs = window.FS.build(S.r);
-      const sl = id => { const s = fs.stream(id); return s ? `${s.name}: ${f1(s.T - K)} °C, ${f2(s.P / 1e5)} bar, ${f0(s.F)} mol/s, ${s.phase === 'V' ? 'vapour' : s.phase === 'L' ? 'liquid' : f1(s.vf * 100) + ' % vapour'}` : id; };
-      let io = '';
-      if (x.units.length) {
-        io = `<table class="tbl iotbl"><thead><tr><th>Unit</th><th>In</th><th>Out</th><th class="num">Duty / power</th></tr></thead><tbody>${x.units.map(id => { const u = fs.units.find(q => q.id === id); if (!u) return ''; const hot = (u.ins || []).map(sl).join('<br>'), out = (u.outs || []).map(sl).join('<br>'); const cold = u.cold ? `<br><span class="muted">Cold side: ${sl(u.cold[0])} → ${sl(u.cold[1])}</span>` : ''; return `<tr><td>${u.name}${u.Fc ? `<br><span class="muted">PR flow ${f0(u.Fc)} mol/s</span>` : ''}</td><td>${hot}</td><td>${out}${cold}</td><td class="num">${u.W ? f3(u.W / 1e6) + ' MW shaft' : u.Q ? f2(u.Q / 1e6) + ' MW' : '–'}${u.dTmin != null ? `<br>min ΔT ${f2(u.dTmin)} K` : ''}${u.ratio ? `<br>ratio ${f2(u.ratio)}` : ''}</td></tr>`; }).join('')}</tbody></table>`;
-      } else if (x.special === 'separators') {
-        io = `<table class="tbl iotbl"><thead><tr><th>Separator</th><th>Feed</th><th class="num">β</th><th>Vapour → </th><th>Liquid → </th></tr></thead><tbody>${fs.separators.map(p => `<tr><td>${p.name}</td><td>${f1(p.T - K)} °C, ${f2(p.P / 1e5)} bar</td><td class="num">${f1(p.beta * 100)} %</td><td>${f0(p.V)} mol/s → ${p.vapTo}</td><td>${f0(p.L)} mol/s → ${p.liqTo}</td></tr>`).join('')}</tbody></table>`;
-      } else if (x.special === 'ratio') {
-        io = `<table class="tbl iotbl"><thead><tr><th>Controller</th><th>Measured (wild)</th><th>Make-up from</th><th>Valve</th><th class="num">r</th></tr></thead><tbody>${fs.ratio.map(q => `<tr><td>${q.id}, ${q.at}</td><td>${q.wild}</td><td>${q.from}<br><span class="muted">z = ${q.z.map(v => f3(v)).join(' / ')}</span></td><td>${q.valve}</td><td class="num">${f2(q.r)}</td></tr>`).join('')}</tbody></table>`;
-      }
+      const sheets = KIND[key] ? fs.units.filter(KIND[key]).map(u => unitSheet(u, fs)).join('') : specialSheets(key, fs);
       el.innerHTML = `<h3>Model equations (steady state)</h3><ol class="eqlist">${x.eqs.map(e => `<li>${citeTok(e)}</li>`).join('')}</ol>
         <h3>Parameters</h3><table class="tbl eqtbl"><thead><tr><th>Parameter</th><th>Value</th><th>Source</th></tr></thead><tbody>${x.params.map(([a, b, c]) => `<tr><td>${a}</td><td>${b}</td><td>${citeTok(c)}</td></tr>`).join('')}</tbody></table>
-        ${io ? `<h3>Numbers in → out (base case, 1 kmol/s feed)</h3>${io}` : ''}
+        ${sheets ? `<h3>Every unit, in → out (base case, 1 kmol/s feed)</h3><div class="sheets">${sheets}</div>` : ''}
         <h3>Plausible in a real plant?</h3><p>${citeTok(x.plaus)}</p>`;
     };
     eqxDraw = draw; draw();

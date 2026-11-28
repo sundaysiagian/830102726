@@ -13,6 +13,11 @@ Newest first. Each entry: date, decision, why, source (feedback file or paper).
   SWHE, System 27 → PR. One valve per ratio, on the make-up line.
 - **Stream map page** (P–T loops, heat and power per unit, energy balance closure).
 - Gate vs Jensen & Skogestad 2006 passed: 10.860 vs 10.896 MW.
+- **Every unit has a balance sheet** (29 units + expander, power island, 3 ratio
+  controllers): inlet and outlet streams with T, P, mol/s, kg/s, phase, composition, h,
+  and the balance equations with the numbers substituted. Same sheet opens when a unit
+  is tapped on the P&ID. Optional stream T/P labels on the P&ID lines.
+- Touch devices (iPhone, Android): tap instead of hover, drag to pan, pinch to zoom.
 
 ## 2026-11-28
 - **Website hosted on Vercel from this private repo**, link handed to Pak Risvan in
