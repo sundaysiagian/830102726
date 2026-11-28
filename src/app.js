@@ -29,9 +29,12 @@
   }
   function status() {
     const el = $('#topstatus');
-    if (!S.r) { el.textContent = 'Model failed at this operating point. Reset the inputs on the Model page.'; el.className = 'topstatus bad'; return; }
-    const minDT = Math.min(...S.r.hx.map(x => x.dTmin));
-    el.innerHTML = `<span>${S.caseKey === 'base' ? 'Base case' : 'Jensen &amp; Skogestad published point'}</span><span class="measured">W = ${f3(S.r.Wcomp / 1e6)} MW</span><span class="measured">min ΔT = ${f2(minDT)} K</span><span class="chip ${S.r.ok ? 'ok' : 'bad'}">${S.r.ok ? 'feasible' : 'infeasible'}</span>`;
+    if (!S.r) { el.textContent = 'The model has no solution at these inputs. Reset them on the Mathematical model page.'; el.className = 'topstatus bad'; return; }
+    const fs = window.FS.build(S.r);
+    const hx = S.r.hx.concat(S.r.pc), tight = hx.reduce((a, b) => b.dTmin < a.dTmin ? b : a);
+    const ok = fs.checks.filter(c => c.group !== 'Note'), nOk = ok.filter(c => c.ok).length;
+    const nm = { 'NGPC-LP': 'NG precooler, LP', 'NGPC-MP': 'NG precooler, MP', 'RPC-LP': 'refrigerant precooler, LP', 'RPC-MP': 'refrigerant precooler, MP', LCHX: 'liquefaction SWHE', SCHX: 'subcooling SWHE', PCHX1: 'precooling, MP', PCHX2: 'precooling, LP' };
+    el.innerHTML = `<span title="Total compressor shaft power at 1 kmol/s feed">Compression <b class="measured">${f2(S.r.Wcomp / 1e6)} MW</b></span><span title="Smallest temperature difference between hot and cold streams in any exchanger">Tightest exchanger <b class="measured">${f2(tight.dTmin)} K</b> <span class="muted">(${nm[tight.id] || tight.id})</span></span><a href="#streams" class="chip ${nOk === ok.length ? 'ok' : 'bad'}" title="Phase, superheat and pinch checks on every unit">${nOk}/${ok.length} physical checks pass</a>`;
     el.className = 'topstatus';
   }
   const listeners = [];
@@ -141,8 +144,7 @@
       }
       C.lines(el, { xlim: [2, 18], ylim: [Math.min(...pts.map(p => p[1])) * 0.98, Math.max(...pts.map(p => p[1])) * 1.02], xlab: 'Seawater cooler outlet temperature (°C)', ylab: 'Total compressor power (MW)', series: [{ pts, cls: 's-accent' }, { pts: pts.map((p, i) => [p[0], p[1], i % 2 === 0 ? f1(php[i][1]) + ' bar' : '']), type: 'points', cls: 's-accent', labels: true }], height: 300 });
     }, 50);
-    const rows = DATA.diffs.map(d => `<li><b>${d[0]}</b><span>${d[1]}</span><span class="chip ${d[3]}">${d[2]}</span></li>`).join('');
-    $('#difftable').innerHTML = `<ol class="diffs">${rows}</ol>`;
+    $('#difftable').innerHTML = `<table class="tbl cmp"><thead><tr><th></th><th>Hammerfest System 25</th><th>Jensen &amp; Skogestad (2006)</th><th>Our model</th></tr></thead><tbody>${DATA.diffs.map(d => `<tr><td>${d[0]}</td><td>${d[1]}</td><td>${d[2]}</td><td>${d[3]}</td></tr>`).join('')}</tbody></table>`;
   };
   function bfd(el) {
     const W = 1080, H = 430, bw = 222, bh = 56, gx = 44, gy = 44, x0 = 30, y0 = 16;
@@ -152,7 +154,7 @@
     const path = (pts, cls) => C.s('path', { d: 'M' + pts.map(p => p.join(',')).join('L'), class: 'bfdln ' + (cls || ''), fill: 'none', 'marker-end': 'url(#bfdarr)' }, svg);
     const rows = [
       [['Inlet, slug catcher', 'out'], ['CO₂ removal', 'out'], ['Dehydration', 'out'], ['Mercury removal', 'out']],
-      [['Precooling to −50 °C', 'pr'], ['Scrub column (removed)', 'out'], ['Liquefaction to −80 °C', 'lr'], ['Subcooling to −155 °C', 'sr']],
+      [['Precooling to −50 °C', 'pr'], ['Scrub column', 'out'], ['Liquefaction to −80 °C', 'lr'], ['Subcooling to −155 °C', 'sr']],
       [['LNG expander', 'out'], ['N₂ removal column', 'out'], ['LNG storage, export', 'out'], ['End-flash gas to fuel', 'out']],
       [['Fractionation, make-up', 'out'], ['Seawater heat sink', 'sw'], ['Compressor motors 127 MW', 'gt'], ['5 gas-turbine generators', 'gt']]
     ];
@@ -521,7 +523,7 @@
   // ================= MODEL =================
   R.model = function () {
     const ctl = $('#modelctl');
-    const caseSel = h('div', { class: 'field' }); caseSel.innerHTML = '<label for="casesel">Case</label><select id="casesel"><option value="base" selected>Base case (feasible, compositions moved within ±0.1)</option><option value="js">Jensen &amp; Skogestad published point</option></select>';
+    const caseSel = h('div', { class: 'field' }); caseSel.innerHTML = '<label for="casesel">Case</label><select id="casesel"><option value="base" selected>Base case (compositions within ±0.1 of the paper, all approaches positive)</option><option value="js">Jensen &amp; Skogestad published point</option></select>';
     ctl.appendChild(caseSel);
     $('#casesel', caseSel).addEventListener('change', e => { S.caseKey = e.target.value; changed(); });
     const p0 = () => params();

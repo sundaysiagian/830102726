@@ -19,6 +19,12 @@ session by reading this file, then only the `context/` files the task needs.
 - Presentation style, not a report of "what we did". No "Pak Risvan", no revision or
   response framing, no checklists of corrections on the site itself. Feedback history
   lives in `context/feedback/`, not on the pages.
+- Every change is written as the current state, never as a change: no "removed",
+  "updated", "revised", "now", "fixed", "previously", status chips like that, or
+  before/after framing anywhere on the site. Out-of-scope items are described by the
+  model boundary (upstream / downstream / outside the model).
+- Navigation is an unnumbered list. Keep pages compact and dense; plain labels in the
+  top bar (no bare "feasible" chips).
 - Title "TA2627.01.038", subtitle "LNG Control". ITB logo kept.
 - Minimal, functional, no AI-looking styling (no eyebrow labels, no gradient cards).
   Planned redesign: compact three-column workbench for technical pages (SIMPUL-style),

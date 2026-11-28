@@ -66,7 +66,7 @@
       ],
       params: [
         ['NG / tube outlet temperature', '−74.9 °C (paper: 196.1 K = −77.1 °C)', '[JS2006]'],
-        ['LR composition C₁ / C₂ / C₃', '0.045 / 0.860 / 0.095 (paper 0.040 / 0.830 / 0.130, moved ≤ 0.035 so the pinch is positive)', '[JS2006]'],
+        ['LR composition C₁ / C₂ / C₃', '0.045 / 0.860 / 0.095 (paper 0.040 / 0.830 / 0.130; within 0.035 of it, every approach positive with SRK)', '[JS2006]'],
         ['LR high / low pressure', '20.58 / 2.0 bar', '[JS2006]'],
         ['Exchanger type', 'Spiral (coil)-wound, Linde, built for Snøhvit', '[OGJ2007]']
       ],

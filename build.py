@@ -110,13 +110,12 @@ vars_html = """
 """
 
 diffs = [
- ['Three ratio controls (refrigerant make-up)', 'NG at the liquefaction SWHE inlet into LR, NG at the subcooling SWHE inlet into SR, and a stream from System 27 into the PR line; one valve per ratio. The paper keeps compositions fixed.', 'modelled as make-up fraction', 'part'],
- ['Heavy-hydrocarbon (scrub) column', 'Removed from the P&amp;ID and the model: a distillation column is a separate modelling problem. The feed is taken as already scrubbed.', 'removed', 'defer'],
- ['Two precooling cores with thermosiphon drums', 'NG precooler and refrigerant precooler, each with an MP and an LP drum. The paper lumps them as NG1A and NG1B by pressure level; the model splits each level into the two cores by duty and checks each pinch.', 'modelled', 'ok'],
- ['Liquid expanders with generators', 'On the subcooled SR and on the LNG, each with a JT bypass. The paper uses valves only.', 'modelled (toggle)', 'ok'],
- ['Nitrogen removal column and end flash', 'Removed. The product is the subcooled liquid leaving the subcooling SWHE (−155 °C), as in the paper.', 'removed', 'defer'],
- ['Electric drives powered by own gas', 'Five LM6000 gas-turbine generators; fuel is our own gas. The paper prices electricity.', 'in J', 'ok'],
- ['Make-up from System 27', 'A separate stream (different composition from PR) enters the precooling line under ratio control. Composition still to confirm.', 'placeholder composition', 'part']
+ ['Refrigerant make-up', 'Three ratio controllers (FF), one valve each: NG into LR at the liquefaction SWHE, NG into SR at the subcooling SWHE, System 27 make-up into PR', 'Compositions fixed', 'Make-up fraction r per loop; System 27 composition is a placeholder'],
+ ['Precooling', 'Two plate-fin cores (NG; LR + SR), each with MP and LP thermosiphon drums', 'NG1A and NG1B, one per pressure level', 'Both cores; PR split by duty; pinch checked per core'],
+ ['Heavy-hydrocarbon (scrub) column', 'Distillation between the precooling passes', 'Not included', 'Upstream of the boundary: feed taken as already scrubbed'],
+ ['Liquid expanders', 'On the subcooled SR and on the LNG, generator driven, JT bypass', 'Valves only', 'SR expander as an option; LNG expander downstream of the boundary'],
+ ['Nitrogen removal and end flash', 'NRU column at about 1.3 bar; N₂-rich flash gas to fuel', 'Ends at −155 °C, 55 bar', 'Ends at the subcooling SWHE outlet, −155 °C'],
+ ['Power supply', 'Electric motors; five LM6000 gas turbines burn the plant’s own gas', 'Shaft work only', 'Fuel and CO₂ cost in J; grid power 0']
 ]
 
 sliceText = {

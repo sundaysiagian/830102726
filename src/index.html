@@ -21,20 +21,20 @@
 </header>
 <div class="shell">
 <nav class="sidenav" id="sidenav" aria-label="Sections">
-  <ol>
-    <li><a href="#goal" data-nav="goal">1. Goal</a></li>
-    <li><a href="#problem" data-nav="problem">2. Problem</a></li>
-    <li><a href="#method" data-nav="method">3. Method</a></li>
-    <li><a href="#plant" data-nav="plant">4. P&amp;ID (System 25)</a></li>
-    <li><a href="#streams" data-nav="streams">5. Stream map (P, T, heat)</a></li>
-    <li><a href="#equipment" data-nav="equipment">6. Equipment</a></li>
-    <li><a href="#phase" data-nav="phase">7. Phase behaviour</a></li>
-    <li><a href="#model" data-nav="model">8. Mathematical model</a></li>
-    <li><a href="#optimize" data-nav="optimize">9. Optimisation</a></li>
-    <li><a href="#control" data-nav="control">10. Control</a></li>
-    <li><a href="#plan" data-nav="plan">11. Plan (B300 to B500)</a></li>
-    <li><a href="#sources" data-nav="sources">12. Sources</a></li>
-  </ol>
+  <ul>
+    <li><a href="#goal" data-nav="goal">Goal</a></li>
+    <li><a href="#problem" data-nav="problem">Problem</a></li>
+    <li><a href="#method" data-nav="method">Method</a></li>
+    <li><a href="#plant" data-nav="plant">P&amp;ID (System 25)</a></li>
+    <li><a href="#streams" data-nav="streams">Stream map</a></li>
+    <li><a href="#equipment" data-nav="equipment">Equipment</a></li>
+    <li><a href="#phase" data-nav="phase">Phase behaviour</a></li>
+    <li><a href="#model" data-nav="model">Mathematical model</a></li>
+    <li><a href="#optimize" data-nav="optimize">Optimisation</a></li>
+    <li><a href="#control" data-nav="control">Control</a></li>
+    <li><a href="#plan" data-nav="plan">Plan (B300 to B500)</a></li>
+    <li><a href="#sources" data-nav="sources">Sources</a></li>
+  </ul>
 </nav>
 
 <main id="main">
@@ -89,7 +89,7 @@
         <li><b>Seawater temperature</b> sets the condensing pressure of the precooling refrigerant, so it sets compressor work.</li>
         <li><b>Feed rate and composition</b> change the duty of every exchanger.</li>
         <li><b>Available power</b> from the gas turbines caps the compressors.</li>
-        <li><b>Refrigerant composition</b> drifts and is adjusted through the ratio take-offs.</li>
+        <li><b>Refrigerant composition</b> drifts and is adjusted through the ratio controllers.</li>
       </ul>
       <p>The figure on the right is computed by our model: the precooling refrigerant must condense at seawater temperature, so a warmer sea means a higher pressure and more power.</p>
     </div>
@@ -99,7 +99,7 @@
     </div>
   </div>
   <h2>Academic model versus the real plant</h2>
-  <p>Jensen &amp; Skogestad (2006) is the starting model. The real System 25 has more than the paper.</p>
+  <p>Jensen &amp; Skogestad (2006) is the starting model; System 25 has more units than the paper. The model boundary runs from the feed after pretreatment to the LNG leaving the subcooling SWHE.</p>
   <div id="difftable"></div>
 </section>
 
