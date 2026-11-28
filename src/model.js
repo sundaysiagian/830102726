@@ -109,7 +109,7 @@
     const dhNG = k => ngS[k].H - ngS[k + 1].H;
 
     // cold side: valve from hot outlet of its exchanger to evaporation pressure, leave at dew + superheat
-    function coldSide(key, kHotOut, Pl, Tlimit) {
+    function coldSide(key, kHotOut, Pl, Tlimit, id) {
       const z = zz[key];
       const Pin = hp(key, kHotOut), Pv = (Pl + p.dPcold) * 1e5;
       let hIn = Th.stateTP(z, Tb(kHotOut), Pin).H, expW = 0;
@@ -118,14 +118,14 @@
       }
       const vout = Th.flashPH(z, Pv, hIn);
       const Tdew = Th.satT(z, Pl * 1e5, 'dew');
-      const Tout = Tdew + p.dTsup;
+      const Tout = Tdew + (typeof p.dTsup === 'object' ? p.dTsup[id] : p.dTsup); // superheat: one value, or one per cold stream {pr1, pr2, lr, sr}
       const out = Th.stateTP(z, Tout, Pl * 1e5);
       return { z, Pin, Pv, vout, Tdew, Tout, out, dh: out.H - vout.H, expW, crossWarmEnd: Tout > Tlimit };
     }
-    const cSR = coldSide('sr', 4, p.sr.Pl, Tng[3]);
-    const cLR = coldSide('lr', 3, p.lr.Pl, Tng[2]);
-    const cPR2 = coldSide('pr', 2, p.pr.Pl, Tng[1]);
-    const cPR1 = coldSide('pr', 1, p.pr.Pm, Math.min(Tng[0], sw));
+    const cSR = coldSide('sr', 4, p.sr.Pl, Tng[3], 'sr');
+    const cLR = coldSide('lr', 3, p.lr.Pl, Tng[2], 'lr');
+    const cPR2 = coldSide('pr', 2, p.pr.Pl, Tng[1], 'pr2');
+    const cPR1 = coldSide('pr', 1, p.pr.Pm, Math.min(Tng[0], sw), 'pr1');
 
     // energy balances, coldest first
     const F = {};

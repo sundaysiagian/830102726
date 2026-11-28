@@ -51,14 +51,20 @@ def wilson_K(T, P):
     return [srk.Pc[i] / P * np.exp(5.373 * (1 + srk.w[i]) * (1 - srk.Tc[i] / T)) for i in range(srk.NC)]
 
 
+def _isnum(v):
+    return isinstance(v, (int, float, np.floating))
+
+
 def state(nlp, name, z, T, P, kind='any', init=None):
-    """init: dict with optional keys T, P, vV, x, y, ZL, ZV (numbers) for the initial point."""
+    """Add one state block. z, T, P may be numbers or CasADi symbols.
+    init: initial point (numbers): u (V/L), or vV, x, y, uL, uV (2P / any).
+    Returns h, s and the phase variables."""
     init = init or {}
-    zz = [float(v) for v in z]
+    symz = not all(_isnum(v) for v in z)
+    zz = list(z) if symz else [float(v) for v in z]
     if kind in ('V', 'L'):
         A, B, *_ = srk.AB(zz, T, P)
-        Zi = init.get('ZV' if kind == 'V' else 'ZL', 0.9 if kind == 'V' else 0.05)
-        u = nlp.var(name + '.u' + kind, max(Zi - init.get('B', 0.0), 1e-3), 1e-10, 5)   # Z = B + u, u > 0 keeps log(Z - B) defined
+        u = nlp.var(name + '.u' + kind, init.get('u', 0.8 if kind == 'V' else 0.01), 1e-10, 5)   # Z = B + u, u > 0 keeps log(Z - B) defined
         Z = B + u
         f, f1, f2 = srk.cubic(Z, A, B)
         nlp.eq(f, name + '.cubic')
@@ -66,20 +72,29 @@ def state(nlp, name, z, T, P, kind='any', init=None):
         nlp.ineq(f2, 0 if kind == 'V' else -INF, INF if kind == 'V' else 0, name + '.root2')
         h = srk.hig(zz, T) + srk.hdep(zz, T, P, Z)
         s = srk.sig(zz, T, P) + srk.sdep(zz, T, P, Z)
-        return {'h': h, 's': s, 'vV': 1.0 if kind == 'V' else 0.0, 'Z': Z}
-    if kind == '2P':
-        # known two-phase state (separator, partially condensed exchanger outlet): no slacks
-        present = [i for i in range(srk.NC) if zz[i] > 0]
-        vV = nlp.var(name + '.vV', init.get('vV', 0.5), -0.2, 1.2)   # validity 0 < vV < 1 checked after the solve
-        vL = 1 - vV
-        xi = init.get('x', zz); yi = init.get('y', zz)
-        x = [nlp.var(f'{name}.x{i}', xi[i], 0, 1) if i in present else 0 for i in range(srk.NC)]
-        y = [nlp.var(f'{name}.y{i}', yi[i], 0, 1) if i in present else 0 for i in range(srk.NC)]
+        return {'h': h, 's': s, 'vV': 1.0 if kind == 'V' else 0.0, 'Z': Z, 'kind': kind}
+    if kind in ('2P', 'dew', 'bub'):
+        # 2P: two-phase state (separator, partially condensed stream), 0 <= vV <= 1; at a bound the state
+        # sits on its dew or bubble point, and the next step relabels it. dew / bub: saturated vapour / liquid (T or P is the unknown).
+        present = [i for i in range(srk.NC) if not (_isnum(zz[i]) and zz[i] == 0)]
+        xi = init.get('x', [float(v) if _isnum(v) else 0.25 for v in zz]); yi = init.get('y', xi)
+        if kind == 'dew':
+            vV = 1.0; y = zz
+            x = [nlp.var(f'{name}.x{i}', xi[i], 0, 1) if i in present else 0 for i in range(srk.NC)]
+        elif kind == 'bub':
+            vV = 0.0; x = zz
+            y = [nlp.var(f'{name}.y{i}', yi[i], 0, 1) if i in present else 0 for i in range(srk.NC)]
+        else:
+            vV = nlp.var(name + '.vV', min(max(init.get('vV', 0.5), 0.0), 1.0), 0.0, 1.0)
+            x = [nlp.var(f'{name}.x{i}', xi[i], 0, 1) if i in present else 0 for i in range(srk.NC)]
+            y = [nlp.var(f'{name}.y{i}', yi[i], 0, 1) if i in present else 0 for i in range(srk.NC)]
+            for i in present[:-1]:
+                nlp.eq(zz[i] - (1 - vV) * x[i] - vV * y[i], f'{name}.bal{i}')
+            nlp.eq(sum(y) - 1, name + '.sumy')
+        if kind != 'bub': nlp.eq(sum(x) - 1, name + '.sumx')
+        if kind == 'bub': nlp.eq(sum(y) - 1, name + '.sumy')
         uL = nlp.var(name + '.uL', init.get('uL', 0.01), 1e-10, 5)
         uV = nlp.var(name + '.uV', init.get('uV', 0.8), 1e-10, 5)
-        for i in present[:-1]:
-            nlp.eq(zz[i] - vL * x[i] - vV * y[i], f'{name}.bal{i}')
-        nlp.eq(sum(x) - 1, name + '.sumx'); nlp.eq(sum(y) - 1, name + '.sumy')
         AL, BL, *_ = srk.AB(x, T, P); AV, BV, *_ = srk.AB(y, T, P)
         ZL = BL + uL; ZV = BV + uV
         fL, fL1, fL2 = srk.cubic(ZL, AL, BL); fV, fV1, fV2 = srk.cubic(ZV, AV, BV)
@@ -88,15 +103,15 @@ def state(nlp, name, z, T, P, kind='any', init=None):
         nlp.ineq(fV1, 0, INF, name + '.rootV1'); nlp.ineq(fV2, 0, INF, name + '.rootV2')
         lpL = srk.lnphi(x, T, P, ZL); lpV = srk.lnphi(y, T, P, ZV)
         for i in present:
-            nlp.eq(lpV[i] + ca.log(y[i] + 1e-300) - lpL[i] - ca.log(x[i] + 1e-300), f'{name}.eqm{i}')
-        h = vL * (srk.hig(x, T) + srk.hdep(x, T, P, ZL)) + vV * (srk.hig(y, T) + srk.hdep(y, T, P, ZV))
-        s = vL * (srk.sig(x, T, P) + srk.sdep(x, T, P, ZL)) + vV * (srk.sig(y, T, P) + srk.sdep(y, T, P, ZV))
-        return {'h': h, 's': s, 'vV': vV, 'x': x, 'y': y, 'ZL': ZL, 'ZV': ZV}
+            nlp.eq(y[i] - ca.exp(lpL[i] - lpV[i]) * x[i], f'{name}.eqm{i}')
+        hL = srk.hig(x, T) + srk.hdep(x, T, P, ZL); hV = srk.hig(y, T) + srk.hdep(y, T, P, ZV)
+        sL = srk.sig(x, T, P) + srk.sdep(x, T, P, ZL); sV = srk.sig(y, T, P) + srk.sdep(y, T, P, ZV)
+        return {'h': (1 - vV) * hL + vV * hV, 's': (1 - vV) * sL + vV * sV, 'vV': vV, 'x': x, 'y': y, 'ZL': ZL, 'ZV': ZV, 'kind': kind}
     # two-phase capable block (experimental: may return a spurious single phase near boundaries)
-    present = [i for i in range(srk.NC) if zz[i] > 0]
+    present = [i for i in range(srk.NC) if not (_isnum(zz[i]) and zz[i] == 0)]
     vV = nlp.var(name + '.vV', init.get('vV', 0.5), 0, 1)
     vL = 1 - vV
-    xi = init.get('x', zz); yi = init.get('y', zz)
+    xi = init.get('x', [float(v) if _isnum(v) else 0.25 for v in zz]); yi = init.get('y', xi)
     x = [nlp.var(f'{name}.x{i}', xi[i], 0, 1) if i in present else 0 for i in range(srk.NC)]
     y = [nlp.var(f'{name}.y{i}', yi[i], 0, 1) if i in present else 0 for i in range(srk.NC)]
     beta = nlp.var(name + '.beta', init.get('beta', 1.0), 0, 10)
@@ -121,7 +136,8 @@ def state(nlp, name, z, T, P, kind='any', init=None):
     nlp.eq(beta - 1 - sV + sL, name + '.beta')   # liquid only: sV > 0, beta > 1; vapour only: sL > 0, beta < 1
     nlp.ineq(vL * sL, -INF, EPS_CC, name + '.ccL'); nlp.ineq(vV * sV, -INF, EPS_CC, name + '.ccV')
     h = vL * (srk.hig(x, T) + srk.hdep(x, T, P, ZL)) + vV * (srk.hig(y, T) + srk.hdep(y, T, P, ZV))
-    return {'h': h, 'vV': vV, 'x': x, 'y': y, 'ZL': ZL, 'ZV': ZV, 'beta': beta}
+    s = vL * (srk.sig(x, T, P) + srk.sdep(x, T, P, ZL)) + vV * (srk.sig(y, T, P) + srk.sdep(y, T, P, ZV))
+    return {'h': h, 's': s, 'vV': vV, 'x': x, 'y': y, 'ZL': ZL, 'ZV': ZV, 'beta': beta, 'kind': 'any'}
 
 
 def _AB_num(x, T, P):
@@ -151,13 +167,13 @@ def solve_state(z, T, P, kind, init=None):
     """Solve one state block of a given kind at fixed (T, P); used for verification and initialisation."""
     nlp = NLP(); init = dict(init or {})
     if kind in ('V', 'L'):
-        Z, u = root_num(z, T, P, kind); init['Z' + kind] = Z; init['B'] = Z - u
+        init['u'] = root_num(z, T, P, kind)[1]
     else:
         init['uL'] = root_num(init.get('x', z), T, P, 'L')[1]; init['uV'] = root_num(init.get('y', z), T, P, 'V')[1]
     st = state(nlp, 's', z, T, P, kind, init)
     nlp.solve()
-    return {'h': float(nlp.value(st['h'])[0]), 's': float(nlp.value(st['s'])[0]), 'vV': float(nlp.value(ca.DM(st['vV']) if kind in ('V','L') else st['vV'])[0]) if kind not in ('V','L') else st['vV'],
-            'status': nlp.status, 'Z': float(nlp.value(st['ZV'] if kind == '2P' else st['Z'])[0]) if kind != '2P' else None}
+    vV = st['vV'] if _isnum(st['vV']) else float(nlp.value(st['vV'])[0])
+    return {'h': float(nlp.value(st['h'])[0]), 's': float(nlp.value(st['s'])[0]), 'vV': vV, 'status': nlp.status}
 
 
 def flash_init(z, T, P, js=None):
