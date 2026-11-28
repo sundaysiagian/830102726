@@ -17,3 +17,13 @@ in decisions.md.
   range, gas-turbine limit): Risvan has them, but wants us to reach them gradually from a
   model that runs (continuation), not start from them.
 - ITB calendar: EL4090 W1 = 24 Aug 2026, EL4091 W1 = 18 Jan 2027?
+
+## From the EO optimisation (28 Nov evening)
+- With the plant's UA held, the operation optimum has PR low pressure at 2 bar but LR
+  (2.35 bar) and SR (2.11 bar) above it; Jensen & Skogestad report all three at 2 bar.
+  Likely from our base compositions (±0.1 from the paper) and the LMTD-based UA model;
+  worth checking against the plant data once we have them.
+- The feasible window in NG temperature after PCHX1 is narrow (about −3 to +3 K around the
+  optimum at fixed UA): warmer pushes load into PCHX2, where PR already boils at 2 bar.
+- Composition support is fixed (PR without N2/C1, LR without N2, SR without C3); the
+  `allcomp` check has not been run yet.

@@ -67,7 +67,13 @@ def main():
         for c in r['cells']: m['cells'][f"{c['i']},{c['j']}"] = {'W': c['W'], 'loss': c['loss']}
         cc = len(r['xs']) // 2
         m['cells'].setdefault(f'{cc},{cc}', {'W': r['Wstar'], 'loss': 0.0})
-    out = {'stages': st, 'multistart': ms, 'sweep': sweep, 'lossmaps': list(maps.values())}
+    full = [m for m in maps.values() if len(m['cells']) == len(m['xs']) * len(m['ys'])]   # finished grids only
+    best = {}
+    for m in full:   # finest finished grid per pair of variables
+        k = (m['x'], m['y'])
+        if k not in best or len(m['xs']) > len(best[k]['xs']): best[k] = m
+    full = list(best.values())
+    out = {'stages': st, 'multistart': ms, 'sweep': sweep, 'lossmaps': full}
     os.makedirs(os.path.join(ROOT, 'data'), exist_ok=True)
     json.dump(out, open(os.path.join(ROOT, 'data', 'eo.json'), 'w'), indent=1)
     print('wrote data/eo.json:', [(s['key'], round(s['W'], 4)) for s in st], len(ms), 'multistart', len(sweep), 'sweep')

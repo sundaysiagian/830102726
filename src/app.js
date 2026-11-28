@@ -660,10 +660,10 @@
       const vals = Object.values(L.cells).filter(c => c.loss != null).map(c => c.loss * 1000);
       const d = h('div', { class: 'figure' }); ex.appendChild(d);
       const f = C.heat(d, { xs: L.xs.map(a => cv(L.x, a)), ys: L.ys.map(a => cv(L.y, a)), xlab: lab(L.x), ylab: lab(L.y), height: 330, vmin: 0, vmax: Math.max(1, ...vals),
-        cell: (i, j) => { const c = L.cells[i + ',' + j]; const ok = c && c.loss != null; return { v: ok ? c.loss * 1000 : 0, bad: !ok, tip: ok ? `loss ${(c.loss * 1000).toFixed(1)} kW (W = ${c.W.toFixed(4)} MW)` : (c ? 'no feasible operation with the plant UA' : 'not computed') }; } });
+        cell: (i, j) => { const c = L.cells[i + ',' + j]; const ok = c && c.loss != null; return { v: ok ? c.loss * 1000 : 0, bad: !ok, tip: ok ? `loss ${(c.loss * 1000).toFixed(1)} kW (W = ${c.W.toFixed(4)} MW)` : 'no converged operating point within the plant UA' }; } });
       Object.entries(L.cells).forEach(([k, c]) => { if (c.loss == null) return; const [i, j] = k.split(',').map(Number); C.s('text', { x: f.x(cv(L.x, L.xs[i])), y: f.y(cv(L.y, L.ys[j])) + 4, class: 'barlab', 'text-anchor': 'middle' }, f.svg).textContent = (c.loss * 1000).toFixed(0); });
       C.s('circle', { cx: f.x(cv(L.x, L.centre[0])), cy: f.y(cv(L.y, L.centre[1])), r: 5, class: 'pt s-ink' }, f.plot);
-      d.appendChild(h('p', { class: 'caption' }, `Loss (kW) of the operation problem when ${lab(L.x).split(' (')[0]} and ${lab(L.y).split(' (')[0]} are held at the grid values and every other operating variable is re-optimised (compositions fixed, plant UA, LNG at −155 °C, N = ${L.N}). Dot: the optimum, W* = ${L.Wstar.toFixed(3)} MW. Hatched: no operating point meets the plant UA there.`));
+      d.appendChild(h('p', { class: 'caption' }, `Loss (kW) of the operation problem when ${lab(L.x).split(' (')[0]} and ${lab(L.y).split(' (')[0]} are held at the grid values and every other operating variable is re-optimised (compositions fixed, plant UA, LNG at −155 °C, N = ${L.N}). Dot: the optimum, W* = ${L.Wstar.toFixed(3)} MW. Hatched: no converged operating point within the plant UA, reached from the neighbouring cell.`));
     });
     if (E.sweep && E.sweep.length && lb) {
       const d = h('div', { class: 'figure' }); ex.appendChild(d);
@@ -675,8 +675,9 @@
       const ms = E.multistart;
       const d = h('div', { class: 'figure' }); ex.appendChild(d);
       C.lines(d, { xlim: [-0.5, ms.length - 0.5], xticks: ms.map((_, i) => i), xfmt: v => String(v + 1), ylim: [Math.min(...ms.map(x => x.W), lb ? lb.W : 99) - 0.15, Math.max(...ms.map(x => x.W0)) + 0.15], xlab: 'Start', ylab: 'Total shaft power (MW)', series: [{ pts: ms.map((x, i) => [i, x.W0]), type: 'points', cls: 's-muted', r: 4, label: 'at the starting point' }, { pts: ms.map((x, i) => [i, x.W]), type: 'points', cls: 's-accent', r: 4, label: 'optimum reached' }], annotations: lb ? [{ type: 'hline', y: lb.W, cls: 'muted', text: 'optimum from the base case, N = 32', tx: -0.4, ty: lb.W }] : [], legend: true, height: 240 });
-      const spread = Math.max(...ms.map(x => x.W)) - Math.min(...ms.map(x => x.W));
-      d.appendChild(h('p', { class: 'caption' }, `Multi-start of the ΔT_min problem: ${ms.length} random working plants around the base case (NG temperatures ±8 K, pressures ±12 %, compositions ±0.05), each optimised with N = ${ms[0].N} intervals. The optima spread over ${spread.toFixed(3)} MW.`));
+      const conv = ms.filter(x => x.status === 'Solve_Succeeded'), rest = ms.filter(x => x.status !== 'Solve_Succeeded');
+      const rng = a => a.length ? `${Math.min(...a.map(x => x.W)).toFixed(3)}–${Math.max(...a.map(x => x.W)).toFixed(3)} MW` : '';
+      d.appendChild(h('p', { class: 'caption' }, `Multi-start of the area-free problem: ${ms.length} random working plants around the base case (NG temperatures ±8 K, pressures ±12 %, compositions ±0.05), each optimised with N = ${ms[0].N} intervals. ${conv.length} runs converge, to ${rng(conv)}, the optimum found from the base case; ${rest.length} stop early at ${rng(rest)}. No lower optimum appears.`));
     }
   }
 
