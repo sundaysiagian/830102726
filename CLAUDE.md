@@ -48,6 +48,7 @@ session by reading this file, then only the `context/` files the task needs.
               note. Index: `context/papers/README.md`.
 - `course/`   ITB rules: CEP050 topic proposal, Pedoman TA Capstone, Washington Accord,
               PPA slides (`course/ppa/`), digests per document (`course/notes/`).
+- `casadi/`    equation-oriented models (CasADi + IPOPT, Python). `vh2015/` = reference cycle.
 - `reference/` third-party code: Verheyleweghen 2015 MATLAB model (note in
               context/papers/verheyleweghen-2015-code.md).
 - `submissions/` submitted B100 (002) and B200 (001). Reference only: their method
@@ -75,8 +76,9 @@ session by reading this file, then only the `context/` files the task needs.
 - How the corrections were read: context/spec-2026-11-27.md. Team briefing (ID):
   context/briefing-2026-11-28-id.md. Open questions: context/open-questions.md.
 - Work branch `work`, merge to `main` only after `python3 tools/verify.py` shows 0 errors.
-- Next (Risvan, 28 Nov): run and understand Verheyleweghen's code, port it to CasADi +
-  IPOPT, then step parameters toward System 25 (continuation). Then 13-DOF MFC model,
+- Done: Verheyleweghen's code ported to CasADi + IPOPT (`casadi/vh2015/`), reproduces the
+  thesis. Next (Risvan, 28 Nov): step parameters toward System 25 (continuation), one
+  cycle at a time. Then 13-DOF MFC model,
   multi-start, SOC. Identify the outlet that balances each ratio-control make-up.
   Precomputed data/ (regions, contours) were made before the product-boundary change;
   compressor power is unaffected, regenerate when the CasADi model exists.

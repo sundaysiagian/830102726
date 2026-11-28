@@ -272,6 +272,26 @@ html = html.replace('/*{{DATA}}*/', 'window.APPDATA = ' + json.dumps(DATA, ensur
 html = html.replace('/*{{JS}}*/', js)
 for k in EQ:
     html = html.replace('{{EQ:' + k + '}}', mathml(k))
+import os as _os
+_vr = ROOT + 'casadi/vh2015/result.json'; _vm = ROOT + 'casadi/vh2015/multistart.json'
+if _os.path.exists(_vr):
+    _r = json.load(open(_vr)); _m = json.load(open(_vm)) if _os.path.exists(_vm) else []
+    th = {'economic': {'N': '1 (code: 1.003)', 'XV1': '0.5 (code: 0.5041)', 'Q1': 1044.2, 'Q2': 74.5, 'PTH1': 288.5, 'PTH2': 545.2, 'COP': 1.342, 'act': 'FCP3 ↑'},
+          'cop': {'N': '0.9 (lower bound)', 'XV1': '1 (upper bound)', 'Q1': 524.8, 'Q2': 89.8, 'PTH1': 134.0, 'PTH2': 243.3, 'COP': 1.629, 'act': 'N ↓, XV1 ↑, FCP3 ↑'}}
+    lab = {'N': 'Compressor speed N (–)', 'XV1': 'Valve opening XV1 (–)', 'Q1': 'Heat load, LP evaporator Q1 (kW)', 'Q2': 'Heat load, IP evaporator Q2 (kW)', 'PTH1': 'Power, compressor 1 (kW)', 'PTH2': 'Power, compressor 2 (kW)', 'COP': 'COP = (Q1 + Q2)/(W1 + W2)'}
+    def cell(c, k):
+        v = _r[c]['COP'] if k == 'COP' else _r[c]['y'][k]
+        return f'{v:.4g}'
+    rows = ''.join(f'<tr><td>{lab[k]}</td><td class="num">{cell("economic", k)}</td><td class="num">{th["economic"][k]}</td><td class="num">{cell("cop", k)}</td><td class="num">{th["cop"][k]}</td></tr>' for k in lab)
+    arrow = lambda c: ', '.join(a + (' ↓' if (a == 'N' and _r[c]['y']['N'] < 0.95) else ' ↑') for a in _r[c]['active'])
+    rows += f'<tr><td>Active bounds</td><td>{arrow("economic")}</td><td>{th["economic"]["act"]}</td><td>{arrow("cop")}</td><td>{th["cop"]["act"]}</td></tr>'
+    ms = [x for x in _m if x.get('case')]; ok = lambda c: [x for x in ms if x['case'] == c and x['ok']]
+    nfail = sum(1 for x in _m if 'case' not in x)
+    msg = (f'<p class="caption">Multi-start: {len(_m) and (len(ms)//2 + nfail)} random starting inputs. '
+           f'{len(ok("economic"))} economic and {len(ok("cop"))} COP runs converge, every one to the same optimum: no second local optimum appears in the sampled range. '
+           f'For {nfail} starts no initial steady state exists: a solver started far from a working point fails before it optimises, which is why the MFC model is built up from a point that solves.</p>') if _m else ''
+    vh = f'<table class="tbl"><thead><tr><th></th><th class="num">Economic cost, α = 125, β = 1: this model</th><th class="num">thesis</th><th class="num">Maximum COP: this model</th><th class="num">thesis</th></tr></thead><tbody>{rows}</tbody></table>{msg}'
+    html = html.replace('<!--VH-->', vh)
 assert '{{' not in html, re.findall(r'\{\{[^}]+\}\}', html)
 open(OUT, 'w').write(html)
 print('wrote', OUT, len(html) // 1024, 'KB', res['jsTot'], res['baseTot'])

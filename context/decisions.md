@@ -2,6 +2,11 @@
 
 Newest first. Each entry: date, decision, why, source (feedback file or paper).
 
+## 2026-11-28 (afternoon)
+- **Step 1 done: Verheyleweghen's model runs in CasADi + IPOPT and reproduces his thesis**
+  (economic optimum and COP-max optimum, values and active bounds). Multi-start: single
+  optimum in the sampled range. Shown on the Model page. Code: casadi/vh2015/.
+
 ## 2026-11-28 (Risvan's answers, feedback/2026-11-28-risvan-answers.md)
 - Product boundary and the two-SWHE / three-stream reading **confirmed**.
 - **System 27 = nitrogen removal.** Its stream into the PR line is liquefied product

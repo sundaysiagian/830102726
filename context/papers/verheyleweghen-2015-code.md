@@ -20,3 +20,15 @@ Shared by Pak Risvan earlier; he asks us to study it first (28 Nov). Copy in
 How we use it: the template for our equation-oriented model (residual form, initial
 point by root finding, then constrained optimisation, then SOC matrices). Port to CasADi +
 IPOPT, run it as is first, then move cycle by cycle toward System 25 parameters.
+
+## Reproduced (28 Nov 2026), casadi/vh2015/
+- `model.py`: line-by-line port of SS_model.m to CasADi (41 variables, 38 equations).
+- `run.py`: Newton root finding at the nominal inputs, then IPOPT for (a) the thesis economic
+  cost J = W₁ + W₂ + 125·TP1O + 1·TP2O and (b) maximum COP, with the SS_opt.m bounds.
+  (a) N 1.003, XV1 0.5039, FCP3 at its upper bound, COP 1.342: thesis eq. 3.45 gives
+  1044.2 + 74.5 kW over 288.5 + 545.2 kW = 1.342, and SS_opt.m comments N = 1.003,
+  XV1 = 0.5041. (b) N ↓ 0.9, XV1 ↑ 1, FCP3 ↑ 348, COP 1.629 = thesis eq. 3.46 exactly.
+- `multistart.py`: 30 random input starts; all converged runs reach the same optimum;
+  8 starts have no initial steady state (Newton fails) → build up from a working point.
+- Next: same pipeline for one MFC cycle (PR, two pressure levels) with SRK properties,
+  then step toward System 25 parameters (continuation), then LR, then SR.

@@ -183,7 +183,10 @@
     <div><div id="valbars" class="figure"></div></div>
     <div id="valtext"></div>
   </div>
-  <h2>Equations</h2>
+  <h2>Reference model: two-stage refrigeration cycle in CasADi + IPOPT</h2>
+  <p>Before the MFC model is written as equations for IPOPT, the method is tested on a smaller cycle that is known to solve: Verheyleweghen’s two-stage propylene refrigeration model <a class="cite" href="#sources">[18]</a>. It has 41 variables and 38 equations (6 balances with d/dt = 0, 32 algebraic relations), 3 inputs (compressor speed N, valve opening XV1, condenser air flow FCP3) and bounds on pressures, temperatures, flows and valve openings. Here it runs in CasADi <a class="cite" href="#sources">[25]</a> with IPOPT <a class="cite" href="#sources">[24]</a>: root finding for a consistent steady state, then the constrained optimisation with every equation and bound inside the solver.</p>
+  <div id="vhref"><!--VH--></div>
+
   <div class="eqgrid">
     <div class="eqcard"><h3>Thermodynamics (SRK equation of state)</h3>{{EQ:srk}}<p>Same equation of state family as Jensen &amp; Skogestad. N₂, CH₄, C₂H₆, C₃H₈; constants from CoolProp; checked against the GERG-2008 reference equation (bubble and dew points within about 1 K).</p></div>
     <div class="eqcard"><h3>Phase equilibrium</h3>{{EQ:vle}}</div>
