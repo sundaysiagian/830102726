@@ -21,7 +21,7 @@ How we use it: the template for our equation-oriented model (residual form, init
 point by root finding, then constrained optimisation, then SOC matrices). Port to CasADi +
 IPOPT, run it as is first, then move cycle by cycle toward System 25 parameters.
 
-## Reproduced (28 Nov 2026), casadi/vh2015/
+## Reproduced (28 Nov 2026), optim/vh2015/
 - `model.py`: line-by-line port of SS_model.m to CasADi (41 variables, 38 equations).
 - `run.py`: Newton root finding at the nominal inputs, then IPOPT for (a) the thesis economic
   cost J = W₁ + W₂ + 125·TP1O + 1·TP2O and (b) maximum COP, with the SS_opt.m bounds.
