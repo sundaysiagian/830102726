@@ -34,6 +34,18 @@ Newest first. Each entry: date, decision, why, source (feedback file or paper).
   is tapped on the P&ID. Optional stream T/P labels on the P&ID lines.
 - Touch devices (iPhone, Android): tap instead of hover, drag to pan, pinch to zoom.
 
+## 2026-12-02: teammate's equipment explainer merged into the Equipment pages
+- Source: teammate's standalone HTML "Mesin-mesin kilang MFC Snøhvit" (Indonesian; same thermo/model/flowsheet code).
+- Kept (new, not on the site before): cutaway drawing per unit with numbered parts (src/cutaway.js),
+  per-unit "inside" steps with live numbers, "for the optimisation" line, path on the phase diagram
+  (compressors, seawater coolers, valves), y/x bars for drums, superheat bars for suction drums.
+- Dropped as overlap: KPI strip, overview flowsheet (the P&ID does this), in/out tables and worked
+  balances (unit sheets), equations (eqx.js), composite curves (live calc widget), expander and
+  GTG tables (calc widgets), sliders (Case and model controls).
+- Translated to English, site palette and fonts, no drop shadows or grid paper; animations only
+  without prefers-reduced-motion; hotspots tap on touch, hover on desktop. Numbers follow the case
+  menu (base / optimum / lower bound).
+
 ## 2026-11-28 (evening): equation-oriented MFC model and optimisation (optim/mfc/)
 - **SRK in CasADi** (optim/mfc/srk.py, eo.py): state blocks V, L, 2P, dew, bub. Checked
   against thermo.js at 240 points (max |dH| 3e-4 J/mol, |dS| 8e-7 J/mol/K):

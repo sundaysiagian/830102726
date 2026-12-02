@@ -51,7 +51,7 @@
           const c = s('circle', { cx: f.x(p[0]), cy: f.y(p[1]), r: se.r || 4, class: 'pt ' + (se.cls || '') }, f.plot);
           if (p[2]) { const t = s('title', {}, c); t.textContent = p[2]; }
         }
-        if (se.labels) pts.forEach(p => { if (p[2]) s('text', { x: f.x(p[0]) + 7, y: f.y(p[1]) - 6, class: 'ptlab' }, f.svg).textContent = p[2]; });
+        if (se.labels) pts.forEach(p => { if (p[2]) { const left = p[3] === 'L'; s('text', { x: f.x(p[0]) + (left ? -8 : 7), y: f.y(p[1]) + (left ? 15 : -6), class: 'ptlab', 'text-anchor': left ? 'end' : 'start' }, f.svg).textContent = p[2]; } });
       } else {
         // break the line where values are missing
         const segs = []; let cur = [];

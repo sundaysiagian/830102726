@@ -345,6 +345,7 @@
     const c = CT.EQ[key];
     const body = $('#eqbody');
     body.innerHTML = `<h2>${c.title}</h2><p class="count">${c.count}</p><p class="lead">${c.what}</p>
+      <div id="cut"></div>
       <h3>How it works</h3><ul class="tight">${c.physics.map(x => `<li>${x}</li>`).join('')}</ul>
       <div class="cols2"><div><h3>Inputs</h3><ul class="tight">${c.inputs.map(x => `<li>${x}</li>`).join('')}</ul></div><div><h3>Outputs</h3><ul class="tight">${c.outputs.map(x => `<li>${x}</li>`).join('')}</ul></div></div>
       <h3>Constraints, and why they exist</h3><ol class="cons">${c.constraints.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol>
@@ -353,8 +354,173 @@
       <p><a href="#plant/${key}">Show these units on the P&amp;ID</a></p>
       <div id="eqcalc"></div>`;
     eqxRender($('#eqx'), key);
+    cutRender($('#cut'), key);
     if (c.calc) calcWidget($('#eqcalc'), c.calc);
   };
+  // ---------- cutaway drawings (src/cutaway.js): one drawing per unit, numbers from the current case ----------
+  const CUTV = (() => {
+    const CC = { ng: 'var(--s-lng)', pr: 'var(--s-pr)', lr: 'var(--s-lr)', sr: 'var(--s-sr)', feed: 'var(--s-feed)', s27: 'var(--s-s27)' };
+    const cmp = (c, a, b, W, stage, stage2, color) => window.CUT.compressor({ color, Tin: c.T(a), Tout: c.T(b), Pin: c.P(a), Pout: c.P(b), W, ratio: c.P(b) / c.P(a), eta: c.r.p.eta, stage, stage2 });
+    const dew = (z, Pbar) => Th.satT(z, Pbar * 1e5, 'dew') - K;
+    return {
+      compressor: [
+        { name: 'PR, LP + HP casing', pic: c => cmp(c, 'prLPv', 'prDis', (c.r.comp.pr1.W + c.r.comp.pr2.W) / 1e6, '2 casings', `LP ${f2(c.r.comp.pr1.W / 1e6)} + HP ${f2(c.r.comp.pr2.W / 1e6)} MW`, CC.pr),
+          steps: c => [`LP vapour (${f0(c.F('prLPv'))} mol/s, ${f1(c.T('prLPv'))} °C, ${f2(c.P('prLPv'))} bar) enters the LP casing and leaves at ${f2(c.P('prLPdis'))} bar and ${f1(c.T('prLPdis'))} °C.`,
+            `Between the casings it mixes with the colder MP vapour (${f0(c.F('prMPv'))} mol/s at ${f1(c.T('prMPv'))} °C), so the HP casing takes in ${f1(c.T('prMix'))} °C instead of ${f1(c.T('prLPdis'))} °C.`,
+            `The HP casing compresses all ${f0(c.F('prMix'))} mol/s to ${f2(c.P('prDis'))} bar; it leaves at ${f1(c.T('prDis'))} °C for the seawater condensers.`,
+            'The MP vapour is compressed only from the middle pressure: part of the load is taken at a warmer, cheaper level. That is the gain of two pressure levels.'],
+          why: 'PR power rises with seawater temperature: the condensing pressure must follow the bubble pressure at the cooler outlet, so the HP casing ratio rises.',
+          path: { cyc: 'pr', pairs: [['prLPv', 'prLPdis', 'LP in', 'LP out'], ['prMix', 'prDis', 'HP in', 'HP out']] } },
+        { name: 'LR', pic: c => cmp(c, 'lrRet', 'lrDis', c.r.comp.lr.W / 1e6, '1 casing', '', CC.lr),
+          steps: c => [`Superheated LR vapour from the liquefaction SWHE shell (${f1(c.T('lrRet'))} °C, ${f2(c.P('lrRet'))} bar) enters through the suction drum.`,
+            `One casing, pressure ratio ${f2(c.P('lrDis') / c.P('lrRet'))}: the gas heats to ${f1(c.T('lrDis'))} °C from the work of compression.`,
+            'The hot vapour goes to the seawater cooler, then to the refrigerant precooler.'],
+          why: 'The LR flow follows from the energy balance of the liquefaction SWHE, so LR power is set by the load on that exchanger, not chosen directly.',
+          path: { cyc: 'lr', pairs: [['lrRet', 'lrDis', 'in', 'out']] } },
+        { name: 'SR, two stages', pic: c => cmp(c, 'srRet', 'srDis2', (c.r.comp.sr1.W + c.r.comp.sr2.W) / 1e6, '2 stages + intercooler', `st. 1 ${f2(c.r.comp.sr1.W / 1e6)} + st. 2 ${f2(c.r.comp.sr2.W / 1e6)} MW`, CC.sr),
+          steps: c => [`Cold SR vapour from the subcooling SWHE shell (${f1(c.T('srRet'))} °C, ${f2(c.P('srRet'))} bar) is compressed in stage 1 to ${f2(c.P('srDis1'))} bar, ${f1(c.T('srDis1'))} °C.`,
+            `The seawater intercooler takes it back to ${f1(c.T('srIC'))} °C. Compression work grows with suction temperature, so this saves stage-2 power.`,
+            `Stage 2 compresses to ${f2(c.P('srDis2'))} bar (${f1(c.T('srDis2'))} °C); the aftercooler returns it to ${f1(c.T('srSW'))} °C.`,
+            `Overall ratio ${f1(c.P('srDis2') / c.P('srRet'))}: in one stage the discharge temperature would exceed the material limit.`],
+          why: c => `Heat at ${f0(c.T('ng4'))} °C has to be lifted to seawater temperature. The minimum work per unit of heat, (T<sub>H</sub> − T<sub>L</sub>)/T<sub>L</sub>, is ${f2((c.r.p.Tsw - c.T('ng4')) / (c.T('ng4') + K))} here, far more than at the precooling level.`,
+          path: { cyc: 'sr', pairs: [['srRet', 'srDis1', 'st. 1 in', 'st. 1 out'], ['srIC', 'srDis2', 'st. 2 in', 'st. 2 out']] } }],
+      swcooler: [
+        { name: 'PR condensers', pic: c => window.CUT.swcooler({ Tin: c.T('prDis'), Tout: c.T('prLiq'), condense: true, vfOut: c.vf('prLiq'), Q: (c.U('swPR').Q || 0) / 1e6, next: 'accumulator and precoolers' }),
+          steps: c => [`PR vapour at ${f1(c.T('prDis'))} °C is first cooled to its dew point, ${f1(dew(c.r.z.pr, c.P('prLiq')))} °C at ${f2(c.P('prLiq'))} bar (desuperheating).`,
+            'It then condenses over a temperature glide, from the dew point down to the bubble point. This latent heat is most of the duty.',
+            `PR leaves at ${f1(c.T('prLiq'))} °C with ${f1(c.vf('prLiq') * 100)} % vapour, ${f2((c.U('swPR').Q || 0) / 1e6)} MW to the sea.`,
+            'Condition: the PR pressure is at least its bubble pressure at the outlet temperature. Warmer seawater raises that pressure.'],
+          why: 'Seawater to power: warmer seawater → higher PR bubble pressure → higher PR discharge pressure → higher HP casing ratio → more power.',
+          path: { cyc: 'pr', pairs: [['prDis', 'prLiq', 'in', 'out']] } },
+        { name: 'LR cooler', pic: c => window.CUT.swcooler({ Tin: c.T('lrDis'), Tout: c.T('lrSW'), condense: false, vfOut: 1, Q: (c.U('swLR').Q || 0) / 1e6, next: 'refrigerant precooler' }),
+          steps: c => [`LR vapour at ${f1(c.T('lrDis'))} °C is cooled to ${f1(c.T('lrSW'))} °C without a phase change.`,
+            `Its dew point at ${f2(c.P('lrSW'))} bar is ${f1(dew(c.r.z.lr, c.P('lrSW')))} °C, below the outlet temperature, so it condenses only later, in the refrigerant precooler.`],
+          why: 'Cooling as far as seawater allows always pays, so the 11 °C outlet is an active constraint.',
+          path: { cyc: 'lr', pairs: [['lrDis', 'lrSW', 'in', 'out']] } },
+        { name: 'SR intercooler + aftercooler', pic: c => window.CUT.swcooler({ Tin: c.T('srDis1'), Tout: c.T('srIC'), condense: false, vfOut: 1, Q: ((c.U('swSRic').Q || 0) + (c.U('swSRac').Q || 0)) / 1e6, next: 'stage 2, then through the aftercooler to the refrigerant precooler' }),
+          steps: c => [`Intercooler: ${f1(c.T('srDis1'))} → ${f1(c.T('srIC'))} °C at ${f2(c.P('srIC'))} bar.`, `Aftercooler: ${f1(c.T('srDis2'))} → ${f1(c.T('srSW'))} °C at ${f2(c.P('srSW'))} bar.`,
+            'SR does not condense against seawater: the critical temperatures of N₂ (−147 °C) and CH₄ (−82.6 °C) are far below it.'],
+          why: 'The intercooler lowers stage-2 work and keeps the discharge temperature below its limit.',
+          path: { cyc: 'sr', pairs: [['srDis1', 'srIC', 'ic in', 'ic out'], ['srDis2', 'srSW', 'ac in', 'ac out']] } }],
+      pfhe: [
+        { name: 'NG precooler', pic: c => { const a = c.U('NGPC-MP'), b = c.U('NGPC-LP'); return window.CUT.platefin({ title: 'NG precooler', Q: ((a.Q || 0) + (b.Q || 0)) / 1e6, dT: Math.min(a.dTmin ?? 99, b.dTmin ?? 99), vfIn: c.vf('prJT1'), TcIn: c.T('prJT2'), TcOut: c.T('prMPv'),
+            layers: [{ name: 'NG (MP)', color: CC.ng, Tin: c.T('feed'), Tout: c.T('ng1') }, { name: `PR ${f2(c.P('prMPv'))} bar`, color: CC.pr, Tin: c.T('prJT1'), Tout: c.T('prMPv'), boil: true, vf: c.vf('prJT1') }, { name: 'NG (LP)', color: CC.ng, Tin: c.T('ng1'), Tout: c.T('ng2') }, { name: `PR ${f2(c.P('prLPv'))} bar`, color: CC.pr, Tin: c.T('prJT2'), Tout: c.T('prLPv'), boil: true, vf: c.vf('prJT2') }] }); },
+          steps: c => [`MP section: NG ${f1(c.T('feed'))} → ${f1(c.T('ng1'))} °C. PR boils from ${f1(c.T('prJT1'))} °C and leaves as vapour at ${f1(c.T('prMPv'))} °C.`,
+            `LP section: NG ${f1(c.T('ng1'))} → ${f1(c.T('ng2'))} °C. The heavy part of the gas starts to condense: ${f1(c.vf('ng2') * 100)} % vapour leaves.`,
+            'NG and PR flow against each other, so the temperature difference can be kept small along the whole core.',
+            `At every point the NG must be warmer than the PR. Narrowest approach: MP ${f2(c.U('NGPC-MP').dTmin)} K, LP ${f2(c.U('NGPC-LP').dTmin)} K.`],
+          why: 'The NG temperature after each section is a decision variable: colder means less work in the colder cycles, until the pinch closes. See the loss map on the Method page.' },
+        { name: 'Refrigerant precooler', pic: c => { const a = c.U('RPC-MP'), b = c.U('RPC-LP'); return window.CUT.platefin({ title: 'Refrigerant precooler', Q: ((a.Q || 0) + (b.Q || 0)) / 1e6, dT: Math.min(a.dTmin ?? 99, b.dTmin ?? 99), vfIn: c.vf('prJT1'), TcIn: c.T('prJT2'), TcOut: c.T('prMPv'),
+            layers: [{ name: 'LR', color: CC.lr, Tin: c.T('lrSW'), Tout: c.T('lr2') }, { name: `PR ${f2(c.P('prMPv'))} bar`, color: CC.pr, Tin: c.T('prJT1'), Tout: c.T('prMPv'), boil: true, vf: c.vf('prJT1') }, { name: 'SR', color: CC.sr, Tin: c.T('srSW'), Tout: c.T('sr2') }, { name: 'PR liquid', color: CC.pr, Tin: c.T('prLiq'), Tout: c.T('prSub2') }, { name: `PR ${f2(c.P('prLPv'))} bar`, color: CC.pr, Tin: c.T('prJT2'), Tout: c.T('prLPv'), boil: true, vf: c.vf('prJT2') }] }); },
+          steps: c => [`LR leaves the MP section at ${f1(c.T('lr1'))} °C with ${f1(c.vf('lr1') * 100)} % vapour, and the LP section at ${f1(c.T('lr2'))} °C with ${f1(c.vf('lr2') * 100)} %.`,
+            `SR condenses only partly: ${f1(c.vf('sr1') * 100)} % vapour after MP, ${f1(c.vf('sr2') * 100)} % after LP. It finishes condensing in the liquefaction SWHE.`,
+            `PR cools its own liquid: all of it to ${f1(c.T('prSub1'))} °C; ${f0(c.F('prMPliq'))} mol/s go to the MP valves, the remaining ${f0(c.F('prLPliq'))} mol/s are cooled further to ${f1(c.T('prSub2'))} °C for the LP valves.`,
+            'Every refrigerant reaches its valve already cold, so little flashes in the valve and most of the liquid boils inside an exchanger.'],
+          why: 'The PR load is gas + LR + SR. If the PR does not cool enough, LR and SR enter the SWHEs warmer and need more power.' }],
+      lchx: [{ name: 'Liquefaction SWHE', pic: c => { const h = c.hx('LCHX'); return window.CUT.swhe({ Q: h.Qhot / 1e6, dT: h.dTmin, tubes: [{ name: 'NG', color: CC.ng, Tin: c.T('ng2'), Tout: c.T('ng3') }, { name: 'LR', color: CC.lr, Tin: c.T('lr2'), Tout: c.T('lr3') }, { name: 'SR', color: CC.sr, Tin: c.T('sr2'), Tout: c.T('sr3') }], shell: { color: CC.lr, Tin: c.T('lrJT'), Tout: c.T('lrRet'), vf: c.vf('lrJT'), F: c.r.F.lr, P: c.P('lrJT') } }); },
+        steps: c => [`NG, LR and SR rise in the tubes and leave at the top at the same temperature, ${f1(c.T('ng3'))} °C.`,
+          `At the top the LR liquid expands through its JT valve to ${f2(c.P('lrJT'))} bar (${f1(c.vf('lrJT') * 100)} % flashes, ${f1(c.T('lrJT'))} °C), is spread over the shell and falls while boiling.`,
+          'LR first cools itself in its own tubes before it is used as the coolant on the shell side.',
+          `LR leaves the bottom as vapour at ${f1(c.T('lrRet'))} °C (dew point + 10 K) to the LR compressor.`],
+        why: 'The tube outlet temperature (NG after the liquefaction SWHE) splits the load between the LR and SR cycles: moving it trades LR power against SR power.' }],
+      schx: [{ name: 'Subcooling SWHE', pic: c => { const h = c.hx('SCHX'); return window.CUT.swhe({ Q: h.Qhot / 1e6, dT: h.dTmin, tubes: [{ name: 'LNG', color: CC.ng, Tin: c.T('ng3'), Tout: c.T('ng4') }, { name: 'SR', color: CC.sr, Tin: c.T('sr3'), Tout: c.T('sr4') }], shell: { color: CC.sr, Tin: c.T('srJT'), Tout: c.T('srRet'), vf: c.vf('srJT'), F: c.r.F.sr, P: c.P('srJT') } }); },
+        steps: c => [`LNG and SR rise in the tubes; the LNG leaves at ${f1(c.T('ng4'))} °C, the product specification and an active constraint.`,
+          `SR expands at the top to ${f2(c.P('srJT'))} bar and boils on the shell side with a wide glide, ${f1(c.T('srJT'))} → ${f1(c.T('srRet'))} °C.`,
+          'That wide glide lets the SR curve follow the LNG curve over a range of about 80 K.',
+          `Nitrogen in the SR (${f1(c.r.z.sr[0] * 100)} %) keeps its bubble point at low pressure cold enough; less N₂ and the pinch closes.`],
+        why: 'Subcooling keeps the LNG liquid when its pressure is let down to the tanks. Cooling further than the specification only adds SR power.' }],
+      jtvalve: [
+        { name: 'PR level valves', pic: c => window.CUT.valve({ Tin: c.T('prSub2'), Tout: c.T('prJT2'), Pin: c.P('prSub2'), Pout: c.P('prJT2'), vf: c.vf('prJT2') }),
+          steps: c => [`Cold PR liquid is forced through a restriction: pressure drops (MP to ${f2(c.P('prJT1'))} bar, LP to ${f2(c.P('prJT2'))} bar), enthalpy stays the same.`,
+            `The boiling point at the new pressure is just below the liquid temperature, so only ${f1(c.vf('prJT1') * 100)} % (MP) and ${f1(c.vf('prJT2') * 100)} % (LP) flash.`,
+            `The temperature drops by only ${f1(c.T('prMPliq') - c.T('prJT1'))} K (MP) and ${f1(c.T('prSub2') - c.T('prJT2'))} K (LP), because the liquid was subcooled before the valve. The drawing shows the LP valve.`],
+          why: 'The valve opening holds the superheat (SH on the P&ID) or the thermosiphon drum level.',
+          path: { cyc: 'pr', pairs: [['prMPliq', 'prJT1', 'MP in', 'MP out'], ['prSub2', 'prJT2', 'LP in', 'LP out']] } },
+        { name: 'LR JT valve', pic: c => window.CUT.valve({ Tin: c.T('lr3'), Tout: c.T('lrJT'), Pin: c.P('lr3'), Pout: c.P('lrJT'), vf: c.vf('lrJT') }),
+          steps: c => [`Subcooled LR at ${f1(c.T('lr3'))} °C and ${f2(c.P('lr3'))} bar enters at the top of the liquefaction SWHE.`,
+            `It drops to ${f2(c.P('lrJT'))} bar: ${f1(c.vf('lrJT') * 100)} % flashes and the temperature falls to ${f1(c.T('lrJT'))} °C.`,
+            'This cold two-phase mixture boils on the shell side while cooling the tubes.'],
+          why: 'The colder the LR before the valve, the less flashes and the more cooling each mole of LR delivers in the exchanger.',
+          path: { cyc: 'lr', pairs: [['lr3', 'lrJT', 'in', 'out']] } },
+        { name: 'SR JT valve', pic: c => window.CUT.valve({ Tin: c.T('sr4'), Tout: c.T('srJT'), Pin: c.P('sr4'), Pout: c.P('srJT'), vf: c.vf('srJT') }),
+          steps: c => { const sp = c.fs.separators.find(x => x.id === 'sepSR'); return [`Subcooled SR at ${f1(c.T('sr4'))} °C and ${f2(c.P('sr4'))} bar enters at the top of the subcooling SWHE.`,
+            `It drops to ${f2(c.P('srJT'))} bar: ${f1(c.vf('srJT') * 100)} % flashes and the temperature falls to ${f1(c.T('srJT'))} °C.`,
+            `The flash vapour is ${f1(sp.y[0] * 100)} % N₂: the lightest component boils off first.`]; },
+          why: 'A liquid expander before this valve flashes less and produces power; see the expander page.',
+          path: { cyc: 'sr', pairs: [['sr4', 'srJT', 'in', 'out']] } }],
+      drum: [
+        { name: 'PR thermosiphon drums', pic: c => { const d = c.fs.separators.find(x => x.id === 'drMP'); return window.CUT.drum({ mode: 'thermo', color: CC.pr, T: c.T('prJT1'), P: c.P('prJT1'), beta: d.beta }); },
+          steps: c => { const a = c.fs.separators.find(x => x.id === 'drMP'), b = c.fs.separators.find(x => x.id === 'drLP'); return [`Two-phase PR from the level valves enters: ${f1(a.beta * 100)} % vapour (MP), ${f1(b.beta * 100)} % (LP). The flash vapour goes straight to the compressor.`,
+            'Liquid falls by gravity into the precooler passages, boils, and the lighter mixture rises back to the drum.',
+            `The flash vapour is richer in ethane (${f1(a.y[2] * 100)} % at MP) than the liquid (${f1(a.x[2] * 100)} %).`]; },
+          why: 'The drum level sets how much of the precooler passage is wetted by liquid, and so how much load the precooler can take.', sep: ['drMP', 'drLP'] },
+        { name: 'LR and SR separators', pic: c => { const d = c.fs.separators.find(x => x.id === 'sepSR'); return window.CUT.drum({ mode: 'sep', color: CC.sr, T: c.T('srJT'), P: c.P('srJT'), beta: d.beta }); },
+          steps: c => { const a = c.fs.separators.find(x => x.id === 'sepLR'), b = c.fs.separators.find(x => x.id === 'sepSR'); return [`The mixture after each JT valve is split into vapour and liquid: LR ${f1(a.beta * 100)} % vapour, SR ${f1(b.beta * 100)} % vapour (drawn).`,
+            'Both phases enter the shell through separate distributors so the tube bundle is wetted evenly, then boil together.',
+            `SR vapour is rich in N₂ (${f1(b.y[0] * 100)} %); LR vapour is rich in CH₄ (${f1(a.y[1] * 100)} %).`]; },
+          why: 'Uneven distribution leaves some tubes uncooled, and a local pinch appears sooner than the model predicts.', sep: ['sepLR', 'sepSR'] },
+        { name: 'Suction drums', pic: c => window.CUT.drum({ mode: 'suction', color: CC.sr, T: c.T('srRet'), P: c.P('srRet'), beta: 1, SH: c.r.cold.sr.Tout - c.r.cold.sr.Tdew }),
+          steps: () => ['At the design point the flow is dry vapour 10 K above its dew point; no liquid is drained.', 'In a transient (a sudden load drop, say) the superheat can disappear. The liquid then falls out in the drum instead of reaching the impeller.', 'Drum pressure = low pressure of the cycle, held by the pressure controller (PC) through the compressor. The drawing shows the SR suction drum.'],
+          why: 'The four superheats are active constraints in the base case and at the optimum: this limit always shapes operation.', sh: true },
+        { name: 'PR accumulator', pic: c => window.CUT.drum({ mode: 'acc', color: CC.pr, T: c.T('prLiq'), P: c.P('prLiq'), beta: 0 }),
+          steps: c => [`Condensed PR from the seawater condensers: ${f0(c.F('prLiq'))} mol/s in and out at steady state (dM/dt = 0).`, 'The level moves only in transients; a dynamic model controls it, the steady-state model does not need it.', 'Make-up from System 27 (FF-3) adds to the inventory and moves the PR composition.'],
+          why: 'The amount and composition of the stored PR set the PR composition, and the composition sets every PR phase boundary.' }],
+      takeoff: [0, 1, 2].map(i => ({ name: ['FF-1, LR', 'FF-2, SR', 'FF-3, PR'][i],
+        pic: c => { const q = c.fs.ratio[i], loop = ['lr', 'sr', 'pr'][i]; return window.CUT.ratio({ r: 0.05, Floop: c.r.F[loop], loop: loop.toUpperCase(), color: CC[loop], src: i === 2 ? 'System 27' : 'NG', src_color: i === 2 ? CC.s27 : CC.feed }); },
+        steps: c => { const q = c.fs.ratio[i]; return [`Measured (wild) flow: ${q.wild}.`, `Make-up from ${q.from}, into the ${q.to}.`, 'Setpoint F<sub>make-up</sub> = r · F<sub>wild</sub>; one valve, on the make-up line. The drawing uses r = 0.05.', 'Make-up moves the loop composition toward that of its source, and every phase boundary (superheat, pinch) moves with it.']; },
+        why: 'Compositions are 9 of the 13 degrees of freedom in Jensen & Skogestad; the ratio controllers are the plant\'s handle on them.' })),
+      expander: [{ name: 'SR liquid expander', pic: c => { const a = c.st('sr4'), b = c.st('srJT'); const x = Th.expand(c.r.z.sr, a.T, a.P, b.P, 0.8); return window.CUT.expander({ on: true, Tin: c.T('sr4'), Pin: c.P('sr4'), Tout: x.out.T - K, W: c.r.F.sr * x.w / 1e6, vfOn: x.out.beta, vfOff: c.vf('srJT') }); },
+        steps: () => ['High-pressure SR liquid turns a turbine; the generator takes the energy as electricity.', 'Because work leaves the fluid, the outlet enthalpy is lower than after a valve: colder, and less flash.', 'The base case uses the JT valve alone, as Jensen & Skogestad do; the drawing shows the expander in service at η = 0.80.'],
+        why: 'With an expander the SR flash drops, the subcooling SWHE approach widens and the compressor power falls.' }],
+      gtg: [{ name: 'Power island', pic: () => { const e = S.e; return window.CUT.gtg({ fuel: e.mmbtuH, cost: e.costFuel, co2: e.co2, costCO2: e.costCO2, Wel: e.Wel }); },
+        steps: () => ['Electric power = sum of compressor powers (motor losses ignored) minus expander power.', 'Fuel = power / gas-turbine efficiency (0.40, LM6000 class).', 'Every MMBtu of gas burnt releases 53.06 kg CO₂, paid at the EU ETS price.'],
+        why: 'This is the bridge from compressor power to cost in the objective: every MW of compression is gas burnt plus CO₂ paid for.' }]
+    };
+  })();
+  let cutKey = null, cutSel = 0, cutHs = null, cutHooked = false;
+  function cutRender(el, key) {
+    if (!el) return;
+    const V = CUTV[key];
+    if (!V || !window.CUT) { el.innerHTML = ''; return; }
+    if (cutKey !== key) { cutKey = key; cutSel = 0; cutHs = null; }
+    const draw = () => {
+      const box = $('#cut'); if (!box || cutKey !== key || !S.r) return;
+      const v = V[Math.min(cutSel, V.length - 1)];
+      let c, pic;
+      try { c = (() => { const r = S.r, fs = window.FS.build(r), st = fs.stream; return { r, fs, st, T: id => st(id).T - K, P: id => st(id).P / 1e5, vf: id => st(id).vf, F: id => st(id).F, U: id => fs.units.find(u => u.id === id) || {}, hx: id => r.hx.find(x => x.id === id) }; })(); pic = v.pic(c); }
+      catch (err) { box.innerHTML = ''; console.error(err); return; }
+      const why = typeof v.why === 'function' ? v.why(c) : v.why;
+      box.innerHTML = `<h3>Inside the unit</h3>${V.length > 1 ? `<div class="cutpick" role="group" aria-label="Unit">${V.map((x, i) => `<button type="button" class="btn" aria-pressed="${i === cutSel}" data-i="${i}">${x.name}</button>`).join('')}</div>` : ''}
+        <div class="cut"><div class="cutpic"><div class="cutsvg">${pic.svg}</div>${pic.hs.map(hh => `<button type="button" class="hs${cutHs === hh.n ? ' on' : ''}" data-n="${hh.n}" style="left:${(hh.x / 440 * 100).toFixed(2)}%;top:${(hh.y / 290 * 100).toFixed(2)}%" aria-label="${hh.t}">${hh.n}</button>`).join('')}</div>
+        <div class="cuttext"><p class="cuttip" aria-live="polite">${HOVER ? 'Point at' : 'Tap'} a number on the drawing for that part. Colours follow temperature (blue cold, red hot); every number and the motion follow the selected case.</p><ol class="tight">${v.steps(c).map(x => `<li>${x}</li>`).join('')}</ol><p><b>For the optimisation.</b> ${why}</p></div></div>
+        ${v.path || v.sep || v.sh ? '<div class="figure cutchart"></div><p class="caption cutcap"></p>' : ''}`;
+      box.querySelectorAll('.cutpick .btn').forEach(b => b.addEventListener('click', () => { cutSel = +b.dataset.i; cutHs = null; draw(); }));
+      const show = n => { const hh = pic.hs.find(x => x.n === n); if (!hh) return; cutHs = n; $('.cuttip', box).innerHTML = `<b>${hh.n}. ${hh.t}.</b> ${hh.b}`; box.querySelectorAll('.hs').forEach(b => b.classList.toggle('on', +b.dataset.n === n)); };
+      box.querySelectorAll('.hs').forEach(b => { b.addEventListener('click', () => show(+b.dataset.n)); if (HOVER) b.addEventListener('mouseenter', () => show(+b.dataset.n)); });
+      if (cutHs) show(cutHs);
+      const ch = $('.cutchart', box), cap = $('.cutcap', box);
+      if (v.path) {
+        const pts = [], ann = [];
+        v.path.pairs.forEach(([a, b, la, lb]) => { const A = c.st(a), B = c.st(b); pts.push([A.T - K, A.P / 1e5, la, 'L'], [B.T - K, B.P / 1e5, lb]); ann.push({ type: 'seg', x1: A.T - K, y1: A.P / 1e5, x2: B.T - K, y2: B.P / 1e5, cls: 'path' }); });
+        envPlot(ch, c.r.z[v.path.cyc], pts, 320, true, ann);
+        cap.textContent = `Path of the ${v.path.cyc.toUpperCase()} through this unit on its phase diagram (bubble and dew lines of the ${v.path.cyc.toUpperCase()} composition in the selected case). Left of the bubble line: liquid; right of the dew line: vapour; between: two-phase.`;
+      } else if (v.sep) {
+        const nm = ['N₂', 'C₁', 'C₂', 'C₃'], seps = v.sep.map(id => c.fs.separators.find(x => x.id === id));
+        const groups = [], ys = [], xs = [];
+        seps.forEach(p => nm.forEach((n, i) => { if (p.z[i] > 1e-6) { groups.push(`${p.id === 'drMP' ? 'MP' : p.id === 'drLP' ? 'LP' : p.id === 'sepLR' ? 'LR' : 'SR'} ${n}`); ys.push(p.y[i] * 100); xs.push(p.x[i] * 100); } }));
+        C.bars(ch, { groups, series: [{ label: 'Vapour y (%)', cls: 's-sr', vals: ys }, { label: 'Liquid x (%)', cls: 's-pr', vals: xs }], ylab: 'Mole fraction (%)', ymax: 105, height: 280 });
+        cap.textContent = 'Composition of the vapour and liquid leaving each drum. Light components (K > 1) collect in the vapour.';
+      } else if (v.sh) {
+        const ks = [['pr1', 'PR MP'], ['pr2', 'PR LP'], ['lr', 'LR'], ['sr', 'SR']];
+        C.bars(ch, { groups: ks.map(k => k[1]), series: [{ label: 'Suction superheat (K)', cls: 's-accent', vals: ks.map(([k]) => c.r.cold[k].Tout - c.r.cold[k].Tdew) }], valueLabels: true, lfmt: x => x.toFixed(1), ylab: 'Superheat (K)', ymax: 20, height: 260 });
+        cap.textContent = 'Superheat at the four compressor suctions; the limit is 10 K.';
+      }
+    };
+    draw();
+    if (!cutHooked) { cutHooked = true; onChange(() => { if ($('#cut')) draw0(); }); }
+    function draw0() { const b = $('#cut'); if (b && cutKey) cutRender(b, cutKey); }
+  }
+
   const citeTok = t => t.replace(/\[assumed\]/g, '<span class="chip part">assumed</span>').replace(/\[([A-Z0-9a-z]+)\]/g, (m, k) => DATA.critSrc[k] ? `<a class="cite" href="#sources">[${DATA.critSrc[k]}]</a>` : m);
   // ---------- unit balance sheets: inputs → unit → outputs, every number from the model ----------
   const CYC = { ng: 's-lng', pr: 's-pr', lr: 's-lr', sr: 's-sr' };
@@ -527,11 +693,11 @@
   }
 
   function envelopeData(z) { return Th.envelope(z, 0.8e5, 90e5, 34); }
-  function envPlot(el, z, points, height, logY = true) {
+  function envPlot(el, z, points, height, logY = true, annotations = []) {
     const env = envelopeData(z);
     const bub = env.bub.map(([T, P]) => [T - K, P / 1e5]), dew = env.dew.map(([T, P]) => [T - K, P / 1e5]);
     const xs = bub.concat(dew).map(p => p[0]).concat(points.map(p => p[0]));
-    C.lines(el, { xlim: [Math.floor(Math.min(...xs) / 10) * 10 - 5, Math.ceil(Math.max(...xs) / 10) * 10 + 30], ylim: [0.8, 90], logY, xlab: 'Temperature (°C)', ylab: 'Pressure (bar, log)', series: [{ pts: bub, cls: 's-bub', label: 'Bubble line' }, { pts: dew, cls: 's-dew', label: 'Dew line' }, { pts: points, type: 'points', cls: 's-accent', labels: true, r: 5 }], legend: true, height });
+    C.lines(el, { xlim: [Math.floor(Math.min(...xs) / 10) * 10 - 5, Math.ceil(Math.max(...xs) / 10) * 10 + 30], ylim: [0.8, 90], logY, xlab: 'Temperature (°C)', ylab: 'Pressure (bar, log)', series: [{ pts: bub, cls: 's-bub', label: 'Bubble line' }, { pts: dew, cls: 's-dew', label: 'Dew line' }, { pts: points, type: 'points', cls: 's-accent', labels: true, r: 5 }], annotations, legend: true, height });
   }
   function envCompare(el, z0, z1, height) {
     const a = envelopeData(z0), b = envelopeData(z1);

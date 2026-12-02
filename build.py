@@ -268,7 +268,7 @@ stamp_end = css.index('*/', css.index('waive')) + 2
 css_all = css[:stamp_end] + '\n' + tokens.replace('color-scheme: dark;', 'color-scheme: light;') + '\n' + base + '\n' + css[stamp_end:]
 import re as _re
 css_all = _re.sub(r'/\*.*?\*/', '', css_all, flags=_re.S)  # no tool stamps or comments in the delivered file
-js = ''.join(open(SRC + f).read() + '\n' for f in ['thermo.js', 'model.js', 'flowsheet.js', 'charts.js', 'pid.js', 'content.js', 'eqx.js', 'methods.js', 'method.js', 'streams.js', 'app.js'])
+js = ''.join(open(SRC + f).read() + '\n' for f in ['thermo.js', 'model.js', 'flowsheet.js', 'charts.js', 'pid.js', 'content.js', 'eqx.js', 'cutaway.js', 'methods.js', 'method.js', 'streams.js', 'app.js'])
 html = html.replace('/*{{CSS}}*/', css_all).replace('{{LOGO}}', logo)
 html = html.replace('/*{{DATA}}*/', 'window.APPDATA = ' + json.dumps(DATA, ensure_ascii=False) + ';')
 html = html.replace('/*{{JS}}*/', js)
