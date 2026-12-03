@@ -166,10 +166,12 @@ sources = [
  'Rachford, H. H. &amp; Rice, J. D. (1952). Procedure for use of electronic digital computers in calculating flash vaporization hydrocarbon equilibrium. J. Petroleum Technology 4(10) (the Rachford–Rice equation for the vapour fraction).',
  'Schmidt, W. P., Vujcich, D. &amp; Butler, C. R. (2023). LNG: built to perform. Air Products, reprinted from LNG Industry: coil-wound vs brazed aluminium heat exchangers in LNG liquefaction. <a href="https://www.airproducts.co.uk/-/media/files/en/lng/lng-built-to-perform-jan2023.pdf">PDF</a>',
  'Chart Industries. Brazed aluminium heat exchangers in LNG processes (BAHX: plate-fin cores, surface area per volume 6–10× a coil-wound exchanger). <a href="https://files.chartindustries.com/BAHX-LNG-process.pdf">PDF</a>',
- 'Smith, J. M., Van Ness, H. C. &amp; Abbott, M. M. (2005). Introduction to Chemical Engineering Thermodynamics, 7th ed. McGraw-Hill: steady-flow energy balance, throttling (isenthalpic), isentropic compressor and turbine efficiency.'
+ 'Smith, J. M., Van Ness, H. C. &amp; Abbott, M. M. (2005). Introduction to Chemical Engineering Thermodynamics, 7th ed. McGraw-Hill: steady-flow energy balance, throttling (isenthalpic), isentropic compressor and turbine efficiency.',
+ 'Peng, D.-Y. &amp; Robinson, D. B. (1976). A new two-constant equation of state. Ind. Eng. Chem. Fundam. 15(1), 59–64.',
+ 'Kunz, O. &amp; Wagner, W. (2012). The GERG-2008 wide-range equation of state for natural gases and other mixtures. J. Chem. Eng. Data 57(11), 3032–3091.'
 ]
 critSrc = {'S2000': 16, 'S2004': 17, 'APC2': 22, 'C1': 23, 'IPOPT': 24, 'CASADI': 25, 'SLSQP': 26, 'DARBY': 27, 'HALV': 28, 'ALSTAD': 29, 'JS2009': 30, 'EQSHIP': 31, 'JAC2011': 32, 'JACLNG': 33, 'S2004b': 34, 'DIRZA': 35, 'JS2007': 36}
-_keys = ['JS2006','OGJ2007','LINDE','EQSF','GE2004','GELM6000','MECH','ETB','EPA','PLATTS','FX','KPMG','COOLPROP','NIST','SOAVE','S2000','S2004','VERH2015','STATOIL25','HLNG2010','PEDOMAN','APC','C1','IPOPT','CASADI','SLSQP','DARBY','HALV','ALSTAD','JS2009','EQSHIP','JAC2011','JACLNG','S2004b','DIRZA','JS2007','SEBORG','RR','AIRPROD','CHART','SVNA']
+_keys = ['JS2006','OGJ2007','LINDE','EQSF','GE2004','GELM6000','MECH','ETB','EPA','PLATTS','FX','KPMG','COOLPROP','NIST','SOAVE','S2000','S2004','VERH2015','STATOIL25','HLNG2010','PEDOMAN','APC','C1','IPOPT','CASADI','SLSQP','DARBY','HALV','ALSTAD','JS2009','EQSHIP','JAC2011','JACLNG','S2004b','DIRZA','JS2007','SEBORG','RR','AIRPROD','CHART','SVNA','PR1976','GERG2008']
 assert len(_keys) == len(sources), (len(_keys), len(sources))
 critSrc.update({k: n + 1 for n, k in enumerate(_keys)})
 layers = [
@@ -294,6 +296,33 @@ if _os.path.exists(_vr):
            f'For {nfail} starts no initial steady state exists: a solver started far from a working point fails before it optimises, which is why the MFC model is built up from a point that solves.</p>') if _m else ''
     vh = f'<table class="tbl"><thead><tr><th></th><th class="num">Economic cost, α = 125, β = 1: this model</th><th class="num">thesis</th><th class="num">Maximum COP: this model</th><th class="num">thesis</th></tr></thead><tbody>{rows}</tbody></table>{msg}'
     html = html.replace('<!--VH-->', vh)
+_ec = ROOT + 'data/eos_compare.json'
+if __import__('os').path.exists(_ec):
+    E = json.load(open(_ec)); ci = lambda k: f'<a class="cite" href="#sources">[{_keys.index(k) + 1}]</a>'
+    mx = lambda q, e: max(abs(x[e][q]) for x in E['pure'])
+    rng = lambda q, e: f"{min(x[e][q] for x in E['pure']):+.1f} to {max(x[e][q] for x in E['pure']):+.1f} %"
+    pc = lambda a, b: 100 * (a - b) / b
+    R = []
+    R.append(('Vapour pressure, pure N₂, C₁, C₂, C₃, T<sub>r</sub> 0.6–0.9', 'reference EoS', f"within {mx('Psat', 'SRK'):.1f} %", f"within {mx('Psat', 'PR'):.1f} %"))
+    R.append(('Saturated liquid density, same points', 'reference EoS', rng('rhoL', 'SRK'), rng('rhoL', 'PR')))
+    R.append(('Heat of vaporisation, same points', 'reference EoS', f"within {mx('dHvap', 'SRK'):.1f} %", f"within {mx('dHvap', 'PR'):.1f} %"))
+    for x in E['sat']:
+        R.append((x['label'], f"{x['ref'] - 273.15:.1f} °C", f"{x['SRK'] - x['ref']:+.2f} K", f"{x['PR'] - x['ref']:+.2f} K"))
+    for x in E['dh']:
+        if x['label'].startswith('NG'): R.append(('Δh ' + x['label'], f"{x['ref'] / 1000:.2f} kJ/mol", f"{pc(x['SRK'], x['ref']):+.1f} %", f"{pc(x['PR'], x['ref']):+.1f} %"))
+    for x in E['rho']:
+        R.append((x['label'], f"{x['ref']:.0f} kg/m³", f"{pc(x['SRK'], x['ref']):+.1f} %", f"{pc(x['PR'], x['ref']):+.1f} %"))
+    ps, pp = E['plant']['SRK'], E['plant']['PR']
+    R.append(('<b>Base case: total shaft power</b>', 'Jensen &amp; Skogestad 10.896 MW (SRK)', f"{ps['W']:.3f} MW", f"{pp['W']:.3f} MW ({pc(pp['W'], ps['W']):+.1f} %)"))
+    R.append(('Base case: minimum approach PCHX1 / PCHX2 / LCHX / SCHX', '', ' / '.join(f"{v:.2f}" for v in ps['dTmin'].values()) + ' K', ' / '.join(f"{v:.2f}" for v in pp['dTmin'].values()) + ' K'))
+    rows = ''.join(f'<tr><td>{a}</td><td class="num">{b}</td><td class="num">{c}</td><td class="num">{d}</td></tr>' for a, b, c, d in R)
+    eos = (f'<h2>SRK or Peng-Robinson</h2><p>Both are two-parameter cubic equations of state, P = RT/(v − b) − a(T)/[(v + δ₁b)(v + δ₂b)]: SRK has δ = (1, 0), Peng-Robinson δ = (1 + √2, 1 − √2), each with its own Ω<sub>a</sub>, Ω<sub>b</sub> and α(T) {ci("SOAVE")}{ci("PR1976")}. '
+           f'The thermodynamics code (thermo.js) runs with either. The table compares both with the reference equations in CoolProp: the pure-fluid reference equations, and the GERG-2008 model for the mixtures {ci("COOLPROP")}{ci("GERG2008")}. Both use the same critical constants, ideal-gas heat capacities and k<sub>ij</sub> <span class="cite">[assumed for PR]</span>.</p>'
+           f'<table class="tbl"><thead><tr><th></th><th class="num">Reference</th><th class="num">SRK</th><th class="num">Peng-Robinson</th></tr></thead><tbody>{rows}</tbody></table>'
+           f'<p>Neither is better everywhere. The dew and bubble points that set the superheat and the pinch agree with the reference within about 1 K for both (2.3 K for Peng-Robinson at the SR bubble point). Peng-Robinson follows the pure vapour pressures more closely ({mx("Psat", "PR"):.1f} % against {mx("Psat", "SRK"):.1f} %) and the dense NG at −75 °C far better, but over-predicts the density of the methane-rich LNG by about 12 %, where SRK is within 1 %. '
+           f'For the NG duty, which sets the compressor power, both are within about 1.5 % in total and 2–8 % section by section: Peng-Robinson is closer in subcooling, SRK in precooling and liquefaction. On the plant, Peng-Robinson gives {pc(pp["W"], ps["W"]):+.1f} % shaft power at the base case. '
+           f'The base case and the optimisation use SRK, the equation of state of the Jensen &amp; Skogestad model they are validated against {ci("JS2006")}; the Peng-Robinson column is the size of the change if the plant\'s own fluid package is used instead.</p>')
+    html = html.replace('<!--EOS-->', eos)
 assert '{{' not in html, re.findall(r'\{\{[^}]+\}\}', html)
 open(OUT, 'w').write(html)
 print('wrote', OUT, len(html) // 1024, 'KB', res['jsTot'], res['baseTot'])

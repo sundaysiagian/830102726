@@ -34,6 +34,17 @@ Newest first. Each entry: date, decision, why, source (feedback file or paper).
   is tapped on the P&ID. Optional stream T/P labels on the P&ID lines.
 - Touch devices (iPhone, Android): tap instead of hover, drag to pan, pinch to zoom.
 
+## 2026-12-03: SRK vs Peng-Robinson (Risvan asked why SRK)
+- thermo.js has Thermo.setEOS('SRK' | 'PR'); default SRK, site results unchanged.
+- tools/eos_compare.py (CoolProp reference EoS; GERG-2008 for mixtures) -> data/eos_compare.json,
+  shown on the Model page, "SRK or Peng-Robinson".
+- Findings: dew/bubble points within ~1 K both (PR 2.3 K at SR bubble, 2.2 bar); Psat PR 1.4 %,
+  SRK 2.3 %; LNG density at -155 C SRK -0.6 %, PR +12 %; NG at -75 C SRK -9.6 %, PR +0.6 %;
+  NG duty feed->LNG SRK +1.35 %, PR -0.88 %; base-case power PR 10.535 vs SRK 10.860 MW (-3.0 %).
+- Same Tc, Pc, omega, Cp0 and kij for both (kij are SRK values, assumed for PR).
+- Reason we use SRK: Jensen & Skogestad's model is SRK and our validation is against it. Not
+  because SRK is more accurate. Open: which package the plant (Equinor) uses.
+
 ## 2026-12-02: teammate's equipment explainer merged into the Equipment pages
 - Source: teammate's standalone HTML "Mesin-mesin kilang MFC Snøhvit" (Indonesian; same thermo/model/flowsheet code).
 - Kept (new, not on the site before): cutaway drawing per unit with numbered parts (src/cutaway.js),

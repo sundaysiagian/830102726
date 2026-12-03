@@ -26,9 +26,22 @@
   ];
   const T0 = 298.15, P0 = 1e5;
   const n = 4;
-  const m = w.map(x => 0.480 + 1.574 * x - 0.176 * x * x);
-  const ac = Tc.map((t, i) => 0.42748 * R * R * t * t / Pc[i]);
-  const bi = Tc.map((t, i) => 0.08664 * R * t / Pc[i]);
+  // Two-parameter cubic P = RT/(v - b) - a/((v + d1 b)(v + d2 b)). SRK (default, as Jensen & Skogestad) or
+  // Peng-Robinson, selected with Thermo.setEOS('SRK' | 'PR'). Same critical constants and kij for both.
+  const EOS = {
+    SRK: { Oa: 0.42748, Ob: 0.08664, d1: 1, d2: 0, m: x => 0.480 + 1.574 * x - 0.176 * x * x },
+    PR: { Oa: 0.45724, Ob: 0.07780, d1: 1 + Math.SQRT2, d2: 1 - Math.SQRT2, m: x => 0.37464 + 1.54226 * x - 0.26992 * x * x }
+  };
+  let E = EOS.SRK, eosName = 'SRK';
+  let m, ac, bi;
+  function setEOS(name) {
+    E = EOS[name]; eosName = name;
+    m = w.map(E.m);
+    ac = Tc.map((t, i) => E.Oa * R * R * t * t / Pc[i]);
+    bi = Tc.map((t, i) => E.Ob * R * t / Pc[i]);
+  }
+  setEOS('SRK');
+  const lnterm = (Z, B) => Math.log((Z + E.d1 * B) / (Z + E.d2 * B)) / (E.d1 - E.d2); // SRK: ln(1 + B/Z)
 
   function norm(z) { const s = z.reduce((a, b) => a + b, 0); return z.map(x => x / s); }
 
@@ -61,8 +74,9 @@
   }
 
   function cubicRoots(A, B) {
-    // Z^3 - Z^2 + (A - B - B^2) Z - A B = 0
-    const c2 = -1, c1 = A - B - B * B, c0 = -A * B;
+    // Z^3 + c2 Z^2 + c1 Z + c0 = 0 for the selected cubic (SRK: Z^3 - Z^2 + (A - B - B^2) Z - A B)
+    const s = E.d1 + E.d2, p2 = E.d1 * E.d2;
+    const c2 = (s - 1) * B - 1, c1 = A + p2 * B * B - s * B * (B + 1), c0 = -(A * B + p2 * B * B * (B + 1));
     const p = c1 - c2 * c2 / 3, q = 2 * c2 * c2 * c2 / 27 - c2 * c1 / 3 + c0;
     const disc = q * q / 4 + p * p * p / 27;
     let roots = [];
@@ -87,15 +101,15 @@
     else if (phase === 'L') Z = roots[0];
     else if (phase === 'V') Z = roots[roots.length - 1];
     else {
-      const g = z => z - 1 - Math.log(z - B) - A / B * Math.log(1 + B / z);
+      const g = z => z - 1 - Math.log(z - B) - A / B * lnterm(z, B);
       Z = g(roots[0]) < g(roots[roots.length - 1]) ? roots[0] : roots[roots.length - 1];
     }
     const lnphi = [];
     for (let i = 0; i < n; i++) {
-      lnphi.push(bi[i] / mm.bm * (Z - 1) - Math.log(Z - B) - A / B * (2 * mm.sa[i] / mm.am - bi[i] / mm.bm) * Math.log(1 + B / Z));
+      lnphi.push(bi[i] / mm.bm * (Z - 1) - Math.log(Z - B) - A / B * (2 * mm.sa[i] / mm.am - bi[i] / mm.bm) * lnterm(Z, B));
     }
-    const Hdep = R * T * (Z - 1) + (T * mm.dam - mm.am) / mm.bm * Math.log(1 + B / Z);
-    const Sdep = R * Math.log(Z - B) + mm.dam / mm.bm * Math.log(1 + B / Z);
+    const Hdep = R * T * (Z - 1) + (T * mm.dam - mm.am) / mm.bm * lnterm(Z, B);
+    const Sdep = R * Math.log(Z - B) + mm.dam / mm.bm * lnterm(Z, B);
     return { Z, lnphi, Hdep, Sdep, v: Z * R * T / P };
   }
 
@@ -292,6 +306,6 @@
   function molarMass(z) { return norm(z).reduce((s, zi, i) => s + zi * MW[i], 0); }
   function hhvMolar(z) { return norm(z).reduce((s, zi, i) => s + zi * HHV[i], 0); }
 
-  root.Thermo = { R, COMP, NAME, Tc, Pc, w, MW, KIJ, norm, props, flashTP, stateTP, satT, envelope, flashPH, flashPS, compress, expand, valve, molarMass, hhvMolar, stable };
+  root.Thermo = { setEOS, eos: () => eosName, R, COMP, NAME, Tc, Pc, w, MW, KIJ, norm, props, flashTP, stateTP, satT, envelope, flashPH, flashPS, compress, expand, valve, molarMass, hhvMolar, stable };
   if (typeof module !== 'undefined') module.exports = root.Thermo;
 })(typeof window !== 'undefined' ? window : globalThis);
