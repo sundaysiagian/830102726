@@ -23,30 +23,30 @@ EQ = {
        r"s = \sum_i z_i\int_{T_0}^{T}\frac{c_{p,i}^{ig}}{T}\,dT - R\ln\frac{P}{P_0} - R\sum_i z_i\ln z_i + R\ln(Z-B) + \frac{a'}{b}\,\ln\left(1+\frac{B}{Z}\right)",
        r"B = \frac{bP}{RT},\quad a' = \frac{da}{dT},\quad T_0 = 298.15\ \mathrm{K}"],
  'hx': [r"\sum_{s\in\mathrm{hot}} F_s\,(h_{s,\mathrm{in}}-h_{s,\mathrm{out}}) = \sum_{s\in\mathrm{cold}} F_s\,(h_{s,\mathrm{out}}-h_{s,\mathrm{in}})",
-        r"P_{s,\mathrm{out}} = P_{s,\mathrm{in}} - \Delta P_s\quad(0.5\ \mathrm{bar\ hot},\ 0.2\ \mathrm{bar\ cold})",
+        r"P_{s,\mathrm{out}} = P_{s,\mathrm{in}} - \Delta P_s\quad(0.5\ \mathrm{bar\ panas},\ 0.2\ \mathrm{bar\ dingin})",
         r"T_{\mathrm{hot}}(Q_n) - T_{\mathrm{cold}}(Q_n) \ge \Delta T_{\min},\qquad n = 1,\dots,N",
-        r"Q_n = UA_n\,\Delta T_{\mathrm{lm},n}\quad(\mathrm{design\ model,\ next\ step})"],
+        r"Q_n = UA_n\,\Delta T_{\mathrm{lm},n}\quad(\mathrm{model\ desain})"],
  'comp': [r"s(T_{2s},P_2,z) = s(T_1,P_1,z)",
           r"h_2 = h_1 + \frac{h_{2s}-h_1}{\eta_c},\qquad W_c = F\,(h_2-h_1)",
           r"T_1 - T_{\mathrm{dew}}(P_1,z) \ge \Delta T_{\mathrm{sup}} = 10\ \mathrm{K}",
           r"W_c \le W_{c,\max},\qquad F \ge F_{\mathrm{surge}}(P_2/P_1)"],
- 'valve': [r"h_{\mathrm{out}} = h_{\mathrm{in}}\qquad(\mathrm{JT\ valve})",
+ 'valve': [r"h_{\mathrm{out}} = h_{\mathrm{in}}\qquad(\mathrm{katup\ JT})",
            r"h_{\mathrm{out}} = h_{\mathrm{in}} - \eta_x\,(h_{\mathrm{in}}-h_{\mathrm{out},s}),\qquad W_x = F\,(h_{\mathrm{in}}-h_{\mathrm{out}})\qquad(\mathrm{expander})"],
  'sw': [r"Q_{\mathrm{sw}} = F\,(h_{\mathrm{in}}-h_{\mathrm{out}}),\qquad T_{\mathrm{out}} = T_{\mathrm{sw}} + \Delta T_{\mathrm{app}}",
-        r"P_{\mathrm{PR}} \ge P_{\mathrm{bub}}(T_{\mathrm{out}},z_{\mathrm{PR}})\qquad(\mathrm{PR\ fully\ condensed})"],
+        r"P_{\mathrm{PR}} \ge P_{\mathrm{bub}}(T_{\mathrm{out}},z_{\mathrm{PR}})\qquad(\mathrm{PR\ mengembun\ penuh})"],
  'mix': [r"F_{\mathrm{PR}} = F_{\mathrm{PR,MP}} + F_{\mathrm{PR,LP}}",
          r"F\,z = L\,x + V\,y\qquad(\mathrm{drum})",
-         r"z_{\mathrm{new}} = (1-r)\,z_{\mathrm{ref}} + r\,z_{\mathrm{gas}}\qquad(\mathrm{ratio\ take\text{-}off})",
+         r"z_{\mathrm{new}} = (1-r)\,z_{\mathrm{ref}} + r\,z_{\mathrm{gas}}\qquad(\mathrm{rasio\ take\text{-}off})",
          r"\left|z_{k,j} - z_{k,j}^{\mathrm{nom}}\right| \le 0.1"],
  'gt': [r"W_{\mathrm{el}} = \frac{\sum_c W_c}{\eta_{\mathrm{drive}}} - \eta_{\mathrm{gen}}\sum_x W_x - P_{\mathrm{grid}}",
         r"\dot{Q}_{\mathrm{fuel,LHV}} = W_{\mathrm{el}}/\eta_{GT},\qquad \dot{Q}_{\mathrm{fuel,HHV}} = 1.109\,\dot{Q}_{\mathrm{fuel,LHV}}",
         r"\dot{E}_{\mathrm{LNG}} = F_{\mathrm{LNG}}\sum_i x_i\,\mathrm{HHV}_i"],
  'opt': [r"\min_{u}\ J(x,u,d)",
-         r"\mathrm{s.t.}\quad h(x,u,d) = 0\qquad(\mathrm{all\ model\ equations})",
+         r"\mathrm{s.t.}\quad h(x,u,d) = 0\qquad(\mathrm{semua\ persamaan\ model})",
          r"g(x,u,d) \le 0\qquad(\Delta T_{\min},\ \Delta T_{\mathrm{sup}},\ T_{\mathrm{LNG}} \le -155\,^{\circ}\mathrm{C},\ W \le W_{\max},\ P \le P_{\max})",
          r"u_{\min} \le u \le u_{\max},\qquad \left|z - z^{\mathrm{nom}}\right| \le 0.1"],
  'loss': [r"L(u,d) = J(u,d) - J^{*}(d),\qquad J^{*}(d) = \min_{u} J(u,d)",
-          r"L \ge 0,\quad L = 0\ \mathrm{only\ at\ the\ optimum}"]
+          r"L \ge 0,\quad L = 0\ \mathrm{hanya\ di\ optimum}"]
 }
 def mathml(key):
     out = []
@@ -84,46 +84,45 @@ val = {'js': JS_W + [sum(JS_W) / 4], 'ours': [round(v, 4) for v in res['js']] + 
 jsF = {'pr1': 685, 'pr2': 464, 'lr': 390, 'sr': 627}
 f = res['jsF']
 validationText = f"""
-<p>Same inputs as the published point (compositions, pressures, NG temperatures, 90 % efficiency, 10 K superheat, 11 °C coolers, pressure drops). Refrigerant flows come out of our exchanger energy balances, not from the paper.</p>
+<p>Masukannya sama dengan titik yang dipublikasikan (komposisi, tekanan, suhu NG, efisiensi 90 %, superheat 10 K, cooler 11 °C, penurunan tekanan). Laju refrigeran dihasilkan oleh neraca energi heat exchanger kita, bukan diambil dari makalah.</p>
 <div class="readings">
-<div class="reading lead"><span class="rl">Total shaft power, ours vs published</span><span class="rv measured">{res['jsTot']:.3f} vs 10.896</span><span class="ru">MW</span></div>
-<div class="reading"><span class="rl">PR flow MP / LP</span><span class="rv measured">{f['pr1']:.0f} / {f['pr2']:.0f} vs 685 / 464</span><span class="ru">mol/s</span></div>
-<div class="reading"><span class="rl">LR flow</span><span class="rv measured">{f['lr']:.0f} vs 390</span><span class="ru">mol/s</span></div>
-<div class="reading"><span class="rl">SR flow</span><span class="rv measured">{f['sr']:.0f} vs 627</span><span class="ru">mol/s</span></div>
+<div class="reading lead"><span class="rl">Daya poros total, model kita vs publikasi</span><span class="rv measured">{res['jsTot']:.3f} vs 10.896</span><span class="ru">MW</span></div>
+<div class="reading"><span class="rl">Laju PR MP / LP</span><span class="rv measured">{f['pr1']:.0f} / {f['pr2']:.0f} vs 685 / 464</span><span class="ru">mol/s</span></div>
+<div class="reading"><span class="rl">Laju LR</span><span class="rv measured">{f['lr']:.0f} vs 390</span><span class="ru">mol/s</span></div>
+<div class="reading"><span class="rl">Laju SR</span><span class="rv measured">{f['sr']:.0f} vs 627</span><span class="ru">mol/s</span></div>
 </div>
-<p>Total power is {100*(res['jsTot']/10.896-1):+.1f} % off and every flow within about 3 %. The published table lists the precooling flows in the opposite order; the energy balance only closes with 685 mol/s at the MP level.</p>
-<p><b>Finding.</b> With these inputs the liquefaction refrigerant leaves its exchanger at its dew point + 10 K = −49.2 °C, while the hot streams enter at −51.5 °C. That is a temperature cross of {res['jsdT'][2]:.1f} K in LCHX (and {res['jsdT'][3]:.2f} K in SCHX). Our SRK and the GERG-2008 reference agree on the dew point (−59.2 °C at 2 bar), so the cross comes from the published data, not from our equation of state.</p>
-<p><b>Our base case.</b> A penalty search from the published point moved the LR and SR compositions (all within ±0.1) and the LCHX outlet to −74.9 °C. Every exchanger is then feasible (min ΔT {min(res['bdT']):.2f} K) at {res['baseTot']:.3f} MW, essentially the published 10.896 MW.</p>
+<p>Daya total berbeda {100*(res['jsTot']/10.896-1):+.1f} % dan setiap laju berada dalam sekitar 3 %. Tabel di makalah mencantumkan laju precooling dengan urutan terbalik. Neraca energi hanya tertutup dengan 685 mol/s di level MP.</p>
+<p><b>Temuan.</b> Dengan masukan ini, refrigeran liquefaction keluar dari heat exchanger-nya pada titik embun + 10 K = −49.2 °C, sementara aliran panas masuk pada −51.5 °C. Itu temperature cross sebesar {res['jsdT'][2]:.1f} K di LCHX (dan {res['jsdT'][3]:.2f} K di SCHX). SRK kita dan acuan GERG-2008 sepakat soal titik embunnya (−59.2 °C pada 2 bar), jadi cross itu berasal dari data publikasi, bukan dari persamaan keadaan kita.</p>
+<p><b>Kasus dasar kita.</b> Pencarian penalti dari titik publikasi menggeser komposisi LR dan SR (semuanya dalam ±0.1) dan keluaran LCHX ke −74.9 °C. Setiap heat exchanger lalu layak (ΔT minimum {min(res['bdT']):.2f} K) pada {res['baseTot']:.3f} MW, praktis sama dengan 10.896 MW yang dipublikasikan.</p>
 """
 
 vars_html = """
 <div class="vars">
-<section><h3>Manipulated variables u (26 in Jensen &amp; Skogestad)</h3><ul>
-<li>5 compressor speeds or powers (PR LP, PR HP, LR, SR1, SR2)</li><li>4 JT valve openings (PR MP, PR LP, LR, SR)</li><li>4 seawater flows</li><li>1 NG feed flow</li><li>9 refrigerant compositions (3 + 3 + 3 independent)</li><li>3 active charges (refrigerant inventory)</li>
-<li>Real plant adds: 2 expander speeds and bypass openings, 3 take-off ratios</li></ul></section>
-<section><h3>Disturbances d</h3><ul><li>Seawater temperature</li><li>NG feed rate, temperature and composition</li><li>Available power (gas-turbine capacity, ambient)</li><li>Gas price and CO₂ price</li></ul></section>
-<section><h3>States and algebraic variables x</h3><ul><li>T, P, h, s, vapour fraction β, x, y of every stream</li><li>Refrigerant flows F</li><li>Cell temperatures and duties Qₙ in each exchanger</li><li>Drum levels (dynamic model only)</li></ul></section>
-<section><h3>Measured / controlled candidates y</h3><ul><li>T_LNG and NG temperatures between exchangers</li><li>Superheat at the 5 suctions</li><li>Suction and discharge pressures</li><li>Compressor powers and speeds</li><li>Drum levels, flow ratios</li></ul></section>
-<section><h3>Parameters p</h3><ul><li>T_c, P_c, ω, k_ij, ideal-gas c_p coefficients</li><li>η_c = 0.9, η_x, pressure drops</li><li>UA or ΔT_min per exchanger</li><li>Prices, η_GT, HHV/LHV, emission factor</li></ul></section>
-<section><h3>Active constraints at the published optimum (12)</h3><ul><li>Superheat = 10 K at 4 suctions</li><li>T_LNG = −155 °C</li><li>P_low = 2 bar in 3 cycles</li><li>Maximum cooling (11 °C) at 4 coolers</li></ul><p>26 − 12 − 1 (feed treated as a disturbance) leaves 13 unconstrained degrees of freedom, 9 of them compositions.</p></section>
+<section><h3>Variabel manipulasi u (26 di Jensen &amp; Skogestad)</h3><ul>
+<li>5 kecepatan atau daya kompresor (PR LP, PR HP, LR, SR1, SR2)</li><li>4 bukaan katup JT (PR MP, PR LP, LR, SR)</li><li>4 laju air laut</li><li>1 laju umpan NG</li><li>9 komposisi refrigeran (3 + 3 + 3 independen)</li><li>3 active charge (inventori refrigeran)</li>
+<li>Tambahan di kilang nyata: kecepatan dan bukaan bypass 2 expander, 3 rasio take-off</li></ul></section>
+<section><h3>Disturbance d</h3><ul><li>Suhu air laut</li><li>Laju, suhu, dan komposisi umpan NG</li><li>Daya yang tersedia (kapasitas turbin gas, kondisi lingkungan)</li><li>Harga gas dan harga CO₂</li></ul></section>
+<section><h3>State dan variabel aljabar x</h3><ul><li>T, P, h, s, fraksi uap β, x, y setiap aliran</li><li>Laju refrigeran F</li><li>Suhu sel dan beban Qₙ di setiap heat exchanger</li><li>Level drum (hanya model dinamik)</li></ul></section>
+<section><h3>Kandidat yang diukur / dikendalikan y</h3><ul><li>T_LNG dan suhu NG di antara heat exchanger</li><li>Superheat di 5 suction</li><li>Tekanan suction dan discharge</li><li>Daya dan kecepatan kompresor</li><li>Level drum, rasio laju</li></ul></section>
+<section><h3>Parameter p</h3><ul><li>T_c, P_c, ω, k_ij, koefisien c_p gas ideal</li><li>η_c = 0.9, η_x, penurunan tekanan</li><li>UA atau ΔT_min per heat exchanger</li><li>Harga, η_GT, HHV/LHV, faktor emisi</li></ul></section>
+<section><h3>Active constraint di optimum publikasi (12)</h3><ul><li>Superheat = 10 K di 4 suction</li><li>T_LNG = −155 °C</li><li>P_low = 2 bar di 3 siklus</li><li>Pendinginan maksimum (11 °C) di 4 cooler</li></ul><p>26 − 12 − 1 (umpan dianggap disturbance) menyisakan 13 derajat kebebasan tak terkendala, 9 di antaranya komposisi.</p></section>
 </div>
 """
 
 diffs = [
- ['Refrigerant make-up', 'Three ratio controllers (FF), one valve each: NG into LR at the liquefaction SWHE, NG into SR at the subcooling SWHE, N₂-free product from System 27 (nitrogen removal) into PR', 'Compositions fixed', 'Make-up fraction r per loop; System 27 (nitrogen removal) supplies N₂-free product to the PR loop'],
- ['Precooling', 'Two plate-fin cores (NG; LR + SR), each with MP and LP thermosiphon drums', 'NG1A and NG1B, one per pressure level', 'Both cores; PR split by duty; pinch checked per core'],
- ['Heavy-hydrocarbon (scrub) column', 'Distillation between the precooling passes', 'Not included', 'Upstream of the boundary: feed taken as already scrubbed'],
- ['Liquid expanders', 'On the subcooled SR and on the LNG, generator driven, JT bypass', 'Valves only', 'SR expander as an option; LNG expander downstream of the boundary'],
- ['Nitrogen removal and end flash', 'NRU column at about 1.3 bar; N₂-rich flash gas to fuel', 'Ends at −155 °C, 55 bar', 'Ends at the subcooling SWHE outlet, −155 °C'],
- ['Power supply', 'Electric motors; five LM6000 gas turbines burn the plant’s own gas', 'Shaft work only', 'Fuel and CO₂ cost in J; grid power 0']
+ ['Make-up refrigeran', 'Tiga ratio controller (FF), masing-masing satu katup: NG ke LR di liquefaction SWHE, NG ke SR di subcooling SWHE, produk bebas N₂ dari System 27 (nitrogen removal) ke PR', 'Komposisi tetap', 'Fraksi make-up r per loop. System 27 (nitrogen removal) memasok produk bebas N₂ ke loop PR'],
+ ['Precooling', 'Dua core plate-fin (NG, LR + SR), masing-masing dengan thermosiphon drum MP dan LP', 'NG1A dan NG1B, satu per level tekanan', 'Kedua core. PR dibagi menurut beban. Pinch dicek per core'],
+ ['Scrub column (hidrokarbon berat)', 'Distilasi di antara tahap precooling', 'Tidak dimasukkan', 'Di hulu batas model: umpan dianggap sudah di-scrub'],
+ ['Liquid expander', 'Pada SR subcooled dan pada LNG, menggerakkan generator, dengan bypass JT', 'Hanya katup', 'Expander SR sebagai opsi. Expander LNG di hilir batas model'],
+ ['Nitrogen removal dan end flash', 'Kolom NRU pada sekitar 1.3 bar. Gas flash kaya N₂ ke bahan bakar', 'Berakhir di −155 °C, 55 bar', 'Berakhir di keluaran subcooling SWHE, −155 °C'],
+ ['Pasokan daya', 'Motor listrik. Lima turbin gas LM6000 membakar gas kilang sendiri', 'Hanya kerja poros', 'Biaya bahan bakar dan CO₂ di J. Listrik daratan 0']
 ]
 
 sliceText = {
- 'A': 'Colder NG between the cycles moves duty into the cheaper warm cycles, so cost falls toward the lower left until the exchangers pinch. The optimum sits on that boundary: ΔT_min is an active constraint. All six searches end at the same point, so this slice has one optimum.',
- 'B': 'Composition matters: the published LR composition (black square) is infeasible in our model, and the feasible band is narrow. The best point needs less propane than published. All six searches agree, again on the pinch boundary.',
- 'C': 'The published PR ethane fraction (37.7 %) is already the best in this slice. Only the medium pressure moves a little (about 6.75 bar instead of 6.45 bar). All searches end together.'
+ 'A': 'NG yang lebih dingin di antara siklus memindahkan beban ke siklus hangat yang lebih murah. Jadi biaya turun ke arah kiri bawah sampai heat exchanger terjepit (pinch). Optimumnya berada di batas itu: ΔT_min adalah active constraint. Keenam pencarian berakhir di titik yang sama, jadi irisan ini punya satu optimum.',
+ 'B': 'Komposisi berpengaruh. Komposisi LR publikasi (kotak hitam) tidak layak di model kita, dan pita yang layak sempit. Titik terbaik butuh propana lebih sedikit daripada publikasi. Keenam pencarian sepakat, lagi-lagi di batas pinch.',
+ 'C': 'Fraksi etana PR publikasi (37.7 %) sudah yang terbaik di irisan ini. Hanya tekanan menengah yang bergeser sedikit (sekitar 6.75 bar, bukan 6.45 bar). Semua pencarian berakhir bersama.'
 }
-
 
 sources = [
  'Jensen, J. B. &amp; Skogestad, S. (2006). Optimal operation of a mixed fluid cascade LNG plant. ESCAPE-16, pp. 1568–1574; reprinted as Appendix A of Jensen, PhD thesis, NTNU 2008. <a href="https://skoge.folk.ntnu.no/publications/thesis/2008_jensen/jensen-phdthesis-2008.pdf">PDF</a>',
@@ -175,78 +174,78 @@ _keys = ['JS2006','OGJ2007','LINDE','EQSF','GE2004','GELM6000','MECH','ETB','EPA
 assert len(_keys) == len(sources), (len(_keys), len(sources))
 critSrc.update({k: n + 1 for n, k in enumerate(_keys)})
 layers = [
- {'name': 'Scheduling', 'time': 'weeks', 'short': 'production plan, maintenance, cargoes', 'what': 'Plans what to produce and when, and when units stop for maintenance. Time scales from {S2000}.', 'lng': 'LNG carriers call at Melkøya about every five days {EQSHIP}; turbine and compressor maintenance windows.', 'us': 'Out of scope.'},
- {'name': 'Site-wide optimisation', 'time': 'day', 'short': 'plant-wide targets and energy balance', 'what': 'Sets plant-wide targets: feed rate, which units run, energy and fuel balance.', 'lng': 'How much gas to liquefy given gas-turbine power, fuel gas balance and the cargo plan.', 'us': 'Outside this project; it sets disturbances such as feed rate and the power cap.'},
- {'name': 'Local optimisation (RTO)', 'time': 'hour', 'short': 'recompute setpoints from a model', 'what': 'Re-solves a steady-state plant model with current disturbance estimates and sends new setpoints c_s {DARBY}.', 'lng': 'Would recompute refrigerant pressures, compositions and inter-cycle temperatures from a model like ours.', 'us': 'The model and optimiser here are the offline version of this layer. Skogestad: add RTO only if necessary {APC2}.'},
- {'name': 'Supervisory control', 'time': 'minutes', 'short': 'keep economic CVs at setpoints', 'what': 'Keeps the economic controlled variables CV1 (active constraints and self-optimising variables) at their setpoints, switches between active constraints, and stops the layer below from saturating {APC2}.', 'lng': 'T_LNG = −155 °C, approach temperatures, superheat, power cap handling; selectors or MPC.', 'us': 'The layer this project builds: setpoints from self-optimising control. Safety and stabilisation stay below.', 'ours': True},
- {'name': 'Regulatory control', 'time': 'seconds', 'short': 'PID loops that stabilise (CV2)', 'what': 'PID loops for stabilisation: levels, pressures, flows, anti-surge {APC2}.', 'lng': 'The level controllers on the P&ID drums, compressor speed (SC) and power (JC) controllers, anti-surge recycles.', 'us': 'Assumed to exist; the supervisory layer gives it setpoints.'}
+ {'name': 'Scheduling', 'time': 'minggu', 'short': 'rencana produksi, perawatan, kargo', 'what': 'Merencanakan apa yang diproduksi dan kapan, serta kapan alat berhenti untuk perawatan. Skala waktu dari {S2000}.', 'lng': 'Kapal LNG singgah di Melkøya sekitar setiap lima hari {EQSHIP}. Jadwal perawatan turbin dan kompresor.', 'us': 'Di luar lingkup.'},
+ {'name': 'Optimasi tingkat situs', 'time': 'hari', 'short': 'target seluruh kilang dan neraca energi', 'what': 'Menetapkan target seluruh kilang: laju umpan, alat mana yang berjalan, neraca energi dan bahan bakar.', 'lng': 'Berapa banyak gas yang dicairkan, mengingat daya turbin gas, neraca fuel gas, dan rencana kargo.', 'us': 'Di luar proyek ini. Lapisan ini menetapkan disturbance seperti laju umpan dan batas daya.'},
+ {'name': 'Optimasi lokal (RTO)', 'time': 'jam', 'short': 'menghitung ulang setpoint dari model', 'what': 'Menyelesaikan ulang model steady state kilang dengan perkiraan disturbance terbaru, lalu mengirim setpoint baru c_s {DARBY}.', 'lng': 'Akan menghitung ulang tekanan refrigeran, komposisi, dan suhu antar-siklus dari model seperti milik kita.', 'us': 'Model dan optimizer di sini adalah versi offline lapisan ini. Skogestad: tambahkan RTO hanya bila perlu {APC2}.'},
+ {'name': 'Kendali supervisori', 'time': 'menit', 'short': 'menjaga CV ekonomi di setpoint', 'what': 'Menjaga variabel terkendali ekonomi CV1 (active constraint dan variabel self-optimizing) di setpoint-nya, berpindah antar-active constraint, dan mencegah lapisan di bawahnya jenuh {APC2}.', 'lng': 'T_LNG = −155 °C, approach temperature, superheat, penanganan batas daya. Selector atau MPC.', 'us': 'Lapisan yang dibangun proyek ini: setpoint dari self-optimizing control. Keselamatan dan stabilisasi tetap di bawahnya.', 'ours': True},
+ {'name': 'Kendali regulatori', 'time': 'detik', 'short': 'loop PID yang menstabilkan (CV2)', 'what': 'Loop PID untuk stabilisasi: level, tekanan, laju, anti-surge {APC2}.', 'lng': 'Pengendali level di drum pada P&ID, pengendali kecepatan (SC) dan daya (JC) kompresor, recycle anti-surge.', 'us': 'Dianggap sudah ada. Lapisan supervisori memberinya setpoint.'}
 ]
 compare = [
- {'name': 'Offline optimisation', 'q': 'Where is the optimum for each expected disturbance, and which constraints are active?', 'rows': [['Runs', 'Once, at design time (the maps on this site).'], ['Model online', 'No.'], ['Disturbance measured', 'No, disturbances are chosen.'], ['Handles an unmeasured disturbance', 'No. It is a study, not a controller.'], ['Typical failure', 'Taking a local optimum for the global one; it gives no control structure by itself.']]},
- {'name': 'Real-time optimisation (RTO)', 'q': 'Given today’s disturbances, which setpoints are optimal now?', 'rows': [['Runs', 'About every hour, after steady state is detected {DARBY}.'], ['Model online', 'Yes, updated from plant data.'], ['Disturbance measured', 'Yes, estimated from data.'], ['Handles an unmeasured disturbance', 'Only after the next model update.'], ['Typical failure', 'A model mismatch or biased measurement gives wrong or infeasible setpoints (see the policies above).']]},
- {'name': 'Self-optimising control (SOC)', 'q': 'What should we keep constant so that operation stays near-optimal without re-optimising?', 'rows': [['Runs', 'CVs chosen offline; feedback runs continuously.'], ['Model online', 'No.'], ['Disturbance measured', 'No; feedback on the CVs rejects it.'], ['Handles an unmeasured disturbance', 'Yes, through the CVs.'], ['Typical failure', 'A poor CV gives a large loss; needs an offline loss analysis {S2000}{HALV}{ALSTAD}.']]}
+ {'name': 'Optimasi offline', 'q': 'Di mana optimum untuk setiap disturbance yang diperkirakan, dan constraint mana yang aktif?', 'rows': [['Dijalankan', 'Sekali, saat desain (peta-peta di situs ini).'], ['Model online', 'Tidak.'], ['Disturbance diukur', 'Tidak, disturbance dipilih.'], ['Menangani disturbance yang tidak diukur', 'Tidak. Ini studi, bukan pengendali.'], ['Kegagalan umum', 'Mengira optimum lokal sebagai optimum global. Tidak menghasilkan struktur kendali dengan sendirinya.']]},
+ {'name': 'Real-time optimisation (RTO)', 'q': 'Dengan disturbance hari ini, setpoint mana yang optimal sekarang?', 'rows': [['Dijalankan', 'Sekitar setiap jam, setelah steady state terdeteksi {DARBY}.'], ['Model online', 'Ya, diperbarui dari data kilang.'], ['Disturbance diukur', 'Ya, diperkirakan dari data.'], ['Menangani disturbance yang tidak diukur', 'Baru setelah model diperbarui berikutnya.'], ['Kegagalan umum', 'Model yang tidak cocok atau pengukuran yang bias memberi setpoint yang salah atau tidak layak (lihat kebijakan di atas).']]},
+ {'name': 'Self-optimizing control (SOC)', 'q': 'Apa yang harus ditahan konstan supaya operasi tetap dekat optimum tanpa optimasi ulang?', 'rows': [['Dijalankan', 'CV dipilih offline. Umpan balik berjalan terus.'], ['Model online', 'Tidak.'], ['Disturbance diukur', 'Tidak. Umpan balik pada CV yang menolaknya.'], ['Menangani disturbance yang tidak diukur', 'Ya, lewat CV.'], ['Kegagalan umum', 'CV yang buruk memberi loss besar. Butuh analisis loss offline {S2000}{HALV}{ALSTAD}.']]}
 ]
 steps = [
- {'n': 'S1', 't': 'Cost J and constraints', 'd': 'J = fuel gas + CO₂ − LNG value, grid power 0 (page 1). Constraints: approach ΔT in every exchanger, suction superheat, T_LNG = −155 °C, compressor power.'},
- {'n': 'S2', 't': 'Degrees of freedom and optimisation', 'd': '26 steady-state degrees of freedom in Jensen &amp; Skogestad {JS2009}; the real plant adds expanders and take-off ratios. Optimise for the expected disturbances: seawater, feed, available power {CASADI}{IPOPT}.'},
- {'n': 'S3', 't': 'What to control (CV1)', 'd': 'Active constraints first: the PCHX1 approach is active in every season, with a switch between warm and cold end near 9 °C. Then self-optimising variables for the unconstrained degrees of freedom, by the exact local or null-space method {HALV}{ALSTAD}.'},
- {'n': 'S4', 't': 'Where to set the production rate', 'd': 'Feed flow in normal operation; the power cap when the gas turbines limit (maximum production).'},
- {'n': 'S5', 't': 'Regulatory layer (CV2)', 'd': 'Levels, pressures, flows and anti-surge loops that stabilise the plant.'},
- {'n': 'S6', 't': 'Supervisory layer', 'd': 'Keeps CV1 at its setpoints and uses selectors to switch between active constraints.'},
- {'n': 'S7', 't': 'Real-time optimisation', 'd': 'Only if the loss with self-optimising control is too large {APC2}.'}
+ {'n': 'S1', 't': 'Biaya J dan constraint', 'd': 'J = gas bahan bakar + CO₂ − nilai LNG, listrik daratan 0 (halaman pertama). Constraint: approach ΔT di setiap heat exchanger, superheat suction, T_LNG = −155 °C, daya kompresor.'},
+ {'n': 'S2', 't': 'Derajat kebebasan dan optimasi', 'd': '26 derajat kebebasan steady state di Jensen &amp; Skogestad {JS2009}. Kilang nyata menambah expander dan rasio take-off. Optimasi untuk disturbance yang diperkirakan: air laut, umpan, daya yang tersedia {CASADI}{IPOPT}.'},
+ {'n': 'S3', 't': 'Apa yang dikendalikan (CV1)', 'd': 'Active constraint dulu: approach PCHX1 aktif di semua musim, dengan perpindahan antara ujung hangat dan ujung dingin dekat 9 °C. Lalu variabel self-optimizing untuk derajat kebebasan tak terkendala, dengan metode exact local atau null-space {HALV}{ALSTAD}.'},
+ {'n': 'S4', 't': 'Di mana laju produksi diatur', 'd': 'Laju umpan saat operasi normal. Batas daya saat turbin gas membatasi (produksi maksimum).'},
+ {'n': 'S5', 't': 'Lapisan regulatori (CV2)', 'd': 'Loop level, tekanan, laju, dan anti-surge yang menstabilkan kilang.'},
+ {'n': 'S6', 't': 'Lapisan supervisori', 'd': 'Menjaga CV1 di setpoint-nya dan memakai selector untuk berpindah antar-active constraint.'},
+ {'n': 'S7', 't': 'Real-time optimisation', 'd': 'Hanya bila loss dengan self-optimizing control terlalu besar {APC2}.'}
 ]
 
 
 plan = {
  'w1a': '2026-08-24', 'w1b': '2027-01-18',
  'tasks': [
-  {'n': 'Process engineering', 'grp': True, 's': [1, 14], 'e': [1, 14], 'c': 'g-proc', 'ms': False, 'hide': True},
-  {'n': 'System 25 flowsheet', 's': [1, 14], 'e': [1, 14], 'c': 'g-proc', 'done': True},
-  {'n': 'Equipment physics, inputs, outputs, limits', 's': [1, 14], 'e': [1, 14], 'c': 'g-proc', 'done': True},
-  {'n': 'Objective: fuel gas, CO₂, grid = 0', 's': [1, 14], 'e': [1, 15], 'c': 'g-proc'},
-  {'n': 'Phase behaviour vs composition, seawater', 's': [1, 14], 'e': [1, 15], 'c': 'g-proc'},
+  {'n': 'Rekayasa proses', 'grp': True, 's': [1, 14], 'e': [1, 14], 'c': 'g-proc', 'ms': False, 'hide': True},
+  {'n': 'Flowsheet System 25', 's': [1, 14], 'e': [1, 14], 'c': 'g-proc', 'done': True},
+  {'n': 'Fisika alat, masukan, keluaran, batas', 's': [1, 14], 'e': [1, 14], 'c': 'g-proc', 'done': True},
+  {'n': 'Fungsi objektif: gas bahan bakar, CO₂, listrik daratan = 0', 's': [1, 14], 'e': [1, 15], 'c': 'g-proc'},
+  {'n': 'Perilaku fasa terhadap komposisi dan air laut', 's': [1, 14], 'e': [1, 15], 'c': 'g-proc'},
   {'n': 'Design review', 's': [1, 15], 'e': [1, 15], 'c': 'g-proc', 'ms': True},
-  {'n': 'Equation-oriented model in CasADi (SRK, HX cells)', 's': [1, 15], 'e': [1, 19], 'c': 'g-proc'},
-  {'n': 'Add real-plant units: ratio controls, separators, two precooling cores', 's': [1, 17], 'e': [1, 20], 'c': 'g-proc'},
-  {'n': 'Validate vs Jensen & Skogestad and plant facts', 's': [1, 18], 'e': [1, 20], 'c': 'g-proc'},
-  {'n': 'IPOPT multi-start, loss contour maps, active sets', 's': [1, 19], 'e': [2, 2], 'c': 'g-proc'},
-  {'n': 'Control', 'grp': True, 's': [2, 2], 'e': [2, 2], 'c': 'g-ctrl', 'hide': True},
-  {'n': 'SOC: select CVs (exact local, null space)', 's': [2, 2], 'e': [2, 5], 'c': 'g-ctrl'},
-  {'n': 'Compare with RTO; control structure', 's': [2, 4], 'e': [2, 6], 'c': 'g-ctrl'},
-  {'n': 'Dynamic check and PI tuning (SIMC)', 's': [2, 5], 'e': [2, 7], 'c': 'g-ctrl'},
-  {'n': 'Hardware and documents', 'grp': True, 's': [1, 14], 'e': [1, 14], 'c': 'g-doc', 'hide': True},
-  {'n': 'B300: architecture alternatives, design', 's': [1, 14], 'e': [1, 16], 'c': 'g-doc'},
-  {'n': 'B-series signed by supervisors (week 16)', 's': [1, 16], 'e': [1, 16], 'c': 'g-doc', 'ms': True},
-  {'n': 'B400: HIL bench and controller firmware', 's': [2, 1], 'e': [2, 7], 'c': 'g-doc'},
-  {'n': 'Monev B400 (week 7)', 's': [2, 7], 'e': [2, 7], 'c': 'g-doc', 'ms': True},
-  {'n': 'B500: 27-condition tests and statistics', 's': [2, 8], 'e': [2, 13], 'c': 'g-doc'},
-  {'n': 'Monev B500 (week 14)', 's': [2, 14], 'e': [2, 14], 'c': 'g-doc', 'ms': True}
+  {'n': 'Model equation-oriented di CasADi (SRK, sel HX)', 's': [1, 15], 'e': [1, 19], 'c': 'g-proc'},
+  {'n': 'Tambah alat kilang nyata: ratio control, separator, dua core precooling', 's': [1, 17], 'e': [1, 20], 'c': 'g-proc'},
+  {'n': 'Validasi terhadap Jensen & Skogestad dan fakta kilang', 's': [1, 18], 'e': [1, 20], 'c': 'g-proc'},
+  {'n': 'IPOPT multi-start, loss contour map, active set', 's': [1, 19], 'e': [2, 2], 'c': 'g-proc'},
+  {'n': 'Kendali', 'grp': True, 's': [2, 2], 'e': [2, 2], 'c': 'g-ctrl', 'hide': True},
+  {'n': 'SOC: memilih CV (exact local, null space)', 's': [2, 2], 'e': [2, 5], 'c': 'g-ctrl'},
+  {'n': 'Bandingkan dengan RTO. Struktur kendali', 's': [2, 4], 'e': [2, 6], 'c': 'g-ctrl'},
+  {'n': 'Cek dinamik dan tuning PI (SIMC)', 's': [2, 5], 'e': [2, 7], 'c': 'g-ctrl'},
+  {'n': 'Hardware dan dokumen', 'grp': True, 's': [1, 14], 'e': [1, 14], 'c': 'g-doc', 'hide': True},
+  {'n': 'B300: alternatif arsitektur, desain', 's': [1, 14], 'e': [1, 16], 'c': 'g-doc'},
+  {'n': 'Seri B ditandatangani pembimbing (minggu 16)', 's': [1, 16], 'e': [1, 16], 'c': 'g-doc', 'ms': True},
+  {'n': 'B400: bangku uji HIL dan firmware pengendali', 's': [2, 1], 'e': [2, 7], 'c': 'g-doc'},
+  {'n': 'Monev B400 (minggu 7)', 's': [2, 7], 'e': [2, 7], 'c': 'g-doc', 'ms': True},
+  {'n': 'B500: uji 27 kondisi dan statistik', 's': [2, 8], 'e': [2, 13], 'c': 'g-doc'},
+  {'n': 'Monev B500 (minggu 14)', 's': [2, 14], 'e': [2, 14], 'c': 'g-doc', 'ms': True}
  ]
 }
 
 
 method = {
  'steps': [
-  {'n': 'S1', 't': 'Cost and constraints', 'q': 'What is optimal operation?', 'how': 'Write one scalar cost J and every operational limit as g ≤ 0 {APC2}{S2000}.', 'plant': 'J = fuel gas burnt + CO₂ paid − LNG sold, grid power 0. Limits: approach ΔT in every exchanger cell, suction superheat ≥ 10 K, T<sub>LNG</sub> ≤ −155 °C, PR fully condensed after the seawater condenser, compressor power ≤ available.', 'out': 'J(x, u, d) and g(x, u, d) ≤ 0', 'go': [['goal', 'Goal'], ['equipment', 'Equipment']]},
-  {'n': 'S2a', 't': 'Degrees of freedom', 'q': 'What can be adjusted at steady state?', 'how': 'Count the manipulated variables that change the steady state {JS2009}.', 'plant': '26 in Jensen &amp; Skogestad: 5 compressors, 4 JT valves, 4 seawater flows, feed, 9 compositions, 3 active charges. The real plant adds 2 expanders and 3 take-off ratios.', 'out': 'The input vector u', 'go': [['model', 'Mathematical model']]},
-  {'n': 'S2b', 't': 'Optimise for the disturbances', 'q': 'Which constraints are active, and where does that set change?', 'how': 'List the disturbances d with their expected ranges, and the implementation error n of each candidate measurement {S2000}. Solve min J subject to h = 0 and g ≤ 0, with every limit inside the optimiser, from several starts {IPOPT}{CASADI}. Then locate the borders between active-constraint regions directly, by solving for the disturbance value at which a constraint becomes active, instead of gridding or sampling {JAC2011}.', 'plant': 'd: seawater 2–18 °C, feed 90–110 %, available power 90–100 %, feed composition. The PCHX1 approach is active everywhere, with a switch from the warm to the cold end at 9.4 °C, and a power border that slopes with seawater (map below).', 'out': 'Region map; u*(d) and J*(d) in each region', 'go': [['optimize', 'Optimisation'], ['method', 'region map below']]},
-  {'n': 'S3', 't': 'What to control (CV1)', 'q': 'Which variables, held at constant setpoints, keep the loss small?', 'how': 'In each region, control the active constraints tightly, with a back-off at least as large as the measurement error {C1}. For each remaining unconstrained degree of freedom, choose a self-optimising variable: evaluate the loss L = J(u, d) − J*(d) with c = c<sub>s</sub> + n over the disturbance set, or use the exact local and null-space methods {S2000}{HALV}{ALSTAD}.', 'plant': 'Active: PCHX1 approach (warm or cold end), superheat at the suctions, T<sub>LNG</sub>. Unconstrained: 13 degrees of freedom, 9 of them compositions. Candidate variables for refrigeration cycles: Jensen &amp; Skogestad {JS2007}.', 'out': 'CV1 for each region', 'go': [['control', 'Control']]},
-  {'n': 'S4', 't': 'Throughput manipulator', 'q': 'Where is the production rate set?', 'how': 'Mode 1, given feed: at the feed. Mode 2, maximum production: at the bottleneck {APC2}.', 'plant': 'Feed flow in normal operation; compressor power when the gas turbines limit (regions III and IV on the map).', 'out': 'TPM location and the mode switch', 'go': [['method', 'region map below']]},
-  {'n': 'S5', 't': 'Regulatory layer (CV2)', 'q': 'What must be controlled to keep the plant stable?', 'how': 'Stabilise levels, pressures and flows with PID loops that do not saturate {APC2}.', 'plant': 'Drum and separator levels, suction pressures, anti-surge recycles, compressor speed (SC) and power (JC) loops on the P&amp;ID.', 'out': 'PID loops and their setpoints', 'go': [['plant', 'P&amp;ID']]},
-  {'n': 'S6', 't': 'Supervisory layer', 'q': 'How is CV1 kept at its setpoints when the active set changes?', 'how': 'Control CV1 by moving the CV2 setpoints. Switch between active constraints with selectors {APC2}, or handle the switching with one fixed structure by primal–dual feedback-optimising control with override {DIRZA}.', 'plant': 'Two approach controllers (warm end, cold end) acting on P<sub>m</sub> through a min-selector; a power override that takes over the feed when the gas turbines limit.', 'out': 'Supervisory structure with its switching logic', 'go': [['control', 'Control']]},
-  {'n': 'S7', 't': 'Real-time optimisation', 'q': 'Is the remaining loss large enough to justify RTO?', 'how': 'Add RTO on top only if the loss with self-optimising control is too large {APC2}{DARBY}.', 'plant': 'Decided once the loss of the S3 structure is known.', 'out': 'RTO or not', 'go': [['control', 'Control']]}
+  {'n': 'S1', 't': 'Biaya dan constraint', 'q': 'Apa yang dimaksud operasi optimal?', 'how': 'Tulis satu fungsi biaya skalar J dan setiap batas operasi sebagai g ≤ 0 {APC2}{S2000}.', 'plant': 'J = gas bahan bakar yang dibakar + CO₂ yang dibayar − LNG yang dijual, listrik daratan 0. Batas: approach ΔT di setiap sel heat exchanger, superheat suction ≥ 10 K, T<sub>LNG</sub> ≤ −155 °C, PR mengembun penuh setelah kondensor air laut, daya kompresor ≤ yang tersedia.', 'out': 'J(x, u, d) dan g(x, u, d) ≤ 0', 'go': [['goal', 'Tujuan'], ['equipment', 'Alat']]},
+  {'n': 'S2a', 't': 'Derajat kebebasan', 'q': 'Apa yang bisa diubah pada steady state?', 'how': 'Hitung variabel manipulasi yang mengubah steady state {JS2009}.', 'plant': '26 di Jensen &amp; Skogestad: 5 kompresor, 4 katup JT, 4 laju air laut, umpan, 9 komposisi, 3 active charge. Kilang nyata menambah 2 expander dan 3 rasio take-off.', 'out': 'Vektor masukan u', 'go': [['model', 'Model matematis']]},
+  {'n': 'S2b', 't': 'Optimasi untuk disturbance', 'q': 'Constraint mana yang aktif, dan di mana himpunan itu berubah?', 'how': 'Daftar disturbance d dengan rentang yang diperkirakan, dan implementation error n setiap kandidat pengukuran {S2000}. Selesaikan min J dengan h = 0 dan g ≤ 0, dengan setiap batas di dalam optimizer, dari beberapa titik awal {IPOPT}{CASADI}. Lalu cari batas antar-daerah active constraint secara langsung, dengan menyelesaikan nilai disturbance saat sebuah constraint mulai aktif, bukan dengan grid atau sampling {JAC2011}.', 'plant': 'd: air laut 2–18 °C, umpan 90–110 %, daya yang tersedia 90–100 %, komposisi umpan. Approach PCHX1 aktif di mana-mana, dengan perpindahan dari ujung hangat ke ujung dingin pada 9.4 °C, dan batas daya yang miring mengikuti air laut (peta di bawah).', 'out': 'Peta daerah. u*(d) dan J*(d) di setiap daerah', 'go': [['optimize', 'Optimasi'], ['method', 'peta daerah di bawah']]},
+  {'n': 'S3', 't': 'Apa yang dikendalikan (CV1)', 'q': 'Variabel mana yang, bila ditahan di setpoint konstan, menjaga loss tetap kecil?', 'how': 'Di setiap daerah, kendalikan active constraint dengan ketat, dengan back-off minimal sebesar error pengukurannya {C1}. Untuk setiap derajat kebebasan tak terkendala yang tersisa, pilih variabel self-optimizing: evaluasi loss L = J(u, d) − J*(d) dengan c = c<sub>s</sub> + n pada himpunan disturbance, atau pakai metode exact local dan null-space {S2000}{HALV}{ALSTAD}.', 'plant': 'Aktif: approach PCHX1 (ujung hangat atau dingin), superheat di suction, T<sub>LNG</sub>. Tak terkendala: 13 derajat kebebasan, 9 di antaranya komposisi. Kandidat variabel untuk siklus refrigerasi: Jensen &amp; Skogestad {JS2007}.', 'out': 'CV1 untuk setiap daerah', 'go': [['control', 'Kendali']]},
+  {'n': 'S4', 't': 'Throughput manipulator', 'q': 'Di mana laju produksi diatur?', 'how': 'Mode 1, umpan tertentu: di umpan. Mode 2, produksi maksimum: di bottleneck {APC2}.', 'plant': 'Laju umpan saat operasi normal. Daya kompresor saat turbin gas membatasi (daerah III dan IV di peta).', 'out': 'Lokasi TPM dan perpindahan mode', 'go': [['method', 'peta daerah di bawah']]},
+  {'n': 'S5', 't': 'Lapisan regulatori (CV2)', 'q': 'Apa yang harus dikendalikan supaya kilang stabil?', 'how': 'Stabilkan level, tekanan, dan laju dengan loop PID yang tidak jenuh {APC2}.', 'plant': 'Level drum dan separator, tekanan suction, recycle anti-surge, loop kecepatan (SC) dan daya (JC) kompresor di P&amp;ID.', 'out': 'Loop PID dan setpoint-nya', 'go': [['plant', 'P&amp;ID']]},
+  {'n': 'S6', 't': 'Lapisan supervisori', 'q': 'Bagaimana CV1 dijaga di setpoint-nya saat active set berubah?', 'how': 'Kendalikan CV1 dengan menggerakkan setpoint CV2. Berpindah antar-active constraint dengan selector {APC2}, atau tangani perpindahan dengan satu struktur tetap lewat primal–dual feedback-optimizing control dengan override {DIRZA}.', 'plant': 'Dua pengendali approach (ujung hangat, ujung dingin) yang bekerja pada P<sub>m</sub> lewat min-selector. Override daya yang mengambil alih umpan saat turbin gas membatasi.', 'out': 'Struktur supervisori dengan logika perpindahannya', 'go': [['control', 'Kendali']]},
+  {'n': 'S7', 't': 'Real-time optimisation', 'q': 'Apakah loss yang tersisa cukup besar untuk membenarkan RTO?', 'how': 'Tambahkan RTO di atasnya hanya bila loss dengan self-optimizing control terlalu besar {APC2}{DARBY}.', 'plant': 'Diputuskan setelah loss struktur S3 diketahui.', 'out': 'RTO atau tidak', 'go': [['control', 'Kendali']]}
  ],
  'regionText': [
-  {'name': 'warm end pinches, power free', 'active': 'PCHX1 warm-end approach: the MP refrigerant vapour, at dew point + 10 K, must stay below the incoming gas.', 'cv': 'Warm-end ΔT of PCHX1 at its setpoint (with back-off), by moving P<sub>m</sub>.', 'tpm': 'Feed flow (mode 1, given feed).'},
-  {'name': 'cold end pinches, power free', 'active': 'PCHX1 cold-end approach: the boiling MP refrigerant must stay below the gas leaving at −17.3 °C.', 'cv': 'Cold-end ΔT of PCHX1, by moving P<sub>m</sub>. A min-selector between the two ΔT controllers moves between regions I and II by itself.', 'tpm': 'Feed flow (mode 1, given feed).'},
-  {'name': 'warm end pinches, power limited', 'active': 'As region I, plus compressor power at the available maximum.', 'cv': 'Warm-end ΔT by P<sub>m</sub>; compressor power held at its limit.', 'tpm': 'The bottleneck: feed is reduced until the power fits (mode 2, maximum production).'},
-  {'name': 'cold end pinches, power limited', 'active': 'As region II, plus compressor power at the available maximum.', 'cv': 'Cold-end ΔT by P<sub>m</sub>; compressor power held at its limit.', 'tpm': 'The bottleneck: feed is reduced until the power fits (mode 2, maximum production).'}
+  {'name': 'ujung hangat terjepit, daya bebas', 'active': 'Approach ujung hangat PCHX1: uap refrigeran MP, pada titik embun + 10 K, harus tetap di bawah gas yang masuk.', 'cv': 'ΔT ujung hangat PCHX1 di setpoint-nya (dengan back-off), dengan menggerakkan P<sub>m</sub>.', 'tpm': 'Laju umpan (mode 1, umpan tertentu).'},
+  {'name': 'ujung dingin terjepit, daya bebas', 'active': 'Approach ujung dingin PCHX1: refrigeran MP yang mendidih harus tetap di bawah gas yang keluar pada −17.3 °C.', 'cv': 'ΔT ujung dingin PCHX1, dengan menggerakkan P<sub>m</sub>. Min-selector di antara kedua pengendali ΔT berpindah antara daerah I dan II dengan sendirinya.', 'tpm': 'Laju umpan (mode 1, umpan tertentu).'},
+  {'name': 'ujung hangat terjepit, daya terbatas', 'active': 'Seperti daerah I, ditambah daya kompresor di batas maksimum yang tersedia.', 'cv': 'ΔT ujung hangat dengan P<sub>m</sub>. Daya kompresor ditahan di batasnya.', 'tpm': 'Bottleneck: umpan dikurangi sampai dayanya cukup (mode 2, produksi maksimum).'},
+  {'name': 'ujung dingin terjepit, daya terbatas', 'active': 'Seperti daerah II, ditambah daya kompresor di batas maksimum yang tersedia.', 'cv': 'ΔT ujung dingin dengan P<sub>m</sub>. Daya kompresor ditahan di batasnya.', 'tpm': 'Bottleneck: umpan dikurangi sampai dayanya cukup (mode 2, produksi maksimum).'}
  ],
  'roles': [
-  ['S2', 'Where is the optimum, and which constraints are active?', 'Constrained optimisation with the limits inside, several starts, and a root search for each region border {JAC2011}', 'None. Re-optimising a few chosen points gives local answers at those points only.'],
-  ['S3', 'Which controlled variables keep the loss small?', 'Loss with fixed setpoints, L = J(c<sub>s</sub> + n, d) − J*(d), over the disturbance set, or the exact local method {S2000}{HALV}', 'Defines the disturbance set D: a finite set of disturbance combinations, often the extremes {S2000}.'],
-  ['S6–S7', 'Does the structure switch correctly between regions?', 'Simulate the control structure across the borders found in S2', 'Points on both sides of each border, chosen from the region map.'],
-  ['B500', 'Does the finished product meet its specifications?', 'Run the control structure, not the optimiser, over the test conditions', 'The test set: 27 conditions, seawater × feed × available power.']
+  ['S2', 'Di mana optimumnya, dan constraint mana yang aktif?', 'Optimasi berkendala dengan batas di dalamnya, beberapa titik awal, dan pencarian akar untuk setiap batas daerah {JAC2011}', 'Tidak ada. Optimasi ulang di beberapa titik pilihan hanya memberi jawaban lokal di titik-titik itu.'],
+  ['S3', 'Variabel terkendali mana yang menjaga loss tetap kecil?', 'Loss dengan setpoint tetap, L = J(c<sub>s</sub> + n, d) − J*(d), pada himpunan disturbance, atau metode exact local {S2000}{HALV}', 'Menentukan himpunan disturbance D: kombinasi disturbance yang terbatas, sering kali nilai ekstremnya {S2000}.'],
+  ['S6–S7', 'Apakah struktur berpindah dengan benar antar-daerah?', 'Simulasikan struktur kendali melewati batas yang ditemukan di S2', 'Titik di kedua sisi setiap batas, dipilih dari peta daerah.'],
+  ['B500', 'Apakah produk jadi memenuhi spesifikasinya?', 'Jalankan struktur kendali, bukan optimizer, pada kondisi uji', 'Himpunan uji: 27 kondisi, air laut × umpan × daya yang tersedia.']
  ],
  'regions': json.load(open(DAT + 'regions.json'))
 }
@@ -280,48 +279,54 @@ import os as _os
 _vr = ROOT + 'optim/vh2015/result.json'; _vm = ROOT + 'optim/vh2015/multistart.json'
 if _os.path.exists(_vr):
     _r = json.load(open(_vr)); _m = json.load(open(_vm)) if _os.path.exists(_vm) else []
-    th = {'economic': {'N': '1 (code: 1.003)', 'XV1': '0.5 (code: 0.5041)', 'Q1': 1044.2, 'Q2': 74.5, 'PTH1': 288.5, 'PTH2': 545.2, 'COP': 1.342, 'act': 'FCP3 ↑'},
-          'cop': {'N': '0.9 (lower bound)', 'XV1': '1 (upper bound)', 'Q1': 524.8, 'Q2': 89.8, 'PTH1': 134.0, 'PTH2': 243.3, 'COP': 1.629, 'act': 'N ↓, XV1 ↑, FCP3 ↑'}}
-    lab = {'N': 'Compressor speed N (–)', 'XV1': 'Valve opening XV1 (–)', 'Q1': 'Heat load, LP evaporator Q1 (kW)', 'Q2': 'Heat load, IP evaporator Q2 (kW)', 'PTH1': 'Power, compressor 1 (kW)', 'PTH2': 'Power, compressor 2 (kW)', 'COP': 'COP = (Q1 + Q2)/(W1 + W2)'}
+    th = {'economic': {'N': '1 (kode: 1.003)', 'XV1': '0.5 (kode: 0.5041)', 'Q1': 1044.2, 'Q2': 74.5, 'PTH1': 288.5, 'PTH2': 545.2, 'COP': 1.342, 'act': 'FCP3 ↑'},
+          'cop': {'N': '0.9 (batas bawah)', 'XV1': '1 (batas atas)', 'Q1': 524.8, 'Q2': 89.8, 'PTH1': 134.0, 'PTH2': 243.3, 'COP': 1.629, 'act': 'N ↓, XV1 ↑, FCP3 ↑'}}
+    lab = {'N': 'Kecepatan kompresor N (–)', 'XV1': 'Bukaan katup XV1 (–)', 'Q1': 'Beban panas, evaporator LP Q1 (kW)', 'Q2': 'Beban panas, evaporator IP Q2 (kW)', 'PTH1': 'Daya, kompresor 1 (kW)', 'PTH2': 'Daya, kompresor 2 (kW)', 'COP': 'COP = (Q1 + Q2)/(W1 + W2)'}
     def cell(c, k):
         v = _r[c]['COP'] if k == 'COP' else _r[c]['y'][k]
         return f'{v:.4g}'
     rows = ''.join(f'<tr><td>{lab[k]}</td><td class="num">{cell("economic", k)}</td><td class="num">{th["economic"][k]}</td><td class="num">{cell("cop", k)}</td><td class="num">{th["cop"][k]}</td></tr>' for k in lab)
     arrow = lambda c: ', '.join(a + (' ↓' if (a == 'N' and _r[c]['y']['N'] < 0.95) else ' ↑') for a in _r[c]['active'])
-    rows += f'<tr><td>Active bounds</td><td>{arrow("economic")}</td><td>{th["economic"]["act"]}</td><td>{arrow("cop")}</td><td>{th["cop"]["act"]}</td></tr>'
+    rows += f'<tr><td>Batas yang aktif</td><td>{arrow("economic")}</td><td>{th["economic"]["act"]}</td><td>{arrow("cop")}</td><td>{th["cop"]["act"]}</td></tr>'
     ms = [x for x in _m if x.get('case')]; ok = lambda c: [x for x in ms if x['case'] == c and x['ok']]
     nfail = sum(1 for x in _m if 'case' not in x)
-    msg = (f'<p class="caption">Multi-start: {len(_m) and (len(ms)//2 + nfail)} random starting inputs. '
-           f'{len(ok("economic"))} economic and {len(ok("cop"))} COP runs converge, every one to the same optimum: no second local optimum appears in the sampled range. '
-           f'For {nfail} starts no initial steady state exists: a solver started far from a working point fails before it optimises, which is why the MFC model is built up from a point that solves.</p>') if _m else ''
-    vh = f'<table class="tbl"><thead><tr><th></th><th class="num">Economic cost, α = 125, β = 1: this model</th><th class="num">thesis</th><th class="num">Maximum COP: this model</th><th class="num">thesis</th></tr></thead><tbody>{rows}</tbody></table>{msg}'
+    msg = (f'<p class="caption">Multi-start: {len(_m) and (len(ms)//2 + nfail)} masukan awal acak. '
+           f'{len(ok("economic"))} run ekonomi dan {len(ok("cop"))} run COP konvergen, semuanya ke optimum yang sama. Tidak ada optimum lokal kedua di rentang yang diambil sampelnya. '
+           f'Untuk {nfail} titik awal tidak ada steady state awal. Solver yang mulai jauh dari titik kerja gagal sebelum sempat mengoptimasi. Itulah sebabnya model MFC dibangun dari titik yang bisa diselesaikan.</p>') if _m else ''
+    vh = f'<table class="tbl"><thead><tr><th></th><th class="num">Biaya ekonomi, α = 125, β = 1: model ini</th><th class="num">tesis</th><th class="num">COP maksimum: model ini</th><th class="num">tesis</th></tr></thead><tbody>{rows}</tbody></table>{msg}'
     html = html.replace('<!--VH-->', vh)
 _ec = ROOT + 'data/eos_compare.json'
 if __import__('os').path.exists(_ec):
     E = json.load(open(_ec)); ci = lambda k: f'<a class="cite" href="#sources">[{_keys.index(k) + 1}]</a>'
     mx = lambda q, e: max(abs(x[e][q]) for x in E['pure'])
-    rng = lambda q, e: f"{min(x[e][q] for x in E['pure']):+.1f} to {max(x[e][q] for x in E['pure']):+.1f} %"
+    rng = lambda q, e: f"{min(x[e][q] for x in E['pure']):+.1f} sampai {max(x[e][q] for x in E['pure']):+.1f} %"
     pc = lambda a, b: 100 * (a - b) / b
     R = []
-    R.append(('Vapour pressure, pure N₂, C₁, C₂, C₃, T<sub>r</sub> 0.6–0.9', 'reference EoS', f"within {mx('Psat', 'SRK'):.1f} %", f"within {mx('Psat', 'PR'):.1f} %"))
-    R.append(('Saturated liquid density, same points', 'reference EoS', rng('rhoL', 'SRK'), rng('rhoL', 'PR')))
-    R.append(('Heat of vaporisation, same points', 'reference EoS', f"within {mx('dHvap', 'SRK'):.1f} %", f"within {mx('dHvap', 'PR'):.1f} %"))
+    LBL = {'PR dew point, 2 bar': 'Titik embun PR, 2 bar', 'PR dew point, 6.45 bar': 'Titik embun PR, 6.45 bar', 'LR dew point, 2 bar': 'Titik embun LR, 2 bar', 'SR dew point, 2 bar': 'Titik embun SR, 2 bar',
+           'PR bubble point, 14.53 bar (condenser outlet)': 'Titik gelembung PR, 14.53 bar (keluaran kondensor)', 'SR bubble point, 2.2 bar': 'Titik gelembung SR, 2.2 bar',
+           'NG feed 11 °C → LNG −155 °C (total duty per mol)': 'umpan NG 11 °C → LNG −155 °C (beban total per mol)', 'NG 11 → −51.5 °C (precooling)': 'NG 11 → −51.5 °C (precooling)',
+           'NG −51.5 → −74.9 °C (liquefaction)': 'NG −51.5 → −74.9 °C (liquefaction)', 'NG −74.9 → −155 °C (subcooling)': 'NG −74.9 → −155 °C (subcooling)',
+           'LNG density at −155 °C, 59.5 bar': 'Densitas LNG pada −155 °C, 59.5 bar', 'NG density at −74.9 °C, 60 bar': 'Densitas NG pada −74.9 °C, 60 bar'}
+    L = lambda t: LBL.get(t, t)
+    R.append(('Tekanan uap, N₂, C₁, C₂, C₃ murni, T<sub>r</sub> 0.6–0.9', 'EoS acuan', f"dalam {mx('Psat', 'SRK'):.1f} %", f"dalam {mx('Psat', 'PR'):.1f} %"))
+    R.append(('Densitas cairan jenuh, titik yang sama', 'EoS acuan', rng('rhoL', 'SRK'), rng('rhoL', 'PR')))
+    R.append(('Kalor penguapan, titik yang sama', 'EoS acuan', f"dalam {mx('dHvap', 'SRK'):.1f} %", f"dalam {mx('dHvap', 'PR'):.1f} %"))
     for x in E['sat']:
-        R.append((x['label'], f"{x['ref'] - 273.15:.1f} °C", f"{x['SRK'] - x['ref']:+.2f} K", f"{x['PR'] - x['ref']:+.2f} K"))
+        R.append((L(x['label']), f"{x['ref'] - 273.15:.1f} °C", f"{x['SRK'] - x['ref']:+.2f} K", f"{x['PR'] - x['ref']:+.2f} K"))
     for x in E['dh']:
-        if x['label'].startswith('NG'): R.append(('Δh ' + x['label'], f"{x['ref'] / 1000:.2f} kJ/mol", f"{pc(x['SRK'], x['ref']):+.1f} %", f"{pc(x['PR'], x['ref']):+.1f} %"))
+        if x['label'].startswith('NG'): R.append(('Δh ' + L(x['label']), f"{x['ref'] / 1000:.2f} kJ/mol", f"{pc(x['SRK'], x['ref']):+.1f} %", f"{pc(x['PR'], x['ref']):+.1f} %"))
     for x in E['rho']:
-        R.append((x['label'], f"{x['ref']:.0f} kg/m³", f"{pc(x['SRK'], x['ref']):+.1f} %", f"{pc(x['PR'], x['ref']):+.1f} %"))
+        R.append((L(x['label']), f"{x['ref']:.0f} kg/m³", f"{pc(x['SRK'], x['ref']):+.1f} %", f"{pc(x['PR'], x['ref']):+.1f} %"))
     ps, pp = E['plant']['SRK'], E['plant']['PR']
-    R.append(('<b>Base case: total shaft power</b>', 'Jensen &amp; Skogestad 10.896 MW (SRK)', f"{ps['W']:.3f} MW", f"{pp['W']:.3f} MW ({pc(pp['W'], ps['W']):+.1f} %)"))
-    R.append(('Base case: minimum approach PCHX1 / PCHX2 / LCHX / SCHX', '', ' / '.join(f"{v:.2f}" for v in ps['dTmin'].values()) + ' K', ' / '.join(f"{v:.2f}" for v in pp['dTmin'].values()) + ' K'))
+    R.append(('<b>Kasus dasar: daya poros total</b>', 'Jensen &amp; Skogestad 10.896 MW (SRK)', f"{ps['W']:.3f} MW", f"{pp['W']:.3f} MW ({pc(pp['W'], ps['W']):+.1f} %)"))
+    R.append(('Kasus dasar: approach minimum PCHX1 / PCHX2 / LCHX / SCHX', '', ' / '.join(f"{v:.2f}" for v in ps['dTmin'].values()) + ' K', ' / '.join(f"{v:.2f}" for v in pp['dTmin'].values()) + ' K'))
     rows = ''.join(f'<tr><td>{a}</td><td class="num">{b}</td><td class="num">{c}</td><td class="num">{d}</td></tr>' for a, b, c, d in R)
-    eos = (f'<h2>SRK or Peng-Robinson</h2><p>Both are two-parameter cubic equations of state, P = RT/(v − b) − a(T)/[(v + δ₁b)(v + δ₂b)]: SRK has δ = (1, 0), Peng-Robinson δ = (1 + √2, 1 − √2), each with its own Ω<sub>a</sub>, Ω<sub>b</sub> and α(T) {ci("SOAVE")}{ci("PR1976")}. '
-           f'The thermodynamics code (thermo.js) runs with either. The table compares both with the reference equations in CoolProp: the pure-fluid reference equations, and the GERG-2008 model for the mixtures {ci("COOLPROP")}{ci("GERG2008")}. Both use the same critical constants, ideal-gas heat capacities and k<sub>ij</sub> <span class="cite">[assumed for PR]</span>.</p>'
-           f'<table class="tbl"><thead><tr><th></th><th class="num">Reference</th><th class="num">SRK</th><th class="num">Peng-Robinson</th></tr></thead><tbody>{rows}</tbody></table>'
-           f'<p>Neither is better everywhere. The dew and bubble points that set the superheat and the pinch agree with the reference within about 1 K for both (2.3 K for Peng-Robinson at the SR bubble point). Peng-Robinson follows the pure vapour pressures more closely ({mx("Psat", "PR"):.1f} % against {mx("Psat", "SRK"):.1f} %) and the dense NG at −75 °C far better, but over-predicts the density of the methane-rich LNG by about 12 %, where SRK is within 1 %. '
-           f'For the NG duty, which sets the compressor power, both are within about 1.5 % in total and 2–8 % section by section: Peng-Robinson is closer in subcooling, SRK in precooling and liquefaction. On the plant, Peng-Robinson gives {pc(pp["W"], ps["W"]):+.1f} % shaft power at the base case. '
-           f'The base case and the optimisation use SRK, the equation of state of the Jensen &amp; Skogestad model they are validated against {ci("JS2006")}; the Peng-Robinson column is the size of the change if the plant\'s own fluid package is used instead.</p>')
+    eos = (f'<h2>SRK atau Peng-Robinson</h2><p>Keduanya adalah persamaan keadaan kubik dua parameter, P = RT/(v − b) − a(T)/[(v + δ₁b)(v + δ₂b)]. SRK punya δ = (1, 0), Peng-Robinson δ = (1 + √2, 1 − √2), masing-masing dengan Ω<sub>a</sub>, Ω<sub>b</sub>, dan α(T) sendiri {ci("SOAVE")}{ci("PR1976")}. '
+           f'Kode termodinamika (thermo.js) bisa berjalan dengan keduanya. Tabel ini membandingkan keduanya dengan persamaan acuan di CoolProp: persamaan acuan untuk fluida murni, dan model GERG-2008 untuk campuran {ci("COOLPROP")}{ci("GERG2008")}. Keduanya memakai konstanta kritis, kapasitas panas gas ideal, dan k<sub>ij</sub> yang sama <span class="cite">[asumsi untuk PR]</span>.</p>'
+           f'<table class="tbl"><thead><tr><th></th><th class="num">Acuan</th><th class="num">SRK</th><th class="num">Peng-Robinson</th></tr></thead><tbody>{rows}</tbody></table>'
+           f'<p>Tidak ada yang lebih baik di semua hal. Titik embun dan titik gelembung yang menentukan superheat dan pinch cocok dengan acuan dalam sekitar 1 K untuk keduanya (2.3 K untuk Peng-Robinson di titik gelembung SR). Peng-Robinson mengikuti tekanan uap murni lebih dekat ({mx("Psat", "PR"):.1f} % dibanding {mx("Psat", "SRK"):.1f} %) dan jauh lebih baik untuk NG padat pada −75 °C, tetapi melebihkan densitas LNG yang kaya metana sekitar 12 %, sementara SRK berada dalam 1 %. '
+           f'Untuk beban NG, yang menentukan daya kompresor, keduanya berada dalam sekitar 1.5 % secara total dan 2–8 % per seksi. Peng-Robinson lebih dekat di subcooling, SRK di precooling dan liquefaction. Pada kilang, Peng-Robinson memberi daya poros {pc(pp["W"], ps["W"]):+.1f} % di kasus dasar. '
+           f'Kasus dasar dan optimasi memakai SRK, persamaan keadaan model Jensen &amp; Skogestad yang menjadi acuan validasinya {ci("JS2006")}. Kolom Peng-Robinson menunjukkan besar perubahannya bila fluid package kilang sendiri yang dipakai.</p>')
     html = html.replace('<!--EOS-->', eos)
 assert '{{' not in html, re.findall(r'\{\{[^}]+\}\}', html)
 open(OUT, 'w').write(html)
