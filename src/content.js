@@ -82,7 +82,7 @@
         ['Superheat LR ≥ 10 K di keluaran shell', 'Perlindungan kompresor.'],
         ['Level separator', 'Mengumpankan cairan dan uap ke distributor shell dengan rasio yang tepat.']
       ],
-      phase: 'LR: cair → (JT) dua fasa ≈ 4 % uap → mendidih → uap superheated. NG: gas padat → cairan padat.',
+      phase: 'LR: cair → (JT) dua fasa ≈ 4 % uap → mendidih → uap superheated. NG: fluida superkritis yang rapat seperti gas → rapat seperti cairan, tanpa titik didih.',
       calc: 'hx:LCHX'
     },
     schx: {
