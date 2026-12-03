@@ -12,40 +12,40 @@
     // ---------- streams ----------
     const S = [
       // id, label, cycle, from, to, state key, flow (mol/s)
-      ['feed', 'Feed gas', 'ng', 'Pretreatment (dry, sweet gas)', 'NG precooler, MP section', 'feed', Fng],
-      ['ng1', 'NG between PR levels', 'ng', 'NG precooler, MP section', 'NG precooler, LP section', 'ng1', Fng],
-      ['ng2', 'Precooled NG', 'ng', 'NG precooler', 'Liquefaction SWHE (tube)', 'ng2', Fng],
-      ['ng3', 'Liquefied NG', 'ng', 'Liquefaction SWHE', 'Subcooling SWHE (tube)', 'ng3', Fng],
-      ['ng4', 'LNG product', 'ng', 'Subcooling SWHE', 'Model boundary (end flash, NRU, storage)', 'ng4', Fng],
-      ['prDis', 'PR compressor discharge', 'pr', 'PR compressor HP casing', 'PR seawater condensers', 'prDis', F.pr],
-      ['prLiq', 'Condensed PR', 'pr', 'PR seawater condensers + accumulator', 'Precoolers, MP section', 'prLiq', F.pr],
-      ['prSub1', 'PR liquid after MP section', 'pr', 'Precoolers, MP section', 'MP valves (F_MP) and LP section (F_LP)', 'prSub1', F.pr],
-      ['prMPliq', 'PR liquid to MP valves', 'pr', 'Split after MP section', 'MP level valves', 'prSub1', F.pr1],
-      ['prLPliq', 'PR liquid to LP section', 'pr', 'Split after MP section', 'Refrigerant precooler, LP section', 'prSub1', F.pr2],
-      ['prSub2', 'PR liquid after LP section', 'pr', 'Precoolers, LP section', 'LP valves', 'prSub2', F.pr2],
-      ['prJT1', 'PR after MP valve', 'pr', 'MP level valves', 'MP thermosiphon drums', 'prJT1', F.pr1],
-      ['prJT2', 'PR after LP valve', 'pr', 'LP level valves', 'LP thermosiphon drums', 'prJT2', F.pr2],
-      ['prMPv', 'MP PR vapour', 'pr', 'MP drums', 'HP casing side inlet', 'prMPv', F.pr1],
-      ['prLPv', 'LP PR vapour', 'pr', 'LP drums', 'LP casing suction', 'prLPv', F.pr2],
-      ['prLPdis', 'LP casing discharge', 'pr', 'LP casing', 'Mixing with MP vapour', 'prLPdis', F.pr2],
-      ['prMix', 'HP casing suction (mixed)', 'pr', 'Mixing point', 'HP casing', 'prMix', F.pr],
-      ['lrDis', 'LR compressor discharge', 'lr', 'LR compressor', 'LR seawater cooler', 'lrDis', F.lr],
-      ['lrSW', 'LR after seawater', 'lr', 'LR seawater cooler', 'Refrigerant precooler', 'lrSW', F.lr],
-      ['lr1', 'LR between PR levels', 'lr', 'Refrigerant precooler, MP section', 'Refrigerant precooler, LP section', 'lr1', F.lr],
-      ['lr2', 'Precooled LR', 'lr', 'Refrigerant precooler', 'Liquefaction SWHE (tube)', 'lr2', F.lr],
-      ['lr3', 'Subcooled LR liquid', 'lr', 'Liquefaction SWHE (tube)', 'LR JT valve', 'lr3', F.lr],
-      ['lrJT', 'LR after JT valve', 'lr', 'LR JT valve', 'LR separator → shell side', 'lrJT', F.lr],
-      ['lrRet', 'LR vapour, superheated', 'lr', 'Liquefaction SWHE (shell)', 'LR compressor', 'lrRet', F.lr],
-      ['srDis1', 'SR stage 1 discharge', 'sr', 'SR compressor stage 1', 'SR intercooler', 'srDis1', F.sr],
-      ['srIC', 'SR after intercooler', 'sr', 'SR intercooler', 'SR compressor stage 2', 'srIC', F.sr],
-      ['srDis2', 'SR stage 2 discharge', 'sr', 'SR compressor stage 2', 'SR aftercooler', 'srDis2', F.sr],
-      ['srSW', 'SR after seawater', 'sr', 'SR aftercooler', 'Refrigerant precooler', 'srSW', F.sr],
-      ['sr1', 'SR between PR levels', 'sr', 'Refrigerant precooler, MP section', 'Refrigerant precooler, LP section', 'sr1', F.sr],
-      ['sr2', 'Precooled SR', 'sr', 'Refrigerant precooler', 'Liquefaction SWHE (tube)', 'sr2', F.sr],
-      ['sr3', 'SR after liquefaction SWHE', 'sr', 'Liquefaction SWHE (tube)', 'Subcooling SWHE (tube)', 'sr3', F.sr],
-      ['sr4', 'Subcooled SR liquid', 'sr', 'Subcooling SWHE (tube)', 'SR expander / JT valve', 'sr4', F.sr],
-      ['srJT', 'SR after expansion', 'sr', 'SR expander / JT valve', 'SR separator → shell side', 'srJT', F.sr],
-      ['srRet', 'SR vapour, superheated', 'sr', 'Subcooling SWHE (shell)', 'SR compressor stage 1', 'srRet', F.sr]
+      ['feed', 'Gas umpan', 'ng', 'Pretreatment (gas kering dan sweet)', 'NG precooler, seksi MP', 'feed', Fng],
+      ['ng1', 'NG di antara level PR', 'ng', 'NG precooler, seksi MP', 'NG precooler, seksi LP', 'ng1', Fng],
+      ['ng2', 'NG hasil precooling', 'ng', 'NG precooler', 'Liquefaction SWHE (tube)', 'ng2', Fng],
+      ['ng3', 'NG cair', 'ng', 'Liquefaction SWHE', 'Subcooling SWHE (tube)', 'ng3', Fng],
+      ['ng4', 'Produk LNG', 'ng', 'Subcooling SWHE', 'Batas model (end flash, NRU, storage)', 'ng4', Fng],
+      ['prDis', 'Discharge kompresor PR', 'pr', 'Casing HP kompresor PR', 'Kondensor air laut PR', 'prDis', F.pr],
+      ['prLiq', 'PR terkondensasi', 'pr', 'Kondensor air laut PR + akumulator', 'Precooler, seksi MP', 'prLiq', F.pr],
+      ['prSub1', 'PR cair setelah seksi MP', 'pr', 'Precooler, seksi MP', 'Katup MP (F_MP) dan seksi LP (F_LP)', 'prSub1', F.pr],
+      ['prMPliq', 'PR cair ke katup MP', 'pr', 'Split setelah seksi MP', 'Katup level MP', 'prSub1', F.pr1],
+      ['prLPliq', 'PR cair ke seksi LP', 'pr', 'Split setelah seksi MP', 'Refrigerant precooler, seksi LP', 'prSub1', F.pr2],
+      ['prSub2', 'PR cair setelah seksi LP', 'pr', 'Precooler, seksi LP', 'Katup LP', 'prSub2', F.pr2],
+      ['prJT1', 'PR setelah katup MP', 'pr', 'Katup level MP', 'Thermosiphon drum MP', 'prJT1', F.pr1],
+      ['prJT2', 'PR setelah katup LP', 'pr', 'Katup level LP', 'Thermosiphon drum LP', 'prJT2', F.pr2],
+      ['prMPv', 'Uap PR MP', 'pr', 'Drum MP', 'Side inlet casing HP', 'prMPv', F.pr1],
+      ['prLPv', 'Uap PR LP', 'pr', 'Drum LP', 'Suction casing LP', 'prLPv', F.pr2],
+      ['prLPdis', 'Discharge casing LP', 'pr', 'Casing LP', 'Bercampur dengan uap MP', 'prLPdis', F.pr2],
+      ['prMix', 'Suction casing HP (campuran)', 'pr', 'Titik pencampuran', 'Casing HP', 'prMix', F.pr],
+      ['lrDis', 'Discharge kompresor LR', 'lr', 'Kompresor LR', 'Seawater cooler LR', 'lrDis', F.lr],
+      ['lrSW', 'LR setelah air laut', 'lr', 'Seawater cooler LR', 'Refrigerant precooler', 'lrSW', F.lr],
+      ['lr1', 'LR di antara level PR', 'lr', 'Refrigerant precooler, seksi MP', 'Refrigerant precooler, seksi LP', 'lr1', F.lr],
+      ['lr2', 'LR hasil precooling', 'lr', 'Refrigerant precooler', 'Liquefaction SWHE (tube)', 'lr2', F.lr],
+      ['lr3', 'LR cair subcooled', 'lr', 'Liquefaction SWHE (tube)', 'Katup JT LR', 'lr3', F.lr],
+      ['lrJT', 'LR setelah katup JT', 'lr', 'Katup JT LR', 'Separator LR → sisi shell', 'lrJT', F.lr],
+      ['lrRet', 'Uap LR, superheated', 'lr', 'Liquefaction SWHE (shell)', 'Kompresor LR', 'lrRet', F.lr],
+      ['srDis1', 'Discharge SR tingkat 1', 'sr', 'Kompresor SR tingkat 1', 'Intercooler SR', 'srDis1', F.sr],
+      ['srIC', 'SR setelah intercooler', 'sr', 'Intercooler SR', 'Kompresor SR tingkat 2', 'srIC', F.sr],
+      ['srDis2', 'Discharge SR tingkat 2', 'sr', 'Kompresor SR tingkat 2', 'Aftercooler SR', 'srDis2', F.sr],
+      ['srSW', 'SR setelah air laut', 'sr', 'Aftercooler SR', 'Refrigerant precooler', 'srSW', F.sr],
+      ['sr1', 'SR di antara level PR', 'sr', 'Refrigerant precooler, seksi MP', 'Refrigerant precooler, seksi LP', 'sr1', F.sr],
+      ['sr2', 'SR hasil precooling', 'sr', 'Refrigerant precooler', 'Liquefaction SWHE (tube)', 'sr2', F.sr],
+      ['sr3', 'SR setelah liquefaction SWHE', 'sr', 'Liquefaction SWHE (tube)', 'Subcooling SWHE (tube)', 'sr3', F.sr],
+      ['sr4', 'SR cair subcooled', 'sr', 'Subcooling SWHE (tube)', 'Expander / katup JT SR', 'sr4', F.sr],
+      ['srJT', 'SR setelah ekspansi', 'sr', 'Expander / katup JT SR', 'Separator SR → sisi shell', 'srJT', F.sr],
+      ['srRet', 'Uap SR, superheated', 'sr', 'Subcooling SWHE (shell)', 'Kompresor SR tingkat 1', 'srRet', F.sr]
     ].map(([id, name, cyc, from, to, key, Fl]) => {
       const st = P[key];
       const zz = zOf[cyc], MW = Th.molarMass(zz);
@@ -62,29 +62,29 @@
     const dutyLines = parts => parts.map(p => `${p.a.name} → ${p.b.name}: ${n0(p.F)} mol/s × (${kJ(p.a.H)} − (${kJ(p.b.H)})) kJ/mol = ${MWf(p.Q)} MW`);
 
     // compressors
-    const compDef = { pr1: ['PR compressor, LP casing', 'prLPv', 'prLPdis', 'pr'], pr2: ['PR compressor, HP casing', 'prMix', 'prDis', 'pr'], lr: ['LR compressor', 'lrRet', 'lrDis', 'lr'], sr1: ['SR compressor, stage 1', 'srRet', 'srDis1', 'sr'], sr2: ['SR compressor, stage 2', 'srIC', 'srDis2', 'sr'] };
+    const compDef = { pr1: ['Kompresor PR, casing LP', 'prLPv', 'prLPdis', 'pr'], pr2: ['Kompresor PR, casing HP', 'prMix', 'prDis', 'pr'], lr: ['Kompresor LR', 'lrRet', 'lrDis', 'lr'], sr1: ['Kompresor SR, tingkat 1', 'srRet', 'srDis1', 'sr'], sr2: ['Kompresor SR, tingkat 2', 'srIC', 'srDis2', 'sr'] };
     for (const [k, [name, i, o, cyc]] of Object.entries(compDef)) {
       const c = r.comp[k], a = s(i), b = s(o), eta = r.p.eta, h2s = a.H + eta * (b.H - a.H);
       const Tdew = Th.satT(zOf[cyc], a.P, 'dew');
       add({ id: k, kind: 'compressor', name, ins: [i], outs: [o], W: c.W, ratio: c.P2 / c.P1,
         calc: [
-          `Pressure ratio P₂/P₁ = ${(b.P / 1e5).toFixed(2)} / ${(a.P / 1e5).toFixed(2)} = ${(c.P2 / c.P1).toFixed(2)}`,
-          isFinite(Tdew) ? `Suction superheat = T₁ − T_dew(P₁) = ${(a.T - K).toFixed(1)} − (${(Tdew - K).toFixed(1)}) = ${(a.T - Tdew).toFixed(1)} K` : `Suction is above the dew point (vapour only)`,
-          `Isentropic outlet h₂ₛ = ${kJ(h2s)} kJ/mol; real outlet h₂ = h₁ + (h₂ₛ − h₁)/η = ${kJ(a.H)} + (${kJ(h2s)} − (${kJ(a.H)}))/${eta} = ${kJ(b.H)} kJ/mol`,
+          `Rasio tekanan P₂/P₁ = ${(b.P / 1e5).toFixed(2)} / ${(a.P / 1e5).toFixed(2)} = ${(c.P2 / c.P1).toFixed(2)}`,
+          isFinite(Tdew) ? `Superheat suction = T₁ − T_dew(P₁) = ${(a.T - K).toFixed(1)} − (${(Tdew - K).toFixed(1)}) = ${(a.T - Tdew).toFixed(1)} K` : `Suction di atas titik embun (hanya uap)`,
+          `Keluaran isentropik h₂ₛ = ${kJ(h2s)} kJ/mol. Keluaran nyata h₂ = h₁ + (h₂ₛ − h₁)/η = ${kJ(a.H)} + (${kJ(h2s)} − (${kJ(a.H)}))/${eta} = ${kJ(b.H)} kJ/mol`,
           `W = F(h₂ − h₁) = ${n0(a.F)} mol/s × (${kJ(b.H)} − (${kJ(a.H)})) kJ/mol = ${MWf(c.W)} MW`,
-          `Discharge temperature from a P–H flash at ${(b.P / 1e5).toFixed(2)} bar: ${(b.T - K).toFixed(1)} °C`
-        ], param: [['η (isentropic)', eta], ['Mass flow', a.m.toFixed(1) + ' kg/s']] });
+          `Suhu discharge dari flash P–H pada ${(b.P / 1e5).toFixed(2)} bar: ${(b.T - K).toFixed(1)} °C`
+        ], param: [['η (isentropik)', eta], ['Laju massa', a.m.toFixed(1) + ' kg/s']] });
     }
     // PR mixer before the HP casing
     { const a = s('prLPdis'), b = s('prMPv'), m = s('prMix');
-      add({ id: 'mixPR', kind: 'drum', name: 'PR mixing point (HP casing suction)', ins: ['prLPdis', 'prMPv'], outs: ['prMix'],
-        calc: [`Mass: ${n0(a.F)} + ${n0(b.F)} = ${n0(m.F)} mol/s`, `Energy: (${n0(a.F)} × ${kJ(a.H)} + ${n0(b.F)} × ${kJ(b.H)}) / ${n0(m.F)} = ${kJ(m.H)} kJ/mol → ${(m.T - K).toFixed(1)} °C at ${(m.P / 1e5).toFixed(2)} bar`] }); }
+      add({ id: 'mixPR', kind: 'drum', name: 'Titik pencampuran PR (suction casing HP)', ins: ['prLPdis', 'prMPv'], outs: ['prMix'],
+        calc: [`Massa: ${n0(a.F)} + ${n0(b.F)} = ${n0(m.F)} mol/s`, `Energi: (${n0(a.F)} × ${kJ(a.H)} + ${n0(b.F)} × ${kJ(b.H)}) / ${n0(m.F)} = ${kJ(m.H)} kJ/mol → ${(m.T - K).toFixed(1)} °C pada ${(m.P / 1e5).toFixed(2)} bar`] }); }
     // seawater coolers
-    const swDef = [['swPR', 'PR seawater condensers (2 in series)', 'prDis', 'prLiq', r.swDuty.pr], ['swLR', 'LR seawater cooler', 'lrDis', 'lrSW', r.swDuty.lr], ['swSRic', 'SR intercooler', 'srDis1', 'srIC', r.swDuty.srIC], ['swSRac', 'SR aftercooler', 'srDis2', 'srSW', r.swDuty.srAC]];
+    const swDef = [['swPR', 'Kondensor air laut PR (2 seri)', 'prDis', 'prLiq', r.swDuty.pr], ['swLR', 'Seawater cooler LR', 'lrDis', 'lrSW', r.swDuty.lr], ['swSRic', 'Intercooler SR', 'srDis1', 'srIC', r.swDuty.srIC], ['swSRac', 'Aftercooler SR', 'srDis2', 'srSW', r.swDuty.srAC]];
     for (const [id, name, i, o, Q] of swDef) { const a = s(i), b = s(o);
       add({ id, kind: 'swcooler', name, ins: [i], outs: [o], Q,
-        calc: [`Q = F(h_in − h_out) = ${n0(a.F)} mol/s × (${kJ(a.H)} − (${kJ(b.H)})) kJ/mol = ${MWf(Q)} MW to seawater`, `Outlet ${(b.T - K).toFixed(1)} °C (seawater + approach), pressure drop ${((a.P - b.P) / 1e5).toFixed(2)} bar`, id === 'swPR' ? `Outlet vapour fraction ${(b.vf * 100).toFixed(1)} %: PR leaves condensed` : `Outlet is ${b.phase === 'V' ? 'vapour' : b.phase === 'L' ? 'liquid' : (b.vf * 100).toFixed(1) + ' % vapour'}`] }); }
-    add({ id: 'acc', kind: 'drum', name: 'PR accumulator', ins: ['prLiq'], outs: ['prLiq'], calc: [`Holds the condensed PR inventory; at steady state in = out = ${n0(F.pr)} mol/s (${s('prLiq').m.toFixed(1)} kg/s). Level does not change (dM/dt = 0).`] });
+        calc: [`Q = F(h_in − h_out) = ${n0(a.F)} mol/s × (${kJ(a.H)} − (${kJ(b.H)})) kJ/mol = ${MWf(Q)} MW ke air laut`, `Keluar ${(b.T - K).toFixed(1)} °C (air laut + approach), pressure drop ${((a.P - b.P) / 1e5).toFixed(2)} bar`, id === 'swPR' ? `Fraksi uap keluar ${(b.vf * 100).toFixed(1)} %: PR keluar terkondensasi` : `Keluaran berupa ${b.phase === 'V' ? 'uap' : b.phase === 'L' ? 'cairan' : (b.vf * 100).toFixed(1) + ' % uap'}`] }); }
+    add({ id: 'acc', kind: 'drum', name: 'Akumulator PR', ins: ['prLiq'], outs: ['prLiq'], calc: [`Menampung inventori PR yang terkondensasi. Pada steady state masuk = keluar = ${n0(F.pr)} mol/s (${s('prLiq').m.toFixed(1)} kg/s). Level tidak berubah (dM/dt = 0).`] });
     // precooling cores
     const core = (x) => {
       const isNG = x.unit === 'NG precooler', mp = x.level === 'MP';
@@ -92,57 +92,57 @@
       const cin = s(mp ? 'prJT1' : 'prJT2'), cout = s(mp ? 'prMPv' : 'prLPv');
       const parts = duty(hot);
       const Qh = parts.reduce((t, p) => t + p.Q, 0), Qc = x.Fc * (cout.H - cin.H);
-      return { id: x.id, kind: 'pfhe', name: `${x.unit}, PR at ${x.level} (${mp ? '6.45' : '2.0'} bar)`, ins: hot.map(h => h[0]), outs: hot.map(h => h[1]), cold: [cin.id, cout.id], Fc: x.Fc, Q: Qh, dTmin: x.dTmin,
-        calc: [...dutyLines(parts), `Hot side total Q = ${MWf(Qh)} MW`, `Cold side: F_PR = Q / (h_out − h_in) = ${MWf(Qh)} MW / (${kJ(cout.H)} − (${kJ(cin.H)})) kJ/mol = ${n0(x.Fc)} mol/s`, `Check: ${n0(x.Fc)} × (${kJ(cout.H)} − (${kJ(cin.H)})) = ${MWf(Qc)} MW`, `Minimum approach along the core: ${x.dTmin.toFixed(2)} K`] };
+      return { id: x.id, kind: 'pfhe', name: `${x.unit}, PR pada ${x.level} (${mp ? '6.45' : '2.0'} bar)`, ins: hot.map(h => h[0]), outs: hot.map(h => h[1]), cold: [cin.id, cout.id], Fc: x.Fc, Q: Qh, dTmin: x.dTmin,
+        calc: [...dutyLines(parts), `Total Q sisi panas = ${MWf(Qh)} MW`, `Sisi dingin: F_PR = Q / (h_out − h_in) = ${MWf(Qh)} MW / (${kJ(cout.H)} − (${kJ(cin.H)})) kJ/mol = ${n0(x.Fc)} mol/s`, `Cek: ${n0(x.Fc)} × (${kJ(cout.H)} − (${kJ(cin.H)})) = ${MWf(Qc)} MW`, `Approach minimum sepanjang core: ${x.dTmin.toFixed(2)} K`] };
     };
     for (const x of r.pc) add(core(x));
     // main SWHEs
     const swhe = (id, name, hot, cin, cout, Fl) => {
       const parts = duty(hot); const Qh = parts.reduce((t, p) => t + p.Q, 0); const a = s(cin), b = s(cout);
       return { id, kind: id === 'LCHX' ? 'lchx' : 'schx', name, ins: hot.map(h => h[0]), outs: hot.map(h => h[1]), cold: [cin, cout], Fc: Fl, Q: Qh, dTmin: hx(id).dTmin,
-        calc: [...dutyLines(parts), `Tube side total Q = ${MWf(Qh)} MW`, `Shell side: ${n0(Fl)} mol/s × (${kJ(b.H)} − (${kJ(a.H)})) kJ/mol = ${MWf(Fl * (b.H - a.H))} MW`, `Minimum approach: ${hx(id).dTmin.toFixed(2)} K; refrigerant leaves ${(b.T - K).toFixed(1)} °C = dew point + 10 K`] };
+        calc: [...dutyLines(parts), `Total Q sisi tube = ${MWf(Qh)} MW`, `Sisi shell: ${n0(Fl)} mol/s × (${kJ(b.H)} − (${kJ(a.H)})) kJ/mol = ${MWf(Fl * (b.H - a.H))} MW`, `Approach minimum: ${hx(id).dTmin.toFixed(2)} K. Refrigeran keluar pada ${(b.T - K).toFixed(1)} °C = titik embun + 10 K`] };
     };
     add(swhe('LCHX', 'Liquefaction SWHE', [['ng2', 'ng3'], ['lr2', 'lr3'], ['sr2', 'sr3']], 'lrJT', 'lrRet', F.lr));
     add(swhe('SCHX', 'Subcooling SWHE', [['ng3', 'ng4'], ['sr3', 'sr4']], 'srJT', 'srRet', F.sr));
     // valves
-    for (const [id, name, i, o] of [['lvMP', 'PR level valves, MP', 'prMPliq', 'prJT1'], ['lvLP', 'PR level valves, LP', 'prSub2', 'prJT2'], ['jtLR', 'LR JT valve', 'lr3', 'lrJT'], ['jtSR', 'SR JT valve', 'sr4', 'srJT']]) {
+    for (const [id, name, i, o] of [['lvMP', 'Katup level PR, MP', 'prMPliq', 'prJT1'], ['lvLP', 'Katup level PR, LP', 'prSub2', 'prJT2'], ['jtLR', 'Katup JT LR', 'lr3', 'lrJT'], ['jtSR', 'Katup JT SR', 'sr4', 'srJT']]) {
       const a = s(i), b = s(o);
-      add({ id, kind: 'jtvalve', name, ins: [i], outs: [o], calc: [`Isenthalpic: h_out = h_in = ${kJ(a.H)} kJ/mol`, `Pressure ${(a.P / 1e5).toFixed(2)} → ${(b.P / 1e5).toFixed(2)} bar; P–H flash gives ${(b.T - K).toFixed(1)} °C and β = ${(b.vf * 100).toFixed(1)} % vapour`, `Temperature drop ${(a.T - b.T).toFixed(1)} K with no work and no heat`] });
+      add({ id, kind: 'jtvalve', name, ins: [i], outs: [o], calc: [`Isentalpik: h_out = h_in = ${kJ(a.H)} kJ/mol`, `Tekanan ${(a.P / 1e5).toFixed(2)} → ${(b.P / 1e5).toFixed(2)} bar. Flash P–H menghasilkan ${(b.T - K).toFixed(1)} °C dan β = ${(b.vf * 100).toFixed(1)} % uap`, `Suhu turun ${(a.T - b.T).toFixed(1)} K tanpa kerja dan tanpa panas`] });
     }
     // ---------- flash separators (vapour/liquid split and where each phase goes) ----------
     const sep = (id, name, feed, Fl, vapTo, liqTo, note) => { const st = s(feed); const f = Th.flashTP(st.z, st.T, st.P); const b = st.vf; return { id, name, feed, beta: b, V: b * Fl, L: (1 - b) * Fl, T: st.T, P: st.P, vapTo, liqTo, note, y: f.y || st.z, x: f.x || st.z, z: st.z, F: Fl }; };
     const SEP = [
-      sep('sepLR', 'LR separator (after JT valve)', 'lrJT', F.lr, 'Shell side of the liquefaction SWHE (vapour distributor)', 'Shell side of the liquefaction SWHE (liquid distributor)', 'Separating first lets the shell-side distributors spread vapour and liquid evenly over the tube bundle; both phases boil/heat up together and leave as superheated vapour.'),
-      sep('sepSR', 'SR separator (after expander / JT)', 'srJT', F.sr, 'Shell side of the subcooling SWHE', 'Shell side of the subcooling SWHE', 'Same as LR. A liquid expander in place of the JT valve lowers the vapour fraction here.'),
-      sep('drMP', 'PR thermosiphon drums, MP', 'prJT1', F.pr1, 'HP casing side inlet (with the boil-off)', 'Precooler MP passages (thermosiphon loop)', 'Flash vapour goes straight to the compressor; liquid circulates through the precooler and boils.'),
-      sep('drLP', 'PR thermosiphon drums, LP', 'prJT2', F.pr2, 'LP casing suction (with the boil-off)', 'Precooler LP passages (thermosiphon loop)', 'As MP.')
+      sep('sepLR', 'Separator LR (setelah katup JT)', 'lrJT', F.lr, 'Sisi shell liquefaction SWHE (distributor uap)', 'Sisi shell liquefaction SWHE (distributor cair)', 'Dengan dipisah lebih dulu, distributor di sisi shell bisa menyebar uap dan cairan secara merata ke bundel tube. Kedua fasa mendidih dan memanas bersama, lalu keluar sebagai uap superheated.'),
+      sep('sepSR', 'Separator SR (setelah expander / JT)', 'srJT', F.sr, 'Sisi shell subcooling SWHE', 'Sisi shell subcooling SWHE', 'Sama seperti LR. Liquid expander sebagai pengganti katup JT menurunkan fraksi uap di sini.'),
+      sep('drMP', 'Thermosiphon drum PR, MP', 'prJT1', F.pr1, 'Side inlet casing HP (bersama boil-off)', 'Kanal MP precooler (loop thermosiphon)', 'Uap flash langsung menuju kompresor. Cairan bersirkulasi lewat precooler dan mendidih.'),
+      sep('drLP', 'Thermosiphon drum PR, LP', 'prJT2', F.pr2, 'Suction casing LP (bersama boil-off)', 'Kanal LP precooler (loop thermosiphon)', 'Sama seperti MP.')
     ];
 
     const pct = z => z.map(v => (v * 100).toFixed(1)).join(' / ');
     for (const p of SEP) add({ id: p.id, kind: 'drum', name: p.name, ins: [p.feed], outs: [], sep: p,
-      calc: [`Total: F = V + L → ${n0(p.F)} = ${n0(p.V)} + ${n0(p.L)} mol/s (β = ${(p.beta * 100).toFixed(1)} %)`, `Feed z (N₂/C₁/C₂/C₃ %): ${pct(p.z)}`, `Vapour y: ${pct(p.y)} → ${p.vapTo}`, `Liquid x: ${pct(p.x)} → ${p.liqTo}`, `Component check, C₁: ${n0(p.F)}×${p.z[1].toFixed(3)} = ${n0(p.V)}×${p.y[1].toFixed(3)} + ${n0(p.L)}×${p.x[1].toFixed(3)} = ${(p.V * p.y[1] + p.L * p.x[1]).toFixed(1)} mol/s`] });
-    for (const [id, name, st] of [['sdMP', 'PR MP vapour to the HP casing', 'prMPv'], ['sdLP', 'PR LP suction drum', 'prLPv'], ['sdLR', 'LR suction drum', 'lrRet'], ['sdSR', 'SR suction drum', 'srRet']]) { const a = s(st);
-      add({ id, kind: 'drum', name, ins: [st], outs: [st], calc: [`Knock-out drum: ${n0(a.F)} mol/s of ${a.phase === 'V' ? 'dry vapour' : 'two-phase fluid'} at ${(a.T - K).toFixed(1)} °C, ${(a.P / 1e5).toFixed(2)} bar passes through; liquid drained = 0 at the design point`] }); }
+      calc: [`Total: F = V + L → ${n0(p.F)} = ${n0(p.V)} + ${n0(p.L)} mol/s (β = ${(p.beta * 100).toFixed(1)} %)`, `Umpan z (N₂/C₁/C₂/C₃ %): ${pct(p.z)}`, `Uap y: ${pct(p.y)} → ${p.vapTo}`, `Cair x: ${pct(p.x)} → ${p.liqTo}`, `Cek komponen, C₁: ${n0(p.F)}×${p.z[1].toFixed(3)} = ${n0(p.V)}×${p.y[1].toFixed(3)} + ${n0(p.L)}×${p.x[1].toFixed(3)} = ${(p.V * p.y[1] + p.L * p.x[1]).toFixed(1)} mol/s`] });
+    for (const [id, name, st] of [['sdMP', 'Uap PR MP ke casing HP', 'prMPv'], ['sdLP', 'Suction drum PR LP', 'prLPv'], ['sdLR', 'Suction drum LR', 'lrRet'], ['sdSR', 'Suction drum SR', 'srRet']]) { const a = s(st);
+      add({ id, kind: 'drum', name, ins: [st], outs: [st], calc: [`Knock-out drum: ${n0(a.F)} mol/s ${a.phase === 'V' ? 'uap kering' : 'fluida dua fasa'} pada ${(a.T - K).toFixed(1)} °C, ${(a.P / 1e5).toFixed(2)} bar melewatinya. Cairan yang dikeluarkan = 0 di titik desain`] }); }
 
     // ---------- ratio controllers (one valve per flow: the make-up line) ----------
     const mk = r.p.makeup;
     const RC = [
-      { id: 'FF-1', at: 'Liquefaction SWHE inlet', wild: 'LR circulation F_LR', from: 'NG at the liquefaction SWHE inlet (precooled NG)', to: 'LR loop', r: mk.lr, z: r.p.ng.z, valve: 'Make-up valve on the NG take-off line' },
-      { id: 'FF-2', at: 'Subcooling SWHE inlet', wild: 'SR circulation F_SR', from: 'NG at the subcooling SWHE inlet (liquefied NG)', to: 'SR loop', r: mk.sr, z: r.p.ng.z, valve: 'Make-up valve on the NG take-off line' },
-      { id: 'FF-3', at: 'Precooling line', wild: 'PR circulation F_PR', from: 'System 27 (nitrogen removal): liquefied product without N₂', to: 'PR loop', r: mk.pr, z: r.p.zS27, valve: 'Make-up valve on the System 27 line' }
+      { id: 'FF-1', at: 'masukan liquefaction SWHE', wild: 'Sirkulasi LR F_LR', from: 'NG di masukan liquefaction SWHE (NG hasil precooling)', to: 'loop LR', r: mk.lr, z: r.p.ng.z, valve: 'Katup make-up di jalur take-off NG' },
+      { id: 'FF-2', at: 'masukan subcooling SWHE', wild: 'Sirkulasi SR F_SR', from: 'NG di masukan subcooling SWHE (NG cair)', to: 'loop SR', r: mk.sr, z: r.p.ng.z, valve: 'Katup make-up di jalur take-off NG' },
+      { id: 'FF-3', at: 'jalur precooling', wild: 'Sirkulasi PR F_PR', from: 'System 27 (nitrogen removal): produk cair tanpa N₂', to: 'loop PR', r: mk.pr, z: r.p.zS27, valve: 'Katup make-up di jalur System 27' }
     ];
 
     // ---------- automatic checks ----------
     const C = [];
     const chk = (group, text, ok, val) => C.push({ group, text, ok, val });
     const retName = { pr1: 'PR MP', pr2: 'PR LP', lr: 'LR', sr: 'SR' };
-    for (const [k, c] of Object.entries(r.cold)) chk('Compressor suction', `Superheat at ${retName[k]} return ≥ 10 K`, c.Tout - c.Tdew >= 10 - 1e-6, (c.Tout - c.Tdew).toFixed(1) + ' K');
-    for (const id of ['prLPv', 'prMix', 'lrRet', 'srRet', 'srIC']) chk('Compressor suction', `${s(id).name}: vapour only (no liquid to the impeller)`, s(id).phase === 'V', s(id).phase);
-    for (const id of ['prSub1', 'prSub2', 'lr3', 'sr4']) chk('Valve / expander inlet', `${s(id).name}: liquid only (no vapour before expansion)`, s(id).vf <= 1e-3, (s(id).vf * 100).toFixed(1) + ' % vapour');
-    chk('Condenser outlet', 'PR leaves the seawater condensers as liquid (vapour ≤ 1 %)', s('prLiq').vf <= 0.01, (s('prLiq').vf * 100).toFixed(1) + ' % vapour');
-    for (const x of r.hx.concat(r.pc)) chk('Heat exchanger', `${x.id}: minimum approach > 0 (heat flows hot → cold everywhere)`, x.dTmin > 0, x.dTmin.toFixed(2) + ' K');
-    chk('Product', 'LNG product liquid at ≤ −155 °C', s('ng4').phase === 'L' && s('ng4').T <= -155 + K + 0.05, (s('ng4').T - K).toFixed(1) + ' °C');
-    chk('Note', 'SR enters the liquefaction SWHE two-phase: real plant needs a HP separator or two-phase distributor here', true, (s('sr2').vf * 100).toFixed(1) + ' % vapour');
+    for (const [k, c] of Object.entries(r.cold)) chk('Suction kompresor', `Superheat di return ${retName[k]} ≥ 10 K`, c.Tout - c.Tdew >= 10 - 1e-6, (c.Tout - c.Tdew).toFixed(1) + ' K');
+    for (const id of ['prLPv', 'prMix', 'lrRet', 'srRet', 'srIC']) chk('Suction kompresor', `${s(id).name}: hanya uap (tidak ada cairan ke impeller)`, s(id).phase === 'V', s(id).phase);
+    for (const id of ['prSub1', 'prSub2', 'lr3', 'sr4']) chk('Masukan katup / expander', `${s(id).name}: hanya cair (tidak ada uap sebelum ekspansi)`, s(id).vf <= 1e-3, (s(id).vf * 100).toFixed(1) + ' % uap');
+    chk('Keluaran kondensor', 'PR keluar dari kondensor air laut sebagai cairan (uap ≤ 1 %)', s('prLiq').vf <= 0.01, (s('prLiq').vf * 100).toFixed(1) + ' % uap');
+    for (const x of r.hx.concat(r.pc)) chk('Heat exchanger', `${x.id}: approach minimum > 0 (panas mengalir dari panas → dingin di semua titik)`, x.dTmin > 0, x.dTmin.toFixed(2) + ' K');
+    chk('Produk', 'Produk LNG cair pada ≤ −155 °C', s('ng4').phase === 'L' && s('ng4').T <= -155 + K + 0.05, (s('ng4').T - K).toFixed(1) + ' °C');
+    chk('Catatan', 'SR masuk liquefaction SWHE dalam dua fasa. Plant nyata butuh separator HP atau distributor dua fasa di sini', true, (s('sr2').vf * 100).toFixed(1) + ' % uap');
 
     // ---------- overall energy balance: heat to sea = compressor work + heat taken from the NG ----------
     const Qsw = Object.values(r.swDuty).reduce((a, b) => a + b, 0);

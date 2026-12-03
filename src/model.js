@@ -97,7 +97,7 @@
 
     // PR high pressure: given, or set by full condensation at seawater temperature
     let PhPR = p.pr.Ph;
-    if (p.condensePR) { const pb = bubbleP(zPR, sw); if (isFinite(pb)) PhPR = pb / 1e5 + p.dPsw; else warn.push('PR cannot be fully condensed at this seawater temperature'); }
+    if (p.condensePR) { const pb = bubbleP(zPR, sw); if (isFinite(pb)) PhPR = pb / 1e5 + p.dPsw; else warn.push('PR tidak bisa terkondensasi penuh pada suhu air laut ini'); }
 
     // hot-side pressures entering PCHX1 (after SW cooler)
     const hotP0 = { pr: PhPR - p.dPsw, lr: p.lr.Ph - p.dPsw, sr: p.sr.Ph - p.dPsw };
@@ -134,7 +134,7 @@
     F.pr2 = (ng.F * dhNG(1) + F.sr * dhHot('sr', 1) + F.lr * dhHot('lr', 1)) / (cPR2.dh - dhHot('pr', 1));
     F.pr1 = (ng.F * dhNG(0) + F.sr * dhHot('sr', 0) + F.lr * dhHot('lr', 0) + F.pr2 * dhHot('pr', 0)) / (cPR1.dh - dhHot('pr', 0));
     F.pr = F.pr1 + F.pr2;
-    for (const k of ['sr', 'lr', 'pr1', 'pr2']) if (!(F[k] > 0)) warn.push('No positive refrigerant flow satisfies the ' + k.toUpperCase() + ' energy balance');
+    for (const k of ['sr', 'lr', 'pr1', 'pr2']) if (!(F[k] > 0)) warn.push('Tidak ada laju refrigeran positif yang memenuhi neraca energi ' + k.toUpperCase());
 
     // compressors
     const comp = {};

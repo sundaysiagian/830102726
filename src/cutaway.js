@@ -40,17 +40,17 @@
       <circle cx="${cx}" cy="${cy}" r="13" style="fill:${tcol(d.Tin)};stroke:${INK}" stroke-width="1.8"/>
       ${pipe([[20, 70], [100, 70], [100, 100], [cx - 30, 100], [cx - 8, cy - 8]], tcol(d.Tin), 11)}
       ${pipe([[cx + 120, cy - 77], [425, cy - 77]], tcol(d.Tout), 13)}
-      ${tag(62, 22, 'in ' + f(d.Tin) + ' °C', f(d.Pin, 2) + ' bar · vapour', tdark(d.Tin))}
-      ${tag(378, 18, 'out ' + f(d.Tout) + ' °C', f(d.Pout, 2) + ' bar', tdark(d.Tout))}
-      ${tag(378, 215, 'W = ' + f(d.W, 2) + ' MW', 'ratio ' + f(d.ratio, 2) + ' · η ' + f(d.eta, 2), INK)}
+      ${tag(62, 22, 'masuk ' + f(d.Tin) + ' °C', f(d.Pin, 2) + ' bar · uap', tdark(d.Tin))}
+      ${tag(378, 18, 'keluar ' + f(d.Tout) + ' °C', f(d.Pout, 2) + ' bar', tdark(d.Tout))}
+      ${tag(378, 215, 'W = ' + f(d.W, 2) + ' MW', 'rasio ' + f(d.ratio, 2) + ' · η ' + f(d.eta, 2), INK)}
       ${d.stage ? tag(75, 215, d.stage, d.stage2 || '', INK) : ''}`;
     return { svg: svg(body), hs: [
-      { n: 1, x: 120, y: 98, t: 'Suction and impeller eye', b: `Vapour enters axially at ${f(d.Tin)} °C. It must be all vapour: at least 10 K above its dew point, because droplets hitting blades turning at thousands of rpm erode them.` },
-      { n: 2, x: cx + 30, y: cy + 24, t: 'Impeller', b: 'The blades turn the gas and raise its tangential velocity. Energy given per kg = u₂c<sub>θ2</sub> − u₁c<sub>θ1</sub> (Euler turbomachine equation). The drawing spins faster at a lower pressure ratio.' },
-      { n: 3, x: cx - 72, y: cy - 30, t: 'Diffuser', b: 'Widening ring around the impeller: the gas slows down and its kinetic energy becomes pressure.' },
-      { n: 4, x: cx + 84, y: cy + 30, t: 'Volute', b: 'Spiral casing with growing cross-section that collects the gas from the whole circumference into the discharge nozzle.' },
-      { n: 5, x: 400, y: cy - 52, t: 'Discharge', b: `Gas leaves at ${f(d.Tout)} °C. With η<sub>s</sub> < 1 the entropy rises, so T₂ is above the isentropic T₂ₛ; work = F(h₂ − h₁) = ${f(d.W, 3)} MW.` },
-      { n: 6, x: 75, y: 112, t: 'Electric motor', b: 'Driver, fed by the gas-turbine generators. Motor speed is the handle of the suction pressure controller (PC on the P&ID).' }] };
+      { n: 1, x: 120, y: 98, t: 'Suction dan impeller eye', b: `Uap masuk secara aksial pada ${f(d.Tin)} °C. Semuanya harus uap, minimal 10 K di atas titik embunnya, karena tetesan cairan yang menabrak sudu berputar ribuan rpm akan mengikisnya.` },
+      { n: 2, x: cx + 30, y: cy + 24, t: 'Impeller', b: 'Sudu memutar gas dan menaikkan kecepatan tangensialnya. Energi yang diberikan per kg = u₂c<sub>θ2</sub> − u₁c<sub>θ1</sub> (persamaan turbomesin Euler). Gambar berputar lebih cepat pada rasio tekanan yang lebih rendah.' },
+      { n: 3, x: cx - 72, y: cy - 30, t: 'Diffuser', b: 'Cincin yang melebar di sekitar impeller. Gas melambat dan energi kinetiknya berubah menjadi tekanan.' },
+      { n: 4, x: cx + 84, y: cy + 30, t: 'Volute', b: 'Casing spiral dengan penampang yang makin besar. Volute mengumpulkan gas dari seluruh keliling menuju nozzle discharge.' },
+      { n: 5, x: 400, y: cy - 52, t: 'Discharge', b: `Gas keluar pada ${f(d.Tout)} °C. Dengan η<sub>s</sub> < 1 entropi naik, jadi T₂ di atas T₂ₛ isentropik. Kerja = F(h₂ − h₁) = ${f(d.W, 3)} MW.` },
+      { n: 6, x: 75, y: 112, t: 'Motor listrik', b: 'Penggerak, dicatu oleh generator gas turbine. Kecepatan motor adalah pegangan pengendali tekanan suction (PC di P&ID).' }] };
   }
 
   // ---------------- seawater cooler ----------------
@@ -67,17 +67,17 @@
       ${tubes}${baffles}${drops}
       ${pipe([[110, 30], [110, 86]], tcol(d.Tin), 13)}${pipe([[330, 214], [330, 268]], tcol(d.Tout), 13)}
       ${pipe([[436, 150], [404, 150]], CY.sw, 10, 'rev')}${pipe([[37, 150], [6, 150]], CY.sw, 10, 'rev')}
-      ${tag(200, 22, 'in ' + f(d.Tin) + ' °C', 'hot vapour from the compressor', tdark(d.Tin))}
-      ${tag(232, 245, 'out ' + f(d.Tout) + ' °C', d.condense ? f(100 - d.vfOut * 100, 1) + ' % liquid' : 'vapour, no condensation', tdark(d.Tout), 'end')}
-      ${tag(395, 245, 'Q = ' + f(d.Q, 2) + ' MW', 'to seawater', CY.sw)}`;
+      ${tag(200, 22, 'masuk ' + f(d.Tin) + ' °C', 'uap panas dari kompresor', tdark(d.Tin))}
+      ${tag(232, 245, 'keluar ' + f(d.Tout) + ' °C', d.condense ? f(100 - d.vfOut * 100, 1) + ' % cair' : 'uap, tanpa kondensasi', tdark(d.Tout), 'end')}
+      ${tag(395, 245, 'Q = ' + f(d.Q, 2) + ' MW', 'ke air laut', CY.sw)}`;
     return { svg: svg(body, `<linearGradient id="${u}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:${tcol(d.Tin)}" stop-opacity=".3"/><stop offset="1" style="stop-color:${tcol(d.Tout)}" stop-opacity=".3"/></linearGradient>`),
       hs: [
-        { n: 1, x: 140, y: 60, t: 'Refrigerant inlet (shell side)', b: `Hot vapour at ${f(d.Tin)} °C from the compressor flows around the tubes.` },
-        { n: 2, x: 250, y: 132, t: 'Seawater tubes', b: 'Seawater flows inside the tubes, against the refrigerant. Refrigerant outlet = seawater temperature + approach.' },
-        { n: 3, x: 200, y: 98, t: 'Baffles', b: 'Plates that turn the shell-side flow back and forth across the tubes, raising its velocity and heat-transfer coefficient.' },
-        d.condense ? { n: 4, x: 110, y: 200, t: 'Condensate', b: 'PR condenses on the cold tube surface (latent heat). To leave fully liquid, the PR pressure must be at least its bubble pressure at the outlet temperature.' }
-          : { n: 4, x: 110, y: 200, t: 'Sensible cooling only', b: 'The dew point of LR and SR at their pressure lies below seawater temperature, so nothing condenses here.' },
-        { n: 5, x: 360, y: 235, t: 'Outlet', b: `Refrigerant leaves at ${f(d.Tout)} °C towards the ${d.next}.` }] };
+        { n: 1, x: 140, y: 60, t: 'Masukan refrigeran (sisi shell)', b: `Uap panas ${f(d.Tin)} °C dari kompresor mengalir di sekeliling tube.` },
+        { n: 2, x: 250, y: 132, t: 'Tube air laut', b: 'Air laut mengalir di dalam tube, berlawanan arah dengan refrigeran. Suhu keluar refrigeran = suhu air laut + approach.' },
+        { n: 3, x: 200, y: 98, t: 'Baffle', b: 'Pelat yang membelokkan aliran sisi shell bolak-balik melintasi tube, sehingga kecepatan dan koefisien perpindahan panasnya naik.' },
+        d.condense ? { n: 4, x: 110, y: 200, t: 'Kondensat', b: 'PR mengembun di permukaan tube yang dingin (panas laten). Supaya keluar sebagai cairan penuh, tekanan PR minimal harus sama dengan tekanan gelembungnya pada suhu keluar.' }
+          : { n: 4, x: 110, y: 200, t: 'Hanya pendinginan sensibel', b: 'Titik embun LR dan SR pada tekanannya berada di bawah suhu air laut, jadi tidak ada yang mengembun di sini.' },
+        { n: 5, x: 360, y: 235, t: 'Keluaran', b: `Refrigeran keluar pada ${f(d.Tout)} °C menuju ${d.next}.` }] };
   }
 
   // ---------------- plate-fin precooler ----------------
@@ -96,13 +96,13 @@
         <text x="${L.boil ? 354 : 80}" y="${y + 21}" text-anchor="${L.boil ? 'start' : 'end'}" font-size="10" style="fill:${MUT}">${f(L.Tin)} → ${f(L.Tout)} °C</text>`;
     });
     const defs = d.layers.map((L, i) => grad(u + 'g' + i, tcol(L.Tin), tcol(L.Tout)) + ar(u + 'm' + i, L.color)).join('');
-    body += tag(220, 16, d.title, 'Q = ' + f(d.Q, 2) + ' MW · min ΔT ' + f(d.dT, 2) + ' K', d.dT > 0 ? INK : 'var(--color-bad)');
+    body += tag(220, 16, d.title, 'Q = ' + f(d.Q, 2) + ' MW · ΔT min ' + f(d.dT, 2) + ' K', d.dT > 0 ? INK : 'var(--color-bad)');
     return { svg: svg(body, defs), hs: [
-      { n: 1, x: 300, y: top + 10, t: 'Layers (passages)', b: 'The core is a stack of brazed aluminium layers. Each stream has its own layers; hot layers and boiling-PR layers alternate.' },
-      { n: 2, x: 150, y: top + gap + 10, t: 'Fins', b: 'Corrugated fins inside each layer multiply the heat-transfer surface (hundreds of m² per m³) and carry the pressure.' },
-      { n: 3, x: 250, y: top + gap * (n - 1) + 10, t: 'Boiling PR', b: `PR arrives from the valve as liquid with a little vapour (${f(d.vfIn * 100, 1)} %) and boils with a temperature glide from ${f(d.TcIn)} °C to ${f(d.TcOut)} °C (10 K superheat at the end). The number of bubbles follows the vapour fraction.` },
-      { n: 4, x: 128, y: top - 18, t: 'Parting sheets', b: 'Flat plates between the layers: heat passes through them, the fluids never mix.' },
-      { n: 5, x: 404, y: top + gap * (n - 1) + 34, t: 'Counter-current flow', b: `Hot streams (left → right) and PR (right → left) flow against each other, so the temperature difference can stay small along the whole core. Narrowest approach ${f(d.dT, 2)} K.` }] };
+      { n: 1, x: 300, y: top + 10, t: 'Lapisan (kanal)', b: 'Core adalah tumpukan lapisan aluminium yang di-brazing. Setiap aliran punya lapisannya sendiri. Lapisan panas dan lapisan PR yang mendidih bergantian.' },
+      { n: 2, x: 150, y: top + gap + 10, t: 'Fin', b: 'Fin bergelombang di dalam setiap lapisan melipatgandakan luas perpindahan panas (ratusan m² per m³) dan ikut menahan tekanan.' },
+      { n: 3, x: 250, y: top + gap * (n - 1) + 10, t: 'PR mendidih', b: `PR datang dari katup sebagai cairan dengan sedikit uap (${f(d.vfIn * 100, 1)} %) dan mendidih dengan glide suhu dari ${f(d.TcIn)} °C ke ${f(d.TcOut)} °C (superheat 10 K di ujungnya). Jumlah gelembung mengikuti fraksi uap.` },
+      { n: 4, x: 128, y: top - 18, t: 'Parting sheet', b: 'Pelat datar di antara lapisan. Panas melewatinya, tapi fluidanya tidak pernah bercampur.' },
+      { n: 5, x: 404, y: top + gap * (n - 1) + 34, t: 'Aliran berlawanan arah', b: `Aliran panas (kiri → kanan) dan PR (kanan → kiri) mengalir berlawanan, jadi beda suhu bisa tetap kecil sepanjang core. Approach tersempit ${f(d.dT, 2)} K.` }] };
   }
 
   // ---------------- spiral-wound heat exchanger ----------------
@@ -128,13 +128,13 @@
       ${pipe([[x0 - 2, y0 + h - 30], [70, y0 + h - 30]], tcol(d.shell.Tout), 9)}
       ${thermo(40, 40, d.shell.Tin, 'shell, top')}${thermo(40, 150, d.shell.Tout, 'shell, outlet')}
       ${legend}
-      ${tag(352, 86 + d.tubes.length * 38 + 4, 'Q = ' + f(d.Q, 2) + ' MW', 'min ΔT ' + f(d.dT, 2) + ' K', d.dT > 0 ? INK : 'var(--color-bad)')}`;
+      ${tag(352, 86 + d.tubes.length * 38 + 4, 'Q = ' + f(d.Q, 2) + ' MW', 'ΔT min ' + f(d.dT, 2) + ' K', d.dT > 0 ? INK : 'var(--color-bad)')}`;
     return { svg: svg(body, defs), hs: [
-      { n: 1, x: x0 + w / 2 + 32, y: y0 + h - 40, t: 'Spiral tube bundle', b: 'Thousands of small tubes wound in helices around the core. The process streams rise inside the tubes; their colour changes from inlet temperature (bottom) to outlet (top).' },
-      { n: 2, x: x0 + w / 2, y: y0 + 120, t: 'Mandrel (core pipe)', b: 'Centre pipe the tubes are wound on. The helical winding packs a great tube length into a compact shell and tolerates thermal contraction.' },
-      { n: 3, x: x0 + 22, y: y0 + 24, t: 'Shell-side distributor', b: 'Spreads the refrigerant from the JT valve evenly over the bundle. Uneven distribution creates local pinches.' },
-      { n: 4, x: x0 + w + 58, y: y0 + 8, t: 'JT valve at the top', b: `The refrigerant that was cooled in its own tubes expands to about ${f(d.shell.P, 1)} bar: ${f(d.shell.vf * 100, 1)} % flashes at once, the rest boils on the shell side.` },
-      { n: 5, x: 92, y: y0 + h - 42, t: 'Vapour leaves the shell', b: `The refrigerant falls while boiling with a glide from ${f(d.shell.Tin)} to ${f(d.shell.Tout)} °C and leaves as vapour 10 K above its dew point, to the compressor.` }] };
+      { n: 1, x: x0 + w / 2 + 32, y: y0 + h - 40, t: 'Bundel tube spiral', b: 'Ribuan tube kecil dililit berbentuk heliks di sekeliling inti. Aliran proses naik di dalam tube. Warnanya berubah dari suhu masuk (bawah) ke suhu keluar (atas).' },
+      { n: 2, x: x0 + w / 2, y: y0 + 120, t: 'Mandrel (pipa inti)', b: 'Pipa tengah tempat tube dililit. Lilitan heliks memuat tube yang sangat panjang ke dalam shell yang ringkas dan tahan terhadap kontraksi termal.' },
+      { n: 3, x: x0 + 22, y: y0 + 24, t: 'Distributor sisi shell', b: 'Menyebar refrigeran dari katup JT secara merata ke bundel. Distribusi yang tidak merata menimbulkan pinch lokal.' },
+      { n: 4, x: x0 + w + 58, y: y0 + 8, t: 'Katup JT di puncak', b: `Refrigeran yang sudah didinginkan di tube-nya sendiri diekspansi sampai sekitar ${f(d.shell.P, 1)} bar. ${f(d.shell.vf * 100, 1)} % langsung ter-flash, sisanya mendidih di sisi shell.` },
+      { n: 5, x: 92, y: y0 + h - 42, t: 'Uap keluar dari shell', b: `Refrigeran turun sambil mendidih dengan glide dari ${f(d.shell.Tin)} ke ${f(d.shell.Tout)} °C, lalu keluar sebagai uap 10 K di atas titik embunnya menuju kompresor.` }] };
   }
 
   // ---------------- valve ----------------
@@ -152,10 +152,10 @@
       ${gauge(95, 80, d.Pin, 60, 'in')}${gauge(345, 80, d.Pout, 60, 'out')}
       ${thermo(60, 220, d.Tin, 'subcooled liquid')}${thermo(300, 220, d.Tout, f(d.vf * 100, 1) + ' % vapour')}`;
     return { svg: svg(body), hs: [
-      { n: 1, x: 220, y: 146, t: 'Plug and seat (throat)', b: 'Narrow gap between plug and seat; the actuator sets its opening. The steady-state model only needs h<sub>out</sub> = h<sub>in</sub> and P<sub>out</sub>.' },
-      { n: 2, x: 110, y: 168, t: 'Subcooled liquid', b: `Enters at ${f(d.Tin)} °C and ${f(d.Pin, 1)} bar: below its boiling point at this pressure, so 100 % liquid.` },
-      { n: 3, x: 330, y: 168, t: 'Flash zone', b: `At ${f(d.Pout, 2)} bar the boiling point is far lower. ${f(d.vf * 100, 1)} % of the liquid flashes at once; its latent heat comes from the liquid itself, which drops to ${f(d.Tout)} °C. The number of bubbles follows this fraction.` },
-      { n: 4, x: 220, y: 24, t: 'Actuator and stem', b: 'Moves the plug. In the plant it is driven by the superheat (SH) or drum-level controller.' }] };
+      { n: 1, x: 220, y: 146, t: 'Plug dan seat (throat)', b: 'Celah sempit antara plug dan seat. Aktuator mengatur bukaannya. Model steady state hanya membutuhkan h<sub>out</sub> = h<sub>in</sub> dan P<sub>out</sub>.' },
+      { n: 2, x: 110, y: 168, t: 'Cairan subcooled', b: `Masuk pada ${f(d.Tin)} °C dan ${f(d.Pin, 1)} bar, di bawah titik didihnya pada tekanan ini. Jadi 100 % cair.` },
+      { n: 3, x: 330, y: 168, t: 'Zona flash', b: `Pada ${f(d.Pout, 2)} bar titik didihnya jauh lebih rendah. ${f(d.vf * 100, 1)} % cairan langsung ter-flash. Panas latennya diambil dari cairan itu sendiri, yang suhunya turun ke ${f(d.Tout)} °C. Jumlah gelembung mengikuti fraksi ini.` },
+      { n: 4, x: 220, y: 24, t: 'Aktuator dan stem', b: 'Menggerakkan plug. Di plant, aktuator digerakkan oleh pengendali superheat (SH) atau level drum.' }] };
   }
 
   // ---------------- drum / separator / suction drum ----------------
@@ -173,16 +173,16 @@
       ${d.mode !== 'suction' ? pipe([[x0 + w / 2, y0 + h + 2], [x0 + w / 2, 288]], tcol(d.T), 9) : ''}
       ${pipe([[20, y0 + 110], [x0 - 2, y0 + 110]], tcol(d.T), 10)}
       ${d.mode === 'thermo' ? pipe([[x0 + w + 2, y0 + h - 40], [380, y0 + h - 40], [380, y0 + 70], [x0 + w + 2, y0 + 70]], tcol(d.T), 7) + `<rect x="362" y="${y0 + 95}" width="36" height="80" style="fill:var(--color-cool-soft);stroke:${INK}" stroke-width="1.4"/><text x="380" y="${y0 + 140}" text-anchor="middle" font-size="10" font-weight="600" style="fill:${INK}">HX</text>` : ''}
-      ${d.mode === 'suction' ? `<g transform="translate(360 170)"><path d="M-40 0 A 40 40 0 0 1 40 0" style="fill:${PAPER};stroke:${INK}" stroke-width="1.4"/><path d="M-40 0 A 40 40 0 0 1 -12.4 -38" fill="none" style="stroke:var(--color-bad-soft)" stroke-width="7"/><line x1="0" y1="0" x2="${(32 * Math.cos(Math.PI * (1 - Math.min(1, d.SH / 20)))).toFixed(1)}" y2="${(-32 * Math.sin(Math.PI * (1 - Math.min(1, d.SH / 20)))).toFixed(1)}" style="stroke:var(--color-bad)" stroke-width="3" stroke-linecap="round"/><circle r="4" style="fill:${INK}"/><text y="18" text-anchor="middle" font-size="12" font-weight="700" style="fill:${INK}">${f(d.SH, 1)} K</text><text y="32" text-anchor="middle" font-size="10" style="fill:${MUT}">superheat (limit 10)</text></g>` : ''}
-      ${tag(70, 238, f(d.T) + ' °C · ' + f(d.P, 2) + ' bar', d.mode === 'suction' ? 'dry vapour' : d.mode === 'acc' ? 'liquid inventory' : f(d.beta * 100, 1) + ' % vapour', tdark(d.T))}`;
+      ${d.mode === 'suction' ? `<g transform="translate(360 170)"><path d="M-40 0 A 40 40 0 0 1 40 0" style="fill:${PAPER};stroke:${INK}" stroke-width="1.4"/><path d="M-40 0 A 40 40 0 0 1 -12.4 -38" fill="none" style="stroke:var(--color-bad-soft)" stroke-width="7"/><line x1="0" y1="0" x2="${(32 * Math.cos(Math.PI * (1 - Math.min(1, d.SH / 20)))).toFixed(1)}" y2="${(-32 * Math.sin(Math.PI * (1 - Math.min(1, d.SH / 20)))).toFixed(1)}" style="stroke:var(--color-bad)" stroke-width="3" stroke-linecap="round"/><circle r="4" style="fill:${INK}"/><text y="18" text-anchor="middle" font-size="12" font-weight="700" style="fill:${INK}">${f(d.SH, 1)} K</text><text y="32" text-anchor="middle" font-size="10" style="fill:${MUT}">superheat (batas 10)</text></g>` : ''}
+      ${tag(70, 238, f(d.T) + ' °C · ' + f(d.P, 2) + ' bar', d.mode === 'suction' ? 'uap kering' : d.mode === 'acc' ? 'inventori cair' : f(d.beta * 100, 1) + ' % uap', tdark(d.T))}`;
     const defs = `<pattern id="${u}" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0L6 6M6 0L0 6" style="stroke:${MUT}" stroke-width=".8"/></pattern>`;
     const hs = [
-      { n: 1, x: 70, y: y0 + 98, t: 'Inlet', b: d.mode === 'suction' ? 'Superheated vapour returning from the cold side of the exchanger.' : d.mode === 'acc' ? 'Condensed PR from the seawater condensers.' : `Two-phase mixture from the valve: ${f(d.beta * 100, 1)} % vapour.` },
-      { n: 2, x: x0 + w / 2 + 34, y: y0 + 32, t: 'Demister (mesh pad)', b: 'Wire mesh that catches fine droplets carried by the vapour, so what leaves the top is vapour only.' },
-      { n: 3, x: x0 + 24, y: ly + 18, t: d.mode === 'suction' ? 'Drain' : 'Liquid level', b: d.mode === 'suction' ? 'At the design point no liquid arrives. In a transient, liquid that is caught drains here instead of reaching the compressor.' : d.mode === 'acc' ? 'In = out at steady state (dM/dt = 0). The level moves only in transients, where it is controlled.' : 'Gravity separates the phases: dense liquid below, vapour above. The vapour is richer in the light components (K > 1).' },
-      { n: 4, x: x0 + w / 2 + 24, y: 14, t: 'Vapour outlet', b: d.mode === 'suction' ? 'To the compressor suction.' : d.mode === 'thermo' ? 'Flash vapour goes straight to the PR compressor.' : d.mode === 'acc' ? 'Vapour space above the liquid; its pressure is the PR condensing pressure.' : 'Vapour and liquid are fed separately to the SWHE shell-side distributor.' }];
-    if (d.mode === 'thermo') hs.push({ n: 5, x: 400, y: y0 + 70, t: 'Thermosiphon loop', b: 'Liquid falls into the precooler passages under its own weight, boils, and the lighter two-phase mixture rises back to the drum. No pump.' });
-    if (d.mode === 'suction') hs.push({ n: 5, x: 360, y: 120, t: 'Superheat', b: 'Distance of the vapour temperature above its dew point at suction pressure. The limit is 10 K; at the optimum it sits on the limit.' });
+      { n: 1, x: 70, y: y0 + 98, t: 'Masukan', b: d.mode === 'suction' ? 'Uap superheated yang kembali dari sisi dingin heat exchanger.' : d.mode === 'acc' ? 'PR terkondensasi dari kondensor air laut.' : `Campuran dua fasa dari katup: ${f(d.beta * 100, 1)} % uap.` },
+      { n: 2, x: x0 + w / 2 + 34, y: y0 + 32, t: 'Demister (mesh pad)', b: 'Jaring kawat yang menangkap tetesan halus yang terbawa uap, jadi yang keluar dari atas hanya uap.' },
+      { n: 3, x: x0 + 24, y: ly + 18, t: d.mode === 'suction' ? 'Drain' : 'Level cairan', b: d.mode === 'suction' ? 'Di titik desain tidak ada cairan yang datang. Saat transien, cairan yang tertangkap dibuang di sini sehingga tidak sampai ke kompresor.' : d.mode === 'acc' ? 'Masuk = keluar pada steady state (dM/dt = 0). Level hanya bergerak saat transien, dan saat itu level dikendalikan.' : 'Gravitasi memisahkan fasa: cairan yang lebih berat di bawah, uap di atas. Uap lebih kaya komponen ringan (K > 1).' },
+      { n: 4, x: x0 + w / 2 + 24, y: 14, t: 'Keluaran uap', b: d.mode === 'suction' ? 'Menuju suction kompresor.' : d.mode === 'thermo' ? 'Uap flash langsung menuju kompresor PR.' : d.mode === 'acc' ? 'Ruang uap di atas cairan. Tekanannya adalah tekanan kondensasi PR.' : 'Uap dan cairan diumpankan terpisah ke distributor sisi shell SWHE.' }];
+    if (d.mode === 'thermo') hs.push({ n: 5, x: 400, y: y0 + 70, t: 'Loop thermosiphon', b: 'Cairan turun ke kanal precooler karena beratnya sendiri, mendidih, lalu campuran dua fasa yang lebih ringan naik kembali ke drum. Tanpa pompa.' });
+    if (d.mode === 'suction') hs.push({ n: 5, x: 360, y: 120, t: 'Superheat', b: 'Selisih suhu uap di atas titik embunnya pada tekanan suction. Batasnya 10 K, dan di optimum nilainya tepat di batas itu.' });
     return { svg: svg(body, defs), hs };
   }
 
@@ -196,11 +196,11 @@
       <rect x="274" y="105" width="110" height="90" rx="10" style="fill:${on ? 'var(--color-accent-soft)' : STEEL};stroke:${INK}" stroke-width="1.8"/>
       <text x="329" y="146" text-anchor="middle" font-size="22" font-weight="700" style="fill:${INK}">G</text><text x="329" y="170" text-anchor="middle" font-size="12" font-weight="600" style="fill:${INK}">${f(d.W * 1000, 0)} kW</text>
       ${pipe([[20, 60], [100, 96]], tcol(d.Tin), 11)}${pipe([[150, 226], [150, 286]], tcol(d.Tout), 11)}
-      ${tag(70, 20, 'SR liquid ' + f(d.Tin) + ' °C', f(d.Pin, 1) + ' bar', CY.sr)}${tag(290, 240, 'out ' + f(d.Tout) + ' °C', 'flash ' + f(d.vfOn * 100, 1) + ' % (valve alone ' + f(d.vfOff * 100, 1) + ' %)', CY.sr)}`;
+      ${tag(70, 20, 'SR cair ' + f(d.Tin) + ' °C', f(d.Pin, 1) + ' bar', CY.sr)}${tag(290, 240, 'keluar ' + f(d.Tout) + ' °C', 'flash ' + f(d.vfOn * 100, 1) + ' % (katup saja ' + f(d.vfOff * 100, 1) + ' %)', CY.sr)}`;
     return { svg: svg(body), hs: [
-      { n: 1, x: 150, y: 110, t: 'Runner', b: 'High-pressure liquid drives the runner blades. Work is taken out of the fluid, so the expansion is close to isentropic (η ≈ 0.80).' },
-      { n: 2, x: 329, y: 112, t: 'Generator', b: 'Turns the shaft work into electricity and lowers what the gas turbines must supply.' },
-      { n: 3, x: 150, y: 250, t: 'Outlet', b: 'Lower enthalpy than after a valve: colder and less flash. A JT valve after the expander takes the rest of the pressure drop.' }] };
+      { n: 1, x: 150, y: 110, t: 'Runner', b: 'Cairan bertekanan tinggi menggerakkan sudu runner. Kerja diambil dari fluida, jadi ekspansinya mendekati isentropik (η ≈ 0.80).' },
+      { n: 2, x: 329, y: 112, t: 'Generator', b: 'Mengubah kerja poros menjadi listrik dan mengurangi daya yang harus dipasok gas turbine.' },
+      { n: 3, x: 150, y: 250, t: 'Keluaran', b: 'Entalpinya lebih rendah daripada setelah katup, jadi lebih dingin dan flash lebih sedikit. Katup JT setelah expander mengambil sisa pressure drop.' }] };
   }
 
   // ---------------- ratio controller ----------------
@@ -216,12 +216,12 @@
       <line x1="235" y1="178" x2="235" y2="218" style="stroke:${INK}" stroke-dasharray="4 3" stroke-width="1.4"/>
       ${pipe([[20, 232], [330, 232], [330, 96]], d.src_color, 9)}${parts}
       <polygon points="222,222 222,242 235,232" style="fill:${PAPER};stroke:${INK}" stroke-width="1.4"/><polygon points="248,222 248,242 235,232" style="fill:${PAPER};stroke:${INK}" stroke-width="1.4"/>
-      ${tag(110, 18, d.loop + ' loop', f(d.Floop, 0) + ' mol/s', d.color)}${tag(110, 256, 'make-up ' + f(d.r * d.Floop, 1) + ' mol/s', 'from ' + d.src, INK)}`;
+      ${tag(110, 18, 'loop ' + d.loop, f(d.Floop, 0) + ' mol/s', d.color)}${tag(110, 256, 'make-up ' + f(d.r * d.Floop, 1) + ' mol/s', 'dari ' + d.src, INK)}`;
     return { svg: svg(body), hs: [
-      { n: 1, x: 152, y: 62, t: 'Flow transmitter (FT)', b: 'Measures the refrigerant circulation: the “wild” flow this controller does not manipulate.' },
-      { n: 2, x: 168, y: 140, t: 'Ratio station', b: 'Make-up setpoint = r × loop flow. Changing r is how the plant moves the refrigerant composition.' },
-      { n: 3, x: 262, y: 222, t: 'Make-up valve', b: 'The one valve of this loop: the flow controller (FFC) moves it so the make-up follows its setpoint.' },
-      { n: 4, x: 350, y: 120, t: 'Injection point', b: 'Make-up joins the loop: z<sub>loop</sub> = (1 − r) z<sub>loop,0</sub> + r z<sub>source</sub>, and every phase boundary of the loop moves with it.' }] };
+      { n: 1, x: 152, y: 62, t: 'Flow transmitter (FT)', b: 'Mengukur sirkulasi refrigeran, yaitu laju “wild” yang tidak dimanipulasi pengendali ini.' },
+      { n: 2, x: 168, y: 140, t: 'Ratio station', b: 'Setpoint make-up = r × laju loop. Mengubah r adalah cara plant menggeser komposisi refrigeran.' },
+      { n: 3, x: 262, y: 222, t: 'Katup make-up', b: 'Satu-satunya katup di loop ini. Flow controller (FFC) menggerakkannya supaya make-up mengikuti setpoint-nya.' },
+      { n: 4, x: 350, y: 120, t: 'Titik injeksi', b: 'Make-up bergabung ke loop: z<sub>loop</sub> = (1 − r) z<sub>loop,0</sub> + r z<sub>source</sub>. Setiap batas fasa loop ikut bergeser.' }] };
   }
 
   // ---------------- gas-turbine generator ----------------
@@ -235,13 +235,13 @@
       <rect x="300" y="143" width="36" height="14" style="fill:${STEEL2};stroke:${INK}"/><rect x="336" y="110" width="88" height="80" rx="10" style="fill:${PAPER};stroke:${INK}" stroke-width="1.8"/><text x="380" y="150" text-anchor="middle" font-size="22" font-weight="700" style="fill:${INK}">G</text><text x="380" y="172" text-anchor="middle" font-size="12" font-weight="600" style="fill:${INK}">${f(d.Wel, 2)} MW</text>
       ${pipe([[170, 30], [170, 110]], CY.feed, 9)}${pipe([[300, 96], [320, 64]], MUT, 10)}${puffs}
       ${tag(110, 14, 'fuel gas ' + f(d.fuel, 1) + ' MMBtu/h', '≈ ' + f(d.cost, 0) + ' USD/h', INK)}${tag(372, 20, 'CO₂ ' + f(d.co2, 2) + ' t/h', '≈ ' + f(d.costCO2, 0) + ' USD/h', MUT)}
-      ${tag(85, 236, 'air compressor', '', INK)}${tag(255, 236, 'turbine', '', INK)}`;
+      ${tag(85, 236, 'kompresor udara', '', INK)}${tag(255, 236, 'turbin', '', INK)}`;
     return { svg: svg(body), hs: [
-      { n: 1, x: 85, y: 100, t: 'Air compressor', b: 'Compresses combustion air; it takes most of the turbine work.' },
-      { n: 2, x: 170, y: 124, t: 'Combustor', b: 'Burns the plant\'s own gas. Fuel = W<sub>el</sub> / η<sub>GT</sub> (0.40 LHV); HHV = 1.109 × LHV. The flame grows with the fuel rate.' },
-      { n: 3, x: 255, y: 100, t: 'Turbine', b: 'Hot gas expands through the turbine, which drives the air compressor and the generator.' },
-      { n: 4, x: 312, y: 56, t: 'Exhaust', b: 'CO₂ = 53.06 kg per MMBtu HHV, priced at the EU ETS allowance price in the objective.' },
-      { n: 5, x: 380, y: 120, t: 'Generator', b: 'Electricity to the five compressor motors. Mainland grid supply = 0 in the base case.' }] };
+      { n: 1, x: 85, y: 100, t: 'Kompresor udara', b: 'Mengompresi udara pembakaran. Kompresor ini memakai sebagian besar kerja turbin.' },
+      { n: 2, x: 170, y: 124, t: 'Combustor', b: 'Membakar gas milik plant sendiri. Bahan bakar = W<sub>el</sub> / η<sub>GT</sub> (0.40 LHV), HHV = 1.109 × LHV. Nyala api membesar mengikuti laju bahan bakar.' },
+      { n: 3, x: 255, y: 100, t: 'Turbin', b: 'Gas panas berekspansi melewati turbin, yang menggerakkan kompresor udara dan generator.' },
+      { n: 4, x: 312, y: 56, t: 'Exhaust', b: 'CO₂ = 53.06 kg per MMBtu HHV, dihargai dengan harga allowance EU ETS di fungsi objektif.' },
+      { n: 5, x: 380, y: 120, t: 'Generator', b: 'Listrik untuk lima motor kompresor. Pasokan grid daratan = 0 di kasus dasar.' }] };
   }
 
   root.CUT = { tcol, compressor, swcooler, platefin, swhe, valve, drum, expander, ratio, gtg };

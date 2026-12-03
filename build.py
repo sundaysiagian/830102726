@@ -251,6 +251,10 @@ method = {
 }
 
 contours = json.load(open(DAT + 'contours.json'))
+for _k, _t in {'A': ('Suhu NG setelah PCHX2 vs setelah LCHX', 'T NG setelah PCHX2 (°C)', 'T NG setelah LCHX (°C)'),
+               'B': ('Komposisi LR: metana vs propana (etana sebagai penyeimbang), batas ±0.1 di sekitar nominal', 'Fraksi mol metana LR', 'Fraksi mol propana LR'),
+               'C': ('Komposisi PR vs tekanan menengah PR', 'Fraksi mol etana PR', 'Tekanan menengah PR Pm (bar)')}.items():
+    if _k in contours: contours[_k]['title'], contours[_k]['xlab'], contours[_k]['ylab'] = _t
 socg = json.load(open(DAT + 'soc_grid.json'))
 socg = {'Pms': socg['Pms'], 'Tsws': socg['Tsws'], 'rows': socg['rows']}
 audit = json.load(open(DAT + 'audit_grid.json'))

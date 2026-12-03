@@ -50,16 +50,16 @@
       const pGlobal = ends[order[0]].n / (NB * NB);
       let showBasins = false, starts = [], N = 5;
       const bar = $('#lgbar');
-      toggle(bar, { label: 'Show basins of attraction', value: false, on: v => { showBasins = v; draw(); } });
-      slider(bar, { label: 'Random starts', min: 1, max: 20, step: 1, value: 5, on: v => { N = v; info(); } });
-      const run = h('button', { class: 'btn primary', type: 'button' }, 'Run multi-start'); bar.appendChild(run);
-      const clr = h('button', { class: 'btn', type: 'button' }, 'Clear'); bar.appendChild(clr);
+      toggle(bar, { label: 'Tampilkan basin of attraction', value: false, on: v => { showBasins = v; draw(); } });
+      slider(bar, { label: 'Titik awal acak', min: 1, max: 20, step: 1, value: 5, on: v => { N = v; info(); } });
+      const run = h('button', { class: 'btn primary', type: 'button' }, 'Jalankan multi-start'); bar.appendChild(run);
+      const clr = h('button', { class: 'btn', type: 'button' }, 'Hapus'); bar.appendChild(clr);
       run.addEventListener('click', () => { starts = []; for (let i = 0; i < N; i++) { let u; do { u = [Math.random(), Math.random()]; } while (sfn(u) <= 0); starts.push(solve(u)); } draw(); info(); });
       clr.addEventListener('click', () => { starts = []; draw(); info(); });
       let fr = null;
       function draw() {
         const n = 50, xs = Array.from({ length: n }, (_, i) => (i + 0.5) / n);
-        fr = C.heat($('#lgplot'), { xs, ys: xs, xlab: 'Decision u₁ (scaled)', ylab: 'Decision u₂ (scaled)', height: 460, vmin: 0, vmax: 0.9,
+        fr = C.heat($('#lgplot'), { xs, ys: xs, xlab: 'Keputusan u₁ (diskalakan)', ylab: 'Keputusan u₂ (diskalakan)', height: 460, vmin: 0, vmax: 0.9,
           cell: (i, j) => { const u = [xs[i], xs[j]]; const v = f(u) - fmin; return { v, bad: sfn(u) < 0, tip: `u = (${f2(u[0])}, ${f2(u[1])})\nloss = ${f3(v)}` }; } });
         if (showBasins) {
           const d = 1 / NB;
@@ -67,7 +67,7 @@
         }
         // constraint line
         C.s('line', { x1: fr.x(0.55), y1: fr.y(1), x2: fr.x(1), y2: fr.y(0.25), class: 'cons' }, fr.plot);
-        order.slice(0, 3).forEach((k, r) => { const e = ends[k]; C.s('circle', { cx: fr.x(e.u[0]), cy: fr.y(e.u[1]), r: r === 0 ? 9 : 7, class: 'opt o' + r }, fr.plot); C.s('text', { x: fr.x(e.u[0]) + 12, y: fr.y(e.u[1]) + 4, class: 'ptlab strong' }, fr.svg).textContent = r === 0 ? 'global optimum' : (sfn(e.u) < 0.02 ? 'local, on the limit' : 'local optimum'); });
+        order.slice(0, 3).forEach((k, r) => { const e = ends[k]; C.s('circle', { cx: fr.x(e.u[0]), cy: fr.y(e.u[1]), r: r === 0 ? 9 : 7, class: 'opt o' + r }, fr.plot); C.s('text', { x: fr.x(e.u[0]) + 12, y: fr.y(e.u[1]) + 4, class: 'ptlab strong' }, fr.svg).textContent = r === 0 ? 'optimum global' : (sfn(e.u) < 0.02 ? 'lokal, di batas' : 'optimum lokal'); });
         starts.forEach(r => addPath(r, false));
         fr.svg.addEventListener('click', ev => {
           const pt = fr.svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; const q = pt.matrixTransform(fr.svg.getScreenCTM().inverse());
@@ -88,10 +88,10 @@
       function info(r) {
         const hits = starts.filter(s => Math.abs(s.f - fmin) < 1e-3).length;
         const pN = 1 - Math.pow(1 - pGlobal, N);
-        $('#lginfo').innerHTML = (r ? `<h3>Your start</h3>${reading('Start', `(${f2(r.path[0][0])}, ${f2(r.path[0][1])})`, '')}${reading('Ended at', `(${f2(r.u[0])}, ${f2(r.u[1])})`, '')}${reading('Loss at the end', f3(r.f - fmin), '', Math.abs(r.f - fmin) < 1e-3 ? '' : 'bad')}<p>${Math.abs(r.f - fmin) < 1e-3 ? 'Lucky: this start lies in the basin of the global optimum.' : 'Stuck: the solver converged, reported success, and is not at the global optimum. Nothing in its output tells you.'}</p>` : '<h3>Click the map</h3><p>Each click runs a barrier (interior-point) search, the same idea IPOPT uses: walk downhill on J − μ ln(s), keep strictly inside the limit, shrink μ.</p>')
-          + `<h3>Multi-start</h3>${reading('Share of starts that reach the global optimum', f1(pGlobal * 100), '%')}${reading(`Chance at least 1 of ${N} random starts finds it`, f1(pN * 100), '%')}${starts.length ? reading('Your runs that found it', `${hits} of ${starts.length}`, '') : ''}<p class="caption">The basin map was computed from a ${NB} × ${NB} grid of starts. A contour map plus many starts shows whether an answer is the global one. One start never can.</p>`;
+        $('#lginfo').innerHTML = (r ? `<h3>Titik awal Anda</h3>${reading('Awal', `(${f2(r.path[0][0])}, ${f2(r.path[0][1])})`, '')}${reading('Berakhir di', `(${f2(r.u[0])}, ${f2(r.u[1])})`, '')}${reading('Loss di akhir', f3(r.f - fmin), '', Math.abs(r.f - fmin) < 1e-3 ? '' : 'bad')}<p>${Math.abs(r.f - fmin) < 1e-3 ? 'Beruntung: titik awal ini ada di basin optimum global.' : 'Terjebak: solver konvergen, melaporkan sukses, tapi tidak berada di optimum global. Tidak ada keluaran solver yang memberi tahu hal ini.'}</p>` : '<h3>Klik peta</h3><p>Setiap klik menjalankan pencarian barrier (interior-point), ide yang sama dengan IPOPT: turun mengikuti J − μ ln(s), tetap di dalam batas, lalu kecilkan μ.</p>')
+          + `<h3>Multi-start</h3>${reading('Persentase titik awal yang mencapai optimum global', f1(pGlobal * 100), '%')}${reading(`Peluang minimal 1 dari ${N} titik awal acak menemukannya`, f1(pN * 100), '%')}${starts.length ? reading('Run Anda yang menemukannya', `${hits} dari ${starts.length}`, '') : ''}<p class="caption">Peta basin dihitung dari grid titik awal ${NB} × ${NB}. Contour map ditambah banyak titik awal bisa menunjukkan apakah sebuah jawaban adalah optimum global. Satu titik awal tidak pernah bisa.</p>`;
       }
-      $('#lglegend').innerHTML = '<span><i class="key heatkey"></i>Loss, low to high</span><span><i class="key b0"></i><i class="key b1"></i><i class="key b2"></i>Basins (when shown): green ends at the global optimum, purple and blue at local ones</span><span><i class="key hatchkey"></i>Infeasible side of the limit</span><span><i class="key s-good"></i>Path to the global optimum</span><span><i class="key s-badpath"></i>Path stuck in a local optimum</span>';
+      $('#lglegend').innerHTML = '<span><i class="key heatkey"></i>Loss, rendah ke tinggi</span><span><i class="key b0"></i><i class="key b1"></i><i class="key b2"></i>Basin (bila ditampilkan): hijau berakhir di optimum global, ungu dan biru di optimum lokal</span><span><i class="key hatchkey"></i>Sisi batas yang tidak feasible</span><span><i class="key s-good"></i>Lintasan ke optimum global</span><span><i class="key s-badpath"></i>Lintasan yang terjebak di optimum lokal</span>';
       draw(); info();
     })();
 
@@ -99,8 +99,8 @@
     (function audit() {
       const A = DATA.audit; let N = 3, margin = 0.1;
       const bar = $('#aubar');
-      slider(bar, { label: 'Points where the optimiser checks ΔT', min: 2, max: 40, step: 1, value: 3, note: 'More points shrink the gap but never close it.', on: v => { N = v; draw(); } });
-      slider(bar, { label: 'Required margin', min: 0, max: 1, step: 0.05, value: 0.1, unit: 'K', fmt: v => v.toFixed(2), note: 'Standard margin: 0.1 K.', on: v => { margin = v; draw(); } });
+      slider(bar, { label: 'Titik tempat optimizer mengecek ΔT', min: 2, max: 40, step: 1, value: 3, note: 'Titik lebih banyak memperkecil celah, tapi tidak pernah menutupnya.', on: v => { N = v; draw(); } });
+      slider(bar, { label: 'Margin yang diminta', min: 0, max: 1, step: 0.05, value: 0.1, unit: 'K', fmt: v => v.toFixed(2), note: 'Margin standar: 0.1 K.', on: v => { margin = v; draw(); } });
       function profile(k) {
         const hot = A.hot[k], cold = A.cold[k];
         const Qmax = Math.min(hot[hot.length - 1][1], cold[cold.length - 1][1]);
@@ -115,13 +115,13 @@
         // optimiser: lowest cost (lowest T3 = cheapest) such that the constraint it sees holds
         const pick = key => P.filter(p => p[key] >= margin).sort((a, b) => a.cost - b.cost)[0];
         const seen = pick('seenMin'), inside = pick('trueMin');
-        C.lines($('#auprof'), { xlim: [0, 1], ylim: [Math.min(-1, ...seen.fine.map(p => p[1])) - 0.2, Math.max(...seen.fine.map(p => p[1])) + 0.5], xlab: 'Position along the subcooling exchanger (fraction of duty)', ylab: 'Local ΔT = T_hot − T_cold (K)', height: 300,
-          series: [{ pts: seen.fine, cls: 's-accent', label: 'True ΔT profile' }, { pts: seen.coarse, type: 'points', cls: 's-warnpt', label: 'Points the optimiser checks', r: 5 }],
+        C.lines($('#auprof'), { xlim: [0, 1], ylim: [Math.min(-1, ...seen.fine.map(p => p[1])) - 0.2, Math.max(...seen.fine.map(p => p[1])) + 0.5], xlab: 'Posisi sepanjang subcooling exchanger (fraksi beban)', ylab: 'ΔT lokal = T_hot − T_cold (K)', height: 300,
+          series: [{ pts: seen.fine, cls: 's-accent', label: 'Profil ΔT sebenarnya' }, { pts: seen.coarse, type: 'points', cls: 's-warnpt', label: 'Titik yang dicek optimizer', r: 5 }],
           annotations: [{ type: 'hline', y: margin, cls: 'limit', text: `margin ${f2(margin)} K`, tx: 0.02 }, { type: 'hline', y: 0, cls: '' }], legend: true });
-        C.lines($('#aucost'), { xlim: [A.T3[0], A.T3[A.T3.length - 1]], ylim: [Math.min(...A.cost) - 3, Math.max(...A.cost) + 3], xlab: 'Decision: NG temperature after liquefaction (°C)', ylab: 'Fuel + CO₂ cost (USD/h)', height: 300,
-          series: [{ pts: P.map(p => [p.t, p.cost]), cls: 's-muted' }, { pts: P.filter(p => p.trueMin >= margin).map(p => [p.t, p.cost]), cls: 's-accent', label: 'Truly feasible' }, { pts: [[seen.t, seen.cost]], type: 'points', cls: 's-warnpt', r: 6, label: 'Chosen with point checks' }, { pts: [[inside.t, inside.cost]], type: 'points', cls: 's-accent', r: 6, label: 'Chosen with the limit inside' }], legend: true });
+        C.lines($('#aucost'), { xlim: [A.T3[0], A.T3[A.T3.length - 1]], ylim: [Math.min(...A.cost) - 3, Math.max(...A.cost) + 3], xlab: 'Keputusan: suhu NG setelah liquefaction (°C)', ylab: 'Biaya bahan bakar + CO₂ (USD/h)', height: 300,
+          series: [{ pts: P.map(p => [p.t, p.cost]), cls: 's-muted' }, { pts: P.filter(p => p.trueMin >= margin).map(p => [p.t, p.cost]), cls: 's-accent', label: 'Benar-benar feasible' }, { pts: [[seen.t, seen.cost]], type: 'points', cls: 's-warnpt', r: 6, label: 'Dipilih dengan cek titik' }, { pts: [[inside.t, inside.cost]], type: 'points', cls: 's-accent', r: 6, label: 'Dipilih dengan batas di dalam model' }], legend: true });
         const bad = seen.trueMin < margin;
-        $('#auinfo').innerHTML = `<div class="readings two">${reading('Checked at points: chosen T', f2(seen.t), '°C')}${reading('ΔT it saw', f2(seen.seenMin), 'K')}${reading('True minimum ΔT there', f2(seen.trueMin), 'K', bad ? 'bad' : '')}${reading('Constraint inside: chosen T', f2(inside.t), '°C')}${reading('True minimum ΔT there', f2(inside.trueMin), 'K')}${reading('Apparent saving of the point check', f1(inside.cost - seen.cost), 'USD/h')}</div><p>${bad ? `With ${N} check points the optimiser “saves” ${f1(inside.cost - seen.cost)} USD/h by running the exchanger into a temperature cross it cannot see. An audit afterwards would then fail and the case would be rerun.` : `With ${N} points the check happens to see the pinch. Move the slider down: the pinch sits mid-exchanger, so coarse checks miss it.`} When every cell is a constraint in the optimisation model, the solver cannot exploit the gaps, and the audit step disappears.</p>`;
+        $('#auinfo').innerHTML = `<div class="readings two">${reading('Cek di titik: T terpilih', f2(seen.t), '°C')}${reading('ΔT yang terlihat', f2(seen.seenMin), 'K')}${reading('ΔT minimum sebenarnya di sana', f2(seen.trueMin), 'K', bad ? 'bad' : '')}${reading('Constraint di dalam: T terpilih', f2(inside.t), '°C')}${reading('ΔT minimum sebenarnya di sana', f2(inside.trueMin), 'K')}${reading('Penghematan semu dari cek titik', f1(inside.cost - seen.cost), 'USD/h')}</div><p>${bad ? `Dengan ${N} titik cek, optimizer “menghemat” ${f1(inside.cost - seen.cost)} USD/h dengan membawa heat exchanger ke temperature cross yang tidak terlihat olehnya. Audit setelahnya akan gagal dan kasusnya harus dijalankan ulang.` : `Dengan ${N} titik, cek ini kebetulan melihat pinch. Geser slider ke bawah: pinch ada di tengah heat exchanger, jadi cek yang kasar melewatkannya.`} Bila setiap sel menjadi constraint di model optimisasi, solver tidak bisa memanfaatkan celah itu, dan langkah audit tidak diperlukan lagi.</p>`;
       }
       draw();
     })();
@@ -133,7 +133,7 @@
     (function hierarchy() {
       const L = DATA.layers;
       const W = 640, H = 420, x0 = 150, bw = 330, bh = 58, gap = 22;
-      const svg = C.s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'hier', role: 'img', 'aria-label': 'Control hierarchy' });
+      const svg = C.s('svg', { viewBox: `0 0 ${W} ${H}`, class: 'hier', role: 'img', 'aria-label': 'Hierarki kontrol' });
       const defs = C.s('defs', {}, svg); const mk = C.s('marker', { id: 'ha', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto' }, defs); C.s('path', { d: 'M0,0L10,5L0,10z', class: 'arrowhead' }, mk);
       L.forEach((l, i) => {
         const y = 10 + i * (bh + gap);
@@ -142,14 +142,14 @@
         C.s('text', { x: x0 + 14, y: y + 24, class: 'ptitle' }, g).textContent = l.name;
         C.s('text', { x: x0 + 14, y: y + 44, class: 'psub' }, g).textContent = l.short;
         C.s('text', { x: x0 - 12, y: y + 34, class: 'tick', 'text-anchor': 'end' }, svg).textContent = l.time;
-        if (l.ours) C.s('text', { x: x0 + bw + 12, y: y + 34, class: 'ptlab strong' }, svg).textContent = 'this project';
+        if (l.ours) C.s('text', { x: x0 + bw + 12, y: y + 34, class: 'ptlab strong' }, svg).textContent = 'proyek ini';
         if (i < L.length - 1) { C.s('line', { x1: x0 + bw / 2 - 20, y1: y + bh, x2: x0 + bw / 2 - 20, y2: y + bh + gap - 2, class: 'bfdln', 'marker-end': 'url(#ha)' }, svg); C.s('line', { x1: x0 + bw / 2 + 20, y1: y + bh + gap, x2: x0 + bw / 2 + 20, y2: y + bh + 2, class: 'bfdln faint', 'marker-end': 'url(#ha)' }, svg); }
         g.addEventListener('click', () => show(i)); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(i); } });
       });
-      C.s('text', { x: x0 + bw / 2 - 26, y: H - 4, class: 'bfdnote', 'text-anchor': 'end' }, svg).textContent = 'setpoints down';
-      C.s('text', { x: x0 + bw / 2 + 26, y: H - 4, class: 'bfdnote' }, svg).textContent = 'measurements up';
+      C.s('text', { x: x0 + bw / 2 - 26, y: H - 4, class: 'bfdnote', 'text-anchor': 'end' }, svg).textContent = 'setpoint turun';
+      C.s('text', { x: x0 + bw / 2 + 26, y: H - 4, class: 'bfdnote' }, svg).textContent = 'pengukuran naik';
       $('#hier').innerHTML = ''; $('#hier').appendChild(svg);
-      function show(i) { svg.querySelectorAll('.hl-layer').forEach(g => g.classList.toggle('on', +g.dataset.i === i)); const l = L[i]; $('#hierinfo').innerHTML = `<h3>${l.name} <span class="muted">(${l.time})</span></h3><p>${fill(l.what)}</p><p><b>At Hammerfest System 25.</b> ${fill(l.lng)}</p><p><b>In this project.</b> ${fill(l.us)}</p>`; }
+      function show(i) { svg.querySelectorAll('.hl-layer').forEach(g => g.classList.toggle('on', +g.dataset.i === i)); const l = L[i]; $('#hierinfo').innerHTML = `<h3>${l.name} <span class="muted">(${l.time})</span></h3><p>${fill(l.what)}</p><p><b>Di Hammerfest System 25.</b> ${fill(l.lng)}</p><p><b>Di proyek ini.</b> ${fill(l.us)}</p>`; }
       show(3);
       // optimisation vs RTO vs SOC
       const cols = DATA.compare;
@@ -163,17 +163,17 @@
       let margin = 0.1, err = 0, back = 0;
       const on = { p1: true, p2: true, p3: true, p4: false, p5: true, p6: true };
       const POL = [
-        ['p1', 'Constant Pₘ at its 11 °C optimum', 'pol1'],
-        ['p2', 'Constant Pₘ safe for the coldest sea', 'pol2'],
-        ['p3', 'Constant MP refrigerant flow share (candidate CV)', 'pol3'],
-        ['p4', 'Constant LP-casing discharge temperature (candidate CV)', 'pol4'],
-        ['p5', 'Feedback: control PCHX1 approach ΔT (active constraint)', 'pol5'],
-        ['p6', 'RTO: re-optimise from measured seawater temperature', 'pol6']
+        ['p1', 'Pₘ konstan di optimum 11 °C', 'pol1'],
+        ['p2', 'Pₘ konstan yang aman untuk laut terdingin', 'pol2'],
+        ['p3', 'Porsi laju refrigeran MP konstan (kandidat CV)', 'pol3'],
+        ['p4', 'Suhu discharge casing LP konstan (kandidat CV)', 'pol4'],
+        ['p5', 'Feedback: kendalikan approach ΔT PCHX1 (active constraint)', 'pol5'],
+        ['p6', 'RTO: optimasi ulang dari suhu air laut terukur', 'pol6']
       ];
       const bar = $('#lossbar');
-      slider(bar, { label: 'Required margin ΔT_min', min: 0, max: 1, step: 0.05, value: 0.1, unit: 'K', fmt: v => v.toFixed(2), on: v => { margin = v; draw(); } });
-      slider(bar, { label: 'Measurement bias', min: 0, max: 2, step: 0.1, value: 0, unit: 'K', fmt: v => v.toFixed(1), note: 'On the ΔT sensors for feedback; on the seawater sensor for RTO.', on: v => { err = v; draw(); } });
-      slider(bar, { label: 'Back-off added to the setpoint', min: 0, max: 2, step: 0.1, value: 0, unit: 'K', fmt: v => v.toFixed(1), note: '“Squeeze and shift”: back-off ≥ measurement error.', on: v => { back = v; draw(); } });
+      slider(bar, { label: 'Margin yang diminta ΔT_min', min: 0, max: 1, step: 0.05, value: 0.1, unit: 'K', fmt: v => v.toFixed(2), on: v => { margin = v; draw(); } });
+      slider(bar, { label: 'Bias pengukuran', min: 0, max: 2, step: 0.1, value: 0, unit: 'K', fmt: v => v.toFixed(1), note: 'Pada sensor ΔT untuk feedback, pada sensor air laut untuk RTO.', on: v => { err = v; draw(); } });
+      slider(bar, { label: 'Back-off yang ditambahkan ke setpoint', min: 0, max: 2, step: 0.1, value: 0, unit: 'K', fmt: v => v.toFixed(1), note: '“Squeeze and shift”: back-off ≥ error pengukuran.', on: v => { back = v; draw(); } });
       const tg = h('div', { class: 'polsel' }); bar.appendChild(tg);
       POL.forEach(([k, l, c]) => { const w = toggle(tg, { label: `<i class="key ${c}"></i>${l}`, value: on[k], on: v => { on[k] = v; draw(); } }); });
 
@@ -219,28 +219,28 @@
         const Jstar = Ts.map((t, j) => pmStar[j] === null ? NaN : at(j, pmStar[j], 0));
         let vmax = 0; G.rows.forEach((row, j) => row.forEach(v => { if (dTmin(v) >= margin) vmax = Math.max(vmax, v[0] - Jstar[j]); }));
         vmax = Math.min(vmax, 120);
-        const f = C.heat($('#lossmap'), { xs: Pm, ys: Ts, xlab: 'Decision u: PR medium pressure Pₘ (bar)', ylab: 'Seawater temperature d (°C)', height: 460, vmin: 0, vmax,
-          cell: (i, j) => { const v = G.rows[j][i]; const ok = dTmin(v) >= margin; return { v: v[0] - Jstar[j], bad: !ok, tip: `Pm ${Pm[i]} bar, sea ${Ts[j]} °C\ncost ${f1(v[0])} USD/h\nloss ${ok ? f1(v[0] - Jstar[j]) : '–'} USD/h\nPCHX1 min ΔT ${f2(v[2])} K` + (ok ? '' : '\ninfeasible') }; } });
+        const f = C.heat($('#lossmap'), { xs: Pm, ys: Ts, xlab: 'Keputusan u: tekanan menengah PR Pₘ (bar)', ylab: 'Suhu air laut d (°C)', height: 460, vmin: 0, vmax,
+          cell: (i, j) => { const v = G.rows[j][i]; const ok = dTmin(v) >= margin; return { v: v[0] - Jstar[j], bad: !ok, tip: `Pm ${Pm[i]} bar, laut ${Ts[j]} °C\nbiaya ${f1(v[0])} USD/h\nloss ${ok ? f1(v[0] - Jstar[j]) : '–'} USD/h\nΔT min PCHX1 ${f2(v[2])} K` + (ok ? '' : '\ntidak feasible') }; } });
         C.s('polyline', { points: Ts.map((t, j) => pmStar[j] === null ? '' : f.x(pmStar[j]) + ',' + f.y(t)).join(' '), class: 'optline' }, f.plot);
         POL.forEach(([k, l, c]) => { if (!on[k]) return; C.s('polyline', { points: res[k].map(r => f.x(r.p) + ',' + f.y(r.t)).join(' '), class: 'polline ' + c }, f.plot); res[k].forEach(r => { if (!r.feas) C.s('circle', { cx: f.x(r.p), cy: f.y(r.t), r: 4, class: 'polbad ' + c }, f.plot); }); });
         // band of the 4-11 C test range
         C.s('rect', { x: f.m.l - 10, y: f.y(11.5), width: 6, height: f.y(3.5) - f.y(11.5), class: 'band' }, f.svg);
-        $('#losslegend').innerHTML = '<span><i class="key heatkey"></i>Loss, low to high (USD/h)</span><span><i class="key hatchkey"></i>PCHX1 approach below the margin</span><span><i class="key optkey"></i>True optimum Pₘ*(d)</span><span><i class="key bandkey"></i>Test range 4–11 °C</span><span>Open circles on a policy line: that policy violates the limit there</span>';
+        $('#losslegend').innerHTML = '<span><i class="key heatkey"></i>Loss, rendah ke tinggi (USD/h)</span><span><i class="key hatchkey"></i>Approach PCHX1 di bawah margin</span><span><i class="key optkey"></i>Optimum sebenarnya Pₘ*(d)</span><span><i class="key bandkey"></i>Rentang uji 4–11 °C</span><span>Lingkaran kosong di garis kebijakan: kebijakan itu melanggar batas di sana</span>';
         // loss vs d chart
         const ser = []; let lane = 0; POL.forEach(([k, l, c]) => { if (!on[k]) return; lane++; ser.push({ pts: res[k].map(r => [r.t, r.feas ? r.loss : NaN]), cls: c, label: l }); ser.push({ pts: res[k].filter(r => !r.feas).map(r => [r.t, -2 - 2.2 * lane]), type: 'points', cls: c + ' badpt', r: 4 }); });
         const ymax = Math.max(5, ...ser.filter(s => s.type !== 'points').flatMap(s => s.pts.map(p => p[1]).filter(isFinite))) * 1.1;
-        C.lines($('#losscurve'), { xlim: [Ts[0], Ts[Ts.length - 1]], ylim: [-4 - 2.2 * lane, ymax], xlab: 'Seawater temperature (°C)', ylab: 'Loss (USD/h, 1 kmol/s feed)', height: 300, series: ser, annotations: [{ type: 'hline', y: 0, cls: '' }, { type: 'hline', y: -1.2, cls: 'thin', text: 'below: seasons where the policy violates the limit', tx: Ts[0], ty: -1.2 }], legend: true });
+        C.lines($('#losscurve'), { xlim: [Ts[0], Ts[Ts.length - 1]], ylim: [-4 - 2.2 * lane, ymax], xlab: 'Suhu air laut (°C)', ylab: 'Loss (USD/h, umpan 1 kmol/s)', height: 300, series: ser, annotations: [{ type: 'hline', y: 0, cls: '' }, { type: 'hline', y: -1.2, cls: 'thin', text: 'di bawah: musim saat kebijakan melanggar batas', tx: Ts[0], ty: -1.2 }], legend: true });
         const rng = r => r.t >= 4 && r.t <= 11;
-        $('#lossinfo').innerHTML = '<h3>Seawater 4–11 °C</h3>' + POL.filter(([k]) => on[k]).map(([k, l, c]) => { const rr = res[k].filter(rng); const feas = rr.filter(r => r.feas); const bad = rr.length - feas.length; const mean = feas.length ? feas.reduce((s, r) => s + r.loss, 0) / feas.length : NaN; return `<div class="polrow"><i class="key ${c}"></i><span>${l}</span><span class="measured">${isFinite(mean) ? f1(mean) + ' USD/h' : '–'}</span><span class="chip ${bad ? 'bad' : 'ok'}">${bad ? bad + ' of ' + rr.length + ' seasons violate' : 'always feasible'}</span></div>`; }).join('') + '<p class="caption">Mean loss over the feasible seasons only. A policy that violates the limit is not “cheaper”: it is infeasible.</p>';
+        $('#lossinfo').innerHTML = '<h3>Air laut 4–11 °C</h3>' + POL.filter(([k]) => on[k]).map(([k, l, c]) => { const rr = res[k].filter(rng); const feas = rr.filter(r => r.feas); const bad = rr.length - feas.length; const mean = feas.length ? feas.reduce((s, r) => s + r.loss, 0) / feas.length : NaN; return `<div class="polrow"><i class="key ${c}"></i><span>${l}</span><span class="measured">${isFinite(mean) ? f1(mean) + ' USD/h' : '–'}</span><span class="chip ${bad ? 'bad' : 'ok'}">${bad ? bad + ' dari ' + rr.length + ' musim melanggar' : 'selalu feasible'}</span></div>`; }).join('') + '<p class="caption">Loss rata-rata hanya untuk musim yang feasible. Kebijakan yang melanggar batas bukan “lebih murah”, melainkan tidak feasible.</p>';
         const j4 = jOf(4), j16 = jOf(16);
-        $('#losstext').innerHTML = `<h3>What the map says</h3><ul class="tight">
-          <li><b>P<sub>m</sub> has no interior optimum here.</b> Raising it lowers compressor power until PCHX1 runs out of temperature difference. The optimum P<sub>m</sub>* sits on that limit in every season, so the limit is an <b>active constraint</b>, and Skogestad’s first rule applies: control it, tightly ${cite('APC2', 'C1')}.</li>
-          <li><b>The active constraint switches with the season.</b> Below about 9 °C the warm end pinches (the MP refrigerant vapour, at dew point + 10 K, must stay below the incoming gas); above it the cold end pinches (the boiling refrigerant must stay below −17.3 °C). So P<sub>m</sub>* rises from ${f2(pmStar[j4] ?? NaN)} bar at 4 °C to ${f2(pmStar[j16] ?? NaN)} bar at 16 °C and then stays flat. Switching between constraints is the supervisory layer’s job, typically with a min-selector on the two approach temperatures.</li>
-          <li><b>Constant P<sub>m</sub></b> is either infeasible in winter (set at the 11 °C optimum) or wastes money in summer (set for the coldest case).</li>
-          <li><b>Candidate CVs held constant</b> (flow share, discharge temperature) are not self-optimising here: their optimal values move with d ${cite('S2000')}.</li>
-          <li><b>Feedback on ΔT</b> has zero loss with perfect sensors. With a sensor bias it violates the limit unless the setpoint is backed off by at least the bias: “squeeze and shift” ${cite('C1')}.</li>
-          <li><b>RTO</b> also reaches zero loss with a perfect model and perfect seawater measurement, but it acts open-loop on the model: a seawater bias moves it into the infeasible region in winter. Skogestad: add RTO only if necessary, on top of good feedback ${cite('APC2', 'DARBY')}.</li></ul>
-          <p class="caption">Model: base case, 1 kmol/s feed, PR high pressure set by full condensation, feed gas at seawater temperature. P<sub>m</sub> only moves PCHX1; the other exchangers stay at 0.93–1.02 K minimum approach. ${G.rows.length * nP} model solutions. Seawater temperatures span 2–18 °C to show both regions; no seasonal statistics for Melkøya are used.</p>`;
+        $('#losstext').innerHTML = `<h3>Apa yang ditunjukkan peta</h3><ul class="tight">
+          <li><b>P<sub>m</sub> tidak punya optimum interior di sini.</b> Menaikkannya menurunkan daya kompresor sampai PCHX1 kehabisan beda suhu. Optimum P<sub>m</sub>* berada di batas itu di setiap musim. Jadi batas itu adalah <b>active constraint</b>, dan aturan pertama Skogestad berlaku: kendalikan dengan ketat ${cite('APC2', 'C1')}.</li>
+          <li><b>Active constraint berpindah mengikuti musim.</b> Di bawah sekitar 9 °C, pinch ada di ujung hangat (uap refrigeran MP, pada titik embun + 10 K, harus tetap di bawah gas yang masuk). Di atasnya, pinch ada di ujung dingin (refrigeran yang mendidih harus tetap di bawah −17.3 °C). Jadi P<sub>m</sub>* naik dari ${f2(pmStar[j4] ?? NaN)} bar pada 4 °C ke ${f2(pmStar[j16] ?? NaN)} bar pada 16 °C, lalu datar. Perpindahan antar-constraint adalah tugas lapisan supervisori, biasanya dengan min-selector pada kedua approach temperature.</li>
+          <li><b>P<sub>m</sub> konstan</b> akan tidak feasible di musim dingin (bila diset di optimum 11 °C) atau membuang biaya di musim panas (bila diset untuk kasus terdingin).</li>
+          <li><b>Kandidat CV yang ditahan konstan</b> (porsi laju, suhu discharge) tidak self-optimizing di sini, karena nilai optimalnya ikut bergeser bersama d ${cite('S2000')}.</li>
+          <li><b>Feedback pada ΔT</b> punya loss nol dengan sensor sempurna. Dengan bias sensor, feedback melanggar batas kecuali setpoint diberi back-off minimal sebesar bias itu: “squeeze and shift” ${cite('C1')}.</li>
+          <li><b>RTO</b> juga mencapai loss nol dengan model sempurna dan pengukuran air laut yang sempurna. Tapi RTO bekerja open-loop terhadap model, jadi bias air laut membawanya ke daerah tidak feasible di musim dingin. Menurut Skogestad, tambahkan RTO hanya bila perlu, di atas feedback yang baik ${cite('APC2', 'DARBY')}.</li></ul>
+          <p class="caption">Model: kasus dasar, umpan 1 kmol/s, tekanan tinggi PR ditetapkan dari kondensasi penuh, gas umpan pada suhu air laut. P<sub>m</sub> hanya menggeser PCHX1. Heat exchanger lain tetap pada approach minimum 0.93–1.02 K. ${G.rows.length * nP} solusi model. Suhu air laut dibuat 2–18 °C supaya kedua region terlihat. Statistik musiman Melkøya tidak dipakai.</p>`;
       }
       draw();
     })();
