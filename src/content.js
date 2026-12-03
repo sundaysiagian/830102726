@@ -6,7 +6,7 @@
       count: '5 casing: PR (casing LP + HP), LR (1), SR (2 tingkat dengan intercooler)',
       what: 'Kompresor sentrifugal menaikkan tekanan uap refrigeran yang keluar dari heat exchanger, supaya refrigeran nanti bisa membuang panas ke air laut pada suhu di atas suhu air laut. Hampir semua energi yang dibeli kilang masuk di sini.',
       physics: [
-        'Neraca energi aliran tunak: daya poros W = F·(h₂ − h₁). Untuk mesin ideal (isentropik) s₂ = s₁. Mesin nyata butuh kerja lebih besar: h₂ = h₁ + (h₂ₛ − h₁)/η, dengan η efisiensi isentropik (90 % di Jensen & Skogestad).',
+        'Neraca energi aliran tunak: daya poros W = F·(h₂ − h₁). Untuk mesin ideal (isentropik) s₂ = s₁. Mesin nyata butuh kerja lebih besar: h₂ = h₁ + (h₂ₛ − h₁)/η, dengan η efisiensi isentropik (90 % di Jensen dan Skogestad).',
         'Kerja naik bersama rasio tekanan P₂/P₁ dan suhu suction. Tekanan suction yang lebih rendah (penguapan lebih dingin) atau tekanan discharge yang lebih tinggi (air laut lebih hangat) sama-sama menambah daya.',
         'Impeller hanya tahan uap. Tetesan cairan mengikis sudu. Itu sebabnya setiap suction punya knock-out drum dan uap harus datang dalam keadaan superheated.',
         'Di Hammerfest kompresor digerakkan motor listrik (kilang LNG all-electric). P&ID menunjukkan pengendali kecepatan (SC) dan pengendali daya (JC) di setiap motor.'
@@ -14,13 +14,13 @@
       inputs: ['Uap superheated dari suction drum (T₁, P₁, laju F, komposisi z)', 'Daya poros dari motor listrik (kecepatan adalah masukan yang dimanipulasi)'],
       outputs: ['Uap panas bertekanan tinggi (T₂, P₂) ke seawater cooler', 'Kebutuhan daya listrik → bahan bakar yang dibakar di turbin gas → biaya dan CO₂ di J'],
       constraints: [
-        ['Superheat di suction ≥ 10 K (+ margin)', 'Menjaga uap suction jauh dari titik embunnya supaya tidak ada cairan di impeller. Di Jensen & Skogestad batas ini aktif di keempat suction.'],
+        ['Superheat di suction ≥ 10 K (+ margin)', 'Menjaga uap suction jauh dari titik embunnya supaya tidak ada cairan di impeller. Di Jensen dan Skogestad batas ini aktif di keempat suction.'],
         ['Batas surge (laju minimum pada head tertentu)', 'Di bawah batas ini aliran berbalik secara periodik dan merusak mesin. Katup recycle anti-surge melindunginya. Belum ada di model steady state kita.'],
         ['Stonewall / choke (laju maksimum)', 'Laju tidak bisa melewati batas sonik di impeller.'],
         ['Kecepatan maksimum dan rating daya motor', 'Batas mekanis dan kapasitas power island (5 × turbin gas ISO ~43 MW untuk seluruh kilang).'],
         ['Tekanan dan suhu discharge maksimum', 'Tekanan desain casing dan seawater cooler.']
       ],
-      phase: 'Uap masuk dan uap keluar. Discharge berada jauh di atas titik embunnya. Jadi saat didinginkan, superheat dibuang dulu (desuperheating), baru setelah itu bisa mengembun.',
+      phase: 'Uap masuk dan uap keluar. Discharge berada jauh di atas titik embunnya. Oleh karena itu, saat didinginkan, superheat dibuang dulu (desuperheating), baru setelah itu bisa mengembun.',
       calc: 'compressor'
     },
     swcooler: {
@@ -38,7 +38,7 @@
       constraints: [
         ['T_out ≥ T_sw + approach minimum', 'Panas hanya bisa mengalir dari yang panas ke yang dingin.'],
         ['PR keluar dalam keadaan mengembun penuh (h_out ≤ h_bubble)', 'PR dua fasa di masukan heat exchanger akan membuat thermosiphon drum kekurangan cairan. Ini mengikat tekanan tinggi PR ke suhu air laut.'],
-        ['Laju air laut maksimum (kapasitas pompa)', 'Jensen & Skogestad menganggap “pendinginan maksimum” aktif di 4 lokasi.'],
+        ['Laju air laut maksimum (kapasitas pompa)', 'Jensen dan Skogestad menganggap “pendinginan maksimum” aktif di 4 lokasi.'],
         ['Getaran tube dan fouling', 'Hammerfest pernah berkali-kali shutdown karena kegagalan tube di seawater exchanger yang baru (getaran akibat aliran).']
       ],
       phase: 'PR: uap superheated → titik embun → dua fasa → titik gelembung → cair. LR/SR: uap → uap yang lebih dingin.',
@@ -47,11 +47,11 @@
     pfhe: {
       title: 'Precooling heat exchanger (plate-fin aluminium brazed)',
       count: '2 core di gambar: NG precooler dan refrigerant precooler (LR + SR), masing-masing dilayani thermosiphon drum MP dan LP',
-      what: 'Mendinginkan gas umpan dan dua refrigeran yang lebih dingin dari suhu air laut sampai sekitar −50 °C, memakai refrigeran precooling yang mendidih di dua level tekanan.',
+      what: 'Mendinginkan gas umpan dan dua refrigeran yang lebih dingin daripada suhu air laut sampai sekitar −50 °C, memakai refrigeran precooling yang mendidih di dua level tekanan.',
       physics: [
         'Setiap aliran panas melepas Q = F·(h_in − h_out). PR yang mendidih menyerap Q yang sama (neraca energi per heat exchanger).',
         'Di Hammerfest ada dua core terpisah: NG precooler (hanya NG) dan refrigerant precooler (LR, SR, dan PR cair). Model membagi laju PR ke keduanya menurut beban dan mengecek pinch masing-masing.',
-        'Dua level tekanan (MP ≈ 6.5 bar, LP ≈ 2 bar di Jensen & Skogestad) memberi dua rentang suhu didih. Kurva pendinginan gas jadi lebih dekat diikuti daripada dengan satu level, sehingga beda suhu yang terbuang lebih sedikit.',
+        'Dua level tekanan (MP ≈ 6.5 bar, LP ≈ 2 bar di Jensen dan Skogestad) memberi dua rentang suhu didih. Kurva pendinginan gas jadi lebih dekat diikuti daripada dengan satu level sehingga beda suhu yang terbuang lebih sedikit.',
         'Thermosiphon drum: PR cair mengalir karena gravitasi dari drum ke core, sebagian mendidih, lalu campuran dua fasa naik kembali ke drum. Katup kendali level yang mengisi drum adalah tempat tekanan turun, jadi katup itu bekerja sebagai katup JT.',
         'Beda suhu sepanjang heat exchanger: ΔT(Q) = T_hot(Q) − T_cold(Q). Nilai minimumnya (pinch) harus tetap positif di semua titik, tidak hanya di kedua ujung.'
       ],
@@ -73,12 +73,12 @@
       physics: [
         'Spiral-wound heat exchanger: banyak tube digulung mengelilingi inti, dan refrigeran di sisi shell turun sebagai lapisan tipis sambil menguap.',
         'Loop LR di dalam heat exchanger: LR di-subcool di bundel tube-nya sendiri, di-flash di katup JT, dipisahkan di drum, lalu kedua fasanya diumpankan ke puncak shell dan mendidih sambil turun. Ini loop yang mendinginkan dirinya sendiri.',
-        'Pada 60 bar gas berada di atas cricondenbar-nya. Jadi gas tidak mendidih atau mengembun pada satu suhu. Entalpinya turun terus-menerus dan densitasnya naik dari seperti gas menjadi seperti cairan.'
+        'Pada 60 bar gas berada di atas cricondenbar-nya. Oleh karena itu, gas tidak mendidih atau mengembun pada satu suhu. Entalpinya turun terus-menerus dan densitasnya naik dari seperti gas menjadi seperti cairan.'
       ],
       inputs: ['NG hasil precooling (kuning) pada ≈ −52 °C, 96 % uap', 'LR cair dan SR (dua fasa/cair) dari precooling', 'LR setelah katup JT ke sisi shell'],
       outputs: ['NG cair pada ≈ −75 °C (emas) ke subcooling SWHE', 'SR yang di-subcool sampai ≈ −80 °C', 'LR yang sudah menguap ke suction drum LR'],
       constraints: [
-        ['ΔT_min > 0 sepanjang heat exchanger', 'Komposisi yang dipublikasikan Jensen & Skogestad memberi temperature cross −2.3 K dengan model SRK kita. Kasus dasar menggeser komposisi LR/SR dalam ±0.1 sehingga semua approach positif (di sini 0.97 K).'],
+        ['ΔT_min > 0 sepanjang heat exchanger', 'Komposisi yang dipublikasikan Jensen dan Skogestad memberi temperature cross −2.3 K dengan model SRK kita. Kasus dasar menggeser komposisi LR/SR dalam ±0.1 sehingga semua approach positif (di sini 0.97 K).'],
         ['Superheat LR ≥ 10 K di keluaran shell', 'Perlindungan kompresor.'],
         ['Level separator', 'Mengumpankan cairan dan uap ke distributor shell dengan rasio yang tepat.']
       ],
@@ -124,11 +124,11 @@
     expander: {
       title: 'Liquid expander dengan generator (SR dan LNG)',
       count: '2 di gambar: expander SR (merah) dan expander LNG (emas), masing-masing dengan generator (G) dan katup bypass JT paralel',
-      what: 'Turbin hidrolik menggantikan sebagian penurunan tekanan di katup. Turbin mengambil kerja dari cairan, jadi cairan keluar lebih dingin dan dengan flash lebih sedikit daripada setelah katup, dan generator mengembalikan listrik.',
+      what: 'Turbin hidraulik menggantikan sebagian penurunan tekanan di katup. Turbin mengambil kerja dari cairan, jadi cairan keluar lebih dingin dan dengan flash lebih sedikit daripada setelah katup, dan generator mengembalikan listrik.',
       physics: [
         'Ekspansi isentropik dengan efisiensi η: h_out = h_in − η·(h_in − h_out,s). Daya yang diperoleh W = F·(h_in − h_out).',
         'Dibanding katup (h_out = h_in), entalpi keluar yang lebih rendah berarti fraksi uap setelah ekspansi lebih kecil.',
-        'Ini salah satu perbedaan praktis dari model MFC akademik Jensen & Skogestad, yang hanya memakai katup.'
+        'Ini salah satu perbedaan praktis dari model MFC akademik Jensen dan Skogestad, yang hanya memakai katup.'
       ],
       inputs: ['Cairan subcooled bertekanan tinggi', 'Kecepatan/beban yang diatur generator'],
       outputs: ['Cairan (sedikit flash) pada tekanan lebih rendah', 'Daya listrik ke jaringan kilang'],
@@ -146,7 +146,7 @@
       physics: [
         'Neraca komponen: F·z = L·x + V·y, dan uap serta cairan keluar dalam kesetimbangan (T dan P sama, fugasitas sama).',
         'Level cairan adalah variabel integrasi: aliran masuk dikurangi aliran keluar mengubah level. Level harus dikendalikan (pengendali level di P&ID).',
-        'Inventori refrigeran (charge) sebagian besar ada di drum ini. Jensen & Skogestad menghitung 3 derajat kebebasan “active charge”.'
+        'Inventori refrigeran (charge) sebagian besar ada di drum ini. Jensen dan Skogestad menghitung 3 derajat kebebasan “active charge”.'
       ],
       inputs: ['Refrigeran dua fasa atau cair'],
       outputs: ['Uap jenuh (atas)', 'Cairan jenuh (bawah)'],
@@ -213,12 +213,12 @@
         'Bahan bakar yang dibutuhkan: Q_fuel,LHV = W_el / η_GT. Turbin kelas LM6000 mencapai sekitar 39–41 % (LHV) dalam simple cycle pada kondisi ISO.',
         'Gas dibeli dan dijual atas dasar higher heating value (HHV) dalam MMBtu: Q_fuel,HHV = 1.109·Q_fuel,LHV, dan 1 MWh = 3.412 MMBtu.',
         'CO₂ dari pembakaran gas alam: 53.06 kg per MMBtu (HHV). Biayanya dibayar lewat EU ETS (Norwegia membebaskan instalasi ETS dari pajak CO₂ domestiknya mulai Maret 2026).',
-        'Generator expander mengembalikan daya, sehingga bahan bakar yang dibakar berkurang.'
+        'Generator expander mengembalikan daya sehingga bahan bakar yang dibakar berkurang.'
       ],
       inputs: ['Fuel gas sendiri (termasuk gas end-flash)', 'Udara'],
       outputs: ['Listrik ke motor', 'CO₂ di gas buang', 'Pemulihan panas hot-oil untuk panas proses'],
       constraints: [
-        ['Daya yang tersedia (5 unit, bergantung pada kondisi lingkungan)', 'Jensen & Skogestad menguji batas daya 90–100 %.'],
+        ['Daya yang tersedia (5 unit, bergantung pada kondisi lingkungan)', 'Jensen dan Skogestad menguji batas daya 90–100 %.'],
         ['Impor listrik = 0 di kasus dasar', 'Pasokan dari daratan terbatas.']
       ],
       phase: '—',

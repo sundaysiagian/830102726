@@ -58,7 +58,7 @@
   <div class="inputs" id="econinputs"></div>
   <div class="cols2">
     <div class="panel">
-      <h2 class="ph">Skala model (umpan 1 kmol/s, ukuran Jensen &amp; Skogestad)</h2>
+      <h2 class="ph">Skala model (umpan 1 kmol/s, ukuran Jensen dan Skogestad)</h2>
       <div id="econmodel" class="readings"></div>
     </div>
     <div class="panel">
@@ -90,7 +90,7 @@
     </div>
   </div>
   <h2>Model akademik dan kilang nyata</h2>
-  <p>Jensen &amp; Skogestad (2006) adalah model awal. System 25 punya lebih banyak alat daripada makalah itu. Batas model dimulai dari umpan setelah pretreatment sampai LNG yang keluar dari subcooling SWHE.</p>
+  <p>Jensen dan Skogestad (2006) adalah model awal. System 25 punya lebih banyak alat daripada makalah itu. Batas model dimulai dari umpan setelah pretreatment sampai LNG yang keluar dari subcooling SWHE.</p>
   <div id="difftable"></div>
 </div>
 </section>
@@ -102,7 +102,7 @@
   <div class="toolbar" id="pidbar"></div>
   <div class="pidwrap"><div id="pid" class="pid"></div><aside id="pidinfo" class="pidinfo" aria-live="polite"></aside></div>
   <div class="legend" id="pidlegend"></div>
-  <p class="caption">Digambar ulang dari gambar Statoil “Snøhvit, System 25, simplified flowsheet, LNG” (SAT a.s, rev 0) <a class="cite" href="#sources">[19]</a>. Batas model: umpan setelah pretreatment sampai LNG yang keluar dari subcooling SWHE. Scrub column, nitrogen removal, end flash, dan tangki berada di luar batas ini. Angka langsung berasal dari model steady state (kasus dasar). Tag kendali mengikuti analisis derajat kebebasan Jensen &amp; Skogestad <a class="cite" href="#sources">[1]</a>. Pasangan untuk empat derajat kebebasan yang tidak terkendala masih bersifat ilustrasi sampai self-optimizing control memilih CV-nya.</p>
+  <p class="caption">Digambar ulang dari gambar Statoil “Snøhvit, System 25, simplified flowsheet, LNG” (SAT a.s, rev 0) <a class="cite" href="#sources">[19]</a>. Batas model: umpan setelah pretreatment sampai LNG yang keluar dari subcooling SWHE. Scrub column, nitrogen removal, end flash, dan tangki berada di luar batas ini. Angka langsung berasal dari model steady state (kasus dasar). Tag kendali mengikuti analisis derajat kebebasan Jensen dan Skogestad <a class="cite" href="#sources">[1]</a>. Pasangan untuk empat derajat kebebasan yang tidak terkendala masih bersifat ilustrasi sampai self-optimizing control memilih CV-nya.</p>
 </div>
 <div class="part" id="sec-streams">
   <h2 class="parth">Peta aliran: tekanan, suhu, panas</h2>
@@ -158,7 +158,7 @@
   <div class="cols2">
     <div>
       <p>Setiap neraca di model ini punya suku akumulasi bernilai nol. Untuk alat dengan holdup M, neraca massa dinamiknya dM/dt = Σ F<sub>in</sub> − Σ F<sub>out</sub>, dan neraca energinya d(Mu)/dt = Σ F<sub>in</sub>h<sub>in</sub> − Σ F<sub>out</sub>h<sub>out</sub> + Q − W. Pada steady state kedua ruas kiri bernilai nol. Jadi model ini hanya berisi persamaan aljabar: tanpa waktu, tanpa holdup, tanpa dinamika katup.</p>
-      <p>Itu cukup untuk dua hal. Pertama, memahami kilang: apa yang masuk dan keluar dari setiap alat, dan batas mana yang aktif. Kedua, mencari titik operasi optimal, karena keekonomian ditentukan oleh steady state <a class="cite" href="#sources">[1]</a><a class="cite" href="#sources">[16]</a>. Model dinamik baru diperlukan untuk menyetel loop PID di regulatory layer, dan itu dikerjakan setelah variabel terkendali dipilih.</p>
+      <p>Itu cukup untuk dua hal. Pertama, memahami kilang: apa yang masuk dan keluar dari setiap alat, dan batas mana yang aktif. Kedua, mencari titik operasi optimal karena keekonomian ditentukan oleh steady state <a class="cite" href="#sources">[1]</a><a class="cite" href="#sources">[16]</a>. Model dinamik baru diperlukan untuk menyetel loop PID di regulatory layer, dan itu dikerjakan setelah variabel terkendali dipilih.</p>
     </div>
     <div class="panel">
       <h3 class="ph">Yang berjalan di halaman ini</h3>
@@ -178,7 +178,7 @@
     </div>
     <div class="panel" id="modelctl"></div>
   </div>
-  <h2>Pengecekan terhadap Jensen &amp; Skogestad (2006)</h2>
+  <h2>Pengecekan terhadap Jensen dan Skogestad (2006)</h2>
   <div class="cols2">
     <div><div id="valbars" class="figure"></div></div>
     <div id="valtext"></div>
@@ -190,7 +190,7 @@
   <p>Seluruh cascade ditulis sebagai satu himpunan persamaan yang diselesaikan bersamaan. Isinya neraca energi setiap seksi heat exchanger, katup isentalpik, titik embun untuk superheat, kompresor isentropik dengan efisiensi 90 %, titik pencampuran PR, dan setiap seksi dipotong menjadi N = 32 interval dengan beban sama, dengan T<sub>hot</sub> − T<sub>cold</sub> ≥ ΔT<sub>min</sub> di setiap node. Termodinamikanya adalah fungsi SRK di halaman ini, ditulis di CasADi supaya IPOPT mendapat turunan eksak <a class="cite" href="#sources">[25]</a><a class="cite" href="#sources">[24]</a>. Pada kasus dasar, persamaan ini menghasilkan kilang yang sama dengan model berurutan di atas, sampai 10⁻⁵ MW.</p>
   <p>Variabel keputusan: suhu NG setelah setiap seksi (LNG paling tinggi −155 °C), tekanan tinggi, menengah, dan rendah setiap siklus (2–60 bar), serta komposisi setiap refrigeran. Laju, suhu di dalam siklus, dan suhu node mengikuti dari persamaan. Dua masalah diselesaikan dengan persamaan yang sama:</p>
   <ul class="tight">
-    <li><b>Operasi optimal kilang ini.</b> Setiap seksi heat exchanger mempertahankan ukurannya di kasus dasar: UA<sub>e</sub> ≤ UA<sub>e,base</sub>, dengan UA<sub>e</sub> = Σ ΔQ<sub>n</sub> / LMTD<sub>n</sub> pada N interval. Ini sama dengan model heat exchanger terdistribusi Jensen &amp; Skogestad dengan luas dan U tetap <a class="cite" href="#sources">[1]</a>.</li>
+    <li><b>Operasi optimal kilang ini.</b> Setiap seksi heat exchanger mempertahankan ukurannya di kasus dasar: UA<sub>e</sub> ≤ UA<sub>e,base</sub>, dengan UA<sub>e</sub> = Σ ΔQ<sub>n</sub> / LMTD<sub>n</sub> pada N interval. Ini sama dengan model heat exchanger terdistribusi Jensen dan Skogestad dengan luas dan U tetap <a class="cite" href="#sources">[1]</a>.</li>
     <li><b>Batas bawah untuk desain baru.</b> Hanya T<sub>hot</sub> − T<sub>cold</sub> ≥ ΔT<sub>min</sub> = 0.9 K di setiap node, yaitu approach terkecil di kasus dasar <span class="cite">[asumsi]</span>. Luas heat exchanger bebas. Di sini siklus dilepas satu per satu, dimulai dari precooling.</li>
   </ul>
   <p>Setiap langkah mengoptimasi di dalam kotak di sekitar titik saat ini. Keadaan yang akan melewati titik embun atau titik gelembung berhenti di batas itu, lalu berganti fasa di langkah berikutnya. Sebuah langkah baru diterima setelah semua keadaan cocok dengan flash model berurutan. Setiap optimum lalu dicek dengan menjalankan model berurutan pada variabel keputusan yang sama.</p>
@@ -202,7 +202,7 @@
   <div id="eoextra"></div>
 
   <div class="eqgrid">
-    <div class="eqcard"><h3>Termodinamika (persamaan keadaan SRK)</h3>{{EQ:srk}}<p>Keluarga persamaan keadaan yang sama dengan Jensen &amp; Skogestad. N₂, CH₄, C₂H₆, C₃H₈. Konstanta dari CoolProp. Dicek terhadap persamaan acuan GERG-2008 (titik gelembung dan titik embun cocok dalam sekitar 1 K).</p></div>
+    <div class="eqcard"><h3>Termodinamika (persamaan keadaan SRK)</h3>{{EQ:srk}}<p>Keluarga persamaan keadaan yang sama dengan Jensen dan Skogestad. N₂, CH₄, C₂H₆, C₃H₈. Konstanta dari CoolProp. Dicek terhadap persamaan acuan GERG-2008 (titik gelembung dan titik embun cocok dalam sekitar 1 K).</p></div>
     <div class="eqcard"><h3>Kesetimbangan fasa</h3>{{EQ:vle}}</div>
     <div class="eqcard"><h3>Entalpi dan entropi</h3>{{EQ:h}}</div>
     <div class="eqcard"><h3>Heat exchanger multi-aliran e</h3>{{EQ:hx}}<p>Kurva pendinginan didiskretisasi menjadi sel n = 1…N. Constraint pinch harus berlaku di setiap sel, tidak hanya di kedua ujung.</p></div>
@@ -229,7 +229,7 @@
   <div class="panel" id="procinfo" aria-live="polite"></div>
 
   <h2>Daerah active constraint System 25</h2>
-  <p>Langkah S2 menanyakan constraint mana yang aktif dan di mana himpunan itu berubah, karena setiap himpunan butuh struktur kendalinya sendiri. Himpunan skenario menyelesaikan kilang pada beberapa nilai disturbance yang dipilih. Hasilnya adalah optimum di titik-titik itu, bukan batas di antaranya. Jacobsen dan Skogestad mencari setiap batas secara langsung, dengan menyelesaikan nilai disturbance saat sebuah constraint mulai aktif <a class="cite" href="#sources">[32]</a>, dan sudah melakukannya untuk siklus LNG mixed-refrigerant terhadap laju umpan dan suhu lingkungan <a class="cite" href="#sources">[33]</a>. Peta ini menerapkan cara itu pada System 25. P<sub>m</sub> optimal di setiap titik, suhu air laut dan laju umpan di sumbu, dan daya yang tersedia di slider. Klik sebuah titik untuk melihat himpunan constraint aktifnya.</p>
+  <p>Langkah S2 menanyakan constraint mana yang aktif dan di mana himpunan itu berubah karena setiap himpunan butuh struktur kendalinya sendiri. Himpunan skenario menyelesaikan kilang pada beberapa nilai disturbance yang dipilih. Hasilnya adalah optimum di titik-titik itu, bukan batas di antaranya. Jacobsen dan Skogestad mencari setiap batas secara langsung, dengan menyelesaikan nilai disturbance saat sebuah constraint mulai aktif <a class="cite" href="#sources">[32]</a>, dan sudah melakukannya untuk siklus LNG mixed-refrigerant terhadap laju umpan dan suhu lingkungan <a class="cite" href="#sources">[33]</a>. Peta ini menerapkan cara itu pada System 25. P<sub>m</sub> optimal di setiap titik, suhu air laut dan laju umpan di sumbu, dan daya yang tersedia di slider. Klik sebuah titik untuk melihat himpunan constraint aktifnya.</p>
   <div class="toolbar" id="rgbar"></div>
   <div class="cols2 wideleft">
     <div><div id="rgmap" class="figure"></div><div class="legend" id="rglegend"></div></div>
@@ -240,7 +240,7 @@
     <div>
       <h3>Mengapa tiga level air laut tidak bisa menentukan letak batas</h3>
       <p>Selama ujung hangat yang membatasi, P<sub>m</sub>* naik sekitar 0.2 bar per kelvin. Pada 9.4 °C ujung dingin mengambil alih dan P<sub>m</sub>* berhenti naik. Grid uji pada 4, 7, dan 11 °C memang melihat bahwa 11 °C berperilaku lain, tetapi batasnya bisa di mana saja dalam rentang 4 K, dan tiga titik tidak bisa membedakan patahan dari lengkungan. Pencarian akar pada himpunan constraint aktif menempatkan batas itu di 9.41 °C dengan 8 kali optimasi.</p>
-      <p>Batas daya miring karena daya yang dibutuhkan naik bersama suhu air laut (10.33 MW pada 4 °C, 10.75 MW pada 11 °C, 11.53 MW pada 18 °C untuk umpan 1 kmol/s). Jadi umpan terbesar di bawah batas daya tetap akan turun saat laut menghangat. Laju umpan tidak menggeser batas hangat/dingin, karena semua laju di model berskala sebanding dengan umpan. Batas itu tegak lurus, kasus paling sederhana di prosedur Jacobsen dan Skogestad.</p>
+      <p>Batas daya miring karena daya yang dibutuhkan naik bersama suhu air laut (10.33 MW pada 4 °C, 10.75 MW pada 11 °C, 11.53 MW pada 18 °C untuk umpan 1 kmol/s). Akibatnya, umpan terbesar di bawah batas daya tetap akan turun saat laut menghangat. Laju umpan tidak menggeser batas hangat/dingin karena semua laju di model berskala sebanding dengan umpan. Batas itu tegak lurus, kasus paling sederhana di prosedur Jacobsen dan Skogestad.</p>
     </div>
   </div>
 
@@ -270,7 +270,7 @@
   </div>
 
   <h2>Optimum lokal atau global</h2>
-  <p>Solver berbasis gradien (SLSQP, IPOPT) hanya berjalan menurun dari titik awalnya, jadi titik awal menentukan optimum mana yang dilaporkan. Klik di mana saja pada peta untuk memulai pencarian. Lanskap ini adalah fungsi dua variabel sebagai ilustrasi, bukan kilang. Setiap irisan kilang di atas punya satu optimum. Masalah lengkapnya diuji dengan multi-start di halaman Model.</p>
+  <p>Solver berbasis gradien (SLSQP, IPOPT) hanya berjalan menurun dari titik awalnya, jadi titik awal menentukan optimum mana yang dilaporkan. Klik di mana saja pada peta untuk memulai pencarian. Permukaan ini adalah fungsi dua variabel sebagai ilustrasi, bukan kilang. Setiap irisan kilang di atas punya satu optimum. Masalah lengkapnya diuji dengan multi-start di halaman Model.</p>
   <div class="toolbar" id="lgbar"></div>
   <div class="cols2 wideleft">
     <div><div id="lgplot" class="figure"></div><div class="legend" id="lglegend"></div></div>
@@ -278,7 +278,7 @@
   </div>
 
   <h2>Batas di dalam optimizer</h2>
-  <p>Optimizer mendorong desain sampai menyentuh batas apa pun yang bisa dilihatnya. Kalau approach temperature hanya dilihat di beberapa titik, optimizer berhenti di tempat titik-titik itu bilang “aman”, padahal minimum sebenarnya bisa sudah negatif. Data dari model: subcooling heat exchanger, dengan pinch di tengah alat, dan suhu NG setelah liquefaction sebagai keputusan.</p>
+  <p>Optimizer mendorong desain sampai menyentuh batas apa pun yang bisa dilihatnya. Jika approach temperature hanya dilihat di beberapa titik, optimizer berhenti di tempat titik-titik itu menyatakan “aman”, padahal minimum sebenarnya bisa sudah negatif. Data dari model: subcooling heat exchanger, dengan pinch di tengah alat, dan suhu NG setelah liquefaction sebagai keputusan.</p>
   <div class="toolbar" id="aubar"></div>
   <div class="cols2">
     <div><div id="auprof" class="figure"></div></div>
@@ -288,7 +288,7 @@
 </div>
 <div class="part" id="sec-control">
   <h2 class="parth">Menjaga kilang tetap di optimum</h2>
-  <p class="lead">Optimasi menunjukkan di mana kilang seharusnya beroperasi. Kendali menjaganya tetap di sana saat air laut, umpan, dan daya yang tersedia berubah. Umpan balik pada variabel yang tepat didahulukan. Real-time optimisation hanya ditambahkan di atasnya kalau umpan balik saja kehilangan terlalu banyak.</p>
+  <p class="lead">Optimasi menunjukkan di mana kilang seharusnya beroperasi. Kendali menjaganya tetap di sana saat air laut, umpan, dan daya yang tersedia berubah. Umpan balik pada variabel yang tepat didahulukan. Real-time optimisation hanya ditambahkan di atasnya jika umpan balik saja kehilangan terlalu banyak.</p>
 
   <h2>Lapisan keputusan</h2>
   <p>Skogestad membagi keputusan kilang menurut skala waktu. Setiap lapisan menerima setpoint dari lapisan di atasnya dan mengembalikan pengukuran. Klik sebuah lapisan.</p>

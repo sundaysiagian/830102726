@@ -133,7 +133,7 @@
       ],
       units: [],
       special: 'ratio',
-      plaus: 'Komposisi adalah salah satu dari 13 derajat kebebasan optimasi Jensen &amp; Skogestad (9 komposisi), tetapi ditahan tetap saat operasi [JS2006]. Ratio controller adalah pegangan kilang untuk mengaturnya.'
+      plaus: 'Komposisi adalah salah satu dari 13 derajat kebebasan optimasi Jensen dan Skogestad (9 komposisi), tetapi ditahan tetap saat operasi [JS2006]. Ratio controller adalah pegangan kilang untuk mengaturnya.'
     },
     expander: {
       eqs: ['h<sub>out</sub> = h<sub>in</sub> − η(h<sub>in</sub> − h<sub>out,s</sub>). W = F(h<sub>in</sub> − h<sub>out</sub>) [SVNA]'],

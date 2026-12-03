@@ -141,7 +141,7 @@
       }
       C.lines(el, { xlim: [2, 18], ylim: [Math.min(...pts.map(p => p[1])) * 0.98, Math.max(...pts.map(p => p[1])) * 1.02], xlab: 'Suhu keluar seawater cooler (°C)', ylab: 'Daya kompresor total (MW)', series: [{ pts, cls: 's-accent' }, { pts: pts.map((p, i) => [p[0], p[1], i % 2 === 0 ? f1(php[i][1]) + ' bar' : '']), type: 'points', cls: 's-accent', labels: true }], height: 300 });
     }, 50);
-    $('#difftable').innerHTML = `<table class="tbl cmp"><thead><tr><th></th><th>Hammerfest System 25</th><th>Jensen &amp; Skogestad (2006)</th><th>Model kita</th></tr></thead><tbody>${DATA.diffs.map(d => `<tr><td>${d[0]}</td><td>${d[1]}</td><td>${d[2]}</td><td>${d[3]}</td></tr>`).join('')}</tbody></table>`;
+    $('#difftable').innerHTML = `<table class="tbl cmp"><thead><tr><th></th><th>Hammerfest System 25</th><th>Jensen dan Skogestad (2006)</th><th>Model kita</th></tr></thead><tbody>${DATA.diffs.map(d => `<tr><td>${d[0]}</td><td>${d[1]}</td><td>${d[2]}</td><td>${d[3]}</td></tr>`).join('')}</tbody></table>`;
   };
   function bfd(el) {
     const W = 1080, H = 430, bw = 222, bh = 56, gx = 44, gy = 44, x0 = 30, y0 = 16;
@@ -303,7 +303,7 @@
     if (!info) { el.innerHTML = '<p class="muted">' + (HOVER ? 'Arahkan kursor ke garis, alat, atau tag. Klik untuk menahannya di sini.' : 'Ketuk garis, alat, atau tag. Geser untuk berpindah, cubit untuk zoom.') + '</p>'; updatePw(); return; }
     if (info.kind === 'tag') {
       const t = info.t, kindName = { act: 'Active constraint', soc: 'Derajat kebebasan tak terkendala', reg: 'Loop regulatori' }[t.kind];
-      el.innerHTML = `<h3>${t.t}: ${kindName}</h3>${reading('Variabel terkendali (CV)', t.cv, '')}${reading('Variabel manipulasi (MV)', t.mv, '')}<p class="caption">${t.note.replace('[JS2006]', `<a class="cite" href="#sources">[${DATA.critSrc.JS2006}]</a>`)}</p><p class="caption">Jensen &amp; Skogestad menghitung 26 MV, 12 active constraint, dan 13 DOF tak terkendala. Saat komposisi ditahan tetap, 4 di antaranya tersisa untuk operasi.</p>`;
+      el.innerHTML = `<h3>${t.t}: ${kindName}</h3>${reading('Variabel terkendali (CV)', t.cv, '')}${reading('Variabel manipulasi (MV)', t.mv, '')}<p class="caption">${t.note.replace('[JS2006]', `<a class="cite" href="#sources">[${DATA.critSrc.JS2006}]</a>`)}</p><p class="caption">Jensen dan Skogestad menghitung 26 MV, 12 active constraint, dan 13 DOF tak terkendala. Saat komposisi ditahan tetap, 4 di antaranya tersisa untuk operasi.</p>`;
       updatePw(); return;
     }
     if (info.e && /^(ff-|rv-)/.test(info.e.id)) {
@@ -366,7 +366,7 @@
       compressor: [
         { name: 'PR, casing LP + HP', pic: c => cmp(c, 'prLPv', 'prDis', (c.r.comp.pr1.W + c.r.comp.pr2.W) / 1e6, '2 casing', `LP ${f2(c.r.comp.pr1.W / 1e6)} + HP ${f2(c.r.comp.pr2.W / 1e6)} MW`, CC.pr),
           steps: c => [`Uap LP (${f0(c.F('prLPv'))} mol/s, ${f1(c.T('prLPv'))} °C, ${f2(c.P('prLPv'))} bar) masuk casing LP dan keluar pada ${f2(c.P('prLPdis'))} bar dan ${f1(c.T('prLPdis'))} °C.`,
-            `Di antara kedua casing, uap ini bercampur dengan uap MP yang lebih dingin (${f0(c.F('prMPv'))} mol/s pada ${f1(c.T('prMPv'))} °C). Jadi casing HP menghisap gas ${f1(c.T('prMix'))} °C, bukan ${f1(c.T('prLPdis'))} °C.`,
+            `Di antara kedua casing, uap ini bercampur dengan uap MP yang lebih dingin (${f0(c.F('prMPv'))} mol/s pada ${f1(c.T('prMPv'))} °C). Jadi casing HP mengisap gas ${f1(c.T('prMix'))} °C, bukan ${f1(c.T('prLPdis'))} °C.`,
             `Casing HP mengompresi seluruh ${f0(c.F('prMix'))} mol/s sampai ${f2(c.P('prDis'))} bar. Gas keluar pada ${f1(c.T('prDis'))} °C menuju kondensor air laut.`,
             'Uap MP hanya dikompresi dari tekanan menengah. Sebagian beban diambil di level yang lebih hangat dan lebih murah. Itulah keuntungan dua level tekanan.'],
           why: 'Daya PR naik bersama suhu air laut. Tekanan kondensasi harus mengikuti tekanan gelembung di keluaran cooler, jadi rasio casing HP ikut naik.',
@@ -428,12 +428,12 @@
           `SR diekspansi di atas sampai ${f2(c.P('srJT'))} bar dan mendidih di sisi shell dengan glide yang lebar, ${f1(c.T('srJT'))} → ${f1(c.T('srRet'))} °C.`,
           'Glide yang lebar itu membuat kurva SR bisa mengikuti kurva LNG dalam rentang sekitar 80 K.',
           `Nitrogen di SR (${f1(c.r.z.sr[0] * 100)} %) menjaga titik gelembungnya pada tekanan rendah cukup dingin. Dengan N₂ lebih sedikit, pinch akan menutup.`],
-        why: 'Subcooling menjaga LNG tetap cair saat tekanannya diturunkan ke tangki. Mendinginkan lebih jauh dari spesifikasi hanya menambah daya SR.' }],
+        why: 'Subcooling menjaga LNG tetap cair saat tekanannya diturunkan ke tangki. Mendinginkan lebih jauh daripada spesifikasi hanya menambah daya SR.' }],
       jtvalve: [
         { name: 'Katup level PR', pic: c => window.CUT.valve({ Tin: c.T('prSub2'), Tout: c.T('prJT2'), Pin: c.P('prSub2'), Pout: c.P('prJT2'), vf: c.vf('prJT2') }),
           steps: c => [`PR cair yang dingin dipaksa lewat penyempitan. Tekanan turun (MP ke ${f2(c.P('prJT1'))} bar, LP ke ${f2(c.P('prJT2'))} bar), entalpi tetap.`,
             `Titik didih pada tekanan baru sedikit di bawah suhu cairan. Jadi hanya ${f1(c.vf('prJT1') * 100)} % (MP) dan ${f1(c.vf('prJT2') * 100)} % (LP) yang ter-flash.`,
-            `Suhu hanya turun ${f1(c.T('prMPliq') - c.T('prJT1'))} K (MP) dan ${f1(c.T('prSub2') - c.T('prJT2'))} K (LP), karena cairan sudah di-subcool sebelum katup. Gambar menunjukkan katup LP.`],
+            `Suhu hanya turun ${f1(c.T('prMPliq') - c.T('prJT1'))} K (MP) dan ${f1(c.T('prSub2') - c.T('prJT2'))} K (LP) karena cairan sudah di-subcool sebelum katup. Gambar menunjukkan katup LP.`],
           why: 'Bukaan katup ini menjaga superheat (SH di P&ID) atau level thermosiphon drum.',
           path: { cyc: 'pr', pairs: [['prMPliq', 'prJT1', 'MP masuk', 'MP keluar'], ['prSub2', 'prJT2', 'LP masuk', 'LP keluar']] } },
         { name: 'Katup JT LR', pic: c => window.CUT.valve({ Tin: c.T('lr3'), Tout: c.T('lrJT'), Pin: c.P('lr3'), Pout: c.P('lrJT'), vf: c.vf('lrJT') }),
@@ -468,9 +468,9 @@
       takeoff: [0, 1, 2].map(i => ({ name: ['FF-1, LR', 'FF-2, SR', 'FF-3, PR'][i],
         pic: c => { const q = c.fs.ratio[i], loop = ['lr', 'sr', 'pr'][i]; return window.CUT.ratio({ r: 0.05, Floop: c.r.F[loop], loop: loop.toUpperCase(), color: CC[loop], src: i === 2 ? 'System 27' : 'NG', src_color: i === 2 ? CC.s27 : CC.feed }); },
         steps: c => { const q = c.fs.ratio[i]; return [`Laju yang diukur (wild): ${q.wild}.`, `Make-up dari ${q.from}, masuk ke ${q.to}.`, 'Setpoint F<sub>make-up</sub> = r · F<sub>wild</sub>. Satu katup, di jalur make-up. Gambar memakai r = 0.05.', 'Make-up menggeser komposisi loop ke arah komposisi sumbernya, dan setiap batas fasa (superheat, pinch) ikut bergeser.']; },
-        why: 'Komposisi adalah 9 dari 13 derajat kebebasan di Jensen & Skogestad. Ratio controller adalah pegangan plant untuk mengaturnya.' })),
+        why: 'Komposisi adalah 9 dari 13 derajat kebebasan di Jensen dan Skogestad. Ratio controller adalah pegangan plant untuk mengaturnya.' })),
       expander: [{ name: 'Liquid expander SR', pic: c => { const a = c.st('sr4'), b = c.st('srJT'); const x = Th.expand(c.r.z.sr, a.T, a.P, b.P, 0.8); return window.CUT.expander({ on: true, Tin: c.T('sr4'), Pin: c.P('sr4'), Tout: x.out.T - K, W: c.r.F.sr * x.w / 1e6, vfOn: x.out.beta, vfOff: c.vf('srJT') }); },
-        steps: () => ['SR cair bertekanan tinggi memutar turbin. Generator mengambil energinya sebagai listrik.', 'Karena ada kerja yang keluar dari fluida, entalpi keluarannya lebih rendah daripada setelah katup. Hasilnya lebih dingin dan flash lebih sedikit.', 'Kasus dasar hanya memakai katup JT, sama seperti Jensen & Skogestad. Gambar menunjukkan expander yang beroperasi pada η = 0.80.'],
+        steps: () => ['SR cair bertekanan tinggi memutar turbin. Generator mengambil energinya sebagai listrik.', 'Karena ada kerja yang keluar dari fluida, entalpi keluarannya lebih rendah daripada setelah katup. Hasilnya lebih dingin dan flash lebih sedikit.', 'Kasus dasar hanya memakai katup JT, sama seperti Jensen dan Skogestad. Gambar menunjukkan expander yang beroperasi pada η = 0.80.'],
         why: 'Dengan expander, flash SR turun, approach di subcooling SWHE melebar, dan daya kompresor turun.' }],
       gtg: [{ name: 'Power island', pic: () => { const e = S.e; return window.CUT.gtg({ fuel: e.mmbtuH, cost: e.costFuel, co2: e.co2, costCO2: e.costCO2, Wel: e.Wel }); },
         steps: () => ['Daya listrik = jumlah daya kompresor (rugi motor diabaikan) dikurangi daya expander.', 'Bahan bakar = daya / efisiensi gas turbine (0.40, kelas LM6000).', 'Setiap MMBtu gas yang dibakar melepas 53.06 kg CO₂, dibayar dengan harga EU ETS.'],
@@ -492,7 +492,7 @@
       const why = typeof v.why === 'function' ? v.why(c) : v.why;
       box.innerHTML = `<h3>Di dalam alat</h3>${V.length > 1 ? `<div class="cutpick" role="group" aria-label="Alat">${V.map((x, i) => `<button type="button" class="btn" aria-pressed="${i === cutSel}" data-i="${i}">${x.name}</button>`).join('')}</div>` : ''}
         <div class="cut"><div class="cutpic"><div class="cutsvg">${pic.svg}</div>${pic.hs.map(hh => `<button type="button" class="hs${cutHs === hh.n ? ' on' : ''}" data-n="${hh.n}" style="left:${(hh.x / 440 * 100).toFixed(2)}%;top:${(hh.y / 290 * 100).toFixed(2)}%" aria-label="${hh.t}">${hh.n}</button>`).join('')}</div>
-        <div class="cuttext"><p class="cuttip" aria-live="polite">${HOVER ? 'Arahkan kursor ke' : 'Ketuk'} angka pada gambar untuk melihat bagian itu. Warna mengikuti suhu (biru dingin, merah panas). Semua angka dan gerakan mengikuti kasus yang dipilih.</p><ol class="tight">${v.steps(c).map(x => `<li>${x}</li>`).join('')}</ol><p><b>Untuk optimisasi.</b> ${why}</p></div></div>
+        <div class="cuttext"><p class="cuttip" aria-live="polite">${HOVER ? 'Arahkan kursor ke' : 'Ketuk'} angka pada gambar untuk melihat bagian itu. Warna mengikuti suhu (biru dingin, merah panas). Semua angka dan gerakan mengikuti kasus yang dipilih.</p><ol class="tight">${v.steps(c).map(x => `<li>${x}</li>`).join('')}</ol><p><b>Untuk optimasi.</b> ${why}</p></div></div>
         ${v.path || v.sep || v.sh ? '<div class="figure cutchart"></div><p class="caption cutcap"></p>' : ''}`;
       box.querySelectorAll('.cutpick .btn').forEach(b => b.addEventListener('click', () => { cutSel = +b.dataset.i; cutHs = null; draw(); }));
       const show = n => { const hh = pic.hs.find(x => x.n === n); if (!hh) return; cutHs = n; $('.cuttip', box).innerHTML = `<b>${hh.n}. ${hh.t}.</b> ${hh.b}`; box.querySelectorAll('.hs').forEach(b => b.classList.toggle('on', +b.dataset.n === n)); };
@@ -753,7 +753,7 @@
   // ================= MODEL =================
   R.model = function () {
     const ctl = $('#modelctl');
-    const caseSel = h('div', { class: 'field' }); caseSel.innerHTML = '<label for="casesel">Kasus</label><select id="casesel"><option value="base" selected>Kasus dasar (komposisi dalam ±0.1 dari paper, semua approach positif)</option><option value="js">Titik yang dipublikasikan Jensen &amp; Skogestad</option>' + (DATA.eo && DATA.eo.stages.some(x => x.key === 'op') ? '<option value="opt">Operasi optimal, ukuran heat exchanger plant (CasADi + IPOPT)</option>' : '') + (DATA.eo && DATA.eo.stages.some(x => x.key === 'sr') ? '<option value="lb">Batas bawah, ΔTmin 0.9 K dan luas heat exchanger bebas</option>' : '') + '</select>';
+    const caseSel = h('div', { class: 'field' }); caseSel.innerHTML = '<label for="casesel">Kasus</label><select id="casesel"><option value="base" selected>Kasus dasar (komposisi dalam ±0.1 dari paper, semua approach positif)</option><option value="js">Titik yang dipublikasikan Jensen dan Skogestad</option>' + (DATA.eo && DATA.eo.stages.some(x => x.key === 'op') ? '<option value="opt">Operasi optimal, ukuran heat exchanger plant (CasADi + IPOPT)</option>' : '') + (DATA.eo && DATA.eo.stages.some(x => x.key === 'sr') ? '<option value="lb">Batas bawah, ΔTmin 0.9 K dan luas heat exchanger bebas</option>' : '') + '</select>';
     ctl.appendChild(caseSel);
     $('#casesel', caseSel).addEventListener('change', e => { S.caseKey = e.target.value; changed(); });
     const p0 = () => params();
@@ -777,7 +777,7 @@
     onChange(draw); draw();
     // validation
     const v = DATA.validation;
-    C.bars($('#valbars'), { groups: ['PR LP', 'PR HP', 'LR', 'SR 1', 'SR 2', 'Total ÷ 4'], series: [{ label: 'Jensen & Skogestad (MW)', cls: 's-muted', vals: v.js }, { label: 'Model ini, masukan sama (MW)', cls: 's-accent', vals: v.ours }], valueLabels: true, ylab: 'MW', height: 280 });
+    C.bars($('#valbars'), { groups: ['PR LP', 'PR HP', 'LR', 'SR 1', 'SR 2', 'Total ÷ 4'], series: [{ label: 'Jensen dan Skogestad (MW)', cls: 's-muted', vals: v.js }, { label: 'Model ini, masukan sama (MW)', cls: 's-accent', vals: v.ours }], valueLabels: true, ylab: 'MW', height: 280 });
     $('#valtext').innerHTML = DATA.validationText;
     eoRender();
     $('#vars').innerHTML = DATA.vars;
@@ -879,7 +879,7 @@
       $('#contlegend').innerHTML = '<span><i class="key heatkey"></i>Loss, rendah ke tinggi (USD/h)</span><span><i class="key hatchkey"></i>Tidak feasible: temperature cross atau ΔT di bawah batas</span><span><i class="key s-path"></i>Pencarian lokal multi-start (Nelder–Mead), awal ○ akhir ●</span><span><i class="key bestkey"></i>Titik grid terbaik</span>';
       const ends = s.paths.map(p => p[p.length - 1]);
       const spread = Math.max(...ends.map(a => Math.max(...ends.map(b => Math.hypot((a[0] - b[0]) / (s.xs[s.xs.length - 1] - s.xs[0]), (a[1] - b[1]) / (s.ys[s.ys.length - 1] - s.ys[0]))))));
-      $('#conttext').innerHTML = `<h3>${s.title}</h3>` + reading('Titik grid feasible', vals.length + ' dari ' + s.xs.length * s.ys.length, '') + (best ? reading('Titik grid terbaik', `${s.xs[best.i]}, ${s.ys[best.j]}`, '') + reading('Biaya bahan bakar + CO₂-nya', f0(best.v), 'USD/h') : '<p class="warn">Tidak ada titik feasible pada ΔT_min ini.</p>') + reading('Sebaran titik akhir pencarian lokal', f1(spread * 100), '% dari kotak') + `<p>${DATA.sliceText[key]}</p><p class="caption">Setiap sel adalah satu solusi model lengkap (umpan 1 kmol/s). Warna menunjukkan loss L = J − J* di dalam irisan ini. Pencarian memakai penalti pada ΔT_min = ${s.dTlim} K (dihitung offline). Irisan 2-D tidak bisa membuktikan bahwa tidak ada optimum lain di masalah penuh dengan 13 variabel. Untuk itu dipakai IPOPT di CasADi.</p>`;
+      $('#conttext').innerHTML = `<h3>${s.title}</h3>` + reading('Titik grid feasible', vals.length + ' dari ' + s.xs.length * s.ys.length, '') + (best ? reading('Titik grid terbaik', `${s.xs[best.i]}, ${s.ys[best.j]}`, '') + reading('Biaya bahan bakar + CO₂-nya', f0(best.v), 'USD/h') : '<p class="warn">Tidak ada titik feasible pada ΔT_min ini.</p>') + reading('Sebaran titik akhir pencarian lokal', f1(spread * 100), '% dari kotak') + `<p>${DATA.sliceText[key]}</p><p class="caption">Setiap sel adalah satu solusi model lengkap (umpan 1 kmol/s). Warna menunjukkan loss L = J − J* di dalam irisan ini. Pencarian memakai penalti pada ΔT_min = ${s.dTlim} K (dihitung terpisah sebelumnya). Irisan 2-D tidak bisa membuktikan bahwa tidak ada optimum lain di masalah penuh dengan 13 variabel. Untuk itu dipakai IPOPT di CasADi.</p>`;
     }
     draw();
     window.OPTX({ h, $, slider, toggle, reading, C, DATA, f0, f1, f2, f3 });

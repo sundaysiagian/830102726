@@ -1,5 +1,5 @@
 /* Steady-state MFC (mixed fluid cascade) model, three refrigeration cycles.
-   Structure follows Jensen & Skogestad (ESCAPE-16, 2006): PCHX1/PCHX2 (precooling, two pressure levels),
+   Structure follows Jensen dan Skogestad (ESCAPE-16, 2006): PCHX1/PCHX2 (precooling, two pressure levels),
    LCHX (liquefaction), SCHX (subcooling). Each refrigerant evaporates in its own exchanger(s);
    all hot streams (NG + condensed/cooled refrigerants) pass through every colder exchanger they reach.
    Refrigerant flows follow from the exchanger energy balances; cold outlet = dew point + superheat.
@@ -27,7 +27,7 @@
     zS27: [0, 0.9131, 0.0586, 0.0283] // System 27 = nitrogen removal: liquefied product without N2 (feed composition with N2 taken out)
   };
 
-  // Feasible base case used by this project: Jensen & Skogestad data with LR and SR compositions and the
+  // Feasible base case used by this project: Jensen dan Skogestad data with LR and SR compositions and the
   // LCHX outlet temperature moved (all within +-0.1 mole fraction) so that every exchanger has dTmin > 0
   // with our SRK model. Found by a penalty Nelder-Mead search from the published point.
   const BASE = {

@@ -86,7 +86,7 @@
         let html = '';
         if (picked) { const k = regionOf(picked[0], picked[1]); const r = REG[k]; html += `<h3>Region ${['I', 'II', 'III', 'IV'][k]}: ${r.name}</h3><p class="caption">${f1(picked[0])} °C, umpan ${f0(picked[1])} %</p><dl class="procdl"><dt>Aktif</dt><dd>${r.active}</dd><dt>Kontrol</dt><dd>${r.cv}</dd><dt>Throughput</dt><dd>${r.tpm}</dd></dl>`; }
         else html += '<h3>Klik peta</h3><p>Setiap region punya set active constraint sendiri, jadi juga struktur kontrol sendiri.</p>';
-        html += `<h3>Pencarian batas versus grid uji</h3>${reading('Batas hangat/dingin, root search', f2(sw), '°C')}${reading('Jumlah optimisasi untuk menemukannya', `${R.switchSolves} (±0.01 K)`, '')}${reading('Batas menurut grid uji', 'antara 7 dan 11', '°C')}`;
+        html += `<h3>Pencarian batas versus grid uji</h3>${reading('Batas hangat/dingin, root search', f2(sw), '°C')}${reading('Jumlah optimasi untuk menemukannya', `${R.switchSolves} (±0.01 K)`, '')}${reading('Batas menurut grid uji', 'antara 7 dan 11', '°C')}`;
         html += `<h3>Batas daya pada ${f0(cap)} %</h3>${[4, 7, 11].map(t => reading(`Umpan terbesar pada ${t} °C`, f1(fmax(t)), '%')).join('')}`;
         html += `<h3>Kondisi uji per region</h3>${reading('I / II / III / IV', counts.join(' / '), '')}${reading('Di batas daya', edge, '')}`;
         html += `<p class="caption">Selalu aktif di semua region: superheat di suction, T<sub>LNG</sub> = −155 °C, tekanan suction minimum, pendinginan air laut maksimum ${cite('JS2009')}.</p>`;

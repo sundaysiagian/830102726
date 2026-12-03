@@ -45,7 +45,7 @@
       ${tag(378, 215, 'W = ' + f(d.W, 2) + ' MW', 'rasio ' + f(d.ratio, 2) + ' · η ' + f(d.eta, 2), INK)}
       ${d.stage ? tag(75, 215, d.stage, d.stage2 || '', INK) : ''}`;
     return { svg: svg(body), hs: [
-      { n: 1, x: 120, y: 98, t: 'Suction dan impeller eye', b: `Uap masuk secara aksial pada ${f(d.Tin)} °C. Semuanya harus uap, minimal 10 K di atas titik embunnya, karena tetesan cairan yang menabrak sudu berputar ribuan rpm akan mengikisnya.` },
+      { n: 1, x: 120, y: 98, t: 'Suction dan impeller eye', b: `Uap masuk secara aksial pada ${f(d.Tin)} °C. Semuanya harus uap, minimal 10 K di atas titik embunnya karena tetesan cairan yang menabrak sudu berputar ribuan rpm akan mengikisnya.` },
       { n: 2, x: cx + 30, y: cy + 24, t: 'Impeller', b: 'Sudu memutar gas dan menaikkan kecepatan tangensialnya. Energi yang diberikan per kg = u₂c<sub>θ2</sub> − u₁c<sub>θ1</sub> (persamaan turbomesin Euler). Gambar berputar lebih cepat pada rasio tekanan yang lebih rendah.' },
       { n: 3, x: cx - 72, y: cy - 30, t: 'Diffuser', b: 'Cincin yang melebar di sekitar impeller. Gas melambat dan energi kinetiknya berubah menjadi tekanan.' },
       { n: 4, x: cx + 84, y: cy + 30, t: 'Volute', b: 'Casing spiral dengan penampang yang makin besar. Volute mengumpulkan gas dari seluruh keliling menuju nozzle discharge.' },
@@ -74,7 +74,7 @@
       hs: [
         { n: 1, x: 140, y: 60, t: 'Masukan refrigeran (sisi shell)', b: `Uap panas ${f(d.Tin)} °C dari kompresor mengalir di sekeliling tube.` },
         { n: 2, x: 250, y: 132, t: 'Tube air laut', b: 'Air laut mengalir di dalam tube, berlawanan arah dengan refrigeran. Suhu keluar refrigeran = suhu air laut + approach.' },
-        { n: 3, x: 200, y: 98, t: 'Baffle', b: 'Pelat yang membelokkan aliran sisi shell bolak-balik melintasi tube, sehingga kecepatan dan koefisien perpindahan panasnya naik.' },
+        { n: 3, x: 200, y: 98, t: 'Baffle', b: 'Pelat yang membelokkan aliran sisi shell bolak-balik melintasi tube sehingga kecepatan dan koefisien perpindahan panasnya naik.' },
         d.condense ? { n: 4, x: 110, y: 200, t: 'Kondensat', b: 'PR mengembun di permukaan tube yang dingin (panas laten). Supaya keluar sebagai cairan penuh, tekanan PR minimal harus sama dengan tekanan gelembungnya pada suhu keluar.' }
           : { n: 4, x: 110, y: 200, t: 'Hanya pendinginan sensibel', b: 'Titik embun LR dan SR pada tekanannya berada di bawah suhu air laut, jadi tidak ada yang mengembun di sini.' },
         { n: 5, x: 360, y: 235, t: 'Keluaran', b: `Refrigeran keluar pada ${f(d.Tout)} °C menuju ${d.next}.` }] };
