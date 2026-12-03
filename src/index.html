@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="TA2627.01.038 LNG Control: Hammerfest LNG (Snøhvit) System 25 mixed fluid cascade liquefaction. Objective function, P&amp;ID, equipment physics, phase behaviour, a working SRK model, optimisation and control.">
+<meta name="description" content="TA2627.01.038 LNG Control: pencairan mixed fluid cascade Hammerfest LNG (Snøhvit) System 25. Fungsi objektif, P&amp;ID, fisika alat, perilaku fasa, model SRK yang berjalan, optimasi, dan kendali.">
 <title>TA2627.01.038 · LNG Control</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -12,112 +12,112 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="#overview" aria-label="TA2627.01.038 LNG Control, start page">
-    <img src="{{LOGO}}" alt="ITB logo" width="28" height="38">
+  <a class="brand" href="#overview" aria-label="TA2627.01.038 LNG Control, halaman awal">
+    <img src="{{LOGO}}" alt="Logo ITB" width="28" height="38">
     <span class="brandtext"><b>TA2627.01.038</b><span>LNG Control</span></span>
   </a>
   <button class="btn menu" id="menubtn" aria-expanded="false" aria-controls="sidenav">Menu</button>
 </header>
 <div class="shell">
-<nav class="sidenav" id="sidenav" aria-label="Sections">
+<nav class="sidenav" id="sidenav" aria-label="Bagian">
   <ul>
-    <li><a href="#overview" data-nav="overview">Goal and problem</a></li>
-    <li><a href="#plant" data-nav="plant">Plant: P&amp;ID, streams, units</a></li>
-    <li><a href="#model" data-nav="model">Thermodynamics and model</a></li>
-    <li><a href="#method" data-nav="method">Method, optimisation, control</a></li>
-    <li><a href="#plan" data-nav="plan">Plan</a></li>
-    <li><a href="#sources" data-nav="sources">Sources</a></li>
+    <li><a href="#overview" data-nav="overview">Tujuan dan masalah</a></li>
+    <li><a href="#plant" data-nav="plant">Kilang: P&amp;ID, aliran, alat</a></li>
+    <li><a href="#model" data-nav="model">Termodinamika dan model</a></li>
+    <li><a href="#method" data-nav="method">Metode, optimasi, kendali</a></li>
+    <li><a href="#plan" data-nav="plan">Rencana</a></li>
+    <li><a href="#sources" data-nav="sources">Sumber</a></li>
   </ul>
 </nav>
 
 <main id="main">
-<noscript><p class="panel">This page computes the plant model in your browser. Please enable JavaScript.</p></noscript>
+<noscript><p class="panel">Halaman ini menghitung model kilang di browser Anda. Aktifkan JavaScript.</p></noscript>
 
 <section class="page" id="page-overview" data-page="overview">
 <div class="part" id="sec-goal">
-  <h1>Liquefaction at the lowest cost per hour</h1>
-  <p class="lead">J is the goal: fuel gas burnt plus CO₂ paid, minus LNG sold.</p>
+  <h1>Pencairan dengan biaya per jam serendah mungkin</h1>
+  <p class="lead">J adalah tujuannya: gas bahan bakar yang dibakar ditambah CO₂ yang dibayar, dikurangi LNG yang dijual.</p>
   <div class="eqblock">{{EQ:J}}</div>
   <div class="cols2">
     <div>
-      <h2>What each term means</h2>
+      <h2>Arti setiap suku</h2>
       <dl class="terms">
-        <dt>p<sub>gas</sub> Q<sub>fuel</sub></dt><dd>Compressors run on electricity from gas turbines that burn our own processed gas. Gas burnt is gas not sold, so it is priced at the gas price, $9/MMBtu.</dd>
-        <dt>p<sub>CO₂</sub> m<sub>CO₂</sub></dt><dd>Burning the fuel emits CO₂ that we pay for (EU ETS). This penalty is why electrification pays off.</dd>
-        <dt>p<sub>LNG</sub> Ė<sub>LNG</sub></dt><dd>Value of the LNG leaving the subcooling SWHE (the model boundary). With feed rate fixed it is fixed too, so J is decided on the power side.</dd>
-        <dt>P<sub>grid</sub> = 0</dt><dd>Mainland power exists but is limited. The base case sets it to zero.</dd>
+        <dt>p<sub>gas</sub> Q<sub>fuel</sub></dt><dd>Kompresor digerakkan listrik dari turbin gas yang membakar gas olahan kilang sendiri. Gas yang dibakar adalah gas yang tidak terjual, jadi harganya sama dengan harga gas, $9/MMBtu.</dd>
+        <dt>p<sub>CO₂</sub> m<sub>CO₂</sub></dt><dd>Pembakaran menghasilkan CO₂ yang harus dibayar (EU ETS). Penalti inilah yang membuat elektrifikasi menguntungkan.</dd>
+        <dt>p<sub>LNG</sub> Ė<sub>LNG</sub></dt><dd>Nilai LNG yang keluar dari subcooling SWHE (batas model). Selama laju umpan tetap, nilai ini juga tetap. Jadi J ditentukan oleh sisi daya.</dd>
+        <dt>P<sub>grid</sub> = 0</dt><dd>Listrik dari daratan tersedia tetapi terbatas. Kasus dasar menetapkannya nol.</dd>
       </dl>
     </div>
     <div>
-      <h2>From MW to MMBtu to dollars</h2>
+      <h2>Dari MW ke MMBtu ke dolar</h2>
       <div id="convchain" class="figure"></div>
-      <p class="caption">Live: model compressor power at the current operating point. Each row is one conversion; values update when you change any input below or on the Model page.</p>
+      <p class="caption">Langsung dari model: daya kompresor di titik operasi saat ini. Setiap baris adalah satu konversi. Nilainya ikut berubah saat masukan di bawah atau di halaman Model diubah.</p>
     </div>
   </div>
-  <h2>Inputs and their sources</h2>
+  <h2>Masukan dan sumbernya</h2>
   <div class="inputs" id="econinputs"></div>
   <div class="cols2">
     <div class="panel">
-      <h2 class="ph">At model scale (1 kmol/s feed, Jensen &amp; Skogestad size)</h2>
+      <h2 class="ph">Skala model (umpan 1 kmol/s, ukuran Jensen &amp; Skogestad)</h2>
       <div id="econmodel" class="readings"></div>
     </div>
     <div class="panel">
-      <h2 class="ph">Scaled to Hammerfest (127 MW of compressor power)</h2>
+      <h2 class="ph">Diskalakan ke Hammerfest (daya kompresor 127 MW)</h2>
       <div id="econplant" class="readings"></div>
       <p class="caption" id="econcheck"></p>
     </div>
   </div>
 </div>
 <div class="part" id="sec-problem">
-  <h2 class="parth">One plant, three refrigeration cycles, conditions that keep changing</h2>
-  <p class="lead">Hammerfest LNG on Melkøya liquefies Snøhvit gas with the Mixed Fluid Cascade (MFC) process. Three refrigerant loops cool the gas in steps: precooling to about −50 °C, liquefaction to about −80 °C and subcooling to −155 °C, all at about 60 bar.</p>
+  <h2 class="parth">Satu kilang, tiga siklus refrigerasi, kondisi yang terus berubah</h2>
+  <p class="lead">Hammerfest LNG di Melkøya mencairkan gas Snøhvit dengan proses Mixed Fluid Cascade (MFC). Tiga loop refrigeran mendinginkan gas bertahap: precooling sampai sekitar −50 °C, liquefaction sampai sekitar −80 °C, dan subcooling sampai −155 °C, semuanya pada tekanan sekitar 60 bar.</p>
   <div id="bfd" class="figure wide"></div>
-  <p class="caption">Block flow of the plant around System 25. Grey blocks are outside our scope. Numbers from Oil &amp; Gas Journal (2007), Equinor and GE, see Sources.</p>
+  <p class="caption">Diagram blok kilang di sekitar System 25. Blok abu-abu berada di luar lingkup. Angka dari Oil &amp; Gas Journal (2007), Equinor, dan GE, lihat Sumber.</p>
   <div class="cols2">
     <div>
-      <h2>Why the optimum moves</h2>
+      <h2>Mengapa titik optimum bergeser</h2>
       <ul class="tight">
-        <li><b>Seawater temperature</b> sets the condensing pressure of the precooling refrigerant, so it sets compressor work.</li>
-        <li><b>Feed rate and composition</b> change the duty of every exchanger.</li>
-        <li><b>Available power</b> from the gas turbines caps the compressors.</li>
-        <li><b>Refrigerant composition</b> drifts and is adjusted through the ratio controllers.</li>
+        <li><b>Suhu air laut</b> menentukan tekanan kondensasi refrigeran precooling, jadi menentukan kerja kompresor.</li>
+        <li><b>Laju dan komposisi umpan</b> mengubah beban setiap heat exchanger.</li>
+        <li><b>Daya yang tersedia</b> dari turbin gas membatasi kompresor.</li>
+        <li><b>Komposisi refrigeran</b> bergeser dan disetel lewat ratio controller.</li>
       </ul>
-      <p>The figure on the right is computed by our model: the precooling refrigerant must condense at seawater temperature, so a warmer sea means a higher pressure and more power.</p>
+      <p>Grafik di kanan dihitung oleh model kita. Refrigeran precooling harus mengembun pada suhu air laut, jadi laut yang lebih hangat berarti tekanan lebih tinggi dan daya lebih besar.</p>
     </div>
     <div>
       <div id="swcurve" class="figure"></div>
-      <p class="caption">Total compressor power versus seawater temperature, with PR high pressure set to its bubble pressure at the cooler outlet (base case, 1 kmol/s feed).</p>
+      <p class="caption">Daya kompresor total terhadap suhu air laut, dengan tekanan tinggi PR disetel ke tekanan gelembungnya pada suhu keluar cooler (kasus dasar, umpan 1 kmol/s).</p>
     </div>
   </div>
-  <h2>Academic model versus the real plant</h2>
-  <p>Jensen &amp; Skogestad (2006) is the starting model; System 25 has more units than the paper. The model boundary runs from the feed after pretreatment to the LNG leaving the subcooling SWHE.</p>
+  <h2>Model akademik dan kilang nyata</h2>
+  <p>Jensen &amp; Skogestad (2006) adalah model awal. System 25 punya lebih banyak alat daripada makalah itu. Batas model dimulai dari umpan setelah pretreatment sampai LNG yang keluar dari subcooling SWHE.</p>
   <div id="difftable"></div>
 </div>
 </section>
 
 <section class="page" id="page-plant" data-page="plant" hidden>
 <div class="part" id="sec-plant">
-  <h1>System 25: flowsheet, streams and units</h1>
-  <p class="lead">Select a line for its temperature, pressure and phase from the model, a unit for its numbers, or a tag for its controlled and manipulated variable. Each unit links to its equipment page.</p>
+  <h1>System 25: flowsheet, aliran, dan alat</h1>
+  <p class="lead">Pilih sebuah garis untuk melihat suhu, tekanan, dan fasanya dari model. Pilih sebuah alat untuk melihat angkanya, atau sebuah tag untuk melihat variabel terkendali dan variabel manipulasinya. Setiap alat terhubung ke halaman alatnya.</p>
   <div class="toolbar" id="pidbar"></div>
   <div class="pidwrap"><div id="pid" class="pid"></div><aside id="pidinfo" class="pidinfo" aria-live="polite"></aside></div>
   <div class="legend" id="pidlegend"></div>
-  <p class="caption">Redrawn from the Statoil drawing “Snøhvit, System 25, simplified flowsheet, LNG” (SAT a.s, rev 0) <a class="cite" href="#sources">[19]</a>. Model boundary: feed after pretreatment to LNG leaving the subcooling SWHE; scrub column, nitrogen removal, end flash and storage are outside it. Live values come from the steady-state model (base case). Control tags follow the degree-of-freedom analysis of Jensen &amp; Skogestad <a class="cite" href="#sources">[1]</a>; the pairings of the four unconstrained degrees of freedom are illustrative until self-optimizing control selects the CVs.</p>
+  <p class="caption">Digambar ulang dari gambar Statoil “Snøhvit, System 25, simplified flowsheet, LNG” (SAT a.s, rev 0) <a class="cite" href="#sources">[19]</a>. Batas model: umpan setelah pretreatment sampai LNG yang keluar dari subcooling SWHE. Scrub column, nitrogen removal, end flash, dan tangki berada di luar batas ini. Angka langsung berasal dari model steady state (kasus dasar). Tag kendali mengikuti analisis derajat kebebasan Jensen &amp; Skogestad <a class="cite" href="#sources">[1]</a>. Pasangan untuk empat derajat kebebasan yang tidak terkendala masih bersifat ilustrasi sampai self-optimizing control memilih CV-nya.</p>
 </div>
 <div class="part" id="sec-streams">
-  <h2 class="parth">Stream map: pressure, temperature, heat</h2>
-  <p class="lead">Every stream inside the model boundary, from the feed at 61.5 bar and 11 °C to LNG at −155 °C leaving the subcooling SWHE. Each loop is drawn in the pressure–temperature plane: compression goes up, expansion goes down, coolers and exchangers move left. All numbers come from the steady-state model, base case.</p>
+  <h2 class="parth">Peta aliran: tekanan, suhu, panas</h2>
+  <p class="lead">Semua aliran di dalam batas model, dari umpan pada 61.5 bar dan 11 °C sampai LNG −155 °C yang keluar dari subcooling SWHE. Setiap loop digambar di bidang tekanan–suhu. Kompresi naik, ekspansi turun, cooler dan heat exchanger bergerak ke kiri. Semua angka berasal dari model steady state, kasus dasar.</p>
   <div class="wb3">
     <aside class="panel" id="smleft"></aside>
-    <div class="figure"><div id="smpt"></div><h3>Heat and power per unit</h3><div id="smheat"></div></div>
+    <div class="figure"><div id="smpt"></div><h3>Panas dan daya per alat</h3><div id="smheat"></div></div>
     <aside class="panel" id="smright"></aside>
   </div>
-  <details class="fold"><summary>All streams: T, P, flow, phase, enthalpy</summary><div class="figure wide" id="smtable"></div></details>
+  <details class="fold"><summary>Semua aliran: T, P, laju, fasa, entalpi</summary><div class="figure wide" id="smtable"></div></details>
 </div>
 <div class="part" id="sec-equipment">
-  <h2 class="parth">What each unit does, physically</h2>
+  <h2 class="parth">Apa yang dikerjakan setiap alat secara fisik</h2>
   <div class="eqlayout">
-    <nav class="eqmenu" id="eqmenu" aria-label="Equipment types"></nav>
+    <nav class="eqmenu" id="eqmenu" aria-label="Jenis alat"></nav>
     <article class="eqarticle" id="eqbody"></article>
   </div>
 </div>
@@ -125,8 +125,8 @@
 
 <section class="page" id="page-model" data-page="model" hidden>
 <div class="part" id="sec-phase">
-  <h1>Where each stream boils and condenses</h1>
-  <p class="lead">A mixture does not boil at one temperature. Between its bubble line and dew line it is two-phase. Every limit in the plant (superheat, full condensation, pinch) sits on these lines, and the lines move when the composition moves.</p>
+  <h1>Di mana setiap aliran mendidih dan mengembun</h1>
+  <p class="lead">Campuran tidak mendidih pada satu suhu. Di antara garis gelembung dan garis embunnya, campuran berada dalam dua fasa. Setiap batas di kilang (superheat, kondensasi penuh, pinch) terletak pada garis-garis ini, dan garis itu ikut bergeser saat komposisi bergeser.</p>
   <div class="cols2 wideleft">
     <div>
       <div id="envplot" class="figure"></div>
@@ -136,41 +136,41 @@
   </div>
   <div class="cols2">
     <div class="panel">
-      <h2 class="ph">Seawater temperature and condensing pressure</h2>
-      <p>For the precooling refrigerant to leave the seawater condenser fully liquid, its pressure must be at least its bubble pressure at the cooler outlet temperature.</p>
+      <h2 class="ph">Suhu air laut dan tekanan kondensasi</h2>
+      <p>Supaya refrigeran precooling keluar dari kondensor air laut dalam keadaan cair penuh, tekanannya harus minimal sama dengan tekanan gelembungnya pada suhu keluar cooler.</p>
       <div id="bubP" class="figure"></div>
     </div>
     <div class="panel">
-      <h2 class="ph">What to read from the envelope</h2>
+      <h2 class="ph">Yang dibaca dari phase envelope</h2>
       <ul class="tight">
-        <li>Suction state right of the dew line by ≥ 10 K: the compressor gets dry vapour.</li>
-        <li>After the seawater cooler left of the bubble line: PR is fully condensed.</li>
-        <li>After a JT valve inside the envelope: the refrigerant boils as it absorbs heat.</li>
-        <li>NG at 60 bar runs above or close to its cricondenbar: no sharp boiling point.</li>
+        <li>Kondisi suction berada ≥ 10 K di kanan garis embun: kompresor menerima uap kering.</li>
+        <li>Setelah seawater cooler berada di kiri garis gelembung: PR sudah mengembun penuh.</li>
+        <li>Setelah katup JT berada di dalam envelope: refrigeran mendidih sambil menyerap panas.</li>
+        <li>NG pada 60 bar berada di atas atau dekat cricondenbar-nya: tidak punya titik didih yang tajam.</li>
       </ul>
     </div>
   </div>
 </div>
 <div class="part" id="sec-model">
-  <h2 class="parth">Mathematical model</h2>
-  <p class="lead">A continuous model lets every physical limit enter the optimiser as an equation and lets the loss be mapped. Below are the equations, the variables and a working steady-state version running in this page.</p>
-  <h2>Steady state, not dynamic</h2>
+  <h2 class="parth">Model matematis</h2>
+  <p class="lead">Model kontinu membuat setiap batas fisik masuk ke optimizer sebagai persamaan dan membuat loss bisa dipetakan. Di bawah ini ada persamaan, variabel, dan versi steady state yang berjalan di halaman ini.</p>
+  <h2>Steady state, bukan dinamik</h2>
   <div class="cols2">
     <div>
-      <p>Every balance in this model has its accumulation term set to zero. For a unit with holdup M the dynamic mass balance is dM/dt = Σ F<sub>in</sub> − Σ F<sub>out</sub>, and the energy balance d(Mu)/dt = Σ F<sub>in</sub>h<sub>in</sub> − Σ F<sub>out</sub>h<sub>out</sub> + Q − W. At steady state both left-hand sides are zero, so the model is a set of algebraic equations: no time, no holdups, no valve dynamics.</p>
-      <p>That is enough for two things: understanding the plant (what goes in and out of every unit, which limits are active) and finding the optimal operating point, because the economics are set by the steady state <a class="cite" href="#sources">[1]</a><a class="cite" href="#sources">[16]</a>. A dynamic model is needed only to tune the PID loops of the regulatory layer, which comes after the controlled variables are chosen.</p>
+      <p>Setiap neraca di model ini punya suku akumulasi bernilai nol. Untuk alat dengan holdup M, neraca massa dinamiknya dM/dt = Σ F<sub>in</sub> − Σ F<sub>out</sub>, dan neraca energinya d(Mu)/dt = Σ F<sub>in</sub>h<sub>in</sub> − Σ F<sub>out</sub>h<sub>out</sub> + Q − W. Pada steady state kedua ruas kiri bernilai nol. Jadi model ini hanya berisi persamaan aljabar: tanpa waktu, tanpa holdup, tanpa dinamika katup.</p>
+      <p>Itu cukup untuk dua hal. Pertama, memahami kilang: apa yang masuk dan keluar dari setiap alat, dan batas mana yang aktif. Kedua, mencari titik operasi optimal, karena keekonomian ditentukan oleh steady state <a class="cite" href="#sources">[1]</a><a class="cite" href="#sources">[16]</a>. Model dinamik baru diperlukan untuk menyetel loop PID di regulatory layer, dan itu dikerjakan setelah variabel terkendali dipilih.</p>
     </div>
     <div class="panel">
-      <h3 class="ph">What runs in this page</h3>
+      <h3 class="ph">Yang berjalan di halaman ini</h3>
       <ul class="tight">
-        <li><b>thermo.js</b>: SRK equation of state <a class="cite" href="#sources">[15]</a>; flashes at (T, P), (P, h) and (P, s); dew and bubble points; Rachford–Rice for the vapour fraction <a class="cite" href="#sources">[38]</a>. Constants from CoolProp <a class="cite" href="#sources">[13]</a>.</li>
-        <li><b>model.js</b>: the flowsheet, solved sequentially from the cold end: each exchanger energy balance gives one refrigerant flow, then compressors and coolers follow.</li>
-        <li><b>flowsheet.js</b>: streams, units, separators, ratio controllers, physical checks and the energy-balance closure, from one model run.</li>
-        <li><b>Next, CasADi + IPOPT</b> <a class="cite" href="#sources">[25]</a><a class="cite" href="#sources">[24]</a>: the same equations written as residuals h(x, u, d) = 0 and limits g ≤ 0, solved together by an interior-point method, so constraints sit inside the optimiser.</li>
+        <li><b>thermo.js</b>: persamaan keadaan SRK <a class="cite" href="#sources">[15]</a>, flash pada (T, P), (P, h), dan (P, s), titik embun dan titik gelembung, serta Rachford–Rice untuk fraksi uap <a class="cite" href="#sources">[38]</a>. Konstanta dari CoolProp <a class="cite" href="#sources">[13]</a>.</li>
+        <li><b>model.js</b>: flowsheet yang diselesaikan berurutan dari ujung dingin. Neraca energi setiap heat exchanger menghasilkan satu laju refrigeran, lalu kompresor dan cooler menyusul.</li>
+        <li><b>flowsheet.js</b>: aliran, alat, separator, ratio controller, pengecekan fisik, dan penutupan neraca energi dari satu kali run model.</li>
+        <li><b>CasADi + IPOPT</b> <a class="cite" href="#sources">[25]</a><a class="cite" href="#sources">[24]</a>: persamaan yang sama ditulis sebagai residual h(x, u, d) = 0 dan batas g ≤ 0, lalu diselesaikan bersamaan dengan metode interior-point. Dengan begitu constraint berada di dalam optimizer.</li>
       </ul>
     </div>
   </div>
-  <h2>Run the model</h2>
+  <h2>Jalankan model</h2>
   <div class="cols2 wideleft">
     <div>
       <div id="wbars" class="figure"></div>
@@ -178,22 +178,22 @@
     </div>
     <div class="panel" id="modelctl"></div>
   </div>
-  <h2>Check against Jensen &amp; Skogestad (2006)</h2>
+  <h2>Pengecekan terhadap Jensen &amp; Skogestad (2006)</h2>
   <div class="cols2">
     <div><div id="valbars" class="figure"></div></div>
     <div id="valtext"></div>
   </div>
-  <h2>Reference model: two-stage refrigeration cycle in CasADi + IPOPT</h2>
-  <p>Before the MFC model is written as equations for IPOPT, the method is tested on a smaller cycle that is known to solve: Verheyleweghen’s two-stage propylene refrigeration model <a class="cite" href="#sources">[18]</a>. It has 41 variables and 38 equations (6 balances with d/dt = 0, 32 algebraic relations), 3 inputs (compressor speed N, valve opening XV1, condenser air flow FCP3) and bounds on pressures, temperatures, flows and valve openings. Here it runs in CasADi <a class="cite" href="#sources">[25]</a> with IPOPT <a class="cite" href="#sources">[24]</a>: root finding for a consistent steady state, then the constrained optimisation with every equation and bound inside the solver.</p>
+  <h2>Model acuan: siklus refrigerasi dua tingkat di CasADi + IPOPT</h2>
+  <p>Sebelum model MFC ditulis sebagai persamaan untuk IPOPT, metodenya diuji dulu pada siklus kecil yang sudah terbukti bisa diselesaikan, yaitu model refrigerasi propilena dua tingkat dari Verheyleweghen <a class="cite" href="#sources">[18]</a>. Model ini punya 41 variabel dan 38 persamaan (6 neraca dengan d/dt = 0 dan 32 relasi aljabar), 3 masukan (kecepatan kompresor N, bukaan katup XV1, laju udara kondensor FCP3), serta batas pada tekanan, suhu, laju, dan bukaan katup. Di sini model itu berjalan di CasADi <a class="cite" href="#sources">[25]</a> dengan IPOPT <a class="cite" href="#sources">[24]</a>. Langkahnya root finding untuk mendapatkan steady state yang konsisten, lalu optimasi berkendala dengan semua persamaan dan batas berada di dalam solver.</p>
   <div id="vhref"><!--VH--></div>
-  <h2>MFC model in CasADi + IPOPT</h2>
-  <p>The whole cascade is one set of equations solved together: energy balance of every exchanger section, isenthalpic valves, dew points for the superheat, isentropic compressors with 90 % efficiency, the PR mixing point, and each section cut into N = 32 intervals of equal duty with T<sub>hot</sub> − T<sub>cold</sub> ≥ ΔT<sub>min</sub> at every node. The thermodynamics are the SRK functions of this page, written in CasADi so IPOPT gets exact derivatives <a class="cite" href="#sources">[25]</a><a class="cite" href="#sources">[24]</a>. At the base case the equations give the same plant as the sequential model above, to 10⁻⁵ MW.</p>
-  <p>Decision variables: NG temperature after each section (LNG at most −155 °C), high, middle and low pressure of each cycle (2–60 bar), and the composition of each refrigerant; flows, temperatures inside the cycles and node temperatures follow from the equations. Two problems are solved on the same equations:</p>
+  <h2>Model MFC di CasADi + IPOPT</h2>
+  <p>Seluruh cascade ditulis sebagai satu himpunan persamaan yang diselesaikan bersamaan. Isinya neraca energi setiap seksi heat exchanger, katup isentalpik, titik embun untuk superheat, kompresor isentropik dengan efisiensi 90 %, titik pencampuran PR, dan setiap seksi dipotong menjadi N = 32 interval dengan beban sama, dengan T<sub>hot</sub> − T<sub>cold</sub> ≥ ΔT<sub>min</sub> di setiap node. Termodinamikanya adalah fungsi SRK di halaman ini, ditulis di CasADi supaya IPOPT mendapat turunan eksak <a class="cite" href="#sources">[25]</a><a class="cite" href="#sources">[24]</a>. Pada kasus dasar, persamaan ini menghasilkan kilang yang sama dengan model berurutan di atas, sampai 10⁻⁵ MW.</p>
+  <p>Variabel keputusan: suhu NG setelah setiap seksi (LNG paling tinggi −155 °C), tekanan tinggi, menengah, dan rendah setiap siklus (2–60 bar), serta komposisi setiap refrigeran. Laju, suhu di dalam siklus, dan suhu node mengikuti dari persamaan. Dua masalah diselesaikan dengan persamaan yang sama:</p>
   <ul class="tight">
-    <li><b>Optimal operation of this plant.</b> Each exchanger section keeps the size it has in the base case: UA<sub>e</sub> ≤ UA<sub>e,base</sub>, where UA<sub>e</sub> = Σ ΔQ<sub>n</sub> / LMTD<sub>n</sub> over the N intervals, as in the distributed exchanger model of Jensen &amp; Skogestad with area and U fixed <a class="cite" href="#sources">[1]</a>.</li>
-    <li><b>Lower bound for a new design.</b> Only T<sub>hot</sub> − T<sub>cold</sub> ≥ ΔT<sub>min</sub> = 0.9 K at every node, the smallest approach of the base case <span class="cite">[assumed]</span>; exchanger area is free. Here the cycles are released one at a time, precooling first.</li>
+    <li><b>Operasi optimal kilang ini.</b> Setiap seksi heat exchanger mempertahankan ukurannya di kasus dasar: UA<sub>e</sub> ≤ UA<sub>e,base</sub>, dengan UA<sub>e</sub> = Σ ΔQ<sub>n</sub> / LMTD<sub>n</sub> pada N interval. Ini sama dengan model heat exchanger terdistribusi Jensen &amp; Skogestad dengan luas dan U tetap <a class="cite" href="#sources">[1]</a>.</li>
+    <li><b>Batas bawah untuk desain baru.</b> Hanya T<sub>hot</sub> − T<sub>cold</sub> ≥ ΔT<sub>min</sub> = 0.9 K di setiap node, yaitu approach terkecil di kasus dasar <span class="cite">[asumsi]</span>. Luas heat exchanger bebas. Di sini siklus dilepas satu per satu, dimulai dari precooling.</li>
   </ul>
-  <p>Every step optimises inside a box around the current point. A state that would cross a dew or bubble point stops on it and changes phase in the next step, and a step counts only after every state agrees with the flash of the sequential model. Each optimum is then checked by running the sequential model at the same decision variables.</p>
+  <p>Setiap langkah mengoptimasi di dalam kotak di sekitar titik saat ini. Keadaan yang akan melewati titik embun atau titik gelembung berhenti di batas itu, lalu berganti fasa di langkah berikutnya. Sebuah langkah baru diterima setelah semua keadaan cocok dengan flash model berurutan. Setiap optimum lalu dicek dengan menjalankan model berurutan pada variabel keputusan yang sama.</p>
   <div class="cols2">
     <div><div id="eoW" class="figure"></div></div>
     <div><div id="eoConv" class="figure"></div></div>
@@ -202,34 +202,34 @@
   <div id="eoextra"></div>
 
   <div class="eqgrid">
-    <div class="eqcard"><h3>Thermodynamics (SRK equation of state)</h3>{{EQ:srk}}<p>Same equation of state family as Jensen &amp; Skogestad. N₂, CH₄, C₂H₆, C₃H₈; constants from CoolProp; checked against the GERG-2008 reference equation (bubble and dew points within about 1 K).</p></div>
-    <div class="eqcard"><h3>Phase equilibrium</h3>{{EQ:vle}}</div>
-    <div class="eqcard"><h3>Enthalpy and entropy</h3>{{EQ:h}}</div>
-    <div class="eqcard"><h3>Multistream heat exchanger e</h3>{{EQ:hx}}<p>Cooling curves are discretised in cells n = 1…N. The pinch constraint must hold in every cell, not only at the ends.</p></div>
-    <div class="eqcard"><h3>Compressor c</h3>{{EQ:comp}}</div>
-    <div class="eqcard"><h3>JT valve and liquid expander</h3>{{EQ:valve}}</div>
-    <div class="eqcard"><h3>Seawater cooler and condenser</h3>{{EQ:sw}}</div>
-    <div class="eqcard"><h3>Splitters, mixers, drums, take-offs</h3>{{EQ:mix}}</div>
-    <div class="eqcard"><h3>Power island and economics</h3>{{EQ:gt}}</div>
+    <div class="eqcard"><h3>Termodinamika (persamaan keadaan SRK)</h3>{{EQ:srk}}<p>Keluarga persamaan keadaan yang sama dengan Jensen &amp; Skogestad. N₂, CH₄, C₂H₆, C₃H₈. Konstanta dari CoolProp. Dicek terhadap persamaan acuan GERG-2008 (titik gelembung dan titik embun cocok dalam sekitar 1 K).</p></div>
+    <div class="eqcard"><h3>Kesetimbangan fasa</h3>{{EQ:vle}}</div>
+    <div class="eqcard"><h3>Entalpi dan entropi</h3>{{EQ:h}}</div>
+    <div class="eqcard"><h3>Heat exchanger multi-aliran e</h3>{{EQ:hx}}<p>Kurva pendinginan didiskretisasi menjadi sel n = 1…N. Constraint pinch harus berlaku di setiap sel, tidak hanya di kedua ujung.</p></div>
+    <div class="eqcard"><h3>Kompresor c</h3>{{EQ:comp}}</div>
+    <div class="eqcard"><h3>Katup JT dan liquid expander</h3>{{EQ:valve}}</div>
+    <div class="eqcard"><h3>Seawater cooler dan kondensor</h3>{{EQ:sw}}</div>
+    <div class="eqcard"><h3>Splitter, mixer, drum, take-off</h3>{{EQ:mix}}</div>
+    <div class="eqcard"><h3>Power island dan keekonomian</h3>{{EQ:gt}}</div>
   </div>
   <!--EOS-->
-  <h2>Variables</h2>
+  <h2>Variabel</h2>
   <div id="vars"></div>
 </div>
 </section>
 
 <section class="page" id="page-method" data-page="method" hidden>
 <div class="part" id="sec-method">
-  <h1>From the cost to the control structure</h1>
-  <p class="lead">Skogestad’s procedure turns the cost J into a control structure in seven steps. Scenarios have a place in it, as a test set, not as the method.</p>
+  <h1>Dari fungsi biaya ke struktur kendali</h1>
+  <p class="lead">Prosedur Skogestad mengubah fungsi biaya J menjadi struktur kendali dalam tujuh langkah. Skenario punya tempat di dalamnya, sebagai himpunan uji, bukan sebagai metode.</p>
 
-  <h2>Skogestad’s plantwide procedure</h2>
-  <p>Steps S1 to S4 decide what to control from the economics; S5 to S7 decide how the control layers deliver it <a class="cite" href="#sources">[22]</a><a class="cite" href="#sources">[34]</a>. Each step has one question, one method and one result that the next step needs.</p>
+  <h2>Prosedur plantwide Skogestad</h2>
+  <p>Langkah S1 sampai S4 menentukan apa yang dikendalikan berdasarkan keekonomian. S5 sampai S7 menentukan bagaimana lapisan kendali mewujudkannya <a class="cite" href="#sources">[22]</a><a class="cite" href="#sources">[34]</a>. Setiap langkah punya satu pertanyaan, satu metode, dan satu hasil yang dibutuhkan langkah berikutnya.</p>
   <div id="proc" class="figure wide"></div>
   <div class="panel" id="procinfo" aria-live="polite"></div>
 
-  <h2>Active-constraint regions of System 25</h2>
-  <p>Step S2 asks which constraints are active and where that set changes, because each set needs its own control structure. A scenario set solves the plant at a few chosen disturbance values: it gives the optimum at those points, not the borders between them. Jacobsen and Skogestad locate each border directly, by solving for the disturbance value at which a constraint becomes active <a class="cite" href="#sources">[32]</a>, and did so for a mixed-refrigerant LNG cycle over feed rate and ambient temperature <a class="cite" href="#sources">[33]</a>. The map applies this to System 25: P<sub>m</sub> optimal at every point, seawater temperature and feed rate on the axes, available power on the slider. Click a point to see its active set.</p>
+  <h2>Daerah active constraint System 25</h2>
+  <p>Langkah S2 menanyakan constraint mana yang aktif dan di mana himpunan itu berubah, karena setiap himpunan butuh struktur kendalinya sendiri. Himpunan skenario menyelesaikan kilang pada beberapa nilai disturbance yang dipilih. Hasilnya adalah optimum di titik-titik itu, bukan batas di antaranya. Jacobsen dan Skogestad mencari setiap batas secara langsung, dengan menyelesaikan nilai disturbance saat sebuah constraint mulai aktif <a class="cite" href="#sources">[32]</a>, dan sudah melakukannya untuk siklus LNG mixed-refrigerant terhadap laju umpan dan suhu lingkungan <a class="cite" href="#sources">[33]</a>. Peta ini menerapkan cara itu pada System 25. P<sub>m</sub> optimal di setiap titik, suhu air laut dan laju umpan di sumbu, dan daya yang tersedia di slider. Klik sebuah titik untuk melihat himpunan constraint aktifnya.</p>
   <div class="toolbar" id="rgbar"></div>
   <div class="cols2 wideleft">
     <div><div id="rgmap" class="figure"></div><div class="legend" id="rglegend"></div></div>
@@ -238,47 +238,47 @@
   <div class="cols2">
     <div><div id="rgcurve" class="figure"></div></div>
     <div>
-      <h3>Why three seawater levels cannot place the border</h3>
-      <p>While the warm end limits, P<sub>m</sub>* rises by about 0.2 bar per kelvin; at 9.4 °C the cold end takes over and P<sub>m</sub>* stops rising. A test grid at 4, 7 and 11 °C sees that 11 °C behaves differently, but the border could be anywhere in a 4 K interval, and three points cannot tell a kink from a curve. A root search on the active set places it at 9.41 °C with 8 optimisations.</p>
-      <p>The power border slopes because the power needed rises with seawater (10.33 MW at 4 °C, 10.75 MW at 11 °C, 11.53 MW at 18 °C at 1 kmol/s feed), so the largest feed under a fixed power limit falls as the sea warms. Feed rate does not move the warm/cold border: every flow in the model scales with feed, so that border is vertical, the simplest case in Jacobsen and Skogestad’s procedure.</p>
+      <h3>Mengapa tiga level air laut tidak bisa menentukan letak batas</h3>
+      <p>Selama ujung hangat yang membatasi, P<sub>m</sub>* naik sekitar 0.2 bar per kelvin. Pada 9.4 °C ujung dingin mengambil alih dan P<sub>m</sub>* berhenti naik. Grid uji pada 4, 7, dan 11 °C memang melihat bahwa 11 °C berperilaku lain, tetapi batasnya bisa di mana saja dalam rentang 4 K, dan tiga titik tidak bisa membedakan patahan dari lengkungan. Pencarian akar pada himpunan constraint aktif menempatkan batas itu di 9.41 °C dengan 8 kali optimasi.</p>
+      <p>Batas daya miring karena daya yang dibutuhkan naik bersama suhu air laut (10.33 MW pada 4 °C, 10.75 MW pada 11 °C, 11.53 MW pada 18 °C untuk umpan 1 kmol/s). Jadi umpan terbesar di bawah batas daya tetap akan turun saat laut menghangat. Laju umpan tidak menggeser batas hangat/dingin, karena semua laju di model berskala sebanding dengan umpan. Batas itu tegak lurus, kasus paling sederhana di prosedur Jacobsen dan Skogestad.</p>
     </div>
   </div>
 
-  <h2>Where a scenario set belongs</h2>
-  <p>Skogestad’s loss evaluation does use a finite set of disturbance combinations <a class="cite" href="#sources">[16]</a>. The difference is what is held fixed: the controlled variables, not the optimiser’s answer.</p>
+  <h2>Tempat himpunan skenario</h2>
+  <p>Evaluasi loss Skogestad memang memakai himpunan kombinasi disturbance yang terbatas <a class="cite" href="#sources">[16]</a>. Bedanya ada pada apa yang ditahan tetap: variabel terkendali, bukan jawaban optimizer.</p>
   <div id="scentable"></div>
 </div>
 <div class="part" id="sec-optimize">
-  <h2 class="parth">Formulation, loss maps and the global optimum</h2>
+  <h2 class="parth">Formulasi, loss map, dan optimum global</h2>
   <div class="cols2">
     <div>
-      <h2>Formulation</h2>
+      <h2>Formulasi</h2>
       {{EQ:opt}}
-      <p>All model equations enter as equality constraints h = 0 and every physical limit as an inequality g ≤ 0. The optimiser (IPOPT through CasADi) then respects them at every iterate with exact derivatives. Checking limits on a grid afterwards can accept points the model would reject.</p>
+      <p>Semua persamaan model masuk sebagai equality constraint h = 0, dan setiap batas fisik sebagai inequality g ≤ 0. Optimizer (IPOPT lewat CasADi) lalu mematuhinya di setiap iterasi dengan turunan eksak. Mengecek batas pada grid setelahnya bisa meloloskan titik yang sebenarnya ditolak model.</p>
     </div>
     <div>
       <h2>Loss</h2>
       {{EQ:loss}}
-      <p>The loss is how much more a decision u costs than the best decision for the same disturbance d. It is zero at the optimum and positive everywhere else. Self-optimising control (page 9) picks controlled variables whose constant setpoints keep this loss small when d changes.</p>
+      <p>Loss adalah selisih biaya keputusan u terhadap keputusan terbaik untuk disturbance d yang sama. Nilainya nol di optimum dan positif di tempat lain. Self-optimizing control (bagian Kendali di bawah) memilih variabel terkendali yang setpoint konstannya menjaga loss tetap kecil saat d berubah.</p>
     </div>
   </div>
-  <h2>Contour maps of the loss</h2>
+  <h2>Contour map loss</h2>
   <div class="toolbar" id="optbar"></div>
   <div class="cols2 wideleft">
     <div><div id="contour" class="figure"></div><div class="legend" id="contlegend"></div></div>
     <div class="panel" id="conttext"></div>
   </div>
 
-  <h2>Local or global optimum</h2>
-  <p>A gradient-based solver (SLSQP, IPOPT) only walks downhill from where it starts, so the starting point decides which optimum it reports. Click anywhere on the map to start a search. The landscape is an illustrative two-variable function, not the plant. Each plant slice above has one optimum; the full 13-variable problem still needs a multi-start check.</p>
+  <h2>Optimum lokal atau global</h2>
+  <p>Solver berbasis gradien (SLSQP, IPOPT) hanya berjalan menurun dari titik awalnya, jadi titik awal menentukan optimum mana yang dilaporkan. Klik di mana saja pada peta untuk memulai pencarian. Lanskap ini adalah fungsi dua variabel sebagai ilustrasi, bukan kilang. Setiap irisan kilang di atas punya satu optimum. Masalah lengkapnya diuji dengan multi-start di halaman Model.</p>
   <div class="toolbar" id="lgbar"></div>
   <div class="cols2 wideleft">
     <div><div id="lgplot" class="figure"></div><div class="legend" id="lglegend"></div></div>
     <div class="panel" id="lginfo" aria-live="polite"></div>
   </div>
 
-  <h2>Limits inside the optimiser</h2>
-  <p>An optimiser pushes the design until it touches whatever limit it can see. If it sees the approach temperature only at a few points, it stops where those points say “fine”, and the true minimum can already be negative. Data from the model: the subcooling exchanger, whose pinch sits mid-exchanger, with the NG temperature after liquefaction as the decision.</p>
+  <h2>Batas di dalam optimizer</h2>
+  <p>Optimizer mendorong desain sampai menyentuh batas apa pun yang bisa dilihatnya. Kalau approach temperature hanya dilihat di beberapa titik, optimizer berhenti di tempat titik-titik itu bilang “aman”, padahal minimum sebenarnya bisa sudah negatif. Data dari model: subcooling heat exchanger, dengan pinch di tengah alat, dan suhu NG setelah liquefaction sebagai keputusan.</p>
   <div class="toolbar" id="aubar"></div>
   <div class="cols2">
     <div><div id="auprof" class="figure"></div></div>
@@ -287,19 +287,19 @@
   <div id="auinfo" class="panel" aria-live="polite"></div>
 </div>
 <div class="part" id="sec-control">
-  <h2 class="parth">Keeping the plant at the optimum</h2>
-  <p class="lead">Optimisation says where the plant should run. Control keeps it there while seawater, feed and available power change. Feedback on the right variables comes first; real-time optimisation is added on top only if feedback alone loses too much.</p>
+  <h2 class="parth">Menjaga kilang tetap di optimum</h2>
+  <p class="lead">Optimasi menunjukkan di mana kilang seharusnya beroperasi. Kendali menjaganya tetap di sana saat air laut, umpan, dan daya yang tersedia berubah. Umpan balik pada variabel yang tepat didahulukan. Real-time optimisation hanya ditambahkan di atasnya kalau umpan balik saja kehilangan terlalu banyak.</p>
 
-  <h2>Decision layers</h2>
-  <p>Skogestad splits plant decisions by time scale. Each layer receives setpoints from the one above and returns measurements. Click a layer.</p>
+  <h2>Lapisan keputusan</h2>
+  <p>Skogestad membagi keputusan kilang menurut skala waktu. Setiap lapisan menerima setpoint dari lapisan di atasnya dan mengembalikan pengukuran. Klik sebuah lapisan.</p>
   <div class="cols2 wideleft">
     <div id="hier" class="figure"></div>
     <div class="panel" id="hierinfo" aria-live="polite"></div>
   </div>
   <div id="compare"></div>
 
-  <h2>Operating policies on System 25</h2>
-  <p>Decision u: precooling medium pressure P<sub>m</sub>. Disturbance d: seawater temperature (sets the cooler outlets and the feed gas temperature). Each cell is a full model solution; colour is the loss L = J(u,d) − J*(d). The lines are operating policies: what P<sub>m</sub> each one would choose as the sea warms and cools.</p>
+  <h2>Kebijakan operasi pada System 25</h2>
+  <p>Keputusan u: tekanan menengah precooling P<sub>m</sub>. Disturbance d: suhu air laut (menentukan suhu keluar cooler dan suhu gas umpan). Setiap sel adalah satu solusi model lengkap. Warnanya adalah loss L = J(u,d) − J*(d). Garis-garisnya adalah kebijakan operasi, yaitu P<sub>m</sub> yang dipilih setiap kebijakan saat laut menghangat dan mendingin.</p>
   <div class="toolbar" id="lossbar"></div>
   <div class="cols2 wideleft">
     <div><div id="lossmap" class="figure"></div><div class="legend" id="losslegend"></div></div>
@@ -310,14 +310,14 @@
     <div id="losstext"></div>
   </div>
 
-  <p class="caption">The full procedure, step by step, is on page 3 (Method).</p>
+  <p class="caption">Prosedur lengkapnya, langkah demi langkah, ada di bagian atas halaman ini.</p>
 </div>
 </section>
 
 <section class="page" id="page-plan" data-page="plan" hidden>
 <div class="part" id="sec-plan">
-  <h1>Plan, B300 to B500</h1>
-  <p class="lead">Process engineering first, then control. Dates follow the Pedoman TA schedule; week 1 dates are assumed.</p>
+  <h1>Rencana, B300 sampai B500</h1>
+  <p class="lead">Rekayasa proses lebih dulu, lalu kendali. Tanggal mengikuti jadwal Pedoman TA. Tanggal minggu ke-1 adalah asumsi.</p>
   <div class="toolbar" id="ganttbar"></div>
   <div id="gantt" class="figure wide"></div>
 </div>
@@ -325,10 +325,10 @@
 
 <section class="page" id="page-sources" data-page="sources" hidden>
 <div class="part" id="sec-sources">
-  <h1>Sources</h1>
-  <p class="lead">Every number on the pages carries a bracketed reference to this list. Values marked <span class="chip part">assumed</span> have no source yet and are listed below.</p>
+  <h1>Sumber</h1>
+  <p class="lead">Setiap angka di halaman ini membawa rujukan dalam kurung siku ke daftar ini. Nilai bertanda <span class="chip part">asumsi</span> belum punya sumber dan dicantumkan di bawah.</p>
   <ol class="sources" id="sourcelist"></ol>
-  <h2>Assumptions still to confirm</h2>
+  <h2>Asumsi yang masih perlu dikonfirmasi</h2>
   <div id="assumelist"></div>
 </div>
 </section>

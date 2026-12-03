@@ -2,224 +2,224 @@
 (function (root) {
   const EQ = {
     compressor: {
-      title: 'Refrigerant compressors',
-      count: '5 casings: PR (LP + HP casing), LR (1), SR (2 stages with intercooler)',
-      what: 'A centrifugal compressor raises the pressure of the refrigerant vapour that left the exchangers, so the refrigerant can later reject heat to seawater at a temperature above the seawater temperature. It is where almost all of the plant\'s purchased energy goes in.',
+      title: 'Kompresor refrigeran',
+      count: '5 casing: PR (casing LP + HP), LR (1), SR (2 tingkat dengan intercooler)',
+      what: 'Kompresor sentrifugal menaikkan tekanan uap refrigeran yang keluar dari heat exchanger, supaya refrigeran nanti bisa membuang panas ke air laut pada suhu di atas suhu air laut. Hampir semua energi yang dibeli kilang masuk di sini.',
       physics: [
-        'Steady-flow energy balance: shaft power W = F·(h₂ − h₁). For an ideal (isentropic) machine s₂ = s₁; the real machine needs more work: h₂ = h₁ + (h₂ₛ − h₁)/η, with η the isentropic efficiency (90 % in Jensen & Skogestad).',
-        'Work grows with the pressure ratio P₂/P₁ and with the suction temperature. A lower suction pressure (colder evaporation) or a higher discharge pressure (warmer seawater) both cost power.',
-        'The impeller only tolerates vapour. Liquid droplets erode the blades, which is why every suction has a knock-out drum and why the vapour must arrive superheated.',
-        'At Hammerfest the compressors are driven by electric motors (an all-electric LNG plant). The P&ID shows a speed controller (SC) and a power controller (JC) on every motor.'
+        'Neraca energi aliran tunak: daya poros W = F·(h₂ − h₁). Untuk mesin ideal (isentropik) s₂ = s₁. Mesin nyata butuh kerja lebih besar: h₂ = h₁ + (h₂ₛ − h₁)/η, dengan η efisiensi isentropik (90 % di Jensen & Skogestad).',
+        'Kerja naik bersama rasio tekanan P₂/P₁ dan suhu suction. Tekanan suction yang lebih rendah (penguapan lebih dingin) atau tekanan discharge yang lebih tinggi (air laut lebih hangat) sama-sama menambah daya.',
+        'Impeller hanya tahan uap. Tetesan cairan mengikis sudu. Itu sebabnya setiap suction punya knock-out drum dan uap harus datang dalam keadaan superheated.',
+        'Di Hammerfest kompresor digerakkan motor listrik (kilang LNG all-electric). P&ID menunjukkan pengendali kecepatan (SC) dan pengendali daya (JC) di setiap motor.'
       ],
-      inputs: ['Superheated vapour from the suction drum (T₁, P₁, flow F, composition z)', 'Shaft power from the electric motor (speed is the manipulated input)'],
-      outputs: ['Hot, high-pressure vapour (T₂, P₂) to the seawater cooler', 'Electrical power demand → fuel burnt in the gas turbines → cost and CO₂ in J'],
+      inputs: ['Uap superheated dari suction drum (T₁, P₁, laju F, komposisi z)', 'Daya poros dari motor listrik (kecepatan adalah masukan yang dimanipulasi)'],
+      outputs: ['Uap panas bertekanan tinggi (T₂, P₂) ke seawater cooler', 'Kebutuhan daya listrik → bahan bakar yang dibakar di turbin gas → biaya dan CO₂ di J'],
       constraints: [
-        ['Superheat at suction ≥ 10 K (+ margin)', 'Keeps the suction vapour away from its dew point so no liquid forms on the impeller. In Jensen & Skogestad this is active in all 4 suctions.'],
-        ['Surge limit (minimum flow at a given head)', 'Below it the flow reverses periodically and damages the machine; anti-surge recycle valves protect it. Not in our steady-state model yet.'],
-        ['Stonewall / choke (maximum flow)', 'Flow cannot exceed the sonic limit in the impeller.'],
-        ['Maximum speed and motor power rating', 'Mechanical limit and the power island capacity (5 × ~43 MW ISO gas turbines for the whole plant).'],
-        ['Maximum discharge pressure and temperature', 'Design pressure of the casing and the seawater cooler.']
+        ['Superheat di suction ≥ 10 K (+ margin)', 'Menjaga uap suction jauh dari titik embunnya supaya tidak ada cairan di impeller. Di Jensen & Skogestad batas ini aktif di keempat suction.'],
+        ['Batas surge (laju minimum pada head tertentu)', 'Di bawah batas ini aliran berbalik secara periodik dan merusak mesin. Katup recycle anti-surge melindunginya. Belum ada di model steady state kita.'],
+        ['Stonewall / choke (laju maksimum)', 'Laju tidak bisa melewati batas sonik di impeller.'],
+        ['Kecepatan maksimum dan rating daya motor', 'Batas mekanis dan kapasitas power island (5 × turbin gas ISO ~43 MW untuk seluruh kilang).'],
+        ['Tekanan dan suhu discharge maksimum', 'Tekanan desain casing dan seawater cooler.']
       ],
-      phase: 'Vapour in and vapour out. The discharge is far above its dew point, so cooling it first removes superheat (desuperheating) and only then can it condense.',
+      phase: 'Uap masuk dan uap keluar. Discharge berada jauh di atas titik embunnya. Jadi saat didinginkan, superheat dibuang dulu (desuperheating), baru setelah itu bisa mengembun.',
       calc: 'compressor'
     },
     swcooler: {
-      title: 'Seawater coolers and condensers',
-      count: '6 on the sheet: feed gas cooler, PR condenser (2 in series), LR cooler, SR intercooler and aftercooler',
-      what: 'Shell-and-tube exchangers that reject the heat pumped by the refrigeration cycles into seawater. Seawater temperature at Melkøya is the heat sink of the whole plant, so it decides how hard the compressors must work.',
+      title: 'Seawater cooler dan kondensor',
+      count: '6 di gambar: feed gas cooler, kondensor PR (2 seri), LR cooler, SR intercooler dan aftercooler',
+      what: 'Heat exchanger shell-and-tube yang membuang panas yang dipompa oleh siklus refrigerasi ke air laut. Air laut di Melkøya adalah heat sink seluruh kilang, jadi suhunya menentukan seberapa keras kompresor harus bekerja.',
       physics: [
-        'Energy balance: Q = F·(h_in − h_out), and h_out is fixed by the outlet temperature T_out ≈ T_sw + approach.',
-        'The precooling refrigerant (ethane/propane) is condensed here. A mixture condenses over a temperature range from its dew point to its bubble point at the given pressure.',
-        'To leave fully liquid at T_out, the PR pressure must be at least its bubble pressure at T_out. That is why the condensing pressure follows the seawater temperature.',
-        'LR and SR only cool here and stay vapour. They are far too light to condense at seawater temperature; they condense later in the precooling and liquefaction exchangers.'
+        'Neraca energi: Q = F·(h_in − h_out). h_out ditentukan oleh suhu keluar T_out ≈ T_sw + approach.',
+        'Refrigeran precooling (etana/propana) diembunkan di sini. Campuran mengembun dalam rentang suhu, dari titik embun sampai titik gelembung pada tekanan itu.',
+        'Supaya keluar dalam keadaan cair penuh pada T_out, tekanan PR minimal sama dengan tekanan gelembungnya pada T_out. Itulah sebabnya tekanan kondensasi mengikuti suhu air laut.',
+        'LR dan SR hanya didinginkan di sini dan tetap berupa uap. Keduanya terlalu ringan untuk mengembun pada suhu air laut. Keduanya baru mengembun nanti di precooler dan liquefaction heat exchanger.'
       ],
-      inputs: ['Hot compressor discharge (vapour)', 'Seawater at T_sw (a disturbance: Barents Sea temperature changes with season)'],
-      outputs: ['PR: saturated or subcooled liquid at T_sw + approach', 'LR, SR: cooled vapour at T_sw + approach', 'Heat to the sea'],
+      inputs: ['Discharge kompresor yang panas (uap)', 'Air laut pada T_sw (disturbance: suhu Laut Barents berubah menurut musim)'],
+      outputs: ['PR: cairan jenuh atau subcooled pada T_sw + approach', 'LR, SR: uap yang sudah didinginkan pada T_sw + approach', 'Panas ke laut'],
       constraints: [
-        ['T_out ≥ T_sw + minimum approach', 'Heat can only flow from hot to cold.'],
-        ['PR leaves fully condensed (h_out ≤ h_bubble)', 'Two-phase PR at the exchanger inlet would starve the thermosiphon drums. This ties PR high pressure to seawater temperature.'],
-        ['Maximum seawater flow (pump capacity)', 'Jensen & Skogestad treat “maximum cooling” as active at 4 locations.'],
-        ['Tube vibration and fouling', 'Hammerfest had many shutdowns from tube failures in the novel seawater exchangers (flow-induced vibration).']
+        ['T_out ≥ T_sw + approach minimum', 'Panas hanya bisa mengalir dari yang panas ke yang dingin.'],
+        ['PR keluar dalam keadaan mengembun penuh (h_out ≤ h_bubble)', 'PR dua fasa di masukan heat exchanger akan membuat thermosiphon drum kekurangan cairan. Ini mengikat tekanan tinggi PR ke suhu air laut.'],
+        ['Laju air laut maksimum (kapasitas pompa)', 'Jensen & Skogestad menganggap “pendinginan maksimum” aktif di 4 lokasi.'],
+        ['Getaran tube dan fouling', 'Hammerfest pernah berkali-kali shutdown karena kegagalan tube di seawater exchanger yang baru (getaran akibat aliran).']
       ],
-      phase: 'PR: superheated vapour → dew point → two-phase → bubble point → liquid. LR/SR: vapour → cooler vapour.',
+      phase: 'PR: uap superheated → titik embun → dua fasa → titik gelembung → cair. LR/SR: uap → uap yang lebih dingin.',
       calc: 'seawater'
     },
     pfhe: {
-      title: 'Precooling heat exchangers (brazed aluminium plate-fin)',
-      count: '2 cores on the sheet: NG precooler and refrigerant precooler (LR + SR), each served by an MP and an LP thermosiphon drum',
-      what: 'Cools the feed gas and the two colder refrigerants from seawater temperature to about −50 °C, using the precooling refrigerant boiling at two pressure levels.',
+      title: 'Precooling heat exchanger (plate-fin aluminium brazed)',
+      count: '2 core di gambar: NG precooler dan refrigerant precooler (LR + SR), masing-masing dilayani thermosiphon drum MP dan LP',
+      what: 'Mendinginkan gas umpan dan dua refrigeran yang lebih dingin dari suhu air laut sampai sekitar −50 °C, memakai refrigeran precooling yang mendidih di dua level tekanan.',
       physics: [
-        'Each hot stream releases Q = F·(h_in − h_out). The boiling PR absorbs the same Q (energy balance per exchanger).',
-        'Two separate cores at Hammerfest: the NG precooler (NG only) and the refrigerant precooler (LR, SR and PR liquid). The model splits the PR flow between them by duty and checks each pinch separately.',
-        'Two pressure levels (MP ≈ 6.5 bar, LP ≈ 2 bar in Jensen & Skogestad) give two boiling temperature ranges. This follows the cooling curve of the gas more closely than one level, so less temperature difference is wasted.',
-        'Thermosiphon drums: liquid PR flows by gravity from the drum into the core, partly boils, and the two-phase mixture rises back to the drum. The level-control valve that fills the drum is where the pressure drops: it works as the JT valve.',
-        'Temperature difference along the exchanger: ΔT(Q) = T_hot(Q) − T_cold(Q). Its minimum (the pinch) must stay positive everywhere, not only at the ends.'
+        'Setiap aliran panas melepas Q = F·(h_in − h_out). PR yang mendidih menyerap Q yang sama (neraca energi per heat exchanger).',
+        'Di Hammerfest ada dua core terpisah: NG precooler (hanya NG) dan refrigerant precooler (LR, SR, dan PR cair). Model membagi laju PR ke keduanya menurut beban dan mengecek pinch masing-masing.',
+        'Dua level tekanan (MP ≈ 6.5 bar, LP ≈ 2 bar di Jensen & Skogestad) memberi dua rentang suhu didih. Kurva pendinginan gas jadi lebih dekat diikuti daripada dengan satu level, sehingga beda suhu yang terbuang lebih sedikit.',
+        'Thermosiphon drum: PR cair mengalir karena gravitasi dari drum ke core, sebagian mendidih, lalu campuran dua fasa naik kembali ke drum. Katup kendali level yang mengisi drum adalah tempat tekanan turun, jadi katup itu bekerja sebagai katup JT.',
+        'Beda suhu sepanjang heat exchanger: ΔT(Q) = T_hot(Q) − T_cold(Q). Nilai minimumnya (pinch) harus tetap positif di semua titik, tidak hanya di kedua ujung.'
       ],
-      inputs: ['Hot: feed gas, PR liquid, LR vapour, SR vapour (all at ≈ T_sw)', 'Cold: PR from the MP and LP drums'],
-      outputs: ['NG at ≈ −50 °C to the liquefaction SWHE', 'LR partly or fully condensed, SR partly condensed', 'MP and LP PR vapour to the compressor suction drums'],
+      inputs: ['Panas: gas umpan, PR cair, uap LR, uap SR (semuanya ≈ T_sw)', 'Dingin: PR dari drum MP dan LP'],
+      outputs: ['NG pada ≈ −50 °C ke liquefaction SWHE', 'LR mengembun sebagian atau penuh, SR mengembun sebagian', 'Uap PR MP dan LP ke suction drum kompresor'],
       constraints: [
-        ['Minimum approach ΔT_min > 0 along the whole exchanger', 'A temperature cross makes the specified duty impossible. In practice a few kelvin are needed for a finite area.'],
-        ['PR vapour superheat ≥ 10 K at the exchanger outlet', 'Protects the compressor (see compressors).'],
-        ['Maximum temperature difference between streams', 'Brazed aluminium cores crack under large local thermal stress.'],
-        ['Drum levels between limits', 'Too low: dry core; too high: liquid carried to the compressor.']
+        ['Approach minimum ΔT_min > 0 sepanjang heat exchanger', 'Temperature cross membuat beban yang ditetapkan mustahil dicapai. Dalam praktik dibutuhkan beberapa kelvin supaya luasnya terbatas.'],
+        ['Superheat uap PR ≥ 10 K di keluaran heat exchanger', 'Melindungi kompresor (lihat kompresor).'],
+        ['Beda suhu maksimum antar-aliran', 'Core aluminium brazed bisa retak karena tegangan termal lokal yang besar.'],
+        ['Level drum di antara batasnya', 'Terlalu rendah: core kering. Terlalu tinggi: cairan terbawa ke kompresor.']
       ],
-      phase: 'NG: gas cools; at about −50 °C and 60 bar its heaviest components start to condense (our SRK model gives ≈ 4 % liquid at −51.5 °C). In the plant the scrub column removes them here; in our model the feed is taken as already scrubbed. LR condenses, SR partly condenses, PR boils.',
+      phase: 'NG: gas mendingin. Pada sekitar −50 °C dan 60 bar komponen terberatnya mulai mengembun (model SRK kita memberi ≈ 4 % cairan pada −51.5 °C). Di kilang, scrub column membuangnya di sini. Di model kita umpan dianggap sudah di-scrub. LR mengembun, SR mengembun sebagian, PR mendidih.',
       calc: 'hx:PCHX1|PCHX2'
     },
     lchx: {
       title: 'Liquefaction SWHE (spiral-wound)',
-      count: '1 on the sheet (left box with purple, red and yellow coils)',
-      what: 'Liquefies the precooled gas from about −50 °C to about −80 °C at about 60 bar. The liquefaction refrigerant (LR) boils on the shell side; NG, LR and SR flow in the tube bundles.',
+      count: '1 di gambar (kotak kiri dengan kumparan ungu, merah, dan kuning)',
+      what: 'Mencairkan gas yang sudah didinginkan dari sekitar −50 °C sampai sekitar −80 °C pada sekitar 60 bar. Refrigeran liquefaction (LR) mendidih di sisi shell. NG, LR, dan SR mengalir di bundel tube.',
       physics: [
-        'Spiral-wound exchanger: many tubes wound around a core, shell-side refrigerant falls as a film and evaporates.',
-        'LR loop inside the exchanger: LR is subcooled in its own tube bundle, flashed in the JT valve, separated in the drum, and both phases are fed to the top of the shell where they boil while flowing down. This is a self-refrigerating loop.',
-        'At 60 bar the gas is above its cricondenbar, so it does not boil or condense at one temperature; its enthalpy drops continuously and its density rises from gas-like to liquid-like.'
+        'Spiral-wound heat exchanger: banyak tube digulung mengelilingi inti, dan refrigeran di sisi shell turun sebagai lapisan tipis sambil menguap.',
+        'Loop LR di dalam heat exchanger: LR di-subcool di bundel tube-nya sendiri, di-flash di katup JT, dipisahkan di drum, lalu kedua fasanya diumpankan ke puncak shell dan mendidih sambil turun. Ini loop yang mendinginkan dirinya sendiri.',
+        'Pada 60 bar gas berada di atas cricondenbar-nya. Jadi gas tidak mendidih atau mengembun pada satu suhu. Entalpinya turun terus-menerus dan densitasnya naik dari seperti gas menjadi seperti cairan.'
       ],
-      inputs: ['Precooled NG (yellow) at ≈ −52 °C, 96 % vapour', 'LR liquid and SR (two-phase/liquid) from precooling', 'LR after the JT valve to the shell side'],
-      outputs: ['Liquefied NG at ≈ −75 °C (gold) to the subcooling SWHE', 'SR subcooled to ≈ −80 °C', 'Evaporated LR to the LR suction drum'],
+      inputs: ['NG hasil precooling (kuning) pada ≈ −52 °C, 96 % uap', 'LR cair dan SR (dua fasa/cair) dari precooling', 'LR setelah katup JT ke sisi shell'],
+      outputs: ['NG cair pada ≈ −75 °C (emas) ke subcooling SWHE', 'SR yang di-subcool sampai ≈ −80 °C', 'LR yang sudah menguap ke suction drum LR'],
       constraints: [
-        ['ΔT_min > 0 along the exchanger', 'Published Jensen & Skogestad compositions give a −2.3 K cross with our SRK model; the base case moves LR/SR compositions within ±0.1 so every approach is positive (0.97 K here).'],
-        ['LR superheat ≥ 10 K at the shell outlet', 'Compressor protection.'],
-        ['Separator level', 'Feeds liquid and vapour to the shell distributor in the right ratio.']
+        ['ΔT_min > 0 sepanjang heat exchanger', 'Komposisi yang dipublikasikan Jensen & Skogestad memberi temperature cross −2.3 K dengan model SRK kita. Kasus dasar menggeser komposisi LR/SR dalam ±0.1 sehingga semua approach positif (di sini 0.97 K).'],
+        ['Superheat LR ≥ 10 K di keluaran shell', 'Perlindungan kompresor.'],
+        ['Level separator', 'Mengumpankan cairan dan uap ke distributor shell dengan rasio yang tepat.']
       ],
-      phase: 'LR: liquid → (JT) two-phase ≈ 4 % vapour → boils → superheated vapour. NG: dense gas → dense liquid.',
+      phase: 'LR: cair → (JT) dua fasa ≈ 4 % uap → mendidih → uap superheated. NG: gas padat → cairan padat.',
       calc: 'hx:LCHX'
     },
     schx: {
       title: 'Subcooling SWHE (spiral-wound)',
-      count: '1 on the sheet (right box with red and yellow coils)',
-      what: 'Subcools the liquefied gas from about −80 °C to −155 °C so that very little flashes when the pressure is let down to storage.',
+      count: '1 di gambar (kotak kanan dengan kumparan merah dan kuning)',
+      what: 'Men-subcool gas cair dari sekitar −80 °C sampai −155 °C, supaya hanya sedikit yang ter-flash saat tekanannya diturunkan ke tangki.',
       physics: [
-        'Same construction as the liquefaction exchanger. The subcooling refrigerant (N₂/methane/ethane) is subcooled in its tube bundle, expanded in the liquid expander (and JT bypass), separated, and boils on the shell side.',
-        'The colder the LNG leaves, the less gas flashes later (end flash, outside our boundary), but the more work the SR compressor needs.'
+        'Konstruksinya sama dengan liquefaction heat exchanger. Refrigeran subcooling (N₂/metana/etana) di-subcool di bundel tube-nya, diekspansi di liquid expander (dan bypass JT), dipisahkan, lalu mendidih di sisi shell.',
+        'Makin dingin LNG keluar, makin sedikit gas yang ter-flash nanti (end flash, di luar batas kita), tetapi kompresor SR butuh kerja lebih besar.'
       ],
-      inputs: ['NG2 at ≈ −80 °C', 'SR from the liquefaction exchanger', 'SR after expander/JT to the shell side'],
-      outputs: ['LNG product: subcooled liquid at −155 °C, the model boundary', 'Evaporated SR to the SR suction drum'],
+      inputs: ['NG2 pada ≈ −80 °C', 'SR dari liquefaction heat exchanger', 'SR setelah expander/JT ke sisi shell'],
+      outputs: ['Produk LNG: cairan subcooled pada −155 °C, batas model', 'SR yang sudah menguap ke suction drum SR'],
       constraints: [
-        ['T_LNG ≤ −155 °C', 'Product specification at the outlet (active constraint: colder costs power, warmer gives too much flash).'],
-        ['ΔT_min > 0', 'Feasibility of the exchanger.'],
-        ['SR superheat ≥ 10 K', 'Compressor protection.']
+        ['T_LNG ≤ −155 °C', 'Spesifikasi produk di keluaran (active constraint: lebih dingin menambah daya, lebih hangat memberi flash terlalu banyak).'],
+        ['ΔT_min > 0', 'Kelayakan heat exchanger.'],
+        ['Superheat SR ≥ 10 K', 'Perlindungan kompresor.']
       ],
-      phase: 'SR: liquid → two-phase after expansion → boils from about −156 °C → superheated vapour at about −81 °C.',
+      phase: 'SR: cair → dua fasa setelah ekspansi → mendidih mulai sekitar −156 °C → uap superheated pada sekitar −81 °C.',
       calc: 'hx:SCHX'
     },
     jtvalve: {
-      title: 'JT (choke) valves and level-control valves',
-      count: '4 JT functions in the model (MP PR, LP PR, LR, SR) + bypass valves around both expanders',
-      what: 'A valve drops the refrigerant pressure without taking work out. The liquid partly flashes to vapour and its temperature falls to the boiling temperature at the new pressure. This is where the refrigeration effect is created.',
+      title: 'Katup JT (choke) dan katup kendali level',
+      count: '4 fungsi JT di model (PR MP, PR LP, LR, SR) + katup bypass di sekitar kedua expander',
+      what: 'Katup menurunkan tekanan refrigeran tanpa mengambil kerja. Sebagian cairan ter-flash menjadi uap dan suhunya turun ke suhu didih pada tekanan yang baru. Di sinilah efek refrigerasi dibuat.',
       physics: [
-        'Isenthalpic: h_out = h_in (no work, negligible heat loss).',
-        'The outlet is found by a P–h flash: at the lower pressure, solve for T and vapour fraction β so that the enthalpy equals the inlet enthalpy.',
-        'The more subcooled the liquid entering, the smaller β after the valve and the more liquid is left to boil in the exchanger.'
+        'Isentalpik: h_out = h_in (tanpa kerja, kehilangan panas diabaikan).',
+        'Keluarannya dicari dengan flash P–h: pada tekanan yang lebih rendah, cari T dan fraksi uap β sehingga entalpinya sama dengan entalpi masuk.',
+        'Makin subcooled cairan yang masuk, makin kecil β setelah katup dan makin banyak cairan yang tersisa untuk mendidih di heat exchanger.'
       ],
-      inputs: ['Subcooled refrigerant liquid (T, P_high)', 'Valve opening (a degree of freedom)'],
-      outputs: ['Cold two-phase refrigerant at P_low (T falls to the bubble/boiling temperature)'],
+      inputs: ['Cairan refrigeran subcooled (T, P_high)', 'Bukaan katup (satu derajat kebebasan)'],
+      outputs: ['Refrigeran dua fasa yang dingin pada P_low (T turun ke suhu gelembung/didih)'],
       constraints: [
-        ['Opening 0–100 %', 'Saturates; at Hammerfest the drum level controllers move these valves.'],
-        ['Liquid at the inlet', 'Vapour at the inlet gives a poor refrigeration effect and unstable flow.']
+        ['Bukaan 0–100 %', 'Bisa jenuh. Di Hammerfest katup ini digerakkan pengendali level drum.'],
+        ['Cairan di masukan', 'Uap di masukan memberi efek refrigerasi yang buruk dan aliran yang tidak stabil.']
       ],
-      phase: 'Liquid → two-phase. Example from the nominal point: LR from −77.1 °C, 18.6 bar to 2.2 bar gives −82.1 °C and 4 % vapour.',
+      phase: 'Cair → dua fasa. Contoh dari titik nominal: LR dari −77.1 °C, 18.6 bar ke 2.2 bar memberi −82.1 °C dan 4 % uap.',
       calc: 'valve'
     },
     expander: {
-      title: 'Liquid expanders with generators (SR and LNG)',
-      count: '2 on the sheet: SR expander (red) and LNG expander (gold), each with a generator (G) and a parallel JT bypass valve',
-      what: 'A hydraulic turbine replaces part of the pressure drop of a valve. It takes work out of the liquid, so the liquid leaves colder and with less flash than after a valve, and the generator returns electricity.',
+      title: 'Liquid expander dengan generator (SR dan LNG)',
+      count: '2 di gambar: expander SR (merah) dan expander LNG (emas), masing-masing dengan generator (G) dan katup bypass JT paralel',
+      what: 'Turbin hidrolik menggantikan sebagian penurunan tekanan di katup. Turbin mengambil kerja dari cairan, jadi cairan keluar lebih dingin dan dengan flash lebih sedikit daripada setelah katup, dan generator mengembalikan listrik.',
       physics: [
-        'Isentropic expansion with efficiency η: h_out = h_in − η·(h_in − h_out,s). Recovered power W = F·(h_in − h_out).',
-        'Compared with a valve (h_out = h_in), lower outlet enthalpy means a lower vapour fraction after expansion.',
-        'This is one of the practical differences from the academic MFC model of Jensen & Skogestad, which uses valves only.'
+        'Ekspansi isentropik dengan efisiensi η: h_out = h_in − η·(h_in − h_out,s). Daya yang diperoleh W = F·(h_in − h_out).',
+        'Dibanding katup (h_out = h_in), entalpi keluar yang lebih rendah berarti fraksi uap setelah ekspansi lebih kecil.',
+        'Ini salah satu perbedaan praktis dari model MFC akademik Jensen & Skogestad, yang hanya memakai katup.'
       ],
-      inputs: ['Subcooled liquid at high pressure', 'Speed / load set by the generator'],
-      outputs: ['Liquid (little flash) at lower pressure', 'Electrical power to the plant grid'],
+      inputs: ['Cairan subcooled bertekanan tinggi', 'Kecepatan/beban yang diatur generator'],
+      outputs: ['Cairan (sedikit flash) pada tekanan lebih rendah', 'Daya listrik ke jaringan kilang'],
       constraints: [
-        ['Outlet stays mostly liquid', 'Vapour inside the turbine reduces efficiency and can damage it; the bypass valve takes the rest of the pressure drop.'],
-        ['Speed limits', 'Generator and bearing limits.']
+        ['Keluaran tetap sebagian besar cair', 'Uap di dalam turbin menurunkan efisiensi dan bisa merusak. Katup bypass mengambil sisa penurunan tekanan.'],
+        ['Batas kecepatan', 'Batas generator dan bantalan.']
       ],
-      phase: 'Liquid → liquid with a small vapour fraction. The LNG expander sits after our model boundary; the SR expander is a toggle (off in the base case, the JT valve takes the full drop).',
+      phase: 'Cair → cair dengan sedikit fraksi uap. Expander LNG berada setelah batas model. Expander SR bisa dinyalakan (mati di kasus dasar, katup JT mengambil seluruh penurunan tekanan).',
       calc: 'expander'
     },
     drum: {
-      title: 'Drums: accumulator, thermosiphon drums, separators, suction drums',
-      count: 'PR accumulator, 4 PR thermosiphon drums, 2 PR side units, 3 compressor suction drums, LR and SR separators',
-      what: 'Vessels where vapour and liquid separate by gravity. They hold inventory, set the phase that leaves each nozzle and protect equipment.',
+      title: 'Drum: akumulator, thermosiphon drum, separator, suction drum',
+      count: 'Akumulator PR, 4 thermosiphon drum PR, 2 unit samping PR, 3 suction drum kompresor, separator LR dan SR',
+      what: 'Bejana tempat uap dan cairan terpisah karena gravitasi. Drum menyimpan inventori, menentukan fasa yang keluar dari setiap nozzle, dan melindungi alat.',
       physics: [
-        'Material balance: F·z = L·x + V·y, and vapour and liquid leave in equilibrium (same T, P, equal fugacities).',
-        'The liquid level is an integrating variable: inflow − outflow changes the level. It must be controlled (the level controllers on the P&ID).',
-        'The refrigerant inventory (charge) sits mostly in these drums. Jensen & Skogestad count 3 “active charge” degrees of freedom.'
+        'Neraca komponen: F·z = L·x + V·y, dan uap serta cairan keluar dalam kesetimbangan (T dan P sama, fugasitas sama).',
+        'Level cairan adalah variabel integrasi: aliran masuk dikurangi aliran keluar mengubah level. Level harus dikendalikan (pengendali level di P&ID).',
+        'Inventori refrigeran (charge) sebagian besar ada di drum ini. Jensen & Skogestad menghitung 3 derajat kebebasan “active charge”.'
       ],
-      inputs: ['Two-phase or liquid refrigerant'],
-      outputs: ['Saturated vapour (top)', 'Saturated liquid (bottom)'],
+      inputs: ['Refrigeran dua fasa atau cair'],
+      outputs: ['Uap jenuh (atas)', 'Cairan jenuh (bawah)'],
       constraints: [
-        ['Level between low and high alarms', 'Low: gas blow-by; high: liquid carry-over to compressors.'],
-        ['Suction drums: no liquid to compressor', 'Last protection before the impeller.']
+        ['Level di antara alarm rendah dan tinggi', 'Rendah: gas lolos ke bawah. Tinggi: cairan terbawa ke kompresor.'],
+        ['Suction drum: tidak ada cairan ke kompresor', 'Perlindungan terakhir sebelum impeller.']
       ],
-      phase: 'Splits a two-phase stream into its equilibrium vapour and liquid.',
+      phase: 'Memisahkan aliran dua fasa menjadi uap dan cairan yang setimbang.',
       calc: null
     },
     nru: {
-      title: 'Nitrogen removal column (NRU) and end flash',
-      count: 'Packed column at about 1.3 bar and −158 °C (readout on the P&ID), reboiler heated by LNG, end-flash gas exchanger',
-      what: 'After the expander the LNG is at low pressure. Nitrogen is the most volatile component, so it flashes off first. The column strips nitrogen from the LNG so that the product meets the sales specification, and the nitrogen-rich gas goes to fuel.',
+      title: 'Kolom nitrogen removal (NRU) dan end flash',
+      count: 'Kolom packed pada sekitar 1.3 bar dan −158 °C (angka di P&ID), reboiler dipanaskan LNG, heat exchanger gas end-flash',
+      what: 'Setelah expander, LNG berada pada tekanan rendah. Nitrogen adalah komponen paling volatil, jadi paling dulu ter-flash. Kolom ini membuang nitrogen dari LNG supaya produk memenuhi spesifikasi jual, dan gas kaya nitrogen dipakai sebagai bahan bakar.',
       physics: [
-        'Low-pressure flash: at 1.3 bar the LNG boils at about −160 °C; the vapour is rich in N₂ and methane.',
-        'The reboiler uses the warmer incoming LNG as heat source (heat integration) to boil the bottom liquid and strip more N₂.',
-        'The end-flash gas is warmed against itself (cold recovery) and sent to the fuel gas system. This connects the cold end of the plant to the gas turbines: flash gas that is burnt is not sold.',
-        'Our model treats this as a single equilibrium flash (simplification).'
+        'Flash tekanan rendah: pada 1.3 bar LNG mendidih sekitar −160 °C. Uapnya kaya N₂ dan metana.',
+        'Reboiler memakai LNG masuk yang lebih hangat sebagai sumber panas (integrasi panas) untuk mendidihkan cairan di dasar dan membuang lebih banyak N₂.',
+        'Gas end-flash dipanaskan terhadap dirinya sendiri (pemulihan dingin) lalu dikirim ke sistem fuel gas. Ini menghubungkan ujung dingin kilang ke turbin gas: gas flash yang dibakar adalah gas yang tidak dijual.',
+        'Model kita memperlakukannya sebagai satu flash kesetimbangan (penyederhanaan).'
       ],
-      inputs: ['Subcooled LNG from the expander'],
-      outputs: ['LNG product to storage', 'N₂-rich end-flash gas to fuel gas / compression (system 27)'],
+      inputs: ['LNG subcooled dari expander'],
+      outputs: ['Produk LNG ke tangki', 'Gas end-flash kaya N₂ ke fuel gas / kompresi (system 27)'],
       constraints: [
-        ['N₂ content of the LNG within the sales specification', 'Exact limit not on the drawing; to confirm.'],
-        ['End-flash gas ≤ fuel gas demand', 'Excess flash gas has to be recompressed or flared.']
+        ['Kandungan N₂ di LNG sesuai spesifikasi jual', 'Batas tepatnya tidak ada di gambar, perlu dikonfirmasi.'],
+        ['Gas end-flash ≤ kebutuhan fuel gas', 'Kelebihan gas flash harus dikompresi ulang atau dibakar di flare.']
       ],
-      phase: 'Subcooled liquid → boiling liquid at 1.3 bar; vapour rich in N₂.',
+      phase: 'Cairan subcooled → cairan mendidih pada 1.3 bar. Uapnya kaya N₂.',
       calc: 'expander'
     },
     scrub: {
-      title: 'Scrub column (heavy-hydrocarbon removal)',
-      count: 'Column with reboiler, reflux drum and pumps (brown lines)',
-      what: 'Removes the heavier hydrocarbons that would freeze or that are sold as condensate/LPG. It lies outside the System 25 scope modelled here and is shown greyed for orientation.',
-      physics: ['Distillation at about 60 bar between the two precooling passes. The overhead is the light gas (yellow) that enters liquefaction.'],
-      inputs: ['Partly condensed precooled feed'],
-      outputs: ['Light gas to liquefaction', 'Condensate to fractionation (system 26/27)'],
-      constraints: [['Outside the modelled scope', 'The feed to System 25 is taken as already scrubbed.']],
-      phase: 'Two-phase distillation.',
+      title: 'Scrub column (pemisahan hidrokarbon berat)',
+      count: 'Kolom dengan reboiler, reflux drum, dan pompa (garis cokelat)',
+      what: 'Memisahkan hidrokarbon yang lebih berat yang bisa membeku atau yang dijual sebagai kondensat/LPG. Kolom ini berada di luar lingkup System 25 yang dimodelkan dan ditampilkan abu-abu sebagai orientasi.',
+      physics: ['Distilasi pada sekitar 60 bar di antara dua tahap precooling. Produk atasnya adalah gas ringan (kuning) yang masuk ke liquefaction.'],
+      inputs: ['Umpan hasil precooling yang sebagian mengembun'],
+      outputs: ['Gas ringan ke liquefaction', 'Kondensat ke fraksionasi (system 26/27)'],
+      constraints: [['Di luar lingkup yang dimodelkan', 'Umpan ke System 25 dianggap sudah di-scrub.']],
+      phase: 'Distilasi dua fasa.',
       calc: null
     },
     takeoff: {
-      title: 'Ratio controls: refrigerant make-up',
-      count: '3 ratio controllers (FF), one valve each: NG → LR at the liquefaction SWHE, NG → SR at the subcooling SWHE, System 27 → PR on the precooling line',
-      what: 'A flow-fraction (ratio) controller keeps the make-up flow proportional to the refrigerant circulation: setpoint F_make-up = r · F_refrigerant. The measured flow is the “wild” flow; the controller moves one valve, on the make-up line. Make-up replaces refrigerant lost through seals and vents and is how operations move the loop composition, which the academic model treats as a fixed design choice.',
+      title: 'Ratio control: make-up refrigeran',
+      count: '3 ratio controller (FF), masing-masing satu katup: NG → LR di liquefaction SWHE, NG → SR di subcooling SWHE, System 27 → PR di jalur precooling',
+      what: 'Pengendali rasio menjaga laju make-up sebanding dengan sirkulasi refrigeran: setpoint F_make-up = r · F_refrigerant. Laju yang diukur adalah laju “wild”. Pengendali menggerakkan satu katup, yaitu katup di jalur make-up. Make-up mengganti refrigeran yang hilang lewat seal dan vent, dan merupakan cara operator menggeser komposisi loop, yang di model akademik dianggap pilihan desain yang tetap.',
       physics: [
-        'Mixing: the new loop composition is z_new = (1 − r)·z_ref + r·z_gas, where r is the fraction of the loop inventory replaced.',
-        'The gas is methane-rich, so adding it lowers the bubble and dew temperatures of the refrigerant at a given pressure (a lighter mixture).',
-        'A lighter refrigerant boils colder at the same pressure but needs a higher pressure to condense: every phase limit (superheat, full condensation, approach temperature) moves with r.'
+        'Pencampuran: komposisi loop yang baru z_new = (1 − r)·z_ref + r·z_gas, dengan r fraksi inventori loop yang diganti.',
+        'Gas umpan kaya metana. Jadi menambahkannya menurunkan suhu gelembung dan suhu embun refrigeran pada tekanan tertentu (campuran lebih ringan).',
+        'Refrigeran yang lebih ringan mendidih lebih dingin pada tekanan yang sama, tetapi butuh tekanan lebih tinggi untuk mengembun. Setiap batas fasa (superheat, kondensasi penuh, approach temperature) ikut bergeser bersama r.'
       ],
-      inputs: ['FF-1: NG at the liquefaction SWHE inlet; FF-2: NG at the subcooling SWHE inlet; FF-3: liquefied product without N₂ from System 27 (nitrogen removal)', 'Ratio setpoint r', 'Measured refrigerant circulation (wild flow)'],
-      outputs: ['Refrigerant loop with a shifted composition'],
+      inputs: ['FF-1: NG di masukan liquefaction SWHE. FF-2: NG di masukan subcooling SWHE. FF-3: produk cair tanpa N₂ dari System 27 (nitrogen removal)', 'Setpoint rasio r', 'Sirkulasi refrigeran yang diukur (laju wild)'],
+      outputs: ['Loop refrigeran dengan komposisi yang bergeser'],
       constraints: [
-        ['Composition bounds', 'Each mole fraction may move within ±0.1 of its base value. A ±0.01 box is too tight: 3 of 5 coordinates end on its edge.'],
-        ['Phase limits move with composition', 'Recompute superheat, condensing pressure and pinch every time r changes.']
+        ['Batas komposisi', 'Setiap fraksi mol boleh bergeser dalam ±0.1 dari nilai dasarnya. Kotak ±0.01 terlalu sempit: 3 dari 5 koordinat berakhir di tepinya.'],
+        ['Batas fasa bergeser bersama komposisi', 'Hitung ulang superheat, tekanan kondensasi, dan pinch setiap kali r berubah.']
       ],
-      phase: 'Shifts the whole phase envelope of the refrigerant. Try it on the Phase behaviour page.',
+      phase: 'Menggeser seluruh phase envelope refrigeran. Coba di halaman Termodinamika dan model.',
       calc: 'takeoff'
     },
     gtg: {
-      title: 'Power island: gas-turbine generators and motors',
-      count: '5 GE LM6000PD gas turbines, 43 MW each at ISO (outside System 25); electric motors on every compressor',
-      what: 'The compressors are driven by electric motors. Today the electricity comes from five gas turbines on Melkøya that burn the plant\'s own gas. Grid power from the mainland (Snøhvit Future, electric operation from 2030) is set to zero in the base case.',
+      title: 'Power island: generator turbin gas dan motor',
+      count: '5 turbin gas GE LM6000PD, masing-masing 43 MW pada kondisi ISO (di luar System 25). Motor listrik di setiap kompresor',
+      what: 'Kompresor digerakkan motor listrik. Saat ini listriknya berasal dari lima turbin gas di Melkøya yang membakar gas kilang sendiri. Listrik dari daratan (Snøhvit Future, operasi elektrik mulai 2030) ditetapkan nol di kasus dasar.',
       physics: [
-        'Fuel needed: Q_fuel,LHV = W_el / η_GT. LM6000-class turbines reach about 39–41 % (LHV) in simple cycle at ISO conditions.',
-        'Gas is bought and sold on a higher-heating-value (HHV) basis in MMBtu: Q_fuel,HHV = 1.109·Q_fuel,LHV, and 1 MWh = 3.412 MMBtu.',
-        'CO₂ from burning natural gas: 53.06 kg per MMBtu (HHV). This is paid through the EU ETS (Norway exempted ETS installations from its domestic CO₂ tax from March 2026).',
-        'Expander generators return power, which reduces the fuel burnt.'
+        'Bahan bakar yang dibutuhkan: Q_fuel,LHV = W_el / η_GT. Turbin kelas LM6000 mencapai sekitar 39–41 % (LHV) dalam simple cycle pada kondisi ISO.',
+        'Gas dibeli dan dijual atas dasar higher heating value (HHV) dalam MMBtu: Q_fuel,HHV = 1.109·Q_fuel,LHV, dan 1 MWh = 3.412 MMBtu.',
+        'CO₂ dari pembakaran gas alam: 53.06 kg per MMBtu (HHV). Biayanya dibayar lewat EU ETS (Norwegia membebaskan instalasi ETS dari pajak CO₂ domestiknya mulai Maret 2026).',
+        'Generator expander mengembalikan daya, sehingga bahan bakar yang dibakar berkurang.'
       ],
-      inputs: ['Own fuel gas (including end-flash gas)', 'Air'],
-      outputs: ['Electricity to motors', 'CO₂ in the exhaust', 'Hot-oil heat recovery for process heat'],
+      inputs: ['Fuel gas sendiri (termasuk gas end-flash)', 'Udara'],
+      outputs: ['Listrik ke motor', 'CO₂ di gas buang', 'Pemulihan panas hot-oil untuk panas proses'],
       constraints: [
-        ['Available power (5 units, ambient-dependent)', 'Jensen & Skogestad test a power cap of 90–100 %.'],
-        ['Grid import = 0 in the base case', 'Mainland supply is limited.']
+        ['Daya yang tersedia (5 unit, bergantung pada kondisi lingkungan)', 'Jensen & Skogestad menguji batas daya 90–100 %.'],
+        ['Impor listrik = 0 di kasus dasar', 'Pasokan dari daratan terbatas.']
       ],
       phase: '—',
       calc: 'econ'

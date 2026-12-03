@@ -521,7 +521,7 @@
     function draw0() { const b = $('#cut'); if (b && cutKey) cutRender(b, cutKey); }
   }
 
-  const citeTok = t => t.replace(/\[assumed\]/g, '<span class="chip part">assumed</span>').replace(/\[([A-Z0-9a-z]+)\]/g, (m, k) => DATA.critSrc[k] ? `<a class="cite" href="#sources">[${DATA.critSrc[k]}]</a>` : m);
+  const citeTok = t => t.replace(/\[(assumed|asumsi)\]/g, '<span class="chip part">asumsi</span>').replace(/\[([A-Z0-9a-z]+)\]/g, (m, k) => DATA.critSrc[k] ? `<a class="cite" href="#sources">[${DATA.critSrc[k]}]</a>` : m);
   // ---------- unit balance sheets: inputs → unit → outputs, every number from the model ----------
   const CYC = { ng: 's-lng', pr: 's-pr', lr: 's-lr', sr: 's-sr' };
   const phaseTxt = s => s.phase === 'V' ? 'vapour' : s.phase === 'L' ? 'liquid' : f1(s.vf * 100) + ' % vapour';
@@ -928,7 +928,7 @@
   R.sources = function () {
     $('#sourcelist').innerHTML = DATA.sources.map(s => `<li>${s}</li>`).join('');
     const rows = [];
-    for (const [k, x] of Object.entries(window.EQX || {})) for (const [a, b, c] of x.params) if (c.includes('[assumed]')) rows.push([CT.EQ[k] ? CT.EQ[k].title : k, a, b, k]);
+    for (const [k, x] of Object.entries(window.EQX || {})) for (const [a, b, c] of x.params) if (c.includes('[assumed]') || c.includes('[asumsi]')) rows.push([CT.EQ[k] ? CT.EQ[k].title : k, a, b, k]);
     $('#assumelist').innerHTML = `<table class="tbl"><thead><tr><th>Where</th><th>Assumption</th><th>Value</th></tr></thead><tbody>${rows.map(([w, a, b, k]) => `<tr><td><a href="#equipment/${k}">${w}</a></td><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table>`;
   };
 
