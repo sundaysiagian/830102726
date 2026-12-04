@@ -29,7 +29,7 @@ for i, n in enumerate(NAME):
         e = {k: pct(E[k].psat(i, T), Pref) for k in E}
         worst = {k: max(worst[k], abs(e[k])) for k in E}
         print(f'   {COMP[i]:4s}  {tr:.1f}  {T:7.2f}  {Pref/1e5:10.4f}  {e["SRK"]:+7.2f}  {e["PR"]:+7.2f}')
-print(f'   largest |error|: SRK {worst["SRK"]:.1f} %, PR {worst["PR"]:.1f} %')
+print(f'   largest abs(error): SRK {worst["SRK"]:.1f} %, PR {worst["PR"]:.1f} %')
 
 print('\n2) What the feed gas seawater cooler needs: enthalpy change of NG, 40 C / 62 bar -> 11 C / 61.5 bar')
 dh_ref = CP.PropsSI('Hmolar', 'T', 313.15, 'P', 62e5, mix) - CP.PropsSI('Hmolar', 'T', 284.15, 'P', 61.5e5, mix)
