@@ -44,7 +44,7 @@ One folder and one 1–12 PDF per equipment. Order follows the NG path first, th
 | # | Equipment (site key) | Folder / PDF | Status |
 |---|---|---|---|
 | 1 | Feed gas seawater cooler (`swcooler`, NG part) | `equipment/01-seawater-cooler/` | Done, presented 4 Dec. Assumption table added (page 9, 26 entries). Rework needed (Section 6). |
-| 2+3 | **Precooler NG1A + NG1B, merged** (NG + PR liquid + LR + SR hot, PR evaporating at two pressures) (`pfhe`) | `equipment/02-precooler/` | **In progress.** Merged model steps 1-8 done (`code/precooler.py`, `code/steps4_8.py`, `precooler_step3_composite.png`); the NG-only check that motivated the merge is in `ng-only-check/`. Next: steps 9-12. |
+| 2+3 | **Precooler NG1A + NG1B, merged** (NG + PR liquid + LR + SR hot, PR evaporating at two pressures) (`pfhe`) | `equipment/02-precooler/` | **In progress.** Merged model steps 1-12 computed (`code/precooler.py`, `code/steps4_8.py`, `code/steps9_12.py`, `results/*.json`, figures `precooler_step3_composite.png`, `precooler_step9_contour.png`); the NG-only check that motivated the merge is in `ng-only-check/`. Next: the 1-12 PDF (Indonesian) with merge reasons on page 1 and the assumption table at the end. |
 | 4 | Liquefaction SWHE (`lchx`) | `equipment/04-liquefaction-swhe/` | Not started |
 | 5 | Subcooling SWHE (`schx`) | `equipment/05-subcooling-swhe/` | Not started |
 | 6 | Refrigerant seawater coolers and PR condenser (`swcooler`, refrigerant part) | `equipment/06-ref-sw-coolers/` | Not started (reuses model of #1) |
@@ -131,6 +131,11 @@ Note: for valves, drums and expanders, several steps are trivial (no DOF of thei
   Objective: J = W_PR + k_down (T2 + 53 °C). W_PR: isentropic 90 % (J&S), discharge 25 bar [assumption]; nominal 49.73 MW, discharge 58 °C vs 76 °C in Table E.5 (efficiency ~0.6 would match; flagged). k_down = 2.471 MW/K / COP 1.387 (LR+SR cycles of our full model, optim/mfc op.json) = 1782 kW/K [Sebagian].
   Responses: P_MP 7.7 -> 9.7 bar moves T1 -25.9 -> -16.6 °C and lowers J 52.7 -> 48.5 MW (monotone: optimum at an upper bound). P_LP 2.0 / 2.5 / 2.9 / 3.3 / 3.7 bar gives T2 -64.8 / -60.0 / -56.4 / -53.0 / -49.9 °C and J 47.66 / 47.23 / 48.20 / 49.73 / 51.58 MW: an interior minimum near 2.5 bar (unconstrained DOF -> real SOC case). Strongest disturbance: PR liquid temperature from the condenser (16 °C: +11.5 MW), i.e. seawater, via the PR condenser.
   Constraints: C1 T1 <= -21 °C (scrub-column feed, Statoil value used as a limit [Belum]) -> bounds P_MP; C2 P_LP >= 2 bar (J&S); C3 superheat held (MP 1.8 K, LP 11.1 K, plant; J&S uses >= 10 K); C4 positive gap everywhere (automatic with finite UA); C5 P_LP < P_MP < discharge.
+- **Steps 9-12 (`code/steps9_12.py`, results in `equipment/02-precooler/results/`):**
+  Step 9: rigorous model on a 15 x 21 grid (P_MP 7.6-10.4, P_LP 2.0-4.0 bar); 19 points infeasible (C6: NG1B cannot run, low P_MP with high P_LP). Grid optimum respecting C1: (8.6, 2.3) bar, J 47.218 MW.
+  Step 10: IPOPT (CasADi) on a bicubic spline of the grid [surrogate, flagged]: (8.6997, 2.3188) bar from all 5 starts, J_spline 47.094 MW, multiplier on C1 0.247 MW/K -> C1 active.
+  Step 11: rigorous model at the IPOPT point J 47.156 MW, T1 -21.000 °C, T2 -61.66 °C; golden-section on the rigorous model with T1 held at -21 °C gives P_LP 2.40 bar, J 47.123 MW (flat optimum; 0.07 % apart). Statoil point (8.7, 3.3) bar has J 49.73 MW: 2.6 MW above the optimum, but this rests on k_down.
+  Step 12: C1 active -> P_MP controls T1 at -21 °C. One DOF left (P_LP). 27 cases (throughput 0.9/1/1.1, hot inlets 10/12/14 °C, PR liquid 10/12/14 °C). With T1 controlled the optimal P_LP depends on throughput only. Loss (mean / worst, MW): P_LP const 0.070 / 0.181; T2 const 0.165 / 0.347; PR LP flow const 0.030 / 0.135; compressor power const 0.348 / 1.684 (1 infeasible); nullspace c = H y with y = (T2, P_LP, F_LP, W), H = (-0.542, 8.399, -4.69e-4, ~0): 0.043 / 0.070. All below 0.4 % of J.
 - Open: cost of the NG outlet temperature (liquefaction side), PR compressor power per stage, multistream question, column pressure drop.
 
 ## 8. File map

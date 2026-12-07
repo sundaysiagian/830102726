@@ -84,14 +84,26 @@ def table(z, P, Tg):
 
 
 _COLD = {}
-TG_COLD = np.arange(200.0, 300.0 + 1e-9, 0.05)
+TG_COLD = np.arange(205.0, 295.0 + 1e-9, 0.05)
+P_STEP = 0.1e5                                     # cold tables on a 0.1 bar grid, linear in between
+
+
+def _cold_raw(Pg):
+    key = int(round(Pg / 1e3))
+    if key not in _COLD:
+        _COLD[key] = table(Z['PR'], key * 1e3, TG_COLD)
+    return _COLD[key]
 
 
 def cold_table(Pc):
-    key = round(Pc, 1)
-    if key not in _COLD:
-        _COLD[key] = table(Z['PR'], Pc, TG_COLD)
-    return _COLD[key]
+    """PR mass enthalpy and vapour fraction on TG_COLD at Pc (interpolated between 0.1 bar grid tables)."""
+    lo = np.floor(Pc / P_STEP + 1e-9) * P_STEP
+    w = (Pc - lo) / P_STEP
+    h0, b0 = _cold_raw(lo)
+    if w < 1e-9:
+        return h0, b0
+    h1, b1 = _cold_raw(lo + P_STEP)
+    return (1 - w) * h0 + w * h1, (1 - w) * b0 + w * b1
 
 
 def T_at_beta(Pc, beta):
@@ -103,7 +115,8 @@ def T_at_beta(Pc, beta):
 
 def dew_T(Pc):
     hb = cold_table(Pc)[1]
-    return TG_COLD[int(np.argmax(hb >= 1.0))]
+    i = int(np.argmax(hb >= 1.0 - 1e-9))
+    return TG_COLD[i]
 
 
 class Stage:
@@ -143,7 +156,8 @@ class Stage:
         mc = Q / (hco - hci)                            # kg/s PR evaporating [A5]
         # hot temperature profile at equal duty steps from the warm end
         Th_grid = np.linspace(Tout, Thot_max, 4001)
-        Hh = np.array([self.H_hot(T, Tin, scale) for T in Th_grid])
+        Hh = sum(self.m(s, scale) * np.interp(np.minimum(Th_grid, Tin[s]), self.Tg, self.hot[s][0])
+                 for s in ('NG', 'PR', 'LR', 'SR'))
         q = np.linspace(0, Q, N + 1)
         Th = np.interp(Hmax - q, Hh, Th_grid)
         Tc = np.interp(hco - q / mc, hc, TG_COLD)
