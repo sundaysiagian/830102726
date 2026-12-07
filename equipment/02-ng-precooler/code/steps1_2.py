@@ -1,6 +1,11 @@
 """NG precooler (two stages), steps 1-2: inlet/outlet states, duties, phase checks.
 
-Peng-Robinson from eos.py (same as the seawater cooler). Sources of inputs:
+Design basis (used in the PDF): Jensen (2003) NTNU MSc thesis with Statoil, Table E.5 and
+section 3.1: NG 12 -> -21 C (NG1A), -27 -> -53 C (NG1B, after the separation column, 2.14 %
+less mass); PR 65/35 wt% C2/C3 at 8.7 and 3.3 bar; PR -24 -> -9 C (MP), -55 -> -27 C (LP).
+The Jensen & Skogestad (2006) values below are kept as the optimisation benchmark.
+
+Peng-Robinson from eos.py (same as the seawater cooler). Benchmark inputs:
   NG composition, flow                      Jensen & Skogestad (2006), p.1569
   NG inlet 13 C                             Statoil (2001) = seawater cooler outlet
   NG inlet 61.5 bar                         Jensen & Skogestad (2006), p.1569
@@ -78,17 +83,25 @@ def satT(z, P, kind, Tlo=150, Thi=400):
 
 
 if __name__ == '__main__':
-    pts = [('masuk (keluar SW cooler)', 13 + K, 61.5e5),
-           ('keluar tahap MP (NG1A)', 255.9, 61.0e5),
-           ('keluar tahap LP (NG1B)', 221.7, 60.5e5)]
+    w = np.array([0, 0, 65.0, 35.0]) / eos.MW; z03 = w / w.sum()
+    print(f"PR 65/35 wt% = {100*z03[2]:.2f}/{100*z03[3]:.2f} mol% C2/C3")
+    print("Statoil basis (Jensen 2003):")
+    pts = [('NG masuk tahap MP', 12 + K, 61.5e5), ('NG keluar tahap MP', -21 + K, 61.0e5),
+           ('NG masuk tahap LP', -27 + K, 61.0e5), ('NG keluar tahap LP', -53 + K, 60.5e5)]
+    F = [1000.0, 1000.0, 1000.0 * 613706 / 627101, 1000.0 * 613706 / 627101]
     hs = []
-    for n, T, P in pts:
-        h, b = H(zNG, T, P)
-        hs.append(h)
-        print(f"{n:26s} T={T-K:7.2f} C  P={P/1e5:5.1f} bar  fraksi uap={b:.4f}  h={h:9.1f} J/mol")
-    print(f"Q tahap MP = {F*(hs[0]-hs[1])/1e6:.4f} MW; Q tahap LP = {F*(hs[1]-hs[2])/1e6:.4f} MW; total {F*(hs[0]-hs[2])/1e6:.4f} MW")
-    for P in (61.0e5, 60.5e5):
-        print(f"Titik embun NG pada {P/1e5} bar: {satT(zNG, P, 'dew') - K:.2f} C")
+    for (n, T, P), f in zip(pts, F):
+        h, b = H(zNG, T, P); hs.append(h)
+        print(f"  {n:20s} T={T-K:6.1f} C P={P/1e5:5.1f} bar F={f:7.1f} mol/s fraksi uap={b:.4f}")
+    print(f"  Q tahap MP = {F[0]*(hs[0]-hs[1])/1e6:.4f} MW; Q tahap LP = {F[2]*(hs[2]-hs[3])/1e6:.4f} MW")
+    for P in (8.7e5, 3.3e5):
+        print(f"  PR {P/1e5} bar: titik gelembung {satT(z03, P, 'bubble')-K:.2f} C, titik embun {satT(z03, P, 'dew')-K:.2f} C")
+    for T, P in ((-24, 8.7e5), (-9, 8.7e5), (-55, 3.3e5), (-27, 3.3e5)):
+        print(f"  PR {T} C {P/1e5} bar: fraksi uap {flash(z03, T + K, P)[0]:.4f}")
+    print(f"  NG dew point 61.0 bar: {satT(zNG, 61.0e5, 'dew') - K:.2f} C")
+    print("Benchmark (Jensen & Skogestad 2006):")
+    pts = [('masuk', 13 + K, 61.5e5), ('keluar MP', 255.9, 61.0e5), ('keluar LP', 221.7, 60.5e5)]
+    hs = [H(zNG, T, P)[0] for _, T, P in pts]
+    print(f"  Q MP = {1000*(hs[0]-hs[1])/1e6:.4f} MW; Q LP = {1000*(hs[1]-hs[2])/1e6:.4f} MW")
     for P in (6.45e5, 2.0e5):
-        tb, td = satT(zPR, P, 'bubble'), satT(zPR, P, 'dew')
-        print(f"PR pada {P/1e5:5.2f} bar: titik gelembung {tb-K:7.2f} C, titik embun {td-K:7.2f} C, +10 K superheat {td-K+10:7.2f} C")
+        print(f"  PR {P/1e5} bar: titik gelembung {satT(zPR, P, 'bubble')-K:.2f} C, titik embun {satT(zPR, P, 'dew')-K:.2f} C")

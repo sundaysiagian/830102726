@@ -44,7 +44,7 @@ One folder and one 1–12 PDF per equipment. Order follows the NG path first, th
 | # | Equipment (site key) | Folder / PDF | Status |
 |---|---|---|---|
 | 1 | Feed gas seawater cooler (`swcooler`, NG part) | `equipment/01-seawater-cooler/` | Done, presented 4 Dec. Assumption table added (page 9, 26 entries). Rework needed (Section 6). |
-| 2 | NG precooler, two stages MP 6.45 bar / LP 2.0 bar (`pfhe`, NG core) | `equipment/02-ng-precooler/` | **In progress.** Steps 1-3 done (`code/steps1_2.py`, `code/model.py`, `ngp_step3_TQ.png`). Next: steps 4-8. |
+| 2 | NG precooler, two stages MP 6.45 bar / LP 2.0 bar (`pfhe`, NG core) | `equipment/02-ng-precooler/` | **In progress.** Steps 1-3 done on the Statoil basis (`code/steps1_2.py`, `code/model.py`, `ngp_step3_TQ.png`). Next: steps 4-8. |
 | 3 | Refrigerant precooler (LR, SR, PR liquid; MP + LP) (`pfhe`, refrigerant core) | `equipment/03-ref-precooler/` | Not started |
 | 4 | Liquefaction SWHE (`lchx`) | `equipment/04-liquefaction-swhe/` | Not started |
 | 5 | Subcooling SWHE (`schx`) | `equipment/05-subcooling-swhe/` | Not started |
@@ -115,11 +115,13 @@ Note: for valves, drums and expanders, several steps are trivial (no DOF of thei
 - [ ] Find a source for the 40 °C gas inlet, or replace it.
 
 ## 7. Next: equipment 2 — NG precooler (two stages), state after steps 1-3
-- Steps 1-2 (Peng-Robinson, `code/steps1_2.py`): NG 13 °C / 61.5 bar in; -17.25 °C / 61.0 bar after MP stage; -51.45 °C / 60.5 bar after LP stage (outlet temperatures = Jensen & Skogestad 2006 optimum, a model result). Duty 1.502 + 2.359 MW. NG dew point -47.7 °C at 60.5 bar, so 3.0 % liquid at the LP outlet.
-- PR: 37.70 % C2 / 62.30 % C3 at 6.45 and 2.00 bar (J&S 2006 Table 1, optimised values). Boils over a range: -20.2 to -2.4 °C at 6.45 bar, -55.2 to -35.5 °C at 2.00 bar. Dew + 10 K at 6.45 bar = 7.59 °C (the seawater cooler's C2).
-- Step 3 (`code/model.py`): counter-current, 200 equal-duty segments, PT flash on both sides, PR in as saturated liquid, out at dew + 10 K [assumption: J&S style; a real thermosiphon returns two-phase to a drum]. Design UA: MP 263.95 kW/K, LP 492.78 kW/K. Pinch: MP 2.96 K at the cold end; LP 2.80 K inside the stage (79 % of duty, near where the NG starts condensing). One end-to-end LMTD would be wrong by +40 % (MP) and -16 % (LP), so the segmented model is needed. Closure: operation mode with design UA returns -17.25 / -51.45 °C.
-- Response at fixed UA: NG temperature after each stage follows that stage's PR pressure (MP 5.5→7.5 bar gives -22.9→-11.3 °C after MP; LP 2.0→2.6 bar gives -51.5→-45.1 °C after LP).
-- Open: the cost of the NG outlet temperature (effect on liquefaction), the PR compressor power per stage for the objective, and plant values for every number above (search prompt sent 7 Dec).
+**Design basis: Jensen (2003) NTNU MSc with Statoil** (note: `context/papers/jensen-2003-thesis.md`). Jensen & Skogestad (2006) is kept as the optimisation benchmark (same scripts, basis `js2006`).
+- Steps 1-2 (`code/steps1_2.py`): NG 12 -> -21 °C in stage MP (1000 mol/s), -27 -> -53 °C in stage LP (978.6 mol/s: the separation column between the stages removes 2.14 % of the mass and the gas enters stage LP 6 K colder). Pressures 61.5 -> 61.0 -> 60.5 bar [J&S 0.5 bar per stage; the column's pressure drop unknown]. Duty 1.659 + 1.954 MW. 4.6 % liquid at the LP outlet (4-component surrogate; real gas has C4+).
+- PR: 65/35 wt% C2/C3 = 73.14/26.86 mol%, at 8.7 bar (MP) and 3.3 bar (LP). Plant PR streams: MP -24 -> -9 °C (enters 31.5 % vapour, leaves 1.8 K superheated); LP -55 -> -27 °C (enters 14.7 % vapour, leaves 11 K superheated). Peng-Robinson reproduces these: the data are consistent.
+- **Multistream finding:** in an NG-only stage LP the PR cannot leave at -27 °C (0 K gap at the warm end, NG enters at -27 °C): in the plant the PR is heated by the other hot streams entering at -21 °C. So NG1A/NG1B are multistream exchangers (NG + three other hot streams), consistent with Table E.5. For the NG-only model the LP PR outlet is set to -30 °C (3 K below the NG inlet) [ASUMSI]; UA moves 403-422 kW/K between dew point and -30 °C. Merging equipment 2 and 3 into one multistream model per stage is an open question.
+- Step 3 (`code/model.py`): design UA MP 168.9 kW/K (pinch 3.0 K, cold end), LP 422.0 kW/K (pinch 2.0 K, cold end; NG starts condensing at -47.8 °C, 71 % of the LP duty). One-LMTD would be off by +6 % (MP) and +88 % (LP). Closure: -21.000 / -53.000 °C. Per 1000 mol/s; the plant flow is 174 kg/s, 9.7 times larger, so plant UA and duty are 9.7 times these.
+- Response at fixed UA (PR in at fixed vapour fraction, out at fixed superheat): P_MP 8.1 / 8.7 / 9.3 / 9.9 bar gives -23.3 / -21.0 / -18.8 / -16.8 °C after MP; at 7.5 bar stage LP becomes infeasible (gas enters colder than the PR outlet spec). P_LP 2.9 / 3.3 / 3.7 bar gives -56.0 / -53.0 / -50.1 °C. NG flow ±10 % moves outlets < 0.7 K; NG inlet ±2 K moves them < 0.05 K.
+- Open: cost of the NG outlet temperature (liquefaction side), PR compressor power per stage, multistream question, column pressure drop.
 
 ## 8. File map
 - `equipment/01-seawater-cooler/seawatercooler-1 to 12.pdf`: the 12 steps, ending with the assumption table (clean version).
