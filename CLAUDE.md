@@ -29,8 +29,8 @@ session by reading this file, then only the `context/` files the task needs.
 - Minimal, functional, no AI-looking styling (no eyebrow labels, no gradient cards).
   Planned redesign: compact three-column workbench for technical pages (SIMPUL-style),
   dense single-column reading pages for explanations.
-- The P&ID is redrawn from a restricted Statoil drawing. This repo (830102726) is public since
-  7 Dec 2026 with supervisor approval; the site and the private repo ta2627.01.038 stay private.
+- The P&ID is redrawn from a restricted Statoil drawing. The repo was renamed to
+  sundaysiagian/830102726 and made public on 7 Dec 2026 with supervisor approval.
   Site is `noindex`.
 - Presentation scripts for the team are written in Bahasa Indonesia.
 

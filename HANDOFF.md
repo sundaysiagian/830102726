@@ -13,7 +13,7 @@ Last update: Mon 7 Dec 2026, 16:45 WIB.
 - Model boundary: feed → precooling (NG precooler + refrigerant precooler) → liquefaction SWHE → subcooling SWHE → LNG. Scrub column and NRU are outside the model.
 
 ## 1. Rules (keep)
-1. **Where things live.** Public repo: https://github.com/sundaysiagian/830102726 (public since 7 Dec 2026, approved by the supervisor). This HANDOFF.md is in its root. Equipment work is in `equipment/NN-name/` (PDFs, LaTeX, presentation script, `code/`). Local working copy: `D:\ITB\Semester 7\Akademik\EL4090 - Proposal Proyek Akhir\W15`, one folder per equipment. The website is still deployed from the private repo `sundaysiagian/ta2627.01.038`.
+1. **Where things live.** Repo: https://github.com/sundaysiagian/830102726 (renamed from ta2627.01.038 and made public on 7 Dec 2026, approved by the supervisor). This HANDOFF.md is in its root. Equipment work is in `equipment/NN-name/` (PDFs, LaTeX, presentation script, `code/`). Local working copy: `D:\ITB\Semester 7\Akademik\EL4090 - Proposal Proyek Akhir\W15`, one folder per equipment. The website (Vercel) builds from this same repo.
 2. Equipment documents contain only the engineering content: no notes on tools or workflow.
 3. **Every number has a verbatim source** (author, year, page, exact sentence). Verbatim quotes go in a box in the PDF. Anything without a source is flagged **[ASUMSI]**.
 4. Chat explanations: English, brief. Documents and presentation scripts: Bahasa Indonesia, straightforward, semi-casual, Kompas-like. "Necessary. Sufficient. Not over." If a sentence is confusing on first read, rewrite it. No analogies.
