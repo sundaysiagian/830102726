@@ -212,13 +212,19 @@ Equipment: the liquefaction heat exchanger NG2 (we call it LCHX), the main cryog
 ## 10. Starting a new chat
 Paste: "Read HANDOFF.md in https://github.com/sundaysiagian/830102726 (or W15) first, then do the Next task in section 10."
 
-**Next task: equipment 4, steps 4-8.** Steps 1-3 are done and recorded in section 11; the merge question for 4+5 is settled (kept separate, section 11). What remains:
-1. **Step 4 disturbances:** throughput, the LCHX inlet temperature (the precooler's outlet, so the precooler's own disturbances propagate here), and the SR flow, which loads LCHX without belonging to its cycle.
-2. **Step 5 MV:** the LR low pressure (one boiling level only — `CYC['lr'] = ['Ph','Pl']` in `optim/mfc/mfc.py`). Unlike the precooler there is no second pressure, so LCHX has **one** MV. Check whether the LR high pressure is a second MV or is set by the seawater condenser.
-3. **Step 6 CV candidates:** NG outlet temperature, LR low pressure, LR flow, superheat, compressor power.
-4. **Step 7 objective:** `J = W_LR + k_down (T_out + 74.04)`. Derive `k_down` the same way as the precooler's: heat per K carried by the streams leaving NG2 divided by the COP of the SUB cycle (the downstream cycle here is SR alone, not LR+SR). State the derivation.
-5. **Step 8 constraints:** LNG at -155 C is downstream, so it enters as the price, not as a constraint here. The real constraints are `P_low >= 2 bar` (J&S), superheat >= 10 K, positive gap, and the UA of the exchanger.
-6. Then steps 9-12 and the PDF, same rules.
+**Next task: equipment 4, resolve k_down, then steps 9-12.**
+1. **First, k_down.** Section 11 shows the sign of the NG2 optimisation flips at
+   k_down = 1420 kW/K and our 1217 sits 14 % below it. Compute the SUB-cycle ratio
+   consistently inside `optim/mfc` (NG3 duty and SR compressor power from the same model at
+   the same point) instead of mixing our tables with a scaled power, and re-run
+   `code/steps4_8.py`. Everything downstream depends on which side of 1420 it lands.
+2. **Step 9**, contour of J over the MV. With one MV this is a line, not a map, so plot J,
+   W_LR and the k_down term against P_low on one axis with C1 and C5 marked, and add a second
+   panel over (P_low, k_down) so the flip at 1420 is visible. That is the honest figure here.
+3. **Step 10** IPOPT, **step 11** verification against the grid and the rigorous model,
+   **step 12** SOC: active constraint first (C1 or C5, whichever binds once k_down is settled),
+   then the loss for single CVs and the nullspace combination over the step 4 disturbance set.
+4. Then the 1-12 PDF and guide copy, same style and rules.
 
 Tooling note: the precooler guide copy was made with the same logic as `equipment/tools/annotate.py` but driven from a separate script (anchors per page), leaving `annotate.py` on its generic seawater defaults. For equipment 4, either edit `annotate.py`'s SRC/DST/ANCHORS or write a per-equipment driver the same way.
 
@@ -330,6 +336,63 @@ own PR superheats differ, 1.8 K and 11.1 K). Also unsourced for NG2: heat-transf
 UA, minimum approach, shell count, measured pressure drop and outlet pressure. SR high
 pressure stays 38 bar (Jensen text) against 43 barg at the cold end (Havtil) and 47.3 bar in
 our MFC model.
+
+## Steps 4-8 (7 Dec)
+
+Code `code/steps4_8.py`; numbers `results/lchx_steps4_8.json`. Operation mode: UA fixed at
+the design value 6.698 MW/K, so the common hot outlet follows from the MV and the disturbances.
+
+**Step 5, the MV.** One only: the LR low pressure. The LIQ cycle has a single boiling level
+(`CYC['lr'] = ['Ph','Pl']`), unlike PR's two, and the high side is set by the seawater
+condenser. Feasible range **2.00 to 2.85 bar**.
+
+**Step 7, the objective.** `J = W_LR + k_down (T_out + 78.60)`, with k_down derived here,
+not assumed: heat per K carried by NG + SR out of NG2 is **2.384 MW/K**; the NG3 duty to
+reach -155 C is 91.6 MW against an SR compressor of 46.7 MW at plant scale, so the SUB
+cycle's ratio is 1.959, giving **k_down = 1217 kW/K**.
+
+**Step 4, disturbances** (nominal MV, UA fixed):
+
+| Disturbance | T_out (C) | J (MW) | dJ (MW) |
+|---|---|---|---|
+| nominal | -78.60 | 26.23 | - |
+| throughput 90 / 110 % | -79.92 / -77.41 | 22.98 / 29.18 | -3.25 / +2.95 |
+| inlet -56 / -50 C | -78.57 / -78.60 | 23.91 / 28.52 | -2.32 / +2.29 |
+| SR flow 90 / 110 % | -79.04 / -78.19 | 25.13 / 27.28 | -1.10 / +1.05 |
+
+Throughput is strongest. The inlet temperature is the precooler's own outlet, so the
+precooler's disturbances propagate straight into this unit. SR flow matters at about 1 MW
+per 10 %, which is the cost of carrying another cycle's refrigerant through NG2.
+
+**Step 8, constraints.** C1 `P_low >= 2 bar` (J&S 2006) - at the nominal it sits **on** the
+bound. C2 superheat `>= 10 K` (J&S). C3 positive gap everywhere. C4 `UA <= 6.698 MW/K`.
+C5 the cold outlet must stay below the -53 C inlet: `dew(P_low) + superheat <= T_in`. **C5 is
+what bounds the MV from above**, at 2.85 bar, where the warm-end gap is only 0.40 K; with a
+1 K minimum approach the MV stops at 2.75 bar (T_out -71.25 C).
+
+### The result that must be settled before steps 9-12
+
+With k_down = 1217 kW/K, `J` falls monotonically from 26.23 MW at 2.0 bar to 14.61 + the
+price at 2.85 bar: **no interior optimum, the answer sits at the C5 feasibility edge.**
+But the break-even is close:
+
+| k_down (kW/K) | basis | optimum | sits at |
+|---|---|---|---|
+| **1217** | ours: 2.384 MW/K / COP 1.959 (SUB only) | 2.85 bar, -70.4 C | feasibility edge |
+| 1420 | break-even, J flat | 2.80 bar | interior |
+| 1719 | same dH/dT, the precooler's COP 1.387 | 2.00 bar, -78.6 C | lower bound |
+| 1782 | the precooler document's own k_down | 2.00 bar, -78.6 C | lower bound |
+
+**The sign of the answer flips at 1420 kW/K, and ours is only 14 % below it.** The two
+documents' k_down straddle the break-even, so this one number decides whether NG2 should be
+run as cold as it will go or as warm as it will go.
+
+The two values are not in contradiction - the precooler's divisor is the LR+SR cycles,
+because both NG2 and NG3 are downstream of NG1B, while NG2's divisor is the SUB cycle alone.
+That part is right. The weakness is the basis: our COP mixes an NG3 duty from our own tables
+with an SR compressor power scaled from `optim/mfc`. Before steps 9-12, compute the SUB-cycle
+ratio consistently inside `optim/mfc` and re-test. If it lands above 1420 the whole
+optimisation turns around, so this is not a detail to carry forward unresolved.
 
 ### Open, worth one more look
 

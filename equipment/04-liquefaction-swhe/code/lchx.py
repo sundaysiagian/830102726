@@ -163,13 +163,14 @@ class LCHX:
     def __init__(self, P_low=P_LOW0):
         self.hot = {s: table(Z[s], P_HOT[s]) for s in HOT}
         self.P_low = P_low
+        self.fscale = {}                              # per-stream flow multiplier (disturbances)
 
     @property
     def cold(self):
         return cold_table(self.P_low)
 
     def m(self, s, scale=1.0):
-        return KGH[s] / 3600 * scale                 # kg/s
+        return KGH[s] / 3600 * scale * self.fscale.get(s, 1.0)      # kg/s
 
     def H_hot(self, T, scale=1.0):
         return sum(self.m(s, scale) * np.interp(T, TG, self.hot[s][0]) for s in HOT)
@@ -237,6 +238,25 @@ class LCHX:
             bi, bo = np.interp(T_in + K, TG, self.hot[s][1]), np.interp(Tout + K, TG, self.hot[s][1])
             d[s] = (self.m(s) * (hi_ - ho), bi, bo)
         return d
+
+
+def operate(S, P_low, UA, T_in=T_IN, scale=1.0, N=200):
+    """Operation mode: UA fixed at the design value, so the common hot outlet temperature
+    follows from the MV (the LR low pressure) and the disturbances. Returns the design
+    dict at that outlet, or None when the unit cannot run."""
+    S.P_low = P_low
+    if dew_T(P_low) + SH_OUT >= T_in + K - 1e-6:
+        return None                                   # cold outlet warmer than the hot inlet
+    lo, hi = -120.0, T_in - 0.5                       # lo colder (more UA), hi warmer (less UA)
+    best = None
+    for _ in range(60):
+        m = (lo + hi) / 2
+        d = S.design(m, N=N, scale=scale, T_in=T_in)
+        if (not d['feasible']) or d['UA'] > UA:
+            lo = m                                    # needs more UA than we have: run warmer
+        else:
+            hi = m; best = d
+    return best
 
 
 # --- liquefaction compressor (isentropic, 90 %, Jensen & Skogestad 2006) ---------------

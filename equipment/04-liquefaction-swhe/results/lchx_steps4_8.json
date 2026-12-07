@@ -1,0 +1,165 @@
+{
+ "design": {
+  "P_low_bar": 2.0,
+  "Tout_C": -78.604,
+  "UA_MW_per_K": 6.6984
+ },
+ "k_down": {
+  "dHdT_MW_per_K": 2.3836,
+  "COP_SUB": 1.959,
+  "k_down_kW_per_K": 1217.0,
+  "Q_NG3_MW": 91.6,
+  "W_SR_MW_plant": 46.7,
+  "break_even_kW_per_K": 1420.0,
+  "note": "J is monotone below the break-even and flips above it"
+ },
+ "MV_scan": [
+  {
+   "P_low_bar": 2.0,
+   "Tout_C": -78.6,
+   "W_MW": 26.23,
+   "pinch_K": 8.0
+  },
+  {
+   "P_low_bar": 2.05,
+   "Tout_C": -78.01,
+   "W_MW": 25.396,
+   "pinch_K": 7.5
+  },
+  {
+   "P_low_bar": 2.1,
+   "Tout_C": -77.43,
+   "W_MW": 24.585,
+   "pinch_K": 7.0
+  },
+  {
+   "P_low_bar": 2.15,
+   "Tout_C": -76.87,
+   "W_MW": 23.797,
+   "pinch_K": 6.5
+  },
+  {
+   "P_low_bar": 2.2,
+   "Tout_C": -76.32,
+   "W_MW": 23.029,
+   "pinch_K": 6.0
+  },
+  {
+   "P_low_bar": 2.25,
+   "Tout_C": -75.79,
+   "W_MW": 22.282,
+   "pinch_K": 5.55
+  },
+  {
+   "P_low_bar": 2.3,
+   "Tout_C": -75.27,
+   "W_MW": 21.555,
+   "pinch_K": 5.05
+  },
+  {
+   "P_low_bar": 2.35,
+   "Tout_C": -74.77,
+   "W_MW": 20.848,
+   "pinch_K": 4.6
+  },
+  {
+   "P_low_bar": 2.4,
+   "Tout_C": -74.28,
+   "W_MW": 20.159,
+   "pinch_K": 4.15
+  },
+  {
+   "P_low_bar": 2.45,
+   "Tout_C": -73.81,
+   "W_MW": 19.488,
+   "pinch_K": 3.7
+  },
+  {
+   "P_low_bar": 2.5,
+   "Tout_C": -73.35,
+   "W_MW": 18.834,
+   "pinch_K": 3.25
+  },
+  {
+   "P_low_bar": 2.55,
+   "Tout_C": -72.91,
+   "W_MW": 18.199,
+   "pinch_K": 2.85
+  },
+  {
+   "P_low_bar": 2.6,
+   "Tout_C": -72.47,
+   "W_MW": 17.577,
+   "pinch_K": 2.4
+  },
+  {
+   "P_low_bar": 2.65,
+   "Tout_C": -72.06,
+   "W_MW": 16.972,
+   "pinch_K": 2.0
+  },
+  {
+   "P_low_bar": 2.7,
+   "Tout_C": -71.65,
+   "W_MW": 16.38,
+   "pinch_K": 1.6
+  },
+  {
+   "P_low_bar": 2.75,
+   "Tout_C": -71.25,
+   "W_MW": 15.796,
+   "pinch_K": 1.2
+  },
+  {
+   "P_low_bar": 2.8,
+   "Tout_C": -70.85,
+   "W_MW": 15.214,
+   "pinch_K": 0.8
+  },
+  {
+   "P_low_bar": 2.85,
+   "Tout_C": -70.42,
+   "W_MW": 14.609,
+   "pinch_K": 0.4
+  }
+ ],
+ "MV_feasible_bar": [
+  2.0,
+  2.85
+ ],
+ "pinch_at_edge_K": 0.4,
+ "k_down_sensitivity": [
+  {
+   "k_down_kW_per_K": 1217.0,
+   "basis": "ours: 2.384 MW/K / COP 1.959 (SUB only)",
+   "P_low_opt_bar": 2.85,
+   "Tout_opt_C": -70.42,
+   "J_opt_MW": 24.56,
+   "where": "feasibility edge"
+  },
+  {
+   "k_down_kW_per_K": 1420.0,
+   "basis": "break-even: J flat across the MV range",
+   "P_low_opt_bar": 2.8,
+   "Tout_opt_C": -70.85,
+   "J_opt_MW": 26.23,
+   "where": "interior"
+  },
+  {
+   "k_down_kW_per_K": 1719.0,
+   "basis": "same dH/dT, the precooler COP 1.387",
+   "P_low_opt_bar": 2.0,
+   "Tout_opt_C": -78.6,
+   "J_opt_MW": 26.23,
+   "where": "lower bound 2.0 bar"
+  },
+  {
+   "k_down_kW_per_K": 1782.0,
+   "basis": "the precooler document's own k_down",
+   "P_low_opt_bar": 2.0,
+   "Tout_opt_C": -78.6,
+   "J_opt_MW": 26.23,
+   "where": "lower bound 2.0 bar"
+  }
+ ]
+}
