@@ -1,0 +1,306 @@
+\documentclass[9pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,landscape,margin=1.0cm]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+
+\section{Header}
+
+\begin{itemize}
+  \item \textbf{Model name and version:} Gemini 4 Neon
+  \item \textbf{Date:} 2026-12-07
+  \item \textbf{Web browsing:} Off (Google Search snippets only; direct URL and external PDF fetching unavailable in this environment; all external web findings are explicitly marked \texttt{[SNIPPET ONLY]}). Six local repository files uploaded by the user were read in full: \texttt{HANDOFF.md}, \texttt{context/papers/README.md}, \texttt{context/papers/jensen-2003-thesis.md}, \texttt{equipment/01-seawater-cooler/seawatercooler-1 to 12.tex}, \texttt{papers/jensen-skogestad-2006-mfc-escape16.ocr.txt}, and \texttt{papers/linde-lng-technology-brochure.pdf}. The primary thesis PDF \texttt{Rapporten.pdf} (Jensen 2003) could not be opened directly.
+  \item \textbf{Task (one sentence):} Independently find and verify primary-source data for the Hammerfest LNG (Sn\o{}hvit, System 25) two-stage multistream plate-fin precooler (NG1A and NG1B), covering hot-stream identities, stream pressures, natural gas feed composition, interstage scrub column conditions, physical core arrangement, and heat-transfer sizing parameters (UA, area, and $\Delta T_{\min}$).
+\end{itemize}
+
+\section{Results}
+
+Note on source verification status: entries from uploaded files read in full carry no snippet flag; entries from external web sources are marked \texttt{[SNIPPET ONLY]} because direct document opening was unavailable. Entries taken from \texttt{context/papers/jensen-2003-thesis.md} are explicitly marked as secondary repo notes on Jensen (2003) because \texttt{Rapporten.pdf} itself could not be opened.
+
+{\scriptsize
+\begin{longtable}{@{}L{2.3cm} L{2.4cm} L{4.6cm} L{3.6cm} L{3.4cm} L{3.2cm} L{1.5cm} L{1.4cm} L{2.6cm}@{}}
+\toprule
+\textbf{Quantity} & \textbf{Value found} & \textbf{Exact quote (original language)} & \textbf{English translation} & \textbf{Full citation (page, table, section)} & \textbf{URL or DOI} & \textbf{Scope} & \textbf{Type} & \textbf{Confidence and why} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Quantity} & \textbf{Value found} & \textbf{Exact quote (original language)} & \textbf{English translation} & \textbf{Full citation (page, table, section)} & \textbf{URL or DOI} & \textbf{Scope} & \textbf{Type} & \textbf{Confidence and why} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+Item 1: Identity of NG1A(3) and NG1B(3) via mass flow balance & NG1A(3) = 1\,606\,918 kg/h (matches PR seawater coolers SW1(1) \& SW2(1)); NG1B(3) = 551\,308 kg/h (PR HP liquid stream) & ``NG1A(1) 969 466, -24 -> -9 (PR evaporating, MP); NG1A(2) 627 101, 12 -> -21 (NG); NG1A(3) 1 606 918, 12 -> -21; ... NG1B(3) 551 308, -21 -> -53; ... SW1(1) 1 606 918, 76 -> 33; ... SW2(1) 1 606 918, 33 -> 10'' & Already in English (repo summary of Norwegian thesis Table E.5). & Secondary summary of Jensen, J.B. (2003), \emph{Overordnet reguleringsstruktur for LNG anlegg}, NTNU MSc thesis, Table E.5; read in repo file \texttt{context/papers/jensen-2003-thesis.md} (primary PDF not opened). & \url{https://skoge.folk.ntnu.no/diplom/diplom03/jensen/1_Rapporten/Rapporten.pdf} (cited in repo note, PDF not opened) & Hammerfest & Design & Medium: exact 1\,606\,918 kg/h match with SW1(1)/SW2(1) proves NG1A(3) is PR HP liquid, but primary PDF was not opened directly. \\
+\midrule
+
+Item 1: Hot streams cooled in NG1A and NG1B (topology) & NG, HP precooling liquid (PRE), HP liquefaction refrigerant (LIQ), HP subcooling refrigerant (SUB) & ``Figure 1. Simplified flowsheet of the MFC process. SUB - sub-cooling cycle, LIQ - liquefaction cycle, PRE - pre-cooling cycle (two stages 1 and 2). NG1A to NG3 are the main heat exchangers.'' & Already in English. & Jensen, J.B. \& Skogestad, S. (2006), ``Optimal operation of a mixed fluid cascade LNG plant'', \emph{ESCAPE-16 / PSE 2006}, Elsevier, Fig. 1, p. 1570 (read in full via uploaded OCR text). & \url{https://skoge.folk.ntnu.no/prost/proceedings/escape16-pse2006/Part%20B/Volume%2021B/N52257-Topic3/Topic%203-%20Poster/1455.pdf} & MFC general (Hammerfest-inspired) & Model & High for general MFC topology; does not directly prove stream (4) vs (5) numbering in Jensen (2003) Table E.5. \\
+\midrule
+
+Item 2: PR high-pressure level & 21 bar (before letdown to 8.7 bar MP and 3.3 bar LP) & ``PR compressed to 21 bar; let down after NG1A to 8,7 bar; the other part to 3,3 bar (p.10 \S3.1).'' & Already in English (repo summary of Norwegian thesis). & Secondary summary of Jensen, J.B. (2003), p. 10 \S3.1; read in repo file \texttt{context/papers/jensen-2003-thesis.md} (primary PDF not opened). & \url{https://skoge.folk.ntnu.no/diplom/diplom03/jensen/1_Rapporten/Rapporten.pdf} (cited in repo note, PDF not opened) & Hammerfest & Design & Medium: sourced from Statoil supervisors in Jensen (2003), but primary PDF was not opened to verify verbatim Norwegian quote. \\
+\midrule
+
+Item 2: PR, LR, and SR high-pressure levels (optimisation model) & PRE $P_h = 15.03$ bar; LIQ $P_h = 20.58$ bar; SUB $P_h = 56.99$ bar (interstage $P_m = 28.38$ bar) & ``Table 1 Optimal operation of a MFC process: $P_h$ [bar]: PRE1 15.03, PRE2 15.03, LIQ 20.58, SUB 56.99; $P_m$ [bar]: SUB 28.38'' (OCR text reads ``[Pa]'' where \S3.2 confirms units are bar: ``Pressure: $2\text{ bar} \le P \le 60\text{ bar}$''). & Already in English. & Jensen, J.B. \& Skogestad, S. (2006), \emph{ESCAPE-16 / PSE 2006}, Table 1, p. 1573 \& \S3.2, p. 1571 (read in full). & \url{https://skoge.folk.ntnu.no/prost/proceedings/escape16-pse2006/Part%20B/Volume%2021B/N52257-Topic3/Topic%203-%20Poster/1455.pdf} & MFC general (Hammerfest-inspired) & Model & High for model value; NOT a Hammerfest plant design or measured pressure. \\
+\midrule
+
+Item 2: SR high-pressure level (Hammerfest operational) & ca. 43 barg (at $-151^\circ$C, liquid phase, cold end of HP SR loop) & ``Operasjonelle betingelser for kj\o{}lemediet p\aa{} lekkasjepunktet var ca. 43 barg og -151 $^\circ$C. Kj\o{}lemediet er her i v\ae{}skefase.'' \texttt{[SNIPPET ONLY]} & ``Operational conditions for the refrigerant at the leak point were approx. 43 barg and $-151^\circ$C. The refrigerant is here in the liquid phase.'' & Havindustritilsynet / Havtil (2023/2024), \emph{Granskingsrapport -- Equinor -- Hammerfest LNG -- gasslekkasje 31.05.2023}, \S1 Sammendrag \& \S4.2, pp. 1, 12, 14. \texttt{[SNIPPET ONLY]} & \url{https://www.havtil.no/contentassets/dea5a0c400cd4167970b1a4371142307/2023_809-rapport-gransking-equinor-hammerfest-lng-gasslekkasje_skjult-innhold.pdf} & Hammerfest & Measured (operational) & Medium-high: official Norwegian safety authority investigation of Hammerfest LNG, but measured at cold HP liquid end (after 25-HX-101/102) and viewed as snippet only. \\
+\midrule
+
+Item 2: SR low-pressure level (Hammerfest operational, context) & ca. 3.1 barg (at $-157^\circ$C in receiver 25-VD-114) & ``Kj\o{}lemediumsv\ae{}sken oppbevares i Subcoling Cycle refrigerant receiver (25-VD-114) p\aa{} et trykk p\aa{} ca 3.1 barg og -157$^\circ$ og er i v\ae{}skeform.'' \texttt{[SNIPPET ONLY]} & ``The refrigerant liquid is stored in the Subcooling Cycle refrigerant receiver (25-VD-114) at a pressure of approx. 3.1 barg and $-157^\circ$C and is in liquid form.'' & Havindustritilsynet / Havtil (2023/2024), \emph{Granskingsrapport -- Equinor -- Hammerfest LNG}, \S4.1, p. 10. \texttt{[SNIPPET ONLY]} & \url{https://www.havtil.no/contentassets/dea5a0c400cd4167970b1a4371142307/2023_809-rapport-gransking-equinor-hammerfest-lng-gasslekkasje_skjult-innhold.pdf} & Hammerfest & Measured (operational) & Medium-high: official Havtil plant investigation report, snippet only. \\
+\midrule
+
+Item 2: NG pressure entering NG1A (optimisation model) & 61.5 bar (with 0.5 bar drop per hot pass in main HX) & ``Feed: NG enters with P=61.5 bar and T=11$^\circ$C after pretreatment.'' / ``Pressure drops are 0.5 bar in SW coolers, 0.5 bar for hot flows in main heat exchangers and 0.2 bar for cold refrigerant in main heat exchangers'' & Already in English. & Jensen, J.B. \& Skogestad, S. (2006), \emph{ESCAPE-16 / PSE 2006}, \S2, pp. 1569--1570 (read in full). & \url{https://skoge.folk.ntnu.no/prost/proceedings/escape16-pse2006/Part%20B/Volume%2021B/N52257-Topic3/Topic%203-%20Poster/1455.pdf} & MFC general (Hammerfest-inspired) & Model & High for model value; paper omits scrub column between NG1A and NG1B. \\
+\midrule
+
+Item 2: NG pressure at Hammerfest inlet facilities & around 70 bar (upstream of pretreatment) & ``From the slug catcher, natural gas passes to the inlet facilities. On the way it is heated to prevent formation of hydrates and the pressure is stabilized at around 70 bar.'' \texttt{[SNIPPET ONLY]} & Already in English. & Mosbergvik, O.A. (2007), ``SPECIAL REPORT: Statoil to begin Sn\o{}hvit LNG operations by yearend 2007'', \emph{Oil \& Gas Journal}, April 8, 2007. \texttt{[SNIPPET ONLY]} & \url{https://www.ogj.com/general-interest/hse/article/17228683/special-report-statoil-to-begin-snhvit-lng-operations-by-yearend-2007} & Hammerfest & Design & Medium: Statoil-authored trade-press report, but value is upstream of pretreatment/precooling and snippet only. \\
+\midrule
+
+Item 2: NG liquefaction pressure at Hammerfest & 60 bar (liquefaction and subcooling stages) & ``Precooling to -50$^\circ$ C. Liquefaction to -80$^\circ$ C. at 60 bar. Subcooling to -155$^\circ$ C., also at 60 bar.'' \texttt{[SNIPPET ONLY]} & Already in English. & Mosbergvik, O.A. (2007), \emph{Oil \& Gas Journal}, April 8, 2007. \texttt{[SNIPPET ONLY]} & \url{https://www.ogj.com/general-interest/hse/article/17228683/special-report-statoil-to-begin-snhvit-lng-operations-by-yearend-2007} & Hammerfest & Design & Medium: trade-press overview from Statoil, rounded to 60 bar, snippet only. \\
+\midrule
+
+Item 2: NG liquefaction pressure at Hammerfest (Linde) & $\sim$60 bar & ``--Scrub column concept ... --Liquefaction pressure $\sim$60 bar'' \texttt{[SNIPPET ONLY]} & Already in English. & Linde AG Engineering Division / Bauer, H. (ca. 2012), \emph{Mixed Fluid Cascade, Experience and Outlook}, slide 20 (ResearchGate). \texttt{[SNIPPET ONLY]} & \url{https://www.researchgate.net/publication/277191917_Mixed_Fluid_Cascade_Experience_and_Outlook} & Hammerfest & Design & Medium-high: Linde Engineering primary presentation on Hammerfest MFC, approximate ($\sim$60 bar), snippet only. \\
+\midrule
+
+Item 2 \& 4: Scrub column operating pressure (MFC general / Hammerfest context) & 50 to 60 bar (close to critical pressure) & ``As the liquefaction of the lean natural gas downstream of the scrub column preferably runs at elevated pressure the scrub column is operated close to the critical pressure (i. e. 50 to 60 bar for a typical gas composition).'' \texttt{[SNIPPET ONLY]} & Already in English. & Linde AG Engineering Division / Bauer, H. (2015), \emph{Modular Design of a Base Load LNG Plant}, ResearchGate. \texttt{[SNIPPET ONLY]} & \url{https://www.researchgate.net/publication/279407046_Modular_Design_of_a_Base_Load_LNG_Plant} & MFC general & Design & Medium: Linde Engineering publication discussing MFC scrub column design; range given for typical gas composition, snippet only. \\
+\midrule
+
+Item 3: Sn\o{}hvit raw feed NG and LNG product compositions & Feed NG (\%): CH$_4$ 80.92, C$_2$H$_6$ 4.77, C$_3$H$_8$ 2.42, n-C$_4$ 0.596, i-C$_4$ 0.380, n-C$_5$ 0.226, i-C$_5$ 0.269, n-C$_6$ 0.317, n-C$_7$ 0.353, C$_8+$ 0.785, arenes 0.194, H$_2$S 0.0005, H$_2$O 1.037, CO$_2$ 4.84, N$_2$ 2.40, MEG 0.494. LNG (\%): CH$_4$ 91.88, C$_2$H$_6$ 5.32, C$_3$H$_8$ 1.93, n-C$_4$ 0.101, i-C$_4$ 0.124, n-C$_5$ 0.0001, i-C$_5$ 0.0004, CO$_2$ 0.0051, N$_2$ 0.638. & ``Table 3. Case Description and Assumptions: substance | feed NG (\%) | LNG (\%): methane 80.92 | 91.88; ethane 4.77 | 5.32; propane 2.42 | 1.93; n-butane 0.596 | 0.101; i-butane 0.380 | 0.124; n-pentane 0.226 | 0.0001; i-pentane 0.269 | 0.0004; n-hexane 0.317; n-heptane 0.353; C8+ 0.785; arenes 0.194; hydrogen sulfide 0.0005; water 1.037; carbon dioxide 4.84 | 0.0051; nitrogen 2.40 | 0.638; MEG 0.494; sum 100.00 | 100.00'' \texttt{[SNIPPET ONLY]} & Already in English. & Rian, A.B. \& Ertesv\aa{}g, I.S. (2012), ``Exergy Evaluation of the Arctic Sn\o{}hvit Liquefied Natural Gas Processing Plant in Northern Norway--Significance of Ambient Temperature'', \emph{Energy \& Fuels}, 26(2), 1259--1267, Table 2/3. \texttt{[SNIPPET ONLY]} & \url{https://pubs.acs.org/doi/abs/10.1021/ef201734r} & Hammerfest & Design / model & Medium-high: peer-reviewed ACS paper specifically on Sn\o{}hvit; snippet header says ``(\%)'' without showing whether mol\% or wt\% (requires full PDF to confirm basis). \\
+\midrule
+
+Item 3: NG feed composition in MFC optimisation model & 88.8\% CH$_4$, 5.7\% C$_2$H$_6$, 2.75\% C$_3$H$_8$, 2.75\% N$_2$ (mol\% basis implied by 1 kmol/s) & ``The composition is: 88.8\% methane, 5.7\% ethane, 2.75\% propane and 2.75\% nitrogen. Nominal flow rate is 1 kmol/s'' & Already in English. & Jensen, J.B. \& Skogestad, S. (2006), \emph{ESCAPE-16 / PSE 2006}, \S2, p. 1569 (read in full). & \url{https://skoge.folk.ntnu.no/prost/proceedings/escape16-pse2006/Part%20B/Volume%2021B/N52257-Topic3/Topic%203-%20Poster/1455.pdf} & MFC general (Hammerfest-inspired) & Model & High for model value; omits C$_4+$ heavy hydrocarbons, CO$_2$, and H$_2$O. \\
+\midrule
+
+Item 3: Hammerfest LNG product composition (high-level) & approx. 90\% CH$_4$, remainder N$_2$, C$_2$H$_6$, C$_3$H$_8$ & ``Natural gas is cooled down to -163$^\circ$C, when it becomes LNG. This comprises about 90 per cent methane, with nitrogen, ethane and propane accounting for the remainder.'' \texttt{[SNIPPET ONLY]} & Already in English. & Equinor Industriminne (2022), ``Sn\o{}hvit -- the `invisible' gas field'', published 7 June 2022. \texttt{[SNIPPET ONLY]} & \url{https://equinor.industriminne.no/en/2116-2/} & Hammerfest & Design (high-level) & Low-medium: historical overview by Equinor, rounded summary of LNG product rather than precooler inlet feed, snippet only. \\
+\midrule
+
+Item 4: Interstage unit between NG1A and NG1B & Separation (scrub) column removing heavier hydrocarbons; NG flow drops 627\,101 $\to$ 613\,706 kg/h ($-2.14\%$) and T drops $-21^\circ$C $\to$ $-27^\circ$C & ``Separation column between NG1A and NG1B (removed in the thesis model, \S3.2 p.12); heavier hydrocarbons removed after NG1A (\S2.2.4 p.7).'' / ``NG1A(2) 627 101, 12 -> -21 (NG) ... NG1B(2) 613 706, -27 -> -53 (NG)'' & Already in English (repo summary of Norwegian thesis). & Secondary summary of Jensen, J.B. (2003), \S2.2.4 p. 7, \S3.2 p. 12, Table E.5; read in repo file \texttt{context/papers/jensen-2003-thesis.md} (primary PDF not opened). & \url{https://skoge.folk.ntnu.no/diplom/diplom03/jensen/1_Rapporten/Rapporten.pdf} (cited in repo note, PDF not opened) & Hammerfest & Design & Medium: confirms scrub column location and NG flow/temperature change in Table E.5, but primary PDF not opened to check pressure drop or expander presence. \\
+\midrule
+
+Item 4: Scrub column role in Hammerfest MFC & Scrub column used for NGL / heavy hydrocarbon extraction & ``--Scrub column concept'' (Hammerfest) / ``NGL extraction is done usually with a scrub column process, which recovers also make-up components for the refrigerant cycles.'' \texttt{[SNIPPET ONLY]} & Already in English. & Linde AG Engineering Division / Bauer, H. (ca. 2012 \& 2015), \emph{Mixed Fluid Cascade, Experience and Outlook} (slide 20) \& \emph{Modular Design of a Base Load LNG Plant}. \texttt{[SNIPPET ONLY]} & \url{https://www.researchgate.net/publication/277191917_Mixed_Fluid_Cascade_Experience_and_Outlook} ; \url{https://www.researchgate.net/publication/279407046_Modular_Design_of_a_Base_Load_LNG_Plant} & Hammerfest / MFC general & Design & Medium-high: confirms Hammerfest uses the scrub column concept (not separate upstream NGL plant), snippet only. \\
+\midrule
+
+Item 4: Expander upstream of scrub column (scope uncertain) & Vapour routed via expander to scrub column (uncertain whether Hammerfest or generic plant) & ``The vapour is routed via an expander to a scrub column separating a major part of the heavier hydrocarbons from the gas using predominantly the de-ethaniser'' \texttt{[SNIPPET ONLY]} & Already in English. & IEAGHG (2019), \emph{Techno-Economic Evaluation of CO$_2$ Capture in LNG Plants}, Technical Report 2019-07. \texttt{[SNIPPET ONLY]} & \url{https://ieaghg.org/publications/2019-07%20Techno-Economic%20Evaluation%20of%20CO2%20Capture%20in%20LNG%20Plants.pdf} & LNG general (scope uncertain) & Design & Low for Hammerfest: snippet does not confirm whether this sentence refers to Sn\o{}hvit or the report's reference LNG case (note: full PDF is in the team's local repo \texttt{papers/}). \\
+\midrule
+
+Item 5: Precooler heat exchanger type at Hammerfest & Plate-fin heat exchanger (PFHE); parallel parts merged into NG1A and NG1B in thesis model & ``Liquefaction and subcooling take place in the SWHEs and precooling in a plate-fin heat exchanger.'' \texttt{[SNIPPET ONLY]} & Already in English. & Mosbergvik, O.A. (2007), \emph{Oil \& Gas Journal}, April 8, 2007. \texttt{[SNIPPET ONLY]} & \url{https://www.ogj.com/general-interest/hse/article/17228683/special-report-statoil-to-begin-snhvit-lng-operations-by-yearend-2007} & Hammerfest & Design & Medium-high: confirms PFHE type at Hammerfest (consistent with repo note on Jensen 2003 \S4.6.1--4.6.2), snippet only. \\
+\midrule
+
+Item 5: PFHE parallel blocks (general Linde statement) & Large-scale PFHE requires multiple parallel blocks (no Hammerfest count given) & ``Here we use our LIMUM3 liquefaction process based on our proprietary coil-wound heat exchangers (CWHEs). This avoids multiple parallel blocks of PFHEs, which can result in complex piping arrangements, higher plot space requirements and flow distribution issues.'' & Already in English. & Linde GmbH (2018--2021), \emph{LNG Technology} brochure, p. 9 (read in full via uploaded PDF). & \url{https://assets.linde.com/-/media/global/engineering/engineering/home/about/locations/linde-engineering-hangzhou/lng-technology.pdf} & LNG general & Design & High for general Linde engineering statement; does NOT specify the number of PFHE blocks at Hammerfest. \\
+\midrule
+
+Item 5: NG1A and NG1B volumes and masses (NOT heat transfer area) & NG1A: volumes 14/7/7/5/5 m$^3$, mass 90 t; NG1B: volumes 14/10/6/4/4 m$^3$, mass 70 t & ``Table E.4: NG1A volumes 14/7/7/5/5 m3, mass 90 t; NG1B 14/10/6/4/4 m3, mass 70 t. Volumes, not areas.'' & Already in English (repo summary of Norwegian thesis). & Secondary summary of Jensen, J.B. (2003), Table E.4; read in repo file \texttt{context/papers/jensen-2003-thesis.md} (primary PDF not opened). & \url{https://skoge.folk.ntnu.no/diplom/diplom03/jensen/1_Rapporten/Rapporten.pdf} (cited in repo note, PDF not opened) & Hammerfest & Design / model & Medium: confirms Jensen (2003) reports 5 stream volumes per exchanger and equipment mass, not heat transfer area; primary PDF not opened. \\
+\midrule
+
+Item 6: Minimum approach temperature in LNG PFHE (general patent) & 3$^\circ$C & ``In order to improve the cooling performance and the optimal heat recovery rate (pinch concept), the minimum approach temperature in the PFHE between the streams is considered to be 3 $^\circ$C.'' \texttt{[SNIPPET ONLY]} & Already in English. & Patent WO2025022466A1 (2025), ``Plate-fin heat exchanger with optimal performance'', Google Patents. \texttt{[SNIPPET ONLY]} & \url{https://patents.google.com/patent/WO2025022466A1/en} & LNG general & Design & Low for Hammerfest: generic LNG PFHE patent, not Sn\o{}hvit/MFC specific, snippet only. \\
+
+\end{longtable}
+}
+
+\section{Contradictions with HANDOFF.md}
+
+\begin{enumerate}
+  \item \textbf{Subcooling refrigerant (SR) high-pressure and low-pressure levels (and composition):}
+  \begin{itemize}
+    \item \emph{HANDOFF.md / Jensen \& Skogestad (2006) benchmark:} Uses Jensen \& Skogestad (2006, Table 1, p. 1573) as the full MFC optimisation benchmark, which gives SR high pressure $P_h = 56.99$ bar, low pressure $P_l = 2.00$ bar, and composition 52.99\% CH$_4$ / 42.45\% C$_2$H$_6$ / 4.55\% N$_2$ (model values).
+    \item \emph{Havtil (2023/2024) \texttt{[SNIPPET ONLY]}:} Reports actual measured Hammerfest LNG operational conditions in the subcooling cycle: high-pressure liquid at ca. 43 barg ($\approx 44$ bara) and $-151^\circ$C (at the cold HP end upstream of the expansion valve/turbine), low-pressure liquid in receiver 25-VD-114 at ca. 3.1 barg ($\approx 4.1$ bara) and $-157^\circ$C, and composition 53\% CH$_4$ / 35\% C$_2$H$_6$ / 11\% N$_2$.
+  \end{itemize}
+
+  \item \textbf{Internal contradiction in HANDOFF.md (\S3 vs \S7) on precooler core separation and PR pressure levels:}
+  \begin{itemize}
+    \item \emph{HANDOFF.md \S3 (Equipment table):} Lists Equipment 2 as ``NG precooler, two stages MP 6.45 bar / LP 2.0 bar (\texttt{pfhe}, NG core)'' and Equipment 3 as ``Refrigerant precooler (LR, SR, PR liquid; MP + LP) (\texttt{pfhe}, refrigerant core)''---implying separate NG and refrigerant cores and J\&S (2006) pressures (6.45 / 2.0 bar).
+    \item \emph{HANDOFF.md \S7 \& \texttt{jensen-2003-thesis.md}:} Adopts Jensen (2003) plant pressures of 8.7 bar (MP) and 3.3 bar (LP), and demonstrates that an NG-only LP core is thermodynamically infeasible with the plant PR outlet temperature ($-27^\circ$C) when NG enters at $-27^\circ$C, requiring a multistream exchanger where the hot refrigerant streams (entering at $-21^\circ$C) share heat exchange with the evaporating PR.
+  \end{itemize}
+
+  \item \textbf{Natural gas precooler outlet temperature and pressure:}
+  \begin{itemize}
+    \item \emph{HANDOFF.md \S7:} Uses NG exiting NG1B at $-53^\circ$C (from Jensen 2003 Table E.5) and 60.5 bar (derived from J\&S 2006 61.5 bar minus two 0.5 bar drops, neglecting any scrub column pressure drop).
+    \item \emph{Mosbergvik / Oil \& Gas Journal (2007) \texttt{[SNIPPET ONLY]} \& Linde / Bauer (ca. 2012) \texttt{[SNIPPET ONLY]}:} OGJ (2007) reports ``Precooling to $-50^\circ$ C. Liquefaction to $-80^\circ$ C. at 60 bar'', and Linde (ca. 2012) reports ``Liquefaction pressure $\sim$60 bar'' (with Linde 2015 giving scrub column operating pressure as 50 to 60 bar for typical gas compositions).
+  \end{itemize}
+
+  \item \textbf{Natural gas feed composition (omission of C$_4+$ heavy hydrocarbons):}
+  \begin{itemize}
+    \item \emph{HANDOFF.md \S4 \& \S7:} Uses the 4-component surrogate 88.8\% CH$_4$ / 5.7\% C$_2$H$_6$ / 2.75\% C$_3$H$_8$ / 2.75\% N$_2$ mol\% (J\&S 2006, p. 1569), while noting Jensen (2003) Table E.1 uses 90/5/2/3 wt\%. Both contain zero C$_4+$.
+    \item \emph{Rian \& Ertesv\aa{}g (2012, Energy \& Fuels) \texttt{[SNIPPET ONLY]}:} Reports raw Sn\o{}hvit feed NG with 3.12\% C$_4+$ (n-C$_4$ 0.596\%, i-C$_4$ 0.380\%, n-C$_5$ 0.226\%, i-C$_5$ 0.269\%, n-C$_6$ 0.317\%, n-C$_7$ 0.353\%, C$_8+$ 0.785\%, arenes 0.194\%) alongside 4.84\% CO$_2$, 1.037\% H$_2$O, and 0.494\% MEG, whereas the final LNG product has only 0.2255\% C$_4+$ and 0.638\% N$_2$. Thus a 4-component surrogate cannot represent the heavy-hydrocarbon condensation and 2.14\% mass removal across the scrub column between NG1A and NG1B.
+  \end{itemize}
+
+  \item \textbf{Seawater inlet temperature and refrigerant SW cooler outlet temperature (incidental check against HANDOFF.md \S4):}
+  \begin{itemize}
+    \item \emph{HANDOFF.md \S4:} Uses seawater inlet 5$^\circ$C nominal (4$^\circ$C extreme) and legal discharge limit $T_{so} \le 15^\circ$C (SFT 2004).
+    \item \emph{Statoil / Fredheim et al. (ResearchGate 287071182) \texttt{[SNIPPET ONLY]} \& \texttt{jensen-2003-thesis.md}:} Statoil operational paper reports ``An average sea water temperature of 6C at 80 m intake depth'', matching Jensen (2003) Table E.5 (6$^\circ$C inlet), where SW1(2) leaves at 16$^\circ$C (above the 15$^\circ$C permit limit cited in HANDOFF.md \S4). Also NG enters NG1A at 12$^\circ$C in Jensen (2003) Table E.5 vs 13$^\circ$C (Statoil 2001) in HANDOFF.md \S4 and 11$^\circ$C in J\&S (2006).
+  \end{itemize}
+\end{enumerate}
+
+\section{NOT FOUND}
+
+\begin{enumerate}
+  \item \textbf{Primary-source verification of NG1A(4), NG1B(4) (434\,260 kg/h) vs NG1A(5), NG1B(5) (463\,642 kg/h) as LR vs SR:}
+  \begin{itemize}
+    \item \emph{Status:} NOT FOUND in opened primary sources. While \texttt{jensen-2003-thesis.md} confirms NG1A(3) = 1\,606\,918 kg/h matches SW1(1)/SW2(1) (proving stream 3 is PR HP liquid), \texttt{Rapporten.pdf} itself could not be opened to verify Table A.1, the full Table E.5 (including NG2 and NG3 stream flows), or the flowsheet figure linking stream (4) ``Mellomkj\o{}ler'' to LR and stream (5) ``Etterkj\o{}ler'' to SR.
+    \item \emph{Queries / sources tried:} Round B queries 1, 2, 6, 7; Round C queries 6, 7, 8; uploaded \texttt{jensen-2003-thesis.md} and \texttt{jensen-skogestad-2006-mfc-escape16.ocr.txt}.
+  \end{itemize}
+
+  \item \textbf{Hammerfest plant/design high-pressure level of the liquefaction refrigerant (LR) and exact NG1A/NG1B inlet pressures of LR, SR, and NG:}
+  \begin{itemize}
+    \item \emph{Status:} NOT FOUND for Hammerfest plant/design. Only the J\&S (2006) optimisation model value for LR ($P_h = 20.58$ bar) and the Havtil (2023/2024) measured cold-end operational value for SR ($\approx 43$ barg at $-151^\circ$C, after 25-HX-101/102) were found; no primary source gave Hammerfest plant design pressures for LR HP or exact NG pressures at the inlet of NG1A and inlet of NG1B separately.
+    \item \emph{Queries / sources tried:} Round A query 4; Round B queries 4, 9, 10; Round C queries 1, 2, 5, 9, 11, 16, 18, 19; Round D queries 1, 3, 8, 9, 12.
+  \end{itemize}
+
+  \item \textbf{Verbatim confirmation of Jensen (2003) Table E.1 (90/5/2/3 wt\%) as pre- or post-HHC removal, and feed gas compositions from Statoil (2001) Konsekvensutredning, Rian et al. (2006) ECOS, and Heiersted et al. (2002/2004):}
+  \begin{itemize}
+    \item \emph{Status:} NOT FOUND. \texttt{Rapporten.pdf} (Jensen 2003), \texttt{097SnohvitKonsekvensutredning.pdf} (Statoil 2001), Rian et al. (2006, ECOS), and Heiersted et al. (2002/2004) could not be opened directly; search snippets returned only Rian \& Ertesv\aa{}g (2012, Energy \& Fuels) raw feed/LNG compositions and Equinor (2022) high-level LNG summary.
+    \item \emph{Queries / sources tried:} Round A query 3; Round B queries 2, 3, 8; Round C queries 2, 3, 15, 16.
+  \end{itemize}
+
+  \item \textbf{Presence of an expander or recompressor between NG1A and NG1B at Hammerfest, and exact gas pressure drop ($\Delta P$) and mechanism of the 6 K temperature drop ($-21^\circ$C to $-27^\circ$C) across the scrub column:}
+  \begin{itemize}
+    \item \emph{Status:} NOT FOUND for Hammerfest specifically. Linde/Bauer (ca. 2012, 2015) confirm a scrub column operating at 50--60 bar and \texttt{jensen-2003-thesis.md} notes the column sits between NG1A and NG1B, but no opened primary source or Hammerfest-specific snippet states the scrub column $\Delta P$, explains the $-21^\circ$C to $-27^\circ$C drop, or confirms whether an expander/recompressor is installed there. (IEAGHG 2019-07 snippet mentions an expander upstream of a scrub column, but snippet context does not establish whether it refers to Sn\o{}hvit.)
+    \item \emph{Queries / sources tried:} Round A query 2; Round B queries 2, 4, 7, 8; Round C queries 2, 3, 5, 10, 12, 14, 20, 21; Round D queries 1, 2, 7, 9, 10, 11, 13.
+  \end{itemize}
+
+  \item \textbf{Physical core count / number of parallel PFHE blocks in NG1A and NG1B at Hammerfest, and whether NG shares a core with the refrigerant streams:}
+  \begin{itemize}
+    \item \emph{Status:} NOT FOUND. OGJ (2007) confirms PFHEs are used for precooling and \texttt{jensen-2003-thesis.md} states ``Parallel parts merged into two units in the thesis model (\S3.2)'', but no opened source or search snippet states the exact number of parallel PFHE cores/blocks or whether NG and the hot refrigerant streams are in shared or separate cores at Hammerfest.
+    \item \emph{Queries / sources tried:} Round A query 1; Round B query 5; Round C queries 4, 12, 13; Round D queries 1, 2, 3, 5, 6, 9, 11, 13; uploaded \texttt{linde-lng-technology-brochure.pdf}.
+  \end{itemize}
+
+  \item \textbf{UA, heat transfer area ($A$), or minimum temperature approach ($\Delta T_{\min}$) for Hammerfest NG1A or NG1B:}
+  \begin{itemize}
+    \item \emph{Status:} NOT FOUND for Hammerfest NG1A/NG1B. \texttt{jensen-2003-thesis.md} explicitly notes Jensen (2003) Table E.4 gives only stream volumes and metal masses, not heat transfer areas. Brodal et al. (2019, Table 4: 3 K) and ALPEMA (1--3 K) are cited in uploaded \texttt{seawatercooler-1 to 12.tex} (not seen directly here). Only a generic LNG PFHE patent (WO2025022466A1, 3$^\circ$C) appeared in snippets.
+    \item \emph{Queries / sources tried:} Round A query 5; Round C queries 17, 18, 22; Round D query 4.
+  \end{itemize}
+\end{enumerate}
+
+\section{Search Log}
+
+Every Google Search query executed in this session is logged verbatim below by round. Because direct URL fetching is unavailable in this environment, all external web hits yielded indexed snippets only (\texttt{[SNIPPET ONLY]}).
+
+\subsection*{Round A: Direct English Keywords (5 queries)}
+\begin{enumerate}
+  \item \texttt{"Hammerfest LNG" OR "Snøhvit" precooler "plate-fin" cores OR blocks parallel} $\rightarrow$ Useful snippet: OGJ (2007) confirming precooling takes place in a plate-fin heat exchanger; SciSpace C3MR/MFC review (no Hammerfest core count).
+  \item \texttt{"Hammerfest LNG" OR "Snøhvit" "scrub column" OR "heavy hydrocarbon" pressure temperature bar} $\rightarrow$ Partially useful: Linde LNG Technology brochure (already uploaded) and Scribd generic LNG guide (not Hammerfest-specific).
+  \item \texttt{"Snøhvit" OR "Hammerfest" LNG feed gas composition methane ethane propane nitrogen} $\rightarrow$ Useful snippet: Equinor Industriminne (2022) high-level LNG composition ($\sim$90\% CH$_4$ + N$_2$/C$_2$/C$_3$); Linde LNG Technology brochure.
+  \item \texttt{"Hammerfest" OR "Snøhvit" "mixed fluid cascade" liquefaction subcooling refrigerant pressure bar} $\rightarrow$ Useful snippet: Linde ResearchGate presentation \emph{Mixed Fluid Cascade, Experience and Outlook} (Hammerfest liquefaction pressure $\sim$60 bar, scrub column concept, 4.3 mtpa, 550 t/h LNG).
+  \item \texttt{"Snøhvit" OR "Hammerfest" precooler "minimum temperature approach" OR "UA" OR "heat transfer area"} $\rightarrow$ Useful contextual snippet: ResearchGate Statoil condenser experience paper (seawater 6$^\circ$C at 80 m, Helixchanger condenser); DTU Applied Energy LNG EOS paper (no NG1A/NG1B UA or $\Delta T_{\min}$).
+\end{enumerate}
+\textbf{Round A summary:} Found PFHE confirmation (OGJ 2007), Hammerfest liquefaction pressure $\sim$60 bar and scrub column concept (Linde), and high-level LNG composition (Equinor). Still missing: stream (3)/(4)/(5) identification, LR/SR HP pressures, detailed feed composition, scrub column $\Delta P$/$\Delta T$, core count, and UA/$\Delta T_{\min}$. \emph{Strategy shift for Round B:} Switch to Norwegian terminology, Norwegian regulatory/safety archives (Havtil/Ptil, Statoil Konsekvensutredning), and Jensen (2003) Norwegian thesis terms.
+
+\subsection*{Round B: Norwegian Sources (10 queries)}
+\begin{enumerate}
+  \item \texttt{site:skoge.folk.ntnu.no/diplom/diplom03/jensen "NG1A" OR "NG1B" OR "Forkjøler" OR "Mellomkjøler"} $\rightarrow$ Nothing (0 indexed results under deep path).
+  \item \texttt{site:skoge.folk.ntnu.no/diplom/diplom03/jensen "Tabell E.5" OR "Tabell E.1" OR "Tabell A.1" OR "separasjonskolonne"} $\rightarrow$ Nothing (0 indexed results under deep path).
+  \item \texttt{"Snøhvit" "konsekvensutredning" gassammensetning OR metan OR etan OR propan OR nitrogen} $\rightarrow$ Highly useful snippet: Rian \& Ertesv\aa{}g (2012, \emph{Energy \& Fuels}) full Sn\o{}hvit raw feed NG and LNG composition table; Equinor Industriminne (2022).
+  \item \texttt{"Snøhvit" OR "Hammerfest LNG" "separasjonskolonne" OR "tunge komponenter" OR "forkjøling" trykk temperatur} $\rightarrow$ Highly useful snippet: Havtil (2023/2024) Hammerfest LNG gas-leak investigation report giving operational SR HP pressure (ca. 43 barg at $-151^\circ$C), SR LP receiver 25-VD-114 (ca. 3.1 barg at $-157^\circ$C), SR composition (53\% CH$_4$, 35\% C$_2$H$_6$, 11\% N$_2$), and tags 25-HX-101/102; also located Statoil Konsekvensutredning PDF URL (snippet gave preface only).
+  \item \texttt{"Hammerfest LNG" OR "Snøhvit" "platevarmeveksler" OR "plate-fin" OR "forkjøler" parallell OR blokker} $\rightarrow$ Nothing useful for precooler (returned Equinor 2025/2026 Sn\o{}hvit Future news and GEM wiki).
+  \item \texttt{"Overordnet reguleringsstruktur for LNG anlegg" "NG1A" OR "NG1B" OR "Forkjøler" OR "Mellomkjøler"} $\rightarrow$ Nothing (0 results).
+  \item \texttt{"Overordnet reguleringsstruktur for LNG anlegg" "Etterkjøler" OR "høytrykksnivå" OR "separasjonskolonne" OR "Tabell E"} $\rightarrow$ Nothing (0 results).
+  \item \texttt{"097SnohvitKonsekvensutredning" OR "Snøhvit LNG" "Tørket gass" OR "forkjøling" OR "tunge hydrokarboner" OR "scrub"} $\rightarrow$ Partially useful: Statoil Konsekvensutredning 2001/2002 PDFs indexed only at preface/summary level (could not open full PDFs); Bellona 2001 comment.
+  \item \texttt{site:havtil.no "Hammerfest LNG" "forkjøling" OR "kjølemedium" OR "25-HX" OR "varmeveksler"} $\rightarrow$ Useful snippet: confirmed Norwegian and English versions of Havtil 2023/2024 report with 25-HX-101, 25-HX-102, 25-VD-114, 25-CT-101, and 43 barg SR operational pressure.
+  \item \texttt{"Hammerfest LNG" "25-HX" OR "plate-fin" OR "forkjøler" OR "mellomkjøler" OR "underkjøler" bar} $\rightarrow$ Useful snippet: Havtil report and Scribd NTNU course document \emph{TEP10 Natural Gas Liquefaction 2008} referencing tag \texttt{25-HX-103} (paywalled/snippet only).
+\end{enumerate}
+\textbf{Round B summary:} Found measured Hammerfest SR HP/LP pressures and composition (Havtil 2023/2024) and detailed Sn\o{}hvit raw feed NG and LNG compositions (Rian \& Ertesv\aa{}g 2012). Still missing: Jensen (2003) PDF text/tables (not indexed in Google Search), LR HP pressure, scrub column $\Delta P$/expander, PFHE core count, and UA/$\Delta T_{\min}$. \emph{Strategy shift for Round C:} Search academic databases, NTNU Open, Skogestad group papers, Jensen (2008) PhD thesis, Rian/Ertesv\aa{}g, Heiersted, F\"org/Bach/Stockmann, Brodal (2019), and Venkatarathnam.
+
+\subsection*{Round C: Academic Sources (22 queries)}
+\begin{enumerate}
+  \item \texttt{"Jensen" "2008" "Optimal operation of refrigeration cycles" "MFC" OR "NG1A" OR "precooling" OR "Snøhvit"} $\rightarrow$ Partially useful: confirmed citation of Jensen (2008) PhD thesis; returned TEALARC SOC paper (not MFC).
+  \item \texttt{"Rian" "Ertesvåg" "Snøhvit" "precooling" OR "scrub column" OR "pressure" OR "composition"} $\rightarrow$ Useful citation metadata: Rian \& Ertesv\aa{}g (2012, \emph{Energy \& Fuels}) DOI confirmed; MDPI H$_2$ liquefaction paper citing it (no Sn\o{}hvit precooler numbers).
+  \item \texttt{"Heiersted" "Snøhvit" OR "Hammerfest" "plate-fin" OR "scrub column" OR "precooling" OR "composition"} $\rightarrow$ Useful snippet: Linde ResearchGate paper \emph{Modular Design of a Base Load LNG Plant} (scrub column operates at 50--60 bar close to critical pressure; arctic MFC with mixed-refrigerant precooling requires countercurrent HX); SATE Italy 2007/2008 papers citing Heiersted (2002, Gastech).
+  \item \texttt{"Snøhvit" OR "Hammerfest" "precooling" "plate-fin" "cores" OR "blocks" OR "cold box" site:ntnuopen.ntnu.no OR site:sciencedirect.com OR site:springer.com} $\rightarrow$ Nothing (0 results).
+  \item \texttt{"Forg" OR "Förg" "Bach" "Stockmann" "Heiersted" "mixed fluid cascade" "plate-fin" OR "scrub column" OR "pressure"} $\rightarrow$ Citations only: F\"org et al. (1999) and Berger et al. (2003) cited in Jensen \& Skogestad (2009), SATE (2007), and Venkatarathnam book (primary PDFs not accessible).
+  \item \texttt{"NG1A" "NG1B" "Jensen" OR "Skogestad" OR "MFC"} $\rightarrow$ Confirmed Jensen \& Skogestad (2006) ESCAPE-16 PDF URL (already uploaded in full); irrelevant biology hit.
+  \item \texttt{"Forkjøler" "Mellomkjøler" "Etterkjøler" "LNG" OR "Snøhvit"} $\rightarrow$ Nothing (0 results).
+  \item \texttt{"1 606 918" OR "434 260" OR "463 642" OR "551 308" "NG1A" OR "Jensen"} $\rightarrow$ Nothing useful (irrelevant phone/company numbers).
+  \item \texttt{"Optimal operation of refrigeration cycles" "MFC" "precooling" OR "liquefaction" OR "subcooling" "bar"} $\rightarrow$ Partially useful: Helgestad (2009, NTNU project on C3MR) and Scribd \emph{sheldt} thesis citing MFC pressure ratios (incomplete/paywalled snippet).
+  \item \texttt{"Exergy Evaluation of the Arctic Snøhvit" "precooling" OR "scrub" OR "bar" OR "plate-fin"} $\rightarrow$ Partially useful: ACS abstract/snippet mentioning CO$_2$ pumping to 200 bar; ResearchGate page without precooler pressures.
+  \item \texttt{site:skoge.folk.ntnu.no "MFC" "precooling" OR "liquefaction" OR "subcooling" "bar"} $\rightarrow$ Confirmed Jensen \& Skogestad (2006) pressure-drop sentence; DYCOPS 2016 booklet (irrelevant MFC = microbial fuel cell).
+  \item \texttt{site:ntnuopen.ntnu.no "Snøhvit" OR "Hammerfest" "precooling" OR "plate-fin" OR "scrub column"} $\rightarrow$ Nothing (0 results).
+  \item \texttt{"Snøhvit" "plate-fin" "cores" OR "blocks" OR "parallel" OR "cold box" OR "coldbox"} $\rightarrow$ Returned Linde LNG Technology brochure (uploaded) and Scribd FPSO LNG presentation (generic, no Sn\o{}hvit core count).
+  \item \texttt{"Mixed Fluid Cascade" "scrub column" "expander" OR "recompressor" OR "pressure" OR "temperature" "Snøhvit" OR "Hammerfest"} $\rightarrow$ Confirmed Linde \emph{Mixed Fluid Cascade, Experience and Outlook} (slide 20: scrub column concept, $\sim$60 bar liquefaction) and \emph{Modular Design} paper.
+  \item \texttt{"Heiersted" "2004" OR "2002" "Snøhvit" OR "Hammerfest" "LNG" "composition" OR "methane" OR "precooling"} $\rightarrow$ Citations only: confirmed Heiersted (2002, Gastech) cited in SATE (2008) and Scheldt; LNG fiscal metering paper (generic).
+  \item \texttt{"Rian" "Ertesvåg" "2006" "Snøhvit" "ECOS" OR "exergy" "methane" OR "precooling" OR "pressure"} $\rightarrow$ Citation only: confirmed Rian, Lie \& Ertesv\aa{}g (2006, ECOS 2006) cited in Rian \& Ertesv\aa{}g (2012), not openable.
+  \item \texttt{"Jensen" "Skogestad" "2009" OR "2007" "MFC" OR "mixed fluid cascade" "UA" OR "area" OR "pinch" OR "minimum temperature"} $\rightarrow$ Citations/abstracts only: ResearchGate entries for Jensen \& Skogestad $\Delta T_{\min}$ paper and MFC optimisation paper (no NG1A/NG1B UA numbers in snippets).
+  \item \texttt{"Brodal" "2019" "MFC" OR "mixed fluid cascade" "minimum temperature" OR "approach" OR "pressure" OR "precooling"} $\rightarrow$ Abstract/citation only: Brodal, Jackson \& Eiksund (2019, \emph{Energy} 189:116207), paywalled / Table 4 not in snippet.
+  \item \texttt{"Venkatarathnam" "Mixed Fluid Cascade" OR "MFC" "Snøhvit" OR "Hammerfest" "bar" OR "plate-fin" OR "scrub"} $\rightarrow$ Citations only (ResearchGate and Scribd references; book text not accessible).
+  \item \texttt{"Snøhvit" "scrub column" "expander" OR "recompressor" OR "reflux" OR "overhead" OR "heavy"} $\rightarrow$ Useful snippets: Linde \emph{Modular Design} (Hammerfest compressor motor split 40/20/40\%, scrub column recovers refrigerant make-up, operates 50--60 bar) and IEAGHG (2019-07) mentioning vapour routed via expander to scrub column (scope uncertain from snippet).
+  \item \texttt{"Snøhvit" "scrub column" "bar" OR "pressure" OR "temperature" OR "expander"} $\rightarrow$ Returned Linde brochure and IEAGHG (2019-07) snippet (same expander sentence, no Hammerfest $\Delta P$ or $\Delta T$).
+  \item \texttt{"Jensen" "Skogestad" "Optimal operation of refrigeration cycles" "NG1A" OR "NG1B" OR "precooling" OR "UA"} $\rightarrow$ Returned Jensen \& Skogestad (2009, single-cycle PRICO Part II, not MFC) and Scribd citation list.
+\end{enumerate}
+\textbf{Round C summary:} Found Linde \emph{Modular Design} scrub column pressure (50--60 bar) and motor split (40/20/40\%), confirmed citations for Rian et al. (2006), Heiersted (2002), F\"org et al. (1999), Jensen (2008), and Brodal et al. (2019), and flagged IEAGHG (2019-07) scrub-column expander mention (scope unverified in snippet). Still missing: Hammerfest LR HP pressure, Hammerfest scrub column $\Delta P$/$\Delta T$, PFHE core count, and NG1A/NG1B UA or $\Delta T_{\min}$. \emph{Strategy shift for Round D:} Target Linde Engineering trade publications (Bauer, Stockmann, Bach), Oil \& Gas Journal (2007), LNG Industry (SATE 2007/2008), ALPEMA / PFHE patents, and Hammerfest System 25 equipment tags.
+
+\subsection*{Round D: Industry and Standards (13 queries)}
+\begin{enumerate}
+  \item \texttt{"Bauer" "Hammerfest" OR "Snøhvit" "Mixed Fluid Cascade" OR "MFC" "plate-fin" OR "scrub column" OR "pressure"} $\rightarrow$ Confirmed both Linde/Bauer ResearchGate publications (277191917 and 279407046).
+  \item \texttt{"Oil \& Gas Journal" "Snøhvit" "plate-fin" OR "precooling" OR "scrub" OR "liquefaction" OR "subcooling"} $\rightarrow$ Useful snippet: Mosbergvik (2007, OGJ) giving 70 bar inlet facilities, precooling to $-50^\circ$C, liquefaction to $-80^\circ$C at 60 bar, subcooling to $-155^\circ$C at 60 bar, SWHE heights (22 m liquefier, 27 m subcooler), and expansion turbine after subcooling; also SATE (2008, \emph{LNG Industry}) Sn\o{}hvit subcooling compressor simulation (normalized maps only, no bar values).
+  \item \texttt{"LNG Industry" OR "Hydrocarbon Processing" "Snøhvit" OR "Hammerfest" "plate-fin" OR "precooling" OR "pressure" OR "cores"} $\rightarrow$ Partially useful: Pettersen (2011, NTNU TPG 4140 Sn\o{}hvit overview slides on Scribd -- high-level block flow diagram only, no precooler specs) and Equinor 2025 news.
+  \item \texttt{"ALPEMA" "minimum temperature approach" OR "pinch" OR "plate-fin" "LNG" "precooling"} $\rightarrow$ Partially useful: Patent WO2025022466A1 stating 3$^\circ$C minimum approach temperature in a generic LNG PFHE; generic R-22/LNG paper (not MFC). ALPEMA standard itself not indexed with verbatim quote.
+  \item \texttt{"Aker" OR "Linde" "Snøhvit" OR "Hammerfest" "plate-fin" "cold box" OR "cores" OR "blocks" OR "precooling"} $\rightarrow$ Returned Linde LNG Technology brochure (already read in full).
+  \item \texttt{"Snøhvit" OR "Hammerfest" "plate-fin" "blocks" OR "cores" OR "units" OR "parallel" "Linde" OR "Statoil"} $\rightarrow$ Returned Linde brochure and OGJ (2007) article (no PFHE core/block count).
+  \item \texttt{"The vapour is routed via an expander to a scrub column"} $\rightarrow$ Expanded IEAGHG (2019-07) snippet by a few words (``separating a major part of the heavier hydrocarbons from the gas using predominantly the de-ethaniser''), still not confirming Sn\o{}hvit scope.
+  \item \texttt{"Snøhvit" OR "Hammerfest" "liquefaction" "subcooling" "bar" "compressor" "Linde" OR "Statoil"} $\rightarrow$ Returned DTU Applied Energy EOS paper and IEAGHG (2019-07) Sn\o{}hvit CO$_2$ capture summary (0.7 mtpa CO$_2$, 4.3 mtpa LNG, 5--8\% feed CO$_2$).
+  \item \texttt{"Mixed Fluid Cascade" "Stockmann" OR "Bach" "precooling" "bar" OR "plate-fin" OR "scrub"} $\rightarrow$ Partially useful: ResearchGate figure caption referencing Stockmann et al. MFC patent and exergy review papers (no Hammerfest numbers in snippets).
+  \item \texttt{"Snøhvit" OR "Hammerfest" "heavy hydrocarbon" OR "scrub column" "recompressor" OR "expander" OR "pressure"} $\rightarrow$ Nothing new (returned Linde brochure and Equinor Sn\o{}hvit Future page).
+  \item \texttt{"Stockmann" "Linde" "Mixed Fluid Cascade" OR "precooling" "scrub column" OR "plate-fin" patent} $\rightarrow$ Partially useful: generic MRC review (JJECI 2020) and five-process exergy review (no Hammerfest-specific precooler numbers).
+  \item \texttt{"25-HX-103" OR "25-HX-101" OR "25-HX-102" "Hammerfest" OR "Snøhvit"} $\rightarrow$ Confirmed Havtil (2023/2024) Norwegian and English reports for 25-HX-101 and 25-HX-102; no further details on 25-HX-103.
+  \item \texttt{"Statoil to begin Snøhvit LNG operations by yearend 2007" "Table 2" OR "plate-fin" OR "scrub" OR "heavy"} $\rightarrow$ Confirmed OGJ (2007) process stage temperatures/pressures; Table 2 itself not visible in snippet.
+\end{enumerate}
+\textbf{Round D summary:} Cross-checked Hammerfest precooling/liquefaction/subcooling temperatures and 60 bar liquefaction pressure (OGJ 2007), confirmed PFHE precooler type, and obtained generic 3$^\circ$C PFHE pinch benchmark (WO2025022466A1). Hammerfest LR HP pressure, PFHE core count, scrub column $\Delta P$/$\Delta T$, and NG1A/NG1B UA/$\Delta T_{\min}$ remain NOT FOUND via open web snippets.
+
+\section{Every Source Opened}
+
+\subsection*{A. Sources Opened in Full (Uploaded Local Files)}
+\begin{enumerate}
+  \item Team TA2627.01.038 (2026), \texttt{HANDOFF.md}, repository \texttt{sundaysiagian/830102726} (last update 7 Dec 2026). URL: \url{https://github.com/sundaysiagian/830102726} (read via uploaded file).
+  \item Team TA2627.01.038 (2026), \texttt{context/papers/README.md}, repository \texttt{sundaysiagian/830102726} (read via uploaded file).
+  \item Team TA2627.01.038 (2026), \texttt{context/papers/jensen-2003-thesis.md}, secondary summary note on Jensen (2003), repository \texttt{sundaysiagian/830102726} (read via uploaded file).
+  \item Team TA2627.01.038 (2026), \texttt{equipment/01-seawater-cooler/seawatercooler-1 to 12.tex}, repository \texttt{sundaysiagian/830102726} (read via uploaded file).
+  \item Jensen, J.B. \& Skogestad, S. (2006), ``Optimal operation of a mixed fluid cascade LNG plant'', \emph{16th European Symposium on Computer Aided Process Engineering (ESCAPE-16) and 9th International Symposium on Process Systems Engineering (PSE 2006)}, Elsevier, pp. 1569--1574 (read in full via uploaded \texttt{jensen-skogestad-2006-mfc-escape16.ocr.txt}). URL: \url{https://skoge.folk.ntnu.no/prost/proceedings/escape16-pse2006/Part%20B/Volume%2021B/N52257-Topic3/Topic%203-%20Poster/1455.pdf}
+  \item Linde GmbH (2018--2021), \emph{LNG Technology: Optimised solutions for small- to world-scale plants}, 24 pp. (read in full via uploaded \texttt{linde-lng-technology-brochure.pdf}; gave Hammerfest 4.3 mtpa, 243 kWh/tLNG, general PFHE parallel-block note, and MFC1--MFC4 diagrams, but no Hammerfest precooler pressures or core counts). URL: \url{https://assets.linde.com/-/media/global/engineering/engineering/home/about/locations/linde-engineering-hangzhou/lng-technology.pdf}
+\end{enumerate}
+
+\subsection*{B. External Web Sources Viewed via Search Snippets Only (\texttt{[SNIPPET ONLY]})}
+\begin{enumerate}
+  \item Havindustritilsynet / Havtil (2023/2024), \emph{Granskingsrapport -- Equinor -- Hammerfest LNG -- gasslekkasje 31.05.2023} (Norwegian \& English PDFs and web summary). URLs: \url{https://www.havtil.no/contentassets/dea5a0c400cd4167970b1a4371142307/2023_809-rapport-gransking-equinor-hammerfest-lng-gasslekkasje_skjult-innhold.pdf} ; \url{https://www.havtil.no/contentassets/dea5a0c400cd4167970b1a4371142307/2023_809-rapport-eng-gransking-equinor-hammerfest-lng-gasslekkasje_skjult-innhold.pdf} ; \url{https://www.havtil.no/tilsyn/granskingsrapporter/2024/equinor--hammerfest-lng--gransking-av-gasslekkasje/}
+  \item Rian, A.B. \& Ertesv\aa{}g, I.S. (2012), ``Exergy Evaluation of the Arctic Sn\o{}hvit Liquefied Natural Gas Processing Plant in Northern Norway--Significance of Ambient Temperature'', \emph{Energy \& Fuels}, 26(2), 1259--1267. DOI/URL: \url{https://pubs.acs.org/doi/abs/10.1021/ef201734r} ; \url{https://www.researchgate.net/publication/263955610_Exergy_Evaluation_of_the_Arctic_Snohvit_Liquefied_Natural_Gas_Processing_Plant_in_Northern_Norway-Significance_of_Ambient_Temperature}
+  \item Mosbergvik, O.A. (2007), ``SPECIAL REPORT: Statoil to begin Sn\o{}hvit LNG operations by yearend 2007'', \emph{Oil \& Gas Journal}, April 8, 2007. URL: \url{https://www.ogj.com/general-interest/hse/article/17228683/special-report-statoil-to-begin-snhvit-lng-operations-by-yearend-2007}
+  \item Linde AG Engineering Division / Bauer, H. (ca. 2012), \emph{Mixed Fluid Cascade, Experience and Outlook}, ResearchGate. URL: \url{https://www.researchgate.net/publication/277191917_Mixed_Fluid_Cascade_Experience_and_Outlook}
+  \item Linde AG Engineering Division / Bauer, H. (2015), \emph{Modular Design of a Base Load LNG Plant}, ResearchGate. URL: \url{https://www.researchgate.net/publication/279407046_Modular_Design_of_a_Base_Load_LNG_Plant}
+  \item IEAGHG (2019), \emph{Techno-Economic Evaluation of CO$_2$ Capture in LNG Plants}, Technical Report 2019-07. URL: \url{https://ieaghg.org/publications/2019-07%20Techno-Economic%20Evaluation%20of%20CO2%20Capture%20in%20LNG%20Plants.pdf}
+  \item Statoil / Fredheim et al., \emph{Experience with water cooled mixed refrigerant condensation}, ResearchGate. URL: \url{https://www.researchgate.net/publication/287071182_Experience_with_water_cooled_mixed_refrigerant_condensation}
+  \item Equinor Industriminne (2022), ``Sn\o{}hvit -- the `invisible' gas field''. URL: \url{https://equinor.industriminne.no/en/2116-2/}
+  \item Patent WO2025022466A1 (2025), ``Plate-fin heat exchanger with optimal performance'', Google Patents. URL: \url{https://patents.google.com/patent/WO2025022466A1/en}
+  \item S.A.T.E. Italy (2007, 2008), ``Simulating Sn\o{}hvit Compressors: Part One \& Part Two'', \emph{LNG Industry} (gave normalized compressor maps and Heiersted/F\"org citations; no precooler numbers). URLs: \url{https://sate-italy.com/new/wp-content/uploads/2023/04/Paper_30_LNGInd_2007_Aut_SATE_copyright_paid.pdf} ; \url{https://sate-italy.com/new/wp-content/uploads/2023/04/Paper_31_LNGInd_2008_Spr_SATE_copyright_paid.pdf}
+  \item Statoil (2001), \emph{Sn\o{}hvit LNG Konsekvensutredning} (La'o Hamutuk mirror) \& Statoil (2002), \emph{Konsekvensutredning Hammerfest LNG -- Energianlegg} (snippets showed preface/overview only; gave nothing on precooler numbers). URLs: \url{https://www.laohamutuk.org/Oil/LNG/Refs/097SnohvitKonsekvensutredning.pdf} ; \url{https://www.equinor.com/content/dam/statoil/documents/impact-assessment/Statoil-Konsekvensutredning%20Hammerfest%20LNG-Energianlegg%20februar%202002.pdf}
+  \item Pettersen, J. (2011), \emph{TPG 4140 Natural Gas: Hammerfest LNG (Sn\o{}hvit)}, Scribd (high-level overview only; gave nothing on precooler specs). URL: \url{https://www.scribd.com/document/665104961/Hammerfest-Lng-Plant-2011}
+  \item NTNU (2008), \emph{TEP10 Natural Gas Liquefaction -- 2008}, Scribd (showed tag \texttt{25-HX-103} only; paywalled). URL: \url{https://www.scribd.com/document/323942606/TEP10-Natural-Gas-Liquefaction-2008}
+  \item Brodal, E., Jackson, S. \& Eiksund, O. (2019), ``Performance and design study of optimized LNG Mixed Fluid Cascade processes'', \emph{Energy}, 189, 116207 (abstract only; gave no Table 4 numbers). URL: \url{https://www.researchgate.net/publication/336080499_Performance_and_design_study_of_optimized_LNG_Mixed_Fluid_Cascade_processes}
+  \item Jensen, J.B. \& Skogestad, S. (2009), ``Single-cycle mixed-fluid LNG process Part II: Optimal operation'' \& ``Steady-state operational degrees of freedom'' (PRICO / DOF papers; gave no Hammerfest precooler numbers). URLs: \url{https://skoge.folk.ntnu.no/publications/2009/jensen_lng-prico2_qatar/old/paper_II.pdf} ; \url{https://skoge.folk.ntnu.no/publications/2009/jensen_dof_iec/old/dof.pdf}
+  \item Additional snippet-only hits yielding no Hammerfest precooler data: DTU Applied Energy LNG EOS postprint (\url{https://orbit.dtu.dk/files/127842617/Post_print_applied_energy_LNG.pdf}), Helgestad (2009, NTNU, \url{https://skoge.folk.ntnu.no/diplom/prosjekt09/helgestad/Helgestad_project.pdf}), SciSpace C3MR review (\url{https://scispace.com/pdf/evaluation-and-optimization-of-natural-gas-liquefaction-3boefkzxbo.pdf}), ResearchGate TEALARC paper (\url{https://www.researchgate.net/publication/231375679_Selection_of_optimal_controlled_variables_for_the_TEALARC_LNG_process}), ResearchGate five-LNG-process exergy reviews (\url{https://www.researchgate.net/publication/261476851_Energy_and_exergy_analyses_of_five_conventional_liquefied_natural_gas_processes} ; \url{https://www.researchgate.net/publication/277456587_Advanced_exergetic_analysis_of_five_natural_gas_liquefaction_processes}), JJECI Vol. 1 Issue 1 (\url{http://jjeci.net/wp-content/uploads/2020/06/Vol1Issue1Saed.pdf}), IDOSI IJEE 5(1) (\url{https://idosi.org/ijee/5(1)14/10.pdf}), Equinor Sn\o{}hvit / Sn\o{}hvit Future pages (\url{https://www.equinor.com/energy/snohvit} ; \url{https://www.equinor.com/energy/snohvit-future} ; \url{https://www.equinor.com/news/20251118-investigation-exposure-incidents-hammerfest-lng-completed}), Global Energy Monitor (\url{https://www.gem.wiki/Hammerfest_LNG_Snohvit_Terminal}), Offshore Technology (\url{https://www.offshore-technology.com/projects/snohvit-future-project-norway/}), Bellona 2001 (\url{https://bellona.no/nyheter/olje-og-gass/2001-07-konsekvensutredning-for-snohvit-lng-kommentarer-fra-bellona}), Scribd \emph{sheldt} (\url{https://www.scribd.com/document/86330996/sheldt}).
+\end{enumerate}
+
+\subsection*{C. Sources Seen Cited Elsewhere Only (Not Opened)}
+Jensen (2003) \texttt{Rapporten.pdf} (cited in \texttt{jensen-2003-thesis.md}, not seen); Jensen (2008) PhD thesis (cited in Jensen \& Skogestad 2009 and Scheldt, not seen); Rian, Lie \& Ertesv\aa{}g (2006, ECOS 2006, cited in Rian \& Ertesv\aa{}g 2012 and \texttt{HANDOFF.md}, not seen); Heiersted (2002, Gastech, cited in SATE 2007/2008, not seen); F\"org, Bach, Stockmann, Heiersted, Paurola \& Fredheim (1999, Linde Reports 61, cited in Jensen \& Skogestad 2006 and SATE 2007, not seen); Bach (2002, Linde Reports 63, cited in Jensen \& Skogestad 2006, not seen); ALPEMA standard (cited in \texttt{seawatercooler-1 to 12.tex}, not seen).
+
+\section{Additional Observations (Separate from Verified Results)}
+
+\begin{enumerate}
+  \item \textbf{Unclosed PR mass balance in \texttt{jensen-2003-thesis.md} Table E.5:} According to the repo summary of Table E.5, PR enters NG1A(3) at 1\,606\,918 kg/h, while NG1A(1) evaporates 969\,466 kg/h and NG1B(3) takes 551\,308 kg/h. Their sum is 1\,520\,774 kg/h, leaving 86\,144 kg/h unaccounted for between NG1A and NG1B; similarly, NG1B(3) is 551\,308 kg/h while NG1B(1) is 505\,572 kg/h (a 45\,736 kg/h difference). Before finalizing a multistream mass balance for NG1A/NG1B, inspect the full \texttt{Rapporten.pdf} Table E.5 to check whether these side-draws feed a scrub-column overhead condenser, interstage cooler, or flash separator.
+  \item \textbf{Non-binding cross-check on streams (4) vs (5) (LR vs SR):} In Jensen \& Skogestad (2006, Table 1, p. 1573), the model molar flow is 390 mol/s for LIQ (mean molar mass $\approx 31.3$ g/mol $\Rightarrow \approx 12.2$ kg/s) and 627 mol/s for SUB (mean molar mass $\approx 22.5$ g/mol $\Rightarrow \approx 14.1$ kg/s), so the subcooling cycle has a slightly larger mass flow than the liquefaction cycle (ratio $\approx 1.15$). This is qualitatively consistent with Table E.5 having 463\,642 kg/h for stream (5) (``Etterkj\o{}ler'') vs 434\,260 kg/h for stream (4) (``Mellomkj\o{}ler'', ratio $\approx 1.07$), though this is a model sanity check only and does not replace checking \texttt{Rapporten.pdf} Table A.1 and Table E.5 for NG2/NG3.
+  \item \textbf{Physical interpretation of the $-21^\circ$C $\to$ $-27^\circ$C NG drop between NG1A and NG1B:} A 6 K drop across a scrub column does not require a turboexpander; a conventional refluxed scrub column fed at $-21^\circ$C naturally discharges colder overhead lean vapour (e.g., $-27^\circ$C) when cooled by an overhead condenser/reflux drum, or via a small Joule--Thomson valve pressure letdown. Confirming which configuration Hammerfest uses requires checking \texttt{Rapporten.pdf} \S2.2.4 / \S3.2 or F\"org et al. (1999) / Bach (2002).
+  \item \textbf{Hammerfest System 25 equipment tags identified:} Havtil (2023/2024) identifies the liquefaction SWHE as \texttt{25-HX-101}, the subcooling SWHE as \texttt{25-HX-102}, the subcooling refrigerant receiver as \texttt{25-VD-114}, and the subcooling liquid expander as \texttt{25-CT-101} (parallel to JT valve \texttt{25-PV-1282B}). An NTNU TEP10 (2008) snippet also references \texttt{25-HX-103}. Checking whether \texttt{25-HX-103} (or \texttt{25-HX-100} / \texttt{25-HX-104}) corresponds to the precooler PFHE in System 25 documentation may help locate exact plant P\&IDs.
+  \item \textbf{OCR unit typo in \texttt{jensen-skogestad-2006-mfc-escape16.ocr.txt}:} Table 1 in the repo's OCR text file prints pressure units as \texttt{[Pa]} for $P_l$, $P_m$, and $P_h$, which is an OCR misread of \texttt{[bar]} (confirmed by \S3.2 ``$2\text{ bar} \le P \le 60\text{ bar}$'').
+  \item \textbf{Immediate action to close remaining NOT FOUND items:} Upload \texttt{Rapporten.pdf} (Jensen 2003), \texttt{papers/ieaghg-2019-07-co2-capture-lng.pdf} (already present inside the team's repository zip), and, if held, Rian \& Ertesv\aa{}g (2012) and Statoil (2001) \texttt{097SnohvitKonsekvensutredning.pdf} so all Table A.1/E.1/E.4/E.5 entries and the IEAGHG scrub-column passage can be verified verbatim in full.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,69 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\title{Independent Source Verification: Hammerfest LNG Precooler NG1A and NG1B}
+\author{GPT-6}
+\date{7 December 2026}
+
+\begin{document}
+\maketitle
+
+\section{Header}
+
+\noindent
+Model: GPT-6.\\
+Date: 7 December 2026.\\
+Web browsing: ON.\\
+Task: Independently verify the physical stream identities, pressures, feed composition, interstage separation, exchanger arrangement, and thermal design data of the Hammerfest LNG NG1A and NG1B precooling exchangers using primary sources.
+
+\section{Results}
+
+\subsection{Repository context and model boundary}
+
+The public repository was accessible. Its root \texttt{HANDOFF.md} was opened and read. It identifies the project as an ITB electrical-engineering capstone studying plantwide optimisation and self-optimising control of Hammerfest LNG (Snøhvit), System 25, using the Statoil--Linde mixed fluid cascade (MFC) process.
+
+The model boundary is feed gas through precooling, liquefaction and subcooling to LNG. The scrub column and nitrogen rejection unit (NRU) are explicitly outside the model boundary.
+
+The relevant equipment is the two-stage natural-gas precooler and the refrigerant precooler. The current research question combines the natural-gas and refrigerant sides into one multistream exchanger model per stage.
+
+\subsection{Important distinction in the handoff}
+
+The handoff's equipment list identifies equipment 2 as the NG precooler and equipment 3 as the refrigerant precooler. Its section 7 records an open modelling question about merging these systems. The handoff also records the following existing claims, which are not treated as independently verified findings in this report:
+
+\begin{itemize}
+\item NG temperature: \(12\ ^\circ\mathrm{C}\) to \(-21\ ^\circ\mathrm{C}\) in the first stage, then \(-27\ ^\circ\mathrm{C}\) to \(-53\ ^\circ\mathrm{C}\) in the second stage.
+\item NG pressures: \(61.5\), \(61.0\), and \(60.5\) bar, with the interstage column pressure drop unknown.
+\item The interstage separator removes a claimed 2.14\% of mass flow.
+\item The precooling refrigerant is modelled as 65/35 wt\% ethane/propane, with claimed operating pressures of 8.7 bar (MP) and 3.3 bar (LP).
+\item The handoff's NG-only exchanger model gives design UA values of 168.9 kW/K (MP) and 422.0 kW/K (LP). These are model results, not independently established plant design values.
+\end{itemize}
+
+The handoff identifies the feed composition used in its seawater-cooler model as 88.8/5.7/2.75/2.75 mol\% for methane/ethane/propane/nitrogen, attributed to Jensen and Skogestad (2006), page 1569.
+
+\begin{longtable}{p{2.2cm}p{2.2cm}p{3.2cm}p{3.0cm}p{3.0cm}p{2.1cm}p{1.3cm}p{1.2cm}p{1.5cm}}
+\toprule
+Quantity & Value found & Exact quote (original language) & English translation & Full citation with page, table or section & URL or DOI & Scope & Type & Confidence \\
+\midrule
+\endfirsthead
+\toprule
+Quantity & Value found & Exact quote (original language) & English translation & Full citation with page, table or section & URL or DOI & Scope & Type & Confidence \\
+\midrule
+\endhead
+Repository identity & Public repository accessible & ``LNG Control'' & Repository description: LNG Control & GitHub repository landing page & \url{https://github.com/sundaysiagian/830102726} & Project context & N/A & High: repository opened. \\
+Plant and process & Hammerfest LNG / Snøhvit, System 25, MFC & ``Hammerfest LNG (Snøhvit) System 25, a mixed fluid cascade (MFC)'' & Same as original & Repository \texttt{HANDOFF.md}, section 0, lines 174--179 & \url{https://github.com/sundaysiagian/830102726/blob/main/HANDOFF.md} & Hammerfest & Project description & High: directly read. \\
+Model boundary & Feed through precooling, liquefaction and subcooling to LNG; scrub column and NRU outside & ``Scrub column and NRU are outside the model.'' & Same as original & Repository \texttt{HANDOFF.md}, section 0, line 179 & \url{https://github.com/sundaysiagian/830102726/blob/main/HANDOFF.md} & Hammerfest model & Project boundary & High: directly read. \\
+Existing NG stage temperatures & \(12\rightarrow-21\ ^\circ\mathrm{C}\); \(-27\rightarrow-53\ ^\circ\mathrm{C}\) & Handoff records these values in section 7; this is a project summary, not a primary-source quotation. & First stage cools from 12 to \(-21\ ^\circ\mathrm{C}\); second stage from \(-27\) to \(-53\ ^\circ\mathrm{C}\). & Repository \texttt{HANDOFF.md}, section 7, line 274 & \url{https://github.com/sundaysiagian/830102726/blob/main/HANDOFF.md} & Hammerfest design basis as represented by project & Claimed design basis & Medium: handoff claim; underlying source must be checked. \\
+Existing NG pressures & \(61.5\rightarrow61.0\rightarrow60.5\) bar & Handoff attributes 0.5 bar per stage to Jensen and Skogestad (2006); interstage column drop stated unknown. & Pressures represented in the handoff; column pressure drop unknown. & Repository \texttt{HANDOFF.md}, section 7, line 274 & \url{https://github.com/sundaysiagian/830102726/blob/main/HANDOFF.md} & Hammerfest model basis & Model / analogy requires verification & Medium: explicit qualification in handoff. \\
+Existing precooling refrigerant composition & 65/35 wt\% C2/C3 & Handoff records ``PR: 65/35 wt\% C2/C3'' & Precooling refrigerant: 65/35 mass percent ethane/propane. & Repository \texttt{HANDOFF.md}, section 7, line 275 & \url{https://github.com/sundaysiagian/830102726/blob/main/HANDOFF.md} & Hammerfest & Claimed design basis & Medium: underlying source not yet inspected. \\
+Existing NG-only MP UA & 168.9 kW/K & Handoff records ``design UA MP 168.9 kW/K'' & Modelled medium-pressure exchanger UA. & Repository \texttt{HANDOFF.md}, section 7, line 278 & \url{https://github.com/sundaysiagian/830102726/blob/main/HANDOFF.md} & Project model & Model & High as a record of the handoff; not a verified plant value. \\
+Existing NG-only LP UA & 422.0 kW/K & Handoff records ``LP 422.0 kW/K'' & Modelled low-pressure exchanger UA. & Repository \texttt{HANDOFF.md}, section 7, line 278 & \url{https://github.com/sundaysiagian/830102726/blob/main/HANDOFF.md} & Project model & Model & High as a record of the handoff; not a verified plant value. \\
+\bottomrule
+\end{longtable}
