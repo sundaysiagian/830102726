@@ -118,3 +118,23 @@ Newest first. Each entry: date, decision, why, source (feedback file or paper).
   Same source.
 - **Grid power set to zero**, compressors powered by on-site gas turbines burning
   plant gas. Same source.
+
+## 2026-12-07
+- **Equipment 4 and 5 kept separate** (GOY's decision, in chat). The 2+3 merge rested
+  on NG1A and NG1B boiling the same PR into one compressor train at two suction
+  pressures, so W_PR(P_MP,P_LP) cannot be split. NG2 and NG3 are distinct exchangers
+  with separate refrigerants and separate compressor trains, so W_LR and W_SR are
+  additive given the interface temperature. The series coupling (SR cooled inside NG2;
+  NG entering NG3 at NG2's outlet) is handled by step 7's k_down price, the same way
+  the precooler is coupled to NG2 and was not merged with it.
+- **Jensen (2003) Table E.5 stops at NG1B.** There is no plant stream table for NG2 or
+  NG3. Equipment 4 therefore keeps from the plant basis only the three hot flows, the
+  -53 C inlet and the Table E.1 compositions; its outlet temperature, LR low pressure
+  and superheat have no plant source.
+- **LCHX outlet temperature is computed, not assumed**, by closing the LR cycle
+  (evaporating flow = circulating flow of Table E.5): -74.04 C, against J&S 2006's
+  196.1 K and our MFC model's 197.27 K. The liquefaction compressor then comes out at
+  1.995 MW per kmol/s of feed against J&S Table 1's 2.128 MW (-6.2 %), with no fitting.
+- **Equipment 4 has one MV**, the LR low pressure (the LIQ cycle has a single boiling
+  level). Raising it always saves compressor work, so there is no interior optimum: the
+  UA of the exchanger is the active constraint. See HANDOFF section 11.
