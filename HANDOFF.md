@@ -1,0 +1,187 @@
+# HANDOFF — TA2627.01.038 LNG Control (W15)
+
+Read this first in every session (Claude, GPT, Gemini Neon). Update it after every milestone.
+Last update: Mon 7 Dec 2026.
+
+---
+
+## 0. Project in five lines
+- ITB EE capstone (EL4090/EL4091). Plantwide optimisation and self-optimising control (SOC) of Hammerfest LNG (Snøhvit) System 25, a mixed fluid cascade (MFC): precooling (PR), liquefaction (LR), subcooling (SR).
+- GOY (Bennaya Siagian): controls / optimisation / SOC. Teammate Yoga: process side.
+- Supervisor: Pak Risvan Dirza. Wants goal → problem → method → result, graphs over tables, physics understood properly, every number sourced.
+- Method per equipment = Risvan's 12 steps (Section 2). One PDF per equipment.
+- Model boundary: feed → precooling (NG precooler + refrigerant precooler) → liquefaction SWHE → subcooling SWHE → LNG. Scrub column and NRU are outside the model.
+
+## 1. Rules (keep)
+1. **Where things live.** This HANDOFF.md is in the repo root (private GitHub repo `sundaysiagian/ta2627.01.038`) so other assistants can read it; a copy is in W15. The equipment PDFs, LaTeX and scripts stay local in `D:\ITB\Semester 7\Akademik\EL4090 - Proposal Proyek Akhir\W15`. Never make the repo or site public (P&ID redrawn from a restricted Statoil drawing).
+2. **No mention of AI/LLM use** in any document for Pak Risvan. AI use goes in a separate report.
+3. **Every number has a verbatim source** (author, year, page, exact sentence). Verbatim quotes go in a box in the PDF. Anything without a source is flagged **[ASUMSI]**.
+4. Chat explanations: English, brief. Documents and presentation scripts: Bahasa Indonesia, straightforward, semi-casual, Kompas-like. "Necessary. Sufficient. Not over." If a sentence is confusing on first read, rewrite it. No analogies.
+5. Each of steps 9–12 starts on a new page.
+6. Two PDF versions per equipment: clean, and a guide copy (red boxes and numbers marking presentation order).
+7. Keep every presentation script the user asks for; compile them coherently on request.
+8. **Every equipment PDF ends with a summary table of all plugged-in numbers and assumptions** ("Ringkasan angka dan asumsi"): No | Besaran | Nilai | Status | Sumber atau dasar. Status is one of: **Terkonfirmasi** (a quote matches the number and how we use it), **Sebagian** (a source exists but for another unit, plant or context, or the number is computed from an unconfirmed one), **Belum** (no source, our choice). End with one line naming the entries that matter most. Purpose: Pak Risvan accepts the method; he only needs to judge the numbers.
+
+## 2. Risvan's 12 steps (verbatim)
+1. Informasi input (pressure, temperature, flow, composition)
+2. Informasi output (pressure, temperature, flow composition)
+3. Model seawater cooler
+4. Identifikasi disturbance variable
+5. identifikasi manipulated variable
+6. Identifikasi controlled variable
+7. Buat fungsi objektifnya.
+8. Definisikan constraintnyanya.
+9. Buat contour map Dari solusinya.
+10. Gunakan IPOPT untuk mendapatkan solusi optimalnya.
+11. Verifikasi hasilnya dengan countur map.
+12. Lalu, tes metode SOC.
+
+## 3. Equipment list (from the site, inside the model boundary) and status
+
+One folder and one 1–12 PDF per equipment. Order follows the NG path first, then the refrigerant loops.
+
+| # | Equipment (site key) | Folder / PDF | Status |
+|---|---|---|---|
+| 1 | Feed gas seawater cooler (`swcooler`, NG part) | `SeawaterCooler-*`, `seawatercooler-1 to 12.pdf` | Done, presented 4 Dec. Assumption table added (page 9, 26 entries). Rework needed (Section 6). |
+| 2 | NG precooler, two stages MP 6.45 bar / LP 2.0 bar (`pfhe`, NG core) | `NGPrecooler/` | **Next.** This is Risvan's "HX complex double stage". |
+| 3 | Refrigerant precooler (LR, SR, PR liquid; MP + LP) (`pfhe`, refrigerant core) | `RefPrecooler/` | Not started |
+| 4 | Liquefaction SWHE (`lchx`) | `LiquefactionSWHE/` | Not started |
+| 5 | Subcooling SWHE (`schx`) | `SubcoolingSWHE/` | Not started |
+| 6 | Refrigerant seawater coolers and PR condenser (`swcooler`, refrigerant part) | `RefSWCoolers/` | Not started (reuses model of #1) |
+| 7 | Refrigerant compressors PR/LR/SR (`compressor`) | `Compressors/` | Not started |
+| 8 | JT valves and level valves (`jtvalve`) | `Valves/` | Not started |
+| 9 | Liquid expanders (`expander`) | `Expanders/` | Not started |
+| 10 | Drums and flash separators (`drum`) | `Drums/` | Not started |
+| 11 | Ratio control, refrigerant make-up FF-1/2/3 (`takeoff`) | `RatioControl/` | Not started |
+
+Outside the model boundary (no 1–12 PDF): scrub column, NRU and end flash (System 27 appears only as the make-up source for FF-3), power island (gas turbine generators; enters only as compressor power demand).
+
+Note: for valves, drums and expanders, several steps are trivial (no DOF of their own). Their PDFs will be short and say so explicitly rather than invent an optimisation problem.
+
+## 4. Equipment 1 — feed gas seawater cooler: what is settled
+
+### Inputs and outputs (steps 1–2)
+| Quantity | Value | Source |
+|---|---|---|
+| Composition N2/C1/C2/C3 | 0.0275 / 0.888 / 0.057 / 0.0275 | Jensen & Skogestad 2006, p.1569 |
+| Flow | 1000 mol/s | Jensen & Skogestad 2006, p.1569 |
+| Outlet pressure | 61.5 bar | Jensen & Skogestad 2006, p.1569 |
+| Pressure drop | 0.5 bar | Jensen & Skogestad 2006, p.1570 (refrigerant SW coolers, applied by analogy) [ASUMSI by analogy] |
+| Gas outlet T | 13 °C | Statoil 2001 (Norwegian impact assessment): "Tørket gass kjøles deretter til ca. 13 °C ved bruk av sjøvann som kuldemedium" |
+| Seawater inlet T | 5 °C nominal; 4 °C extreme | OGJ 2007 (intake at 80 m depth); Rian 2006 |
+| Gas inlet T | 40 °C | **[ASUMSI] unsourced.** An unverified search result claimed 27.5 °C (Aker Solutions); not confirmed. |
+| Seawater c_p | 3995 J/kg·K | CoolProp MITSW (Sharqawy 2010) |
+
+### Model (step 3)
+- Steady-state, lumped, counter-current, constant UA, single phase (gas above cricondentherm −46 °C, CoolProp GERG-2008), no heat loss, no reaction.
+- Equations: gas energy balance, seawater energy balance, rate law Q = UA·LMTD. Unknowns: Q, T_out, T_so, ṁ. DOF = 4 − 3 = 1 → seawater flow ṁ (valve).
+- Thermo: Peng–Robinson. Δh 1247.2 J/mol vs GERG-2008 1247.7 (−0.04 %); SRK +0.30 %; ideal gas c_p·ΔT is 19 % off. Z ≈ 0.86–0.90.
+- LMTD vs 2000-segment distributed model: UA differs 0.5 %.
+- Modelling procedure: Seborg, Edgar & Mellichamp Table 2.1. Same structure as Verheyleweghen 2015 §3.1.2 (eqs 3.10–3.12, from Asmar 1991).
+- Design: ΔT_sw 8.6 K [ASUMSI] → ṁ 36.3 kg/s, UA 80.9 kW/K. Closure check: T_out 13.000 °C.
+
+### DV / MV / CV (steps 4–6, as presented 4 Dec)
+- DV: seawater inlet T, gas inlet T, gas flow. MV: seawater flow ṁ. CV: gas outlet T (and T_so tested as SOC candidate).
+
+### Objective and constraints (steps 7–8)
+- J = 0.719·ṁ + 6.99·(T_out − 13) kW. Pump: g·H/η with H 55 m (Coyle & Patel 2005, 50–60 m), η 0.75 [ASUMSI]. k_plant 6.99 kW/K from first-order Taylor expansion of plant power vs NG temperature (Brodal 2019: ~1 %/K for seawater; feed-only effect 0.066 %/K).
+- C1: seawater outlet ≤ 15 °C (SFT 2004 discharge permit, condition 3.4). C2: T_out ≥ T_si + 3 K pinch (Brodal 2019 Table 4; ALPEMA 1–3 K). C3: seawater velocity 1.5–4.9 m/s → ṁ 21.8–71.2 kg/s (IOGP S-614). C4: hydrate/dew margin.
+
+### Results (steps 9–12)
+- Nominal optimum: ṁ* 30.78 kg/s, J* 24.71 kW, T_out 13.37 °C, T_so 15.00 °C. **C1 active.**
+- IPOPT (CasADi, PR in equation form, Z bounded 0.6–1.2) agrees with 600-point grid within 0.073 kg/s. Multistart (5 starts) gives the same optimum. Shadow price of C1: −0.54 kW/K.
+- SOC (36 disturbance cases): only T_so is a feasible CV. Setpoint 15.0 → mean loss 0.68, worst 2.12 kW, 36 violations; 14.5 (back-off) → 0.79 / 4.75 kW, 0 violations; 14.0 → 1.74 / 8.02 kW, 1 violation.
+- Bottleneck: with a 40 °C inlet, C1 is active almost everywhere, so SOC reduces to active-constraint control. At a 30 °C inlet, 7 of 12 cases are unconstrained and the full SOC method (Verheyleweghen: exact local method, c = Hy) is needed.
+
+## 5. Pak Risvan's feedback, meeting Fri 4 Dec 2026 (as noted by GOY)
+1. The MV could be the **feed gas flow**, not only seawater flow.
+2. **Seawater is a disturbance.** "Bagaimana mengontrol suhu air laut? Ga bisa... Consider jadi disturbance."
+3. Contour map: plot against **T_so**, with the C1–C3 (C4) lines on **one cost-function graph**.
+4. The gas temperature going into liquefaction controls the flow to the seawater cooler.
+5. Adjust the scenario.
+6. Constrained optimisation is the norm.
+7. PID built from active-constraint control is optimal.
+8. Dynamic model comes later: simple (mass balance, lag).
+9. Tuning: SIMC, SimTuning, Ziegler–Nichols.
+10. Next equipment: the HX, complex, double stage.
+11. Combining two systems needs linearity/decoupling; otherwise build a new cost function.
+
+## 6. Rework list for equipment 1 (not started)
+- [ ] Clarify with Risvan: "can't control seawater temperature" = inlet T_si (true, DV) or outlet T_so (our CV, controllable through ṁ)?
+- [ ] Re-scenario: feed gas flow (or a gas bypass around the cooler) as MV option; seawater (T_si, possibly ṁ) as DV.
+- [ ] Redraw contour: J vs T_so with C1–C4 lines on one plot.
+- [ ] Dynamic model: first-order lag + mass/energy balance; tune PID with SIMC, compare Ziegler–Nichols.
+- [ ] Find a source for the 40 °C gas inlet, or replace it.
+
+## 7. Next: equipment 2 — NG precooler (two stages)
+Plan for the 12 steps:
+- Inputs: NG from equipment 1 (13 °C, 61.5 bar, 1000 mol/s). PR boiling at MP 6.45 bar and LP 2.0 bar (Jensen & Skogestad 2006).
+- Outputs: NG at about −50 °C to the liquefaction SWHE; PR vapour (MP, LP) to compressor suction.
+- Model: two cores in series on the NG side. Each core: NG energy balance, PR evaporation balance, Q = UA·ΔT (boiling side near-isothermal, so LMTD with one constant cold temperature). Watch the pinch inside each core, not only at the ends.
+- Key check: around −50 °C and 60 bar the NG starts to condense (site SRK model: ~4 % liquid at −51.5 °C). Phase check needed with PR.
+- Candidate DOF: PR flow to each stage (level valves), or the intermediate NG temperature between MP and LP. Costs: PR compressor power at MP and LP suction.
+- Search prompts to send (GPT + Neon): plant temperature of NG after precooling at Hammerfest; PR pressure levels; precooler type and UA or area.
+
+## 8. File map
+- `W15/SeawaterCooler-1-2/`  steps 1–2 tex/pdf
+- `W15/SeawaterCooler-3/`    model_v2.py (PR model), eos.py, tex/pdf/png
+- `W15/SeawaterCooler-4-7/`  disturbances.py
+- `W15/SeawaterCooler-8/`    constraints_check.py
+- `W15/SeawaterCooler-9-12/` steps9_12.py (contour + IPOPT), soc_fair.py (multistart, back-off, 36 cases), contour PNG
+- `W15/seawatercooler-1 to 12.pdf` (clean), `seawatercooler-1 to 12 (panduan).pdf` (guide)
+- `W15/naskah-presentasi.pdf` presentation script (Indonesian)
+- Repo (local only for this work): `optim/cooler/` mirrors the scripts; `optim/mfc/` full MFC CasADi model (operation optimum 10.708 MW).
+
+## 9. Workflow between agents
+- **Claude**: modelling, derivations, code, LaTeX, scripts, final check. Reads and writes W15 and the repo directly.
+- **GPT** and **Gemini Neon**: source hunting with exact quotes. Send both the same prompt (below) and compare. Any number that matters needs agreement, or a clear explanation of the disagreement.
+- No number enters a document until its quote is checked in the source itself.
+- The repo is private. GPT and Gemini can only read it through the user's connected GitHub account. If an assistant cannot open it, attach this file instead.
+
+### Search prompt template (copy, fill in [TASK])
+
+```
+You are an independent research assistant for a final-year engineering project. Your job is to find and verify numbers from primary sources. You are not here to agree with us: a contradiction or a NOT FOUND is as useful to us as a confirmation.
+
+STEP 0. Read the context first.
+Open the GitHub repository sundaysiagian/ta2627.01.038 (private; use my connected GitHub account). Read HANDOFF.md in the repository root completely. Then read CLAUDE.md and context/papers/README.md. From HANDOFF.md, note: the plant (Hammerfest LNG / Snøhvit, System 25, Statoil-Linde mixed fluid cascade), the model boundary, the equipment we are working on (the "Next" section), and the numbers already sourced, so you do not repeat that work. If you cannot open the repository, stop and say so. Do not guess what it contains.
+
+STEP 1. The task.
+[TASK]
+
+STEP 2. Search in at least three separate rounds, each with a different technique. Do not reuse the same query.
+Round A, direct: English keywords (plant name + equipment + quantity + unit).
+Round B, Norwegian sources: Statoil/Equinor and Norwegian authority documents (konsekvensutredning, utslippstillatelse, SFT/Miljodirektoratet, Petroleumstilsynet, Stortinget). Search with Norwegian terms (for example sjovann, kjoling, forkjoling, trykk, temperatur, varmeveksler).
+Round C, academic: Google Scholar and publisher sites; NTNU theses and NTNU Open (Skogestad, Gundersen and Jaeschke groups); ESCAPE, Gastech and LNG conference papers. Follow citations backward (what the best paper cites) and forward (who cites it).
+Round D, industry and standards: Linde Engineering publications on the MFC process and Hammerfest, Aker Solutions, heat exchanger vendors (plate-fin, coil-wound), ALPEMA, API, IOGP, trade press (Oil & Gas Journal, LNG Journal, Hydrocarbon Processing).
+After each round, write what you found and what is still missing, then change your terms for the next round. If a round finds the answer, still run the others to cross-check it.
+
+STEP 3. Verify every number.
+Open the source itself, not a summary, a search snippet or another AI's answer. For each number give: the exact sentence as written (original language, plus an English translation if needed); author, year, title, journal or publisher; page, table or section; URL or DOI. State whether the value is for Hammerfest/Snowhite specifically, for MFC plants in general, or for LNG plants in general, and whether it is a measured, design, or simulation/model value. If sources disagree, report all of them; do not pick one silently.
+
+STEP 4. Rules.
+- Never estimate, round, interpolate or calculate a value and present it as found. If it is not found, write NOT FOUND.
+- Never cite a source you did not open. If you only saw it cited elsewhere, write "cited in [X], not seen".
+- Treat the numbers in HANDOFF.md as claims to be checked, not as facts. If a source contradicts one of them, say so clearly.
+- No preferred answer. Do not lean towards the values we already use.
+
+STEP 5. Output.
+1. A table: Quantity | Value found | Exact quote | Full citation with page | Link or DOI | Scope (Hammerfest / MFC general / LNG general) | Type (measured / design / model) | Confidence (high, medium, low) and why.
+2. Contradictions with HANDOFF.md, if any.
+3. NOT FOUND items, each with the search terms and sources you tried.
+```
+
+### [TASK] for the current equipment (NG precooler, two stages)
+
+```
+Equipment: the NG precooler (two stages, HANDOFF.md section 7). For Hammerfest LNG, find:
+1. NG temperature after the first and after the second precooling stage. (Jensen & Skogestad 2006 report 255.9 K and 221.7 K as optimisation results; we want plant or design values.)
+2. The precooling refrigerant's evaporating pressure, or evaporating temperature, at each of the two stages.
+3. The precooling refrigerant composition.
+4. Precooler type (plate-fin or spiral-wound), number of cores, and UA, heat transfer area, or minimum temperature approach (delta T min).
+5. NG pressure drop across the precooler.
+6. Whether the NG is still single phase at the precooler outlet, or whether heavy components condense there, and where they are removed.
+```
+
+## 10. Starting a new chat
+Paste: "Read HANDOFF.md (repo root, or W15) first, then continue with section 7." That is enough context; this file replaces the chat history.
