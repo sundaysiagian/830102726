@@ -18,8 +18,8 @@ Peng-Robinson from eos.py (same as the seawater cooler). Benchmark inputs:
 import os, sys
 import numpy as np
 _here = os.path.dirname(os.path.abspath(__file__))
-for _p in (os.path.join(_here, '..', '..', '01-seawater-cooler', 'code'),   # repo layout
-           os.path.join(_here, '..', '..', 'SeawaterCooler', 'code')):      # W15 layout
+for _p in (os.path.join(_here, '..', '..', '..', '01-seawater-cooler', 'code'),   # repo layout
+           os.path.join(_here, '..', '..', '..', 'SeawaterCooler', 'code')):      # W15 layout
     sys.path.insert(0, _p)
 import eos
 from eos import Cubic
