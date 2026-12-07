@@ -44,7 +44,7 @@ One folder and one 1–12 PDF per equipment. Order follows the NG path first, th
 | # | Equipment (site key) | Folder / PDF | Status |
 |---|---|---|---|
 | 1 | Feed gas seawater cooler (`swcooler`, NG part) | `equipment/01-seawater-cooler/` | Done, presented 4 Dec. Assumption table added (page 9, 26 entries). Rework needed (Section 6). |
-| 2+3 | **Precooler NG1A + NG1B, merged** (NG + PR liquid + LR + SR hot, PR evaporating at two pressures) (`pfhe`) | `equipment/02-precooler/` | **In progress.** Merged model steps 1-3 done (`code/precooler.py`, `precooler_step3_composite.png`); the NG-only check that motivated the merge is in `ng-only-check/`. Next: steps 4-8. |
+| 2+3 | **Precooler NG1A + NG1B, merged** (NG + PR liquid + LR + SR hot, PR evaporating at two pressures) (`pfhe`) | `equipment/02-precooler/` | **In progress.** Merged model steps 1-8 done (`code/precooler.py`, `code/steps4_8.py`, `precooler_step3_composite.png`); the NG-only check that motivated the merge is in `ng-only-check/`. Next: steps 9-12. |
 | 4 | Liquefaction SWHE (`lchx`) | `equipment/04-liquefaction-swhe/` | Not started |
 | 5 | Subcooling SWHE (`schx`) | `equipment/05-subcooling-swhe/` | Not started |
 | 6 | Refrigerant seawater coolers and PR condenser (`swcooler`, refrigerant part) | `equipment/06-ref-sw-coolers/` | Not started (reuses model of #1) |
@@ -126,6 +126,11 @@ Note: for valves, drums and expanders, several steps are trivial (no DOF of thei
   NG1A: hot duty 116.8 MW (NG 16.2, PR liquid 45.6, LR 45.1 incl. condensing to 11.7 % vapour, SR 9.9); PR evaporating needed 1400 t/h vs 969 t/h in the table (1.44x); UA 13.57 MW/K; pinch 3.0 K at the cold end.
   NG1B: hot duty 67.3 MW; PR needed 574 t/h vs 506 t/h (1.14x); UA 9.75 MW/K; pinch 2.0 K at the cold end.
   Both stages need 1860-1970 t/h of evaporating PR (LR pressure 12-20 bar) against 1475 t/h evaporating and 1607 t/h circulating in the table: the published table lacks about 25-35 % of the refrigeration its hot streams need. Reported in the assumption table, not hidden.
+- **Steps 4-8 (`code/steps4_8.py`, UA fixed at design, PR inlet vapour fraction and outlet superheat held as in the plant data):**
+  DV: throughput (all hot flows ±10 %), hot inlet temperatures (10-14 °C), PR liquid temperature from the seawater condenser (10-16 °C). MV: P_MP, P_LP (compressor suction); the two PR valves hold the superheats. CV candidates: T1 (NG1A outlet), T2 (NG1B outlet), P_MP, P_LP, PR flows, superheats.
+  Objective: J = W_PR + k_down (T2 + 53 °C). W_PR: isentropic 90 % (J&S), discharge 25 bar [assumption]; nominal 49.73 MW, discharge 58 °C vs 76 °C in Table E.5 (efficiency ~0.6 would match; flagged). k_down = 2.471 MW/K / COP 1.387 (LR+SR cycles of our full model, optim/mfc op.json) = 1782 kW/K [Sebagian].
+  Responses: P_MP 7.7 -> 9.7 bar moves T1 -25.9 -> -16.6 °C and lowers J 52.7 -> 48.5 MW (monotone: optimum at an upper bound). P_LP 2.0 / 2.5 / 2.9 / 3.3 / 3.7 bar gives T2 -64.8 / -60.0 / -56.4 / -53.0 / -49.9 °C and J 47.66 / 47.23 / 48.20 / 49.73 / 51.58 MW: an interior minimum near 2.5 bar (unconstrained DOF -> real SOC case). Strongest disturbance: PR liquid temperature from the condenser (16 °C: +11.5 MW), i.e. seawater, via the PR condenser.
+  Constraints: C1 T1 <= -21 °C (scrub-column feed, Statoil value used as a limit [Belum]) -> bounds P_MP; C2 P_LP >= 2 bar (J&S); C3 superheat held (MP 1.8 K, LP 11.1 K, plant; J&S uses >= 10 K); C4 positive gap everywhere (automatic with finite UA); C5 P_LP < P_MP < discharge.
 - Open: cost of the NG outlet temperature (liquefaction side), PR compressor power per stage, multistream question, column pressure drop.
 
 ## 8. File map

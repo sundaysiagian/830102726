@@ -43,7 +43,7 @@ KGH = {'A': {'NG': 627101, 'PR': 1606918, 'LR': 434260, 'SR': 463642, 'PRc': 969
 T_IN = {'A': {'NG': 12, 'PR': 12, 'LR': 12, 'SR': 12}, 'B': {'NG': -27, 'PR': -21, 'LR': -21, 'SR': -21}}
 T_OUT = {'A': -21, 'B': -53}
 T_COLD = {'A': (-24, -9), 'B': (-55, -27)}            # PR cold in -> out (Table E.5)
-GRID = {'A': (240.0, 290.0), 'B': (212.0, 256.0)}
+GRID = {'A': (232.0, 292.0), 'B': (205.0, 265.0)}
 
 
 def wilson(T, P):
@@ -83,6 +83,29 @@ def table(z, P, Tg):
     return hs, bs
 
 
+_COLD = {}
+TG_COLD = np.arange(200.0, 300.0 + 1e-9, 0.05)
+
+
+def cold_table(Pc):
+    key = round(Pc, 1)
+    if key not in _COLD:
+        _COLD[key] = table(Z['PR'], Pc, TG_COLD)
+    return _COLD[key]
+
+
+def T_at_beta(Pc, beta):
+    """Temperature where the PR mixture has vapour fraction beta at Pc."""
+    hb = cold_table(Pc)[1]
+    i = int(np.argmax(hb > beta))                  # first grid point above beta
+    return np.interp(beta, hb[i - 1:i + 1], TG_COLD[i - 1:i + 1])
+
+
+def dew_T(Pc):
+    hb = cold_table(Pc)[1]
+    return TG_COLD[int(np.argmax(hb >= 1.0))]
+
+
 class Stage:
     """One precooler stage: hot streams NG, PR, LR, SR; cold PR evaporating."""
 
@@ -91,7 +114,11 @@ class Stage:
         self.Tg = np.arange(GRID[st][0], GRID[st][1] + 1e-9, dT)
         # mean hot-side pressure [A2]: stage A inlet - 0.25 bar; stage B inlet - 0.5 - 0.25 bar
         self.hot = {s: table(Z[s], P_HOT[s] - (0.5 if st == 'A' else 1.5) * DP_HOT, self.Tg) for s in Z}
-        self.cold = table(Z['PR'], P_COLD[st], self.Tg)
+        self.Pc = P_COLD[st]
+
+    @property
+    def cold(self):
+        return cold_table(self.Pc)
 
     def m(self, s, scale=1.0):
         return KGH[self.st][s] / 3600 * scale        # kg/s
@@ -112,14 +139,14 @@ class Stage:
         Thot_max = max(Tin.values())
         Hmax, Hmin = self.H_hot(Thot_max, Tin, scale), self.H_hot(Tout, Tin, scale)
         Q = Hmax - Hmin
-        hc = self.cold[0]; hci, hco = np.interp(tci, self.Tg, hc), np.interp(tco, self.Tg, hc)
+        hc = self.cold[0]; hci, hco = np.interp(tci, TG_COLD, hc), np.interp(tco, TG_COLD, hc)
         mc = Q / (hco - hci)                            # kg/s PR evaporating [A5]
         # hot temperature profile at equal duty steps from the warm end
         Th_grid = np.linspace(Tout, Thot_max, 4001)
         Hh = np.array([self.H_hot(T, Tin, scale) for T in Th_grid])
         q = np.linspace(0, Q, N + 1)
         Th = np.interp(Hmax - q, Hh, Th_grid)
-        Tc = np.interp(hco - q / mc, hc, self.Tg)
+        Tc = np.interp(hco - q / mc, hc, TG_COLD)
         dT = Th - Tc
         out = dict(Q=Q, mc=mc, q=q, Th=Th, Tc=Tc, dT=dT, Tin=Tin, Tout=Tout, tci=tci, tco=tco)
         if np.any(dT <= 0):
@@ -138,6 +165,97 @@ class Stage:
             bi, bo = np.interp(Ti, self.Tg, self.hot[s][1]), np.interp(Tout, self.Tg, self.hot[s][1])
             d[s] = (self.m(s) * (hi - ho), bi, bo)
         return d
+
+
+# --- operation (UA fixed) --------------------------------------------------------------
+# PR side held as in the plant data: vapour fraction after the valve and superheat at the outlet
+BETA_IN = {'A': 0.3151, 'B': 0.1472}               # -24 C at 8.7 bar, -55 C at 3.3 bar (Table E.5)
+SH_OUT = {'A': 1.83, 'B': 11.10}                   # K above dew: -9 C at 8.7 bar, -27 C at 3.3 bar
+COLUMN_DT = -6.0                                   # NG: -21 C out of NG1A, -27 C into NG1B (separation column)
+
+
+def pr_states(Pc, st):
+    return T_at_beta(Pc, BETA_IN[st]) - K, dew_T(Pc) + SH_OUT[st] - K
+
+
+def operate_stage(S, Pc, UA, Tin, scale=1.0, N=200):
+    """Common hot outlet temperature (C) for fixed UA. Returns the design dict at that outlet, or None."""
+    S.Pc = Pc
+    tci, tco = pr_states(Pc, S.st)
+    if tco + K >= max(Tin.values()) + K - 1e-6:
+        return None
+    lo, hi = tci + 1e-3, min(Tin.values()) - 1e-3
+    best = None
+    for _ in range(50):
+        m = (lo + hi) / 2
+        d = S.design(Tout=m, Tc_in=tci, Tc_out=tco, scale=scale, Tin=Tin, N=N)
+        if (not d['feasible']) or d['UA'] > UA:
+            lo = m
+        else:
+            hi = m; best = d
+    return best
+
+
+def operate(SA, SB, P_MP, P_LP, UA_A, UA_B, scale=1.0, T_in=12.0, T_in_pr=None):
+    """Both stages. Returns (dA, dB) or (None, None) when stage B cannot run."""
+    TinA = {s: T_in for s in ('NG', 'PR', 'LR', 'SR')}
+    if T_in_pr is not None:
+        TinA['PR'] = T_in_pr
+    dA = operate_stage(SA, P_MP, UA_A, TinA, scale)
+    if dA is None:
+        return None, None
+    T1 = dA['Tout'] - K
+    TinB = {'NG': T1 + COLUMN_DT, 'PR': T1, 'LR': T1, 'SR': T1}
+    dB = operate_stage(SB, P_LP, UA_B, TinB, scale)
+    return dA, dB
+
+
+# --- precooling compressor (isentropic, 90 %, Jensen & Skogestad 2006) -----------------
+P_DIS = 25e5                                       # discharge: 24 bar after the condenser + 2 x 0.5 bar SW coolers [assumption]
+ETA = 0.90
+
+
+def s_mol(z, T, P):
+    """Molar entropy (J/mol K) relative to a fixed reference (same composition throughout)."""
+    st = pr.state(z, T, P, 'V')
+    am, dam, bm, _ = pr.mix(z, T)
+    B = bm * P / (eos.R * T)
+    L = np.log((st['Z'] + pr.d1 * B) / (st['Z'] + pr.d2 * B)) / (pr.d1 - pr.d2)
+    sdep = eos.R * np.log(st['Z'] - B) + dam / bm * L
+    c = z @ eos.CP0
+    sig = eos.R * (c[0] * np.log(T) + c[1] * T + c[2] * T**2 / 2 + c[3] * T**3 / 3 + c[4] * T**4 / 4) - eos.R * np.log(P / 1e5)
+    return sig + sdep
+
+
+def compress(z, T1, P1, P2, eta=ETA):
+    """Isentropic-efficiency compression of vapour. Returns (w J/mol, T2 K)."""
+    h1, s1 = pr.h(z, T1, P1, 'V'), s_mol(z, T1, P1)
+    lo, hi = T1, T1 + 250
+    for _ in range(60):
+        m = (lo + hi) / 2
+        lo, hi = (m, hi) if s_mol(z, m, P2) < s1 else (lo, m)
+    w = (pr.h(z, (lo + hi) / 2, P2, 'V') - h1) / eta
+    h2 = h1 + w
+    lo, hi = T1, T1 + 300
+    for _ in range(60):
+        m = (lo + hi) / 2
+        lo, hi = (m, hi) if pr.h(z, m, P2, 'V') < h2 else (lo, m)
+    return w, (lo + hi) / 2
+
+
+def pr_power(dA, dB, P_MP, P_LP, eta=None):
+    """Precooling compressor power (W): LP vapour 3.3 -> P_MP, mixes with MP vapour, then -> P_DIS."""
+    eta = ETA if eta is None else eta
+    z = Z['PR']; M = z @ MW / 1000
+    nA, nB = dA['mc'] / M, dB['mc'] / M                       # mol/s
+    w1, T1o = compress(z, dB['tco'], P_LP, P_MP, eta)
+    hmix = (nA * pr.h(z, dA['tco'], P_MP, 'V') + nB * pr.h(z, T1o, P_MP, 'V')) / (nA + nB)
+    lo, hi = 200.0, 400.0
+    for _ in range(60):
+        m = (lo + hi) / 2
+        lo, hi = (m, hi) if pr.h(z, m, P_MP, 'V') < hmix else (lo, m)
+    w2, T2o = compress(z, (lo + hi) / 2, P_MP, P_DIS, eta)
+    return nB * w1 + (nA + nB) * w2, dict(W_LP=nB * w1, W_HP=(nA + nB) * w2, T_mix=(lo + hi) / 2 - K, T_dis=T2o - K)
 
 
 if __name__ == '__main__':
