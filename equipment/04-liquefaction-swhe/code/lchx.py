@@ -6,17 +6,39 @@ Structure (optim/mfc/mfc.py SECTIONS, validated against Jensen & Skogestad 2006)
   PR has already left the hot side after NG1B; SR continues into NG3 (SCHX).
 
 Basis. Jensen (2003) Table E.5 stops at NG1B: there is NO plant stream table for NG2.
-  flows        Table E.5, the same three streams continuing past NG1B
-               NG 613 706, LR 434 260, SR 463 642 kg/h
+  flows        NG 613 706 and SR 463 642 kg/h from Table E.5, continuing past NG1B.
+               The LR flow is NOT taken from Table E.5 (see below).
   inlet T      -53 C, the NG1B outlet of Table E.5 (chains to the precooler document)
-  compositions Table E.1 (wt%) -> mol%, the same as the precooler document
-  LR pressures section 3.1 text: LR about 20 bar high side; low side is the MV of this unit
-  outlet T     NOT sourced. Jensen & Skogestad (2006) give 196.1 K as an optimisation
-               result, our MFC model 197.3 K. Here it is COMPUTED (see below).
+  compositions Table E.1 (wt%) -> mol%, the same as the precooler document.
+               Checked at source 7 Dec 2026: Jensen (2003) 3.1 gives the liquefaction
+               refrigerant as 90/5/5 wt% ethane/methane/propane.
+  LR pressures high side about 20 bar (Jensen 2003 3.1). Low side 2 bar nominal, the MV
+               of this unit; see the note on "ca. 4 bar" below.
+  outlet T     NOT sourced for NG2. Oil & Gas Journal (2007) reports the plant liquefies
+               to -80 C; Jensen & Skogestad (2006) optimise to 196.1 K. Here it is COMPUTED.
 
-What closes the model. LR is a closed cycle: the LR cooled on the hot side is the same
-LR that evaporates on the cold side, so the evaporating flow must equal the circulating
-flow (434 260 kg/h). That fixes the common hot outlet temperature instead of assuming it.
+What closes the model (decided 7 Dec 2026, GOY). LR is a closed cycle, so the evaporating
+flow equals the circulating flow; the question is which plant datum fixes that flow.
+Two independent ones exist and they disagree:
+
+  (a) COMPRESSOR, the nominal basis. Bernocchi et al. (2007), co-authored by Statoil,
+      Linde and GE Oil & Gas, give the liquefaction compressor an inlet volume flow of
+      42 m3/s and a 32 MWe driver. With the Table E.1 composition and the suction state,
+      that fixes the LR mass flow, and the energy balance then fixes the common hot
+      outlet temperature. At 2 bar this gives 523 t/h and -78.6 C, within 1.4 K of the
+      plant's stated -80 C, and loads the driver at 82-96 %.
+  (b) TABLE E.5, kept as a cross-check. Its LR row is 434 260 kg/h, 20 % below (a), and
+      closing on it gives -74.0 C and only 63 % driver loading. The precooler document
+      already found Table E.5 short of the PR its hot streams need by 25-35 %; this is
+      the same defect, found again from an independent source.
+
+Note on the LR low pressure. Jensen (2003) 3.1 says the liquid "trykkavspennes (til ca.
+4 bar)" before evaporating in NG2 (checked at source). At 4 bar the Table E.1 mixture
+dews at -55.5 C, so with any superheat the cold stream leaves NG2 warmer than the -53 C
+hot inlet and the exchanger cannot work; 4 bar also needs 2.3 x the Table E.5 LR flow to
+fill the compressor. The same section's other approximate pressure (PR "ca. 21 bar") was
+already shown impossible in the precooler document. We therefore use 2 bar, which is
+Jensen & Skogestad's active lower bound, and flag the disagreement.
 
 Assumptions (flagged in the PDF):
   [B1] Each hot stream at constant pressure = inlet - 1.25 bar (two full 0.5 bar drops
@@ -55,7 +77,8 @@ KGH = {'NG': 613706, 'LR': 434260, 'SR': 463642}     # Table E.5, continuing pas
 T_IN = -53.0                                         # C, Table E.5 NG1B outlet
 HOT = ('NG', 'LR', 'SR')
 SH_OUT = 10.0                                        # K superheat at the compressor suction [B4]
-P_LOW0 = 2.35e5                                      # nominal LR low pressure (our MFC model)
+P_LOW0 = 2.0e5                                       # nominal LR low pressure (J&S active bound)
+V_SUCT = 42.0                                        # m3/s, LIQ compressor inlet volume flow (Bernocchi 2007)
 P_DIS_LR = 20e5 + DP                                 # LR discharge: 20 bar + the SW cooler drop
 ETA = 0.90
 
@@ -180,15 +203,32 @@ class LCHX:
         k = int(np.argmin(dT))
         return dict(out, feasible=True, UA=np.sum((Q / N) / lm), pinch=dT[k], pinch_at=q[k] / Q)
 
-    def close_cycle(self, N=400, scale=1.0, T_in=T_IN, lo=-95.0, hi=-55.0):
-        """Common hot outlet temperature (C) at which the LR evaporating flow equals the
-        circulating flow of Table E.5. This is what replaces the missing outlet datum."""
-        target = self.m('LR', scale)
+    def suction_state(self):
+        """LR compressor suction: temperature (K), density (kg/m3) at the cold outlet."""
+        T = dew_T(self.P_low) + SH_OUT
+        st = pr.state(Z['LR'], T, self.P_low, 'V')
+        rho = self.P_low * (Z['LR'] @ MW / 1000.0) / (st['Z'] * eos.R * T)
+        return T, rho
+
+    def m_compressor(self, V=V_SUCT):
+        """LR mass flow (kg/s) that fills the compressor's inlet volume flow [Bernocchi 2007]."""
+        return V * self.suction_state()[1]
+
+    def close(self, target, N=400, scale=1.0, T_in=T_IN, lo=-95.0, hi=-55.0):
+        """Common hot outlet temperature (C) at which the LR evaporating flow equals target."""
         for _ in range(60):
             m = (lo + hi) / 2
             d = self.design(m, N=N, scale=scale, T_in=T_in)
             lo, hi = (m, hi) if d['mc'] > target else (lo, m)
         return (lo + hi) / 2
+
+    def close_on_compressor(self, **kw):
+        """Nominal basis: close on the compressor inlet volume flow (Bernocchi 2007)."""
+        return self.close(self.m_compressor(), **kw)
+
+    def close_cycle(self, **kw):
+        """Cross-check: close on the Table E.5 LR circulating flow."""
+        return self.close(self.m('LR', kw.get('scale', 1.0)), **kw)
 
     def stream_duties(self, Tout, T_in=T_IN):
         d = {}
@@ -237,35 +277,37 @@ def lr_power(d, P_low, eta=ETA):
 
 
 if __name__ == '__main__':
-    for s in HOT:
-        z = Z[s]
-        print(f"{s}: mol% N2/C1/C2/C3 = {np.round(100*z, 2)}, M = {z @ MW:.2f} g/mol, "
-              f"P in LCHX = {P_HOT[s]/1e5:.2f} bar, flow = {KGH[s]} kg/h")
+    for s_ in HOT:
+        z = Z[s_]
+        print(f"{s_}: mol% N2/C1/C2/C3 = {np.round(100*z, 2)}, M = {z @ MW:.2f} g/mol, "
+              f"P in LCHX = {P_HOT[s_]/1e5:.2f} bar")
     S = LCHX()
+    Tsuct, rho = S.suction_state()
     print(f"\nLR at {S.P_low/1e5:.2f} bar: bubble {bubble_T(S.P_low)-K:.2f} C, dew {dew_T(S.P_low)-K:.2f} C, "
-          f"outlet {dew_T(S.P_low)+SH_OUT-K:.2f} C ({SH_OUT:.0f} K superheat)")
+          f"suction {Tsuct-K:.2f} C ({SH_OUT:.0f} K superheat), density {rho:.3f} kg/m3")
 
-    Tout = S.close_cycle()
-    d = S.design(Tout)
-    print(f"\nClosing the LR cycle (evaporating flow = circulating flow {KGH['LR']} kg/h):")
-    print(f"  common hot outlet T = {Tout:.2f} C = {Tout+K:.2f} K")
-    print(f"  J&S 2006 optimisation 196.1 K ({196.1-K:.2f} C); our MFC model 197.27 K ({197.27-K:.2f} C)")
-    print(f"  duty {d['Q']/1e6:.2f} MW; LR evaporating {d['mc']*3.6:.0f} t/h vs {KGH['LR']/1000:.0f} t/h circulating")
-    print(f"  cold LR: valve outlet {d['tci']-K:.2f} C, vapour fraction {d['beta_in']:.3f} -> "
-          f"{d['tco']-K:.2f} C")
-    if d['feasible']:
-        print(f"  UA = {d['UA']/1e6:.3f} MW/K, pinch {d['pinch']:.2f} K at {100*d['pinch_at']:.0f} % of duty; "
-              f"ends warm {d['dT'][0]:.2f} / cold {d['dT'][-1]:.2f} K")
-    else:
-        print(f"  INFEASIBLE: min gap {d['dT'].min():.2f} K at {np.argmin(d['dT'])/len(d['dT'])*100:.0f} %")
-    for k, (q, bi, bo) in S.stream_duties(Tout).items():
-        print(f"  {k}: {T_IN:.0f} -> {Tout:.1f} C, vapour {bi:.3f} -> {bo:.3f}, Q = {q/1e6:6.2f} MW")
-    W, info = lr_power(d, S.P_low)
-    # Jensen & Skogestad (2006) run 1 kmol/s of feed; Table E.5 is the plant, about 10x that.
-    n_ng = KGH['NG'] / 3600 / (Z['NG'] @ MW / 1000)                  # mol/s through LCHX
+    n_ng = KGH['NG'] / 3600 / (Z['NG'] @ MW / 1000)
     scale = n_ng / 1000.0
-    print(f"\nLiquefaction compressor: {W/1e6:.3f} MW at plant scale, discharge {info['T_dis']:.1f} C")
-    print(f"  NG through LCHX = {n_ng:.0f} mol/s = {scale:.2f} x Jensen & Skogestad's 1 kmol/s basis")
-    print(f"  per kmol/s of feed: {W/1e6/scale:.3f} MW  (J&S 2006 Table 1 LIQ 2.128 MW, "
-          f"difference {100*(W/1e6/scale-2.128)/2.128:+.1f} %)")
-    print(f"  duty per kmol/s: {d['Q']/1e6/scale:.2f} MW; UA per kmol/s: {d['UA']/1e6/scale:.3f} MW/K")
+
+    for name, Tout, note in (
+            ('NOMINAL: closed on the compressor (42 m3/s, Bernocchi 2007)',
+             S.close_on_compressor(), 'plant: OGJ 2007 liquefies to -80 C'),
+            ('CROSS-CHECK: closed on the Table E.5 LR flow',
+             S.close_cycle(), 'Table E.5 LR row 434 260 kg/h')):
+        d = S.design(Tout)
+        W, info = lr_power(d, S.P_low)
+        print(f"\n--- {name} ---")
+        print(f"  LR flow {d['mc']*3.6:.0f} t/h ({d['mc']*3.6/(KGH['LR']/1000):.2f} x Table E.5); {note}")
+        print(f"  common hot outlet T = {Tout:.2f} C = {Tout+K:.2f} K; duty {d['Q']/1e6:.2f} MW")
+        print(f"  cold LR: valve outlet {d['tci']-K:.2f} C, vapour {d['beta_in']:.3f} -> {d['tco']-K:.2f} C")
+        if d['feasible']:
+            print(f"  UA = {d['UA']/1e6:.3f} MW/K, pinch {d['pinch']:.2f} K at {100*d['pinch_at']:.0f} % of duty "
+                  f"(warm {d['dT'][0]:.2f} / cold {d['dT'][-1]:.2f} K)")
+        else:
+            print(f"  INFEASIBLE: min gap {d['dT'].min():.2f} K")
+        for k, (q, bi, bo) in S.stream_duties(Tout).items():
+            print(f"    {k}: {T_IN:.0f} -> {Tout:.1f} C, vapour {bi:.3f} -> {bo:.3f}, Q = {q/1e6:6.2f} MW")
+        print(f"  compressor: shaft {W/1e6:.2f} MW (isentropic {ETA:.0%}), discharge {info['T_dis']:.1f} C")
+        print(f"    via Bernocchi head 170 kJ/kg at 80 % polytropic: {d['mc']*170/0.8/1000:.1f} MW; driver rated 32 MWe")
+        print(f"    per kmol/s of feed: {W/1e6/scale:.3f} MW (J&S 2006 Table 1 LIQ 2.128 MW)")
+    print(f"\nNG through LCHX = {n_ng:.0f} mol/s = {scale:.2f} x J&S's 1 kmol/s basis")

@@ -1,7 +1,14 @@
 {
- "basis": "Jensen 2003 Table E.5 flows + Table E.1 compositions; outlet T solved by LR cycle closure",
+ "basis": "NG and SR flows Jensen 2003 Table E.5; compositions Table E.1; LR flow from the liquefaction compressor inlet volume flow (Bernocchi et al. 2007); outlet T solved from the energy balance",
+ "decided": "2026-12-07, GOY: nominal closes on the compressor, Table E.5 kept as cross-check",
  "inlet_C": -53.0,
- "P_low_bar": 2.35,
+ "P_low_bar": 2.0,
+ "superheat_K": 10.0,
+ "suction": {
+  "T_C": -61.0,
+  "rho_kg_m3": 3.4562,
+  "V_m3_s": 42.0
+ },
  "composition_mol_pct": {
   "NG": [
    1.81,
@@ -27,33 +34,34 @@
   "LR": 18.75,
   "SR": 36.75
  },
- "flow_kgh": {
+ "flow_kgh_tableE5": {
   "NG": 613706,
   "LR": 434260,
   "SR": 463642
  },
  "nominal": {
-  "Tout_C": -74.036,
-  "Tout_K": 199.11,
-  "Q_MW": 58.61,
-  "UA_MW_per_K": 6.2138,
-  "pinch_K": 4.6,
+  "closure": "compressor 42 m3/s (Bernocchi 2007)",
+  "Tout_C": -78.604,
+  "Tout_K": 194.55,
+  "LR_flow_th": 522.6,
+  "LR_flow_vs_tableE5": 1.203,
+  "Q_MW": 71.587,
+  "UA_MW_per_K": 6.6984,
+  "pinch_K": 8.0,
   "pinch_at_frac": 0.0,
-  "dT_warm_K": 4.6,
-  "dT_cold_K": 13.608,
-  "mc_LR_evap_kgh": 434260.0,
-  "mc_over_circulating": 1.0,
-  "cold_in_C": -87.64,
-  "cold_in_beta": 0.102,
-  "cold_out_C": -57.6,
-  "W_LR_MW_plant": 20.165,
-  "T_dis_C": 58.8,
-  "scale_vs_JS": 10.107,
-  "W_LR_MW_per_kmol_s": 1.995,
+  "dT_warm_K": 8.0,
+  "dT_cold_K": 13.109,
+  "cold_in_C": -91.71,
+  "cold_in_beta": 0.0982,
+  "cold_out_C": -61.0,
+  "W_shaft_MW": 26.23,
+  "T_dis_C": 63.3,
+  "W_via_Bernocchi_head_MW": 30.85,
+  "W_per_kmol_s": 2.595,
   "duties_MW": {
-   "NG": 31.829,
-   "LR": 6.599,
-   "SR": 20.183
+   "NG": 38.603,
+   "LR": 7.965,
+   "SR": 25.019
   },
   "beta_in_out": {
    "NG": [
@@ -66,88 +74,71 @@
    ],
    "SR": [
     0.7446,
-    0.3718
+    0.2605
    ]
   }
  },
- "reference": {
+ "cross_check": {
+  "closure": "Table E.5 LR row 434260 kg/h",
+  "Tout_C": -73.86,
+  "Tout_K": 199.29,
+  "LR_flow_th": 434.3,
+  "LR_flow_vs_tableE5": 1.0,
+  "Q_MW": 58.068,
+  "UA_MW_per_K": 4.5115,
+  "pinch_K": 8.0,
+  "pinch_at_frac": 0.0,
+  "dT_warm_K": 8.0,
+  "dT_cold_K": 15.912,
+  "cold_in_C": -89.77,
+  "cold_in_beta": 0.1154,
+  "cold_out_C": -61.0,
+  "W_shaft_MW": 21.797,
+  "T_dis_C": 63.3,
+  "W_via_Bernocchi_head_MW": 25.63,
+  "W_per_kmol_s": 2.157,
+  "duties_MW": {
+   "NG": 31.522,
+   "LR": 6.546,
+   "SR": 20.001
+  },
+  "beta_in_out": {
+   "NG": [
+    1.0,
+    0.0
+   ],
+   "LR": [
+    0.0,
+    0.0
+   ],
+   "SR": [
+    0.7446,
+    0.3758
+   ]
+  }
+ },
+ "plant_references": {
+  "OGJ2007_liquefaction_C": -80.0,
+  "OGJ2007_precooling_C": -50.0,
+  "TU2008_liquefaction_C": -90.0,
+  "Bernocchi2007_inlet_volume_m3_s": 42.0,
+  "Bernocchi2007_polytropic_head_kJ_kg": 170.0,
+  "Bernocchi2007_driver_MWe": 32.0,
+  "Bernocchi2007_casings": 1,
+  "Bernocchi2007_impellers": 6,
   "JS2006_Tout_K": 196.1,
   "JS2006_LIQ_MW_per_kmol_s": 2.128,
+  "JS2006_P_low_bar": 2.0,
+  "Jensen2003_LR_low_bar_text": 4.0,
+  "Jensen2003_LR_high_bar_text": 20.0,
   "mfc_model_Tout_K": 197.27,
-  "mfc_model_W_LR_MW": 1.553,
-  "mfc_model_P_lr_low_bar": 2.3503,
-  "mfc_model_dTmin_LCHX_K": 1.1446
+  "mfc_model_P_lr_low_bar": 2.3503
  },
- "P_low_scan": [
-  {
-   "P_low_bar": 2.0,
-   "Tout_C": -73.86,
-   "Q_MW": 58.07,
-   "feasible": true,
-   "UA_MW_per_K": 4.512,
-   "pinch_K": 8.0,
-   "W_LR_MW_plant": 21.797,
-   "W_per_kmol_s": 2.157
-  },
-  {
-   "P_low_bar": 2.1,
-   "Tout_C": -73.91,
-   "Q_MW": 58.23,
-   "feasible": true,
-   "UA_MW_per_K": 4.913,
-   "pinch_K": 7.0,
-   "W_LR_MW_plant": 21.3,
-   "W_per_kmol_s": 2.107
-  },
-  {
-   "P_low_bar": 2.2,
-   "Tout_C": -73.96,
-   "Q_MW": 58.39,
-   "feasible": true,
-   "UA_MW_per_K": 5.376,
-   "pinch_K": 6.0,
-   "W_LR_MW_plant": 20.831,
-   "W_per_kmol_s": 2.061
-  },
-  {
-   "P_low_bar": 2.35,
-   "Tout_C": -74.04,
-   "Q_MW": 58.61,
-   "feasible": true,
-   "UA_MW_per_K": 6.214,
-   "pinch_K": 4.6,
-   "W_LR_MW_plant": 20.165,
-   "W_per_kmol_s": 1.995
-  },
-  {
-   "P_low_bar": 2.5,
-   "Tout_C": -74.11,
-   "Q_MW": 58.82,
-   "feasible": true,
-   "UA_MW_per_K": 7.304,
-   "pinch_K": 3.25,
-   "W_LR_MW_plant": 19.544,
-   "W_per_kmol_s": 1.934
-  },
-  {
-   "P_low_bar": 2.7,
-   "Tout_C": -74.19,
-   "Q_MW": 59.08,
-   "feasible": true,
-   "UA_MW_per_K": 9.422,
-   "pinch_K": 1.6,
-   "W_LR_MW_plant": 18.77,
-   "W_per_kmol_s": 1.857
-  },
-  {
-   "P_low_bar": 3.0,
-   "Tout_C": -74.31,
-   "Q_MW": 59.45,
-   "feasible": false,
-   "UA_MW_per_K": null,
-   "pinch_K": null,
-   "W_LR_MW_plant": 17.725,
-   "W_per_kmol_s": 1.754
-  }
- ]
+ "why_not_4_bar": {
+  "dew_C_at_4bar": -55.45,
+  "cold_outlet_at_4bar_with_10K_SH_C": -45.45,
+  "hot_inlet_C": -53.0,
+  "note": "cold stream would leave warmer than the hot inlet: no feasible exchanger"
+ },
+ "scale_vs_JS": 10.107
 }

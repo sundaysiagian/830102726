@@ -224,62 +224,117 @@ Tooling note: the precooler guide copy was made with the same logic as `equipmen
 
 ## 11. Equipment 4 — liquefaction SWHE NG2 (LCHX), state after steps 1-3
 
-Code `equipment/04-liquefaction-swhe/code/lchx.py`; numbers `results/lchx_steps1_3.json`; figure `lchx_step3_composite.png`. All values below are computed by that code unless a source is named.
+Code `equipment/04-liquefaction-swhe/code/lchx.py`; numbers `results/lchx_steps1_3.json`;
+figure `lchx_step3_composite.png`; source hunt `research/04-liquefaction-swhe/` (GPT-6 and
+Gemini 4 Neon, 7 Dec); plant-side quotes `context/papers/hammerfest-plant-sources.md`.
 
 ### Why 4 and 5 are NOT merged (decided 7 Dec, GOY)
 
-The 2+3 merge rested on one fact: NG1A and NG1B boil the **same PR into one compressor train at two suction pressures**, so `W_PR(P_MP, P_LP)` cannot be split into an NG part and a refrigerant part. That does not carry over to the cold end:
+The 2+3 merge rested on one fact: NG1A and NG1B boil the **same PR into one compressor
+train at two suction pressures**, so `W_PR(P_MP, P_LP)` cannot be split. That does not
+carry over to the cold end:
 
-- NG2 and NG3 are **distinct exchangers** (J&S 2006: "Main exchangers NG1A, NG1B, NG2, NG3"), not one unit split by service.
-- They run **separate refrigerants on separate compressor trains**: LIQ one stage (`CYC['lr'] = ['Ph','Pl']`), SUB two stages with `P_m` a free DOF. Given the interface temperature, `W_LR` and `W_SR` **are** additive.
-- The series coupling that does exist (SR is cooled inside NG2 by boiling LR; NG enters NG3 at NG2's outlet) is what step 7's `k_down` price already handles — the precooler is coupled to NG2 in exactly the same way and was not merged with it.
-- Each keeps a clean J&S unconstrained DOF: NG temperature after NG2 (equipment 4), `P_m` in SUB (equipment 5), with `T_LNG = -155 C` an active constraint belonging to equipment 5.
+- NG2 and NG3 are **distinct exchangers**: two spiral-wound units, 22 m and 27 m high,
+  both almost 5 m diameter (OGJ 2007); "2 units for Snøhvit LNG" (Linde, Schier 2014).
+- They run **separate refrigerants on separate compressor trains**: the liquefaction
+  train is one casing, 6 impellers, 32 MWe; the subcooling train is tandem casings,
+  65 MWe (Bernocchi et al. 2007). Given the interface temperature, `W_LR` and `W_SR`
+  **are** additive.
+- The series coupling (SR cooled inside NG2; NG entering NG3 at NG2's outlet) is what
+  step 7's `k_down` price already handles, as it does between the precooler and NG2.
 
-### The data problem
+### Structure — now confirmed from two independent sources
 
-**Jensen (2003) Table E.5 stops at NG1B.** There is no plant stream table for NG2 or NG3. What survives from the plant basis is: the three hot flows (the same streams continuing past NG1B), the inlet temperature (-53 C, the NG1B outlet), and the Table E.1 compositions. The outlet temperature, the LR low pressure and the superheat have no plant source.
+LCHX hot: NG, LR (high pressure, liquid), SR (high pressure). LCHX cold: LR boiling at one
+pressure. PR has already left the hot side; SR continues into NG3.
 
-### Structure (`optim/mfc/mfc.py` SECTIONS, validated against J&S 2006)
+- Heiersted (2002, Gastech, Statoil): the sub-cooling cycle is "further cooled in heat
+  exchangers E1A, E1B, E2 and E3, expanded in liquid turbine X1 and used as refrigerant in
+  subcooler E3" — so **SR is cooled inside NG2 (= E2)**.
+- Jensen & Skogestad (2006) Figure 2(c) "NG2" plots exactly four curves: NG, LIQ, SUB,
+  LIQcold.
 
-LCHX hot: NG, LR (high pressure, liquid), SR (high pressure). LCHX cold: LR boiling at one pressure. PR has already left the hot side; SR continues into NG3.
+This was the one structural claim the model rested on without a source. It is now sourced.
 
-### What closes the model
+### The data problem, and what closes the model
 
-LR is a **closed cycle**: the LR cooled on the hot side is the same LR that evaporates on the cold side, so the evaporating flow must equal the circulating flow of Table E.5 (434 260 kg/h). That **solves for the common hot outlet temperature** instead of assuming it — this replaces the missing datum.
+**Jensen (2003) Table E.5 stops at NG1B.** There is no plant stream table for NG2. From the
+plant basis we keep: the NG and SR flows, the -53 C inlet, and the Table E.1 compositions
+(the LR composition 90/5/5 wt% ethane/methane/propane was checked at source).
 
-Result: **-74.04 C (199.11 K)**, against J&S 2006's 196.1 K (optimisation result, 3.0 K away) and our own MFC model's 197.27 K (1.8 K away). Nothing was tuned to reach this.
+LR is a closed cycle, so the evaporating flow equals the circulating flow. **Two independent
+plant data fix that flow and they disagree by 20 %:**
 
-### Nominal numbers (LR low pressure 2.35 bar)
+| | LR flow | NG2 outlet | shaft | driver loading |
+|---|---|---|---|---|
+| **Nominal — compressor, 42 m3/s** (Bernocchi 2007) | **523 t/h** | **-78.6 C** | 26.2 MW | 82 % (96 % on their own head) |
+| Cross-check — Table E.5 LR row | 434 t/h | -73.9 C | 21.8 MW | 68 % |
 
-| Quantity | Value | Note |
-|---|---|---|
-| Common hot outlet | -74.04 C | from the cycle closure, not data |
-| Duty | 58.61 MW | NG 31.83, SR 20.18, LR 6.60 MW |
-| UA | 6.214 MW/K | one UA on the composite curves [B3] |
-| Pinch | 4.60 K, at the **warm** end | the precooler pinches at the cold end |
-| Cold end gap | 13.61 K | wide, set by the valve outlet |
-| LR after the valve | -87.64 C, vapour 0.102 | isenthalpic from the hot LR outlet [B4] |
-| LR to the compressor | -57.60 C | dew -67.60 C + 10 K superheat [B4] |
-| NG phase | vapour 1.000 -> 0.000 | fully liquefied in NG2, as the name says |
-| SR phase | 0.745 -> 0.372 | keeps condensing; finishes in NG3 |
-| Compressor power | 20.165 MW at plant scale | discharge 58.8 C |
+**Decided 7 Dec (GOY): the nominal closes on the compressor.** Three plant-side data agree
+there: OGJ 2007 says the plant liquefies to **-80 C** (we get -78.6 C, within 1.4 K); the
+driver is **32 MWe** (we get 26.2 MW on 90 % isentropic, 30.8 MW via Bernocchi's own
+170 kJ/kg head at 80 % polytropic); and `P_low = 2 bar` is exactly J&S's active lower bound.
 
-**Independent check.** Our flows are 10.11 x J&S's 1 kmol/s basis. Per kmol/s the liquefaction compressor is **1.995 MW against J&S 2006 Table 1's 2.128 MW, -6.2 %** — from plant flows and the cycle closure alone, with no fitting. This is the strongest validation the cold end has so far.
+The datum that disagrees is Table E.5's LR row — and **the precooler document already found
+Table E.5 short of the PR its hot streams need by 25-35 %.** This is the same defect, found
+again from a completely independent source (the compressor OEM, not our own energy balance).
+Worth saying plainly in both PDFs.
 
-### The trade-off that will drive steps 4-8
+Honest caveat: on *per kmol/s* compressor power the cross-check is the better match to J&S
+(2.157 vs their 2.128 MW; the nominal gives 2.595 MW). Both of those are model quantities at
+a smaller optimum, while the nominal matches the plant's own hardware. Keep the comparison in
+the PDF rather than hiding it.
 
-Scanning the one MV (LR low pressure), with the outlet re-closed each time:
+### Why not Jensen's "ca. 4 bar"
 
-| P_low (bar) | 2.00 | 2.20 | 2.35 | 2.50 | 2.70 | 3.00 |
-|---|---|---|---|---|---|---|
-| W per kmol/s (MW) | 2.157 | 2.061 | 1.995 | 1.934 | 1.857 | 1.754 |
-| UA (MW/K) | 4.51 | 5.38 | 6.21 | 7.30 | 9.42 | — |
-| Pinch (K) | 8.0 | 6.0 | 4.6 | 3.25 | 1.6 | infeasible |
+Jensen (2003) 3.1 says the LR "trykkavspennes (til ca. 4 bar)" before evaporating in NG2
+(checked at source). We do not use it, for three reasons:
 
-Raising `P_low` always saves compressor work, so there is **no interior optimum**: the limit is the exchanger. UA rises steeply and the gap closes, going infeasible by 3.0 bar. With UA fixed at its design value (operation mode), **the UA constraint is active** and sets `P_low` — the analogue of the precooler's C1. The outlet temperature barely moves (-73.9 to -74.3 C) because the cycle closure pins it.
+1. At 4 bar the Table E.1 mixture dews at **-55.5 C**, so with any superheat the cold stream
+   leaves NG2 warmer than the -53 C hot inlet: no feasible exchanger. Even at zero superheat
+   the warm end is only 2.5 K.
+2. Filling the compressor's 42 m3/s at 4 bar needs **2.3 x** the Table E.5 LR flow.
+3. The same section's other approximate pressure, PR "ca. 21 bar", was **already shown
+   impossible** in the precooler document (PR is 48 % vapour there, not liquid). Jensen's
+   precise pressures (PR 8.7 / 3.3 bar) hold; his "ca." ones do not.
 
-Note our pinch at 2.35 bar (4.6 K) is wider than the MFC model's dTmin there (1.14 K); that model also optimises compositions and the NG temperatures, which we hold at the Table E.1 / plant values.
+### Nominal numbers (P_low 2.0 bar, 10 K superheat)
+
+| Quantity | Value |
+|---|---|
+| Common hot outlet | **-78.60 C** (194.55 K) |
+| Duty | 71.59 MW — NG 38.60, SR 25.02, LR 7.97 |
+| LR flow | 522.6 t/h (1.20 x Table E.5) |
+| UA | 6.698 MW/K |
+| Pinch | 8.00 K at the **warm** end, with a second near-minimum at about 75 % of duty |
+| Cold end gap | 13.11 K |
+| LR after the valve | -91.71 C, vapour 0.098; to the compressor at -61.00 C |
+| NG phase | vapour 1.000 -> 0.000, fully liquefied in NG2 |
+| SR phase | 0.745 -> 0.260, finishes condensing in NG3 |
+| Shaft | 26.23 MW, discharge 63.3 C |
+
+### The trade-off for steps 4-8
+
+Raising `P_low` always saves compressor work, so there is **no interior optimum**: the limit
+is the exchanger. Two things bind as `P_low` rises — UA climbs steeply, and the cold outlet
+(dew + superheat) approaches the -53 C hot inlet, which is what makes 3 bar and above
+infeasible at this inlet temperature. With UA fixed at design, **the UA constraint is
+active** and sets `P_low`, the analogue of the precooler's C1.
 
 ### Assumptions to carry into the PDF
 
-[B1] each hot stream at inlet - 1.25 bar (two 0.5 bar drops upstream plus half its own); [B2] all hot streams leave at one temperature; [B3] one UA on the composite curves; [B4] cold LR enters after an isenthalpic valve from the hot LR outlet and leaves 10 K superheated (J&S constraint, no plant value). Also unsourced: the LR low pressure itself, and the SR high pressure (38 bar from Jensen's text; our MFC model optimises to 47.3 bar; Havtil reports 43 barg at the cold end).
+[B1] each hot stream at inlet - 1.25 bar; [B2] all hot streams leave at one temperature;
+[B3] one UA on the composite curves; [B4] cold LR enters after an isenthalpic valve from the
+hot LR outlet and leaves 10 K superheated (J&S constraint, no plant value — note the plant's
+own PR superheats differ, 1.8 K and 11.1 K). Also unsourced for NG2: heat-transfer area or
+UA, minimum approach, shell count, measured pressure drop and outlet pressure. SR high
+pressure stays 38 bar (Jensen text) against 43 barg at the cold end (Havtil) and 47.3 bar in
+our MFC model.
+
+### Open, worth one more look
+
+- Havtil's section 4.1 (pp. 9-14) was truncated for both research assistants; it holds the
+  real plant tags (25-HX-101 = SR recondensed against the liquefaction circuit, 25-HX-102,
+  25-VD-114). Reading those pages locally would tie our NG2/NG3 labels to plant tags.
+- IEAGHG (2019) puts an expander and scrub column *before* liquefaction, which conflicts with
+  section 7's note that the expander sits after NG2/NG3. Worth resolving before the PDF.
