@@ -1,0 +1,1103 @@
+\documentclass[10pt,a4paper]{article}
+
+% ============================================================
+% PACKAGES -- restricted to the user's approved package list
+% ============================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.35cm]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\LTpre}{5pt}
+\setlength{\LTpost}{5pt}
+\renewcommand{\arraystretch}{1.25}
+\urlstyle{same}
+
+\newcommand{\NF}{\textbf{NOT FOUND}}
+\newcommand{\High}{High}
+\newcommand{\Medium}{Medium}
+\newcommand{\Low}{Low}
+
+\title{\textbf{Independent Technical Research Report}\\
+Hammerfest LNG / Snøhvit -- Natural Gas Precooler}
+\author{GPT-6}
+\date{7 December 2026}
+
+\begin{document}
+
+\maketitle
+
+% ============================================================
+% 1. HEADER
+% ============================================================
+
+\section{Header}
+
+\begin{tabular}{ll}
+Model name and version: & GPT-6 \\
+Date: & 7 December 2026 \\
+Web browsing: & ON \\
+Research type: & Independent primary-source engineering research
+\end{tabular}
+
+\textbf{Task statement:}
+
+Investigate and verify the plant-specific process conditions, refrigerant
+properties, exchanger configuration, hydraulic and thermal specifications,
+and phase-separation behaviour of the two-stage natural gas precooler
+at Hammerfest LNG (Snøhvit), using primary sources and distinguishing
+plant/design information from mathematical optimisation results.
+
+\subsection{Repository and context}
+
+Repository:
+\url{https://github.com/sundaysiagian/830102726}
+
+Files consulted:
+
+\begin{itemize}
+    \item \url{https://raw.githubusercontent.com/sundaysiagian/830102726/main/HANDOFF.md}
+    \item \url{https://raw.githubusercontent.com/sundaysiagian/830102726/main/context/papers/README.md}
+\end{itemize}
+
+The repository was accessible. HANDOFF.md contained 161 lines and
+was read completely. The literature index was also read.
+
+The finished seawater-cooler PDF was located, but its embedded
+GitHub PDF viewer returned a loading screen rather than readable
+pages. Its final summary page could therefore not be independently
+inspected.
+
+PDF:
+\url{https://github.com/sundaysiagian/830102726/blob/main/equipment/01-seawater-cooler/seawatercooler-1\%20to\%2012.pdf}
+
+\subsection{Plant and model context}
+
+The plant is Hammerfest LNG (Snøhvit), System 25, using the
+Statoil--Linde Mixed Fluid Cascade (MFC) process.
+
+The model boundary is:
+
+\begin{center}
+Feed gas $\rightarrow$ precooling (NG precooler and refrigerant
+precooler) $\rightarrow$ liquefaction SWHE $\rightarrow$
+subcooling SWHE $\rightarrow$ LNG.
+\end{center}
+
+The scrub column and nitrogen rejection unit (NRU) are outside
+the agreed model boundary.
+
+The equipment under investigation is the two-stage NG precooler,
+identified in HANDOFF.md as Risvan's ``HX complex double stage''.
+
+The NG leaves the seawater cooler at approximately
+13~$^\circ$C and 61.5~bar.
+
+It is cooled in two stages by boiling precooling refrigerant,
+an ethane/propane mixture, at two pressure levels.
+
+The following values were supplied as claims to investigate,
+not as established plant facts:
+
+\begin{itemize}
+    \item NG after first stage: 255.9 K.
+    \item NG after second stage: 221.7 K.
+    \item Refrigerant pressure levels: 6.45 and 2.00 bar.
+    \item Refrigerant composition: 37.70\% ethane and 62.30\% propane.
+\end{itemize}
+
+These values originate from Jensen and Skogestad (2006) and
+are optimisation/model results.
+
+% ============================================================
+% 2. RESULTS
+% ============================================================
+
+\section{Results}
+
+The table distinguishes plant-oriented evidence, model results,
+general industry guidance, and missing information.
+
+The source quotations are reproduced as reported in the
+previous research investigation. Where the exact original
+wording was not available in that investigation, this is
+explicitly indicated rather than reconstructed.
+
+\small
+\begin{longtable}{
+    p{1.55cm}
+    p{1.35cm}
+    p{2.1cm}
+    p{1.8cm}
+    p{2.35cm}
+    p{1.65cm}
+    p{1.05cm}
+    p{1.05cm}
+    p{1.6cm}
+}
+\toprule
+\textbf{Quantity} &
+\textbf{Value found} &
+\textbf{Exact quote (original)} &
+\textbf{English translation} &
+\textbf{Citation and location} &
+\textbf{URL / DOI} &
+\textbf{Scope} &
+\textbf{Type} &
+\textbf{Confidence and why} \\
+\midrule
+\endfirsthead
+
+\toprule
+\textbf{Quantity} &
+\textbf{Value found} &
+\textbf{Exact quote (original)} &
+\textbf{English translation} &
+\textbf{Citation and location} &
+\textbf{URL / DOI} &
+\textbf{Scope} &
+\textbf{Type} &
+\textbf{Confidence and why} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{9}{r}{Continued on next page}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+NG after NG1A &
+$-21~^\circ$C &
+Table E.5: NG1A(2), Tinn = 12 $^\circ$C; Tut = $-21~^\circ$C. &
+Inlet temperature 12 $^\circ$C; outlet temperature
+$-21~^\circ$C. &
+Jensen (2003), Appendix E, Table E.5, p.~58. &
+\url{https://skoge.folk.ntnu.no/diplom/diplom03/jensen/1_Rapporten/Rapporten.pdf} &
+Hammerfest &
+Statoil-supplied plant data reported in thesis &
+High: explicit stream table attributed to Statoil data. \\
+\addlinespace
+
+NG after NG1B &
+$-53~^\circ$C &
+Table E.5: NG1B(2), Tinn = $-27~^\circ$C; Tut = $-53~^\circ$C. &
+Inlet temperature $-27~^\circ$C; outlet temperature
+$-53~^\circ$C. &
+Jensen (2003), Appendix E, Table E.5, p.~58. &
+\url{https://skoge.folk.ntnu.no/diplom/diplom03/jensen/1_Rapporten/Rapporten.pdf} &
+Hammerfest &
+Statoil-supplied plant data reported in thesis &
+High: explicit stream table attributed to Statoil data. \\
+\addlinespace
+
+NG after NG1A, alternative &
+255.9 K ($-17.25~^\circ$C) &
+``The optimal NG temperature out of NG1A [...] is 255.9 K'' &
+The optimal NG outlet temperature from NG1A is 255.9 K. &
+Jensen and Skogestad (2006), optimisation results, p.~1572. &
+\url{https://doi.org/10.1016/S1570-7946(06)80271-3} &
+MFC model &
+Optimisation &
+High as a model result; not verified as plant operation. \\
+\addlinespace
+
+NG after NG1B, alternative &
+221.7 K ($-51.45~^\circ$C) &
+``The optimal NG temperature out of [...] NG1B [...] is 221.7 K'' &
+The optimal NG outlet temperature from NG1B is 221.7 K. &
+Jensen and Skogestad (2006), optimisation results, p.~1572. &
+\url{https://doi.org/10.1016/S1570-7946(06)80271-3} &
+MFC model &
+Optimisation &
+High as a model result; not verified as plant operation. \\
+\addlinespace
+
+PRE intermediate evaporating pressure &
+8.7 bar &
+``til 8,7 bar'' &
+To 8.7 bar. &
+Jensen (2003), Section 3.1, p.~10. &
+\url{https://skoge.folk.ntnu.no/diplom/diplom03/jensen/1_Rapporten/Rapporten.pdf} &
+Hammerfest &
+Reported plant/process condition &
+Medium: thesis reports information supplied by Statoil personnel. \\
+\addlinespace
+
+PRE low evaporating pressure &
+3.3 bar &
+``til 3,3 bar'' &
+To 3.3 bar. &
+Jensen (2003), Section 3.1, p.~10. &
+\url{https://skoge.folk.ntnu.no/diplom/diplom03/jensen/1_Rapporten/Rapporten.pdf} &
+Hammerfest &
+Reported plant/process condition &
+Medium: thesis reports information supplied by Statoil personnel. \\
+\addlinespace
+
+PRE intermediate pressure, alternative &
+6.45 bar &
+Table 1: PRE1, $P_l=6.45$. &
+Intermediate pressure in the optimisation table. &
+Jensen and Skogestad (2006), Table 1, p.~1573. &
+\url{https://doi.org/10.1016/S1570-7946(06)80271-3} &
+MFC model &
+Optimisation &
+High for model; not independently confirmed as plant pressure. \\
+\addlinespace
+
+PRE low pressure, alternative &
+2.00 bar &
+Table 1: PRE2, $P_l=2.00$. &
+Low pressure in the optimisation table. &
+Jensen and Skogestad (2006), Table 1, p.~1573. &
+\url{https://doi.org/10.1016/S1570-7946(06)80271-3} &
+MFC model &
+Optimisation &
+High for model; not independently confirmed as plant pressure. \\
+\addlinespace
+
+Refrigerant ethane &
+65 wt\% &
+``etan og propan (henholdsvis 65 og 35 vekt\%)'' &
+Ethane and propane (65 and 35 weight percent, respectively). &
+Jensen (2003), Section 3.1, p.~10. &
+\url{https://skoge.folk.ntnu.no/diplom/diplom03/jensen/1_Rapporten/Rapporten.pdf} &
+Hammerfest &
+Reported plant/process condition &
+Medium: original thesis attributes process information to Statoil-related sources. \\
+\addlinespace
+
+Refrigerant propane &
+35 wt\% &
+``etan og propan (henholdsvis 65 og 35 vekt\%)'' &
+Ethane and propane (65 and 35 weight percent, respectively). &
+Jensen (2003), Section 3.1, p.~10. &
+\url{https://skoge.folk.ntnu.no/diplom/diplom03/jensen/1_Rapporten/Rapporten.pdf} &
+Hammerfest &
+Reported plant/process condition &
+Medium: original thesis attributes process information to Statoil-related sources. \\
+\addlinespace
+
+Refrigerant ethane, alternative &
+37.70\% &
+Table 1: $C_2=37.70$. &
+Ethane composition in the optimisation table. &
+Jensen and Skogestad (2006), Table 1, p.~1573. &
+\url{https://doi.org/10.1016/S1570-7946(06)80271-3} &
+MFC model &
+Optimisation &
+High for model; composition basis must be checked. \\
+\addlinespace
+
+Refrigerant propane, alternative &
+62.30\% &
+Table 1: $C_3=62.30$. &
+Propane composition in the optimisation table. &
+Jensen and Skogestad (2006), Table 1, p.~1573. &
+\url{https://doi.org/10.1016/S1570-7946(06)80271-3} &
+MFC model &
+Optimisation &
+High for model; composition basis must be checked. \\
+\addlinespace
+
+Exchanger type &
+Plate-fin (PFHE) &
+``the first plate-finne heat exchanger'' &
+The first plate-fin heat exchanger. &
+Jensen (2003), Section 4.6.1, p.~23. &
+\url{https://skoge.folk.ntnu.no/diplom/diplom03/jensen/1_Rapporten/Rapporten.pdf} &
+Hammerfest &
+Plant description &
+High: explicit identification. \\
+\addlinespace
+
+Independent exchanger type confirmation &
+Plate-fin &
+``Plate-fin exchangers are used in the first two stages of cooling'' &
+Plate-fin exchangers are used in the first two cooling stages. &
+WorleyParsons (2013), Section 3.8.3, p.~23. &
+\url{https://www.globalccsinstitute.com/archive/hub/publications/120081/ccs-learnings-lng-sector-gccsi.pdf} &
+Hammerfest &
+Plant description &
+High: independent industry report. \\
+\addlinespace
+
+Number of exchanger units &
+2 parallel units per stage; 4 total &
+``hver av disse to varmevekslerne to enheter'' &
+Each of these two heat exchangers consists of two units. &
+Jensen (2003), Section 3.2, p.~12. &
+\url{https://skoge.folk.ntnu.no/diplom/diplom03/jensen/1_Rapporten/Rapporten.pdf} &
+Hammerfest &
+Plant configuration reported in thesis &
+Medium: unit count described; vendor definition of a core not verified. \\
+\addlinespace
+
+NG and refrigerant core arrangement &
+NG shares a multistream exchanger arrangement with refrigerant streams &
+Streams 2--5 are identified as NG, precooling, intercooling and aftercooling streams in both exchangers. &
+The exchanger arrangement includes NG and the identified refrigerant streams. &
+Jensen (2003), Section 4.6, p.~23; Table E.5, p.~58. &
+\url{https://skoge.folk.ntnu.no/diplom/diplom03/jensen/1_Rapporten/Rapporten.pdf} &
+Hammerfest &
+Plant/process description &
+High: process streams identified in the source. \\
+\addlinespace
+
+UA &
+\NF &
+No numerical UA located. &
+Not applicable. &
+Jensen (2003), Appendix E, pp.~57--58; Jensen and Skogestad (2006). &
+See the two cited source links above. &
+Hammerfest &
+Not found &
+No numerical UA located in the inspected sources. \\
+\addlinespace
+
+Heat-transfer area &
+\NF &
+No numerical PFHE area located. &
+Not applicable. &
+Jensen (2003), Appendix E, pp.~57--58; Jensen and Skogestad (2006). &
+See the two cited source links above. &
+Hammerfest &
+Not found &
+No numerical heat-transfer area located. \\
+\addlinespace
+
+Minimum temperature approach &
+\NF &
+No Hammerfest-specific numerical value located. &
+Not applicable. &
+Jensen (2003); Jensen and Skogestad (2006); ALPEMA material. &
+\url{https://alpema.org/standards.html} &
+Hammerfest &
+Not found &
+Generic ALPEMA guidance is not a Hammerfest specification. \\
+\addlinespace
+
+NG pressure drop &
+\NF\ as a plant-specific measured/design value &
+``0.5 bar for hot flows in main heat exchangers'' &
+The model assumes 0.5 bar for hot flows in main heat exchangers. &
+Jensen and Skogestad (2006), p.~1571. &
+\url{https://doi.org/10.1016/S1570-7946(06)80271-3} &
+MFC model &
+Model assumption &
+Medium for the model assumption only; not plant-specific measurement. \\
+\addlinespace
+
+Heavy-hydrocarbon condensation &
+Yes &
+``tyngre hydrokarboner tas ut i væskefasen'' &
+Heavier hydrocarbons are removed in the liquid phase. &
+Jensen (2003), Section 2.2.4, p.~7. &
+\url{https://skoge.folk.ntnu.no/diplom/diplom03/jensen/1_Rapporten/Rapporten.pdf} &
+Hammerfest &
+Plant/process description &
+High: explicitly stated. \\
+\addlinespace
+
+First separation-column feed temperature &
+$-21~^\circ$C &
+Table E.5: NG1A(2), Tut = $-21~^\circ$C. &
+The NG1A outlet temperature is $-21~^\circ$C. &
+Jensen (2003), Appendix E, Table E.5, p.~58. &
+\url{https://skoge.folk.ntnu.no/diplom/diplom03/jensen/1_Rapporten/Rapporten.pdf} &
+Hammerfest &
+Statoil-supplied plant data reported in thesis &
+Medium--high: stream outlet is identified; direct column-feed historian record unavailable. \\
+\addlinespace
+
+Second separation-column feed temperature &
+$-53~^\circ$C &
+Table E.5: NG1B(2), Tut = $-53~^\circ$C. &
+The NG1B outlet temperature is $-53~^\circ$C. &
+Jensen (2003), Appendix E, Table E.5, p.~58. &
+\url{https://skoge.folk.ntnu.no/diplom/diplom03/jensen/1_Rapporten/Rapporten.pdf} &
+Hammerfest &
+Statoil-supplied plant data reported in thesis &
+Medium--high: stream outlet is identified; direct column-feed historian record unavailable. \\
+\addlinespace
+
+Overall precooling outlet &
+Approximately $-50~^\circ$C &
+``Precooling to -50° C.'' &
+The gas is precooled to approximately $-50~^\circ$C. &
+Oil \& Gas Journal (2007), ``Snøhvit plant design'' / processing flow. &
+\url{https://www.ogj.com/general-interest/hse/article/17228683/special-report-statoil-to-begin-snhvit-lng-operations-by-yearend-2007} &
+Hammerfest &
+Plant-design description &
+High for the overall process description; not an individual stage specification. \\
+
+\end{longtable}
+\normalsize
+
+% ============================================================
+% 3. CONTRADICTIONS
+% ============================================================
+
+\section{Contradictions with HANDOFF.md}
+
+\subsection{Refrigerant composition}
+
+The HANDOFF/model value and the 2003 thesis value differ.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Source & Ethane & Propane \\
+\midrule
+Jensen and Skogestad (2006), model & 37.70\% & 62.30\% \\
+Jensen (2003), process description & 65 wt\% & 35 wt\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The 2003 original wording is:
+
+\begin{quote}
+``etan og propan (henholdsvis 65 og 35 vekt\%)''
+\end{quote}
+
+Translation:
+
+\begin{quote}
+Ethane and propane (65 and 35 weight percent, respectively).
+\end{quote}
+
+The 2006 values are from Table 1, p.~1573.
+
+This is a discrepancy in reported composition. It is not necessarily
+a direct physical contradiction until the composition basis in the
+2006 table is verified against the explicitly stated weight-percent
+basis of the 2003 thesis.
+
+Recommendation from the investigation: use 65/35 wt\% provisionally
+as the plant-oriented composition, labelled as reported by the 2003
+NTNU thesis. Keep the 2006 model composition separately.
+
+\subsection{Refrigerant pressure}
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Stage & Jensen (2003) & Jensen and Skogestad (2006) \\
+\midrule
+Intermediate & 8.7 bar & 6.45 bar \\
+Low & 3.3 bar & 2.00 bar \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The 2003 values are reported process conditions in Section 3.1,
+p.~10. The 2006 values are optimisation-table values in Table 1,
+p.~1573.
+
+The 2006 values are optimisation outputs. The 2003 values are
+plant-oriented conditions reported through the thesis.
+
+Recommendation: retain 8.7 and 3.3 bar as provisional
+plant-oriented values, and retain 6.45 and 2.00 bar as model
+reference values.
+
+\subsection{Natural gas temperature}
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Stage & Jensen (2003) & Jensen and Skogestad (2006) \\
+\midrule
+NG1A & $-21~^\circ$C & 255.9 K ($-17.25~^\circ$C) \\
+NG1B & $-53~^\circ$C & 221.7 K ($-51.45~^\circ$C) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The 2003 values are in Appendix E, Table E.5, p.~58.
+The 2006 values are in the optimisation results, p.~1572.
+
+The overall $-50~^\circ$C precooling figure in the 2007 OGJ article
+is broadly consistent with the second-stage outlet, but it is not
+an exact individual exchanger specification.
+
+Recommendation: use $-21~^\circ$C and $-53~^\circ$C provisionally
+for the equipment input/output table and preserve the 2006
+values as optimisation benchmarks.
+
+\subsection{Model boundary and separation column}
+
+The 2003 thesis states:
+
+\begin{quote}
+``Separasjonskolonnen mellom NG1A og NG1B er fjernet.''
+\end{quote}
+
+Translation:
+
+\begin{quote}
+The separation column between NG1A and NG1B has been removed.
+\end{quote}
+
+This describes a simplification in the thesis model.
+
+The actual process description includes separation equipment
+between cooling stages. The agreed model boundary excludes the
+scrub column, but its influence on NG1B inlet conditions must
+still be represented.
+
+Recommendation: keep the column outside the optimisation model
+if that is the agreed boundary, but explicitly treat NG1B inlet
+conditions as post-separation conditions. Do not simply connect
+NG1A outlet directly to NG1B inlet with unchanged flow and
+composition.
+
+\subsection{Core configuration}
+
+The HANDOFF description identifies two process stages in series
+on the NG side.
+
+The 2003 thesis indicates two parallel units within each stage.
+
+These statements can both be true:
+
+\begin{itemize}
+    \item Two process stages in series.
+    \item Two parallel physical units within each stage.
+    \item Four physical exchanger units in total, as described
+    in the thesis.
+\end{itemize}
+
+However, the exact vendor definition of an individual core has
+not been verified.
+
+% ============================================================
+% 4. NOT FOUND
+% ============================================================
+
+\section{NOT FOUND}
+
+The following quantities were not found in the inspected
+publicly accessible sources.
+
+\begin{longtable}{p{3.4cm}p{5.5cm}p{5.5cm}}
+\toprule
+\textbf{Missing information} &
+\textbf{Queries / search terms} &
+\textbf{Sources tried and result} \\
+\midrule
+\endfirsthead
+
+\toprule
+\textbf{Missing information} &
+\textbf{Queries / search terms} &
+\textbf{Sources tried and result} \\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+Exact NG1A/NG1B UA &
+Hammerfest LNG NG1A NG1B exchanger UA; Linde plate-fin exchanger UA; Snøhvit precooler heat-transfer coefficient &
+Jensen (2003), Jensen and Skogestad (2006), Linde publications. \NF. \\
+\addlinespace
+
+Actual heat-transfer area &
+Hammerfest NG precooler heat-transfer area; NG1A NG1B surface area; plate-fin cold box area &
+Jensen (2003), Appendix E; Jensen and Skogestad (2006). \NF. \\
+\addlinespace
+
+Hammerfest minimum temperature approach &
+Hammerfest precooler minimum temperature approach; Snøhvit delta T min; ALPEMA plate-fin approach &
+Jensen (2003), Jensen and Skogestad (2006), ALPEMA standards. \NF\ for Hammerfest. \\
+\addlinespace
+
+NG-side measured pressure drop &
+Hammerfest NG precooler pressure drop; NG1A NG1B pressure drop; Snøhvit forkjøler trykkfall &
+NTNU thesis, OGJ, Jensen and Skogestad (2006). \NF\ for plant-specific measured/design value. \\
+\addlinespace
+
+Vendor equipment datasheets &
+Linde Snøhvit NG precooler datasheet; Aker Snøhvit plate-fin exchanger; Hammerfest NG1A NG1B vendor data &
+Linde publications, Aker-related searches, industry publications. \NF. \\
+\addlinespace
+
+Exact number of independently manufactured cores &
+Hammerfest NG precooler number of cores; NG1A NG1B plate-fin cores; Snøhvit cold box configuration &
+NTNU thesis and industry descriptions. \NF\ for vendor-defined core count. \\
+\addlinespace
+
+Exact measured NG1A/NG1B outlet temperatures from historian &
+Hammerfest LNG operating historian NG1A temperature; NG1B operating data; Snøhvit precooler measured temperature &
+NTNU thesis and OGJ. \NF\ for direct operating historian measurements. \\
+\addlinespace
+
+Scrub-column operating pressure &
+Snøhvit scrub column operating pressure; Hammerfest separation column trykk; Snøhvit kondensat separasjon trykk &
+NTNU thesis, OGJ, Norwegian authority searches. \NF. \\
+\addlinespace
+
+Exact temperature specification at scrub-column inlet from datasheet &
+Snøhvit scrub column inlet temperature datasheet; NG1A separator feed temperature; Hammerfest separation column temperature &
+NTNU thesis and OGJ. \NF\ for a direct equipment specification. \\
+\addlinespace
+
+Exact amount and composition of heavy liquid removed &
+Snøhvit heavy hydrocarbon liquid composition; Hammerfest scrub column liquid flow; NG1A separator condensate composition &
+NTNU thesis and OGJ. \NF. \\
+
+\end{longtable}
+
+\subsection{Phase-separation findings versus missing quantities}
+
+Established:
+
+\begin{itemize}
+    \item Heavy hydrocarbons condense during precooling.
+    \item They are removed in separation columns.
+    \item The first column receives NG after NG1A.
+    \item The process description also identifies a second separation
+    column after NG1B.
+\end{itemize}
+
+Not established:
+
+\begin{itemize}
+    \item Exact liquid fraction at each separator.
+    \item Exact composition of each liquid stream.
+    \item Exact separator operating pressure.
+    \item Exact operating temperatures from current plant historian data.
+\end{itemize}
+
+The 2006 optimisation paper acknowledges that the true design
+includes separators at the high-pressure side of the cycles,
+which its model did not consider.
+
+% ============================================================
+% 5. SEARCH LOG
+% ============================================================
+
+\section{Search Log}
+
+The investigation used separate rounds with different search
+techniques. Search terms below are reproduced as recorded in
+the research process.
+
+\subsection{Round A -- Direct English searches}
+
+Queries:
+
+\begin{enumerate}
+    \item \texttt{Hammerfest LNG Sn\o hvit NG precooling exchanger NG1A NG1B temperature design pressure}
+    \item \texttt{Hammerfest LNG natural gas precooling heat exchanger NG1A NG1B core pressure drop}
+    \item \texttt{Sn\o hvit LNG pre-cooling plate fin heat exchanger design}
+    \item \texttt{Hammerfest NG1A NG1B refrigerant composition}
+\end{enumerate}
+
+Findings:
+
+\begin{itemize}
+    \item OGJ 2007 reports ``Precooling to -50° C.''
+    \item The same article describes removal of heavier hydrocarbons.
+    \item The article identifies plate-fin heat exchangers for precooling,
+    distinguishing them from spiral-wound exchangers used for
+    liquefaction and subcooling.
+\end{itemize}
+
+Still missing after Round A:
+
+\begin{itemize}
+    \item Verified individual plant outlet temperatures.
+    \item Exact refrigerant pressure levels and composition from
+    operational records.
+    \item Individual core specifications and NG pressure drop.
+\end{itemize}
+
+\subsection{Round B -- Norwegian sources and terminology}
+
+Queries:
+
+\begin{enumerate}
+    \item \texttt{Sn\o hvit forkj\o ling NG1A NG1B etan propan trykk temperatur}
+    \item \texttt{Hammerfest LNG separasjonskolonne tyngre hydrokarboner}
+    \item \texttt{forkj\o lere plate-finne varmeveksler Statoil}
+    \item \texttt{Sn\o hvit kj\o lemedium 8,7 bar 3,3 bar}
+    \item \texttt{Hammerfest LNG trykktap forkj\o ler}
+\end{enumerate}
+
+Findings:
+
+\begin{itemize}
+    \item Jensen (2003) reports a precooling refrigerant mixture
+    of 65 wt\% ethane and 35 wt\% propane.
+    \item The same thesis reports 8.7 and 3.3 bar pressure levels.
+    \item It reports two units in each of the two heat exchangers.
+    \item It describes heavy-hydrocarbon liquid removal through
+    separation columns.
+    \item It describes separation between NG1A and NG1B.
+\end{itemize}
+
+Still missing after Round B:
+
+\begin{itemize}
+    \item Direct government-issued equipment datasheets.
+    \item Scrub-column operating pressure and exact feed-temperature
+    specifications.
+    \item Measured NG pressure loss.
+\end{itemize}
+
+\subsection{Round C -- Academic sources and citation tracing}
+
+Queries:
+
+\begin{enumerate}
+    \item \texttt{Jensen Skogestad 2006 MFC precooling exchanger refrigerant composition}
+    \item \texttt{NTNU thesis Sn\o hvit NG1A NG1B precooling design pressure}
+    \item \texttt{Optimal operation mixed fluid cascade LNG plant citations}
+    \item \texttt{Hammerfest LNG NG1A separator column temperature}
+\end{enumerate}
+
+Findings:
+
+\begin{itemize}
+    \item Opened the original Jensen and Skogestad (2006) paper.
+    \item Verified its Table 1 model pressures and compositions.
+    \item Verified its optimum NG temperatures.
+    \item Found that the paper identifies the values as optimisation
+    results and acknowledges omitted separator equipment.
+    \item Opened Jensen (2003), a separate NTNU thesis based on
+    information supplied by Statoil.
+    \item Found Statoil-derived stream temperatures in Appendix E,
+    Table E.5.
+    \item Found stream volumes in Appendix E, Table E.4, p.~57.
+    \item Those volumes are not heat-transfer areas or UA values.
+\end{itemize}
+
+Still missing after Round C:
+
+\begin{itemize}
+    \item Publicly accessible Hammerfest process datasheets.
+    \item Actual operating-history measurements.
+    \item Individual exchanger heat-transfer and hydraulic specifications.
+\end{itemize}
+
+\subsection{Round D -- Industry, Linde, vendors and standards}
+
+Queries:
+
+\begin{enumerate}
+    \item \texttt{Linde Statoil Sn\o hvit MFC precooling plate fin exchanger cold box}
+    \item \texttt{Oil Gas Journal Sn\o hvit Hammerfest plate fin heat exchanger}
+    \item \texttt{ALPEMA plate fin LNG pressure drop minimum temperature approach}
+    \item \texttt{Aker Solutions Sn\o hvit precooling exchanger}
+    \item \texttt{Hammerfest LNG cold box precooling parallel plate fin cores}
+\end{enumerate}
+
+Findings:
+
+\begin{itemize}
+    \item WorleyParsons (2013) independently confirms plate-fin exchangers
+    in the first two stages of cooling.
+    \item OGJ (2007) confirms overall precooling to approximately
+    $-50~^\circ$C and heavy-hydrocarbon removal.
+    \item Linde's coil-wound exchanger brochure lists Hammerfest
+    Sn\o hvit among LNG applications, but does not provide the
+    NG precooler specifications.
+    \item ALPEMA material provides general plate-fin exchanger
+    design and hydraulic guidance, not Hammerfest-specific
+    specifications.
+    \item Jensen and Skogestad (2006) assume 0.5 bar for hot
+    flows in main heat exchangers and 0.2 bar for cold refrigerant
+    flows in main exchangers.
+\end{itemize}
+
+Still missing after Round D:
+
+\begin{itemize}
+    \item Vendor-specific thermal and hydraulic specifications.
+    \item Hammerfest-specific pressure drop.
+    \item UA, heat-transfer area and minimum temperature approach.
+    \item Exact vendor-defined core count.
+\end{itemize}
+
+% ============================================================
+% 6. EVERY SOURCE OPENED
+% ============================================================
+
+\section{Every Source Opened}
+
+\subsection{Repository sources}
+
+\begin{enumerate}
+    \item \textbf{HANDOFF.md.}\\
+    Public GitHub repository, root handoff file.\\
+    \url{https://raw.githubusercontent.com/sundaysiagian/830102726/main/HANDOFF.md}
+
+    \item \textbf{context/papers/README.md.}\\
+    Literature index in the public GitHub repository.\\
+    \url{https://raw.githubusercontent.com/sundaysiagian/830102726/main/context/papers/README.md}
+
+    \item \textbf{Seawater-cooler PDF.}\\
+    Located but not independently readable because the GitHub
+    embedded PDF viewer returned a loading screen.\\
+    \url{https://github.com/sundaysiagian/830102726/blob/main/equipment/01-seawater-cooler/seawatercooler-1\%20to\%2012.pdf}
+\end{enumerate}
+
+\subsection{Academic sources}
+
+\begin{enumerate}
+    \item \textbf{Jensen, J. B. (2003).}\\
+    \textit{Overordnet reguleringsstruktur for LNG anlegg}.\\
+    NTNU thesis, conducted in cooperation with Statoil.\\
+    Relevant locations:
+    \begin{itemize}
+        \item Section 2.2.4, pp.~7--8: separation and heavy hydrocarbons.
+        \item Section 3.1, p.~10: precooling refrigerant composition
+        and pressure levels.
+        \item Section 3.2, p.~12: exchanger units.
+        \item Section 4.6 and Section 4.6.1, p.~23:
+        plate-fin heat exchanger description.
+        \item Appendix E, Table E.4, p.~57: equipment volumes.
+        \item Appendix E, Table E.5, p.~58: NG stream temperatures.
+    \end{itemize}
+    Original PDF:\\
+    \url{https://skoge.folk.ntnu.no/diplom/diplom03/jensen/1_Rapporten/Rapporten.pdf}
+
+    \item \textbf{Jensen, J. B., and Skogestad, S. (2006).}\\
+    ``Optimal operation of a mixed fluid cascade LNG plant.''\\
+    \textit{16th European Symposium on Computer Aided Process
+    Engineering / 9th International Symposium on Process Systems
+    Engineering}, pp.~1569--1574.\\
+    DOI: \url{https://doi.org/10.1016/S1570-7946(06)80271-3}\\
+    Original PDF:\\
+    \url{https://skoge.folk.ntnu.no/publications/2006/jensen_pse06_lng/1455.pdf}\\
+    Relevant locations:
+    \begin{itemize}
+        \item p.~1571: model pressure-drop assumptions.
+        \item p.~1572: optimal NG temperatures.
+        \item p.~1573, Table 1: refrigerant pressure and composition.
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Industry sources}
+
+\begin{enumerate}
+    \item \textbf{Oil \& Gas Journal (2007).}\\
+    ``SPECIAL REPORT: Statoil to begin Sn\o hvit LNG operations
+    by yearend 2007.''\\
+    Published 9 April 2007.\\
+    Relevant sections: Sn\o hvit plant design and processing flow.\\
+    \url{https://www.ogj.com/general-interest/hse/article/17228683/special-report-statoil-to-begin-snhvit-lng-operations-by-yearend-2007}
+
+    \item \textbf{WorleyParsons (2013).}\\
+    \textit{CCS Learning from the LNG Sector}.\\
+    Published 12 December 2013.\\
+    Relevant location: Section 3.8.3, p.~23.\\
+    Global CCS Institute.\\
+    \url{https://www.globalccsinstitute.com/archive/hub/publications/120081/ccs-learnings-lng-sector-gccsi.pdf}
+
+    \item \textbf{Linde Engineering.}\\
+    Coil-wound heat exchanger brochure.\\
+    Hammerfest Sn\o hvit is listed among world-scale LNG
+    applications. The brochure concerns coil-wound exchangers,
+    not the NG precooling plate-fin equipment.\\
+    \url{https://assets.linde.com/-/media/global/engineering/engineering/home/products-and-services/plant-components/helium-solutions/coil-wound-heat-exchangers.pdf}
+\end{enumerate}
+
+\subsection{Standards and general technical references}
+
+\begin{enumerate}
+    \item \textbf{ALPEMA.}\\
+    Standards for brazed aluminium plate-fin heat exchangers.\\
+    \url{https://alpema.org/standards.html}
+
+    \item \textbf{ALPEMA.}\\
+    Applications information.\\
+    \url{https://www.alpema.org/applications.html}
+
+    \item \textbf{ALPEMA (2024).}\\
+    Addendum to the 4th Edition of ALPEMA Standards.\\
+    The research investigation encountered an accessible
+    Scribd-hosted copy.\\
+    \url{https://www.scribd.com/document/861540088/Addendum-to-4th-Edition-AlpemaStandards-2024-09}
+\end{enumerate}
+
+% ============================================================
+% 7. OTHER OBSERVATIONS
+% ============================================================
+
+\section{Other Observations}
+
+\subsection{Jensen and Skogestad pressure-table unit-label issue}
+
+The 2006 paper's Table 1 labels the pressure row as
+\texttt{[Pa]}, despite the numerical values and surrounding
+pressure conventions being in bar.
+
+The numerical values 6.45 and 2.00 were reported as bar in
+the research comparison, but the table's unit label should be
+flagged when reproducing the source.
+
+This is a source-presentation issue and should not be silently
+corrected.
+
+\subsection{ALPEMA temperature-approach guidance}
+
+The accessible ALPEMA material gives general guidance for
+minimum temperature approach of approximately 1--3 K,
+depending on application, in its 2024 addendum.
+
+This is general design guidance, not a Hammerfest specification.
+
+It must not be assigned to the NG precooler as though it
+were a plant-specific measured or design value.
+
+\subsection{Pressure-drop assumptions}
+
+Jensen and Skogestad (2006) report:
+
+\begin{quote}
+``0.5 bar for hot flows in main heat exchangers''
+\end{quote}
+
+They also specify 0.2 bar for cold refrigerant flows in
+main exchangers.
+
+These are model assumptions, not independently verified
+Hammerfest NG pressure-drop measurements.
+
+The 2003 thesis also neglects certain refrigerant-side
+pressure losses in its simplified model.
+
+\subsection{Separation-column architecture}
+
+The actual process has separation equipment between cooling
+stages. The process description identifies:
+
+\begin{enumerate}
+    \item NG passing through NG1A.
+    \item Cooled gas entering a separation column.
+    \item Heavy hydrocarbons being removed as liquid and sent
+    to fractionation.
+    \item Remaining gas passing through NG1B.
+    \item A second column removing further condensed material,
+    with material returned as reflux to the first column.
+\end{enumerate}
+
+The first column's feed temperature is associated with the
+NG1A outlet temperature of $-21~^\circ$C in the Statoil-derived
+stream table.
+
+The second separation-column feed temperature is associated
+with the NG1B outlet temperature of $-53~^\circ$C.
+
+These are reported stream temperatures, not independently
+verified current operating historian values.
+
+\subsection{Recommended provisional engineering basis}
+
+The research investigation recommended the following
+provisional basis for the next engineering document.
+
+\begin{center}
+\small
+\begin{longtable}{p{4.3cm}p{3.2cm}p{7.0cm}}
+\toprule
+\textbf{Parameter} & \textbf{Provisional value} & \textbf{Status} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Parameter} & \textbf{Provisional value} & \textbf{Status} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+
+NG inlet temperature & 13 $^\circ$C & Existing handoff basis. \\
+NG inlet pressure & 61.5 bar & Existing handoff basis. \\
+NG1A outlet temperature & $-21~^\circ$C & Partially supported; Statoil-derived thesis data. \\
+NG1B outlet temperature & $-53~^\circ$C & Partially supported; Statoil-derived thesis data. \\
+PRE1 evaporating pressure & 8.7 bar & Partially supported; reported process condition. \\
+PRE2 evaporating pressure & 3.3 bar & Partially supported; reported process condition. \\
+Ethane composition & 65 wt\% & Partially supported; reported process condition. \\
+Propane composition & 35 wt\% & Partially supported; reported process condition. \\
+Exchanger technology & Plate-fin & Confirmed by multiple descriptions. \\
+Parallel units & 2 per stage, provisionally & Partially supported. \\
+NG shares multistream exchanger & Yes & Supported by process description. \\
+NG pressure drop & \NF & Not established. \\
+UA / heat-transfer area & \NF & Not established. \\
+Minimum temperature approach & \NF & Not established. \\
+
+\end{longtable}
+\normalsize
+\end{center}
+
+\subsection{Important qualification}
+
+The two temperatures and refrigerant conditions are not
+necessarily a single internally consistent design operating
+point.
+
+They are taken from the 2003 Statoil-derived process
+description. The original underlying design records were
+not accessible.
+
+They should therefore be marked as partially supported,
+not fully confirmed, in the equipment document.
+
+The most valuable next source to obtain would be the original
+Sn\o hvit process design documentation or the vendor
+thermal/hydraulic datasheets for NG1A and NG1B.
+
+These could resolve the remaining questions concerning:
+
+\begin{itemize}
+    \item Core count.
+    \item UA.
+    \item Minimum temperature approach.
+    \item NG-side pressure drop.
+    \item Heat-transfer area.
+    \item Exact equipment operating conditions.
+\end{itemize}
+
+\subsection{Final research limitations}
+
+The following access limitations apply:
+
+\begin{itemize}
+    \item HANDOFF.md was successfully opened and read completely.
+    \item context/papers/README.md was successfully opened and read.
+    \item The original Jensen and Skogestad (2006) paper was opened.
+    \item The original Jensen (2003) NTNU thesis was opened.
+    \item The OGJ 2007 article was opened.
+    \item The relevant section of the 2013 Global CCS Institute
+    report was opened.
+    \item Linde's coil-wound exchanger brochure was opened.
+    \item The clean seawater-cooler PDF was located, but its final
+    summary page could not be independently inspected because
+    the embedded PDF viewer returned a loading screen.
+\end{itemize}
+
+No numerical value for UA, heat-transfer area, minimum
+temperature approach, or plant-specific NG pressure drop
+should be invented to fill these gaps.
+
+\end{document}

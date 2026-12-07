@@ -29,3 +29,4 @@ Jacobsen & Skogestad 2011 (IECR, active-constraint regions); Dirza & Skogestad 2
 local method); Halvorsen; Darby; IPOPT; CasADi. Full list in build.py `sources`.
 Worth getting as PDF: **Jacobsen & Skogestad 2011** and **Dirza & Skogestad 2024**
 (both drive the Method page), and **Alstad, Skogestad & Hori 2009** (exact local method).
+- jensen-2003-thesis.md — Jensen (2003) NTNU MSc with Statoil: Hammerfest precooling stream table, PR 65/35 wt%, 8.7/3.3 bar.
