@@ -20,6 +20,7 @@ Last update: Mon 7 Dec 2026, 16:45 WIB.
 5. Each of steps 9–12 starts on a new page.
 6. Two PDF versions per equipment: clean, and a guide copy (red boxes and numbers marking presentation order).
 7. Keep every presentation script the user asks for; compile them coherently on request.
+9. **Search prompts are always given in the chat**, as one paste-ready block (template + filled task), whenever a new equipment or a new number needs sourcing.
 8. **Every equipment PDF ends with a summary table of all plugged-in numbers and assumptions** ("Ringkasan angka dan asumsi"): No | Besaran | Nilai | Status | Sumber atau dasar. Status is one of: **Terkonfirmasi** (a quote matches the number and how we use it), **Sebagian** (a source exists but for another unit, plant or context, or the number is computed from an unconfirmed one), **Belum** (no source, our choice). End with one line naming the entries that matter most. Purpose: Pak Risvan accepts the method; he only needs to judge the numbers.
 
 ## 2. Risvan's 12 steps (verbatim)
@@ -43,7 +44,7 @@ One folder and one 1–12 PDF per equipment. Order follows the NG path first, th
 | # | Equipment (site key) | Folder / PDF | Status |
 |---|---|---|---|
 | 1 | Feed gas seawater cooler (`swcooler`, NG part) | `equipment/01-seawater-cooler/` | Done, presented 4 Dec. Assumption table added (page 9, 26 entries). Rework needed (Section 6). |
-| 2 | NG precooler, two stages MP 6.45 bar / LP 2.0 bar (`pfhe`, NG core) | `equipment/02-ng-precooler/` | **Next.** This is Risvan's "HX complex double stage". |
+| 2 | NG precooler, two stages MP 6.45 bar / LP 2.0 bar (`pfhe`, NG core) | `equipment/02-ng-precooler/` | **In progress.** Steps 1-3 done (`code/steps1_2.py`, `code/model.py`, `ngp_step3_TQ.png`). Next: steps 4-8. |
 | 3 | Refrigerant precooler (LR, SR, PR liquid; MP + LP) (`pfhe`, refrigerant core) | `equipment/03-ref-precooler/` | Not started |
 | 4 | Liquefaction SWHE (`lchx`) | `equipment/04-liquefaction-swhe/` | Not started |
 | 5 | Subcooling SWHE (`schx`) | `equipment/05-subcooling-swhe/` | Not started |
@@ -113,14 +114,12 @@ Note: for valves, drums and expanders, several steps are trivial (no DOF of thei
 - [ ] Dynamic model: first-order lag + mass/energy balance; tune PID with SIMC, compare Ziegler–Nichols.
 - [ ] Find a source for the 40 °C gas inlet, or replace it.
 
-## 7. Next: equipment 2 — NG precooler (two stages)
-Plan for the 12 steps:
-- Inputs: NG from equipment 1 (13 °C, 61.5 bar, 1000 mol/s). PR boiling at MP 6.45 bar and LP 2.0 bar (Jensen & Skogestad 2006).
-- Outputs: NG at about −50 °C to the liquefaction SWHE; PR vapour (MP, LP) to compressor suction.
-- Model: two cores in series on the NG side. Each core: NG energy balance, PR evaporation balance, Q = UA·ΔT (boiling side near-isothermal, so LMTD with one constant cold temperature). Watch the pinch inside each core, not only at the ends.
-- Key check: around −50 °C and 60 bar the NG starts to condense (site SRK model: ~4 % liquid at −51.5 °C). Phase check needed with PR.
-- Candidate DOF: PR flow to each stage (level valves), or the intermediate NG temperature between MP and LP. Costs: PR compressor power at MP and LP suction.
-- Search prompts to send (GPT + Neon): plant temperature of NG after precooling at Hammerfest; PR pressure levels; precooler type and UA or area.
+## 7. Next: equipment 2 — NG precooler (two stages), state after steps 1-3
+- Steps 1-2 (Peng-Robinson, `code/steps1_2.py`): NG 13 °C / 61.5 bar in; -17.25 °C / 61.0 bar after MP stage; -51.45 °C / 60.5 bar after LP stage (outlet temperatures = Jensen & Skogestad 2006 optimum, a model result). Duty 1.502 + 2.359 MW. NG dew point -47.7 °C at 60.5 bar, so 3.0 % liquid at the LP outlet.
+- PR: 37.70 % C2 / 62.30 % C3 at 6.45 and 2.00 bar (J&S 2006 Table 1, optimised values). Boils over a range: -20.2 to -2.4 °C at 6.45 bar, -55.2 to -35.5 °C at 2.00 bar. Dew + 10 K at 6.45 bar = 7.59 °C (the seawater cooler's C2).
+- Step 3 (`code/model.py`): counter-current, 200 equal-duty segments, PT flash on both sides, PR in as saturated liquid, out at dew + 10 K [assumption: J&S style; a real thermosiphon returns two-phase to a drum]. Design UA: MP 263.95 kW/K, LP 492.78 kW/K. Pinch: MP 2.96 K at the cold end; LP 2.80 K inside the stage (79 % of duty, near where the NG starts condensing). One end-to-end LMTD would be wrong by +40 % (MP) and -16 % (LP), so the segmented model is needed. Closure: operation mode with design UA returns -17.25 / -51.45 °C.
+- Response at fixed UA: NG temperature after each stage follows that stage's PR pressure (MP 5.5→7.5 bar gives -22.9→-11.3 °C after MP; LP 2.0→2.6 bar gives -51.5→-45.1 °C after LP).
+- Open: the cost of the NG outlet temperature (effect on liquefaction), the PR compressor power per stage for the objective, and plant values for every number above (search prompt sent 7 Dec).
 
 ## 8. File map
 - `equipment/01-seawater-cooler/seawatercooler-1 to 12.pdf`: the 12 steps, ending with the assumption table (clean version).
