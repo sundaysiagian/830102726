@@ -21,7 +21,7 @@ Last update: Mon 7 Dec 2026, 16:45 WIB.
 6. Two PDF versions per equipment: clean, and a guide copy (red boxes and numbers marking presentation order).
 7. Keep every presentation script the user asks for; compile them coherently on request.
 8. **Every equipment PDF ends with a summary table of all plugged-in numbers and assumptions** ("Ringkasan angka dan asumsi"): No | Besaran | Nilai | Status | Sumber atau dasar. Status is one of: **Terkonfirmasi** (a quote matches the number and how we use it), **Sebagian** (a source exists but for another unit, plant or context, or the number is computed from an unconfirmed one), **Belum** (no source, our choice). End with one line naming the entries that matter most. Purpose: Pak Risvan accepts the method; he only needs to judge the numbers.
-9. **Search prompts are always given in the chat**, as one paste-ready block (template + filled task), whenever a new equipment or a new number needs sourcing.
+9. **Search prompts are always given in the chat**, as one paste-ready block (template + filled task), whenever a new equipment or a new number needs sourcing. The answering assistant states its name and returns everything as one compilable .tex file; the user attaches those .tex files here (shared chat links cannot be read: the pages load their content by script) and they are kept in `research/<equipment>/<assistant>-<date>.tex`.
 
 ## 2. Risvan's 12 steps (verbatim)
 1. Informasi input (pressure, temperature, flow, composition)
@@ -140,6 +140,8 @@ Note: for valves, drums and expanders, several steps are trivial (no DOF of thei
 ```
 You are an independent research assistant for a final-year engineering project. Your job is to find and verify numbers from primary sources. You are not here to agree with us: a contradiction or a NOT FOUND is as useful to us as a confirmation.
 
+First line of your answer: your model name and version, today's date, and whether web browsing was on.
+
 STEP 0. Read the context first.
 Open the public GitHub repository https://github.com/sundaysiagian/830102726. Read HANDOFF.md in the repository root completely. Then read context/papers/README.md and the finished example in equipment/01-seawater-cooler/ (the last page of the PDF lists every number and its status). From HANDOFF.md, note: the plant (Hammerfest LNG / Snøhvit, System 25, Statoil-Linde mixed fluid cascade), the model boundary, the equipment we are working on (the "Next" section), and the numbers already sourced, so you do not repeat that work. If you cannot open the repository, stop and say so. Do not guess what it contains.
 
@@ -162,10 +164,16 @@ STEP 4. Rules.
 - Treat the numbers in HANDOFF.md as claims to be checked, not as facts. If a source contradicts one of them, say so clearly.
 - No preferred answer. Do not lean towards the values we already use.
 
-STEP 5. Output.
-1. A table: Quantity | Value found | Exact quote | Full citation with page | Link or DOI | Scope (Hammerfest / MFC general / LNG general) | Type (measured / design / model) | Confidence (high, medium, low) and why.
-2. Contradictions with HANDOFF.md, if any.
-3. NOT FOUND items, each with the search terms and sources you tried.
+STEP 5. Output: one complete LaTeX file.
+Your whole answer, after the first line, is ONE complete LaTeX document in ONE code block, ready to save as a .tex file and compile with pdflatex. Use only these packages: inputenc (utf8), fontenc (T1), lmodern, geometry, booktabs, longtable, array, hyperref, xurl. Escape LaTeX special characters (% & _ # $). Put every URL in \url{}. Leave nothing out: this file is the only part of your work we will read.
+The document has these sections, in this order:
+1. Header: your model name and version, date, browsing on or off, and the task in one sentence.
+2. Results: a longtable with columns Quantity | Value found | Exact quote (original language) | English translation | Full citation with page, table or section | URL or DOI | Scope (Hammerfest / MFC general / LNG general) | Type (measured / design / model) | Confidence (high, medium, low) and why. One row per value per source: if two sources give a value, two rows.
+3. Contradictions with HANDOFF.md, each with both values and both sources.
+4. NOT FOUND: each item, with the queries and sources you tried for it.
+5. Search log: for each round (A, B, C, D), every query you ran, word for word, and what came back (useful, nothing, paywalled, could not open).
+6. Every source you opened, including those that gave nothing, with full citation and URL.
+7. Anything else you noticed that could matter to the task, clearly separated from the results.
 ```
 
 ### [TASK] for the current equipment (NG precooler, two stages)
