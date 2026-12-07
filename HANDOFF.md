@@ -1,7 +1,7 @@
 # HANDOFF — TA2627.01.038 LNG Control (W15)
 
 Read this first in every session (Claude, GPT, Gemini Neon). Update it after every milestone.
-Last update: Mon 7 Dec 2026.
+Last update: Mon 7 Dec 2026, 16:45 WIB.
 
 ---
 
@@ -13,8 +13,8 @@ Last update: Mon 7 Dec 2026.
 - Model boundary: feed → precooling (NG precooler + refrigerant precooler) → liquefaction SWHE → subcooling SWHE → LNG. Scrub column and NRU are outside the model.
 
 ## 1. Rules (keep)
-1. **Where things live.** This HANDOFF.md is in the repo root (private GitHub repo `sundaysiagian/ta2627.01.038`) so other assistants can read it; a copy is in W15. The equipment PDFs, LaTeX and scripts stay local in `D:\ITB\Semester 7\Akademik\EL4090 - Proposal Proyek Akhir\W15`. Never make the repo or site public (P&ID redrawn from a restricted Statoil drawing).
-2. **No mention of AI/LLM use** in any document for Pak Risvan. AI use goes in a separate report.
+1. **Where things live.** Public repo: https://github.com/sundaysiagian/830102726 (public since 7 Dec 2026, approved by the supervisor). This HANDOFF.md is in its root. Equipment work is in `equipment/NN-name/` (PDFs, LaTeX, presentation script, `code/`). Local working copy: `D:\ITB\Semester 7\Akademik\EL4090 - Proposal Proyek Akhir\W15`, one folder per equipment. The website is still deployed from the private repo `sundaysiagian/ta2627.01.038`.
+2. Equipment documents contain only the engineering content: no notes on tools or workflow.
 3. **Every number has a verbatim source** (author, year, page, exact sentence). Verbatim quotes go in a box in the PDF. Anything without a source is flagged **[ASUMSI]**.
 4. Chat explanations: English, brief. Documents and presentation scripts: Bahasa Indonesia, straightforward, semi-casual, Kompas-like. "Necessary. Sufficient. Not over." If a sentence is confusing on first read, rewrite it. No analogies.
 5. Each of steps 9–12 starts on a new page.
@@ -42,17 +42,17 @@ One folder and one 1–12 PDF per equipment. Order follows the NG path first, th
 
 | # | Equipment (site key) | Folder / PDF | Status |
 |---|---|---|---|
-| 1 | Feed gas seawater cooler (`swcooler`, NG part) | `SeawaterCooler-*`, `seawatercooler-1 to 12.pdf` | Done, presented 4 Dec. Assumption table added (page 9, 26 entries). Rework needed (Section 6). |
-| 2 | NG precooler, two stages MP 6.45 bar / LP 2.0 bar (`pfhe`, NG core) | `NGPrecooler/` | **Next.** This is Risvan's "HX complex double stage". |
-| 3 | Refrigerant precooler (LR, SR, PR liquid; MP + LP) (`pfhe`, refrigerant core) | `RefPrecooler/` | Not started |
-| 4 | Liquefaction SWHE (`lchx`) | `LiquefactionSWHE/` | Not started |
-| 5 | Subcooling SWHE (`schx`) | `SubcoolingSWHE/` | Not started |
-| 6 | Refrigerant seawater coolers and PR condenser (`swcooler`, refrigerant part) | `RefSWCoolers/` | Not started (reuses model of #1) |
-| 7 | Refrigerant compressors PR/LR/SR (`compressor`) | `Compressors/` | Not started |
-| 8 | JT valves and level valves (`jtvalve`) | `Valves/` | Not started |
-| 9 | Liquid expanders (`expander`) | `Expanders/` | Not started |
-| 10 | Drums and flash separators (`drum`) | `Drums/` | Not started |
-| 11 | Ratio control, refrigerant make-up FF-1/2/3 (`takeoff`) | `RatioControl/` | Not started |
+| 1 | Feed gas seawater cooler (`swcooler`, NG part) | `equipment/01-seawater-cooler/` | Done, presented 4 Dec. Assumption table added (page 9, 26 entries). Rework needed (Section 6). |
+| 2 | NG precooler, two stages MP 6.45 bar / LP 2.0 bar (`pfhe`, NG core) | `equipment/02-ng-precooler/` | **Next.** This is Risvan's "HX complex double stage". |
+| 3 | Refrigerant precooler (LR, SR, PR liquid; MP + LP) (`pfhe`, refrigerant core) | `equipment/03-ref-precooler/` | Not started |
+| 4 | Liquefaction SWHE (`lchx`) | `equipment/04-liquefaction-swhe/` | Not started |
+| 5 | Subcooling SWHE (`schx`) | `equipment/05-subcooling-swhe/` | Not started |
+| 6 | Refrigerant seawater coolers and PR condenser (`swcooler`, refrigerant part) | `equipment/06-ref-sw-coolers/` | Not started (reuses model of #1) |
+| 7 | Refrigerant compressors PR/LR/SR (`compressor`) | `equipment/07-compressors/` | Not started |
+| 8 | JT valves and level valves (`jtvalve`) | `equipment/08-valves/` | Not started |
+| 9 | Liquid expanders (`expander`) | `equipment/09-expanders/` | Not started |
+| 10 | Drums and flash separators (`drum`) | `equipment/10-drums/` | Not started |
+| 11 | Ratio control, refrigerant make-up FF-1/2/3 (`takeoff`) | `equipment/11-ratio-control/` | Not started |
 
 Outside the model boundary (no 1–12 PDF): scrub column, NRU and end flash (System 27 appears only as the make-up source for FF-3), power island (gas turbine generators; enters only as compressor power demand).
 
@@ -123,20 +123,18 @@ Plan for the 12 steps:
 - Search prompts to send (GPT + Neon): plant temperature of NG after precooling at Hammerfest; PR pressure levels; precooler type and UA or area.
 
 ## 8. File map
-- `W15/SeawaterCooler-1-2/`  steps 1–2 tex/pdf
-- `W15/SeawaterCooler-3/`    model_v2.py (PR model), eos.py, tex/pdf/png
-- `W15/SeawaterCooler-4-7/`  disturbances.py
-- `W15/SeawaterCooler-8/`    constraints_check.py
-- `W15/SeawaterCooler-9-12/` steps9_12.py (contour + IPOPT), soc_fair.py (multistart, back-off, 36 cases), contour PNG
-- `W15/seawatercooler-1 to 12.pdf` (clean), `seawatercooler-1 to 12 (panduan).pdf` (guide)
-- `W15/naskah-presentasi.pdf` presentation script (Indonesian)
-- Repo (local only for this work): `optim/cooler/` mirrors the scripts; `optim/mfc/` full MFC CasADi model (operation optimum 10.708 MW).
+- `equipment/01-seawater-cooler/seawatercooler-1 to 12.pdf`: the 12 steps, ending with the assumption table (clean version).
+- `equipment/01-seawater-cooler/seawatercooler-1 to 12 (panduan).pdf`: same, with red boxes and numbers marking presentation order.
+- `equipment/01-seawater-cooler/naskah-presentasi.pdf`: presentation script (Indonesian).
+- `equipment/01-seawater-cooler/code/`: `eos.py` (Peng-Robinson), `model_v2.py` (cooler model, steps 1-3), `disturbances.py` (step 4), `constraints_check.py` (step 8), `steps9_12.py` (contour map + IPOPT), `soc_fair.py` (multistart, back-off, 36 disturbance cases). Run from inside `code/`.
+- `optim/mfc/`: full MFC plant model in CasADi (operation optimum 10.708 MW).
+- `context/papers/`: one note per paper; `papers/`: the PDFs.
 
 ## 9. Workflow between agents
 - **Claude**: modelling, derivations, code, LaTeX, scripts, final check. Reads and writes W15 and the repo directly.
 - **GPT** and **Gemini Neon**: source hunting with exact quotes. Send both the same prompt (below) and compare. Any number that matters needs agreement, or a clear explanation of the disagreement.
 - No number enters a document until its quote is checked in the source itself.
-- The repo is private. GPT and Gemini can only read it through the user's connected GitHub account. If an assistant cannot open it, attach this file instead.
+- The repo is public; no account connection is needed to read it.
 
 ### Search prompt template (copy, fill in [TASK])
 
@@ -144,7 +142,7 @@ Plan for the 12 steps:
 You are an independent research assistant for a final-year engineering project. Your job is to find and verify numbers from primary sources. You are not here to agree with us: a contradiction or a NOT FOUND is as useful to us as a confirmation.
 
 STEP 0. Read the context first.
-Open the GitHub repository sundaysiagian/ta2627.01.038 (private; use my connected GitHub account). Read HANDOFF.md in the repository root completely. Then read CLAUDE.md and context/papers/README.md. From HANDOFF.md, note: the plant (Hammerfest LNG / Snøhvit, System 25, Statoil-Linde mixed fluid cascade), the model boundary, the equipment we are working on (the "Next" section), and the numbers already sourced, so you do not repeat that work. If you cannot open the repository, stop and say so. Do not guess what it contains.
+Open the public GitHub repository https://github.com/sundaysiagian/830102726. Read HANDOFF.md in the repository root completely. Then read context/papers/README.md and the finished example in equipment/01-seawater-cooler/ (the last page of the PDF lists every number and its status). From HANDOFF.md, note: the plant (Hammerfest LNG / Snøhvit, System 25, Statoil-Linde mixed fluid cascade), the model boundary, the equipment we are working on (the "Next" section), and the numbers already sourced, so you do not repeat that work. If you cannot open the repository, stop and say so. Do not guess what it contains.
 
 STEP 1. The task.
 [TASK]
@@ -157,7 +155,7 @@ Round D, industry and standards: Linde Engineering publications on the MFC proce
 After each round, write what you found and what is still missing, then change your terms for the next round. If a round finds the answer, still run the others to cross-check it.
 
 STEP 3. Verify every number.
-Open the source itself, not a summary, a search snippet or another AI's answer. For each number give: the exact sentence as written (original language, plus an English translation if needed); author, year, title, journal or publisher; page, table or section; URL or DOI. State whether the value is for Hammerfest/Snowhite specifically, for MFC plants in general, or for LNG plants in general, and whether it is a measured, design, or simulation/model value. If sources disagree, report all of them; do not pick one silently.
+Open the source itself, not a summary, a search snippet or another AI's answer. For each number give: the exact sentence as written (original language, plus an English translation if needed); author, year, title, journal or publisher; page, table or section; URL or DOI. State whether the value is for Hammerfest/Snøhvit specifically, for MFC plants in general, or for LNG plants in general, and whether it is a measured, design, or simulation/model value. If sources disagree, report all of them; do not pick one silently.
 
 STEP 4. Rules.
 - Never estimate, round, interpolate or calculate a value and present it as found. If it is not found, write NOT FOUND.
@@ -184,4 +182,4 @@ Equipment: the NG precooler (two stages, HANDOFF.md section 7). For Hammerfest L
 ```
 
 ## 10. Starting a new chat
-Paste: "Read HANDOFF.md (repo root, or W15) first, then continue with section 7." That is enough context; this file replaces the chat history.
+Paste: "Read HANDOFF.md in https://github.com/sundaysiagian/830102726 (or W15) first, then continue with section 7." That is enough context; this file replaces the chat history.
