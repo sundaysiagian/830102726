@@ -1,0 +1,325 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,tabularx,array,tikz,enumitem}
+\usepackage[margin=1.5cm,top=1.3cm,bottom=1.4cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{arrows.meta}
+\usepackage{graphicx,xcolor,listings,tcolorbox}
+\newtcolorbox{kutipan}[1]{colback=gray!4,colframe=black!60,boxrule=0.5pt,arc=0pt,left=4pt,right=4pt,top=2pt,bottom=2pt,fontupper=\itshape,after={\par\vspace{-2pt}{\small\hfill #1}\par}}
+\lstset{language=Python,basicstyle=\ttfamily\footnotesize,commentstyle=\color{teal!70!black},keywordstyle=\color{blue!60!black},frame=single,framerule=0.3pt,rulecolor=\color{gray},backgroundcolor=\color{gray!5},columns=fullflexible,keepspaces=true,aboveskip=3pt,belowskip=2pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\setlist{itemsep=1pt,topsep=2pt}
+\newcommand{\q}[1]{\emph{``#1''}}
+\newcommand{\pt}[1]{\section*{#1}}
+\begin{document}
+
+{\Large\bfseries Precooler NG1A + NG1B, Hammerfest LNG: langkah 1--12}\\[2pt]
+TA2627.01.038. Model steady state, satu alat multistream per tahap, Peng--Robinson. Equipment 2 (NG precooler) dan equipment 3 (refrigerant precooler) digabung; alasannya di halaman ini. Tanda \textbf{[asumsi]} berarti belum ada sumbernya.
+
+%======================================================================
+\pt{Kenapa equipment 2 dan 3 digabung}
+
+Di daftar semula, precooler dipecah dua: equipment 2 mendinginkan gas alam (NG), equipment 3 mendinginkan tiga aliran refrigeran (PR cair, LR, SR). Setelah dicek, keduanya ternyata satu alat yang sama dan biayanya tidak bisa dijumlah terpisah. Tiga temuan:
+
+\textbf{1. Table E.5 menunjukkan satu alat multistream.} Jensen (2003), basis desain dari Statoil, mendaftar lima aliran yang masuk tiap tahap precooler, bukan dua alat terpisah. Keempat aliran panas punya suhu masuk dan keluar yang identik, dan semuanya didinginkan oleh satu aliran PR yang menguap:
+
+\begin{kutipan}{Jensen (2003), Tabel E.5 (kg/h, $T_{in}\to T_{out}$ °C); catatan \texttt{context/papers/jensen-2003-thesis.md}}
+NG1A: PR menguap 969\,466 ($-24\to-9$); NG 627\,101 ($12\to-21$); PR cair 1\,606\,918 ($12\to-21$); LR 434\,260 ($12\to-21$); SR 463\,642 ($12\to-21$). NG1B: PR menguap 505\,572 ($-55\to-27$); NG 613\,706 ($-27\to-53$); PR cair 551\,308 ($-21\to-53$); LR, SR ($-21\to-53$).
+\end{kutipan}
+
+Identitas aliran (Jensen 2003, hlm.\,22 §4.6 dan hlm.\,10 §3.1): 1 = PR dingin (menguap), 2 = NG, 3 = PR cair (panas, \emph{Forkj\o ler}), 4 = refrigeran likuefaksi LR (\emph{Mellomkj\o ler}, HP sekitar 20 bar), 5 = refrigeran subcooling SR (\emph{Etterkj\o ler}, HP sekitar 38 bar di tesis; Havtil 2023 melaporkan 43 barg di ujung dingin). NG1A dan NG1B adalah plate-fin heat exchanger (Jensen 2003 §4.6.1--4.6.2).
+
+\begin{kutipan}{Mosbergvik (2007), Oil \& Gas Journal}
+Liquefaction and subcooling take place in the SWHEs and precooling in a plate-fin heat exchanger.
+\end{kutipan}
+
+\textbf{2. Model NG-saja untuk tahap LP tidak feasible.} Kalau precooler dipecah dan NG didinginkan sendiri, tahap LP tidak bisa jalan. NG masuk NG1B pada $-27$\,°C, sedangkan PR di tahap LP keluar di sisi hangat pada $-27$\,°C juga: gap suhu di ujung hangat jadi 0 K, panas tidak bisa mengalir (cek di \texttt{ng-only-check/}). Supaya model NG-saja jalan, PR keluar harus dipaksa ke $-30$\,°C (3 K di bawah NG masuk) \textbf{[asumsi]}. Di kilang asli ini tidak perlu: PR dipanaskan oleh ketiga aliran panas lain yang masuk pada $-21$\,°C, lebih hangat dari NG. Jadi tahap LP memang multistream.
+
+\textbf{3. Biaya terkopel lewat tekanan PR bersama, jadi tidak bisa dijumlah.} Gas dan ketiga aliran refrigeran mendidihkan PR yang sama pada dua tekanan yang sama (MP 8,7 bar, LP 3,3 bar). Berapa PR yang harus diuapkan, dan berapa daya kompresor PR untuk memampatkannya kembali, bergantung pada total panas keempat aliran, bukan pada tiap aliran sendiri. Biaya NG dan biaya refrigeran tidak bisa dijumlah terpisah: menaikkan beban satu aliran menaikkan tekanan dan laju PR untuk semua. Karena itu optimasi harus memakai satu fungsi objektif untuk alat gabungan.
+
+Catatan posisi: ekspander ada setelah NG2/NG3, bukan di antara NG1A dan NG1B. Kolom pemisah kedua mengikuti NG1B.
+
+%======================================================================
+\clearpage
+\pt{Langkah 1--2. Masukan dan keluaran}
+
+Precooler punya dua tahap seri, masing-masing satu alat multistream. Gas dan tiga refrigeran (sisi panas) didinginkan oleh PR yang menguap (sisi dingin).
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\footnotesize]
+\draw[thick] (0,0) rectangle (3.4,1.6); \node at (1.7,0.8) {NG1A (MP)};
+\draw[thick] (5.4,0) rectangle (8.8,1.6); \node at (7.1,0.8) {NG1B (LP)};
+\draw[->,thick,blue!70!black] (-2.3,1.25) -- (0,1.25) node[pos=0,left,align=right]{NG, PR cair,\\LR, SR: 12\,°C};
+\draw[->,thick,blue!70!black] (3.4,1.25) -- (5.4,1.25) node[midway,above,align=center]{$-21$\,°C};
+\draw[->,thick,blue!70!black] (8.8,1.25) -- (11.0,1.25) node[pos=1,right,align=left]{$-53$\,°C};
+\node at (4.4,1.72) {\scriptsize kolom}; \node at (4.4,0.55) {\scriptsize NG $-27$\,°C};
+\draw[->,thick,teal] (1.7,-1.1) -- (1.7,0) node[pos=0,below,align=center]{PR menguap\\8,7 bar};
+\draw[->,thick,teal] (7.1,-1.1) -- (7.1,0) node[pos=0,below,align=center]{PR menguap\\3,3 bar};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Suhu dan laju (skala kilang, Jensen 2003 Tabel E.5).} NG masuk precooler $12$\,°C, keluar NG1A $-21$\,°C, keluar NG1B $-53$\,°C. Keempat aliran panas berbagi suhu ini. PR menguap: $-24\to-9$\,°C (MP), $-55\to-27$\,°C (LP).
+
+\begin{tabularx}{\textwidth}{@{}l l l l L@{}}
+\toprule
+Aliran & Laju (kg/h) & $T$ masuk/keluar & $P$ (bar) & Sumber dan status\\
+\midrule
+NG & 627\,101 / 613\,706 & $12\to-21$ / $-27\to-53$ & 62 (hot) & Tabel E.5; $P$: J\&S (2006) 61,5 + 0,5 bar\\
+PR cair (panas) & 1\,606\,918 / 551\,308 & $12\to-21$ / $-21\to-53$ & 24 & Tabel E.5; $P$ 24 bar \textbf{[asumsi]}, teks 21 bar\\
+LR & 434\,260 & $12\to-21$ / $-21\to-53$ & 20 & Tabel E.5; teks §3.1\\
+SR & 463\,642 & $12\to-21$ / $-21\to-53$ & 38 & Tabel E.5; 38 bar (tesis), 43 barg (Havtil)\\
+PR menguap & dihitung & $-24\to-9$ / $-55\to-27$ & 8,7 / 3,3 & laju dari neraca energi (langkah 3)\\
+\bottomrule
+\end{tabularx}
+
+\textbf{Komposisi (Tabel E.1, wt\% $\to$ mol\%).}
+\begin{itemize}
+\item NG: N$_2$/CH$_4$/C$_2$H$_6$/C$_3$H$_8$ = 1,81 / 94,62 / 2,80 / 0,77\,\% mol (dari 3/90/5/2 wt\%). Surrogat 4 komponen; gas asli punya C$_4+$.
+\item PR: C$_2$/C$_3$ = 73,14 / 26,86\,\% mol. Sumbernya Jensen (2003, hlm.\,10 §3.1):
+\end{itemize}
+\begin{kutipan}{Jensen (2003), hlm.\,10 §3.1}
+etan og propan (henholdsvis 65 og 35 vekt\%)
+\end{kutipan}
+(etana dan propana, masing-masing 65 dan 35 wt\%; = 73,14/26,86\,\% mol). LR: 0/9,12/87,56/3,32\,\% mol (0/5/90/5 wt\%). SR: 7,43/64,88/27,69/0\,\% mol (10/50/40 wt\% N$_2$/C$_1$/C$_2$); Havtil (2023) memberi 53/35/11\,\% C$_1$/C$_2$/N$_2$.
+
+\textbf{Kolom di antara tahap.} Setelah NG1A ada kolom pemisah yang membuang hidrokarbon berat. NG turun 627\,101 $\to$ 613\,706 kg/h ($-2{,}14$\,\%) dan masuk NG1B 6 K lebih dingin ($-27$\,°C, bukan $-21$\,°C). Tekanan kolom tidak diketahui.
+
+\textbf{Fasa keluar.} Pada surrogat 4 komponen, PR cair (panas) tetap cair; LR mengembun sebagian di NG1A (uap 1,000 $\to$ 0,117), sisanya di NG1B; SR masih uap di NG1A, mengembun sebagian di NG1B. NG tetap gas sampai mulai mengembun di NG1B.
+
+\textbf{Cek neraca energi tabel Statoil (Peng--Robinson, komposisi tesis).} Dengan tekanan teks (PR 21, LR 20, SR 38 bar) NG1A tidak tutup (dingin/panas 0,46: PR masuk dua fasa, LR mengembun di NG1A); dengan PR di atas 23,5 bar (cair pada 12\,°C) dan LR di bawah 13,4 bar (uap pada $-21$\,°C) NG1A tutup (1,03) tetapi NG1B lebih 45 MW panas dari dingin (rasio 0,56), sekitar kalor laten LR. Tidak ada pasangan tekanan yang menutup kedua tahap. Semua aliran panas di Tabel E.5 punya suhu identik, jadi baris sisi panas tampak seperti masukan model yang disederhanakan, bukan neraca terukur. Baris NG dan PR dingin konsisten dengan Peng--Robinson.
+
+%======================================================================
+\clearpage
+\pt{Langkah 3. Model}
+
+Satu alat multistream per tahap. Semua aliran panas digabung jadi satu kurva komposit, didinginkan oleh PR yang menguap. UA dicari dari kurva komposit itu.
+
+\textbf{Asumsi}
+\begin{itemize}
+\item \textbf{Steady state, lumped, counter-current.} Sama seperti seawater cooler.
+\item \textbf{Satu tekanan per aliran panas [A2].} Tiap aliran panas pada tekanan tetap = masuk $-$ 0,25 bar (rata-rata dari penurunan 0,5 bar, J\&S 2006). PR dingin pada 8,7 / 3,3 bar tetap.
+\item \textbf{Semua aliran panas keluar pada satu suhu [A3].} Seperti yang ditunjukkan Tabel E.5.
+\item \textbf{Satu UA per tahap pada kurva komposit [A4].} $N$ segmen berdurasi panas sama, counter-current.
+\item \textbf{Laju PR menguap dari neraca energi [A5].} Laju di Tabel E.5 dipakai sebagai pembanding.
+\item \textbf{$P$ PR cair 24 bar [A1].} Cair pada 12\,°C butuh $\ge$ 23,5 bar (tekanan gelembung 65/35 wt\% C$_2$/C$_3$). Pada 21 bar Peng--Robinson memberi PR 48\,\% uap, padahal PR keluar seawater condenser sebagai cairan.
+\end{itemize}
+
+\textbf{Komposit.} Entalpi tiap aliran dihitung PT-flash Peng--Robinson (uap, cair, dua fasa). Entalpi aliran panas dijumlah pada tiap suhu; itu kurva panas. PR yang menguap adalah kurva dingin. Laju PR dicari supaya kurva dingin menutup seluruh beban panas antara ujung hangat dan dingin.
+
+\begin{center}\includegraphics[width=\textwidth]{precooler_step3_composite.png}\end{center}
+
+\textbf{Hasil.}
+\begin{tabularx}{\textwidth}{@{}l l l l L@{}}
+\toprule
+Tahap & Beban panas & UA & Pinch & PR menguap dibutuhkan\\
+\midrule
+NG1A (MP) & 116,8 MW & 13,57 MW/K & 3,0 K (ujung dingin) & 1400 t/h vs 969 t/h (Tabel E.5), 1,44$\times$\\
+NG1B (LP) & 67,3 MW & 9,75 MW/K & 2,0 K (ujung dingin) & 574 t/h vs 506 t/h, 1,14$\times$\\
+\bottomrule
+\end{tabularx}
+
+Beban NG1A terbagi: NG 16,2; PR cair 45,6; LR 45,1 (termasuk mengembun ke 11,7\,\% uap); SR 9,9 MW. NG1B: NG 16,4; PR cair 12,6; LR 16,6; SR 21,8 MW. Keduanya pinch di ujung dingin, jadi UA ditentukan di sana.
+
+\textbf{Kekurangan refrigerasi Tabel E.5.} Kedua tahap butuh 1860--1970 t/h PR menguap (tekanan LR 12--20 bar), padahal tabel mencatat 1475 t/h menguap dan 1607 t/h bersirkulasi. Tabel yang diterbitkan kurang sekitar 25--35\,\% dari refrigerasi yang dibutuhkan aliran panasnya. Ini dilaporkan di ringkasan, tidak disembunyikan: aliran panas Tabel E.5 kemungkinan masukan model yang disederhanakan.
+
+%======================================================================
+\clearpage
+\pt{Langkah 4. Disturbance}
+Variabel yang masuk precooler, berubah sendiri, dan tidak diatur di sini. UA tetap pada nilai desain; PR masuk pada fraksi uap tetap dan keluar pada superheat tetap seperti data kilang.
+
+\begin{tabularx}{\textwidth}{@{}l L l@{}}
+\toprule
+Disturbance & Penyebab & Pengaruh ke $J$ (nominal 49,73 MW)\\
+\midrule
+Throughput (semua laju panas $\pm$10\,\%) & produksi kilang & 90\,\% $\to$ 44,18 MW; 110\,\% $\to$ 55,27 MW\\
+Suhu masuk aliran panas (10--14\,°C) & seawater cooler di hulu & 10\,°C $\to$ 48,55 MW; 14\,°C $\to$ 55,59 MW\\
+Suhu PR cair dari kondensor (10--16\,°C) & air laut lewat kondensor PR & 10\,°C $\to$ 49,00 MW; 16\,°C $\to$ 61,22 MW\\
+\bottomrule
+\end{tabularx}
+Disturbance terkuat adalah suhu PR cair dari kondensor: pada 16\,°C biaya naik 11,5 MW. Artinya air laut, lewat kondensor PR, adalah gangguan utama precooler, sama seperti pada seawater cooler.
+
+\pt{Langkah 5. Manipulated variable}
+Dua MV: tekanan suction kompresor PR tahap MP ($P_{MP}$) dan tahap LP ($P_{LP}$). Keduanya menggeser suhu didih PR, jadi menggeser suhu keluar gas. Dua valve PR menjaga superheat di tiap tahap, bukan DOF optimasi.
+
+\pt{Langkah 6. Kandidat controlled variable}
+Besaran terukur yang bisa dijaga di setpoint: suhu gas keluar NG1A ($T_1$), suhu gas keluar NG1B ($T_2$), $P_{MP}$, $P_{LP}$, laju PR tiap tahap ($F_{MP}$, $F_{LP}$), dan superheat PR. Pemilihan di langkah 12, dengan uji loss. Aturan Skogestad: constraint aktif dikendalikan dulu, sisa DOF untuk CV self-optimizing.
+
+%======================================================================
+\clearpage
+\pt{Langkah 7. Fungsi objektif}
+Hanya bagian yang dipengaruhi precooler: daya kompresor PR, ditambah harga suhu gas yang masuk ke likuefaksi.
+\[
+J = \underbrace{W_{PR}(P_{MP},P_{LP})}_{\text{daya kompresor PR}} \;+\; \underbrace{k_{down}\,(T_2 + 53\,^{\circ}\mathrm{C})}_{\text{harga suhu ke likuefaksi}}
+\]
+
+\textbf{Daya kompresor PR.} Uap PR tahap LP (3,3 bar) dimampatkan ke $P_{MP}$, bercampur dengan uap tahap MP, lalu ke tekanan buang 25 bar. Isentropik dengan efisiensi 90\,\% (J\&S 2006). Tekanan buang 25 bar = 24 bar setelah kondensor + 2$\times$0,5 bar SW cooler \textbf{[asumsi]}. Pada titik nominal, $W_{PR}$ = 49,73 MW dan suhu buang 58\,°C, sedangkan Tabel E.5 memberi 76\,°C; efisiensi sekitar 0,6 akan mencocokkan (ditandai, bukan diubah).
+
+\textbf{Harga suhu ke likuefaksi.} Gas dan refrigeran yang keluar NG1B lebih hangat menambah beban SWHE likuefaksi dan subcooling. Literatur tidak memberi angka khusus, jadi $k_{down}$ dihitung dari model kilang kami: panas per K yang dibawa semua aliran panas keluar NG1B (2,471 MW/K) dibagi COP siklus LR+SR model penuh (1,387, dari \texttt{optim/mfc}) = \textbf{1782 kW/K} [Sebagian]. Ini ekspansi Taylor orde satu, sama seperti $k_{plant}$ pada seawater cooler.
+
+\textbf{Respons ke MV.}
+\begin{itemize}
+\item \textbf{$P_{MP}$} (7,7 $\to$ 9,7 bar): $T_1$ bergerak $-25{,}9 \to -16{,}6$\,°C, $J$ turun $52{,}7 \to 48{,}5$ MW. Monoton, jadi optimum ada di batas atas $P_{MP}$ (dibatasi C1).
+\item \textbf{$P_{LP}$} (2,0 / 2,5 / 2,9 / 3,3 / 3,7 bar): $T_2$ = $-64{,}8$ / $-60{,}0$ / $-56{,}4$ / $-53{,}0$ / $-49{,}9$\,°C, $J$ = 47,66 / 47,23 / 48,20 / 49,73 / 51,58 MW. Ada minimum di dalam, dekat 2,5 bar: DOF tak terbatas, kasus SOC yang sebenarnya.
+\end{itemize}
+$P_{LP}$ rendah mendinginkan gas lebih dalam (menurunkan suku $k_{down}$) tetapi menaikkan daya kompresor. Dua efek berlawanan ini memberi minimum di dalam.
+
+%======================================================================
+\pt{Langkah 8. Constraint}
+\begin{tabularx}{\textwidth}{@{}l l L@{}}
+\toprule
+& Batas & Alasan dan sumber\\
+\midrule
+C1 & $T_1 \le -21$\,°C & Gas umpan kolom pemisah; nilai Statoil dipakai sebagai batas [Belum]. Membatasi $P_{MP}$ dari bawah.\\
+C2 & $P_{LP} \ge 2$ bar & J\&S (2006): batas bawah tekanan refrigeran.\\
+C3 & superheat PR dijaga & MP 1,8 K, LP 11,1 K (data kilang). J\&S memakai $\ge$ 10 K. Dijaga oleh valve PR.\\
+C4 & gap suhu $>0$ di semua titik & Panas mengalir dari panas ke dingin. Otomatis dengan UA terbatas.\\
+C5 & $P_{LP} < P_{MP} <$ buang & Urutan tekanan kompresi.\\
+C6 & NG1B bisa jalan & Pada $P_{MP}$ rendah dengan $P_{LP}$ tinggi, gas keluar NG1A terlalu hangat dan NG1B tak bisa operasi (daerah tak feasible di langkah 9).\\
+\bottomrule
+\end{tabularx}
+
+\vspace{6pt}
+{\footnotesize\textbf{Sumber langkah 1--8.}
+Havtil (2023) Granskingsrapport Equinor Hammerfest LNG gasslekkasje 31.05.2023.
+Jensen, J.B.\ (2003) Overordnet reguleringsstruktur for LNG anlegg, Hovedoppgave (MSc), NTNU, dengan Statoil.
+Jensen, J.B., Skogestad, S.\ (2006) Optimal operation of a mixed fluid cascade LNG plant, ESCAPE-16, 1569--1574.
+Mosbergvik, O.A.\ (2007) Statoil to begin Snøhvit LNG operations by yearend 2007, Oil \& Gas Journal.\par}
+
+%======================================================================
+\clearpage
+\pt{Langkah 9. Contour map}
+\textbf{Tujuan.} Melihat seluruh ruang solusi sebelum percaya pada solver: di mana operasi diizinkan, berapa minimumnya, dan apakah optimum di dalam atau di tepi.
+
+\textbf{Cara.} Dua MV, jadi peta berdimensi dua: $P_{MP}$ 7,6--10,4 bar (15 titik) $\times$ $P_{LP}$ 2,0--4,0 bar (21 titik). Tiap titik model rigorous diselesaikan dan dicek terhadap C1, C2, C6. 19 titik tak feasible (C6: $P_{MP}$ rendah dengan $P_{LP}$ tinggi, NG1B tak bisa jalan). Garis merah vertikal = C1 ($T_1 = -21$\,°C).
+
+\begin{center}\includegraphics[width=0.96\textwidth]{precooler_step9_contour.png}\end{center}
+
+\textbf{Temuan.}
+\begin{enumerate}
+\item Minimum $J$ tanpa batas ada di daerah $T_1 > -21$\,°C (kanan garis merah): gas ke kolom terlalu hangat. Titik terbaik yang diizinkan ada di tepi C1.
+\item Optimum grid yang menghormati C1: $P_{MP}$ 8,6 bar, $P_{LP}$ 2,3 bar, $J$ = 47,22 MW ($T_1$ $-21{,}5$, $T_2$ $-61{,}9$\,°C).
+\item Sepanjang garis C1, $J$ masih berubah terhadap $P_{LP}$: satu DOF tersisa setelah C1 aktif. Minimumnya di dalam, bukan di tepi C2.
+\item Titik operasi Statoil (8,7; 3,3) bar ada jauh di atas optimum.
+\end{enumerate}
+
+%======================================================================
+\clearpage
+\pt{Langkah 10. IPOPT}
+\begin{kutipan}{Skogestad (2004), Comput.\ Chem.\ Eng.\ 29, §2}
+In most cases some subset $g_2$ of inequality constraints $g_2$ are active (i.e.\ $g_2 = 0$ at the optimal solution).
+\end{kutipan}
+
+\textbf{Formulasi.} Minimalkan $J$ atas $u = (P_{MP}, P_{LP})$, dengan C1 sebagai pertidaksamaan:
+\[
+\min_{P_{MP},P_{LP}}\ W_{PR} + k_{down}(T_2+53)\quad\text{s.t.}\quad T_1 \le -21\,^{\circ}\mathrm{C},\ \ P_{LP}\ge 2\text{ bar},\ \ P_{LP}<P_{MP}.
+\]
+
+\textbf{Kenapa pakai surrogat.} Model rigorous (flash Peng--Robinson tiap aliran, bisection UA) tidak punya turunan analitik dan mahal dipanggil ribuan kali. Jadi $J$ dan $T_1$ di-fit dengan spline bikubik dari grid langkah 9 \textbf{[asumsi: surrogat]}, lalu IPOPT (CasADi) dijalankan di spline. Hasilnya diverifikasi di model rigorous (langkah 11). Spline hanya di daerah yang seluruh titiknya feasible ($P_{LP} \le 3{,}3$ bar).
+
+\textbf{Hasil.} Lima titik awal yang berbeda ($P_{MP}$, $P_{LP}$ = [8,0; 3,2], [9,5; 2,2], [10,0; 3,0], [7,8; 2,1], [9,0; 2,7]) semuanya berakhir di:
+\begin{center}
+$P_{MP}^* = 8{,}6997$ bar,\quad $P_{LP}^* = 2{,}3188$ bar,\quad $J_{spline} = 47{,}094$ MW.
+\end{center}
+Pengali Lagrange pada C1 = 0,247 MW/K $> 0$, jadi \textbf{C1 aktif}: melonggarkan batas $T_1$ sebesar 1 K menurunkan $J$ 0,247 MW. $P_{LP}$ berhenti di dalam (2,32 bar), bukan di batas C2 (2,0 bar): DOF kedua benar-benar self-optimizing.
+
+%======================================================================
+\clearpage
+\pt{Langkah 11. Verifikasi}
+\textbf{Kenapa.} IPOPT di spline hanya menjamin optimum spline. Yang bisa salah: spline meleset dari model rigorous, atau ada optimum lain. Jadi cek di model rigorous, independen.
+
+\textbf{Tiga cek.}
+\begin{enumerate}
+\item \textbf{Model rigorous di titik IPOPT.} Pada (8,6997; 2,3188) bar: $J$ = 47,156 MW (spline 47,094, beda 0,13\,\%), $T_1 = -21{,}000$\,°C, $T_2 = -61{,}66$\,°C. C1 tepat aktif.
+\item \textbf{Golden section di model rigorous.} Dengan $T_1$ ditahan di $-21$\,°C lewat $P_{MP}$, cari $P_{LP}$ terbaik langsung di model rigorous: $P_{LP}$ = 2,40 bar, $J$ = 47,123 MW. Beda dari titik IPOPT hanya 0,07\,\%; optimumnya datar, jadi beda $P_{LP}$ kecil tidak penting.
+\item \textbf{Titik Statoil.} (8,7; 3,3) bar memberi $J$ = 49,73 MW, 2,6 MW di atas optimum. Tetapi selisih ini bergantung pada $k_{down}$ (lihat ringkasan).
+\end{enumerate}
+
+\textbf{Batas.} Cek ini membuktikan solver menyelesaikan masalah kami dengan benar, bukan bahwa asumsinya benar. Selisih terhadap titik Statoil bergantung pada $k_{down}$ dan pada tekanan PR yang diasumsikan.
+
+%======================================================================
+\clearpage
+\pt{Langkah 12. Uji self-optimizing control}
+\begin{kutipan}{Skogestad (2000), J.\ Process Control 10, hlm.\,489}
+Self-optimizing control is when we can achieve an acceptable loss with constant setpoint values for the controlled variables (without the need to reoptimize when disturbances occur).
+\end{kutipan}
+
+\textbf{Loss:} $L = J - J_{opt}(d)$. Prosedur: direct loss evaluation (Skogestad 2004, §3.3).
+
+\begin{kutipan}{Skogestad (2004), §3.3, langkah 5}
+Identify active constraints (and control these).
+\end{kutipan}
+C1 aktif, jadi \textbf{$T_1$ dikendalikan di $-21$\,°C lewat $P_{MP}$} (active constraint control). Tersisa satu DOF: $P_{LP}$. Yang dicari: CV untuk $P_{LP}$ yang setpoint tetapnya memberi loss kecil.
+
+\textbf{Uji.} 27 kasus disturbance (throughput 0,9/1/1,1 $\times$ suhu masuk 10/12/14\,°C $\times$ PR cair 10/12/14\,°C). Untuk tiap kandidat, setpoint = nilai optimal nominal; loss dihitung di tiap kasus.\\[2pt]
+\begin{tabular}{@{}lccl@{}}
+\toprule
+CV untuk $P_{LP}$ & Loss rata-rata (MW) & Loss terburuk (MW) & Catatan\\
+\midrule
+$P_{LP}$ tetap & 0,070 & 0,181 & sederhana\\
+$T_2$ tetap & 0,165 & 0,347 & \\
+$F_{LP}$ tetap (laju PR LP) & 0,030 & 0,135 & terbaik di antara kandidat tunggal\\
+daya kompresor tetap & 0,348 & 1,684 & 1 kasus tak feasible; buruk\\
+\textbf{$c = Hy$ (kombinasi)} & \textbf{0,043} & \textbf{0,070} & terkecil, $H = (-0{,}542;\,8{,}399;\,-4{,}7\!\times\!10^{-4};\,0)$\\
+\bottomrule
+\end{tabular}
+
+$y = (T_2, P_{LP}, F_{LP}, W)$. Kombinasi nullspace $c = Hy$ (Alstad \& Skogestad 2007; $HF = 0$ dengan $F = \partial y_{opt}/\partial d$) memberi loss terburuk terkecil, 0,070 MW ($\approx$0,15\,\% dari $J$). Di antara CV tunggal, laju PR tahap LP ($F_{LP}$) paling baik; daya kompresor paling buruk.
+
+\textbf{Implementasi.} Dua loop: (1) $T_1 \to P_{MP}$, setpoint $-21$\,°C (active constraint control); (2) untuk DOF kedua, $F_{LP}$ dijaga tetap (paling sederhana), atau $c = Hy$ (loss terkecil). $T_1$ dikendalikan lebih dulu karena C1 mengikat di semua kasus.
+
+\vspace{4pt}
+{\footnotesize\textbf{Sumber langkah 9--12.}
+Alstad, V., Skogestad, S.\ (2007) Null space method, Ind.\ Eng.\ Chem.\ Res.\ 46, 846--853.
+Andersson, J.A.E.\ dkk.\ (2019) CasADi, Math.\ Prog.\ Comp.\ 11, 1--36.
+Skogestad, S.\ (2000) Plantwide control: the search for the self-optimizing control structure, J.\ Process Control 10, 487--507.
+Skogestad, S.\ (2004) Near-optimal operation by self-optimizing control, Comput.\ Chem.\ Eng.\ 29, 127--137.
+Wächter, A., Biegler, L.T.\ (2006) Math.\ Program.\ 106, 25--57.\par}
+
+%======================================================================
+\clearpage
+\pt{Ringkasan angka dan asumsi}
+Semua angka yang dimasukkan ke model, dengan statusnya. Metode di langkah 1--12 tidak berubah kalau angka diganti; yang berubah hanya hasilnya.\\[2pt]
+{\small\textbf{Terkonfirmasi}: ada kutipan sumber yang cocok dengan angka dan cara pakainya. \textbf{Sebagian}: ada sumber, tetapi untuk alat, kilang, atau konteks lain, atau angka dihitung dari angka lain yang belum terkonfirmasi. \textbf{Belum}: tidak ada sumber, pilihan kami.}
+
+{\footnotesize\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\textwidth}{@{}r >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{2.7cm} l L@{}}
+\toprule
+No & Besaran & Nilai & Status & Sumber atau dasar\\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Data aliran}}\\
+1 & Komposisi NG (wt\%) & 90/5/2/3 C$_1$/C$_2$/C$_3$/N$_2$ & Sebagian & Jensen (2003) Tabel E.1. Surrogat 4 komponen, tanpa C$_4+$.\\
+2 & Komposisi PR & 65/35 wt\% C$_2$/C$_3$ & Terkonfirmasi & Jensen (2003, hlm.\,10 §3.1), kutipan.\\
+3 & Komposisi LR & 0/5/90/5 wt\% & Sebagian & Jensen (2003) Tabel E.1.\\
+4 & Komposisi SR & 10/50/40 wt\% N$_2$/C$_1$/C$_2$ & Sebagian & Jensen (2003) Tabel E.1; Havtil (2023) 53/35/11\,\% C$_1$/C$_2$/N$_2$.\\
+5 & Laju dan suhu aliran (kg/h, °C) & Tabel E.5 & Sebagian & Jensen (2003) Tabel E.5. Baris sisi panas tampak masukan model.\\
+6 & Tekanan NG & 62 bar (hot) & Sebagian & J\&S (2006) 61,5 bar + 0,5 bar.\\
+7 & Tekanan PR cair (panas) & 24 bar & Belum & \textbf{[A1]} cair pada 12\,°C butuh $\ge$ 23,5 bar; teks Jensen (2003) 21 bar.\\
+8 & Tekanan LR & 20 bar & Sebagian & Jensen (2003) §3.1. Pada model ini LR mengembun di NG1A; tesis menaruh di NG1B.\\
+9 & Tekanan SR & 38 bar & Sebagian & Jensen (2003); Havtil (2023) 43 barg (ujung dingin).\\
+10 & Tekanan PR menguap (MP/LP) & 8,7 / 3,3 bar & Terkonfirmasi & Jensen (2003, hlm.\,10 §3.1).\\
+11 & $\Delta P$ per aliran & 0,5 bar (rata 0,25) & Sebagian & \textbf{[A2]} J\&S (2006) untuk main HX.\\
+12 & Penurunan NG di kolom & $-2{,}14$\,\%, $-6$ K & Sebagian & Jensen (2003) Tabel E.5 (627\,101 $\to$ 613\,706 kg/h; $-21\to-27$\,°C).\\
+\multicolumn{5}{@{}l}{\textit{Model}}\\
+13 & Satu suhu keluar aliran panas & -- & Sebagian & \textbf{[A3]} seperti Tabel E.5.\\
+14 & Satu UA per tahap, kurva komposit & 13,57 / 9,75 MW/K & Belum & \textbf{[A4]} dihitung dari komposit. Pinch 3,0 / 2,0 K ujung dingin.\\
+15 & Laju PR menguap & dari neraca energi & Belum & \textbf{[A5]} 1400 / 574 t/h vs 969 / 506 t/h (Tabel E.5).\\
+16 & Persamaan keadaan & Peng--Robinson & Terkonfirmasi & Dicek ke GERG-2008 (seawater cooler): $\Delta h$ 0,04\,\%.\\
+17 & Fraksi uap PR masuk / superheat keluar & MP 0,315 / 1,8 K; LP 0,147 / 11,1 K & Sebagian & Dari suhu PR Tabel E.5 ($-24\to-9$, $-55\to-27$\,°C).\\
+\multicolumn{5}{@{}l}{\textit{Fungsi objektif}}\\
+18 & Efisiensi kompresor & 90\,\% & Sebagian & J\&S (2006). Buang 58\,°C vs 76\,°C (Tabel E.5); $\eta\approx0{,}6$ mencocokkan.\\
+19 & Tekanan buang kompresor & 25 bar & Belum & 24 bar kondensor + 2$\times$0,5 bar SW cooler.\\
+20 & $k_{down}$ & 1782 kW/K & Sebagian & 2,471 MW/K (panas/K keluar NG1B) / COP 1,387 (LR+SR, model penuh).\\
+\multicolumn{5}{@{}l}{\textit{Constraint dan SOC}}\\
+21 & C1: $T_1$ maksimum & $-21$\,°C & Belum & Nilai Statoil (umpan kolom) dipakai sebagai batas.\\
+22 & C2: $P_{LP}$ minimum & 2 bar & Terkonfirmasi & J\&S (2006).\\
+23 & Superheat PR (C3) & MP 1,8 K, LP 11,1 K & Sebagian & Data kilang; J\&S $\ge$ 10 K.\\
+24 & Surrogat IPOPT & spline bikubik & Belum & Diverifikasi di model rigorous (langkah 11), beda 0,13\,\%.\\
+\bottomrule
+\end{tabularx}}
+
+\textbf{Paling perlu dicek:} no.\ 7 (tekanan PR cair) menentukan apakah neraca energi tutup; no.\ 15 (laju PR, lewat kekurangan 25--35\,\% Tabel E.5) dan no.\ 20 ($k_{down}$) menentukan letak optimum dan selisih terhadap titik Statoil.
+
+\end{document}
