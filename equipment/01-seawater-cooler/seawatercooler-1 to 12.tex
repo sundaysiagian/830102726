@@ -1,0 +1,372 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,tabularx,array,tikz,enumitem}
+\usepackage[margin=1.5cm,top=1.3cm,bottom=1.4cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{arrows.meta}
+\usepackage{graphicx,xcolor,listings,tcolorbox}
+\newtcolorbox{kutipan}[1]{colback=gray!4,colframe=black!60,boxrule=0.5pt,arc=0pt,left=4pt,right=4pt,top=2pt,bottom=2pt,fontupper=\itshape,after={\par\vspace{-2pt}{\small\hfill #1}\par}}
+\lstset{language=Python,basicstyle=\ttfamily\footnotesize,commentstyle=\color{teal!70!black},keywordstyle=\color{blue!60!black},frame=single,framerule=0.3pt,rulecolor=\color{gray},backgroundcolor=\color{gray!5},columns=fullflexible,keepspaces=true,aboveskip=3pt,belowskip=2pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\setlist{itemsep=1pt,topsep=2pt}
+\newcommand{\q}[1]{\emph{``#1''}}
+\newcommand{\pt}[1]{\section*{#1}}
+\begin{document}
+
+{\Large\bfseries Feed gas seawater cooler, Hammerfest LNG: langkah 1--8}\\[2pt]
+TA2627.01.038. Model steady state, Peng--Robinson untuk gas. Tanda \textbf{[asumsi]} berarti belum ada sumbernya.
+
+%======================================================================
+\pt{Langkah 1--2. Masukan dan keluaran}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small]
+\draw[thick] (0,0) rectangle (5.6,1.4);
+\node at (2.8,0.7) {seawater cooler};
+\draw[->,thick,blue!70!black] (-2.6,1.05) -- (0,1.05) node[pos=0,left,align=right] {i1: gas masuk\\40\,°C, 62 bar};
+\draw[->,thick,blue!70!black] (5.6,1.05) -- (8.2,1.05) node[pos=1,right,align=left] {o1: gas keluar\\13\,°C, 61,5 bar};
+\draw[->,thick,teal] (8.2,0.35) -- (5.6,0.35) node[pos=0,right,align=left] {i2: air laut masuk\\5\,°C, $\dot m$};
+\draw[->,thick,teal] (0,0.35) -- (-2.6,0.35) node[pos=1,left,align=right] {o2: air laut keluar\\$T_{so}$};
+\end{tikzpicture}
+\end{center}
+
+\begin{tabularx}{\textwidth}{@{}l l l l l L@{}}
+\toprule
+Aliran & $T$ (°C) & $P$ (bar) & Laju & Fasa & Sumber\\
+\midrule
+i1 gas masuk & 40 & 62,0 & 1000 mol/s (17,9 kg/s) & gas & $T$: \textbf{[asumsi]}; $P$: 61,5 + 0,5 bar\\
+o1 gas keluar & 13 (desain) & 61,5 & 1000 mol/s & gas & $T$: Statoil (2001); $P$, laju: Jensen \& Skogestad (2006)\\
+i2 air laut masuk & 5 & -- & $\dot m$ (diatur) & cair & OGJ (2007)\\
+o2 air laut keluar & dihitung & -- & $\dot m$ & cair & model\\
+\bottomrule
+\end{tabularx}
+
+\textbf{Komposisi gas umpan} (semua aliran gas): N$_2$ 2,75 / CH$_4$ 88,8 / C$_2$H$_6$ 5,7 / C$_3$H$_8$ 2,75\,\% mol. Sumbernya Jensen \& Skogestad (2006, hlm.\,1569): \q{The composition is: 88.8\% methane, 5.7\% ethane, 2.75\% propane and 2.75\% nitrogen. Nominal flow rate is 1 kmol/s}. Ini nilai model mereka, bukan pengukuran Hammerfest. Laju 1 kmol/s adalah skala model.
+
+\textbf{Letak cooler.} Cooler berada \emph{setelah} pretreatment. Pretreatment adalah pemrosesan sebelum cooler yang membuang CO$_2$, air, dan merkuri, yaitu komponen yang bisa membeku atau merusak alat pada suhu kriogenik. Statoil (2001, \emph{Snøhvit LNG Konsekvensutredning}): \q{Tørket gass kjøles deretter til ca. 13 °C ved bruk av sjøvann som kuldemedium} (gas kering lalu didinginkan sampai sekitar 13\,°C dengan air laut).
+
+\textbf{Pilihan angka.}
+\begin{itemize}
+\item \textbf{13\,°C, bukan 11\,°C.} 13\,°C adalah deskripsi kilang asli (Statoil). Jensen \& Skogestad memakai 11\,°C sebagai masukan model tanpa menyebut sumbernya. Angka 13\,°C hanya dipakai sekali, untuk menghitung UA. Saat operasi, suhu keluar dihitung model.
+\item \textbf{Air laut 5\,°C.} OGJ (2007): \q{Drawn from a depth of 80 m, the water has an ambient temperature of only 5° C.} Rian dkk.\ (2006) memakai 4\,°C.
+\item \textbf{$\Delta P$ 0,5 bar.} Jensen \& Skogestad (2006, hlm.\,1570) memberi 0,5 bar untuk SW cooler di jalur refrigeran. Di sini angka itu dipinjam. Pengaruhnya kecil: dari 0,14 ke 0,5 bar, $Q$ hanya berubah 0,55\,\%.
+\item \textbf{Gas masuk 40\,°C} belum punya sumber. Ini asumsi paling lemah dan paling berpengaruh, jadi diperlakukan sebagai disturbance (langkah 4).
+\end{itemize}
+
+\textbf{Komposisi dan laju keluar sama dengan masuk.} Neraca massa steady state: masuk = keluar. Tidak ada reaksi dan tidak ada cairan yang terpisah (lihat langkah 3), jadi komposisi tidak berubah. Yang berubah hanya suhu, dan tekanan turun 0,5 bar.
+
+%======================================================================
+\clearpage
+\pt{Langkah 3. Model}
+
+Model disusun mengikuti prosedur Seborg dkk.\ (\emph{Process Dynamics and Control}, Tabel 2.1): tulis hukum kekekalan, tambahkan persamaan pelengkap, lalu hitung derajat kebebasan.
+
+\textbf{Asumsi}
+\begin{itemize}
+\item \textbf{Steady state} ($d/dt = 0$). Cukup untuk optimasi. Model dinamis hanya dibutuhkan untuk tuning PID.
+\item \textbf{Lumped.} Suhu tidak dimodelkan di setiap titik di dalam cooler, hanya di masuk dan keluar. Bagian dalam diwakili LMTD. Hasilnya dibandingkan dengan model terdistribusi 2000 segmen (jenis model yang dipakai Jensen \& Skogestad): UA hanya beda 0,5\,\%.
+\item \textbf{Counter-current.} Gas dan air laut mengalir berlawanan arah.
+\item \textbf{$U$ dan $A$ konstan.} $A$ adalah luas permukaan logam. $U$ menyatakan seberapa mudah panas menembus tiap m$^2$; dianggap tidak berubah terhadap laju dan fouling.
+\item \textbf{Tidak ada heat loss.} Semua panas dari gas masuk ke air laut. Cooler bekerja di 5--40\,°C, dekat suhu lingkungan.
+\item \textbf{Tidak ada reaksi.} Tidak ada oksigen atau katalis, dan suhunya terlalu dingin untuk cracking.
+\item \textbf{Satu fasa.} Cricondentherm gas $-46$\,°C (CoolProp, GERG-2008). Cricondentherm adalah suhu tertinggi di mana campuran masih bisa mengandung cairan pada tekanan berapa pun. Di atas suhu itu campuran selalu gas. Air laut tetap cair di 5--21\,°C.
+\item \textbf{$\Delta P_{gas}$ = 0,5 bar.} Tekanan yang hilang karena gesekan saat gas mengalir di dalam cooler.
+\end{itemize}
+
+\textbf{Persamaan.} Satu neraca energi untuk tiap aliran, ditambah satu persamaan laju perpindahan panas yang menghubungkan\linebreak[3] keduanya. Struktur yang sama dipakai Verheyleweghen (2015, §3.1.2, pers.\ 3.10--3.12) untuk kondensornya.
+\begin{align*}
+&\text{(1) Neraca energi gas:} && Q = F\,\big[h^{PR}(T_{i1},P_{i1}) - h^{PR}(T_{o1},P_{o1})\big]\\
+&\text{(2) Neraca energi air laut:} && Q = \dot m\,c_{p,w}\,(T_{so}-T_{si})\\
+&\text{(3) Laju perpindahan panas:} && Q = UA\cdot\frac{\Delta T_1-\Delta T_2}{\ln(\Delta T_1/\Delta T_2)},\quad \Delta T_1 = T_{i1}-T_{so},\ \ \Delta T_2 = T_{o1}-T_{si}
+\end{align*}
+Neraca massa: laju dan komposisi gas keluar sama dengan masuk; $P_{o1} = P_{i1} - 0{,}5$ bar.
+\begin{itemize}
+\item \textbf{Kenapa gas pakai PR, air laut cukup $c_p\Delta T$?} Hukumnya sama, cara menghitung entalpinya beda. Gas pada 62 bar tidak ideal ($Z \approx 0{,}86$--$0{,}90$); kalau dihitung $c_p\Delta T$, $Q$ meleset 19\,\%. PR dicek terhadap GERG-2008: beda $\Delta h$ 0,04\,\%. Air laut cair dan $c_p$-nya hampir konstan: 3993--3998 J/(kg\,K) pada 5--15\,°C (CoolProp, Sharqawy dkk.\ 2010).
+\item \textbf{Kenapa perlu persamaan (3)?} Persamaan (1) dan (2) hanya bilang panas yang dilepas sama dengan panas yang diterima. Keduanya tidak membatasi berapa panas yang bisa menembus dinding. Tanpa (3), model seolah-olah punya alat yang besarnya tak terhingga.
+\end{itemize}
+
+\textbf{Derajat kebebasan.} Yang belum diketahui: $Q$, $T_{o1}$, $T_{so}$, $\dot m$ (4). Persamaan: 3. DOF $= 4-3 = 1$. Satu DOF ini cocok dengan alat aslinya: satu-satunya yang bisa diatur operator adalah valve air laut. Jadi $\dot m$ menjadi MV. Begitu $\dot m$ ditentukan, tiga persamaan langsung memberi $Q$, $T_{o1}$, dan $T_{so}$.
+
+\textbf{Titik desain, untuk mendapatkan UA.} Pada desain, $T_{o1}$ ditetapkan 13\,°C dan UA dicari.
+\begin{itemize}
+\item $Q = 1000 \times 1247{,}2$ J/mol $= 1{,}247$ MW (PR).
+\item Kenaikan suhu air laut desain 8,6 K \textbf{[asumsi]}, sehingga $\dot m = Q/(c_p \cdot 8{,}6) = 36{,}3$ kg/s dan $T_{so} = 13{,}6$\,°C.
+\item $\Delta T_1 = 26{,}4$ K, $\Delta T_2 = 8{,}0$ K, LMTD $= 15{,}41$ K, jadi $UA = Q/\text{LMTD} = 80{,}9$ kW/K.
+\end{itemize}
+Dua angka ini dihitung mundur, bukan data alat. Untuk kenaikan 5--10 K, UA hanya bergeser 75--84 kW/K.
+
+\textbf{Respons model} ($UA$ tetap, $\dot m$ diubah). Skrip \texttt{model\_v2.py}: tebak $T_{o1}$, hitung $Q$ dari (1), $T_{so}$ dari (2), cocokkan dengan (3), lalu geser tebakan (bisection) sampai ketiganya cocok.\\[2pt]
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$\dot m$ (kg/s) & 18,2 & \textbf{36,3 (desain)} & 54,5 & 72,6\\
+\midrule
+$T_{o1}$ (°C) & 15,11 & \textbf{13,00} & 12,34 & 12,01\\
+$T_{so}$ (°C) & 20,81 & \textbf{13,60} & 10,88 & 9,46\\
+$Q$ (MW) & 1,147 & \textbf{1,247} & 1,279 & 1,294\\
+\bottomrule
+\end{tabular}
+\begin{itemize}
+\item Pada laju desain, model kembali tepat ke 13,000\,°C. Ketiga persamaan konsisten.
+\item Air laut makin banyak, gas makin dingin, tetapi efeknya makin kecil. Dengan air laut tak terhingga pun gas paling dingin 11,1\,°C, karena yang membatasi adalah UA. Ini sumber trade-off di langkah 7.
+\item Pada laju rendah, air laut keluar 20,8\,°C, padahal izin buangan maksimal 15\,°C. Ini menjadi constraint di langkah 8.
+\end{itemize}
+
+%======================================================================
+\clearpage
+\pt{Langkah 4. Disturbance}
+Disturbance adalah variabel yang masuk ke cooler, berubah sendiri, dan tidak diatur di cooler ini ($d$ pada $J(u,d)$). Caranya: untuk setiap masukan model, tanyakan siapa yang mengaturnya.
+
+\begin{tabularx}{\textwidth}{@{}l L l l@{}}
+\toprule
+Disturbance & Penyebab & Rentang uji \textbf{[asumsi]} & $T_{o1}$ pada $\dot m$ desain\\
+\midrule
+Suhu air laut masuk & musim, kedalaman intake & 4 $\to$ 8\,°C & 12,2 $\to$ 15,3\,°C\\
+Suhu gas masuk & operasi pretreatment di hulu & 35 $\to$ 45\,°C & 11,9 $\to$ 14,1\,°C\\
+Laju gas & throughput kilang & 90 $\to$ 110\,\% & 11,7 $\to$ 14,2\,°C\\
+UA & fouling di sisi air laut (lumut, endapan, kerak) & $-10$\,\% & 14,1\,°C\\
+\bottomrule
+\end{tabularx}
+Keempatnya menggeser suhu gas keluar 1--3 K dari 13,0\,°C, jadi semuanya relevan. Rian dkk.\ (2006) menyebut air laut di kedalaman 50--100 m \q{close to constant year-round}. Kalau benar, disturbance utama di Hammerfest adalah suhu dan laju gas.
+
+\pt{Langkah 5. Manipulated variable}
+Satu MV: laju air laut $\dot m$, lewat valve. Ini sesuai DOF $=1$. Suhu dan laju gas ditentukan di hulu, jadi bukan MV.
+
+\pt{Langkah 6. Kandidat controlled variable}
+CV adalah besaran terukur yang dijaga di setpoint dengan menggerakkan valve air laut. Kandidatnya: suhu gas keluar $T_{o1}$; suhu air laut keluar $T_{so}$; kenaikan suhu air laut $T_{so}-T_{si}$; approach ujung panas $T_{i1}-T_{so}$; approach ujung dingin $T_{o1}-T_{si}$; laju air laut $\dot m$ (input konstan); rasio $\dot m/F$.
+
+Di sini kandidat hanya didaftar. Pemilihannya di langkah 12, dengan uji loss. Aturan Skogestad: constraint yang aktif di titik optimum dikendalikan lebih dulu, baru sisa DOF dipakai untuk CV self-optimizing.
+
+\pt{Langkah 7. Fungsi objektif}
+Jensen \& Skogestad meminimalkan total kerja kompresor. Di sini hanya bagian yang dipengaruhi cooler:
+\[
+J = \underbrace{\frac{g\,H}{\eta}\,\dot m}_{\text{daya pompa air laut}} \;+\; \underbrace{k_{plant}\,(T_{o1}-13\,^{\circ}\mathrm{C})}_{\text{tambahan daya kompresor kilang}}
+\;=\; 0{,}719\,\dot m + 6{,}99\,(T_{o1}-13)\quad[\mathrm{kW}]
+\]
+
+\textbf{Daya pompa.} Pompa menaikkan tekanan air sebesar $\rho g H$. Daya ke air $= \rho g H \cdot \dot V = \dot m g H$, karena $\rho \dot V = \dot m$. Daya listriknya dibagi efisiensi $\eta$. Head $H$ = 55 m: Coyle \& Patel (2005) memberi 50--60 m untuk pompa air laut kilang LNG. $\eta = 0{,}75$ \textbf{[asumsi]}; data Hammerfest (43\,000 m$^3$/jam, lima pompa 2,7 MW) memberi 0,6--0,8. Head dianggap konstan karena cooler ini hanya satu cabang dari header bersama.
+
+\textbf{Tambahan daya kompresor.} Gas yang lebih hangat menambah beban precooler, jadi kompresor refrigerasi bekerja lebih keras. Literatur tidak memberi angka khusus untuk suhu gas umpan, jadi $k_{plant}$ dihitung dari model kilang kami (PR): suhu umpan 9 $\to$ 17\,°C menaikkan daya 10,5213 $\to$ 10,5772 MW, lurus. Kemiringannya 6,99 kW/K. Ini ekspansi Taylor orde satu: $W(T) \approx W(13) + \tfrac{\partial W}{\partial T}(T-13)$. Suku konstan $W(13)$ dibuang karena tidak menggeser optimum.
+
+\textbf{Cek.} (a) Tangan: +1 K berarti precooler mengambil sekitar 47 kW lagi; $47/6{,}99$ memberi COP 6,7, wajar untuk refrigerasi $-20$ ke 13\,°C. (b) Literatur: Brodal dkk.\ (2019) mendapati air laut 5 $\to$ 35\,°C menaikkan energi MFC 32\,\% ($\approx$1\,\%/K). Efek gas umpan saja 0,066\,\%/K, sekitar 15 kali lebih kecil, karena panas terbesar yang dibuang ke laut berasal dari kondensor refrigeran.
+
+\textbf{Kenapa boleh dijumlah dan kenapa ada optimum.} Kedua suku adalah listrik dari power island yang sama. Harga listrik mengalikan keduanya sama besar, jadi optimum tidak bergeser. Suku pompa naik lurus, sedangkan suku kompresor turun makin landai (respons model, langkah 3). Karena itu ada titik optimum.
+
+%======================================================================
+\pt{Langkah 8. Constraint}
+\begin{tabularx}{\textwidth}{@{}l l L@{}}
+\toprule
+& Batas & Alasan dan sumber\\
+\midrule
+C1 & $T_{so} \le 15$\,°C & Izin buangan SFT (2004), kondisi 3.4: air pendingin \q{skal ha en maksimal temperatur på 15 ºC}. Mengikat secara hukum. Memberi batas bawah $\dot m$.\\
+C2 & $T_{o1} \ge 10{,}6$\,°C & Gas harus lebih hangat dari refrigeran di ujung hangat NG precooler: 7,59\,°C (titik embun 6,45 bar + superheat 10 K, Jensen \& Skogestad 2006) + pinch 3 K (Brodal dkk.\ 2019; ALPEMA: 1--3 K).\\
+C3 & $21{,}8 \le \dot m \le 71{,}2$ kg/s & Kecepatan air laut di tube 1,5--4,9 m/s (IOGP S-614, titanium): minimum agar endapan tersapu, maksimum agar tidak erosi. Material titanium dan kecepatan desain 2,5 m/s \textbf{[asumsi]}.\\
+C4 & $\Delta T_1, \Delta T_2 > 0$ & Panas hanya mengalir dari panas ke dingin. Tidak pernah aktif dengan UA terbatas.\\
+\bottomrule
+\end{tabularx}
+
+\textbf{Daerah feasible pada kondisi nominal:} $30{,}8 \le \dot m \le 71{,}2$ kg/s. C1 memberi batas bawah, C3 batas atas. C2 tidak bisa aktif karena gas paling dingin 11,1\,°C. Pada kondisi dingin (air laut 4\,°C, gas 35\,°C, laju 90\,\%), C2 mulai membatasi dari atas: di atas 26,7 kg/s gas terlalu dingin untuk precooler.
+
+\vspace{6pt}
+{\footnotesize\textbf{Sumber.}
+Brodal, E., Jackson, S., Eiksund, O.\ (2019) Energy 189, 116207.
+Coyle, D.A., Patel, V.\ (2005) Processes and pump services in the LNG industry, 22nd Int.\ Pump Users Symp., Texas A\&M.
+IOGP (2018) S-614, Supplementary Specification to API 660.
+Jensen, J.B., Skogestad, S.\ (2006) Optimal operation of a mixed fluid cascade LNG plant, ESCAPE-16, 1569--1574.
+Mosbergvik, O.A.\ (2007) Statoil to begin Snøhvit LNG operations by yearend 2007, Oil \& Gas Journal.
+Rian, A.B., Lie, H., Ertesvåg, I.S.\ (2006) Energy and exergy analysis of Snøhvit, ECOS 2006.
+Seborg, D.E., Edgar, T.F., Mellichamp, D.A., Process Dynamics and Control, bab 2.
+SFT (2004) Tillatelse til Snøhvit LNG etter forurensningsloven.
+Sharqawy, M.H., Lienhard, J.H., Zubair, S.M.\ (2010) Desalin.\ Water Treat.\ 16, 354--380.
+Statoil (2001) Snøhvit LNG Konsekvensutredning.
+Verheyleweghen, A.\ (2015) Modelling and Simulation of a Two-Stage Refrigeration Cycle, MSc thesis, NTNU.\par}
+
+
+%======================================================================
+\clearpage
+\pt{Langkah 9. Contour map}
+\textbf{Tujuan.} Melihat seluruh ruang solusi sebelum percaya pada solver: di mana operasi diizinkan, berapa banyak minimumnya, dan apakah optimumnya di dalam daerah yang diizinkan atau di tepinya.
+
+\textbf{Cara.} DOF hanya satu, jadi sumbu kedua memakai disturbance utama: suhu air laut masuk 3--9\,°C. Setiap titik adalah satu kali model diselesaikan, lalu dicek terhadap C1--C3. Hijau = boleh, merah = melanggar, garis biru = optimum IPOPT (langkah 10).
+
+\begin{center}\includegraphics[width=\textwidth]{v2_step9_contour.png}\end{center}
+
+\textbf{Temuan.}
+\begin{enumerate}
+\item Minimum $J$ tanpa batas (sekitar 27 kg/s) ada di daerah merah: air laut keluar di atas 15\,°C. Titik terbaik yang diizinkan ada di tepi: \textbf{30,8 kg/s}, tepat saat air laut keluar 15\,°C.
+\item Garis optimum menempel di batas hijau--merah: 28,6 kg/s pada 4\,°C sampai 41,1 kg/s pada 8\,°C. Di bawah sekitar 3,5\,°C garisnya lepas dari batas.
+\item Pojok kanan bawah merah karena C2: air laut dingin dan banyak membuat gas terlalu dingin.
+\item Setiap baris hanya punya satu minimum, jadi optimum lokal = optimum global.
+\end{enumerate}
+
+%======================================================================
+\clearpage
+\pt{Langkah 10. IPOPT}
+\begin{kutipan}{Skogestad (2004), Comput.\ Chem.\ Eng.\ 29, §2}
+In most cases some subset $g_2$ of inequality constraints $g_2$ are active (i.e.\ $g_2 = 0$ at the optimal solution).
+\end{kutipan}
+
+\textbf{Formulasi.} Minimalkan $J$ dengan model sebagai persamaan ($g_1=0$) dan batas operasi sebagai pertidaksamaan ($g_2$):
+\[
+\min_{x}\ 0{,}719\,\dot m + 6{,}99\,(T_{o1}-13)\quad\text{s.t.}\quad
+\begin{cases}
+\text{kubik PR untuk } Z,\ \text{pers.\ (1), (2), (3)} & \text{4 persamaan}\\
+T_{so}\le 15\,^{\circ}\mathrm{C},\quad T_{o1}\ge 10{,}6\,^{\circ}\mathrm{C} & \text{C1, C2}\\
+21{,}8 \le \dot m \le 71{,}2 \text{ kg/s} & \text{C3}
+\end{cases}
+\]
+Variabel $x = (T_{o1}, T_{so}, Q, Z, \dot m)$: 5 variabel $-$ 4 persamaan $=$ 1 DOF.
+
+\textbf{Kenapa begini.}
+\begin{itemize}
+\item \textbf{Equation-oriented.} Semua persamaan model diberikan langsung ke solver. CasADi memberi turunan eksak, dan constraint dijamin terpenuhi di solusi.
+\item \textbf{Kubik PR sebagai persamaan.} $Z$ dibatasi 0,6--1,2 supaya IPOPT tetap di akar uap.
+\item \textbf{IPOPT} adalah metode interior point, sekelas dengan \texttt{fmincon} interior point di Verheyleweghen (2015).
+\end{itemize}
+
+\begin{lstlisting}
+g = ca.vertcat(cubic,                                       # Z = akar uap kubik PR
+               (Q - F * (hin(Tin) - ho)) / 1e6,              # (1) neraca energi gas
+               (Q - m * cpw * (Tso - Tsi)) / 1e6,            # (2) neraca energi air laut
+               (Q - UA * (d1 - d2) / ca.log(d1 / d2)) / 1e6, # (3) Q = UA * LMTD
+               TSO_MAX - Tso,                                # C1 >= 0
+               Tout - TOUT_MIN)                              # C2 >= 0
+f = cP * m + k_pl * (Tout - T_REF)                          # J, kW
+\end{lstlisting}
+
+\textbf{Hasil.}\\[2pt]
+\begin{tabularx}{\textwidth}{@{}l l l l l L@{}}
+\toprule
+Air laut, gas masuk, laju gas & $\dot m^*$ (kg/s) & $J^*$ (kW) & $T_{o1}$ (°C) & $T_{so}$ (°C) & Aktif\\
+\midrule
+\textbf{5\,°C, 40\,°C, 100\,\% (nominal)} & \textbf{30,78} & \textbf{24,71} & 13,37 & 15,00 & C1\\
+4\,°C / 8\,°C & 28,59 / 41,08 & 19,24 / 44,02 & 12,81 / 15,07 & 15,00 & C1\\
+gas masuk 35\,°C / 45\,°C & 25,95 / 35,57 & 15,83 / 33,66 & 12,59 / 14,15 & 15,00 & C1\\
+laju gas 90\,\% / 110\,\% & 28,96 / 32,41 & 15,21 / 33,61 & 12,20 / 14,47 & 15,00 & C1\\
+\bottomrule
+\end{tabularx}
+
+C1 aktif di semua kasus tabel, dan di 33 dari 36 kasus langkah 12. \textbf{Harga C1:} melonggarkan batas 0,1 K menurunkan $J^*$ 0,054 kW, jadi $-0{,}54$ kW/K.
+
+%======================================================================
+\clearpage
+\pt{Langkah 11. Verifikasi}
+\textbf{Kenapa.} IPOPT hanya menjamin optimum lokal. Yang bisa salah tanpa peringatan: ada optimum lain, akar kubik yang salah, atau kesalahan di model simbolik. Jadi cek harus independen.
+
+\textbf{Empat cek.}
+\begin{enumerate}
+\item \textbf{Brute force.} 600 laju air laut, model diselesaikan dengan bisection, tanpa turunan dan tanpa IPOPT. Selisih $\dot m^*$ paling besar 0,073 kg/s, lebih kecil dari jarak grid 0,082 kg/s. $J^*$ IPOPT tidak pernah lebih besar.
+\item \textbf{Constraint aktif sama.} Titik terbaik grid adalah laju pertama dengan air laut keluar $\le$ 15\,°C, jadi C1 juga yang membatasi.
+\item \textbf{Multistart.} IPOPT dimulai dari 22, 30, 40, 55, dan 70 kg/s. Semua berakhir di 30,7812 kg/s ($J^* = 24{,}7076$ kW).
+\item \textbf{Peta.} Garis optimum IPOPT jatuh tepat di batas hijau--merah langkah 9.
+\end{enumerate}
+
+\begin{lstlisting}
+for mm in np.linspace(M_MIN, M_MAX, 600):     # semua laju yang diizinkan
+    To, Ts, Q = solve(mm, Tsi, Tin, F)         # model sekuensial (bisection)
+    if feasible(mm, To, Ts):                   # cek C1-C3
+        simpan J terkecil                      # optimum grid
+\end{lstlisting}
+
+\textbf{Batas.} Cek ini membuktikan IPOPT menyelesaikan masalah kami dengan benar, bukan bahwa asumsinya benar.
+
+%======================================================================
+\clearpage
+\pt{Langkah 12. Uji self-optimizing control}
+\begin{kutipan}{Skogestad (2000), J.\ Process Control 10, hlm.\,489}
+Self-optimizing control is when we can achieve an acceptable loss with constant setpoint values for the controlled variables (without the need to reoptimize when disturbances occur).
+\end{kutipan}
+
+\textbf{Loss:} $L = J - J_{opt}(d)$. Setpoint konstan rugi karena disturbance dan error pengukuran. Prosedur: direct loss evaluation Skogestad (2004, §3.3), yang langkah-langkahnya sudah dikerjakan di langkah 3--11.
+
+\begin{kutipan}{Skogestad (2004), §3.3, langkah 5}
+Identify active constraints (and control these).
+\end{kutipan}
+\begin{kutipan}{Skogestad (2004), §2}
+In many cases the active constraints consumes all the available degrees of freedom.
+\end{kutipan}
+
+\textbf{CV.} DOF satu, dan C1 aktif di 33 dari 36 kasus. Jadi \textbf{CV = suhu air laut keluar $T_{so}$}, digerakkan oleh valve air laut (active constraint control).
+
+\begin{kutipan}{Skogestad (2004), §2}
+the possible errors in enforcing the constraints should be included as additional disturbances
+\end{kutipan}
+\textbf{Back-off.} Error sensor $\pm$0,5 K \textbf{[asumsi]}, jadi setpoint 15 $-$ 0,5 = \textbf{14,5\,°C}. Biayanya sekitar 0,54 $\times$ 0,5 $\approx$ 0,27 kW.
+
+\textbf{Uji.} 36 kasus (air laut 4/5/6/8\,°C $\times$ gas masuk 35/40/45\,°C $\times$ laju gas 90/100/110\,\%), masing-masing dengan error $\pm$: 72 run.\\[2pt]
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Setpoint $T_{so}$ & Loss rata-rata (kW) & Loss terburuk (kW) & Run melanggar (dari 72)\\
+\midrule
+15,0\,°C & 0,68 & 2,12 & 36\\
+\textbf{14,5\,°C} & \textbf{0,79} & \textbf{4,75} & \textbf{0}\\
+14,0\,°C & 1,74 & 8,02 & 1\\
+\bottomrule
+\end{tabular}
+
+\begin{kutipan}{Skogestad (2000), Comput.\ Chem.\ Eng.\ 24, §5, syarat 1}
+Its optimal value is insensitive to disturbances
+\end{kutipan}
+\textbf{Kenapa bukan kandidat lain.} Semua kandidat lain sudah diberi back-off sendiri, dan tidak ada setpoint yang aman di semua kasus. Contoh, laju air laut tetap: kasus panas butuh $\ge$ 50,6 kg/s (C1), kasus dingin $\le$ 26,7 kg/s (C2). $T_{so}$ lolos karena nilai optimalnya tetap 15\,°C di 33 dari 36 kasus.
+
+\textbf{Implementasi.} Satu loop PI: $T_{so}$ (setpoint 14,5\,°C) $\to$ valve air laut. Untuk kondisi yang lebih dingin dari rentang uji, tambahkan selector ke controller $T_{o1} \ge 10{,}6$\,°C.
+
+\textbf{Catatan.} Hasil ini bergantung pada suhu gas masuk 40\,°C. Pada 30\,°C, 7 dari 12 kasus punya optimum yang tidak lagi di batas izin. Di sana perlu CV self-optimizing yang sebenarnya (kombinasi pengukuran seperti Verheyleweghen 2015) dan perpindahan antar-region.
+
+\vspace{4pt}
+{\footnotesize\textbf{Sumber langkah 9--12.}
+Andersson, J.A.E.\ dkk.\ (2019) CasADi, Math.\ Prog.\ Comp.\ 11, 1--36.
+Skogestad, S.\ (2000) Plantwide control: the search for the self-optimizing control structure, J.\ Process Control 10, 487--507.
+Skogestad, S.\ (2000) Self-optimizing control: the missing link between steady-state optimization and control, Comput.\ Chem.\ Eng.\ 24, 569--575.
+Skogestad, S.\ (2004) Near-optimal operation by self-optimizing control, Comput.\ Chem.\ Eng.\ 29, 127--137.
+Wächter, A., Biegler, L.T.\ (2006) Math.\ Program.\ 106, 25--57.\par}
+
+%======================================================================
+\clearpage
+\pt{Ringkasan angka dan asumsi}
+Semua angka yang dimasukkan ke model, dengan statusnya. Metode di langkah 1--12 tidak berubah kalau angka diganti; yang berubah hanya hasilnya.\\[2pt]
+{\small\textbf{Terkonfirmasi}: ada kutipan sumber yang cocok dengan angka dan cara pakainya. \textbf{Sebagian}: ada sumber, tetapi untuk alat, kilang, atau konteks lain, atau angka dihitung dari angka lain yang belum terkonfirmasi. \textbf{Belum}: tidak ada sumber, pilihan kami.}
+
+{\footnotesize\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\textwidth}{@{}r >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{2.6cm} l L@{}}
+\toprule
+No & Besaran & Nilai & Status & Sumber atau dasar\\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Data aliran}}\\
+1 & Komposisi gas N$_2$/CH$_4$/C$_2$H$_6$/C$_3$H$_8$ & 2,75 / 88,8 / 5,7 / 2,75\,\% mol & Sebagian & Jensen \& Skogestad (2006, hlm.\,1569). Nilai model mereka, bukan pengukuran Hammerfest.\\
+2 & Laju gas & 1000 mol/s & Sebagian & Jensen \& Skogestad (2006, hlm.\,1569), laju nominal model.\\
+3 & Tekanan gas keluar & 61,5 bar & Sebagian & Jensen \& Skogestad (2006, hlm.\,1569): tekanan umpan setelah pretreatment. Kami pakai sebagai tekanan keluar cooler.\\
+4 & $\Delta P$ gas & 0,5 bar & Sebagian & Jensen \& Skogestad (2006, hlm.\,1570), untuk SW cooler di jalur refrigeran. Pengaruh ke $Q$ 0,55\,\%.\\
+5 & Suhu gas masuk & 40\,°C & Belum & Tidak ada sumber. Diuji sebagai disturbance 35--45\,°C.\\
+6 & Suhu gas keluar (desain) & 13\,°C & Terkonfirmasi & Statoil (2001). Jensen \& Skogestad memakai 11\,°C.\\
+7 & Suhu air laut masuk & 5\,°C & Terkonfirmasi & OGJ (2007), intake di kedalaman 80 m.\\
+8 & Suhu air laut, kasus dingin & 4\,°C & Terkonfirmasi & Rian dkk.\ (2006).\\
+9 & $c_p$ air laut & 3995 J/kg$\cdot$K & Terkonfirmasi & Sharqawy dkk.\ (2010), lewat CoolProp.\\
+\multicolumn{5}{@{}l}{\textit{Model}}\\
+10 & Steady state, lumped, counter-current & -- & Sebagian & Struktur dari Seborg dkk.\ (Tabel 2.1) dan Verheyleweghen (2015, §3.1.2). LMTD vs 2000 segmen: UA beda 0,5\,\%. Arah aliran alat asli belum diketahui.\\
+11 & Persamaan keadaan gas & Peng--Robinson & Terkonfirmasi & Dicek ke GERG-2008: $\Delta h$ beda 0,04\,\%.\\
+12 & Satu fasa & cricondentherm $-46$\,°C & Terkonfirmasi & CoolProp, GERG-2008.\\
+13 & Tanpa heat loss & -- & Belum & Asumsi model. Cooler bekerja di 5--40\,°C, dekat suhu lingkungan.\\
+14 & $U$ dan $A$ konstan & -- & Belum & Asumsi model. Fouling diuji sebagai UA $-10$\,\%.\\
+15 & Kenaikan suhu air laut desain & 8,6 K & Belum & Pilihan kami. Untuk 5--10 K, UA bergeser 75--84 kW/K.\\
+16 & UA & 80,9 kW/K & Belum & Dihitung dari no.\ 5, 6, dan 15.\\
+17 & Rentang disturbance & air laut 4--8\,°C, gas 35--45\,°C, laju 90--110\,\%, UA $-10$\,\% & Belum & Pilihan kami.\\
+\multicolumn{5}{@{}l}{\textit{Fungsi objektif}}\\
+18 & Head pompa air laut & 55 m & Sebagian & Coyle \& Patel (2005): 50--60 m untuk kilang LNG secara umum.\\
+19 & Efisiensi pompa & 0,75 & Sebagian & Data Hammerfest (43\,000 m$^3$/jam, lima pompa 2,7 MW) memberi 0,6--0,8.\\
+20 & $k_{plant}$ & 6,99 kW/K & Sebagian & Dari model kilang kami (umpan 9 $\to$ 17\,°C). Dicek kasar dengan COP 6,7 dan Brodal dkk.\ (2019).\\
+\multicolumn{5}{@{}l}{\textit{Constraint dan SOC}}\\
+21 & C1: $T_{so}$ maksimum & 15\,°C & Terkonfirmasi & SFT (2004), kondisi 3.4.\\
+22 & Suhu refrigeran di ujung hangat NG precooler (C2) & 7,59\,°C & Sebagian & Titik embun PR pada 6,45 bar + superheat 10 K (Jensen \& Skogestad 2006). Tekanan 6,45 bar dari model kami.\\
+23 & Pinch minimum (C2) & 3 K & Sebagian & Brodal dkk.\ (2019, Tabel 4); ALPEMA 1--3 K. Untuk heat exchanger lain.\\
+24 & Kecepatan air laut di tube (C3) & 1,5--4,9 m/s & Sebagian & IOGP S-614 untuk titanium. Material titanium belum dipastikan.\\
+25 & Kecepatan desain $\rightarrow$ batas $\dot m$ (C3) & 2,5 m/s $\rightarrow$ 21,8--71,2 kg/s & Belum & Pilihan kami.\\
+26 & Error sensor untuk back-off & $\pm$0,5 K & Belum & Pilihan kami.\\
+\bottomrule
+\end{tabularx}}
+
+\textbf{Paling perlu dicek:} no.\ 5 (suhu gas masuk) menentukan apakah C1 aktif di hampir semua kasus; no.\ 15 dan 25 menentukan UA dan batas laju air laut.
+
+\end{document}

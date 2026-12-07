@@ -1,0 +1,102 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,xcolor,enumitem,tikz}
+\usepackage[margin=1.6cm,top=1.4cm,bottom=1.4cm]{geometry}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\newcommand{\kotak}[1]{\tikz[baseline=-0.6ex]\node[circle,fill=red!85!black,text=white,inner sep=1.2pt,minimum size=12pt,font=\footnotesize\bfseries]{#1};}
+\newenvironment{halaman}[1]{\section*{#1}\begin{description}[leftmargin=1.1cm,labelwidth=0.9cm,itemsep=3pt]}{\end{description}}
+\newcommand{\bx}[2]{\item[\kotak{#1}] #2}
+\begin{document}
+{\Large\bfseries Naskah presentasi: feed gas seawater cooler}\\[2pt]
+Ikuti kotak merah di \emph{seawatercooler-1 to 12 (panduan).pdf}. Satu nomor = satu bagian yang ditunjuk. \textit{Miring} = jawaban kalau ditanya.
+
+\begin{halaman}{Halaman 1. Langkah 1--2: masukan dan keluaran}
+\bx{1}{Ini cooler yang Bapak lingkari. Gas masuk dari kiri, air laut dari kanan, berlawanan arah. Gas didinginkan dari 40 ke 13 derajat.}
+\bx{2}{Setiap aliran ditentukan oleh suhu, tekanan, laju, dan komposisi. Kolom paling kanan menunjukkan sumber tiap angka. Yang bertanda asumsi belum punya sumber.}
+\bx{3}{Komposisi dan laju dari Jensen \& Skogestad 2006, halaman 1569. Itu umpan model mereka, bukan pengukuran Hammerfest. Saya pakai karena model kilang kami dibangun dari paper itu.}
+\bx{4}{Cooler ini ada setelah pretreatment, yaitu proses yang membuang CO$_2$, air, dan merkuri. Buktinya dokumen Statoil 2001: gas kering didinginkan dengan air laut sampai sekitar 13 derajat.}
+\bx{5}{Saya pakai 13 derajat dari Statoil, bukan 11 derajat dari Jensen \& Skogestad, karena 13 itu deskripsi kilang aslinya. Angka ini cuma dipakai untuk menghitung UA. Saat operasi, suhu keluar dihitung model.}
+\bx{6}{Air laut 5 derajat dari Oil \& Gas Journal 2007, diambil dari kedalaman 80 meter.}
+\bx{7}{Penurunan tekanan 0,5 bar, karena gesekan. Angkanya dari Jensen \& Skogestad untuk cooler refrigeran, jadi saya pinjam. Pengaruhnya ke Q di bawah 0,6 persen.}
+\bx{8}{Gas masuk 40 derajat ini asumsi paling lemah, Pak. Saya belum menemukan sumbernya, jadi saya jadikan disturbance. \textit{Kalau Bapak punya angkanya, ini yang paling ingin saya ganti.}}
+\bx{9}{Laju dan komposisi gas keluar sama dengan yang masuk: tidak ada reaksi dan tidak ada cairan yang terpisah. Yang berubah hanya suhu, dan tekanan turun 0,5 bar.}
+\end{halaman}
+
+\begin{halaman}{Halaman 2. Langkah 3: model}
+\bx{1}{Saya ikuti prosedur modelling Seborg: tulis hukum kekekalan, tambahkan persamaan pelengkap, lalu hitung derajat kebebasan.}
+\bx{2}{Asumsinya. Steady state, cukup untuk optimasi. Lumped: saya hanya memodelkan suhu masuk dan keluar; dibanding model terdistribusi 2000 segmen, UA cuma beda 0,5 persen. Tidak ada reaksi dan tetap satu fasa, karena gas jauh di atas cricondentherm, minus 46 derajat. \textit{Cricondentherm: suhu tertinggi di mana campuran masih bisa punya cairan.}}
+\bx{3}{Tiga persamaan. Satu neraca energi untuk gas, satu untuk air laut, dan satu laju perpindahan panas, Q sama dengan UA kali LMTD. Strukturnya sama dengan model kondensor di thesis Verheyleweghen yang Bapak share.}
+\bx{4}{Gas pakai Peng-Robinson karena di 62 bar gas tidak ideal. Kalau pakai c$_p$ kali $\Delta T$, salahnya 19 persen. Air laut cair dengan c$_p$ hampir konstan, jadi cukup c$_p$ kali $\Delta T$.}
+\bx{5}{Persamaan ketiga perlu karena dua neraca hanya bilang panas yang hilang sama dengan panas yang diterima. Tanpa persamaan ketiga, model seolah-olah punya alat yang besarnya tak terhingga.}
+\bx{6}{Empat yang belum diketahui, tiga persamaan, jadi DOF-nya satu. Itu cocok dengan alatnya: yang bisa diatur operator cuma valve air laut. Jadi laju air laut menjadi MV.}
+\bx{7}{UA saya hitung mundur dari titik desain: Q 1,247 MW, kenaikan suhu air laut 8,6 K, jadi UA 80,9 kW/K. \textit{Ini bukan data alat. Untuk kenaikan 5 sampai 10 K, UA cuma bergeser 75 sampai 84.}}
+\bx{8}{Ini respons model. UA saya tahan tetap, laju air laut saya ubah. Di laju desain, model kembali tepat ke 13 derajat, jadi ketiga persamaan konsisten.}
+\bx{9}{Air laut makin banyak, gas makin dingin, tapi efeknya makin kecil. Batasnya 11,1 derajat karena ukuran alat. Ini alasan ada optimum. Di laju rendah air laut keluar 20,8 derajat, melebihi izin 15 derajat; itu jadi constraint.}
+\end{halaman}
+
+\begin{halaman}{Halaman 3. Langkah 4--7}
+\bx{1}{Disturbance adalah yang berubah sendiri dan tidak diatur di cooler ini. Ada empat: suhu air laut, suhu gas masuk, laju gas, dan UA yang turun karena fouling.}
+\bx{2}{Keempatnya menggeser suhu gas keluar 1 sampai 3 derajat, jadi semuanya relevan. Rentangnya masih asumsi. Menurut Rian dkk., air laut di kedalaman intake hampir konstan, jadi yang paling berpengaruh mungkin suhu dan laju gas.}
+\bx{3}{MV-nya satu: laju air laut, lewat valve. Sesuai DOF satu.}
+\bx{4}{Kandidat CV: semua yang bisa diukur dan bisa digerakkan valve air laut. Ada tujuh, dari suhu gas keluar sampai rasio laju air laut terhadap laju gas.}
+\bx{5}{Di sini saya hanya mendaftar. Pemilihannya di langkah 12. Aturan Skogestad: constraint yang aktif dikendalikan duluan.}
+\bx{6}{Fungsi objektif: daya pompa air laut ditambah tambahan daya kompresor kilang, dalam kW. Mengikuti Jensen \& Skogestad yang meminimalkan kerja kompresor.}
+\bx{7}{Daya pompa sama dengan laju massa kali g kali head, dibagi efisiensi. Head 55 meter dari Coyle \& Patel 2005. Efisiensi 0,75 asumsi, tapi data Hammerfest memberi 0,6 sampai 0,8.}
+\bx{8}{Tambahan daya kompresor saya hitung dari model kilang kami: setiap 1 derajat gas lebih hangat, daya naik 6,99 kW. Hasilnya lurus dari 9 sampai 17 derajat.}
+\bx{9}{Saya cek dua cara. Dengan tangan, COP-nya 6,7, wajar. Dengan literatur, efeknya 15 kali lebih kecil dari efek suhu air laut di Brodal 2019, dan itu masuk akal karena panas terbesar datang dari kondensor refrigeran.}
+\bx{10}{Kedua suku sama-sama listrik dari power island yang sama, jadi boleh dijumlah. Pompa naik lurus, penghematan kompresor makin landai, jadi ada optimum.}
+\end{halaman}
+
+\begin{halaman}{Halaman 4. Langkah 8: constraint}
+\bx{1}{C1, batas paling kuat: izin buangan SFT 2004, air laut keluar maksimal 15 derajat. Ini memberi batas bawah laju air laut.}
+\bx{2}{C2: gas harus lebih hangat dari refrigeran di ujung hangat precooler, 7,59 derajat, ditambah pinch 3 K dari Brodal 2019. Jadi minimal 10,6 derajat.}
+\bx{3}{C3: kecepatan air laut di tube 1,5 sampai 4,9 meter per detik, dari IOGP S-614. Minimum supaya endapan tersapu, maksimum supaya tidak erosi. \textit{Material titanium dan kecepatan desain 2,5 m/s masih asumsi.}}
+\bx{4}{C4: beda suhu di kedua ujung harus positif. Tidak pernah aktif dengan UA terbatas.}
+\bx{5}{Di kondisi nominal, laju air laut boleh 30,8 sampai 71,2 kg/s. C2 baru mulai membatasi di kondisi dingin.}
+\end{halaman}
+
+\begin{halaman}{Halaman 5. Langkah 9: contour map}
+\bx{1}{Sebelum percaya solver, saya lihat dulu seluruh ruang solusinya.}
+\bx{2}{DOF-nya satu, jadi sumbu kedua saya pakai suhu air laut. Hijau boleh, merah melanggar, garis biru optimum dari IPOPT.}
+\bx{3}{(Tunjuk gambar kanan dulu, lalu kiri.)}
+\bx{4}{Minimum J tanpa batas ada di daerah merah. Jadi optimum yang diizinkan ada di tepi, 30,8 kg/s, tepat saat air laut keluar 15 derajat.}
+\bx{5}{Garis optimum menempel di batas. Air laut makin hangat, butuh air laut makin banyak.}
+\bx{6}{Pojok kanan bawah merah karena gas jadi terlalu dingin untuk precooler.}
+\bx{7}{Setiap baris cuma punya satu minimum, jadi lokal sama dengan global.}
+\end{halaman}
+
+\begin{halaman}{Halaman 6. Langkah 10: IPOPT}
+\bx{1}{Kata Skogestad, di titik optimum biasanya ada constraint yang aktif. Ini yang saya cari.}
+\bx{2}{Bentuknya: minimalkan J, model sebagai persamaan, batas sebagai pertidaksamaan. Lima variabel, empat persamaan, satu DOF.}
+\bx{3}{Semua persamaan diberikan langsung ke solver, supaya turunannya eksak dan constraint pasti terpenuhi. Kubik PR jadi persamaan supaya solver tetap di akar uap. IPOPT sekelas dengan fmincon di Verheyleweghen.}
+\bx{4}{Ini kodenya: kubik PR, tiga persamaan model, dua constraint, dan J.}
+\bx{5}{Hasil nominal: laju air laut 30,78 kg/s, J 24,71 kW, air laut keluar tepat 15 derajat. C1 aktif di semua kasus tabel.}
+\bx{6}{Harga C1: kalau izinnya dilonggarkan 1 derajat, hemat 0,54 kW. Izinnya tidak mahal.}
+\end{halaman}
+
+\begin{halaman}{Halaman 7. Langkah 11: verifikasi}
+\bx{1}{IPOPT hanya menjamin optimum lokal, jadi saya cek dengan cara yang independen.}
+\bx{2}{Brute force 600 titik tanpa IPOPT: selisihnya lebih kecil dari satu langkah grid.}
+\bx{3}{Constraint yang membatasi sama: C1.}
+\bx{4}{IPOPT dimulai dari lima titik berbeda, semua berakhir di titik yang sama. Tidak ada optimum lain.}
+\bx{5}{Garis IPOPT jatuh tepat di batas hijau--merah di peta.}
+\bx{6}{Ini kode brute force-nya.}
+\bx{7}{Yang dibuktikan: IPOPT menyelesaikan masalah kami dengan benar. Yang tidak dibuktikan: asumsinya benar.}
+\end{halaman}
+
+\begin{halaman}{Halaman 8. Langkah 12: SOC}
+\bx{1}{Definisi Skogestad: SOC berarti setpoint konstan memberi loss yang dapat diterima, tanpa optimasi ulang saat disturbance berubah.}
+\bx{2}{Loss adalah J dikurangi J optimal. Ruginya bisa dari disturbance dan dari error pengukuran.}
+\bx{3}{Langkah kelima Skogestad: cari constraint yang aktif, dan kendalikan itu.}
+\bx{4}{Constraint aktif sering menghabiskan semua DOF. Itu yang terjadi di sini.}
+\bx{5}{DOF satu, C1 aktif di 33 dari 36 kasus. Jadi CV-nya suhu air laut keluar, digerakkan valve air laut.}
+\bx{6}{Tapi error sensor harus dihitung sebagai disturbance tambahan.}
+\bx{7}{Jadi setpoint-nya bukan 15, tapi 14,5 derajat. Back-off 0,5 K. Biayanya sekitar 0,27 kW.}
+\bx{8}{Diuji di 72 kondisi. Di 15 derajat, 36 kali melanggar. Di 14,5 derajat, tidak ada yang melanggar, loss rata-rata 0,79 kW.}
+\bx{9}{Syarat CV yang baik: nilai optimalnya tidak berubah karena disturbance.}
+\bx{10}{Kandidat lain tidak lolos. Contohnya laju air laut tetap: kasus panas butuh minimal 50,6, kasus dingin maksimal 26,7. Tidak ada satu angka yang cocok.}
+\bx{11}{Implementasinya satu loop PI. Untuk kondisi yang lebih dingin, tambah selector ke batas suhu gas.}
+\bx{12}{Catatannya, Pak: hasil ini tergantung suhu gas masuk 40 derajat. Kalau aslinya sekitar 30 derajat, sebagian besar kasus punya DOF bebas, dan perlu SOC penuh seperti di Verheyleweghen. Jadi data suhu gas masuk yang asli menentukan langkah berikutnya.}
+\end{halaman}
+\end{document}

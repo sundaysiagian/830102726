@@ -29,8 +29,9 @@ session by reading this file, then only the `context/` files the task needs.
 - Minimal, functional, no AI-looking styling (no eyebrow labels, no gradient cards).
   Planned redesign: compact three-column workbench for technical pages (SIMPUL-style),
   dense single-column reading pages for explanations.
-- The P&ID is redrawn from a restricted Statoil drawing. Never publish the repo or
-  the site publicly. Site is `noindex`.
+- The P&ID is redrawn from a restricted Statoil drawing. This repo (830102726) is public since
+  7 Dec 2026 with supervisor approval; the site and the private repo ta2627.01.038 stay private.
+  Site is `noindex`.
 - Presentation scripts for the team are written in Bahasa Indonesia.
 
 ## Repo layout
