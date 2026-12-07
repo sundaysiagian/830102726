@@ -20,8 +20,8 @@ Last update: Mon 7 Dec 2026, 16:45 WIB.
 5. Each of steps 9–12 starts on a new page.
 6. Two PDF versions per equipment: clean, and a guide copy (red boxes and numbers marking presentation order).
 7. Keep every presentation script the user asks for; compile them coherently on request.
-9. **Search prompts are always given in the chat**, as one paste-ready block (template + filled task), whenever a new equipment or a new number needs sourcing.
 8. **Every equipment PDF ends with a summary table of all plugged-in numbers and assumptions** ("Ringkasan angka dan asumsi"): No | Besaran | Nilai | Status | Sumber atau dasar. Status is one of: **Terkonfirmasi** (a quote matches the number and how we use it), **Sebagian** (a source exists but for another unit, plant or context, or the number is computed from an unconfirmed one), **Belum** (no source, our choice). End with one line naming the entries that matter most. Purpose: Pak Risvan accepts the method; he only needs to judge the numbers.
+9. **Search prompts are always given in the chat**, as one paste-ready block (template + filled task), whenever a new equipment or a new number needs sourcing.
 
 ## 2. Risvan's 12 steps (verbatim)
 1. Informasi input (pressure, temperature, flow, composition)
