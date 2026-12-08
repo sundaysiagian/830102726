@@ -157,14 +157,14 @@ J = \underbrace{W_{PR}(P_{MP},P_{LP})}_{\text{daya kompresor PR}} \;+\; \underbr
 
 \textbf{Daya kompresor PR.} Uap PR tahap LP (3,3 bar) dimampatkan ke $P_{MP}$, bercampur dengan uap tahap MP, lalu ke tekanan buang 25 bar. Isentropik dengan efisiensi 90\,\% (J\&S 2006). Tekanan buang 25 bar = 24 bar setelah kondensor + 2$\times$0,5 bar SW cooler \textbf{[asumsi]}. Pada titik nominal, $W_{PR}$ = 49,73 MW dan suhu buang 58\,°C, sedangkan Tabel E.5 memberi 76\,°C; efisiensi sekitar 0,6 akan mencocokkan (ditandai, bukan diubah).
 
-\textbf{Harga suhu ke likuefaksi.} Gas dan refrigeran yang keluar NG1B lebih hangat menambah beban SWHE likuefaksi dan subcooling. Literatur tidak memberi angka khusus, jadi $k_{down}$ dihitung dari model kilang kami: panas per K yang dibawa semua aliran panas keluar NG1B (2,471 MW/K) dibagi COP siklus LR+SR model penuh (1,387, dari \texttt{optim/mfc}) = \textbf{1782 kW/K} [Sebagian]. Ini ekspansi Taylor orde satu, sama seperti $k_{plant}$ pada seawater cooler.
+\textbf{Harga suhu ke likuefaksi.} Gas dan refrigeran yang keluar NG1B lebih hangat menambah beban SWHE likuefaksi dan subcooling. Literatur tidak memberi angka khusus, jadi $k_{down}$ dihitung dari model kilang kami, dengan pembilang dan penyebut menghitung aliran yang sama. Pembilang: panas per K yang benar-benar dibawa ke hilir, yaitu NG (0,797) + LR (0,328) + SR (0,970) = \textbf{2,103 MW/K}. PR tidak ikut: sisi panas PR berakhir di NG1B, jadi PR tidak membawa apa pun ke NG2. Penyebut: beban yang memang ditangani alat di hilir per satuan kerja, $(Q_{NG2}+Q_{NG3})/(W_{LR}+W_{SR})$ = 13,924 / 6,178 = \textbf{2,254} (dari \texttt{optim/mfc}). Jadi $k_{down}$ = 2,103 / 2,254 = \textbf{933 kW/K} [Sebagian]. Ini ekspansi Taylor orde satu, sama seperti $k_{plant}$ pada seawater cooler.
 
 \textbf{Respons ke MV.}
 \begin{itemize}
 \item \textbf{$P_{MP}$} (7,7 $\to$ 9,7 bar): $T_1$ bergerak $-25{,}9 \to -16{,}6$\,°C, $J$ turun $52{,}7 \to 48{,}5$ MW. Monoton, jadi optimum ada di batas atas $P_{MP}$ (dibatasi C1).
-\item \textbf{$P_{LP}$} (2,0 / 2,5 / 2,9 / 3,3 / 3,7 bar): $T_2$ = $-64{,}8$ / $-60{,}0$ / $-56{,}4$ / $-53{,}0$ / $-49{,}9$\,°C, $J$ = 47,66 / 47,23 / 48,20 / 49,73 / 51,58 MW. Ada minimum di dalam, dekat 2,5 bar: DOF tak terbatas, kasus SOC yang sebenarnya.
+\item \textbf{$P_{LP}$} (2,0 / 2,5 / 2,9 / 3,3 / 3,7 / 4,1 bar): $T_2$ = $-64{,}8$ / $-60{,}0$ / $-56{,}4$ / $-53{,}0$ / $-49{,}9$ / $-46{,}8$\,°C, $J$ = 57,70 / 53,13 / 51,04 / 49,73 / 48,92 / 48,48 MW. Monoton turun: tidak ada minimum di dalam, jadi optimum ada di batas atas $P_{LP}$ (C7, langkah 8).
 \end{itemize}
-$P_{LP}$ rendah mendinginkan gas lebih dalam (menurunkan suku $k_{down}$) tetapi menaikkan daya kompresor. Dua efek berlawanan ini memberi minimum di dalam.
+$P_{LP}$ rendah mendinginkan gas lebih dalam (menurunkan suku $k_{down}$) tetapi menaikkan daya kompresor. Pada $k_{down}$ = 933 kW/K efek kedua menang di seluruh rentang, jadi kedua MV berhenti di constraint, bukan di titik datar.
 
 %======================================================================
 \pt{Langkah 8. Constraint}
@@ -172,12 +172,13 @@ $P_{LP}$ rendah mendinginkan gas lebih dalam (menurunkan suku $k_{down}$) tetapi
 \toprule
 & Batas & Alasan dan sumber\\
 \midrule
-C1 & $T_1 \le -21$\,°C & Gas umpan kolom pemisah; nilai Statoil dipakai sebagai batas [Belum]. Membatasi $P_{MP}$ dari bawah.\\
+C1 & $T_1 \le -21$\,°C & Gas umpan kolom pemisah; nilai Statoil dipakai sebagai batas [Belum]. Membatasi $P_{MP}$ dari atas (naikkan $P_{MP}$, $T_1$ ikut hangat).\\
 C2 & $P_{LP} \ge 2$ bar & J\&S (2006): batas bawah tekanan refrigeran.\\
 C3 & superheat PR dijaga & MP 1,8 K, LP 11,1 K (data kilang). J\&S memakai $\ge$ 10 K. Dijaga oleh valve PR.\\
 C4 & gap suhu $>0$ di semua titik & Panas mengalir dari panas ke dingin. Otomatis dengan UA terbatas.\\
 C5 & $P_{LP} < P_{MP} <$ buang & Urutan tekanan kompresi.\\
 C6 & NG1B bisa jalan & Pada $P_{MP}$ rendah dengan $P_{LP}$ tinggi, gas keluar NG1A terlalu hangat dan NG1B tak bisa operasi (daerah tak feasible di langkah 9).\\
+C7 & $T_{dew}(P_{LP}) + 11{,}1 \le T_1$ & PR tahap LP keluar NG1B pada titik embun ditambah superheat C3. Supaya panas tetap mengalir di ujung hangat, suhu itu harus di bawah suhu masuk sisi panas, yaitu $T_1$. Dengan C1 aktif ($T_1 = -21$\,°C) ini membatasi $P_{LP}$ pada \textbf{4,10 bar}.\\
 \bottomrule
 \end{tabularx}
 
@@ -311,7 +312,7 @@ No & Besaran & Nilai & Status & Sumber atau dasar\\
 \multicolumn{5}{@{}l}{\textit{Fungsi objektif}}\\
 18 & Efisiensi kompresor & 90\,\% & Sebagian & J\&S (2006). Buang 58\,°C vs 76\,°C (Tabel E.5); $\eta\approx0{,}6$ mencocokkan.\\
 19 & Tekanan buang kompresor & 25 bar & Belum & 24 bar kondensor + 2$\times$0,5 bar SW cooler.\\
-20 & $k_{down}$ & 1782 kW/K & Sebagian & 2,471 MW/K (panas/K keluar NG1B) / COP 1,387 (LR+SR, model penuh).\\
+20 & $k_{down}$ & 933 kW/K & Sebagian & 2,103 MW/K (panas/K NG+LR+SR ke hilir; PR berakhir di NG1B) / 2,254 ($(Q_{NG2}+Q_{NG3})/(W_{LR}+W_{SR})$, model penuh).\\
 \multicolumn{5}{@{}l}{\textit{Constraint dan SOC}}\\
 21 & C1: $T_1$ maksimum & $-21$\,°C & Belum & Nilai Statoil (umpan kolom) dipakai sebagai batas.\\
 22 & C2: $P_{LP}$ minimum & 2 bar & Terkonfirmasi & J\&S (2006).\\

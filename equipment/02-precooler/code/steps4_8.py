@@ -4,8 +4,15 @@ Objective (step 7), plant scale:
   J = W_PR(P_MP, P_LP) + k_down * (T2 - T2_ref)        [W]
   W_PR   precooling compressor: LP vapour P_LP -> P_MP, mixed with MP vapour, -> 25 bar, isentropic 90 %
   k_down price of the NG1B outlet temperature for liquefaction + subcooling:
-         (heat per K carried by all hot streams leaving NG1B) / COP of the LR + SR cycles in our full model
-         = 2.471 MW/K / 1.387 = 1782 kW/K  [first-order Taylor term, as k_plant for the seawater cooler]
+         (heat per K carried DOWNSTREAM out of NG1B) / (COP of the LR + SR cycles)
+         = 2.103 MW/K / 2.254 = 933 kW/K   [first-order Taylor term, as k_plant for the seawater cooler]
+         Corrected 8 Dec 2026. The numerator counts only the streams that cross into NG2
+         (NG, LR, SR): PR's hot side ends at NG1B (LAST['pr'] = 2 in optim/mfc/mfc.py), so it
+         carries nothing downstream. The divisor counts the same streams: the duty the
+         downstream exchangers actually handle, (Q_LCHX + Q_SCHX) / (W_LR + W_SR), not an
+         NG-only duty. The earlier 1782 kW/K paired an all-streams numerator (PR included)
+         with an NG-only divisor; no self-consistent pairing reaches it (all/all 933,
+         NG-only/NG-only 575).
 Run: python steps4_8.py
 """
 import json, os, sys
@@ -16,21 +23,23 @@ import precooler as P
 K = 273.15
 HERE = os.path.dirname(os.path.abspath(__file__))
 T2_REF = -53.0
-K_DOWN = 1782e3
+K_DOWN = 933e3
 
 
 def k_down_from_full_model(SB):
-    """Recompute k_down: COP of LR + SR from optim/mfc/results/op.json (Jensen & Skogestad basis)."""
-    import sys
+    """k_down from optim/mfc/results/op.json, numerator and divisor over the same streams.
+
+    Only NG, LR and SR cross from NG1B into NG2; PR's hot side ends at NG1B. The divisor is
+    the duty those downstream exchangers actually handle per unit of downstream work."""
     op_file = os.path.join(HERE, '..', '..', '..', 'optim', 'mfc', 'results', 'op.json')
     op = json.load(open(op_file))
     W_down = op['W']['LR'] + op['W']['SR1'] + op['W']['SR2']
-    sys.path.insert(0, os.path.join(HERE, '..', 'ng-only-check', 'code'))
-    from steps1_2 import H, zNG
-    Q_ng = 1000 * (H(zNG, op['Tng'][2], 60e5)[0] - H(zNG, op['Tng'][4], 55e5)[0]) / 1e6
+    Q_down = op['Q']['LCHX'] + op['Q']['SCHX']
+    cop = Q_down / W_down
     Tin = {'NG': -27 + K, 'PR': -21 + K, 'LR': -21 + K, 'SR': -21 + K}
-    mcp = SB.H_hot(-52.5 + K, Tin) - SB.H_hot(-53.5 + K, Tin)
-    return mcp / (Q_ng / W_down), Q_ng / W_down, mcp
+    carried = ('NG', 'LR', 'SR')                      # PR does not continue past NG1B
+    mcp = (SB.H_hot(-52.5 + K, Tin, only=carried) - SB.H_hot(-53.5 + K, Tin, only=carried))
+    return mcp / cop, cop, mcp
 
 
 def evaluate(SA, SB, UA_A, UA_B, Pm, Pl, **kw):

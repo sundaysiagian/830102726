@@ -21,6 +21,16 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'results')
 os.makedirs(OUT, exist_ok=True)
 T1_MAX = -21.0
 PLP_MIN = 2.0e5
+SH_LP = 11.1                      # K, PR superheat at the LP compressor suction (Table E.5), held by C3
+
+
+def plp_max(T1=T1_MAX, lo=2.0e5, hi=6.0e5):
+    """C7: the boiling PR leaves NG1B at dew(P_LP) + SH_LP, which must stay below the hot
+    inlet T1. With C1 active (T1 = -21 C) this is what bounds P_LP from above."""
+    for _ in range(60):
+        m = (lo + hi) / 2
+        lo, hi = (m, hi) if P.dew_T(m) - K + SH_LP < T1 else (lo, m)
+    return (lo + hi) / 2
 
 SA, SB = P.Stage('A'), P.Stage('B')
 UA_A, UA_B = SA.design()['UA'], SB.design()['UA']
@@ -51,7 +61,7 @@ NOM = dict(scale=1.0, T_in=12.0, T_pr=12.0)
 
 
 def step9():
-    PM = np.round(np.arange(7.6, 10.41, 0.2), 2); PL = np.round(np.arange(2.0, 4.01, 0.1), 2)
+    PM = np.round(np.arange(7.6, 10.41, 0.2), 2); PL = np.round(np.arange(2.0, 5.51, 0.1), 2)
     rows = []
     for pm in PM:
         a = stageA(pm * 1e5, NOM)
@@ -69,7 +79,13 @@ def step9():
 
 def step10_11(PM, PL, rows, best):
     import casadi as ca
-    PL = PL[PL <= 3.3 + 1e-9]          # spline only where every grid point is feasible (C6 region excluded)
+    # spline over the largest all-feasible rectangle that still contains the optimum
+    def ok(pm, pl):
+        r = next((r for r in rows if r['P_MP'] == pm and r['P_LP'] == pl), None)
+        return r is not None and 'J' in r
+    PL = PL[PL <= min(plp_max() / 1e5, max(pl for pl in PL if ok(best['P_MP'], pl))) + 1e-9]
+    PM = np.array([pm for pm in PM if all(ok(pm, pl) for pl in PL)])
+    print(f"  spline rectangle: P_MP {PM[0]}-{PM[-1]} bar, P_LP {PL[0]}-{PL[-1]} bar")
     Jg = np.array([[next(r for r in rows if r['P_MP'] == pm and r['P_LP'] == pl).get('J', np.nan) for pl in PL] for pm in PM])
     assert not np.isnan(Jg).any()
     T1g = np.array([next(r for r in rows if r['P_MP'] == pm and r['P_LP'] == PL[0]).get('T1', np.nan) for pm in PM])
@@ -121,11 +137,12 @@ def golden(f, a, b, n=28):
 def optimum(d):
     Pm = pmp_for_T1(d); a = stageA(Pm, d)
     fJ = lambda pl: (full(a, Pm, pl, d) or {'J': 1e9})['J']
-    Pl = golden(fJ, PLP_MIN, 3.6e5)
+    Pl = golden(fJ, PLP_MIN, plp_max())
     return Pm, a, full(a, Pm, Pl, d)
 
 
-def solve_cv(a, Pm, d, cfun, sp, lo=PLP_MIN, hi=4.0e5):
+def solve_cv(a, Pm, d, cfun, sp, lo=PLP_MIN, hi=None):
+    hi = plp_max() if hi is None else hi
     """P_LP such that the CV equals its setpoint (bisection; CVs here are monotone in P_LP)."""
     while full(a, Pm, hi, d) is None and hi > lo + 0.05e5:
         hi -= 0.05e5

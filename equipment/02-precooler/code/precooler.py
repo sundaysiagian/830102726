@@ -136,10 +136,12 @@ class Stage:
     def m(self, s, scale=1.0):
         return KGH[self.st][s] / 3600 * scale        # kg/s
 
-    def H_hot(self, T, Tin, scale=1.0):
-        """Composite hot-side enthalpy flow (W, relative) at temperature T for given inlet temperatures."""
+    def H_hot(self, T, Tin, scale=1.0, only=None):
+        """Composite hot-side enthalpy flow (W, relative) at temperature T for given inlet
+        temperatures. `only` restricts the sum to a subset of the hot streams, which k_down
+        needs: not every hot stream continues downstream."""
         tot = 0.0
-        for s in ('NG', 'PR', 'LR', 'SR'):
+        for s in (('NG', 'PR', 'LR', 'SR') if only is None else only):
             Tc = min(T, Tin[s])                        # a stream contributes only below its inlet
             tot += self.m(s, scale) * np.interp(Tc, self.Tg, self.hot[s][0])
         return tot
