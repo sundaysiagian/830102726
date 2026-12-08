@@ -22,14 +22,21 @@ os.makedirs(OUT, exist_ok=True)
 T1_MAX = -21.0
 PLP_MIN = 2.0e5
 SH_LP = 11.1                      # K, PR superheat at the LP compressor suction (Table E.5), held by C3
+DT_WARM_MIN = 1.0                 # K, minimum temperature approach at the warm end of NG1B [asumsi]
 
 
 def plp_max(T1=T1_MAX, lo=2.0e5, hi=6.0e5):
-    """C7: the boiling PR leaves NG1B at dew(P_LP) + SH_LP, which must stay below the hot
-    inlet T1. With C1 active (T1 = -21 C) this is what bounds P_LP from above."""
+    """C7: the boiling PR leaves NG1B at dew(P_LP) + SH_LP, which must stay at least
+    DT_WARM_MIN below the hot inlet T1. With C1 active this bounds P_LP from above.
+
+    The margin is not cosmetic. At a zero approach the warm end carries no driving force,
+    and operate_stage's bisection then converges to a spurious branch instead of failing:
+    at P_LP 4.1000000 bar it returns T2 -46.81 C and at 4.1000001 bar it returns nothing,
+    while a point a hair outside returned T2 -45.53 C. A finite approach keeps the
+    constraint physical and the solution well posed."""
     for _ in range(60):
         m = (lo + hi) / 2
-        lo, hi = (m, hi) if P.dew_T(m) - K + SH_LP < T1 else (lo, m)
+        lo, hi = (m, hi) if P.dew_T(m) - K + SH_LP < T1 - DT_WARM_MIN else (lo, m)
     return (lo + hi) / 2
 
 SA, SB = P.Stage('A'), P.Stage('B')
@@ -111,7 +118,7 @@ def step10_11(PM, PL, rows, best):
     dewf = ca.interpolant('dew', 'bspline', [PL], dewg)
     u = ca.MX.sym('u', 2)
     g = ca.vertcat(T1f(u[0]),                               # C1: T1 <= -21 C
-                   dewf(u[1]) + SH_LP - T1f(u[0]))          # C7: dew(P_LP) + SH <= T1
+                   dewf(u[1]) + SH_LP + DT_WARM_MIN - T1f(u[0]))   # C7: dew + SH + dTmin <= T1
     nlp = dict(x=u, f=Jf(u), g=g)
     S = ca.nlpsol('S', 'ipopt', nlp, dict(ipopt=dict(print_level=0, tol=1e-10), print_time=False))
     sols = []
@@ -140,6 +147,7 @@ def step10_11(PM, PL, rows, best):
     a_c = stageA(Pm_c, NOM)
     Pl_c = plp_max(T1=a_c['Tout'] - K)
     corner = full(a_c, Pm_c, Pl_c, NOM)
+    assert corner is not None, 'C7 boundary not evaluable; check DT_WARM_MIN'
     print(f"step 11: rigorous corner, C1 and C7 solved together: P_MP {Pm_c/1e5:.4f} P_LP {Pl_c/1e5:.4f} bar, "
           f"J {corner['J']:.4f} MW, T1 {corner['T1']:.3f} C, T2 {corner['T2']:.2f} C")
     print(f"         grid optimum J {best['J']:.4f} at ({best['P_MP']}, {best['P_LP']}); "

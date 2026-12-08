@@ -3,16 +3,20 @@
 Reads results/grid.json (step 9) and results/ipopt.json, writes ../precooler_step9_contour.png.
 Run: python fig_step9.py
 """
-import json, os, sys
+import importlib.util, json, os, sys
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import precooler as P
-from steps9_12 import plp_max, SH_LP, T1_MAX, K
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import precooler as P
+# load this folder's steps9_12 by path: the seawater cooler has a module of the same name
+# and its folder is on sys.path, so a plain import can pick up the wrong one
+_spec = importlib.util.spec_from_file_location('_p_steps9_12', os.path.join(HERE, 'steps9_12.py'))
+_s = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_s)
+plp_max, SH_LP, T1_MAX, K = _s.plp_max, _s.SH_LP, _s.T1_MAX, _s.K
 OUT = os.path.join(HERE, '..', 'results')
 PLMAX_PLOT = 4.6                      # bar, trim the mostly-infeasible top of the grid
 
