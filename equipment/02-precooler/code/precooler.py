@@ -85,25 +85,30 @@ def table(z, P, Tg):
 
 _COLD = {}
 TG_COLD = np.arange(205.0, 295.0 + 1e-9, 0.05)
-P_STEP = 0.1e5                                     # cold tables on a 0.1 bar grid, linear in between
+P_KEY = 10.0                                       # Pa: cold tables at the pressure itself, cached to 10 Pa
 
 
 def _cold_raw(Pg):
-    key = int(round(Pg / 1e3))
+    key = int(round(Pg / P_KEY))
     if key not in _COLD:
-        _COLD[key] = table(Z['PR'], key * 1e3, TG_COLD)
+        _COLD[key] = table(Z['PR'], key * P_KEY, TG_COLD)
     return _COLD[key]
 
 
 def cold_table(Pc):
-    """PR mass enthalpy and vapour fraction on TG_COLD at Pc (interpolated between 0.1 bar grid tables)."""
-    lo = np.floor(Pc / P_STEP + 1e-9) * P_STEP
-    w = (Pc - lo) / P_STEP
-    h0, b0 = _cold_raw(lo)
-    if w < 1e-9:
-        return h0, b0
-    h1, b1 = _cold_raw(lo + P_STEP)
-    return (1 - w) * h0 + w * h1, (1 - w) * b0 + w * b1
+    """PR mass enthalpy and vapour fraction on TG_COLD at Pc, computed at Pc itself.
+
+    No interpolation between tables at neighbouring pressures: the interpolated vapour fraction only
+    reaches 1 where both tables do, which turns the dew point into a step function of pressure."""
+    return _cold_raw(Pc)
+
+
+def _crossing(beta, level, TG):
+    """Temperature where the vapour fraction crosses `level`, linear between grid points."""
+    i = int(np.argmax(beta >= level))
+    if i == 0:
+        return TG[0]
+    return float(np.interp(level, beta[i - 1:i + 1], TG[i - 1:i + 1]))
 
 
 def T_at_beta(Pc, beta):
@@ -113,10 +118,20 @@ def T_at_beta(Pc, beta):
     return np.interp(beta, hb[i - 1:i + 1], TG_COLD[i - 1:i + 1])
 
 
+_DEW = {}
+
+
 def dew_T(Pc):
-    hb = cold_table(Pc)[1]
-    i = int(np.argmax(hb >= 1.0 - 1e-9))
-    return TG_COLD[i]
+    """Dew temperature (K) of the PR mixture at Pc: bisection on T with the same flash the tables use,
+    so it agrees with the cold tables; cached per pressure (10 Pa)."""
+    key = int(round(Pc / P_KEY))
+    if key not in _DEW:
+        Pk, lo, hi = key * P_KEY, 150.0, 320.0
+        for _ in range(48):
+            m = 0.5 * (lo + hi)
+            lo, hi = (lo, m) if flash(Z['PR'], m, Pk)[0] >= 1.0 - 1e-12 else (m, hi)
+        _DEW[key] = 0.5 * (lo + hi)
+    return _DEW[key]
 
 
 class Stage:

@@ -18,6 +18,30 @@ from steps4_8 import K_DOWN, T2_REF
 
 K = 273.15
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'results')
+
+# Cost of the NG1B outlet temperature T2. Default: the full plant's cost (optim/mfc/downstream.py --k 2,
+# fitted by equipment/tools/fit_downstream.py): LR + SR power at the plant optimum with T2 held, scaled to
+# the plant's NG flow. The linear price K_DOWN (steps4_8.py) is kept as the first-order check and is
+# used if PRECOOLER_COST=linear or the fitted curve is missing.
+PLANT_JSON = os.path.join(OUT, 'downstream_Tng2_plant.json')
+COST = os.environ.get('PRECOOLER_COST', 'plant')
+
+
+def _plant_cost():
+    if COST != 'plant' or not os.path.exists(PLANT_JSON):
+        return None
+    v = json.load(open(PLANT_JSON))
+    c = np.array(v['coef_MW']); Tr = v['T_ref_C']
+    return lambda T2: float(np.polyval(c, T2 - Tr)) * 1e6
+
+
+_PC = _plant_cost()
+COST_USED = 'plant' if _PC else 'linear'
+
+
+def cost_T2(T2):
+    """W. Zero at T2_REF in both versions, so J stays comparable between them."""
+    return _PC(T2) if _PC else K_DOWN * (T2 - T2_REF)
 os.makedirs(OUT, exist_ok=True)
 T1_MAX = -21.0
 PLP_MIN = 2.0e5
@@ -25,7 +49,7 @@ SH_LP = 11.1                      # K, PR superheat at the LP compressor suction
 DT_WARM_MIN = 1.0                 # K, minimum temperature approach at the warm end of NG1B [asumsi]
 
 
-def plp_max(T1=T1_MAX, lo=2.0e5, hi=6.0e5):
+def plp_max(T1=T1_MAX, lo=2.0e5, hi=6.0e5, dTmin=None):
     """C7: the boiling PR leaves NG1B at dew(P_LP) + SH_LP, which must stay at least
     DT_WARM_MIN below the hot inlet T1. With C1 active this bounds P_LP from above.
 
@@ -36,7 +60,7 @@ def plp_max(T1=T1_MAX, lo=2.0e5, hi=6.0e5):
     constraint physical and the solution well posed."""
     for _ in range(60):
         m = (lo + hi) / 2
-        lo, hi = (m, hi) if P.dew_T(m) - K + SH_LP < T1 - DT_WARM_MIN else (lo, m)
+        lo, hi = (m, hi) if P.dew_T(m) - K + SH_LP < T1 - (DT_WARM_MIN if dTmin is None else dTmin) else (lo, m)
     return (lo + hi) / 2
 
 SA, SB = P.Stage('A'), P.Stage('B')
@@ -60,7 +84,7 @@ def full(a, Pm, Pl, d):
         return None
     W, info = P.pr_power(a, b, Pm, Pl)
     T2 = b['Tout'] - K
-    return dict(J=(W + K_DOWN * (T2 - T2_REF)) / 1e6, W=W / 1e6, T1=a['Tout'] - K, T2=T2, P_MP=Pm / 1e5, P_LP=Pl / 1e5,
+    return dict(J=(W + cost_T2(T2)) / 1e6, W=W / 1e6, T1=a['Tout'] - K, T2=T2, P_MP=Pm / 1e5, P_LP=Pl / 1e5,
                 F_LP=b['mc'] * 3.6, F_MP=a['mc'] * 3.6, W_LP=info['W_LP'] / 1e6, dTc=T2 - (b['tci'] - K))
 
 
@@ -75,7 +99,7 @@ def step9():
         for pl in PL:
             r = full(a, pm * 1e5, pl * 1e5, NOM) if a is not None else None
             rows.append(dict(P_MP=pm, P_LP=pl, **({} if r is None else {k: r[k] for k in ('J', 'W', 'T1', 'T2')})))
-    json.dump(dict(PM=PM.tolist(), PL=PL.tolist(), rows=rows), open(os.path.join(OUT, 'grid.json'), 'w'), indent=0)
+    json.dump(dict(cost=COST_USED, PM=PM.tolist(), PL=PL.tolist(), rows=rows), open(os.path.join(OUT, 'grid.json'), 'w'), indent=0)
     ok = [r for r in rows if 'J' in r]
     feas = [r for r in ok if r['T1'] <= T1_MAX + 1e-9]
     best = min(feas, key=lambda r: r['J'])
@@ -152,7 +176,7 @@ def step10_11(PM, PL, rows, best):
           f"J {corner['J']:.4f} MW, T1 {corner['T1']:.3f} C, T2 {corner['T2']:.2f} C")
     print(f"         grid optimum J {best['J']:.4f} at ({best['P_MP']}, {best['P_LP']}); "
           f"Statoil (8.7, 3.3) J {full(stageA(8.7e5, NOM), 8.7e5, 3.3e5, NOM)['J']:.4f} MW")
-    json.dump(dict(ipopt=sols, rigorous=r, corner=corner, grid_best=best),
+    json.dump(dict(cost=COST_USED, ipopt=sols, rigorous=r, corner=corner, grid_best=best),
               open(os.path.join(OUT, 'ipopt.json'), 'w'), indent=1)
     return s, corner
 
@@ -259,7 +283,7 @@ def step12():
     for k, v in loss.items():
         v = np.array(v); summ[k] = dict(mean=float(np.nanmean(v)), worst=float(np.nanmax(v)), nan=int(np.isnan(v).sum()), sp=sps[k])
         print(f"    {k:18s} setpoint {sps[k]:9.4f}: mean {np.nanmean(v):.4f}  worst {np.nanmax(v):.4f}  infeasible {np.isnan(v).sum()}")
-    json.dump(dict(D=D, Jopt=Jopt, loss={k: list(map(float, v)) for k, v in loss.items()}, summary=summ, H=H.tolist(), F=F.tolist(),
+    json.dump(dict(cost=COST_USED, D=D, Jopt=Jopt, loss={k: list(map(float, v)) for k, v in loss.items()}, summary=summ, H=H.tolist(), F=F.tolist(),
                    Ys=Ys, nominal=r0), open(os.path.join(OUT, 'soc.json'), 'w'), indent=1)
 
 

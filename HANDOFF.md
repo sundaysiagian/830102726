@@ -144,12 +144,17 @@ each only visible once the one before it was fixed:
    T2 -46.81 C and at 4.1000001 nothing, while a point just outside returned -45.53 C, and that
    wrong value reached `ipopt.json`. C7 now carries `DT_WARM_MIN = 1.0` K, a minimum warm-end
    approach. **This is our assumption, and because C7 is active it helps set the optimum.**
-3. **J(P_LP) is not unimodal.** The golden search produced a *negative* loss in step 12. The
-   pinch in NG1B sits at the cold end at 3.90 bar (1.65 K) and jumps to the warm end at 3.95 bar
-   (1.05 K), leaving kinks of 0.01-0.03 MW. Raising the segment count 200 -> 1600 moves J by less
-   than 1e-4 MW and leaves the kinks identical, so they are the model's, not discretisation.
-   `optimum()` now scans with refinement, and J_opt is bounded by every policy measured against
-   it so a loss cannot come out negative.
+3. **~~J(P_LP) is not unimodal~~ — withdrawn 8 Dec (later).** The golden search produced a negative
+   loss, and the "kink" behind it (the pinch apparently jumping from the cold to the warm end
+   between 3.90 and 3.95 bar) was an artifact: `dew_T` interpolated the *vapour fraction* between
+   property tables on a 0.1 bar grid, and the interpolated fraction reaches 1 only where both tables
+   do, so the dew point was a step function of pressure (and, inside a table, of its 0.05 K grid).
+   The segment-count test could not see it because the steps were in the pressure tables. Now the
+   cold tables are built at the pressure itself and dew/bubble points come from a bisection on T with
+   the same flash (`precooler.py`, and the same fix in `04-liquefaction-swhe/code/lchx.py`). With it,
+   J along C1 at throughput 0.9 is smooth and strictly decreasing (3.80-4.00 bar, second differences
+   < 0.001 MW), and C7 at 1 K approach is 4.011 bar, not 4.000. The scan in `optimum()` stays (it is
+   robust either way); the PDF's step 11 check 4 must be rewritten.
 
 **Result after the correction** (`results/ipopt.json`, `results/soc.json`, run 8 Dec):
 

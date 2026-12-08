@@ -124,37 +124,48 @@ def table(z, P, Tg=None):
 
 
 _COLD = {}
-P_STEP = 0.05e5
+P_KEY = 10.0                                       # Pa: cold tables at the pressure itself, cached to 10 Pa
 
 
 def _cold_raw(Pg):
-    key = int(round(Pg / 1e3))
+    key = int(round(Pg / P_KEY))
     if key not in _COLD:
-        _COLD[key] = table(Z['LR'], key * 1e3)
+        _COLD[key] = table(Z['LR'], key * P_KEY)
     return _COLD[key]
 
 
 def cold_table(Pc):
-    """LR mass enthalpy and vapour fraction on TG at Pc (interpolated on a 0.05 bar grid)."""
-    lo = np.floor(Pc / P_STEP + 1e-9) * P_STEP
-    w = (Pc - lo) / P_STEP
-    h0, b0 = _cold_raw(lo)
-    if w < 1e-9:
-        return h0, b0
-    h1, b1 = _cold_raw(lo + P_STEP)
-    return (1 - w) * h0 + w * h1, (1 - w) * b0 + w * b1
+    """LR mass enthalpy and vapour fraction on TG at Pc, computed at Pc itself.
+
+    No interpolation between tables at neighbouring pressures: the interpolated vapour fraction only
+    reaches 1 where both tables do, which turns the dew point into a step function of pressure."""
+    return _cold_raw(Pc)
+
+
+_DEW, _BUB = {}, {}
+
+
+def _bisect_beta(Pc, dew):
+    """Dew (dew=True) or bubble temperature (K) of the LR mixture at Pc: bisection on T with the same
+    flash the tables use, cached per pressure (10 Pa)."""
+    key = int(round(Pc / P_KEY)); cache = _DEW if dew else _BUB
+    if key not in cache:
+        Pk, lo, hi = key * P_KEY, 120.0, 320.0
+        for _ in range(48):
+            m = 0.5 * (lo + hi)
+            b = flash(Z['LR'], m, Pk)[0]
+            above = b >= 1.0 - 1e-12 if dew else b > 1e-12
+            lo, hi = (lo, m) if above else (m, hi)
+        cache[key] = 0.5 * (lo + hi)
+    return cache[key]
 
 
 def dew_T(Pc):
-    hb = cold_table(Pc)[1]
-    i = int(np.argmax(hb >= 1.0 - 1e-9))
-    return TG[i]
+    return _bisect_beta(Pc, True)
 
 
 def bubble_T(Pc):
-    hb = cold_table(Pc)[1]
-    i = int(np.argmax(hb > 1e-9))
-    return TG[i]
+    return _bisect_beta(Pc, False)
 
 
 class LCHX:
