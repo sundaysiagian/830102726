@@ -138,3 +138,24 @@ Newest first. Each entry: date, decision, why, source (feedback file or paper).
 - **Equipment 4 has one MV**, the LR low pressure (the LIQ cycle has a single boiling
   level). Raising it always saves compressor work, so there is no interior optimum: the
   UA of the exchanger is the active constraint. See HANDOFF section 11.
+
+## 2026-12-08 — precooler k_down corrected, and what it exposed
+
+`k_down` was 1782 kW/K from pairing an all-streams numerator with an NG-only divisor. PR's hot
+side ends at NG1B, so it carries nothing downstream. Corrected to **933 kW/K** (2.103 MW/K over
+COP 2.254). That moved the optimum from the interior onto the C1/C7 corner, which then exposed
+three defects in code that had never run at a boundary: C7 absent from the NLP; C7 evaluated at
+zero driving force, where the bisection returns a spurious branch; and a golden search on a
+J(P_LP) that is not unimodal, because the pinch jumps from the cold end to the warm end between
+3.90 and 3.95 bar (confirmed physical: N 200 -> 1600 changes J by < 1e-4 MW).
+
+Optimum is now P_MP 8.6997 / P_LP 4.0000 bar, J 48.558 MW, with C1 and C7 both active. SOC
+collapses to active-constraint control: the P_LP row of F is exactly zero, so holding P_LP is
+exactly optimal and the nullspace combination reduces to P_LP itself.
+
+**Decision on how to present the Statoil comparison.** Back-off from C7 costs about 1.2 MW/bar,
+and Statoil's 3.3 bar corresponds to a warm-end approach near 5 K, a normal margin for a large
+SWHE. The 1.17 MW difference is therefore mostly our assumed 1.0 K approach, not recoverable
+loss, and the document says so rather than claiming a saving. Establishing the real warm-end
+approach is now the open question for this equipment, ahead of any CV selection.
+

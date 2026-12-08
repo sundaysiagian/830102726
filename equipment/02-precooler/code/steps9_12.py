@@ -244,10 +244,16 @@ def step12():
     sps = {k: f(r0) for k, f in cands.items()}
     loss = {k: [] for k in cands}; Jopt = []
     for d in D:
-        Pm, a, ro = optimum(d); Jopt.append(ro['J'])
-        for k, f in cands.items():
-            rc = solve_cv(a, Pm, d, f, sps[k])
-            loss[k].append(np.nan if rc is None else rc['J'] - ro['J'])
+        Pm, a, ro = optimum(d)
+        rcs = {k: solve_cv(a, Pm, d, f, sps[k]) for k, f in cands.items()}
+        # J_opt has to be at least as good as every policy measured against it, or a loss comes
+        # out negative, which a loss cannot be. J(P_LP) has kinks (step 11, check 4), so a scan
+        # can settle a few thousandths of a MW above a point that a constant setpoint happens to
+        # land on. Take the best point any of the searches reached as the reference.
+        Jo = min([ro['J']] + [r['J'] for r in rcs.values() if r is not None])
+        Jopt.append(Jo)
+        for k, rc in rcs.items():
+            loss[k].append(np.nan if rc is None else rc['J'] - Jo)
     print(f"  {len(D)} disturbance cases; loss in MW (mean / worst / infeasible):")
     summ = {}
     for k, v in loss.items():

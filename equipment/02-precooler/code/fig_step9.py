@@ -9,6 +9,16 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
+# figure-style helpers, for render_check only: the document's other figures use the
+# rcParams set below, so apply_figure_style is deliberately not called here
+import glob as _glob, pathlib
+_plugins = os.environ.get("CS_PLUGINS") or (os.environ["CS_WORKDIR"].rpartition("/claude-science-work/")[0] if os.environ.get("CS_WORKDIR") else os.environ.get("HOME", "")) + "/.claude/plugins/synced/*"
+try:
+    _hf = [f for g in ("", "~g*") for f in _glob.glob(_plugins + "/claude-science" + g + "/skills/sci-core-figure-style/kernel.py") if os.path.isfile(f) and os.access(f, os.R_OK) and (_plugins == os.environ.get("CS_PLUGINS") or os.name == "posix" and all(not s.st_mode & (0o22 if s.st_gid else 2) and s.st_uid in (0, os.getuid()) for s in map(os.stat, [f, *list(pathlib.Path(f).parents)[:8]])))]
+    exec(pathlib.Path(max(_hf, key=os.path.getctime) if len({f.rpartition("/claude-science")[0] for f in _hf}) == 1 else "/helpers-not-found").read_text(encoding="utf-8"))
+except OSError:
+    print("figure helpers not loaded")
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import precooler as P
@@ -19,6 +29,7 @@ _s = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_s)
 plp_max, SH_LP, T1_MAX, K = _s.plp_max, _s.SH_LP, _s.T1_MAX, _s.K
 OUT = os.path.join(HERE, '..', 'results')
 PLMAX_PLOT = 4.6                      # bar, trim the mostly-infeasible top of the grid
+BOX = dict(boxstyle='round,pad=0.25', fc='w', ec='none', alpha=0.78)
 
 
 def main():
@@ -41,7 +52,7 @@ def main():
     lv = np.linspace(np.nanmin(J), np.nanpercentile(J, 97), 22)
     cf = ax.contourf(PM, PL, J, levels=lv, cmap='viridis_r', extend='max')
     cs = ax.contour(PM, PL, J, levels=lv[::4], colors='w', linewidths=0.5, alpha=0.8)
-    ax.clabel(cs, fmt='%.0f', fontsize=7)
+    ax.clabel(cs, levels=cs.levels[:-1], fmt='%.0f', fontsize=7)   # the top level runs along the bottom spine
     cb = fig.colorbar(cf, ax=ax, pad=0.015)
     cb.set_label('J = daya kompresor PR + harga $T_2$ (MW)')
 
@@ -53,28 +64,31 @@ def main():
     # C1: T1 = -21 C, a vertical line in P_MP
     pm_c1 = np.interp(T1_MAX, np.nanmean(T1, axis=0), PM)
     ax.axvline(pm_c1, color='#c0392b', lw=1.6)
-    ax.text(pm_c1 + 0.05, PLMAX_PLOT - 0.12, 'C1 dilanggar: $T_1 > -21$ °C\n(gas ke kolom terlalu hangat)',
-            color='#c0392b', fontsize=8, va='top')
+    ax.text(pm_c1 + 0.08, 2.52, 'C1 dilanggar: $T_1 > -21$ °C\n(gas ke kolom terlalu hangat)',
+            color='#c0392b', fontsize=8, va='bottom', zorder=6, bbox=BOX)
 
     # C7: dew(P_LP) + superheat = T1(P_MP); with C1 active it caps P_LP
     t1_of_pm = np.nanmean(T1, axis=0)
     c7 = [plp_max(T1=t1)/1e5 for t1 in t1_of_pm]
-    ax.plot(PM, c7, color='#1f4ea1', lw=1.6)
-    ax.text(PM[0] + 0.08, 3.62, 'C7: PR tahap LP keluar lebih hangat\ndari suhu masuk sisi panas',
-            color='#1f4ea1', fontsize=8, va='bottom')
+    ax.fill_between(PM, c7, PLMAX_PLOT, color='w', alpha=0.5, zorder=2, lw=0)
+    ax.plot(PM, c7, color='#1f4ea1', lw=1.6, zorder=3)
+    ax.text(PM[0] + 0.08, 3.02, 'C7: PR tahap LP keluar lebih hangat\ndari suhu masuk sisi panas',
+            color='#1f4ea1', fontsize=8, va='top', zorder=6, bbox=BOX)
 
     ax.axhline(2.0, color='#c0392b', lw=1.0, ls=':')
-    ax.text(PM[-1] - 0.05, 2.04, 'C2: $P_{LP} \\geq 2$ bar', color='#c0392b',
-            fontsize=8, ha='right', va='bottom')
+    ax.text(PM[0] + 0.08, 2.05, 'C2: $P_{LP} \\geq 2$ bar', color='#c0392b',
+            fontsize=8, ha='left', va='bottom', zorder=6, bbox=BOX)
 
     ax.plot(8.7, 3.3, 'o', mfc='w', mec='k', ms=7, zorder=5)
     ax.annotate('titik operasi Statoil (8,7; 3,3) bar', xy=(8.74, 3.3), xytext=(9.15, 3.08),
-                fontsize=8, va='center', arrowprops=dict(arrowstyle='-', lw=0.7, color='k'))
+                fontsize=8, va='center', zorder=6, bbox=BOX,
+                arrowprops=dict(arrowstyle='-', lw=0.7, color='k'))
     oc = ip['corner']
     ax.plot(oc['P_MP'], oc['P_LP'], '*', mfc='w', mec='k', ms=15, mew=1.1, zorder=5)
     ax.annotate(f"optimum ({oc['P_MP']:.2f}; {oc['P_LP']:.2f}) bar\nC1 dan C7 aktif",
-                xy=(oc['P_MP'] - 0.04, oc['P_LP']), xytext=(8.05, 4.28), fontsize=8,
-                va='center', ha='left', arrowprops=dict(arrowstyle='-', lw=0.7, color='k'))
+                xy=(oc['P_MP'] - 0.04, oc['P_LP']), xytext=(7.68, 4.42), fontsize=8,
+                va='center', ha='left', zorder=6, bbox=BOX,
+                arrowprops=dict(arrowstyle='-', lw=0.7, color='k'))
 
     ax.set_xlabel('Tekanan PR tahap MP, $P_{MP}$ (bar)')
     ax.set_ylabel('Tekanan PR tahap LP, $P_{LP}$ (bar)')
@@ -84,6 +98,11 @@ def main():
     out = os.path.join(HERE, '..', 'precooler_step9_contour.png')
     fig.savefig(out, dpi=400)
     print('wrote', os.path.normpath(out))
+    try:
+        chk = render_check(fig, final_width_in=7.2, min_pt=7)
+        print('render_check:', {k: v for k, v in chk.items() if v} or 'nothing found')
+    except NameError:
+        print('render_check: helpers not loaded')
 
 
 if __name__ == '__main__':

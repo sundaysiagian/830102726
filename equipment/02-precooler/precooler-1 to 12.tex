@@ -194,16 +194,16 @@ Mosbergvik, O.A.\ (2007) Statoil to begin Snøhvit LNG operations by yearend 200
 \pt{Langkah 9. Contour map}
 \textbf{Tujuan.} Melihat seluruh ruang solusi sebelum percaya pada solver: di mana operasi diizinkan, berapa minimumnya, dan apakah optimum di dalam atau di tepi.
 
-\textbf{Cara.} Dua MV, jadi peta berdimensi dua: $P_{MP}$ 7,6--10,4 bar (15 titik) $\times$ $P_{LP}$ 2,0--4,0 bar (21 titik). Tiap titik model rigorous diselesaikan dan dicek terhadap C1, C2, C6. 19 titik tak feasible (C6: $P_{MP}$ rendah dengan $P_{LP}$ tinggi, NG1B tak bisa jalan). Garis merah vertikal = C1 ($T_1 = -21$\,°C).
+\textbf{Cara.} Dua MV, jadi peta berdimensi dua: $P_{MP}$ 7,6--10,4 bar (15 titik) $\times$ $P_{LP}$ 2,0--5,5 bar (36 titik), seluruhnya 540 titik. Tiap titik diselesaikan di model rigorous lalu dicek terhadap C1, C2, C5 dan C7. 175 titik tidak punya solusi sama sekali (NG1B tidak bisa jalan: $P_{LP}$ tinggi dengan $P_{MP}$ rendah); dari 365 titik yang terselesaikan, 107 memenuhi C1. Garis merah = C1 ($T_1 = -21$\,°C), garis biru = C7, daerah di atasnya tidak boleh dipakai.
 
 \begin{center}\includegraphics[width=0.96\textwidth]{precooler_step9_contour.png}\end{center}
 
 \textbf{Temuan.}
 \begin{enumerate}
 \item Minimum $J$ tanpa batas ada di daerah $T_1 > -21$\,°C (kanan garis merah): gas ke kolom terlalu hangat. Titik terbaik yang diizinkan ada di tepi C1.
-\item Optimum grid yang menghormati C1: $P_{MP}$ 8,6 bar, $P_{LP}$ 2,3 bar, $J$ = 47,22 MW ($T_1$ $-21{,}5$, $T_2$ $-61{,}9$\,°C).
-\item Sepanjang garis C1, $J$ masih berubah terhadap $P_{LP}$: satu DOF tersisa setelah C1 aktif. Minimumnya di dalam, bukan di tepi C2.
-\item Titik operasi Statoil (8,7; 3,3) bar ada jauh di atas optimum.
+\item Optimum grid yang menghormati C1: $P_{MP}$ 8,6 bar, $P_{LP}$ 4,0 bar, $J$ = 48,797 MW ($T_1$ $-21{,}47$, $T_2$ $-47{,}50$\,°C).
+\item Sepanjang garis C1, $J$ turun terhadap $P_{LP}$ sampai batas atas C7. Jadi derajat kebebasan yang tersisa setelah C1 aktif juga berakhir di batas, bukan di dalam daerah feasible. Inilah yang menentukan bentuk langkah 12.
+\item Titik operasi Statoil (8,7; 3,3) bar tidak jatuh di simpul grid; dievaluasi langsung di model rigorous nilainya $J$ = 49,726 MW.
 \end{enumerate}
 
 %======================================================================
@@ -257,32 +257,40 @@ Self-optimizing control is when we can achieve an acceptable loss with constant 
 \begin{kutipan}{Skogestad (2004), §3.3, langkah 5}
 Identify active constraints (and control these).
 \end{kutipan}
-C1 aktif, jadi \textbf{$T_1$ dikendalikan di $-21$\,°C lewat $P_{MP}$} (active constraint control). Tersisa satu DOF: $P_{LP}$. Yang dicari: CV untuk $P_{LP}$ yang setpoint tetapnya memberi loss kecil.
 
-\textbf{Uji.} 27 kasus disturbance (throughput 0,9/1/1,1 $\times$ suhu masuk 10/12/14\,°C $\times$ PR cair 10/12/14\,°C). Untuk tiap kandidat, setpoint = nilai optimal nominal; loss dihitung di tiap kasus.\\[2pt]
-\begin{tabular}{@{}lccl@{}}
+\textbf{Kedua batas aktif.} Langkah 10 menunjukkan C1 dan C7 dua-duanya aktif. C1 menetapkan $T_1$, dan batas C7 hanya bergantung pada $T_1$. Jadi $P_{LP}$ optimal sama untuk semua disturbance: baris $P_{LP}$ pada matriks sensitivitas optimal $F = \partial y_{opt}/\partial d$ nol persis untuk ketiga disturbance. Tidak ada derajat kebebasan tak terbatasi yang tersisa.
+
+\textbf{Uji.} 27 kasus disturbance (throughput 0,9/1/1,1 $\times$ suhu masuk 10/12/14\,°C $\times$ PR cair 10/12/14\,°C). Setpoint tiap kandidat = nilai optimal nominal.\\[2pt]
+\begin{tabular}{@{}lccc l@{}}
 \toprule
-CV untuk $P_{LP}$ & Loss rata-rata (MW) & Loss terburuk (MW) & Catatan\\
+CV untuk $P_{LP}$ & Loss rata-rata & Loss terburuk & Tak feasible & \\
+ & (MW) & (MW) & (dari 27) & \\
 \midrule
-$P_{LP}$ tetap & 0,070 & 0,181 & sederhana\\
-$T_2$ tetap & 0,165 & 0,347 & \\
-$F_{LP}$ tetap (laju PR LP) & 0,030 & 0,135 & terbaik di antara kandidat tunggal\\
-daya kompresor tetap & 0,348 & 1,684 & 1 kasus tak feasible; buruk\\
-\textbf{$c = Hy$ (kombinasi)} & \textbf{0,043} & \textbf{0,070} & terkecil, $H = (-0{,}542;\,8{,}399;\,-4{,}7\!\times\!10^{-4};\,0)$\\
+\textbf{$P_{LP}$ tetap} & \textbf{0,0000} & \textbf{0,0000} & \textbf{0} & optimal persis\\
+$c = Hy$ & 0,0000 & 0,0000 & 0 & $H = (0;\,10;\,0;\,0)$, yaitu $P_{LP}$ sendiri\\
+$T_2$ tetap & 0,088 & 0,147 & 12 & \\
+$F_{LP}$ tetap & 0,086 & 0,144 & 12 & \\
+daya kompresor tetap & 0,260 & 0,572 & 15 & terburuk\\
 \bottomrule
 \end{tabular}
 
-$y = (T_2, P_{LP}, F_{LP}, W)$. Kombinasi nullspace $c = Hy$ (Alstad \& Skogestad 2007; $HF = 0$ dengan $F = \partial y_{opt}/\partial d$) memberi loss terburuk terkecil, 0,070 MW ($\approx$0,15\,\% dari $J$). Di antara CV tunggal, laju PR tahap LP ($F_{LP}$) paling baik; daya kompresor paling buruk.
+$y = (T_2, P_{LP}, F_{LP}, W)$. Karena baris $P_{LP}$ pada $F$ nol, kombinasi nullspace $c = Hy$ ($HF = 0$; Alstad \& Skogestad 2007) hanya bisa memilih $P_{LP}$ itu sendiri. Jadi metode nullspace di sini tidak memberi apa-apa di luar active constraint control: hasilnya identik.
 
-\textbf{Implementasi.} Dua loop: (1) $T_1 \to P_{MP}$, setpoint $-21$\,°C (active constraint control); (2) untuk DOF kedua, $F_{LP}$ dijaga tetap (paling sederhana), atau $c = Hy$ (loss terkecil). $T_1$ dikendalikan lebih dulu karena C1 mengikat di semua kasus.
+\textbf{Kesimpulan.} Self-optimizing control pada precooler runtuh menjadi \textbf{active constraint control}. Dua MV, dua batas aktif, nol derajat kebebasan tersisa. Strukturnya: (1) $T_1 \to P_{MP}$, setpoint $-21$\,°C; (2) $P_{LP}$ ditahan di batas C7. Menahan $T_2$, $F_{LP}$ atau daya kompresor justru merugikan dan tak feasible di 12--15 dari 27 kasus, karena ketiganya membiarkan $P_{LP}$ bergeser dari batas.
 
-\vspace{4pt}
-{\footnotesize\textbf{Sumber langkah 9--12.}
-Alstad, V., Skogestad, S.\ (2007) Null space method, Ind.\ Eng.\ Chem.\ Res.\ 46, 846--853.
-Andersson, J.A.E.\ dkk.\ (2019) CasADi, Math.\ Prog.\ Comp.\ 11, 1--36.
-Skogestad, S.\ (2000) Plantwide control: the search for the self-optimizing control structure, J.\ Process Control 10, 487--507.
-Skogestad, S.\ (2004) Near-optimal operation by self-optimizing control, Comput.\ Chem.\ Eng.\ 29, 127--137.
-Wächter, A., Biegler, L.T.\ (2006) Math.\ Program.\ 106, 25--57.\par}
+\textbf{Back-off.} Menjalankan tepat di C7 tidak menyisakan margin. Biaya mundur dari batas, pada kondisi nominal:\\[2pt]
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Back-off (bar) & 0 & 0,10 & 0,30 & 0,50\\
+$P_{LP}$ (bar) & 4,00 & 3,90 & 3,70 & 3,50\\
+$J$ (MW) & 48,556 & 48,657 & 48,920 & 49,273\\
+Jarak ujung hangat (K) & 1,00 & 1,65 & 3,00 & 4,40\\
+\bottomrule
+\end{tabular}
+
+Sekitar 1,2 MW per bar di dekat batas. Back-off 0,10 bar sudah sebanding dengan loss terburuk kandidat CV lain, jadi besarnya back-off sama pentingnya dengan pemilihan CV.
+
+\textbf{Arti untuk perbandingan dengan Statoil.} Titik Statoil (3,3 bar) kira-kira setara back-off 0,7 bar dari batas C7 kami, yaitu jarak ujung hangat sekitar 5 K. Angka itu margin desain yang wajar untuk SWHE besar. Jadi selisih 1,17 MW terhadap sudut optimum \textbf{sebagian besar adalah selisih antara jarak 1,0 K yang kami asumsikan dan jarak yang dipakai kilang}, bukan kerugian yang bisa dipungut. Pada back-off 0,5 bar saja selisihnya tinggal 0,45 MW. Menetapkan jarak ujung hangat yang benar karena itu lebih menentukan daripada seluruh pemilihan CV di atas, dan itu pekerjaan berikutnya.
 
 %======================================================================
 \clearpage
@@ -322,12 +330,12 @@ No & Besaran & Nilai & Status & Sumber atau dasar\\
 21 & C1: $T_1$ maksimum & $-21$\,°C & Belum & Nilai Statoil (umpan kolom) dipakai sebagai batas.\\
 22 & C2: $P_{LP}$ minimum & 2 bar & Terkonfirmasi & J\&S (2006).\\
 23 & Superheat PR (C3) & MP 1,8 K, LP 11,1 K & Sebagian & Data kilang; J\&S $\ge$ 10 K.\\
-24 & Pendekatan suhu minimum ujung hangat NG1B & 1,0 K & Belum & \textbf{[asumsi]}. Pada pendekatan nol tidak ada gaya dorong di ujung hangat, dan di sana penyelesaian numerik tidak lagi tunggal. Batas ini menjaga C7 tetap berarti secara fisik.\\
+24 & Pendekatan suhu minimum ujung hangat NG1B & 1,0 K & Belum & \textbf{[asumsi]}. Pada pendekatan nol tidak ada gaya dorong di ujung hangat, dan di sana penyelesaian numerik tidak lagi tunggal. Nilai ini membuat C7 aktif di 4,00 bar, jadi ikut menentukan letak optimum dan hampir seluruh selisih terhadap titik Statoil (langkah 12).\\
 \midrule
 25 & Surrogat IPOPT & spline bikubik & Belum & Diverifikasi di model rigorous (langkah 11).\\
 \bottomrule
 \end{tabularx}}
 
-\textbf{Paling perlu dicek:} no.\ 7 (tekanan PR cair) menentukan apakah neraca energi tutup; no.\ 15 (laju PR, lewat kekurangan 25--35\,\% Tabel E.5) dan no.\ 20 ($k_{down}$) menentukan letak optimum dan selisih terhadap titik Statoil.
+\textbf{Paling perlu dicek:} no.\ 24 (jarak suhu minimum ujung hangat) paling menentukan, karena C7 aktif: nilainya menetapkan $P_{LP}$ optimum dan hampir seluruh selisih 1,17 MW terhadap titik Statoil. Lalu no.\ 20 ($k_{down}$) dan no.\ 15 (laju PR, lewat kekurangan 25--35\,\% Tabel E.5), yang menentukan bentuk permukaan biaya; dan no.\ 7 (tekanan PR cair), yang menentukan apakah neraca energi tutup.
 
 \end{document}
