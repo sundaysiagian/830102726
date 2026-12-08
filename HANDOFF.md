@@ -44,7 +44,7 @@ One folder and one 1–12 PDF per equipment. Order follows the NG path first, th
 | # | Equipment (site key) | Folder / PDF | Status |
 |---|---|---|---|
 | 1 | Feed gas seawater cooler (`swcooler`, NG part) | `equipment/01-seawater-cooler/` | Done, presented 4 Dec. Assumption table added (page 9, 26 entries). Rework needed (Section 6). |
-| 2+3 | **Precooler NG1A + NG1B, merged** (NG + PR liquid + LR + SR hot, PR evaporating at two pressures) (`pfhe`) | `equipment/02-precooler/` | **Done, 7 Dec; not yet presented.** Merged model steps 1-12 computed (`code/precooler.py`, `code/steps4_8.py`, `code/steps9_12.py`, `results/*.json`, figures `precooler_step3_composite.png`, `precooler_step9_contour.png`); NG-only check in `ng-only-check/`. 1-12 PDF written: `precooler-1 to 12.tex/.pdf` (10 pp, Indonesian) — page 1 gives the three merge reasons, both figures embedded, assumption table (24 entries) at the end. Guide copy `precooler-1 to 12 (panduan).pdf`. Rerun of `precooler.py`/`steps4_8.py` confirms the section-7 numbers. |
+| 2+3 | **Precooler NG1A + NG1B, merged** (NG + PR liquid + LR + SR hot, PR evaporating at two pressures) (`pfhe`) | `equipment/02-precooler/` | **Done 7 Dec, but NEEDS A CORRECTION before it is presented** (k_down, see section 7). Merged model steps 1-12 computed (`code/precooler.py`, `code/steps4_8.py`, `code/steps9_12.py`, `results/*.json`, figures `precooler_step3_composite.png`, `precooler_step9_contour.png`); NG-only check in `ng-only-check/`. 1-12 PDF written: `precooler-1 to 12.tex/.pdf` (10 pp, Indonesian) — page 1 gives the three merge reasons, both figures embedded, assumption table (24 entries) at the end. Guide copy `precooler-1 to 12 (panduan).pdf`. Rerun of `precooler.py`/`steps4_8.py` confirms the section-7 numbers. |
 | 4 | Liquefaction SWHE NG2 (`lchx`) — multistream: NG + LR + SR hot, LR boiling | `equipment/04-liquefaction-swhe/` | **In progress.** Steps 1-3 done (`code/lchx.py`, figure `lchx_step3_composite.png`, `results/lchx_steps1_3.json`), see section 11. Next: steps 4-8. |
 | 5 | Subcooling SWHE NG3 (`schx`) — multistream: NG + SR hot, SR boiling | `equipment/05-subcooling-swhe/` | Not started. **Kept separate from 4** (decided 7 Dec, section 11). |
 | 6 | Refrigerant seawater coolers and PR condenser (`swcooler`, refrigerant part) | `equipment/06-ref-sw-coolers/` | Not started (reuses model of #1) |
@@ -115,6 +115,39 @@ Note: for valves, drums and expanders, several steps are trivial (no DOF of thei
 
 ## 7. Next: equipment 2 — NG precooler (two stages), state after steps 1-3
 **Design basis: Jensen (2003) NTNU MSc with Statoil** (note: `context/papers/jensen-2003-thesis.md`). Jensen & Skogestad (2006) is kept as the optimisation benchmark (same scripts, basis `js2006`).
+
+### CORRECTION NEEDED: k_down is about 1.9x too high (found 8 Dec)
+
+The document's `k_down = 2.471 MW/K / COP 1.387 = 1782 kW/K` pairs two different
+populations of streams, and both halves are off in the same direction:
+
+- **Numerator** `2.471 MW/K` is `H_hot` over *all* of NG1B's hot streams, PR included. PR's
+  hot side **ends** at NG1B (`LAST['pr'] = 2` in `optim/mfc/mfc.py`; LCHX hot is `ng, lr, sr`),
+  so PR carries nothing downstream. The streams that do cross into NG2 are NG 0.797 +
+  LR 0.328 + SR 0.970 = **2.096 MW/K**.
+- **Divisor** `1.387` is an **NG-only** duty (`Q_ng` at 1 kmol/s) over the LR+SR work, while
+  the numerator counts every stream. The downstream units actually cool all of them:
+  `(Q_LCHX + Q_SCHX) / (W_LR + W_SR) = 13.924 / 6.178 = 2.254`.
+
+No self-consistent pairing reaches 1782: all/all gives **930 kW/K**, NG-only/NG-only gives
+575 kW/K, and the document's all/NG-only gives 1782. The right one is **930 kW/K**.
+
+**What it changes.** Re-scanning stage B in operation mode at P_MP 8.7 bar:
+
+| k_down | optimal P_LP | T2 | J* | J at Statoil 3.3 bar | gap |
+|---|---|---|---|---|---|
+| 1782 (document) | 2.30 bar | -61.86 C | 47.10 MW | 49.73 MW | 2.63 MW |
+| **930 (correct)** | **4.10 bar** (edge of the scan) | **-46.81 C** | 48.46 MW | 49.73 MW | **1.27 MW** |
+
+The optimum crosses to the **other side of the Statoil operating point**: the document says
+run colder than Statoil, the corrected number says run warmer. The gap roughly halves. This
+touches the PDF's steps 7, 9, 10, 11 and 12 and assumption-table entry 20, so the IPOPT
+point, the contour figure and the SOC setpoints all have to be redone. Note 4.10 bar was the
+edge of the scan, so the true optimum may lie beyond it: widen the range when redoing.
+
+Equipment 4 is unaffected: its k_down was derived with the matched pairing from the start
+(2.384 MW/K / COP_SUB 1.945 = 1225 kW/K, section 11).
+
 - Steps 1-2 (`code/steps1_2.py`): NG 12 -> -21 °C in stage MP (1000 mol/s), -27 -> -53 °C in stage LP (978.6 mol/s: the separation column between the stages removes 2.14 % of the mass and the gas enters stage LP 6 K colder). Pressures 61.5 -> 61.0 -> 60.5 bar [J&S 0.5 bar per stage; the column's pressure drop unknown]. Duty 1.659 + 1.954 MW. 4.6 % liquid at the LP outlet (4-component surrogate; real gas has C4+).
 - PR: 65/35 wt% C2/C3 = 73.14/26.86 mol%, at 8.7 bar (MP) and 3.3 bar (LP). Plant PR streams: MP -24 -> -9 °C (enters 31.5 % vapour, leaves 1.8 K superheated); LP -55 -> -27 °C (enters 14.7 % vapour, leaves 11 K superheated). Peng-Robinson reproduces these: the data are consistent.
 - **Multistream finding:** in an NG-only stage LP the PR cannot leave at -27 °C (0 K gap at the warm end, NG enters at -27 °C): in the plant the PR is heated by the other hot streams entering at -21 °C. So NG1A/NG1B are multistream exchangers (NG + three other hot streams), consistent with Table E.5. For the NG-only model the LP PR outlet is set to -30 °C (3 K below the NG inlet) [ASUMSI]; UA moves 403-422 kW/K between dew point and -30 °C. Merging equipment 2 and 3 into one multistream model per stage is an open question.
@@ -383,16 +416,14 @@ But the break-even is close:
 | 1719 | same dH/dT, the precooler's COP 1.387 | 2.00 bar, -78.6 C | lower bound |
 | 1782 | the precooler document's own k_down | 2.00 bar, -78.6 C | lower bound |
 
-**The sign of the answer flips at 1420 kW/K, and ours is only 14 % below it.** The two
-documents' k_down straddle the break-even, so this one number decides whether NG2 should be
-run as cold as it will go or as warm as it will go.
+**The sign of the answer flips at 1420 kW/K, and ours is only 14 % below it.**
 
-The two values are not in contradiction - the precooler's divisor is the LR+SR cycles,
-because both NG2 and NG3 are downstream of NG1B, while NG2's divisor is the SUB cycle alone.
-That part is right. The weakness is the basis: our COP mixes an NG3 duty from our own tables
-with an SR compressor power scaled from `optim/mfc`. Before steps 9-12, compute the SUB-cycle
-ratio consistently inside `optim/mfc` and re-test. If it lands above 1420 the whole
-optimisation turns around, so this is not a detail to carry forward unresolved.
+**Settled 8 Dec.** The SUB-cycle ratio was recomputed consistently from `optim/mfc`'s own
+saved point, which already stores a duty per section: `COP_SUB = Q_SCHX / (W_SR1 + W_SR2) =
+8.997 / 4.625 = 1.945`, so **k_down(NG2) = 2.384 / 1.945 = 1225 kW/K**, against the 1217 we
+had. The mixed basis was not the problem, and **the equipment 4 conclusion stands**: 1225 is
+14 % below the 1420 break-even, so J falls monotonically and the optimum sits at the C5
+feasibility edge, near 2.75-2.85 bar.
 
 ### Open, worth one more look
 
