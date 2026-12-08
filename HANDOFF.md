@@ -443,3 +443,16 @@ feasibility edge, near 2.75-2.85 bar.
   25-VD-114). Reading those pages locally would tie our NG2/NG3 labels to plant tags.
 - IEAGHG (2019) puts an expander and scrub column *before* liquefaction, which conflicts with
   section 7's note that the expander sits after NG2/NG3. Worth resolving before the PDF.
+
+## 12. Audit, 8 Dec (baseline: equipment 1 PDF + Pak Risvan's 4 Dec feedback)
+
+**What is at or above baseline.** Precooler: merge reasons stated with evidence; 6 boxed quotes (same as eq. 1); published data checked and the shortfall shown; corrections caught and documented (k_down, C7, non-unimodal J); SOC result (active-constraint control) matches feedback points 6-7. Equipment 4: sources verified, 4/5 split argued from plant facts.
+
+**What is below baseline (fix before presenting):**
+1. **The decisive numbers are unsourced.** Eq. 1's active constraint (T_so <= 15 °C) was Terkonfirmasi (SFT permit). The precooler's optimum sits on C1 (T1 <= -21 °C, Statoil stream value used as a limit) and C7 (1.0 K warm-end approach): both **Belum**, and they set the answer. Status counts: eq. 1 7/11/8 (Terkonfirmasi/Sebagian/Belum), precooler 4/14/7. Not too many assumptions; the wrong ones are decisive.
+2. **The answer flips with k_down.** Eq. 2 moved from interior to corner when k_down went 1782 -> 933 (the 1782 was an error in the first chat); eq. 4 flips at 1420 with 1217 sitting 14 % below. A linear price that decides the structure is exactly Risvan's point 11: when the parts are not decoupled, build a new cost function. `optim/mfc` can supply it: plant power with Tng1/Tng2 fixed and the rest re-optimised (as `lossmap.py` does, about 60 s per point).
+3. **Interfaces do not match between equipment.** Eq. 1 uses J&S composition, 1000 mol/s, gas out 13 °C, seawater 5 °C; eq. 2 uses Jensen (2003) composition, plant flow, gas in 12 °C; Table E.5 has seawater 6 °C. Outlet of one equipment must equal inlet of the next.
+4. **Risvan's 4 Dec requests are still open** (section 6 untouched): re-scenario for eq. 1 (feed-gas bypass MV, seawater as DV), contour in CV space (J vs T_so, and for eq. 2 J vs T2 with T1 held at its limit) with every constraint line on one plot, PID pairing for the active constraints, simple dynamic model + SIMC vs Ziegler-Nichols tuning.
+5. Smaller: IPOPT runs on a spline surrogate (flagged; acceptable for 2 MVs at a corner); compressor discharge 58 vs 76 °C unexplained; no search prompt was issued for the decisive limits (C1, C7, k_down basis).
+
+**Fix order:** (a) search prompt for C1, C7 and the compressor data; (b) replace k_down by the full-plant cost from `optim/mfc` for eq. 2 and eq. 4, keep k_down only as the first-order check, show the optimum against the limit values (C1, C7) as sensitivity; (c) one data basis from feed to LNG (Statoil/Jensen 2003, J&S as benchmark) and redo eq. 1 on it together with the section 6 rework; (d) CV-space contour figures; (e) PID pairing + first-order dynamic model + SIMC for eq. 1 and eq. 2; (f) rebuild both PDFs, then continue eq. 4.
