@@ -79,35 +79,74 @@ def step9():
 
 def step10_11(PM, PL, rows, best):
     import casadi as ca
-    # spline over the largest all-feasible rectangle that still contains the optimum
-    def ok(pm, pl):
+    # The feasible set is a curved wedge, so no rectangle holds the optimum in its interior.
+    # Build the surrogate on a box that reaches past the C7 boundary and pad the few cells
+    # beyond it by linear extension in P_LP; C1 and C7 below keep the solution inside the
+    # genuinely feasible region, so the padding only smooths the surrogate outside it.
+    def cell(pm, pl):
         r = next((r for r in rows if r['P_MP'] == pm and r['P_LP'] == pl), None)
-        return r is not None and 'J' in r
-    PL = PL[PL <= min(plp_max() / 1e5, max(pl for pl in PL if ok(best['P_MP'], pl))) + 1e-9]
-    PM = np.array([pm for pm in PM if all(ok(pm, pl) for pl in PL)])
-    print(f"  spline rectangle: P_MP {PM[0]}-{PM[-1]} bar, P_LP {PL[0]}-{PL[-1]} bar")
-    Jg = np.array([[next(r for r in rows if r['P_MP'] == pm and r['P_LP'] == pl).get('J', np.nan) for pl in PL] for pm in PM])
+        return None if r is None or 'J' not in r else r
+    PL = PL[PL <= plp_max() / 1e5 + 0.25 + 1e-9]
+    PM = np.array([pm for pm in PM if cell(pm, PL[0]) is not None])
+    Jg = np.full((len(PM), len(PL)), np.nan)
+    for i, pm in enumerate(PM):
+        for j, pl in enumerate(PL):
+            r = cell(pm, pl)
+            if r is not None:
+                Jg[i, j] = r['J']
+        good = np.flatnonzero(~np.isnan(Jg[i]))
+        assert len(good) >= 2, f'row {pm} has too few feasible points'
+        k = good[-1]
+        if k < len(PL) - 1:                      # extend past the C7 boundary
+            slope = (Jg[i, k] - Jg[i, k - 1]) / (PL[k] - PL[k - 1])
+            Jg[i, k + 1:] = Jg[i, k] + slope * (PL[k + 1:] - PL[k])
+    npad = int(np.sum([1 for i, pm in enumerate(PM) for j, pl in enumerate(PL) if cell(pm, pl) is None]))
+    print(f"  surrogate box: P_MP {PM[0]}-{PM[-1]} bar, P_LP {PL[0]}-{PL[-1]} bar "
+          f"({npad} of {Jg.size} cells padded beyond C7)")
     assert not np.isnan(Jg).any()
-    T1g = np.array([next(r for r in rows if r['P_MP'] == pm and r['P_LP'] == PL[0]).get('T1', np.nan) for pm in PM])
+    T1g = np.array([cell(pm, PL[0])['T1'] for pm in PM])
+    dewg = np.array([P.dew_T(pl * 1e5) - K for pl in PL])
     Jf = ca.interpolant('J', 'bspline', [PM, PL], Jg.ravel(order='F'))
     T1f = ca.interpolant('T1', 'bspline', [PM], T1g)
+    dewf = ca.interpolant('dew', 'bspline', [PL], dewg)
     u = ca.MX.sym('u', 2)
-    nlp = dict(x=u, f=Jf(u), g=T1f(u[0]))
+    g = ca.vertcat(T1f(u[0]),                               # C1: T1 <= -21 C
+                   dewf(u[1]) + SH_LP - T1f(u[0]))          # C7: dew(P_LP) + SH <= T1
+    nlp = dict(x=u, f=Jf(u), g=g)
     S = ca.nlpsol('S', 'ipopt', nlp, dict(ipopt=dict(print_level=0, tol=1e-10), print_time=False))
     sols = []
     for u0 in ([8.0, 3.2], [9.5, 2.2], [10.0, 3.0], [7.8, 2.1], [9.0, 2.7]):
-        r = S(x0=u0, lbx=[PM[0], PLP_MIN / 1e5], ubx=[PM[-1], PL[-1]], lbg=-1e9, ubg=T1_MAX)
-        x = np.array(r['x']).ravel(); lam = float(np.array(r['lam_g']).ravel()[0])
-        sols.append(dict(u0=u0, P_MP=x[0], P_LP=x[1], J_spline=float(r['f']), lam_T1=lam, status=S.stats()['return_status']))
+        r = S(x0=u0, lbx=[PM[0], PLP_MIN / 1e5], ubx=[PM[-1], PL[-1]],
+              lbg=[-1e9, -1e9], ubg=[T1_MAX, 0.0])
+        x = np.array(r['x']).ravel(); lam = np.array(r['lam_g']).ravel()
+        sols.append(dict(u0=u0, P_MP=x[0], P_LP=x[1], J_spline=float(r['f']),
+                         lam_T1=float(lam[0]), lam_C7=float(lam[1]), status=S.stats()['return_status']))
     for s in sols:
         print(f"step 10: start {s['u0']} -> P_MP {s['P_MP']:.4f} P_LP {s['P_LP']:.4f} J_spline {s['J_spline']:.4f} MW "
-              f"multiplier on C1 {s['lam_T1']:.3f} MW/K [{s['status']}]")
+              f"multipliers C1 {s['lam_T1']:.3f} C7 {s['lam_C7']:.3f} MW/K [{s['status']}]")
     s = sols[0]
     a = stageA(s['P_MP'] * 1e5, NOM); r = full(a, s['P_MP'] * 1e5, s['P_LP'] * 1e5, NOM)
-    print(f"step 11: rigorous model at IPOPT point: J {r['J']:.4f} MW (spline {s['J_spline']:.4f}), T1 {r['T1']:.3f} C, T2 {r['T2']:.2f} C; "
-          f"grid optimum J {best['J']:.4f} at ({best['P_MP']}, {best['P_LP']})")
-    json.dump(dict(ipopt=sols, rigorous=r, grid_best=best), open(os.path.join(OUT, 'ipopt.json'), 'w'), indent=1)
-    return s, r
+    if r is None:
+        print(f"step 11: the surrogate optimum ({s['P_MP']:.4f}, {s['P_LP']:.4f}) bar is INFEASIBLE in the rigorous "
+              f"model. The spline of dew(P_LP) and T1(P_MP) places the C7 boundary "
+              f"{s['P_LP'] - plp_max()/1e5:+.3f} bar away from where the rigorous model puts it, and the optimum "
+              f"sits exactly on that boundary, so the surrogate point falls just outside.")
+    else:
+        print(f"step 11: rigorous model at the IPOPT point: J {r['J']:.4f} MW (spline {s['J_spline']:.4f}), "
+              f"T1 {r['T1']:.3f} C, T2 {r['T2']:.2f} C")
+    # Both constraints are active, so the optimum is the solution of C1 and C7 on the rigorous
+    # model: no search needed. This is the point the document should quote.
+    Pm_c = pmp_for_T1(NOM)
+    a_c = stageA(Pm_c, NOM)
+    Pl_c = plp_max(T1=a_c['Tout'] - K)
+    corner = full(a_c, Pm_c, Pl_c, NOM)
+    print(f"step 11: rigorous corner, C1 and C7 solved together: P_MP {Pm_c/1e5:.4f} P_LP {Pl_c/1e5:.4f} bar, "
+          f"J {corner['J']:.4f} MW, T1 {corner['T1']:.3f} C, T2 {corner['T2']:.2f} C")
+    print(f"         grid optimum J {best['J']:.4f} at ({best['P_MP']}, {best['P_LP']}); "
+          f"Statoil (8.7, 3.3) J {full(stageA(8.7e5, NOM), 8.7e5, 3.3e5, NOM)['J']:.4f} MW")
+    json.dump(dict(ipopt=sols, rigorous=r, corner=corner, grid_best=best),
+              open(os.path.join(OUT, 'ipopt.json'), 'w'), indent=1)
+    return s, corner
 
 
 def pmp_for_T1(d, target=T1_MAX):
