@@ -162,7 +162,7 @@ J = \underbrace{W_{PR}(P_{MP},P_{LP})}_{\text{daya kompresor PR}} \;+\; \underbr
 \textbf{Respons ke MV.}
 \begin{itemize}
 \item \textbf{$P_{MP}$} (7,7 $\to$ 9,7 bar): $T_1$ bergerak $-25{,}9 \to -16{,}6$\,°C, $J$ turun $52{,}7 \to 48{,}5$ MW. Monoton, jadi optimum ada di batas atas $P_{MP}$ (dibatasi C1).
-\item \textbf{$P_{LP}$} (2,0 / 2,5 / 2,9 / 3,3 / 3,7 / 4,1 bar): $T_2$ = $-64{,}8$ / $-60{,}0$ / $-56{,}4$ / $-53{,}0$ / $-49{,}9$ / $-46{,}8$\,°C, $J$ = 57,70 / 53,13 / 51,04 / 49,73 / 48,92 / 48,48 MW. Monoton turun: tidak ada minimum di dalam, jadi optimum ada di batas atas $P_{LP}$ (C7, langkah 8).
+\item \textbf{$P_{LP}$} (2,0 / 2,5 / 2,9 / 3,3 / 3,7 / 4,0 bar): $T_2$ = $-64{,}8$ / $-60{,}0$ / $-56{,}4$ / $-53{,}0$ / $-49{,}9$ / $-47{,}6$\,°C, $J$ = 57,70 / 53,13 / 51,04 / 49,73 / 48,92 / 48,55 MW. Turun secara keseluruhan, jadi optimum ada di batas atas $P_{LP}$, yaitu C7 (langkah 8). Kurvanya tidak unimodal: ada tekuk kecil tempat pinch NG1B berpindah ujung (langkah 11, cek 4).
 \end{itemize}
 $P_{LP}$ rendah mendinginkan gas lebih dalam (menurunkan suku $k_{down}$) tetapi menaikkan daya kompresor. Pada $k_{down}$ = 933 kW/K efek kedua menang di seluruh rentang, jadi kedua MV berhenti di constraint, bukan di titik datar.
 
@@ -178,7 +178,7 @@ C3 & superheat PR dijaga & MP 1,8 K, LP 11,1 K (data kilang). J\&S memakai $\ge$
 C4 & gap suhu $>0$ di semua titik & Panas mengalir dari panas ke dingin. Otomatis dengan UA terbatas.\\
 C5 & $P_{LP} < P_{MP} <$ buang & Urutan tekanan kompresi.\\
 C6 & NG1B bisa jalan & Pada $P_{MP}$ rendah dengan $P_{LP}$ tinggi, gas keluar NG1A terlalu hangat dan NG1B tak bisa operasi (daerah tak feasible di langkah 9).\\
-C7 & $T_{dew}(P_{LP}) + 11{,}1 \le T_1$ & PR tahap LP keluar NG1B pada titik embun ditambah superheat C3. Supaya panas tetap mengalir di ujung hangat, suhu itu harus di bawah suhu masuk sisi panas, yaitu $T_1$. Dengan C1 aktif ($T_1 = -21$\,°C) ini membatasi $P_{LP}$ pada \textbf{4,10 bar}.\\
+C7 & $T_{dew}(P_{LP}) + 11{,}1 + 1{,}0 \le T_1$ & PR tahap LP keluar NG1B pada titik embun ditambah superheat C3. Supaya panas tetap mengalir di ujung hangat, suhu itu harus berada di bawah suhu masuk sisi panas $T_1$, dengan jarak minimum 1,0 K \textbf{[asumsi]}. Pada jarak nol tidak ada gaya dorong sama sekali. Dengan C1 aktif ($T_1 = -21$\,°C) ini membatasi $P_{LP}$ pada \textbf{4,00 bar}.\\
 \bottomrule
 \end{tabularx}
 
@@ -213,32 +213,37 @@ Mosbergvik, O.A.\ (2007) Statoil to begin Snøhvit LNG operations by yearend 200
 In most cases some subset $g_2$ of inequality constraints $g_2$ are active (i.e.\ $g_2 = 0$ at the optimal solution).
 \end{kutipan}
 
-\textbf{Formulasi.} Minimalkan $J$ atas $u = (P_{MP}, P_{LP})$, dengan C1 sebagai pertidaksamaan:
+\textbf{Formulasi.} Minimalkan $J$ atas $u = (P_{MP}, P_{LP})$, dengan C1 dan C7 sebagai pertidaksamaan:
 \[
-\min_{P_{MP},P_{LP}}\ W_{PR} + k_{down}(T_2+53)\quad\text{s.t.}\quad T_1 \le -21\,^{\circ}\mathrm{C},\ \ P_{LP}\ge 2\text{ bar},\ \ P_{LP}<P_{MP}.
+\min_{P_{MP},P_{LP}}\ W_{PR} + k_{down}(T_2+53)\quad\text{s.t.}\quad T_1 \le -21\,^{\circ}\mathrm{C},\ \ T_{dew}(P_{LP}) + 12{,}1 \le T_1,\ \ P_{LP}\ge 2\text{ bar},\ \ P_{LP}<P_{MP}.
 \]
 
-\textbf{Kenapa pakai surrogat.} Model rigorous (flash Peng--Robinson tiap aliran, bisection UA) tidak punya turunan analitik dan mahal dipanggil ribuan kali. Jadi $J$ dan $T_1$ di-fit dengan spline bikubik dari grid langkah 9 \textbf{[asumsi: surrogat]}, lalu IPOPT (CasADi) dijalankan di spline. Hasilnya diverifikasi di model rigorous (langkah 11). Spline hanya di daerah yang seluruh titiknya feasible ($P_{LP} \le 3{,}3$ bar).
+\textbf{Kenapa pakai surrogat.} Model rigorous (flash Peng--Robinson tiap aliran, bisection UA) tidak punya turunan analitik dan mahal dipanggil ribuan kali. Jadi $J$, $T_1$ dan $T_{dew}$ di-fit dengan spline bikubik dari grid langkah 9 \textbf{[asumsi: surrogat]}, lalu IPOPT (CasADi) dijalankan di spline, dan hasilnya diverifikasi di model rigorous (langkah 11).
 
-\textbf{Hasil.} Lima titik awal yang berbeda ($P_{MP}$, $P_{LP}$ = [8,0; 3,2], [9,5; 2,2], [10,0; 3,0], [7,8; 2,1], [9,0; 2,7]) semuanya berakhir di:
+Daerah feasible berbentuk pasak melengkung, jadi tidak ada kotak yang memuat optimum di dalamnya. Kotak spline karena itu dibuat melewati batas C7 ($P_{MP}$ 7,6--10,4 bar $\times$ $P_{LP}$ 2,0--4,2 bar) dan 31 dari 345 sel di luar C7 diisi dengan perpanjangan linear terhadap $P_{LP}$. C1 dan C7 di dalam NLP yang menjaga solusi tetap di daerah yang benar-benar feasible, sehingga pengisian itu hanya memuluskan spline di luarnya.
+
+\textbf{Hasil.} Lima titik awal yang berbeda ($P_{MP}$, $P_{LP}$ = [8,0; 3,2], [9,5; 2,2], [10,0; 3,0], [7,8; 2,1], [9,0; 2,7]) semuanya berakhir di titik yang sama:
 \begin{center}
-$P_{MP}^* = 8{,}6997$ bar,\quad $P_{LP}^* = 2{,}3188$ bar,\quad $J_{spline} = 47{,}094$ MW.
+$P_{MP}^* = 8{,}6997$ bar,\quad $P_{LP}^* = 4{,}0078$ bar,\quad $J_{spline} = 48{,}556$ MW.
 \end{center}
-Pengali Lagrange pada C1 = 0,247 MW/K $> 0$, jadi \textbf{C1 aktif}: melonggarkan batas $T_1$ sebesar 1 K menurunkan $J$ 0,247 MW. $P_{LP}$ berhenti di dalam (2,32 bar), bukan di batas C2 (2,0 bar): DOF kedua benar-benar self-optimizing.
+Kedua pengali Lagrange positif: C1 = 0,648 MW/K dan C7 = 0,140 MW/K. Jadi \textbf{C1 dan C7 dua-duanya aktif}, dan optimum berada di sudut tempat keduanya bertemu. Melonggarkan batas $T_1$ sebesar 1 K menurunkan $J$ 0,648 MW; melonggarkan jarak suhu minimum ujung hangat 1 K menurunkan $J$ 0,140 MW. Tidak ada derajat kebebasan yang berhenti di dalam daerah feasible.
 
 %======================================================================
 \clearpage
 \pt{Langkah 11. Verifikasi}
 \textbf{Kenapa.} IPOPT di spline hanya menjamin optimum spline. Yang bisa salah: spline meleset dari model rigorous, atau ada optimum lain. Jadi cek di model rigorous, independen.
 
-\textbf{Tiga cek.}
+\textbf{Empat cek.}
 \begin{enumerate}
-\item \textbf{Model rigorous di titik IPOPT.} Pada (8,6997; 2,3188) bar: $J$ = 47,156 MW (spline 47,094, beda 0,13\,\%), $T_1 = -21{,}000$\,°C, $T_2 = -61{,}66$\,°C. C1 tepat aktif.
-\item \textbf{Golden section di model rigorous.} Dengan $T_1$ ditahan di $-21$\,°C lewat $P_{MP}$, cari $P_{LP}$ terbaik langsung di model rigorous: $P_{LP}$ = 2,40 bar, $J$ = 47,123 MW. Beda dari titik IPOPT hanya 0,07\,\%; optimumnya datar, jadi beda $P_{LP}$ kecil tidak penting.
-\item \textbf{Titik Statoil.} (8,7; 3,3) bar memberi $J$ = 49,73 MW, 2,6 MW di atas optimum. Tetapi selisih ini bergantung pada $k_{down}$ (lihat ringkasan).
+\item \textbf{Model rigorous di titik IPOPT.} Pada (8,6997; 4,0078) bar: $J$ = 48,580 MW (spline 48,556; beda 0,024 MW atau 0,05\,\%), $T_1 = -21{,}000$\,°C, $T_2 = -47{,}43$\,°C.
+\item \textbf{Sudut C1 $\cap$ C7 di model rigorous.} Menyelesaikan kedua batas bersama-sama: $P_{MP}$ = 8,6997 bar, $P_{LP}$ = 4,0000 bar, $J$ = 48,558 MW, $T_1 = -21{,}000$\,°C, $T_2 = -47{,}59$\,°C. Inilah titik operasi optimum yang dipakai di langkah 12.
+\item \textbf{Optimum grid.} 48,797 MW di (8,6; 4,0) bar, 0,24 MW di atas sudut: selisih sebesar kekasaran grid (langkah 0,2 bar pada $P_{MP}$).
+\item \textbf{Pinch berpindah.} $J$ terhadap $P_{LP}$ turun secara keseluruhan tetapi tidak unimodal. Pada throughput 0,9 jarak suhu minimum NG1B ada di ujung dingin saat $P_{LP}$ = 3,90 bar (1,65 K) dan berpindah ke ujung hangat pada 3,95 bar (1,05 K). Perpindahan itu memberi tekuk sebesar 0,01--0,03 MW pada kurva. Menaikkan jumlah segmen dari 200 ke 1600 menggeser $J$ kurang dari $10^{-4}$ MW dan tidak mengubah tekuknya, jadi tekuk itu sifat model, bukan galat diskretisasi. Karena itu optimum dicari dengan pemindaian, bukan dengan pencarian unimodal.
 \end{enumerate}
 
-\textbf{Batas.} Cek ini membuktikan solver menyelesaikan masalah kami dengan benar, bukan bahwa asumsinya benar. Selisih terhadap titik Statoil bergantung pada $k_{down}$ dan pada tekanan PR yang diasumsikan.
+\textbf{Titik Statoil.} (8,7; 3,3) bar memberi $J$ = 49,726 MW, yaitu 1,17 MW (2,3\,\%) di atas sudut optimum. Selisih ini bergantung pada $k_{down}$ dan pada tekanan PR yang diasumsikan.
+
+\textbf{Batas.} Cek ini membuktikan solver menyelesaikan masalah kami dengan benar, bukan bahwa asumsinya benar. C7 memakai jarak suhu minimum 1,0 K yang kami asumsikan, dan karena C7 aktif, nilai itu ikut menentukan letak optimum.
 
 %======================================================================
 \clearpage
@@ -317,7 +322,9 @@ No & Besaran & Nilai & Status & Sumber atau dasar\\
 21 & C1: $T_1$ maksimum & $-21$\,°C & Belum & Nilai Statoil (umpan kolom) dipakai sebagai batas.\\
 22 & C2: $P_{LP}$ minimum & 2 bar & Terkonfirmasi & J\&S (2006).\\
 23 & Superheat PR (C3) & MP 1,8 K, LP 11,1 K & Sebagian & Data kilang; J\&S $\ge$ 10 K.\\
-24 & Surrogat IPOPT & spline bikubik & Belum & Diverifikasi di model rigorous (langkah 11), beda 0,13\,\%.\\
+24 & Pendekatan suhu minimum ujung hangat NG1B & 1,0 K & Belum & \textbf{[asumsi]}. Pada pendekatan nol tidak ada gaya dorong di ujung hangat, dan di sana penyelesaian numerik tidak lagi tunggal. Batas ini menjaga C7 tetap berarti secara fisik.\\
+\midrule
+25 & Surrogat IPOPT & spline bikubik & Belum & Diverifikasi di model rigorous (langkah 11).\\
 \bottomrule
 \end{tabularx}}
 

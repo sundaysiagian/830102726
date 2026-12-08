@@ -182,9 +182,24 @@ def golden(f, a, b, n=28):
 
 
 def optimum(d):
+    """Best P_LP for this disturbance, with P_MP placed on C1.
+
+    A scan with local refinement, not a golden search. J(P_LP) falls overall but is not
+    unimodal: the pinch inside NG1B shifts as P_LP changes, which leaves kinks of order
+    0.01 to 0.03 MW in the curve. A golden search then settles on whichever local feature
+    it brackets first. At throughput 0.9 it returned 3.90 bar (J 43.7063) while 4.00 bar
+    gives 43.6815, and step 12 reported that as a negative loss, which a loss cannot be.
+    Raising the segment count from 200 to 1600 moves J by less than 1e-4 MW and leaves the
+    kinks unchanged, so they are a property of the model, not of its discretisation."""
     Pm = pmp_for_T1(d); a = stageA(Pm, d)
     fJ = lambda pl: (full(a, Pm, pl, d) or {'J': 1e9})['J']
-    Pl = golden(fJ, PLP_MIN, plp_max())
+    hi = plp_max()
+    grid = np.linspace(PLP_MIN, hi, 41)                 # 0.05 bar
+    Js = np.array([fJ(pl) for pl in grid])
+    k = int(np.argmin(Js))
+    fine = np.linspace(grid[max(k - 1, 0)], grid[min(k + 1, len(grid) - 1)], 11)
+    Jf = np.array([fJ(pl) for pl in fine])
+    Pl = fine[int(np.argmin(Jf))] if Jf.min() <= Js[k] else grid[k]
     return Pm, a, full(a, Pm, Pl, d)
 
 
