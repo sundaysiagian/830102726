@@ -186,3 +186,18 @@ The C5' bound moves with the inlet temperature only, so the active set changes a
 (15 of 27 on C5'). Decision: selector structure, T_out controlled with a min-selector override from
 the warm-end approach (>= 1 K) on the P_low setpoint; worst loss 0.239 MW, no infeasible case. The
 nullspace combination was computed where C5' is active and is not used.
+
+## 10 Dec 2026 — equipment 4 on the NG3 cost; equipment 5 steps 1-12
+
+Decision (GOY, 9 Dec, recommended option): equipment 4's downstream cost is the SR compressor power at
+NG3's optimum from the equipment 5 model (Jensen 2003 basis), not `optim/mfc` (J&S basis). Reason: the
+NG3 model closes on three plant numbers (P_low about 3 bar, receiver -157 C, motor 65 MWe), while
+`optim/mfc` carries J&S's SR (47.3 bar, 5.9 % N2). The NG3 slope is 2.4-4.3 MW/K, above the 1.7 MW/K
+flip of equipment 4, so NG2's optimum returns to the 2.0 bar design (C1). The 65 MW SR motor becomes a
+plant-wide constraint on the NG2 outlet (C7, 0.046 bar above the optimum), and the SR motor limits
+throughput to about 1.016. Equipment 4's SOC structure is now active-constraint control: P_low at 2 bar
+with a W_LR <= 32 MW override (max-selector); the 9 Dec T_out + dTw selector is withdrawn.
+
+Equipment 5: only C1 (T_LNG -155 C) active at 2.27 MW/K; the free DOF is controlled through the
+warm-end approach with a superheat >= 10 K override; worst loss 0.024 MW. Open: NG2 and NG3 do not use
+the same SR flow (464 vs 632 t/h); recommended next step is one cold-end closure (HANDOFF section 13).

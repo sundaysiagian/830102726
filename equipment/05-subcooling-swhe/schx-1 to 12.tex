@@ -1,0 +1,368 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,tabularx,array,tikz,enumitem}
+\usepackage[margin=1.5cm,top=1.3cm,bottom=1.4cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{arrows.meta}
+\usepackage{graphicx,xcolor,tcolorbox}
+\newtcolorbox{kutipan}[1]{colback=gray!4,colframe=black!60,boxrule=0.5pt,arc=0pt,left=4pt,right=4pt,top=2pt,bottom=2pt,fontupper=\itshape,after={\par\vspace{-2pt}{\small\hfill #1}\par}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\setlist{itemsep=1pt,topsep=2pt}
+\newcommand{\q}[1]{\emph{``#1''}}
+\newcommand{\pt}[1]{\section*{#1}}
+\begin{document}
+
+{\Large\bfseries Subcooling SWHE NG3, Hammerfest LNG: langkah 1--12}\\[2pt]
+TA2627.01.038. Model steady state, satu alat multistream, Peng--Robinson. Tanda \textbf{[asumsi]} berarti belum ada sumbernya.
+
+%======================================================================
+\pt{Langkah 1--2. Masukan dan keluaran}
+
+NG3 adalah spiral-wound heat exchanger terakhir: LNG dari NG2 didinginkan lanjut sampai $-155$\,°C oleh refrigeran subcooling (SR) yang menguap. SR bertekanan tinggi ikut didinginkan di alat yang sama, lalu diekspansi di turbin cair dan kembali ke sisi dingin. Tag kilang: 25-HX-102.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\footnotesize]
+\draw[thick] (0,0) rectangle (4.2,1.6); \node at (2.1,0.8) {NG3 (25-HX-102)};
+\draw[->,thick,blue!70!black] (-2.6,1.25) -- (0,1.25) node[pos=0,left,align=right]{LNG, SR (38 bar)\\$-78{,}6$\,°C};
+\draw[->,thick,blue!70!black] (4.2,1.25) -- (6.6,1.25) node[pos=1,right,align=left]{LNG $-155$\,°C\\SR ke turbin X1};
+\draw[<-,thick,teal] (-2.6,0.35) -- (0,0.35) node[pos=0,left,align=right]{SR uap ke kompresor\\(dua tahap)};
+\draw[<-,thick,teal] (4.2,0.35) -- (6.6,0.35) node[pos=1,right,align=left]{SR setelah X1\\$P_{low}$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Strukturnya bersumber.}
+\begin{kutipan}{Havtil (2024), laporan investigasi 2023/809, §4.1, hlm.\,9}
+The liquid cooling medium is held in the subcooling cycle refrigerant receiver (25-VD-114) under a pressure of about 3.1 barg and a temperature of -157°C. It flows from there to the shell side of subcooler 25-HX-102, where the process stream (LNG) is subcooled.
+\end{kutipan}
+SR yang menguap kembali ke kompresor dua tahap, didinginkan air laut, dikondensasi di 25-HX-101 (NG2), lalu didinginkan lanjut di NG3 dan diturunkan tekanannya lewat turbin 25-CT-101 atau valve 25-PV-1282B (Havtil 2024, hlm.\,10). Pada tekanan tinggi di hulu turbin Havtil mencatat sekitar 43 barg dan $-151$\,°C.
+
+\textbf{Tekanan SR.}
+\begin{kutipan}{Jensen (2003), hlm.\,10 §3.1}
+Trykkavspenningen mellom de to trykknivåene (omlag 38 og 3 bar) skjer delvis i turbin og over en ventil.
+\end{kutipan}
+(Penurunan tekanan di antara kedua tingkat tekanan, sekitar 38 dan 3 bar, terjadi sebagian di turbin dan sebagian di valve.)
+
+\textbf{Data aliran.} Tidak ada tabel aliran kilang untuk NG3; Jensen (2003) Tabel E.5 berhenti di NG1B. Yang dipakai: LNG 613\,706 kg/h, suhu masuk $-78{,}6$\,°C (keluaran NG2 di titik desain equipment 4), komposisi Tabel E.1 (NG 1,81/94,62/2,80/0,77; SR 7,43/64,88/27,69/0\,\% mol N$_2$/C$_1$/C$_2$/C$_3$; SR = 10/50/40 wt\%, sama dengan kutipan Jensen 50/40/10 wt\% metana/etana/nitrogen). Tekanan di dalam alat = masuk $-$ 1,75 bar \textbf{[B1]}: LNG 60,25, SR 36,25 bar. Havtil (2024) memberi SR 53/35/11\,\% metana/etana/nitrogen tanpa menyebut basisnya.
+
+\textbf{Suhu keluar.}
+\begin{kutipan}{Mosbergvik (2007), Oil \& Gas Journal}
+Subcooling to -155° C., also at 60 bar.
+\end{kutipan}
+
+\textbf{Laju SR ditutup dari kompresor.} SR siklus tertutup. Tiga cara menutup lajunya:\\[2pt]
+{\small\begin{tabularx}{\textwidth}{@{}l l l l L@{}}
+\toprule
+Dasar & Laju SR & $P_{low}$ & Volume isap & Hasil\\
+\midrule
+\textbf{Superheat 10 K + kompresor 42 m$^3$/s} & \textbf{632 t/h} & \textbf{3,08 bar} & 42,0 m$^3$/s & dipakai\\
+Batas J\&S 2 bar + superheat 10 K & 653 t/h & 2,00 bar & 64,9 m$^3$/s & kompresor tidak cukup\\
+Tabel E.5 baris SR & 464 t/h & 3,08 bar & 41,9 m$^3$/s & tidak feasible: SR dingin keluar $-18{,}6$\,°C, lebih hangat dari LNG masuk $-78{,}6$\,°C\\
+\bottomrule
+\end{tabularx}}
+\begin{kutipan}{Brighenti dkk.\ (2007), LNG Industry, Tabel 1 (precooling, liquefaction, subcooling)}
+Inlet volume flow (m3/s) 36 42 42
+\end{kutipan}
+Penutupan yang dipakai cocok dengan tiga data kilang: $P_{low}$ 3,08 bar (Jensen: \q{omlag 3 bar}); SR dingin masuk $-157{,}2$\,°C (Havtil: penerima 25-VD-114 pada $-157$\,°C); daya kompresor 63,6 MW (motor 65 MWe). Baris SR Tabel E.5 kurang 27\,\%, sama seperti baris PR dan LR di equipment 2 dan 4.
+
+%======================================================================
+\clearpage
+\pt{Langkah 3. Model}
+Satu alat multistream. LNG dan SR panas digabung jadi satu kurva komposit; SR yang menguap pada $P_{low}$ adalah kurva dingin.
+
+\textbf{Asumsi}
+\begin{itemize}
+\item \textbf{Steady state, counter-current.}
+\item \textbf{[B1]} Tiap aliran panas pada tekanan tetap, masuk $-$ 1,75 bar.
+\item \textbf{[B2]} LNG dan SR panas keluar pada satu suhu (struktur seksi model MFC). Havtil mencatat SR $-151$\,°C pada satu saat operasi.
+\item \textbf{[B3]} Satu UA pada kurva komposit, $N$ segmen berbeban sama.
+\item \textbf{[B4]} SR dingin masuk setelah ekspansi isentalpik dari SR panas yang keluar. Turbin X1 mengambil kerja sehingga SR masuk sedikit lebih dingin; isentalpik adalah kasus konservatif.
+\item \textbf{[B5]} Kompresor dua tahap dengan intercooler air laut (Heiersted 2002: CW3A dan CW3B): $P_{low} \to P_m$, didinginkan ke 12\,°C, $P_m \to$ 38,5 bar; $P_m$ pada rasio tekanan sama; adiabatik 75\,\% (Jensen 2003).
+\end{itemize}
+
+\textbf{Persamaan.} $Q = \sum_{\text{panas}} \dot m_i\,[h_i(T_{in}) - h_i(T_{out})] = \dot m_{SR}\,[h_{SR,keluar} - h_{SR,masuk}]$, dengan $\dot m_{SR}$ yang sama di sisi panas dan dingin; $Q = \sum_k UA_k\,\Delta T_{lm,k}$ per segmen; entalpi dari flash Peng--Robinson.
+
+\begin{center}\includegraphics[width=\textwidth]{schx_step3_composite.png}\end{center}
+
+\textbf{Hasil pada titik desain} ($P_{low}$ 3,08 bar, SR 632 t/h).\\[2pt]
+{\small\begin{tabularx}{\textwidth}{@{}l L@{}}
+\toprule
+Besaran & Nilai\\
+\midrule
+Beban & 104,98 MW: LNG 54,80, SR panas 50,18\\
+UA & 13,52 MW/K\\
+Pinch & 1,83 K di 97\,\% beban dihitung dari ujung hangat (dekat ujung dingin); ujung hangat 3,31 K, ujung dingin 2,23 K\\
+SR dingin & masuk $-157{,}23$\,°C (uap 0,040), keluar $-81{,}91$\,°C (superheat 10 K)\\
+Kompresor & 63,57 MW = SR1 25,14 + SR2 38,43 MW; $P_m$ 10,88 bar; suhu buang 3,4 / 126,1\,°C\\
+\bottomrule
+\end{tabularx}}
+
+%======================================================================
+\clearpage
+\pt{Langkah 4. Disturbance}
+UA tetap pada nilai desain. Pada MV nominal ($P_{low}$ 3,08 bar, SR 632 t/h):\\[2pt]
+\begin{tabularx}{\textwidth}{@{}l L c c c@{}}
+\toprule
+Disturbance & Penyebab & $T_{LNG}$ (°C) & Superheat (K) & $W_{SR}$ (MW)\\
+\midrule
+nominal & -- & $-155{,}00$ & 10,00 & 63,57\\
+throughput 90 / 110\,\% & produksi kilang & $-156{,}16$ / $-147{,}81$ & $-0{,}59$ / 13,31 & 62,03 / 64,04\\
+suhu masuk $-75$\,°C & keluaran NG2 & $-140{,}36$ & 16,91 & 64,56\\
+suhu masuk $-71{,}05$\,°C & keluaran NG2 & $-120{,}57$ & 20,86 & 65,12\\
+pendingin SR ke 8 / 16\,°C & air laut & $-155{,}00$ & 10,00 & 62,98 / 64,15\\
+\bottomrule
+\end{tabularx}
+Suhu masuk dari NG2 adalah gangguan terkuat: 3,6 K lebih hangat membuat LNG keluar 14,6 K lebih hangat. Throughput 90\,\% membuat superheat negatif (cairan masuk kompresor) bila MV tidak digerakkan. Air laut hanya menggeser daya kompresor lewat suhu intercooler.
+
+\pt{Langkah 5. Manipulated variable}
+Dua MV: tekanan rendah SR $P_{low}$ (suction kompresor) dan laju SR $F_{SR}$ (turbin 25-CT-101 / valve 25-PV-1282B).
+
+\pt{Langkah 6. Kandidat controlled variable}
+$T_{LNG}$, superheat SR di suction, suhu SR ke kompresor $T_{co}$, beda suhu ujung hangat $\Delta T_w = T_{in} - T_{co}$, $F_{SR}$, rasio $F_{SR}/F_{LNG}$, $P_{low}$, $W_{SR}$. Pemilihan di langkah 12.
+
+%======================================================================
+\clearpage
+\pt{Langkah 7. Fungsi objektif}
+\[
+J = W_{SR}(P_{low}, F_{SR}) \quad\text{(daya kompresor SR dua tahap)}.
+\]
+LNG keluar sebagai produk pada batasnya ($-155$\,°C), dan SR tetap di dalam siklusnya, jadi tidak ada aliran lain yang biayanya digerakkan MV. Kompresor adiabatik 75\,\% (Jensen 2003), sama dengan equipment 2 dan 4.
+
+\textbf{Respons ke MV.}
+\begin{itemize}
+\item \textbf{$P_{low}$} 2,6 / 2,8 / 3,0 / 3,2 / 3,4 bar (SR nominal): $T_{LNG}$ = $-157{,}17$ / $-156{,}51$ / $-155{,}43$ / $-154{,}30$ / $-153{,}19$\,°C; superheat 16,19 / 13,98 / 11,11 / 8,22 / 5,41 K; $W$ = 69,28 / 66,82 / 64,43 / 62,20 / 60,12 MW. Tekanan rendah membuat LNG lebih dingin tetapi mahal.
+\item \textbf{$F_{SR}$} 0,90 / 0,95 / 1,00 / 1,05 / 1,10 $\times$ ($P_{low}$ nominal): $T_{LNG}$ = $-146{,}91$ / $-151{,}84$ / $-155{,}00$ / $-155{,}32$ / $-155{,}50$\,°C; superheat 13,31 / 13,31 / 10,00 / 2,09 / $-0{,}54$ K; $W$ = 57,64 / 60,84 / 63,57 / 65,54 / 68,25 MW. Di bawah nominal SR keluar menempel di suhu masuk sisi panas (beda suhu ujung hangat nol) dan LNG cepat menghangat; di atas nominal superheat hilang.
+\end{itemize}
+Jadi satu MV menetapkan $T_{LNG}$, dan MV kedua menukar superheat dengan laju SR.
+
+\textbf{Biaya yang ditanggung NG2.} Daya kompresor SR di optimum NG3 (LNG $-155$\,°C ditahan) bergantung kuat pada suhu masuk, karena SR panas yang datang lebih hangat masih banyak berupa uap dan harus dikondensasi di NG3. Kemiringan 2,83 MW/K di $-78{,}6$\,°C, 3,91 MW/K di $-75$\,°C; batas motor 65 MW tercapai pada suhu masuk $-78{,}07$\,°C. Model kilang penuh \texttt{optim/mfc} (basis J\&S 2006: SR 47,3 bar, nitrogen 5,9\,\%) memberi hanya 0,6--2,8 MW/K. Dengan tekanan SR 44 bara (Havtil 2024) kemiringannya 2,2--5 MW/K. Kurva ini dipakai sebagai fungsi biaya hilir equipment 4.
+
+\begin{center}\includegraphics[width=0.94\textwidth]{schx_ng2_cost.png}\end{center}
+
+%======================================================================
+\pt{Langkah 8. Constraint}
+\begin{tabularx}{\textwidth}{@{}l l L@{}}
+\toprule
+& Batas & Alasan dan sumber\\
+\midrule
+C1 & $T_{LNG} \le -155$\,°C & Mosbergvik (2007), kutipan; J\&S (2006) constraint aktif. Target proses, bukan spesifikasi kontrak.\\
+C2 & superheat $\ge$ 10 K & J\&S (2006); Heiersted (2002): fluida suction \q{slightly superheated}. Melindungi kompresor dari cairan.\\
+C3 & $P_{low} \ge 2$ bar & J\&S (2006).\\
+C4 & beda suhu $\ge$ 1 K & \textbf{[asumsi]}, sama dengan equipment 2 dan 4.\\
+C5 & $W_{SR} \le 65$ MW & Rating motor subcooling (Brighenti dkk.\ 2007). Di desain 63,57 MW (98\,\%).\\
+\bottomrule
+\end{tabularx}
+
+\vspace{6pt}
+{\footnotesize\textbf{Sumber langkah 1--8.}
+Brighenti, A., Bernocchi, A., Martini, S., dkk.\ (2007) Simulating Snøhvit compressors: part one, LNG Industry, Autumn 2007.
+Havtil (2024) Equinor -- Hammerfest LNG -- investigation of gas leak, laporan 2023/809.
+Heiersted, R.S.\ (2002) Snøhvit LNG project concept selection for Hammerfest LNG plant, Gastech 2002.
+Jensen, J.B.\ (2003) Overordnet reguleringsstruktur for LNG anlegg, Hovedoppgave (MSc), NTNU.
+Jensen, J.B., Skogestad, S.\ (2006) Optimal operation of a mixed fluid cascade LNG plant, ESCAPE-16.
+Mosbergvik, O.A.\ (2007) Statoil to begin Snøhvit LNG operations by yearend 2007, Oil \& Gas Journal 105(14).\par}
+
+%======================================================================
+\clearpage
+\pt{Langkah 9. Contour map}
+\textbf{Tujuan.} Melihat seluruh ruang solusi sebelum percaya pada solver: di mana operasi diizinkan, berapa minimumnya, dan apakah optimum di dalam atau di tepi.
+
+\textbf{Cara.} Dua MV, jadi peta berdimensi dua: $P_{low}$ 2,4--3,8 bar (15 titik) $\times$ $F_{SR}$ 540--760 t/h (23 titik), 345 titik di model rigorous dengan UA desain. Semua titik terselesaikan. Tiap titik dicek terhadap C1, C2, C4 dan C5: 118 titik memenuhi C1, 133 C2, 215 C4, 181 C5, dan \textbf{hanya satu titik memenuhi keempatnya}.
+
+\begin{center}\includegraphics[width=0.96\textwidth]{schx_step9_map.png}\end{center}
+
+\textbf{Temuan.}
+\begin{enumerate}
+\item Daerah yang diizinkan adalah irisan sempit di sekitar (3,05 bar; 626 t/h). C1 membatasi dari kanan ($P_{low}$ tinggi membuat LNG lebih hangat), C2 dari atas (SR berlebih, superheat habis), C4 dari bawah (SR kurang, SR keluar menempel pada suhu masuk sisi panas), C5 dari kiri ($P_{low}$ rendah, daya di atas 65 MW).
+\item $J$ turun ke arah $P_{low}$ tinggi dan laju SR rendah, yaitu ke arah LNG lebih hangat. Titik termurah yang diizinkan ada di tepi C1.
+\item Titik grid terbaik: (3,0 bar; 630 t/h), $J$ = 64,29 MW, $T_{LNG}$ $-155{,}38$\,°C, superheat 11,64 K. Jarak antartitik 0,1 bar bernilai sekitar 1 MW, jadi grid terlalu kasar untuk letak optimum; itu tugas langkah 10.
+\item Titik desain (3,08 bar; 632 t/h) ada di sudut C1 + C2.
+\end{enumerate}
+
+%======================================================================
+\clearpage
+\pt{Langkah 10. IPOPT}
+\begin{kutipan}{Skogestad (2004), Comput.\ Chem.\ Eng.\ 29, §2}
+In most cases some subset $g_2$ of inequality constraints $g_2$ are active (i.e.\ $g_2 = 0$ at the optimal solution).
+\end{kutipan}
+
+\textbf{Formulasi.}
+\[
+\min_{P_{low},F_{SR}}\ W_{SR}\quad\text{s.t.}\quad T_{LNG} \le -155\,^{\circ}\mathrm{C},\ \ \text{superheat} \ge 10\ \mathrm{K},\ \ \Delta T \ge 1\ \mathrm{K},\ \ W_{SR} \le 65\ \mathrm{MW}.
+\]
+\textbf{Surrogat.} $W_{SR}$, $T_{LNG}$, superheat dan beda suhu minimum dari 345 titik langkah 9 di-fit B-spline bikubik \textbf{[asumsi: surrogat]}; IPOPT (CasADi) dijalankan di spline dengan keempat batas di dalam NLP.
+
+\textbf{Hasil.} Lima titik awal ($P_{low}$, $F_{SR}$ = [2,6; 600], [3,4; 700], [3,0; 650], [3,6; 740], [2,5; 560]) berakhir di titik yang sama:
+\begin{center}
+$P_{low}^* = 3{,}0520$ bar,\quad $F_{SR}^* = 625{,}4$ t/h,\quad $J_{spline} = 63{,}392$ MW.
+\end{center}
+Pengali Lagrange C1 = 2,270 MW/K; C2, C4 dan C5 di bawah $10^{-8}$. Jadi \textbf{hanya C1 aktif}, dan satu derajat kebebasan tersisa. Melonggarkan batas suhu LNG 1 K menghemat 2,27 MW.
+
+\textbf{Titik tepat di C1.} Di model rigorous, titik IPOPT memberi $T_{LNG}$ $-154{,}97$\,°C (spline meleset 0,03 K). Karena itu optimum diselesaikan ulang di model rigorous dengan $T_{LNG}$ = $-155$\,°C ditahan dan superheat sebagai satu-satunya variabel (golden search di antara C2 dan C4):
+\begin{center}
+superheat$^*$ = 11,72 K,\quad $P_{low}^*$ = 3,0535 bar,\quad $F_{SR}^*$ = 626,5 t/h,\quad $J^*$ = 63,440 MW.
+\end{center}
+Beda suhu minimum 1,72 K, di ujung hangat. C2 tidak aktif (superheat 1,72 K di atas batas), C4 tidak aktif (batasnya baru tercapai pada superheat 12,55 K). Titik desain (superheat 10 K) memberi 63,560 MW, 0,12 MW di atas optimum.
+
+%======================================================================
+\clearpage
+\pt{Langkah 11. Verifikasi}
+\textbf{Kenapa.} IPOPT di spline hanya menjamin optimum spline. Yang bisa salah: spline meleset dari model rigorous, ada optimum lain, atau hasilnya bergantung pada angka yang belum bersumber.
+
+\textbf{Empat cek.}
+\begin{enumerate}
+\item \textbf{Model rigorous di titik IPOPT.} (3,0520 bar; 625,4 t/h): $J$ = 63,385 MW (spline 63,392), $T_{LNG}$ $-154{,}97$\,°C, superheat 11,97 K, beda suhu 1,48 K.
+\item \textbf{Potongan sepanjang C1} (Gambar a, 23 titik superheat 8--13,5 K). $J$ turun 0,07 MW per K dari 10 ke 11,5 K, datar antara 11,5 dan 12,25 K (63,445--63,455 MW), lalu naik. Patahan di 11,7 K adalah titik tempat beda suhu terkecil pindah dari dekat ujung dingin ke ujung hangat. Minimum golden search (11,72 K) ada di daerah datar itu.
+\item \textbf{Optimum grid.} 64,29 MW, 0,85 MW di atas optimum: kekasaran grid, bukan optimum lain.
+\item \textbf{Ujung-ujung.} Superheat 10 K (C2) = desain, 63,560 MW. Superheat 13 K: 63,537 MW tetapi beda suhu 0,64 K, melanggar C4.
+\end{enumerate}
+
+\begin{center}\includegraphics[width=\textwidth]{schx_cost_cv.png}\end{center}
+{\small Gambar: (a) $J$ sepanjang C1 terhadap superheat, CV bebasnya. Daerah biru melanggar C2, abu-abu melanggar C4 (garis titik). Bintang = optimum, lingkaran = desain. (b) $J$ di optimum terhadap batas suhu LNG; garis oranye = motor SR.\par}
+
+\textbf{Kepekaan terhadap angka yang belum bersumber.}\\[2pt]
+{\small\begin{tabularx}{\textwidth}{@{}l l L@{}}
+\toprule
+Yang diubah & Rentang & Hasil\\
+\midrule
+Batas C1, $T_{LNG}$ & $-157$ s.d.\ $-153$\,°C & $J$ 67,92 / 65,64 / 63,44 / 61,32 / 59,27 MW; superheat$^*$ 13,9 / 12,9 / 11,7 / 11,0 / 10,2 K; $P_{low}^*$ 2,74 / 2,89 / 3,05 / 3,21 / 3,37 bar. LNG lebih dingin dari $-155{,}7$\,°C butuh lebih dari 65 MW (C5).\\
+$\Delta T_{min}$ (C4) & 0,5--3 K & 0,5--1,5 K: superheat$^*$ 11,7--11,9 K, $J$ 63,438--63,440 MW (selisih di bawah ketelitian golden search). Dari 1,84 K tidak ada titik yang memenuhi C1, C2 dan C4 bersamaan: beda suhu desain 1,83 K.\\
+Efisiensi kompresor & 75 vs 90\,\% & Hanya menskalakan $W$; letak optimum tetap. Pada 75\,\% motor terpakai 97,6\,\% (63,44 dari 65 MW); pada 90\,\% 81\,\%.\\
+\bottomrule
+\end{tabularx}}
+
+\textbf{Arti.} Optimum hampir sama dengan desain: superheat 11,7 K alih-alih 10 K menghemat 0,12 MW (0,19\,\%). Yang menentukan biaya adalah C1: setiap kelvin LNG lebih dingin bernilai 2,27 MW, dan motor SR hanya menyisakan 1,56 MW. Pada basis ini motor subcooling adalah batas terdekat kilang.
+
+\textbf{Batas.} Cek ini membuktikan solver benar, bukan asumsi benar. Laju SR ditutup dari volume isap 42 m$^3$/s dan superheat 10 K; komposisi dan tekanan SR dari Jensen (2003).
+
+%======================================================================
+\clearpage
+\pt{Langkah 12. Uji self-optimizing control}
+\begin{kutipan}{Skogestad (2000), J.\ Process Control 10, hlm.\,489}
+Self-optimizing control is when we can achieve an acceptable loss with constant setpoint values for the controlled variables (without the need to reoptimize when disturbances occur).
+\end{kutipan}
+
+\textbf{Loss:} $L = J - J_{opt}(d)$, direct loss evaluation (Skogestad 2004, §3.3).
+
+\begin{kutipan}{Skogestad (2004), §3.3, langkah 5}
+Identify active constraints (and control these).
+\end{kutipan}
+
+\textbf{Satu batas aktif, satu derajat kebebasan tersisa.} C1 aktif: $T_{LNG} \to P_{low}$, setpoint $-155$\,°C. MV kedua, $F_{SR}$, perlu satu CV yang setpoint tetapnya memberi loss kecil. Kandidat: superheat, $T_{co}$, $\Delta T_w$, $F_{SR}$, rasio $F_{SR}/F_{LNG}$, dan superheat 10 K (praktik desain).
+
+\textbf{Uji.} 27 kasus: throughput 0,90/0,95/1,00 $\times$ suhu masuk $-80$/$-79{,}3$/$-78{,}6$\,°C $\times$ pendingin SR 8/12/16\,°C. Throughput di atas 1 dan suhu masuk lebih hangat tidak diuji: di sana optimum sudah melewati 65 MW (langkah 7, 65 MW pada suhu masuk $-78{,}07$\,°C). $J_{opt}(d)$ dicari ulang tiap kasus di model rigorous. Di 24 kasus hanya C1 aktif; di 3 kasus (throughput 0,9, suhu masuk $-80$\,°C) C4 ikut aktif. Setpoint = nilai optimal nominal. Kasus yang melanggar batas dihitung tak feasible dan tidak dirata-rata.\\[2pt]
+{\small\begin{tabular}{@{}lccc l@{}}
+\toprule
+CV untuk $F_{SR}$ & Loss rata-rata & Loss terburuk & Tak feasible & \\
+ & (MW) & (MW) & (dari 27) & \\
+\midrule
+superheat tetap (11,72 K) & 0,0032 & 0,0084 & 15 & C4\\
+$T_{co}$ tetap ($-80{,}32$\,°C) & 0,0092 & 0,0239 & 9 & C4\\
+$\Delta T_w$ tetap (1,72 K) & 0,0082 & 0,0239 & 3 & C2\\
+$F_{SR}$ tetap (626,5 t/h) & -- & -- & 24 & C2\\
+rasio $F_{SR}/F_{LNG}$ tetap (1,021) & 0,0058 & 0,0099 & 18 & C2\\
+superheat 10 K (desain) & 0,0585 & 0,1234 & 0 & \\
+\midrule
+\textbf{$\Delta T_w$ + override superheat $\ge$ 10 K} & \textbf{0,0083} & \textbf{0,0239} & \textbf{0} & override di 3\\
+\bottomrule
+\end{tabular}}
+
+\textbf{Kenapa $\Delta T_w$.} Superheat dan $T_{co}$ optimal sangat dekat dengan C4: menahannya pada nilai nominal membuat beda suhu turun di bawah 1 K saat suhu masuk lebih dingin. $\Delta T_w$ adalah beda suhu itu sendiri di ujung hangat, tempat beda suhu terkecil berada di optimum (langkah 10), jadi menahannya menjaga C4 secara langsung. Di 3 kasus suhu masuk $-80$\,°C dan throughput 0,9, $\Delta T_w$ 1,72 K membuat superheat 9,83 K; pengendali superheat mengambil alih (min-selector pada setpoint laju SR) dengan loss 0,008--0,010 MW.
+
+\textbf{Nullspace tidak dipakai.} Metode $c = Hy$ mengandaikan $J$ mulus di sekitar optimum. Di sini optimum ada di patahan, tempat beda suhu terkecil pindah dari dekat ujung dingin ke ujung hangat (langkah 11), sehingga turunan lokal tidak mewakili kasus di kedua sisinya.
+
+\textbf{Kesimpulan.} Struktur NG3: (1) $T_{LNG} \to P_{low}$, setpoint $-155$\,°C (constraint aktif C1); (2) $\Delta T_w \to F_{SR}$, setpoint 1,72 K, dengan override superheat $\ge$ 10 K. Loss terburuk 0,024 MW dari 63,4 MW. Pilihan tanpa selector, superheat 10 K, memberi loss terburuk 0,12 MW (0,19\,\%).
+
+%======================================================================
+\clearpage
+\pt{Implementasi: pasangan loop, model dinamik, tuning}
+\textbf{Pasangan.} RGA untuk $(T_{LNG}, \Delta T_w)$ terhadap $(P_{low}, F_{SR})$: diagonal 0,80. Matriks gain $G$ = [5,262 K/bar, $-0{,}036$ K/(t/h); 8,204 K/bar, 0,220 K/(t/h)].\\[2pt]
+{\small\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{3.7cm} >{\raggedright\arraybackslash}p{4.6cm} L@{}}
+\toprule
+Loop & CV & MV & Alasan\\
+\midrule
+1 (TC) & $T_{LNG}$, LNG keluar NG3 & setpoint PC suction SR ($P_{low}$) & C1 aktif; RGA 0,80.\\
+2 (TdC) & $\Delta T_w$ = suhu masuk sisi panas $-$ suhu SR ke kompresor & setpoint FC laju SR (turbin 25-CT-101 / valve 25-PV-1282B), lewat min-selector & CV self-optimizing langkah 12.\\
+Override & superheat SR & setpoint FC laju SR, lewat min-selector & C2; aktif saat suhu masuk dingin dan throughput rendah.\\
+PC dalam & $P_{low}$ & kompresor SR & Loop tekanan cepat di bawah loop 1.\\
+Kapasitas & $W_{SR}$ & laju umpan kilang & C5. Di luar MV NG3.\\
+\bottomrule
+\end{tabularx}}
+
+\textbf{Model orde satu + delay}, $G(s) = k\,e^{-\theta s}/(\tau s + 1)$.
+\begin{itemize}
+\item \textbf{Gain} dari model rigorous di optimum: loop 1 $\partial T_{LNG}/\partial P_{low}$ = 5,262 K/bar; loop 2 $\partial \Delta T_w/\partial F_{SR}$ = 0,230 K/(t/h).
+\item \textbf{$\tau$} = kapasitas panas logam NG3 / laju kapasitas aliran panas = 143,6 MJ/K / 1,368 MW/K = 105 s. Massa logam 221 t \textbf{[asumsi]}: SWHE LNG besar 5 m $\times$ 55 m dan 450 t (Riviera 2023, mengutip Air Products), NG3 tinggi 27 m (Mosbergvik 2007), diskalakan dengan tinggi. $c_p$ aluminium 650 J/(kg\,K) \textbf{[asumsi]}: NG3 bekerja pada 116--195 K, di antara baris 100 K dan 200 K Incropera Tabel A.1. Isi fluida tidak dihitung, jadi $\tau$ batas bawah.
+\item \textbf{$\theta$} = 10 s \textbf{[asumsi]} (pengukuran + loop tekanan atau laju dalam).
+\end{itemize}
+
+\textbf{Tuning.} SIMC (Skogestad 2003): $K_c = \tau/(k(\tau_c+\theta))$, $\tau_I = \min(\tau, 4(\tau_c+\theta))$, $\tau_c = \theta$. Ziegler--Nichols PI: $K_c = 0{,}45K_u$, $\tau_I = P_u/1{,}2$.\\[2pt]
+{\small\begin{tabular}{@{}l l c c c c c c c@{}}
+\toprule
+Kasus & Metode & $K_c$ loop 1 & $K_c$ loop 2 & $\tau_I$ (s) & $M_s$ & GM & PM & Overshoot\\
+ & & (bar/K) & ((t/h)/K) & & & & & \\
+\midrule
+$\theta$ 10 s & SIMC & 0,997 & 22,8 & 80,0 & 1,61 & 3,10 & 58° & 9\,\%\\
+ & ZN & 1,465 & 33,5 & 32,1 & 2,59 & 1,90 & 30° & 57\,\%\\
+$\theta$ 5 s & SIMC & 1,995 & 45,6 & 40,0 & 1,65 & 3,03 & 52° & 18\,\%\\
+ & ZN & 2,874 & 65,7 & 16,4 & 2,69 & 1,88 & 28° & 65\,\%\\
+$\theta$ 20 s & SIMC & 0,499 & 11,4 & 105,0 & 1,59 & 3,14 & 61° & 4\,\%\\
+ & ZN & 0,760 & 17,4 & 62,2 & 2,44 & 1,92 & 36° & 45\,\%\\
+$\tau\times$0,5 & SIMC & 0,499 & 11,4 & 52,5 & 1,59 & 3,14 & 61° & 4\,\%\\
+$\tau\times$2 & SIMC & 1,995 & 45,6 & 80,0 & 1,65 & 3,03 & 52° & 18\,\%\\
+\bottomrule
+\end{tabular}}
+
+Kedua loop punya $\tau$ dan $\theta$ yang sama, jadi $M_s$, margin dan overshoot sama; hanya $K_c$ berbeda menurut gain.
+
+\begin{center}\includegraphics[width=0.92\textwidth]{schx_dynamics.png}\end{center}
+
+\textbf{Perbandingan.} ZN menolak gangguan lebih cepat (IAE gangguan 4,3 vs 15,2 K$\cdot$s), tetapi overshoot 57\,\% dengan $M_s$ 2,59. Untuk loop 1 overshoot berarti LNG sesaat lebih hangat dari $-155$\,°C (melanggar C1); untuk loop 2 berarti beda suhu ujung hangat sesaat di bawah setpoint, ke arah C4. SIMC dipakai.
+
+%======================================================================
+\clearpage
+\pt{Ringkasan angka dan asumsi}
+Semua angka yang dimasukkan ke model, dengan statusnya.\\[2pt]
+{\small\textbf{Terkonfirmasi}: ada kutipan sumber yang cocok dengan angka dan cara pakainya. \textbf{Sebagian}: ada sumber, tetapi untuk alat, kilang, atau konteks lain, atau angka dihitung dari angka lain yang belum terkonfirmasi. \textbf{Belum}: tidak ada sumber, pilihan kami.}
+
+{\footnotesize\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\textwidth}{@{}r >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{2.7cm} l L@{}}
+\toprule
+No & Besaran & Nilai & Status & Sumber atau dasar\\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Struktur dan data aliran}}\\
+1 & SR di sisi shell NG3, penerima 25-VD-114 & 3,1 barg, $-157$\,°C & Terkonfirmasi & Havtil (2024) §4.1, kutipan. Model: 3,08 bar, $-157{,}2$\,°C.\\
+2 & Laju LNG & 613\,706 kg/h & Sebagian & Jensen (2003) Tabel E.5, keluar NG1B.\\
+3 & Suhu masuk & $-78{,}6$\,°C & Sebagian & Keluaran NG2 di desain (equipment 4); Mosbergvik (2007) likuefaksi ke $-80$\,°C.\\
+4 & Komposisi NG dan SR & Tabel E.1 & Sebagian & Jensen (2003) Tabel E.1 dan teks 50/40/10 wt\%, kutipan; Havtil (2024) 53/35/11\,\% tanpa basis.\\
+5 & Tekanan SR tinggi / rendah & 38 / $\approx$3 bar & Sebagian & Jensen (2003) §3.1, kutipan; Havtil (2024) sekitar 43 barg di hulu turbin.\\
+6 & Tekanan di dalam alat & masuk $-$ 1,75 bar & Belum & \textbf{[B1]}.\\
+7 & Laju SR & 632 t/h & Sebagian & Dari 42 m$^3$/s (Brighenti dkk.\ 2007, kutipan) dan superheat 10 K. Tabel E.5 464 t/h tidak feasible di NG3, tetapi dipakai di NG2 (equipment 4).\\
+\multicolumn{5}{@{}l}{\textit{Model}}\\
+8 & Satu suhu keluar aliran panas & -- & Belum & \textbf{[B2]}.\\
+9 & Satu UA, kurva komposit & 13,52 MW/K & Belum & \textbf{[B3]} dihitung di titik desain. Beda suhu desain 1,83 K.\\
+10 & Ekspansi isentalpik & -- & Sebagian & \textbf{[B4]} turbin X1 ada (Heiersted 2002); isentalpik kasus konservatif.\\
+11 & Kompresor dua tahap, intercooler 12\,°C & $P_m$ 10,88 bar & Sebagian & \textbf{[B5]} Heiersted (2002) CW3A/CW3B; rasio tekanan sama per tahap: pilihan kami.\\
+12 & Persamaan keadaan & Peng--Robinson & Terkonfirmasi & Dicek ke GERG-2008 (seawater cooler).\\
+\multicolumn{5}{@{}l}{\textit{Fungsi objektif}}\\
+13 & Efisiensi kompresor & 75\,\% adiabatik & Sebagian & Jensen (2003, hlm.\,18 §4.2). Total tiga kompresor 151,8 MW vs 127 MW (Mosbergvik 2007, kutipan di equipment 4); 90\,\% memberi 126,5 MW.\\
+14 & Tekanan buang & 38,5 bar & Belum & 38 bar + 0,5 bar.\\
+\multicolumn{5}{@{}l}{\textit{Constraint dan SOC}}\\
+15 & C1: $T_{LNG}$ maksimum & $-155$\,°C & Terkonfirmasi & Mosbergvik (2007), kutipan. Aktif; harga 2,27 MW/K.\\
+16 & C2: superheat minimum & 10 K & Sebagian & J\&S (2006); Heiersted (2002) \q{slightly superheated}. Tidak aktif di nominal.\\
+17 & C3: $P_{low}$ minimum & 2 bar & Terkonfirmasi & J\&S (2006). Tidak aktif.\\
+18 & C4: $\Delta T_{min}$ & 1 K & Belum & \textbf{[asumsi]}. Tidak aktif di nominal; dari 1,84 K tidak ada titik feasible.\\
+19 & C5: rating motor subcooling & 65 MWe & Terkonfirmasi & Brighenti dkk.\ (2007) Tabel 1. Sisa 1,56 MW di desain.\\
+20 & Rentang disturbance & lihat langkah 12 & Belum & Pilihan kami, dibatasi C5.\\
+21 & Surrogat IPOPT & B-spline & Belum & Diverifikasi di model rigorous.\\
+\multicolumn{5}{@{}l}{\textit{Dinamika}}\\
+22 & Massa logam NG3 & 221 t & Belum & Diskalakan dari SWHE 450 t, 55 m (Riviera 2023) dengan tinggi 27 m.\\
+23 & $c_p$ aluminium & 650 J/(kg\,K) & Belum & Di antara baris 100 K dan 200 K Incropera Tabel A.1.\\
+24 & Delay $\theta$ & 10 s & Belum & Kepekaan 5--20 s di halaman implementasi.\\
+\bottomrule
+\end{tabularx}}
+
+\textbf{Paling perlu dicek:} no.\ 7 (laju SR). NG3 butuh 632 t/h, NG2 memakai 464 t/h; dengan 632 t/h di NG2 LNG keluar NG2 $-77{,}20$\,°C dan daya SR di sini akan naik di atas 65 MW. Lalu no.\ 13 (efisiensi): pada 75\,\% motor SR terpakai 97,6\,\%; total daya kilang menunjuk ke sekitar 90\,\%.
+\end{document}

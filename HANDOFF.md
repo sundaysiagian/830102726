@@ -45,8 +45,8 @@ One folder and one 1–12 PDF per equipment. Order follows the NG path first, th
 |---|---|---|---|
 | 1 | Feed gas seawater cooler (`swcooler`, NG part) | `equipment/01-seawater-cooler/` | **Reworked 9 Dec (v3)**: Jensen 2003 / Statoil basis matching the precooler inlet, MVs seawater flow + bypass, full-plant outlet price, J vs T_so figure, PID pairing, FOPTD + SIMC vs ZN. PDF + guide rebuilt (10 pages, 31-entry table: 10 Terkonfirmasi / 10 Sebagian / 11 Belum). Code `code/v3*.py`; the v2 files stay for history. |
 | 2+3 | **Precooler NG1A + NG1B, merged** (NG + PR liquid + LR + SR hot, PR evaporating at two pressures) (`pfhe`) | `equipment/02-precooler/` | **Reworked 9 Dec**: 75 % basis, full-plant downstream cost from `optim/mfc` (k_down only as check), interior optimum with C1 active and C7 inactive, sensitivity to k, C1 and C7 limits, J-vs-CV figure, SOC picks F_LP, PID pairing + FOPTD + SIMC vs ZN. PDF + guide rebuilt (12 pages, 30-entry table: 6 Terkonfirmasi / 18 Sebagian / 6 Belum). See section 7. |
-| 4 | Liquefaction SWHE NG2 (`lchx`) — multistream: NG + LR + SR hot, LR boiling | `equipment/04-liquefaction-swhe/` | **Steps 1-12 done 9 Dec**: 75 % basis, full-plant SR cost, optimum P_low 2.775 bar on C5' (1 K approach), selector T_out + approach override, SIMC. PDF + guide `lchx-1 to 12*.pdf` (10 pages, 24-entry table: 4 / 12 / 8). See section 11. Presentation script not yet written. |
-| 5 | Subcooling SWHE NG3 (`schx`) — multistream: NG + SR hot, SR boiling | `equipment/05-subcooling-swhe/` | Not started. **Kept separate from 4** (decided 7 Dec, section 11). |
+| 4 | Liquefaction SWHE NG2 (`lchx`) — multistream: NG + LR + SR hot, LR boiling | `equipment/04-liquefaction-swhe/` | **Steps 7-12 redone 10 Dec on the NG3 cost** (GOY's choice, 9 Dec): downstream cost = SR power at NG3's optimum (equipment 5, Jensen basis), 2.4-4.3 MW/K. Optimum P_low 2.0 bar = design (C1 active), J 31.462 MW; C7 (SR motor 65 MW, through NG3) 0.046 bar above. No free DOF: PC at 2 bar + W_LR <= 32 MW override (max-selector), loss 0 in the 16 feasible cases, 11 of 27 beyond capacity (C7). SIMC on the override loop. PDF + guide 10 pages, 24-entry table 5/10/9. See section 10. |
+| 5 | Subcooling SWHE NG3 (`schx`) — multistream: NG + SR hot, SR boiling | `equipment/05-subcooling-swhe/` | **Steps 1-12 done 10 Dec.** Closure SH 10 K + 42 m3/s: P_low 3.08 bar, SR 632 t/h, W 63.57 MW. Optimum only C1 (T_LNG -155 C, 2.27 MW/K), SH 11.72 K, W 63.440 MW. SOC: T_LNG -> P_low, warm-end approach dTw -> F_SR with SH >= 10 K override, worst loss 0.024 MW. SIMC. PDF + guide 11 pages, 24-entry table 5/9/10. See section 13. **Open: SR flow differs from NG2's (632 vs 464 t/h).** |
 | 6 | Refrigerant seawater coolers and PR condenser (`swcooler`, refrigerant part) | `equipment/06-ref-sw-coolers/` | Not started (reuses model of #1) |
 | 7 | Refrigerant compressors PR/LR/SR (`compressor`) | `equipment/07-compressors/` | Not started |
 | 8 | JT valves and level valves (`jtvalve`) | `equipment/08-valves/` | Not started |
@@ -272,71 +272,46 @@ The document has these sections, in this order:
 7. Anything else you noticed that could matter to the task, clearly separated from the results.
 ```
 
-### [TASK] for the current equipment (liquefaction SWHE, NG2 / LCHX)
-
-Note the data problem: Jensen (2003) Table E.5 covers only NG1A, NG1B and the seawater coolers. There is **no plant stream table for NG2 or NG3**. Everything below is therefore either a J&S 2006 optimisation result or our own model's value, and needs a plant or design source if one exists.
+### [TASK] for the current open question (cold end: SR flow and compressor efficiency, 10 Dec)
 
 ```
-Equipment: the liquefaction heat exchanger NG2 (we call it LCHX), the main cryogenic exchanger between the precooler and the subcooling exchanger at Hammerfest LNG (Snohvit, System 25, Statoil-Linde mixed fluid cascade). In this unit the natural gas is liquefied by the evaporating liquefaction refrigerant (LR); the high-pressure liquefaction refrigerant and the high-pressure subcooling refrigerant (SR) are cooled in the same unit. Find:
-1. NG temperature at the outlet of NG2, that is, after liquefaction and before subcooling. (Jensen & Skogestad 2006 report 196.1 K as an optimisation result; our model gives 197.3 K. We want a plant or design value, or confirmation that none is published.)
-2. Composition of the liquefaction refrigerant (LR). (Our model uses about 5.6 % methane, 92.4 % ethane, 2.0 % propane, mole basis. Jensen 2003 Table E.1 gives a weight-percent basis. Check both.)
-3. LR evaporating pressure or evaporating temperature in NG2, and the LR high pressure after compression. (Our model: 2.35 bar low, 18.74 bar high.)
-4. LR circulation flow rate, and the liquefaction compressor's shaft power and number of stages. (Jensen & Skogestad 2006 Table 1 gives LIQ 2.128 MW; our model 1.55 MW.)
-5. Exchanger type and size for NG2: coil-wound / spiral-wound or plate-fin, vendor, number of shells or cores, and any UA, heat transfer area, or minimum temperature approach (delta T min). Linde built these; dimensions or shipping weights are often in trade press.
-6. NG pressure drop across NG2, and the NG/LNG pressure at its outlet.
-7. Structural check: is the high-pressure subcooling refrigerant (SR) really cooled inside NG2 before it is expanded into NG3, or is it cooled somewhere else? Any flow diagram of the Hammerfest MFC that shows which streams enter NG2 and NG3 would settle this.
-8. Boundary value for the next unit: the LNG temperature leaving NG3. (Jensen & Skogestad 2006 treat -155 C as an active constraint; our model sits exactly there. Is -155 C a plant specification, a product spec, or only a modelling bound?)
+Plant: Hammerfest LNG (Snohvit, System 25, Statoil-Linde mixed fluid cascade). Cold end: liquefaction exchanger NG2 (plant tag 25-HX-101) and subcooling exchanger NG3 (25-HX-102), subcooling refrigerant (SR) receiver 25-VD-114, SR liquid turbine 25-CT-101. Find:
+1. The subcooling refrigerant (SR) circulation rate (kg/h, t/h or mol/s), at design or in operation. Our NG3 model needs about 632 t/h; Jensen (2003, NTNU MSc, Table E.5) lists 463 642 kg/h. Which is right, and is Table E.5's SR row a plant value or a model input?
+2. The liquefaction refrigerant (LR) circulation rate. Our model: 523 t/h from the compressor's 42 m3/s inlet volume (Brighenti et al. 2007, LNG Industry, Table 1); Table E.5: 434 t/h.
+3. Efficiency of the three refrigerant compressors (precooling, liquefaction, subcooling): isentropic/adiabatic or polytropic, design or guaranteed, and the shaft or motor power at design. Brighenti et al. (2007) part one and part two (LNG Industry, Autumn 2007 and later), Siemens or MAN compressor references, Statoil papers. Jensen (2003) uses 75 % adiabatic as a model value; Jensen & Skogestad (2006) use 90 %. Mosbergvik (2007, OGJ) gives 127 000 kW for all three.
+4. The SR pressures: suction (after NG3) and discharge, and the pressure upstream of the SR turbine. (Jensen 2003: about 38 and 3 bar; Havtil 2024: about 43 barg upstream of the turbine, 3.1 barg in 25-VD-114.)
+5. The SR composition with its basis (mole or weight). (Jensen 2003 text: 50/40/10 wt% methane/ethane/nitrogen; Havtil 2024: 53/35/11 % without a basis.)
+6. The NG/LNG temperature between NG2 and NG3 at design. (Mosbergvik 2007: liquefaction to -80 C; our model -78.6 C.)
 ```
 
 ## 10. Starting a new chat
 Paste: "Read HANDOFF.md in https://github.com/sundaysiagian/830102726 (or W15) first, then do the Next task in section 10."
 
-**Next task: presentation scripts (equipment 1 v3 and equipment 4), then equipment 5 (subcooling SWHE NG3).**
-**Done 9 Dec (night): steps 9-12, control and PDF.** `code/steps9_12.py` (steps 9, 10, 11, 12, 12b),
-`code/dynamics.py` (`LCHX_CV=Tout|dTw`), `code/fig_eq4.py`, results `s9.json`-`s12.json`,
-`dynamics_Tout.json`, `dynamics_dTw.json`; PDF `lchx-1 to 12.pdf` (10 pages) + guide
-(`code/annotate_lchx.py`). Basis: 75 %, full-plant SR cost (cubic fit of the k = 3 march, rms 134 kW,
--77.1 ... -67.5 C), UA fixed at 6.699 MW/K.
-- Optimum: **P_low 2.775 bar, T_out -71.05 C, J 25.808 MW** (design 2.0 bar: 31.473), on C5' (minimum
-  approach 1 K [ASUMSI], at the warm end); IPOPT multiplier 0.086 MW/K. Without C5' the minimum is
-  2.807 bar, approach 0.74 K, J 25.797. dTmin 2/3/4 K: 2.653/2.534/2.420 bar, J 26.023/26.462/27.107.
-- Linear price: <= 1460 kW/K -> C5' bound, >= 1750 -> 2.0 bar; flip 1.70 MW/K (bang-bang). The full
-  cost is convex, so the answer is interior-near-C5'.
-- C5' bound depends only on the inlet temperature (2.42 / 2.775 / 3.17 bar at -56 / -53 / -50 C).
-  Active set changes: C5' in 15 of 27 cases, interior in 12 (all T_in -50 and throughput 1.1 at -53).
-- SOC (27 cases): single CVs P_low 0.077/0.302 MW (9 infeasible), T_out 0.073/0.239 (13), F_LR
-  0.194/0.683 (13), W 0.148/0.546 (13), dTw 0.162/0.823 (0); nullspace H (computed where C5' is
-  active) unusable, 26 infeasible. **Selector: T_out + dTw >= 1 K override (min-selector on the
-  P_low setpoint): mean 0.038, worst 0.239 MW, override in 13 of 27.** Chosen.
-- Control: k dT_out/dP_low 8.03 K/bar, dTw -8.03; tau 53.3 s (metal 180 t [ASUMSI, scaled from a
-  450 t / 55 m CWHE, Riviera 2023] x 800 J/kgK over 2.703 MW/K), theta 10 s [ASUMSI]. SIMC Kc 0.332
-  bar/K, tauI 53.3, Ms 1.59; ZN 0.505 / 31.1, Ms 2.44, overshoot 45 %. SIMC chosen.
-- Scale check: three cycles at the plant-cost optimum 131 MW vs 127 MW (Mosbergvik 2007 OGJ, quote).
-- Table 24 entries: 4 Terkonfirmasi / 12 Sebagian / 8 Belum. Most decisive: dTmin (C5'), then the SR
-  cost (linear flip 1.70 MW/K). The research of 9 Dec found no NG2 approach value (B3/B5 NOT FOUND).
-- Not done: presentation script for eq. 4.
+**Next task: settle the cold-end SR flow (decision for GOY, section 13), then presentation scripts
+(equipment 1 v3, 4 and 5), then the website.**
 
-*Carry these over from the precooler (section 7), because equipment 4's optimum also sits at a
-constraint edge and the same three traps apply:* put every active constraint in the NLP, not only
-in the grid; never evaluate a constraint at zero driving force, since `operate_stage` returns a
-spurious branch there instead of failing; and do not assume J is unimodal in the MV, because the
-pinch moves. Cross-check steps 11 and 12 at the same point before writing anything down, which is
-what caught all three.
+**Equipment 4, state 10 Dec (NG3 cost).** `code/steps9_12.py` (default fit `results/downstream_ng3model.json`,
+written by `equipment/05-subcooling-swhe/code/fit_ng2_cost.py`; `LCHX_FIT_FILE` switches to the `optim/mfc` fit),
+`code/dynamics.py` (`LCHX_CV=W`), `code/fig_eq4.py`, `code/annotate_lchx.py`.
+- Cost: SR power at NG3's optimum vs NG3 inlet, cubic, rms 7 kW, -81 ... -74 C; slope 2.36 / 2.83 / 3.26 /
+  3.91 / 4.29 MW/K at -81 / -78.6 / -77 / -75 / -74 C; W_SR 63.44 MW at -78.6, 65 MW at -78.07 C.
+- New constraint C7: W_SR <= 65 MW (SR motor), reached at P_low 2.046 bar. Throughput limit 1.016 at 2 bar.
+- Optimum P_low 2.000 bar (C1), J 31.4617 MW, T_out -78.61, W_LR 31.48, W_SR 63.43; IPOPT (3 starts) and
+  golden search agree; dJ/dP_low 13.7 MW/bar. dTmin no effect (approach 8.02 K).
+- Cost sensitivity: NG3 cubic/quadratic -> 2.0 bar; optim/mfc -> 2.775 bar (C5'); linear 0 -> 2.775 (C5'),
+  500/1000/1460 kW/K -> 2.279/2.134/2.091 (C7), >= 1750 -> 2.0 (C1). Flip ~1.7 MW/K; NG3 and 44 bara
+  slopes are above it.
+- SOC, 27 cases: 12 C1, 4 C6 (W_LR 32 MW; T_in -50 C or SR x1.1), 11 no feasible point (throughput 1.1:
+  C7; throughput 1.0 with T_in -50 and SR >= 1: C6 vs C7). Single CVs: P_low 0/0 (4 infeasible, C6),
+  T_out 0.996/1.752, F_LR 0.418/0.783 (13), W 0.190/0.293 (13), dTw 1.490/4.200 (8). Structure:
+  P_low setpoint = max(2.0 bar, W_LR controller at 32 MW), loss 0. C7 goes to the plant feed.
+- Override loop: k dW_LR/dP_low -20.29 MW/bar, tau 51.5 s, theta 10 s; SIMC Kc -0.127 bar/MW, tauI 51.5,
+  Ms 1.59; ZN -0.194 / 31.1, Ms 2.43, overshoot 45 %. SIMC.
+- Scale check: PR 56.89 + LR 31.48 + SR 63.44 = 151.8 MW at 75 % vs 127 MW (Mosbergvik 2007); 90 % -> 126.5.
+- The 9 Dec (night) result on the optim/mfc cost (2.775 bar on C5', T_out + dTw selector) is history:
+  `context/decisions.md`.
 
-1. **First, k_down.** Section 11 shows the sign of the NG2 optimisation flips at
-   k_down = 1420 kW/K and our 1217 sits 14 % below it. Compute the SUB-cycle ratio
-   consistently inside `optim/mfc` (NG3 duty and SR compressor power from the same model at
-   the same point) instead of mixing our tables with a scaled power, and re-run
-   `code/steps4_8.py`. Everything downstream depends on which side of 1420 it lands.
-2. **Step 9**, contour of J over the MV. With one MV this is a line, not a map, so plot J,
-   W_LR and the k_down term against P_low on one axis with C1 and C5 marked, and add a second
-   panel over (P_low, k_down) so the flip at 1420 is visible. That is the honest figure here.
-3. **Step 10** IPOPT, **step 11** verification against the grid and the rigorous model,
-   **step 12** SOC: active constraint first (C1 or C5, whichever binds once k_down is settled),
-   then the loss for single CVs and the nullspace combination over the step 4 disturbance set.
-4. Then the 1-12 PDF and guide copy, same style and rules.
-
-Tooling note: `equipment/tools/annotate.py` still carries its generic seawater defaults. The precooler now has its own driver, `equipment/02-precooler/code/annotate_precooler.py`: same box-and-number logic, anchors per page, and it fails loudly listing every anchor it could not place rather than silently skipping one. Copy that file for equipment 4 and change SRC, DST and ANCHORS.
+Tooling note: `equipment/tools/annotate.py` still carries its generic seawater defaults. The precooler now has its own driver, `equipment/02-precooler/code/annotate_precooler.py`: same box-and-number logic, anchors per page, and it fails loudly listing every anchor it could not place rather than silently skipping one. Equipment 4 and 5 have their own copies (`annotate_lchx.py`, `annotate_schx.py`).
 
 ## 11. Equipment 4 — liquefaction SWHE NG2 (LCHX), state after steps 1-3
 
@@ -525,3 +500,42 @@ feasibility edge, near 2.75-2.85 bar.
 
 **Fix order status, 9 Dec.** (a) done: answers in `research/02-ng-precooler/*-2026-12-09*.tex`, verified items in `context/papers/hammerfest-plant-sources.md` ("Verified 9 Dec"). (b) done for eq. 2 (section 7); eq. 4 march `optim/mfc/downstream.py --k 3` running (warm side at 0.125 K steps), fit and rerun pending. (c) done: eq. 1 v3 on the Jensen 2003 basis, compressors 75 %. (d) done for eq. 1 (`v3_cost_vs_Tso.png`) and eq. 2 (`precooler_cost_cv.png`). (e) done for eq. 1 and eq. 2. (f) both PDFs and guides rebuilt; eq. 4 next.
 Status counts after the rework: eq. 1 10/10/11 (was 7/11/8), eq. 2 6/18/6 (was 4/14/7).
+
+## 13. Equipment 5 — subcooling SWHE NG3 (SCHX), state 10 Dec
+
+Code `equipment/05-subcooling-swhe/code/`: `schx.py` (model, closure, steps 1-3), `steps4_12.py`
+(steps 4, 9, 10, 10b, 11, 12, `cost`, `sh`), `fit_ng2_cost.py`, `dynamics.py`, `fig_eq5.py`,
+`annotate_schx.py`. Results `results/*.json`. Sources: `research/05-subcooling-swhe/` (GPT-6, Gemini,
+9 Dec); verified quotes in `context/papers/hammerfest-plant-sources.md` ("equipment 5").
+
+- Structure (Havtil 2024 §4.1, quote): SR from receiver 25-VD-114 (3.1 barg, -157 C) to the shell side
+  of 25-HX-102 (NG3); turbine 25-CT-101 / valve 25-PV-1282B. Jensen 2003: SR "omlag 38 og 3 bar".
+- Closure: SH 10 K + compressor 42 m3/s (Brighenti 2007): P_low 3.076 bar, SR 632 t/h, cold SR in
+  -157.23 C, UA 13.52 MW/K, Q 104.98 MW, W 63.57 MW (two stages, Pm 10.88 bar, 75 %). Table E.5 SR flow
+  (464 t/h) is infeasible in NG3; J&S 2 bar needs 64.9 m3/s.
+- Optimum: only C1 (T_LNG -155 C) active, multiplier 2.27 MW/K. Along C1: SH* 11.72 K, P_low 3.0535 bar,
+  SR 626.5 t/h, W 63.440 MW (design SH 10 K: 63.560). The minimum sits at a kink where the smallest
+  approach moves from near the cold end to the warm end; C4 (1 K) bound at SH 12.55 K.
+- Sensitivity: T_LNG limit -157 ... -153 C -> W 67.92 ... 59.27 MW; colder than -155.7 C exceeds 65 MW.
+  dTmin >= 1.84 K: no feasible point (design approach 1.83 K).
+- SOC (27 cases: throughput 0.90/0.95/1.00 x T_in -80/-79.3/-78.6 x T_ic 8/12/16): SH 0.0032/0.0084
+  (15 infeasible, C4), tco 0.0092/0.0239 (9, C4), dTw 0.0082/0.0239 (3, C2), F_SR (24, C2), ratio
+  0.0058/0.0099 (18, C2), SH 10 K 0.0585/0.1234 (0). Chosen: dTw -> F_SR with SH >= 10 K override
+  (min-selector), 0.0083/0.0239, override in 3. Nullspace not used (optimum at a kink).
+- Pairing T_LNG -> P_low, dTw -> F_SR, RGA 0.80. k1 5.262 K/bar, k2 0.230 K/(t/h); tau 105 s (221 t
+  metal [ASUMSI] x 650 J/kgK [ASUMSI] / 1.368 MW/K), theta 10 s. SIMC Kc 0.997 bar/K and 22.8 (t/h)/K,
+  tauI 80 s, Ms 1.61; ZN Ms 2.59, overshoot 57 %. SIMC.
+- NG2 cost (step 7): W_SR at NG3's optimum vs T_in, -81 ... -74 C: 57.26 ... 79.56 MW (`ng2_cost.json`).
+- Table 24 entries: 5 Terkonfirmasi / 9 Sebagian / 10 Belum (equipment 1: 10/10/11). Weaker than eq. 1.
+
+### Open decision: one SR flow for the cold end
+
+NG2 (equipment 4) carries the Table E.5 SR flow, 464 t/h; NG3 needs 632 t/h to close. With 632 t/h in
+NG2 at 2 bar (`04-liquefaction-swhe/results/probe_sr632.json`): T_out -77.20 C, LR 561 t/h (about
+45 m3/s, above 42), W_LR 33.8 MW (> 32), and NG3 at -77.2 C would need about 67-68 MW (> 65). So at 75 %
+the cold end does not close with both motors and both 42 m3/s volumes. The total power check (151.8 vs
+127 MW) points to a higher efficiency (about 90 % gives 126.5 MW), and at that efficiency both motors
+have room. Options: (A) keep each equipment on its own closure and flag it (current state); (B) one
+cold-end closure for NG2 + NG3 with one SR flow, solving P_low(LR), P_low(SR), both flows and the
+interface temperature together, with the efficiency as the stated sensitivity. Recommended: B.
+

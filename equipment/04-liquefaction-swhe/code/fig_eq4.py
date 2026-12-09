@@ -22,7 +22,7 @@ RES = os.path.join(HERE, '..', 'results')
 BOX = dict(boxstyle='round,pad=0.2', fc='w', ec='none', alpha=0.85)
 K_LIN = 1.460          # MW/K, linear price at 75 % (steps4_8.py)
 T_REF = -78.60
-DT_MIN, W_MAX = 1.0, 32.0
+DT_MIN, W_MAX, W_SR_MAX = 1.0, 32.0, 65.0
 plt.rcParams.update({'font.size': 9, 'axes.labelsize': 9, 'xtick.labelsize': 8, 'ytick.labelsize': 8,
                      'axes.titlesize': 9, 'legend.fontsize': 8})
 
@@ -40,80 +40,82 @@ def check(fig, name):
 def fig_map():
     g = json.load(open(os.path.join(RES, 's9.json')))
     PL, SC = np.array(g['PL']), np.array(g['SC'])
-    J = np.full((len(SC), len(PL)), np.nan); PIN = J.copy(); W = J.copy()
+    J = np.full((len(SC), len(PL)), np.nan); PIN = J.copy(); W = J.copy(); WS = J.copy()
     for r in g['rows']:
         if 'J' not in r:
             continue
         i = int(np.argmin(abs(SC - r['scale']))); j = int(np.argmin(abs(PL - r['P_low'])))
-        J[i, j], PIN[i, j], W[i, j] = r['J'], r['pinch'], r['W']
+        J[i, j], PIN[i, j], W[i, j], WS[i, j] = r['J'], r['pinch'], r['W'], r['W_SR']
     fig, ax = plt.subplots(figsize=(7.2, 4.2))
     lv = np.linspace(np.nanmin(J), np.nanmax(J), 22)
     cf = ax.contourf(PL, SC, J, levels=lv, cmap='viridis_r')
     cs = ax.contour(PL, SC, J, levels=lv[::4], colors='w', linewidths=0.5, alpha=0.8)
     ax.clabel(cs, levels=cs.levels[:-1], fmt='%.0f', fontsize=7)
     cb = fig.colorbar(cf, ax=ax, pad=0.015); cb.set_label('J = daya kompresor LR + biaya SR hilir (MW)')
-    bad = (~np.isfinite(J)) | (PIN < DT_MIN)
+    bad = (~np.isfinite(J)) | (PIN < DT_MIN) | (WS > W_SR_MAX)
     ax.contourf(PL, SC, bad.astype(float), levels=[0.5, 1.5], colors='none', hatches=['//'])
     ax.contour(PL, SC, PIN, levels=[DT_MIN], colors='#1f4ea1', linewidths=1.6)
     ax.contour(PL, SC, W, levels=[W_MAX], colors='#c0392b', linewidths=1.4, linestyles='--')
+    ax.contour(PL, SC, WS, levels=[W_SR_MAX], colors='#e67e22', linewidths=1.6, linestyles='-.')
     ol = [r for r in g['opt_line'] if 'P_low' in r and 'J' in r]
-    ax.plot([r['P_low'] for r in ol], [r['scale'] for r in ol], 'w-', lw=1.2)
     ax.plot([r['P_low'] for r in ol], [r['scale'] for r in ol], 'ko', ms=3, mfc='w')
     o = [r for r in ol if abs(r['scale'] - 1) < 1e-9][0]
     ax.plot(o['P_low'], 1.0, '*', mfc='w', mec='k', ms=14, zorder=6)
-    ax.annotate(f"optimum {o['P_low']:.3f} bar".replace('.', ','), xy=(o['P_low'] - 0.01, 1.0), xytext=(2.32, 1.02),
-                fontsize=8, bbox=BOX, arrowprops=dict(arrowstyle='-', lw=0.7))
-    ax.plot(2.0, 1.0, 'o', mfc='w', mec='k', ms=6, zorder=6)
-    ax.annotate('desain 2,0 bar', xy=(2.0, 1.0), xytext=(2.05, 0.94), fontsize=8, bbox=BOX,
-                arrowprops=dict(arrowstyle='-', lw=0.7))
-    ax.text(2.42, 0.865, "C5': kanan garis biru\nbeda suhu < 1 K (arsir)", color='#1f4ea1', fontsize=8, bbox=BOX)
-    ax.text(2.02, 1.12, 'C6: $W_{LR}$ > 32 MW', color='#c0392b', fontsize=8, bbox=BOX)
+    ax.annotate(f"optimum = desain {o['P_low']:.1f} bar (C1 aktif)".replace('.', ','), xy=(o['P_low'] + 0.01, 1.0),
+                xytext=(2.12, 0.93), fontsize=8, bbox=BOX, arrowprops=dict(arrowstyle='-', lw=0.7))
+    ax.text(2.55, 0.865, "C5': kanan garis biru,\nbeda suhu < 1 K", color='#1f4ea1', fontsize=8, bbox=BOX)
+    ax.text(2.30, 1.10, 'C7: daya SR (NG3) > 65 MW di atas garis oranye', color='#a04000', fontsize=8, bbox=BOX)
+    ax.text(2.10, 1.125, 'C6: $W_{LR}$ > 32 MW', color='#c0392b', fontsize=8, bbox=BOX)
     ax.set_xlabel('Tekanan rendah LR, $P_{low}$ (bar)'); ax.set_ylabel('Throughput relatif')
-    ax.set_title('J atas $P_{low}$ dan throughput; garis putih = optimum tiap throughput', loc='left')
+    ax.set_title('J atas $P_{low}$ dan throughput; titik = optimum tiap throughput, arsir = tidak boleh', loc='left')
     fig.tight_layout(); check(fig, 'lchx_step9_map.png')
 
 
 def fig_cv():
     s10 = json.load(open(os.path.join(RES, 's10.json')))
-    s11 = json.load(open(os.path.join(RES, 's11.json')))
+    mf = json.load(open(os.path.join(RES, 'downstream_Tng3_plant.json')))
     R = [r for r in s10['scan'] if r['pinch'] > 0.05]
     P = np.array([r['P_low'] for r in R]); T = np.array([r['Tout'] for r in R])
-    Wl = np.array([r['W'] for r in R]); J = np.array([r['J'] for r in R]); dTw = np.array([r['dTw'] for r in R])
+    Wl = np.array([r['W'] for r in R]); J = np.array([r['J'] for r in R]); WS = np.array([r['W_SR'] for r in R])
     Jl = Wl + K_LIN * (T - T_REF)
+    f = lambda t: np.polyval(mf['coef_MW'], t - mf['T_ref_C'])
+    Jm = Wl + f(T) - f(T_REF)
+    lo_m = mf['range_C'][0]
     pm = s10['p_max']; o = s10['rigorous']
-    fit_lo = -77.12
-    fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.8), sharey=True)
+    p5 = float(np.interp(-DT_MIN, -np.array([r['pinch'] for r in R]), P))      # C5' (approach 1 K)
+    fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.9))
     ax = axs[0]
-    ax.plot(P, J, 'k-', lw=1.8, label='biaya SR dari model kilang penuh (optim/mfc)')
+    ax.plot(P, J, 'k-', lw=1.8, label='biaya SR dari model NG3 (equipment 5)')
+    keep = T >= lo_m
+    ax.plot(P[keep], Jm[keep], ':', color='#1f4ea1', lw=1.6, label='biaya SR dari optim/mfc (basis J&S 2006)')
     ax.plot(P, Jl, '--', color='0.45', lw=1.2, label=f'harga linear {K_LIN*1e3:.0f} kW/K')
-    ax.set_xlim(1.95, P.max() + 0.03); ax.set_ylim(min(J.min(), Jl.min()) - 0.6, max(J.max(), Jl.max()) + 0.4)
-    ax.axvspan(pm, ax.get_xlim()[1], color='#1f4ea1', alpha=0.10, lw=0)
-    ax.axvline(pm, color='#1f4ea1', lw=1.4)
+    ax.set_xlim(1.97, P.max() + 0.03); ax.set_ylim(min(Jm[keep].min(), Jl.min()) - 1.0, J.max() + 1.0)
+    ax.axvspan(pm, ax.get_xlim()[1], color='#e67e22', alpha=0.10, lw=0)
+    ax.axvline(pm, color='#e67e22', lw=1.4, ls='-.')
+    ax.axvline(p5, color='#1f4ea1', lw=1.2)
     ax.axvline(2.0, color='#c0392b', lw=1.0, ls=':')
-    ax.axvspan(ax.get_xlim()[0], float(np.interp(fit_lo, T, P)), color='0.5', alpha=0.12, lw=0)
     ax.plot(o['P_low'], o['J'], '*', mfc='w', mec='k', ms=12, zorder=6)
-    unc = s11['dtmin'][0]
-    ax.plot(unc['P_low'], unc['J'], 'D', mfc='0.8', mec='k', ms=4, zorder=6)
-    ax.annotate(f"optimum {o['P_low']:.3f} bar\n(C5' aktif)".replace('.', ','), xy=(o['P_low'], o['J']),
-                xytext=(2.36, o['J'] + 2.1), fontsize=7.5, bbox=BOX, arrowprops=dict(arrowstyle='-', lw=0.6))
-    ax.text(2.0 + 0.01, ax.get_ylim()[0] + 0.15, 'C1: 2 bar\ndi luar\nrentang fit', color='0.3', fontsize=7.5, bbox=BOX)
-    ax.text(pm + 0.005, ax.get_ylim()[1] - 0.3, "C5'\n1 K", color='#1f4ea1', fontsize=7.5, va='top')
+    ax.annotate(f"optimum {o['P_low']:.2f} bar\n(C1 aktif)".replace('.', ','), xy=(o['P_low'], o['J']),
+                xytext=(2.25, o['J'] + 1.0), fontsize=7.5, bbox=BOX, arrowprops=dict(arrowstyle='-', lw=0.6))
+    ax.text(2.08, 48.5, 'C7: daya SR > 65 MW\n(daerah oranye tidak boleh)', color='#a04000', fontsize=7.5, bbox=BOX)
+    ax.text(p5 - 0.01, ax.get_ylim()[1] - 2.0, "C5'", color='#1f4ea1', fontsize=7.5, va='top', ha='right')
     top = ax.secondary_xaxis('top', functions=(lambda p: np.interp(p, P, T), lambda t: np.interp(t, T, P)))
-    top.set_xticks([-78, -76, -74, -72]); top.set_xlabel('$T_{out}$ (°C)', fontsize=8)
+    top.set_xticks([-78, -76, -74, -72, -70]); top.set_xlabel('$T_{out}$ (°C)', fontsize=8)
     ax.set_xlabel('Tekanan rendah LR, $P_{low}$ (bar)'); ax.set_ylabel('J (MW)')
     ax.set_title('a  J terhadap $P_{low}$', loc='left')
     ax = axs[1]
-    ax.plot(dTw, J, 'k-', lw=1.8)
-    ax.axvspan(0, DT_MIN, color='#1f4ea1', alpha=0.10, lw=0); ax.axvline(DT_MIN, color='#1f4ea1', lw=1.4)
-    ax.set_xlim(0, dTw.max() + 0.3)
-    ax.plot(o['dTw'], o['J'], '*', mfc='w', mec='k', ms=12, zorder=6)
-    ax.plot(unc['dTw'], unc['J'], 'D', mfc='0.8', mec='k', ms=4, zorder=6)
-    ax.annotate(f"tanpa C5': {unc['dTw']:.2f} K".replace('.', ','), xy=(unc['dTw'], unc['J']), xytext=(2.2, unc['J'] + 1.9),
-                fontsize=7.5, bbox=BOX, arrowprops=dict(arrowstyle='-', lw=0.6))
-    ax.set_xlabel('Beda suhu ujung hangat, $\\Delta T_w$ (K)')
-    ax.set_title('b  J terhadap $\\Delta T_w$ (biaya penuh)', loc='left')
+    m = P <= 2.3
+    ax.plot(P[m], WS[m], 'k-', lw=1.8)
+    ax.axhline(W_SR_MAX, color='#e67e22', lw=1.4, ls='-.')
+    ax.axvline(2.0, color='#c0392b', lw=1.0, ls=':'); ax.axvline(pm, color='#e67e22', lw=1.0, ls='-.')
+    ax.plot(o['P_low'], o['W_SR'], '*', mfc='w', mec='k', ms=12, zorder=6)
+    ax.text(2.13, W_SR_MAX + 0.4, 'motor SR 65 MWe', color='#a04000', fontsize=7.5)
+    ax.text(2.005, 71.0, 'C1: 2 bar', color='#c0392b', fontsize=7.5)
+    ax.text(pm + 0.005, 69.5, f'C7: {pm:.3f} bar'.replace('.', ','), color='#a04000', fontsize=7.5)
+    ax.set_xlabel('Tekanan rendah LR, $P_{low}$ (bar)'); ax.set_ylabel('Daya kompresor SR di NG3 (MW)')
+    ax.set_title('b  Beban motor SR (constraint C7)', loc='left')
     h, l = axs[0].get_legend_handles_labels()
-    fig.legend(h, l, loc='lower center', ncol=2, frameon=False, bbox_to_anchor=(0.5, 0.0))
+    fig.legend(h, l, loc='lower center', ncol=3, frameon=False, bbox_to_anchor=(0.5, 0.0), fontsize=7.5)
     fig.tight_layout(rect=(0, 0.07, 1, 1)); check(fig, 'lchx_cost_cv.png')
 
 

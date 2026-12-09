@@ -87,3 +87,18 @@ compressor shaft power at design load. Both research answers agree on these gaps
 **ALPEMA Standard, 2024 addendum** — "A good guideline is 1 to 3 K depending upon the application. Minimum temperature approaches even lower than 1 K are possible..." **Snippet only** (Gemini 9 Dec); https://www.alpema.org/addendum.html returned no text. Not verified.
 
 **IEAGHG / Costain (2019)**, Report 2019-07 (papers/ieaghg-2019-07-co2-capture-lng.pdf, per Gemini 9 Dec; not yet re-checked here): scrub column removes "heavy components such as benzene and aromatics that may freeze up in the downstream cryogenic exchangers" (LNG general, §5.1.4); MFC uses PFHE + CWHE; motor ratings "Three 65 MW" conflicts with Bernocchi (65/32/65 MWe).
+
+## Verified 9 Dec 2026 (night), equipment 5 (NG3); answers in research/05-subcooling-swhe/
+
+**Havtil (2024), investigation report 2023/809 (English), §4.1** — https://www.havtil.no/contentassets/dea5a0c400cd4167970b1a4371142307/2023_809-rapport-eng-gransking-equinor-hammerfest-lng-gasslekkasje_skjult-innhold.pdf (opened)
+- p.9: "This is a closed circuit carrying a blend of 53% methane, 35% ethane and 11% nitrogen." Basis (mol or wt) not stated; §5.2 p.27 gives ethane 36 %.
+- p.9: "The liquid cooling medium is held in the subcooling cycle refrigerant receiver (25-VD-114)" "under a pressure of about 3.1 barg and a temperature of -157°C." "It flows from there to the shell side of subcooler 25-HX-102, where the process stream (LNG) is subcooled."
+- p.10: evaporated SR goes to "a two-stage recompression before being cooled with seawater"; "recondensed via heat exchange against one of the other cooling circuits (which liquefies the process stream) in 25-HX-101." -> **25-HX-101 = NG2, 25-HX-102 = NG3** (function, not the name). "15-HX-102" on p.10 is a typo for 25-HX-102.
+- p.10: pressure reduced "to 3.1 barg, via either valve 25-PV-1282B or turbine 25-CT-101", the turbine drives a generator.
+- p.11: leak point upstream of 25-CT-101: "about 43 barg and -151°C", liquid. Operating snapshot (May 2023).
+
+**Jensen (2003) §3.1 p.10** (opened): "Gassen er en blanding av metan, etan og nitrogen (50, 40 og 10 vekt%)."; "Trykkavspenningen mellom de to trykknivåene (omlag 38 og 3 bar) skjer delvis i turbin og over en ventil." -> SR low pressure about 3 bar: **Terkonfirmasi** as Jensen's statement.
+
+**NTNU TEP10 slides, "Rotating equipment Snøhvit LNG Main Power Supply"** — https://folk.ntnu.no/cadorao/courses/TEP10/files/Rotating%20equipment%20Sn%C3%B8hvit%20LNG%20Main%20Power%20Supply%20TEP10.pdf (opened), slide 25: LNG expansion turbine 25-CT-102, Ebara 10 TG153, "1.43 MW shaft power"; inlet 54.5 bara, -160.4 C, 531.2 t/h; outlet 1.2 bara, -163.9 C, 514.4 t/h liquid + 16.8 t/h vapour. No data for 25-CT-101 or the compressors in this file.
+
+**Not verified (Gemini 9 Dec, source not found):** subcooling compressor 54.8 / 18.8 bara, 137 000 / 25 000 m3/h, SR turbine 852 kW, TEP10 schematic temperatures -77 / -83 / -158 C. Do not use until the TEP10 process file is found.

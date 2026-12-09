@@ -28,7 +28,10 @@ T_REF = -78.60
 DT_MIN = 1.0                 # K, minimum approach [ASUMSI], same value as the precooler's C7
 W_MAX = 32e6                 # W, liquefaction driver rating (Brighenti et al. 2007, Table 1)
 P_MIN = 2.0e5
-FIT = os.environ.get('LCHX_FIT', os.path.join(OUT, 'downstream_Tng3_plant.json'))
+# Downstream cost: the subcooling compressor from equipment 5's NG3 model (Jensen 2003 basis, LNG -155 C and
+# SR superheat 10 K held), decided 9 Dec 2026. The optim/mfc fit (J&S basis) stays as a comparison case.
+FIT = os.environ.get('LCHX_FIT', os.path.join(OUT, 'downstream_ng3model.json'))
+W_SR_MAX = 65.0              # MW, subcooling driver rating (Brighenti et al. 2007): C7 couples NG2 to NG3
 LIN_K = os.environ.get('LCHX_LINEAR_K')          # kW/K: use a linear price instead (sensitivity)
 
 
@@ -38,6 +41,7 @@ def _load_fit(path):
 
 
 COEF, TREF_FIT, RANGE = _load_fit(FIT)
+W_SR_REF = json.load(open(FIT)).get('W_ref_MW')        # MW at T_REF; None for the optim/mfc fit (no C7 then)
 
 
 def v_down(T):
@@ -63,7 +67,8 @@ def ev(P, d=NOM):
         return None
     W, info = lr_power(r, P)
     T = r['Tout'] - K
-    return dict(P_low=P / 1e5, Tout=T, W=W / 1e6, J=(W + d['scale'] * v_down(T)) / 1e6,
+    W_SR = None if W_SR_REF is None else d['scale'] * (W_SR_REF + v_down(T) / 1e6)
+    return dict(P_low=P / 1e5, Tout=T, W=W / 1e6, J=(W + d['scale'] * v_down(T)) / 1e6, W_SR=W_SR,
                 F_LR=r['mc'] * 3.6, pinch=float(r['pinch']), Q=r['Q'] / 1e6, T_dis=info['T_dis'],
                 dTw=d['T_in'] - (r['tco'] - K))           # warm-end approach: hot inlet minus LR vapour out
 
@@ -75,8 +80,13 @@ def p_max(d=NOM, dtmin=None):
     for _ in range(22):
         m = (lo + hi) / 2
         r = ev(m, d)
-        lo, hi = (m, hi) if (r is not None and r['pinch'] >= dtmin) else (lo, m)
+        ok = r is not None and r['pinch'] >= dtmin and (r['W_SR'] is None or r['W_SR'] <= W_SR_MAX)
+        lo, hi = (m, hi) if ok else (lo, m)
     return lo
+
+
+def upper_tag(r):
+    return 'C7' if (r['W_SR'] is not None and r['W_SR'] >= W_SR_MAX - 0.05) else "C5'"
 
 
 def p_min(d=NOM):
@@ -108,11 +118,12 @@ def optimum(d=NOM, dtmin=None):
             a, c, fc = c, e, fe; e = a + g * (b - a); fe = ev(e, d)['J']
     x = (a + b) / 2
     cand = [(ev(x, d), 'interior')]
-    for p, tag in ((lo, 'C1/C6'), (hi, "C5'")):
-        cand.append((ev(p, d), tag))
+    rh = ev(hi, d)
+    for r_, tag in ((ev(lo, d), 'C1/C6'), (rh, upper_tag(rh))):
+        cand.append((r_, tag))
     best, tag = min(cand, key=lambda t: t[0]['J'])
     if tag == 'interior' and abs(x - hi) < 200:
-        tag = "C5'"
+        tag = upper_tag(rh)
     if tag == 'interior' and abs(x - lo) < 200:
         tag = 'C1/C6'
     return dict(best, active=tag, P_lo=lo / 1e5, P_hi=hi / 1e5)
@@ -150,22 +161,27 @@ def step10():
     x = list(P / 1e5)
     J = ca.interpolant('J', 'bspline', [x], [r['J'] for r in R])
     pin = ca.interpolant('pin', 'bspline', [x], [r['pinch'] for r in R])
-    W = ca.interpolant('W', 'bspline', [x], [r['W'] for r in R])
+    WL = ca.interpolant('WL', 'bspline', [x], [r['W'] for r in R])
+    has_sr = R[0]['W_SR'] is not None
+    WS = ca.interpolant('WS', 'bspline', [x], [r['W_SR'] for r in R]) if has_sr else None
     u = ca.MX.sym('u')
-    nlp = dict(x=u, f=J(u), g=ca.vertcat(pin(u), W(u)))
-    sol = ca.nlpsol('s', 'ipopt', nlp, dict(ipopt=dict(print_level=0), print_time=0))
+    g = [pin(u), WL(u)] + ([WS(u)] if has_sr else [])
+    nlp = dict(x=u, f=J(u), g=ca.vertcat(*g))
+    sol = ca.nlpsol('s', 'ipopt', nlp, dict(ipopt=dict(print_level=0, bound_relax_factor=0.0), print_time=0))
+    lbg = [DT_MIN, -np.inf] + ([-np.inf] if has_sr else [])
+    ubg = [np.inf, W_MAX / 1e6] + ([W_SR_MAX] if has_sr else [])
     res = []
-    for u0 in (2.1, 2.4, 2.7):
-        r = sol(x0=u0, lbx=2.0, ubx=x[-1], lbg=[DT_MIN, -np.inf], ubg=[np.inf, W_MAX / 1e6])
+    for u0 in (2.01, 2.03, 2.4):
+        r = sol(x0=u0, lbx=2.0, ubx=x[-1], lbg=lbg, ubg=ubg)
         lam = np.array(r['lam_g']).ravel()
-        res.append(dict(u0=u0, P_low=float(r['x']), J_spline=float(r['f']), lam_pinch=float(lam[0]),
-                        lam_W=float(lam[1]), lam_Plow=float(r['lam_x']), status=sol.stats()['return_status']))
-        print(f"step 10: start {u0} -> P_low {float(r['x']):.4f} bar, J_spline {float(r['f']):.4f} MW, "
-              f"multipliers approach {lam[0]:.4f} MW/K, W {lam[1]:.4f}, P_low {float(r['lam_x']):.4f} "
+        res.append(dict(u0=u0, P_low=float(r['x']), J_spline=float(r['f']), lam_pinch=float(lam[0]), lam_W=float(lam[1]),
+                        lam_WSR=float(lam[2]) if has_sr else None, lam_Plow=float(r['lam_x']), status=sol.stats()['return_status']))
+        print(f"step 10: start {u0} -> P_low {float(r['x']):.4f} bar, J_spline {float(r['f']):.4f} MW, multipliers approach "
+              f"{lam[0]:.4f}, W_LR {lam[1]:.4f}, W_SR {(lam[2] if has_sr else float('nan')):.4f}, P_low {float(r['lam_x']):.4f} MW/bar "
               f"[{sol.stats()['return_status']}]", flush=True)
     rig = ev(res[0]['P_low'] * 1e5)
     print(f"step 10: rigorous at the IPOPT point: J {rig['J']:.4f} MW, T_out {rig['Tout']:.2f} C, pinch {rig['pinch']:.3f} K, "
-          f"W_LR {rig['W']:.3f} MW; approach bound at {hi/1e5:.4f} bar")
+          f"W_LR {rig['W']:.3f} MW, W_SR {rig['W_SR'] if rig['W_SR'] is None else round(rig['W_SR'], 3)} MW; upper bound at {hi/1e5:.4f} bar")
     json.dump(dict(ipopt=res, rigorous=rig, p_max=hi / 1e5,
                    scan=[dict(r) for r in R]), open(os.path.join(OUT, 's10.json'), 'w'), indent=1, default=float)
 
@@ -186,12 +202,15 @@ def step11():
         out['dtmin'].append(dict(dtmin=dt, **r))
         print(f"  dTmin {dt:4.2f} K: P_low* {r['P_low']:.3f} (bound {r['P_hi']:.3f}), T_out {r['Tout']:.2f}, J {r['J']:.4f} MW, {r['active']}", flush=True)
     out['fit'] = []
-    for deg in (2, 3):
-        COEF, TREF_FIT, RANGE = _load_fit(os.path.join(OUT, f'downstream_Tng3_plant_deg{deg}.json'))
+    global W_SR_REF
+    for lab, fn in (('NG3 model (eq. 5), cubic', 'downstream_ng3model.json'), ('NG3 model, quadratic', 'downstream_ng3model_deg2.json'),
+                    ('optim/mfc (J&S basis), cubic', 'downstream_Tng3_plant.json')):
+        path = os.path.join(OUT, fn)
+        COEF, TREF_FIT, RANGE = _load_fit(path); W_SR_REF = json.load(open(path)).get('W_ref_MW')
         r = optimum()
-        out['fit'].append(dict(deg=deg, **r))
-        print(f"  fit degree {deg}: P_low* {r['P_low']:.3f}, T_out {r['Tout']:.2f}, J {r['J']:.4f} MW, {r['active']}", flush=True)
-    COEF, TREF_FIT, RANGE = _load_fit(FIT)
+        out['fit'].append(dict(fit=lab, **r))
+        print(f"  cost {lab:30s}: P_low* {r['P_low']:.3f}, T_out {r['Tout']:.2f}, J {r['J']:.4f} MW, {r['active']}", flush=True)
+    COEF, TREF_FIT, RANGE = _load_fit(FIT); W_SR_REF = json.load(open(FIT)).get('W_ref_MW')
     out['linear'] = []
     for k in (0, 500, 1000, 1460, 1750, 2000, 2500, 3000):
         LIN_K = str(k)
@@ -224,12 +243,15 @@ TOL_DT, TOL_W = 0.02, 0.01e6     # K, W: a point that holds a CV a hair past a b
 
 
 def feasible(r, d):
-    return r is not None and r['pinch'] >= DT_MIN - TOL_DT and r['W'] * 1e6 <= W_MAX + TOL_W and r['P_low'] >= 2.0 - 1e-6
+    return (r is not None and r['pinch'] >= DT_MIN - TOL_DT and r['W'] * 1e6 <= W_MAX + TOL_W and r['P_low'] >= 2.0 - 1e-6
+            and (r['W_SR'] is None or r['W_SR'] <= W_SR_MAX + 0.01))
 
 
 def case_run(args):
     d, sps, H, c_sp = args
     o = optimum(d)
+    if o is None:                                 # no P_low satisfies C1, C6 and C7 together: plant capacity
+        return dict(d=d, opt=None, cv={k: None for k in list(sps) + ['cHy']})
     lo, hi = P_MIN, p_max(d, dtmin=0.05)          # the range where NG2 runs at all; limits checked after
     res = dict(d=d, opt=o, cv={})
 
@@ -262,10 +284,16 @@ def step12():
     F = []
     for k, h in steps.items():
         yp = optimum(dict(NOM, **{k: NOM[k] + h})); ym = optimum(dict(NOM, **{k: NOM[k] - h}))
+        if yp is None or ym is None:
+            F.append([np.nan] * len(CVH)); continue
         F.append([(yp[c] - ym[c]) / (2 * h) for c in CVH])
     F = np.array(F).T                         # rows y, columns d
-    U, sv, Vt = np.linalg.svd(F.T)            # H F = 0: H spans the null space of F^T (4 y, 3 d)
-    H = Vt[-1]; H = H / H[0]
+    if np.isnan(F).any():
+        H = np.zeros(len(CVH)); H[0] = 1.0       # no free DOF / capacity at a perturbation: nullspace not defined
+        print('  nullspace not computed: a perturbed case has no feasible operating point')
+    else:
+        U, sv, Vt = np.linalg.svd(F.T)            # H F = 0: H spans the null space of F^T (4 y, 3 d)
+        H = Vt[-1]; H = H / H[0]
     c_sp = float(H @ np.array([o0[k] for k in CVH]))
     print('  F (rows P_low, T_out, F_LR, W; cols throughput, T_in, SR flow):\n', np.array2string(F, precision=4))
     print('  H =', np.array2string(H, precision=5), ' |H F| =', np.array2string(H @ F, precision=2), flush=True)
@@ -273,14 +301,15 @@ def step12():
         res = pool.map(case_run, [(d, sps, H.tolist(), c_sp) for d in CASES])
     summ = {}
     for key in CVS + ('cHy',):
-        L = [r['cv'][key]['loss'] for r in res if r['cv'][key] is not None and r['cv'][key]['feasible']]
-        n_inf = sum(1 for r in res if r['cv'][key] is None or not r['cv'][key]['feasible'])
+        L = [r['cv'][key]['loss'] for r in res if r['opt'] is not None and r['cv'][key] is not None and r['cv'][key]['feasible']]
+        n_inf = sum(1 for r in res if r['opt'] is not None and (r['cv'][key] is None or not r['cv'][key]['feasible']))
         summ[key] = dict(mean=float(np.mean(L)) if L else None, worst=float(np.max(L)) if L else None, infeasible=n_inf)
         f4 = lambda v: 'n/a' if v is None else f'{v:.4f}'
         print(f"  {key:6s}: mean {f4(summ[key]['mean'])}  worst {f4(summ[key]['worst'])}  infeasible {n_inf}")
     acts = {}
     for r in res:
-        acts[r['opt']['active']] = acts.get(r['opt']['active'], 0) + 1
+        key = 'capacity' if r['opt'] is None else r['opt']['active']
+        acts[key] = acts.get(key, 0) + 1
     print('  active sets at the optimum over the 27 cases:', acts)
     json.dump(dict(nominal=o0, setpoints=sps, F=F.tolist(), H=H.tolist(), c_sp=c_sp, summary=summ, active_sets=acts,
                    cases=res), open(os.path.join(OUT, 's12.json'), 'w'), indent=1, default=float)

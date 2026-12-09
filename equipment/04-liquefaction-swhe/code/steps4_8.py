@@ -27,7 +27,7 @@ DP = lchx.DP
 P_NG3 = {'NG': 62e5 - 3.5*DP, 'SR': 38e5 - 3.5*DP}       # mean pressure in NG3 [B1 extended]
 W_SR_MODEL = 3.6479 + 0.9776          # MW, SR1+SR2 in optim/mfc at the 1 kmol/s scale
 TG_COLD = np.arange(115.0, 215.0 + 1e-9, 0.2)            # K, down to the LNG temperature
-PLANT_JSON = os.path.join(_here, '..', 'results', 'downstream_Tng3_plant.json')
+PLANT_JSON = os.path.join(_here, '..', 'results', os.environ.get('LCHX_FIT_FILE', 'downstream_ng3model.json'))
 COST = os.environ.get('LCHX_COST', 'plant')
 
 
