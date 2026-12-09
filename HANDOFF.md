@@ -45,7 +45,7 @@ One folder and one 1–12 PDF per equipment. Order follows the NG path first, th
 |---|---|---|---|
 | 1 | Feed gas seawater cooler (`swcooler`, NG part) | `equipment/01-seawater-cooler/` | **Reworked 9 Dec (v3)**: Jensen 2003 / Statoil basis matching the precooler inlet, MVs seawater flow + bypass, full-plant outlet price, J vs T_so figure, PID pairing, FOPTD + SIMC vs ZN. PDF + guide rebuilt (10 pages, 31-entry table: 10 Terkonfirmasi / 10 Sebagian / 11 Belum). Code `code/v3*.py`; the v2 files stay for history. |
 | 2+3 | **Precooler NG1A + NG1B, merged** (NG + PR liquid + LR + SR hot, PR evaporating at two pressures) (`pfhe`) | `equipment/02-precooler/` | **Reworked 9 Dec**: 75 % basis, full-plant downstream cost from `optim/mfc` (k_down only as check), interior optimum with C1 active and C7 inactive, sensitivity to k, C1 and C7 limits, J-vs-CV figure, SOC picks F_LP, PID pairing + FOPTD + SIMC vs ZN. PDF + guide rebuilt (12 pages, 30-entry table: 6 Terkonfirmasi / 18 Sebagian / 6 Belum). See section 7. |
-| 4 | Liquefaction SWHE NG2 (`lchx`) — multistream: NG + LR + SR hot, LR boiling | `equipment/04-liquefaction-swhe/` | **In progress.** Steps 1-3 done (`code/lchx.py`, figure `lchx_step3_composite.png`, `results/lchx_steps1_3.json`), see section 11. Next: steps 4-8. |
+| 4 | Liquefaction SWHE NG2 (`lchx`) — multistream: NG + LR + SR hot, LR boiling | `equipment/04-liquefaction-swhe/` | **Steps 1-12 done 9 Dec**: 75 % basis, full-plant SR cost, optimum P_low 2.775 bar on C5' (1 K approach), selector T_out + approach override, SIMC. PDF + guide `lchx-1 to 12*.pdf` (10 pages, 24-entry table: 4 / 12 / 8). See section 11. Presentation script not yet written. |
 | 5 | Subcooling SWHE NG3 (`schx`) — multistream: NG + SR hot, SR boiling | `equipment/05-subcooling-swhe/` | Not started. **Kept separate from 4** (decided 7 Dec, section 11). |
 | 6 | Refrigerant seawater coolers and PR condenser (`swcooler`, refrigerant part) | `equipment/06-ref-sw-coolers/` | Not started (reuses model of #1) |
 | 7 | Refrigerant compressors PR/LR/SR (`compressor`) | `equipment/07-compressors/` | Not started |
@@ -291,21 +291,30 @@ Equipment: the liquefaction heat exchanger NG2 (we call it LCHX), the main cryog
 ## 10. Starting a new chat
 Paste: "Read HANDOFF.md in https://github.com/sundaysiagian/830102726 (or W15) first, then do the Next task in section 10."
 
-**Next task: equipment 4, resolve k_down, then steps 9-12.**
-**State 9 Dec (late).** March done: `optim/mfc/results/downstream_Tng3_N16.json`, 70 points,
--77.1 ... -67.5 C (colder stops: SR low pressure at its 2 bar bound). SR power jitters by about
-+-0.3 MW at plant scale between neighbouring points (the split between cycles is not unique at the
-re-optimum; total W is smooth), so the cubic fit is used: `results/downstream_Tng3_plant.json`
-(= `_deg3`), rms 134 kW, slope 0.6 (-77) / 0.85 (-75) / 1.4 (-72) / 1.9 (-70) / 2.8 (-67.5) MW/K.
-Strongly convex: no single linear price describes it. Linear check at 75 %: k_down = 2.384 MW/K /
-COP 1.633 = 1460 kW/K.
-`code/steps4_8.py` rerun (75 %, plant cost, P_low 2.0-2.9 bar in 0.05 steps, `results/lchx_steps4_8.json`):
-J (plant) has an **interior minimum at P_low 2.80 bar, Tout -70.85 C, J 25.80 MW** (31.48 at 2.0 bar);
-J (linear 1460) falls monotonically to the feasibility edge (2.90 bar, pinch 0.01 K). At 2.80 bar
-the pinch is 0.80 K, so a 1 K minimum approach would bind at about 2.77 bar; J is flat there
-(25.83 at 2.75). Next: steps 9-12 (one MV, so a 1-D scan + IPOPT on the rigorous model, approach
-constraint in the NLP, sensitivity to dTmin and to the fit degree, SOC over the step 4
-disturbances, pairing + FOPTD + SIMC), then the PDF and guide (copy `annotate_precooler.py`).
+**Next task: presentation scripts (equipment 1 v3 and equipment 4), then equipment 5 (subcooling SWHE NG3).**
+**Done 9 Dec (night): steps 9-12, control and PDF.** `code/steps9_12.py` (steps 9, 10, 11, 12, 12b),
+`code/dynamics.py` (`LCHX_CV=Tout|dTw`), `code/fig_eq4.py`, results `s9.json`-`s12.json`,
+`dynamics_Tout.json`, `dynamics_dTw.json`; PDF `lchx-1 to 12.pdf` (10 pages) + guide
+(`code/annotate_lchx.py`). Basis: 75 %, full-plant SR cost (cubic fit of the k = 3 march, rms 134 kW,
+-77.1 ... -67.5 C), UA fixed at 6.699 MW/K.
+- Optimum: **P_low 2.775 bar, T_out -71.05 C, J 25.808 MW** (design 2.0 bar: 31.473), on C5' (minimum
+  approach 1 K [ASUMSI], at the warm end); IPOPT multiplier 0.086 MW/K. Without C5' the minimum is
+  2.807 bar, approach 0.74 K, J 25.797. dTmin 2/3/4 K: 2.653/2.534/2.420 bar, J 26.023/26.462/27.107.
+- Linear price: <= 1460 kW/K -> C5' bound, >= 1750 -> 2.0 bar; flip 1.70 MW/K (bang-bang). The full
+  cost is convex, so the answer is interior-near-C5'.
+- C5' bound depends only on the inlet temperature (2.42 / 2.775 / 3.17 bar at -56 / -53 / -50 C).
+  Active set changes: C5' in 15 of 27 cases, interior in 12 (all T_in -50 and throughput 1.1 at -53).
+- SOC (27 cases): single CVs P_low 0.077/0.302 MW (9 infeasible), T_out 0.073/0.239 (13), F_LR
+  0.194/0.683 (13), W 0.148/0.546 (13), dTw 0.162/0.823 (0); nullspace H (computed where C5' is
+  active) unusable, 26 infeasible. **Selector: T_out + dTw >= 1 K override (min-selector on the
+  P_low setpoint): mean 0.038, worst 0.239 MW, override in 13 of 27.** Chosen.
+- Control: k dT_out/dP_low 8.03 K/bar, dTw -8.03; tau 53.3 s (metal 180 t [ASUMSI, scaled from a
+  450 t / 55 m CWHE, Riviera 2023] x 800 J/kgK over 2.703 MW/K), theta 10 s [ASUMSI]. SIMC Kc 0.332
+  bar/K, tauI 53.3, Ms 1.59; ZN 0.505 / 31.1, Ms 2.44, overshoot 45 %. SIMC chosen.
+- Scale check: three cycles at the plant-cost optimum 131 MW vs 127 MW (Mosbergvik 2007 OGJ, quote).
+- Table 24 entries: 4 Terkonfirmasi / 12 Sebagian / 8 Belum. Most decisive: dTmin (C5'), then the SR
+  cost (linear flip 1.70 MW/K). The research of 9 Dec found no NG2 approach value (B3/B5 NOT FOUND).
+- Not done: presentation script for eq. 4.
 
 *Carry these over from the precooler (section 7), because equipment 4's optimum also sits at a
 constraint edge and the same three traps apply:* put every active constraint in the NLP, not only
@@ -418,7 +427,7 @@ Jensen (2003) 3.1 says the LR "trykkavspennes (til ca. 4 bar)" before evaporatin
 | LR after the valve | -91.71 C, vapour 0.098; to the compressor at -61.00 C |
 | NG phase | vapour 1.000 -> 0.000, fully liquefied in NG2 |
 | SR phase | 0.745 -> 0.260, finishes condensing in NG3 |
-| Shaft | 26.23 MW, discharge 63.3 C |
+| Shaft | 26.23 MW, discharge 63.3 C at 90 % (7 Dec); **31.48 MW, discharge 80.2 C at 75 %** (9 Dec, `python3 lchx.py`; `results/lchx_steps1_3.json` is still the 7 Dec 90 % file) |
 
 ### The trade-off for steps 4-8
 

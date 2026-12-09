@@ -70,11 +70,11 @@ if __name__ == '__main__':
     print(f"  COP of the SUB cycle = {cop:.3f}  ->  k_down = {kd/1e3:.0f} kW/K")
     print(f"  (precooler used 1782 kW/K: 2.471 MW/K / COP 1.387)")
 
-    def J(d, P_low, kd, Tref):
+    def J(d, P_low, kd, Tref, scale=1.0):
         W, info = lr_power(d, P_low)
         lin = W + kd*(d['Tout'] - K - Tref)
-        if COST == 'plant':
-            return W + v_down(d['Tout'] - K) - v_down(Tref), W, dict(info, J_lin=lin)
+        if COST == 'plant':                       # downstream cost scales with the plant's flow
+            return W + scale*(v_down(d['Tout'] - K) - v_down(Tref)), W, dict(info, J_lin=lin)
         return lin, W, dict(info, J_lin=lin)
 
     print(f"\n--- Step 7, response to the MV (operation mode, UA fixed at {UA_D/1e6:.3f} MW/K) ---")
@@ -109,7 +109,7 @@ if __name__ == '__main__':
         if d is None:
             print(f"{name:<34}   infeasible"); S.fscale = {}; continue
         kd_c, *_ = k_down(d['Tout']-K, kw.get('scale', 1.0))
-        Jv, W, _ = J(d, lchx.P_LOW0, kd_c, Tnom)
+        Jv, W, _ = J(d, lchx.P_LOW0, kd_c, Tnom, kw.get('scale', 1.0))
         print(f"{name:<34} {d['Tout']-K:8.2f} {W/1e6:7.2f} {Jv/1e6:8.2f} {(Jv-J0)/1e6:7.2f}")
         S.fscale = {}
 

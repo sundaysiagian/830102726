@@ -175,3 +175,14 @@ Statoil's 3.3 bar is 0.125 MW above the optimum and corresponds to a ~6 K approa
 the best single CV (worst loss 0.012 MW); structure T1 -> P_MP (C1) and F_LP -> P_LP, SIMC tuning.
 The 8 Dec "1.17 MW is the approach, not recoverable loss" statement and the "large SWHE" wording
 are withdrawn (NG1A/B are PFHE).
+
+## 9 Dec 2026 (night) — equipment 4 steps 9-12 on the full-plant SR cost
+
+SR cost from `optim/mfc/downstream.py --k 3` (T_out of NG2 held, SR re-optimised), cubic fit; strongly
+convex (0.6 -> 2.8 MW/K). With it J(P_low) has a minimum just past the 1 K approach limit, so the
+optimum sits on C5' at 2.775 bar (J 25.808 MW vs 31.473 at the 2 bar design). A linear price can only
+give a bound (flip 1.70 MW/K), which is why the 8 Dec result sat at the feasibility edge.
+The C5' bound moves with the inlet temperature only, so the active set changes across disturbances
+(15 of 27 on C5'). Decision: selector structure, T_out controlled with a min-selector override from
+the warm-end approach (>= 1 K) on the P_low setpoint; worst loss 0.239 MW, no infeasible case. The
+nullspace combination was computed where C5' is active and is not used.
