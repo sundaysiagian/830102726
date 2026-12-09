@@ -53,22 +53,23 @@ def main():
         starts = []
         for a in anchors:
             if a == 'FIG':
-                info = page.get_image_info()
-                if not info:
+                prev = starts[-1][1] if starts else -1
+                imgs = sorted([i['bbox'] for i in page.get_image_info() if i['bbox'][1] > prev + 1], key=lambda b: b[1])
+                if not imgs:
                     missing.append(f'page {pno}: no image for FIG')
                     continue
-                starts.append((a, info[0]['bbox'][1]))
+                starts.append((a, imgs[0][1], imgs[0][3]))
                 continue
             prev = starts[-1][1] if starts else -1
             hit = sorted([h for h in page.search_for(a) if h.y0 > prev + 1], key=lambda h: h.y0)
             if not hit:
                 missing.append(f'page {pno}: anchor not found: {a!r}')
                 continue
-            starts.append((a, hit[0].y0))
-        for k, (a, y0) in enumerate(starts):
+            starts.append((a, hit[0].y0, None))
+        for k, (a, y0, yb) in enumerate(starts):
             y_next = starts[k + 1][1] if k + 1 < len(starts) else None
             if a == 'FIG':
-                y1 = page.get_image_info()[0]['bbox'][3]
+                y1 = yb
             else:
                 inside = [b for b in blocks if b[1] >= y0 - 3 and (y_next is None or b[1] < y_next - 3)]
                 y1 = max(b[3] for b in inside) if inside else y0 + 12

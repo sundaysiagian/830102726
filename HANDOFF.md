@@ -43,7 +43,7 @@ One folder and one 1–12 PDF per equipment. Order follows the NG path first, th
 
 | # | Equipment (site key) | Folder / PDF | Status |
 |---|---|---|---|
-| 1 | Feed gas seawater cooler (`swcooler`, NG part) | `equipment/01-seawater-cooler/` | Done, presented 4 Dec. Assumption table added (page 9, 26 entries). Rework needed (Section 6). |
+| 1 | Feed gas seawater cooler (`swcooler`, NG part) | `equipment/01-seawater-cooler/` | **Reworked 9 Dec (v3)**: Jensen 2003 / Statoil basis matching the precooler inlet, MVs seawater flow + bypass, full-plant outlet price, J vs T_so figure, PID pairing, FOPTD + SIMC vs ZN. PDF + guide rebuilt (10 pages, 31-entry table: 10 Terkonfirmasi / 10 Sebagian / 11 Belum). Code `code/v3*.py`; the v2 files stay for history. |
 | 2+3 | **Precooler NG1A + NG1B, merged** (NG + PR liquid + LR + SR hot, PR evaporating at two pressures) (`pfhe`) | `equipment/02-precooler/` | **Done and corrected 8 Dec — ready to present.** Merged model steps 1-12 computed (`code/precooler.py`, `code/steps4_8.py`, `code/steps9_12.py`, `results/*.json`, figures `precooler_step3_composite.png`, `precooler_step9_contour.png`); NG-only check in `ng-only-check/`. 1-12 PDF written: `precooler-1 to 12.tex/.pdf` (10 pp, Indonesian) — page 1 gives the three merge reasons, both figures embedded, assumption table at the end. Guide copy `precooler-1 to 12 (panduan).pdf`. Assumption table has 25 entries. Guide copy is rebuilt by `code/annotate_precooler.py`. See section 7 for what the 8 Dec correction changed. |
 | 4 | Liquefaction SWHE NG2 (`lchx`) — multistream: NG + LR + SR hot, LR boiling | `equipment/04-liquefaction-swhe/` | **In progress.** Steps 1-3 done (`code/lchx.py`, figure `lchx_step3_composite.png`, `results/lchx_steps1_3.json`), see section 11. Next: steps 4-8. |
 | 5 | Subcooling SWHE NG3 (`schx`) — multistream: NG + SR hot, SR boiling | `equipment/05-subcooling-swhe/` | Not started. **Kept separate from 4** (decided 7 Dec, section 11). |
@@ -106,12 +106,19 @@ Note: for valves, drums and expanders, several steps are trivial (no DOF of thei
 10. Next equipment: the HX, complex, double stage.
 11. Combining two systems needs linearity/decoupling; otherwise build a new cost function.
 
-## 6. Rework list for equipment 1 (not started)
-- [ ] Clarify with Risvan: "can't control seawater temperature" = inlet T_si (true, DV) or outlet T_so (our CV, controllable through ṁ)?
-- [ ] Re-scenario: feed gas flow (or a gas bypass around the cooler) as MV option; seawater (T_si, possibly ṁ) as DV.
-- [ ] Redraw contour: J vs T_so with C1–C4 lines on one plot.
-- [ ] Dynamic model: first-order lag + mass/energy balance; tune PID with SIMC, compare Ziegler–Nichols.
-- [ ] Find a source for the 40 °C gas inlet, or replace it.
+## 6. Rework list for equipment 1 (done 9 Dec, v3)
+- [ ] Clarify with Risvan: "can't control seawater temperature" = inlet T_si (true, DV) or outlet T_so (our CV, controllable through m)? v3 treats T_si as a DV and keeps m as an MV.
+- [x] Re-scenario: MVs seawater flow m and gas bypass fraction beta (GOY's choice, 9 Dec); T_si, T_in, throughput, UA as DVs.
+- [x] Contour over (m, beta) with C1-C4, and J vs T_so with every constraint line (`v3_figs.py`).
+- [x] Dynamic model + SIMC vs Ziegler-Nichols (`v3_dynamics.py`, `equipment/tools/tuning.py`).
+- [ ] Source for the 40 C gas inlet: still none (search prompt 9 Dec asked; both answers NOT FOUND). Tested 35-45 C.
+
+**v3 results** (`results/v3_steps.json`, `v3_dynamics.json`):
+- basis: 627 101 kg/h (10 328 mol/s = 10.33 x J&S), z 1.81/94.62/2.80/0.77 mol%, out 12 C / 62 bar (Jensen 2003 s2.2), seawater 6 C (Table E.5); design Q 12.737 MW, m 370.7 kg/s, UA 947.4 kW/K; closure exact.
+- outlet price from the full plant (`optim/mfc/downstream.py --k 0`, 7-26 C): 109 kW/K at 12 C (75 % basis), nearly linear.
+- optimum m 352.98 kg/s, beta 0, C1 active (T_so 15.000), J 264.547 kW, lambda_C1 3.76 kW/K; 5 starts agree; grid 265.43 kW.
+- 27 cases: bypass closed in 27, C1 active in 15. T_so 14.5 C by m: mean loss 6.3 kW, worst 18.8, no violation with +-0.5 K sensor error. Bypass holding T_mix 12 C at design m (Risvan pt 4): mean 119 kW, infeasible in 12. The bypass is only an override for a gas lower limit, which the 4-component gas never reaches.
+- loop T_so -> m: k -0.0236 K/(kg/s), tau 29.4 s (assumed geometry: U 400, 3/4 in Ti tubes), theta 10 s; SIMC Kc -62.3 (kg/s)/K, tauI 29.4 s, Ms 1.59, GM 3.14 (= Skogestad 2003); ZN Kc -100.5, Ms 2.29, 31 % overshoot.
 
 ## 7. Next: equipment 2 — NG precooler (two stages), state after steps 1-3
 **Design basis: Jensen (2003) NTNU MSc with Statoil** (note: `context/papers/jensen-2003-thesis.md`). Jensen & Skogestad (2006) is kept as the optimisation benchmark (same scripts, basis `js2006`).
