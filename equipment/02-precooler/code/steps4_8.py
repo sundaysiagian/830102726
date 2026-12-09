@@ -23,7 +23,7 @@ import precooler as P
 K = 273.15
 HERE = os.path.dirname(os.path.abspath(__file__))
 T2_REF = -53.0
-K_DOWN = 933e3
+K_DOWN = 933e3 * 0.90 / 0.75   # 933 kW/K at the J&S 90 % efficiency; at Jensen 2003's 75 %: 1120 kW/K
 
 
 def k_down_from_full_model(SB):
@@ -35,7 +35,7 @@ def k_down_from_full_model(SB):
     op = json.load(open(op_file))
     W_down = op['W']['LR'] + op['W']['SR1'] + op['W']['SR2']
     Q_down = op['Q']['LCHX'] + op['Q']['SCHX']
-    cop = Q_down / W_down
+    cop = Q_down / (W_down * P.ETA_JS / P.ETA)      # optim/mfc works at 90 %; the basis is 75 %
     Tin = {'NG': -27 + K, 'PR': -21 + K, 'LR': -21 + K, 'SR': -21 + K}
     carried = ('NG', 'LR', 'SR')                      # PR does not continue past NG1B
     mcp = (SB.H_hot(-52.5 + K, Tin, only=carried) - SB.H_hot(-53.5 + K, Tin, only=carried))

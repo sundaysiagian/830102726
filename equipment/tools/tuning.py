@@ -30,7 +30,7 @@ def ultimate(k, tau, theta):
 
 def zn_pi(k, tau, theta):
     Ku, Pu = ultimate(k, tau, theta)
-    return 0.45 * Ku, Pu / 1.2
+    return 0.45 * Ku * np.sign(k), Pu / 1.2          # controller gain carries the process gain's sign
 
 
 def margins(k, tau, theta, Kc, tauI):

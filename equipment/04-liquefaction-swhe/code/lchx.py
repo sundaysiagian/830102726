@@ -80,7 +80,8 @@ SH_OUT = 10.0                                        # K superheat at the compre
 P_LOW0 = 2.0e5                                       # nominal LR low pressure (J&S active bound)
 V_SUCT = 42.0                                        # m3/s, LIQ compressor inlet volume flow (Bernocchi 2007)
 P_DIS_LR = 20e5 + DP                                 # LR discharge: 20 bar + the SW cooler drop
-ETA = 0.90
+ETA = 0.75                                           # adiabatic, Jensen 2003 p.18 (one data basis with eq. 2)
+ETA_JS = 0.90                                        # J&S 2006 / optim/mfc; costs from that model scale by ETA_JS / ETA
 
 TG = np.arange(180.0, 245.0 + 1e-9, 0.05)            # K, covers hot and cold sides
 
@@ -270,7 +271,7 @@ def operate(S, P_low, UA, T_in=T_IN, scale=1.0, N=200):
     return best
 
 
-# --- liquefaction compressor (isentropic, 90 %, Jensen & Skogestad 2006) ---------------
+# --- liquefaction compressor (adiabatic, 75 %, Jensen 2003) ---------------------------
 
 def s_mol(z, T, P):
     st = pr.state(z, T, P, 'V')

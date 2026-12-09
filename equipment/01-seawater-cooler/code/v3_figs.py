@@ -26,7 +26,7 @@ BOX = dict(boxstyle='round,pad=0.25', fc='w', ec='none', alpha=0.8)
 
 def check(fig, name):
     try:
-        chk = render_check(fig, final_width_in=7.2, min_pt=7)
+        chk = render_check(fig, final_width_in=7.2, min_pt=7, bbox_inches='tight')
         print(name, 'render_check:', {k: v for k, v in chk.items() if v} or 'nothing found')
     except NameError:
         print(name, 'render_check: helpers not loaded')
@@ -47,21 +47,28 @@ def main():
     lv = np.linspace(np.nanmin(J), np.nanpercentile(J, 95), 22)
     cf = ax.contourf(ms, bs, J, levels=lv, cmap='viridis_r', extend='max')
     cs = ax.contour(ms, bs, J, levels=lv[2::4], colors='w', linewidths=0.5, alpha=0.8)
-    ax.clabel(cs, fmt='%.0f', fontsize=7)
+    ax.clabel(cs, levels=cs.levels[:2], fmt='%.0f', fontsize=7)   # upper labels collide with the C2 note
     fig.colorbar(cf, ax=ax, pad=0.015).set_label('J = daya pompa + biaya suhu gas (kW)')
     c1 = ax.contour(ms, bs, Tso - 15.0, levels=[0], colors='#c0392b', linewidths=1.6)
     ax.contourf(ms, bs, Tso - 15.0, levels=[0, 1e9], colors='none', hatches=['//'])
     if np.nanmin(C2) < 0 < np.nanmax(C2):
         ax.contour(ms, bs, C2, levels=[0], colors='#8e44ad', linewidths=1.4)
-    for mv, lab in ((M.M_MIN, 'C3 min'), (M.M_MAX, 'C3 maks')):
+        ax.contourf(ms, bs, C2, levels=[-1e9, 0], colors='none', hatches=['\\\\'])
+        j = int(np.argmin(abs(ms - 0.62 * ms[-1])))
+        b2 = np.interp(0.0, C2[:, j][::-1], bs[::-1])
+        ax.text(ms[j], b2 + 0.035, 'C2 dilanggar (di atas garis):\npendekatan ujung dingin < 3 K', color='#8e44ad',
+                fontsize=8, bbox=BOX, zorder=6, va='bottom')
+    for mv, lab, ha, dx in ((M.M_MIN, 'C3 min', 'left', 8), (M.M_MAX, 'C3 maks', 'right', -8)):
         ax.axvline(mv, color='#1f4ea1', lw=1.2, ls='--')
-        ax.text(mv + 8, 0.56, lab, color='#1f4ea1', fontsize=8, bbox=BOX, zorder=6)
+        ax.text(mv + dx, 0.56, lab, color='#1f4ea1', fontsize=8, bbox=BOX, zorder=6, ha=ha)
     ax.text(0.47 * M.M_D, 0.03, 'C1 dilanggar:\n$T_{so} > 15$ °C', color='#c0392b', fontsize=8, bbox=BOX, zorder=6, va='bottom')
     ax.plot(opt['m'], opt['beta'], '*', mfc='w', mec='k', ms=15, mew=1.1, zorder=7, clip_on=False)
-    ax.annotate(f"optimum: $\\dot m$ {opt['m']:.0f} kg/s, bypass {opt['beta']:.2f}", xy=(opt['m'], opt['beta']),
-                xytext=(opt['m'] + 0.25 * M.M_D, 0.25), fontsize=8, bbox=BOX, zorder=7,
+    ax.annotate(f"optimum: $\\dot m$ {opt['m']:.0f} kg/s, bypass tertutup", xy=(opt['m'], max(opt['beta'], 0.0)),
+                xytext=(opt['m'] + 0.12 * M.M_D, 0.075), fontsize=8, bbox=BOX, zorder=7,
                 arrowprops=dict(arrowstyle='-', lw=0.7, color='k'))
     ax.plot(M.M_D, 0.0, 'o', mfc='w', mec='k', ms=6, zorder=6, clip_on=False)
+    ax.annotate('desain', xy=(M.M_D, 0.0), xytext=(M.M_D + 0.12 * M.M_D, 0.025), fontsize=8, bbox=BOX, zorder=7,
+                arrowprops=dict(arrowstyle='-', lw=0.6, color='k'))
     ax.set_xlabel('Laju air laut, $\\dot m$ (kg/s)')
     ax.set_ylabel('Fraksi gas yang di-bypass, $\\beta$')
     ax.set_title('Biaya J atas dua MV: optimum di bypass tertutup dan batas C1')
@@ -69,35 +76,46 @@ def main():
     fig.tight_layout(); fig.savefig(os.path.join(HERE, '..', 'v3_step9_contour.png'), dpi=300); check(fig, 'contour')
     plt.close(fig)
 
-    # ---- figure 2: J against the CV T_so, every constraint line on one graph
-    fig, ax = plt.subplots(figsize=(7.2, 4.0))
+    # ---- figure 2: J against the CV T_so, every constraint on one graph
+    def runs(mask):
+        """Index ranges of consecutive True values, so separate pieces are not joined by a line."""
+        out, start = [], None
+        for k_, v in enumerate(mask):
+            if v and start is None: start = k_
+            if not v and start is not None: out.append((start, k_)); start = None
+        if start is not None: out.append((start, len(mask)))
+        return out
+
+    fig, ax = plt.subplots(figsize=(7.2, 4.3))
     cols = {0.0: '#1a1a1a', 0.1: '#1f4ea1', 0.2: '#2e86c1', 0.3: '#85c1e9'}
     for bb, col in cols.items():
         j = int(np.argmin(abs(bs - bb)))
-        x, y, m_ = Tso[j], J[j], ms
-        inside = (m_ >= M.M_MIN) & (m_ <= M.M_MAX)
-        ax.plot(x[inside], y[inside], color=col, lw=1.8 if bb == 0 else 1.1, label=f'bypass $\\beta$ = {bb:.1f}')
-        ax.plot(x[~inside], y[~inside], color=col, lw=0.8, ls=':')
-    j0 = 0
-    ys = ax.get_ylim()
+        x, y = Tso[j], J[j]
+        ok = (ms >= M.M_MIN) & (ms <= M.M_MAX) & (C2[j] >= 0)
+        for a, b in runs(ok):
+            ax.plot(x[a:b], y[a:b], color=col, lw=1.8 if bb == 0 else 1.1,
+                    label=f'bypass $\\beta$ = {bb:.1f}' if a == runs(ok)[0][0] else None)
+        for a, b in runs(~ok):
+            a0, b0 = max(a - 1, 0), min(b + 1, len(x))          # touch the solid piece
+            ax.plot(x[a0:b0], y[a0:b0], color=col, lw=0.8, ls=':')
+        if not ok.any():
+            ax.plot([], [], color=col, lw=1.1, label=f'bypass $\\beta$ = {bb:.1f}')
+    ax.plot([], [], color='0.4', lw=0.8, ls=':', label='titik-titik: melanggar C2 atau C3')
+    ys = ax.get_ylim(); yr = ys[1] - ys[0]
     ax.axvline(15.0, color='#c0392b', lw=1.6)
-    ax.text(15.1, ys[1] - 0.06 * (ys[1] - ys[0]), 'C1: $T_{so}$ ≤ 15 °C', color='#c0392b', fontsize=8, va='top', bbox=BOX)
-    for mv, lab, dx in ((M.M_MIN, 'C3: $\\dot m$ min', 0.1), (M.M_MAX, 'C3: $\\dot m$ maks', 0.1)):
-        tso = np.interp(mv, ms, Tso[j0])
+    ax.text(15.1, ys[0] + 0.33 * yr, 'C1: $T_{so}$ ≤ 15 °C', color='#c0392b', fontsize=8, bbox=BOX, zorder=6)
+    for mv, lab, yf, dx, ha in ((M.M_MIN, 'C3: $\\dot m$ min', 0.56, 0.12, 'left'),
+                                (M.M_MAX, 'C3: $\\dot m$ maks', 0.08, -0.12, 'right')):
+        tso = np.interp(mv, ms, Tso[0])
         ax.axvline(tso, color='#1f4ea1', lw=1.1, ls='--')
-        ax.text(tso + dx, ys[0] + 0.55 * (ys[1] - ys[0]), lab, color='#1f4ea1', fontsize=8, rotation=90, va='center', bbox=BOX)
-    if np.nanmin(C2[j0]) < 0:
-        tso2 = np.interp(0.0, C2[j0][::-1], Tso[j0][::-1])
-        ax.axvline(tso2, color='#8e44ad', lw=1.1, ls='-.')
-        ax.text(tso2 + 0.1, ys[0] + 0.25 * (ys[1] - ys[0]), 'C2: approach 3 K', color='#8e44ad', fontsize=8, rotation=90, va='center', bbox=BOX)
+        ax.text(tso + dx, ys[0] + yf * yr, lab, color='#1f4ea1', fontsize=8, bbox=BOX, zorder=6, ha=ha)
     ax.plot(opt['Tso'] - K, opt['J'], '*', mfc='w', mec='k', ms=14, mew=1.1, zorder=7)
-    ax.text(0.99, 0.02, 'C4 ($T_{mix}$ ≥ $-6$ °C) tidak pernah mengikat di rentang ini', transform=ax.transAxes,
-            ha='right', va='bottom', fontsize=8, color='0.35')
+    ax.plot([], [], ' ', label='C4 ($T_{mix}$ ≥ $-6$ °C): tidak mengikat')
     ax.set_xlabel('Suhu air laut keluar, $T_{so}$ (°C)')
     ax.set_ylabel('J (kW)')
     ax.set_title('Biaya terhadap CV $T_{so}$: minimum di garis C1, bypass hanya menambah biaya')
-    ax.legend(frameon=False, loc='upper center', ncol=4, fontsize=8)
-    fig.tight_layout(); fig.savefig(os.path.join(HERE, '..', 'v3_cost_vs_Tso.png'), dpi=300); check(fig, 'cost vs Tso')
+    ax.legend(frameon=False, loc='upper center', bbox_to_anchor=(0.5, -0.17), ncol=3, fontsize=8)
+    fig.tight_layout(); fig.savefig(os.path.join(HERE, '..', 'v3_cost_vs_Tso.png'), dpi=300, bbox_inches='tight'); check(fig, 'cost vs Tso')
     plt.close(fig)
 
 

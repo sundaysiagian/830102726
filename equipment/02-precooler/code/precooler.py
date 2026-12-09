@@ -241,9 +241,10 @@ def operate(SA, SB, P_MP, P_LP, UA_A, UA_B, scale=1.0, T_in=12.0, T_in_pr=None):
     return dA, dB
 
 
-# --- precooling compressor (isentropic, 90 %, Jensen & Skogestad 2006) -----------------
+# --- precooling compressor (adiabatic, 75 %, Jensen 2003 sec. 4.1-4.2) ----------------
 P_DIS = 25e5                                       # discharge: 24 bar after the condenser + 2 x 0.5 bar SW coolers [assumption]
-ETA = 0.90
+ETA = 0.75                                         # Jensen 2003, p.18: "Det brukes en virkningsgrad paa 75 %" (adiabatic)
+ETA_JS = 0.90                                      # J&S 2006 and optim/mfc: costs taken from that model scale by ETA_JS / ETA
 
 
 def s_mol(z, T, P):

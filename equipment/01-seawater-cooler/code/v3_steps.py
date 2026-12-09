@@ -192,11 +192,15 @@ def main():
             bad = any(v < -1e-4 for v in c.values())
             bad_err = c['C1'] < SENSOR - 1e-4 if 'Tso 15' in name else bad
             viol += bad; viol_err += bad_err
-            L.append(M.J(r) - o['J'])
+            # a policy that breaks a constraint has no loss to report: it is infeasible in that case,
+            # and its lower J would show up as a negative loss
+            L.append(np.nan if bad else M.J(r) - o['J'])
         L = np.array(L)
+        if np.nanmin(L) < -0.5:
+            print(f'  WARNING {name}: feasible case beats the optimum by {-np.nanmin(L):.2f} kW - the optimiser is wrong there')
         soc[name] = dict(mean=float(np.nanmean(L)), worst=float(np.nanmax(L)), violations=int(viol),
                          violations_with_sensor_error=int(viol_err), loss=L.tolist())
-        print(f'  {name:32s}: loss mean {np.nanmean(L):7.2f}  worst {np.nanmax(L):7.2f} kW, violations {viol}, '
+        print(f'  {name:32s}: loss over feasible cases mean {np.nanmean(L):7.2f}  worst {np.nanmax(L):7.2f} kW, infeasible {viol} of 27, '
               f'with +-{SENSOR} K sensor error {viol_err}')
     out.update(D=D, opt=opt, active_sets=nact, soc=soc)
     json.dump(out, open(os.path.join(RES, 'v3_steps.json'), 'w'), indent=1, default=float)
