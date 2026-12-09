@@ -228,6 +228,21 @@ Aktif: \textbf{C1} dan \textbf{bypass tertutup}. Pengali Lagrange C1 3,76 kW/K: 
 \item \textbf{Multistart.} Lima titik awal yang tersebar di seluruh peta berakhir di titik yang sama.
 \end{enumerate}
 
+\textbf{Kepekaan terhadap dua angka yang belum terkonfirmasi} (kasus nominal, IPOPT diulang):\\[2pt]
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Harga suhu gas ke NG1A (kW/K) & 27 & 55 & \textbf{109} & 164 & 218 & 327\\
+\midrule
+$\dot m^*$ (kg/s) & 353,0 & 353,0 & \textbf{353,0} & 400,6 & 457,9 & 553,5\\
+$T_{so}$ (°C) & 15,00 & 15,00 & \textbf{15,00} & 14,00 & 13,06 & 11,89\\
+Constraint aktif & C1 & C1 & \textbf{C1} & -- & -- & --\\
+\bottomrule
+\end{tabular}
+
+C1 lepas dari active set di atas \textbf{125 kW/K}, hanya 14\,\% di atas harga yang dipakai. Harga itu sebanding dengan $1/\eta$ kompresor kilang: pada 90\,\% (Jensen \& Skogestad 2006) harganya 91 kW/K dan C1 aktif; pada 60\,\% harganya 136 kW/K dan C1 tidak aktif. Jadi efisiensi kompresor ikut menentukan apakah batas izin mengikat. CV-nya tetap $T_{so}$; yang bergeser hanya setpoint optimalnya (15 $\to$ 14\,°C pada 164 kW/K).
+
+Kenaikan suhu air laut desain menentukan UA dan batas C3: pada 5 K, UA 872,5 kW/K dan optimum pindah ke C3 minimum (382,6 kg/s); pada 12 K, UA 1034,3 kW/K dan C1 tetap aktif (364,0 kg/s).
+
 \textbf{Batas.} Cek ini membuktikan solver menyelesaikan masalah kami dengan benar, bukan bahwa asumsinya benar. Suhu gas masuk 40\,°C dan geometri cooler belum bersumber.
 
 %======================================================================
@@ -370,6 +385,6 @@ No & Besaran & Nilai & Status & Sumber atau dasar\\
 \bottomrule
 \end{tabularx}}
 
-\textbf{Paling perlu dicek:} no.\ 5 (suhu gas masuk) menentukan apakah C1 aktif di sebagian besar kasus; no.\ 19 (biaya suhu gas) menentukan seberapa jauh $\dot m$ optimal dari batas C1; no.\ 14 dan 24 menentukan UA dan batas laju air laut; no.\ 28--30 menentukan setelan PI.
+\textbf{Paling perlu dicek:} no.\ 19 dan 20 (biaya suhu gas dan efisiensi kompresor): C1 lepas dari active set bila harga naik 14\,\%, jadi keduanya menentukan setpoint $T_{so}$; no.\ 5 (suhu gas masuk) menentukan apakah C1 aktif di sebagian besar kasus; no.\ 14 dan 24 menentukan UA dan batas laju air laut; no.\ 28--30 menentukan setelan PI.
 
 \end{document}

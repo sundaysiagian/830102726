@@ -118,6 +118,7 @@ Note: for valves, drums and expanders, several steps are trivial (no DOF of thei
 - outlet price from the full plant (`optim/mfc/downstream.py --k 0`, 7-26 C): 109 kW/K at 12 C (75 % basis), nearly linear.
 - optimum m 352.98 kg/s, beta 0, C1 active (T_so 15.000), J 264.547 kW, lambda_C1 3.76 kW/K; 5 starts agree; grid 265.43 kW.
 - 27 cases: bypass closed in 27, C1 active in 15. T_so 14.5 C by m: mean loss 6.3 kW, worst 18.8, no violation with +-0.5 K sensor error. Bypass holding T_mix 12 C at design m (Risvan pt 4): mean 119 kW, infeasible in 12. The bypass is only an override for a gas lower limit, which the 4-component gas never reaches.
+- **sensitivity (decisive):** C1 leaves the active set above an outlet price of 125 kW/K, only 14 % above 109. The price scales with 1/eta: 90 % -> 91 kW/K (C1 active), 60 % -> 136 kW/K (C1 inactive; optimum T_so 14 C at 164 kW/K). The CV stays T_so; its optimal setpoint moves. Design seawater rise 5 K -> C3 min active instead (`results/v3_sensitivity.json`).
 - loop T_so -> m: k -0.0236 K/(kg/s), tau 29.4 s (assumed geometry: U 400, 3/4 in Ti tubes), theta 10 s; SIMC Kc -62.3 (kg/s)/K, tauI 29.4 s, Ms 1.59, GM 3.14 (= Skogestad 2003); ZN Kc -100.5, Ms 2.29, 31 % overshoot.
 
 ## 7. Next: equipment 2 — NG precooler (two stages), state after steps 1-3

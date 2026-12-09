@@ -23,7 +23,7 @@ ANCHORS = {
     4: ['Langkah 8. Constraint'],
     5: ['Cara. Dua MV', 'FIG', 'Biaya terhadap CV', 'FIG', 'Temuan.'],
     6: ['In most cases', 'Formulasi.', 'Hasil. Lima titik', 'Aktif: C1'],
-    7: ['Kenapa. IPOPT', 'Tiga cek.', 'Batas. Cek ini'],
+    7: ['Kenapa. IPOPT', 'Tiga cek.', 'Kepekaan terhadap', 'Kenaikan suhu air laut desain', 'Batas. Cek ini'],
     8: ['Self-optimizing control is when', 'Constraint aktif di 27', 'Pairing.', 'Uji. Setiap kebijakan', 'Kesimpulan.'],
     9: ['Loop.', 'Model orde satu', 'Ziegler', 'FIG', 'Temuan. SIMC'],
     10: ['Semua angka yang dimasukkan', 'Paling perlu dicek'],

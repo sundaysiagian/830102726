@@ -116,11 +116,16 @@ def load_v0():
 V0C = None
 
 
-def V0(Tmix):
+def v0_coef():
+    """Price polynomial in use (set V0C to override it, e.g. for a sensitivity run)."""
     global V0C
     if V0C is None:
         V0C = load_v0()
-    return float(np.polyval(V0C, Tmix - K - 12.0))
+    return V0C
+
+
+def V0(Tmix):
+    return float(np.polyval(v0_coef(), Tmix - K - 12.0))
 
 
 def J(r):

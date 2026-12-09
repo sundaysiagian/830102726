@@ -56,11 +56,9 @@ def ipopt(d=M.NOM, starts=((1.0, 0.0), (0.7, 0.3), (1.6, 0.1), (0.62, 0.0), (1.9
     F = M.F0 * d['scale']; UA = M.UA_D * d['ua']
     Q = Qm * 1e6
     d1, d2 = d['Tin'] - Tso, Tcx - d['Tsi']
-    v0 = ca.polyval(ca.DM(M.load_v0()), Tmix - K - 12.0) if hasattr(ca, 'polyval') else None
-    if v0 is None:
-        c = M.load_v0(); v0 = 0
-        for ci in c:
-            v0 = v0 * (Tmix - K - 12.0) + float(ci)
+    v0 = 0
+    for ci in M.v0_coef():                                      # Horner, same polynomial as M.V0
+        v0 = v0 * (Tmix - K - 12.0) + float(ci)
     g = ca.vertcat(cub_c, cub_m,
                    (Q - (1 - beta) * F * (hin - hc)) / 1e6,             # gas balance, cooled stream
                    (Q - m * M.CP_W * (Tso - d['Tsi'])) / 1e6,          # seawater balance
