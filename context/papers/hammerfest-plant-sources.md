@@ -67,3 +67,23 @@ Already used in the precooler document for the plate-fin quote. Further cold-end
 Heat-transfer area or UA; minimum temperature approach; shell/core count; measured NG2
 pressure drop or outlet pressure; plant LR mass or molar circulation flow; actual LIQ
 compressor shaft power at design load. Both research answers agree on these gaps.
+
+## Verified 9 Dec 2026 (precooler decisive limits; answers in research/02-ng-precooler/*-2026-12-09*.tex)
+
+**Jensen (2003), NTNU thesis** — https://skoge.folk.ntnu.no/diplom/diplom03/jensen/1_Rapporten/Rapporten.pdf (opened)
+- §2.2, p.7: "føres gassen gjennom NG1A og inn på en kolonne hvor tyngre hydrokarboner tas ut i væskefasen"; NG enters "med trykk og temperatur på omlag 62 bar og 12 °C". -> equipment 1 outlet / precooler inlet 62 bar, 12 C: **Terkonfirmasi**.
+- §3.2, pp.11-12: "Separasjonskolonnen mellom NG1A og NG1B er fjernet." (in his simplified model; confirms the column sits between NG1A and NG1B).
+- §3.3.4, p.15 (constraint list): "Temperatur på naturgass etter NG1A og NG1B." / "Må få lav nok temperatur slik at tyngre komponenter kondenserer." No number. -> C1 direction (upper bound on T1) **sourced**; the value is not.
+- §4.6.1, p.23: "fra temperaturen etter varmeveksling med sjøvann (omlag 12 °C) til omtrent -21 °C"; §4.6.2, p.24: "...ned i temperatur til omlag -53 °C". -> -21 C is the NG1A outlet target (same as Table E.5), not a stated limit: C1 value **Sebagian**.
+- §4.1-4.2, pp.17-18: "Kompressorene ble beregnet som adiabatiske med en konstant adiabatisk virkningsgrad." / "Det brukes en virkningsgrad på 75 %." (MATLAB model, `d.eff = [0.75, 0.75]`). Jensen's modelling value, not Statoil data; J&S 2006 use 90 % isentropic.
+- No minimum delta-T / pinch value in the text (App. I only discusses the cost trade-off).
+- Figure 2.5 exchanger labels ("Plate-finne v.v.", "Spiral v.v.") are in the image, not in the extracted text: not confirmed by this fetch. Plate-fin precooling is confirmed by Mosbergvik (2007, OGJ) above.
+
+**Brighenti, Bernocchi, Martini, Duffy, Eierle, Stockmann, Samnøy, Skofteland (2007)**, "Simulating Snøhvit Compressors: Part One", LNG Industry, Autumn 2007 (opened, Table 1, columns Precooling | Liquefaction | Subcooling):
+"Inlet volume flow (m3/s) 36 42 42"; "Number of casings 1 1 2"; "Total number of impellers 4 6 13"; "Total polytropic head (kJ/kg) 135 170 320"; "Driver rating (MWe) 65 32 65"; "Normal operating speed 3300 - 3800 rpm"; text: "Precooling cycle, a 65 MW side stream compressor train". No pressures, efficiency or discharge temperature. -> PR train checks: **Terkonfirmasi**.
+
+**Linde Engineering (2019)**, "Aluminium plate-fin heat exchangers", brochure 41283_LCS_0819 (opened): "...temperature differences of less than 1 K" (p.3); "...enabling low-temperature differences down to 1 K" (p.4); block-in-shell "Reduced temperature approach (less than 1 K)" (p.9); design pressure up to approx. 130 bar (p.10). Vendor capability, not a Hammerfest design value: supports that a 1 K approach is physically possible.
+
+**ALPEMA Standard, 2024 addendum** — "A good guideline is 1 to 3 K depending upon the application. Minimum temperature approaches even lower than 1 K are possible..." **Snippet only** (Gemini 9 Dec); https://www.alpema.org/addendum.html returned no text. Not verified.
+
+**IEAGHG / Costain (2019)**, Report 2019-07 (papers/ieaghg-2019-07-co2-capture-lng.pdf, per Gemini 9 Dec; not yet re-checked here): scrub column removes "heavy components such as benzene and aromatics that may freeze up in the downstream cryogenic exchangers" (LNG general, §5.1.4); MFC uses PFHE + CWHE; motor ratings "Three 65 MW" conflicts with Bernocchi (65/32/65 MWe).

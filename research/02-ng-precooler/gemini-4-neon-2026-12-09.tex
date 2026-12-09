@@ -1,0 +1,458 @@
+\documentclass[10pt,a4paper,landscape]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xurl}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+
+\section{Header}
+
+\begin{itemize}
+  \item \textbf{Model name and version:} Gemini (exact version identifier unavailable).
+  \item \textbf{Date:} 2026-12-09.
+  \item \textbf{Web browsing status:} Direct web browsing (opening external URLs/PDFs) OFF; web search (returning search snippets only) ON. All context files required in STEP 0 (\texttt{HANDOFF.md}, \texttt{context/papers/README.md}, \texttt{context/papers/hammerfest-plant-sources.md}, \texttt{equipment/01-seawater-cooler/README.md}) and six repository primary-source documents were uploaded by the user and read in full.
+  \item \textbf{Task:} Independently search and verify primary-source values for the Hammerfest LNG (Sn\o{}hvit, System 25, Statoil--Linde MFC) precooling section (NG1A/NG1B), covering the scrub column interface (C1), precooling exchanger type and minimum/warm-end temperature approach (C7), precooling (PR) compressor and refrigerant data, and feed-gas seawater cooler boundary temperatures.
+  \item \textbf{Verification boundary (STEP 3 \& STEP 4 compliance):} Only numbers directly read in the opened primary-source files (listed in Section~6) are reported as verified results in Section~2. External documents located via web search could not be opened in full; their verbatim snippet leads are strictly excluded from Section~2, logged in Section~5, flagged in Section~4, and summarized separately in Section~7 for local download and verification.
+\end{itemize}
+
+\section{Results}
+
+{\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{L{2.2cm} L{2.0cm} L{4.6cm} L{2.1cm} L{3.4cm} L{3.0cm} L{1.7cm} L{1.5cm} L{3.1cm}}
+\caption{Verified values and qualitative constraints extracted from opened primary-source documents only. External web-search hits whose full text could not be opened are excluded here (see Sections~4, 5, and 7).}\\
+\toprule
+\textbf{Quantity} & \textbf{Value found} & \textbf{Exact quote (original language)} & \textbf{English translation} & \textbf{Full citation (page, table, section)} & \textbf{URL or DOI} & \textbf{Scope} & \textbf{Type} & \textbf{Confidence and why} \\
+\midrule
+\endfirsthead
+
+\multicolumn{9}{c}{\tablename\ \thetable\ -- \textit{Continued from previous page}} \\
+\toprule
+\textbf{Quantity} & \textbf{Value found} & \textbf{Exact quote (original language)} & \textbf{English translation} & \textbf{Full citation (page, table, section)} & \textbf{URL or DOI} & \textbf{Scope} & \textbf{Type} & \textbf{Confidence and why} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{9}{r}{\textit{Continued on next page}} \\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+% --- A1 / A2: Scrub column ---
+A1: Scrub column purpose (benzene / heavy HC freeze-out \& NGL/LPG) &
+Remove benzene, aromatics, and NGL before cryogenic exchangers &
+``The cooled feed gas is passed to a refluxed scrub column to separate valuable natural gas liquids (NGL) and to remove heavy components such as benzene and aromatics that may freeze up in the downstream cryogenic exchangers. The liquid stream from the scrub column bottoms is passed to the fractionation unit to provide liquefied petroleum gas (LPG), NGL, refrigerant make-up and fuel.'' &
+Original in English &
+IEAGHG / Costain (2019), \textit{Techno-Economic Evaluation of CO$_2$ Capture in LNG Plants}, IEAGHG Technical Report 2019-07, Part 1, Section~5.1.4 ``Heavy Hydrocarbons Removal'', p.~9 (PDF p.~30). &
+Local file: \texttt{ieaghg-2019-07-co2-capture-lng.pdf}; \url{https://www.ieaghg.org} &
+LNG general &
+Design &
+High: opened full technical report prepared by Costain and peer-reviewed by industry experts (Wood, Shell, JGC). \\
+\midrule
+
+A1: Scrub column / NGL column pressure limit &
+Limited by critical pressure of hydrocarbon streams &
+``It is noted that the operating pressure of the NGL recovery column is dictated (limited) by the critical pressure of the hydrocarbon streams in the column on the basis that relative volatility decreases significantly as the column pressure approaches the critical pressure leading to reduced separation capacity.'' &
+Original in English &
+IEAGHG / Costain (2019), \textit{Techno-Economic Evaluation of CO$_2$ Capture in LNG Plants}, Report 2019-07, Part 1, Appendix~3, Section~A3.4, p.~Appendix~3 (PDF p.~84). &
+Local file: \texttt{ieaghg-2019-07-co2-capture-lng.pdf}; \url{https://www.ieaghg.org} &
+LNG general &
+Design &
+High: opened full report; explains physical upper bound on scrub/NGL column pressure (no Hammerfest numerical bar value given). \\
+\midrule
+
+A1: NG temperature out of NG1A and NG1B (model optimum, no scrub column) &
+NG1A out: 255.9 K ($-17.25\,^\circ$C); NG1B out: 221.7 K ($-51.45\,^\circ$C); constraint not modelled &
+``NG temperature after NG1A and NG1B (not considered in this paper)'' and ``The optimal NG temperature out of NG1A, NG1B and NG2 is 255.9 K, 221.7 K and 196.1 K, respectively'' &
+Original in English &
+Jensen, J.~B. \& Skogestad, S. (2006), ``Optimal operation of a mixed fluid cascade LNG plant'', \textit{Computer Aided Chemical Engineering} (ESCAPE-16), Vol.~21, Section~3.2 \& Section~4, p.~1571. &
+\url{https://doi.org/10.1016/S1570-7946(06)80271-3} (opened local OCR copy) &
+MFC general &
+Model &
+High: opened full paper OCR; confirms NG1A/NG1B temperatures were unconstrained in J\&S (2006) and their optimum is warmer than $-21\,^\circ$C. \\
+\midrule
+
+A2: Scrub column name and position in MFC &
+``scrub column'' after precooling (via expander) and before recompression + 2 CWHEs &
+``Dry feed gas from the pre-treatment section is cooled against the pre-cooling mixed refrigerant. The vapour is routed via an expander to a scrub column separating a major part of the heavier hydrocarbons from the gas using predominantly the de-ethaniser overhead stream from the Fractionation unit. Scrubber bottoms are fed to the Fractionation unit. The gas stream is then recompressed, liquefied and sub-cooled in two separate CWHEs.'' &
+Original in English &
+IEAGHG / Costain (2019), \textit{Techno-Economic Evaluation of CO$_2$ Capture in LNG Plants}, Report 2019-07, Part 1, Appendix~1, Section~A1.4 ``Mixed Fluid Cascade (MFC\textregistered{})'', p.~Appendix~1 (PDF p.~74). &
+Local file: \texttt{ieaghg-2019-07-co2-capture-lng.pdf}; \url{https://www.ieaghg.org} &
+MFC general &
+Design &
+Medium: opened full report, but this generic MFC description conflicts with Jensen (2003) Table E.5 (cited in HANDOFF.md) placing the column between NG1A and NG1B without expander/recompressor. \\
+\midrule
+
+A2: HHC/NGL extraction placement in next-gen Linde MFC &
+Separate HHC/NGL extraction + lean feed gas compression (MFC1--MFC4) &
+``The patented MFC3 process is a warm-climate adaptation of the MFC process already proven in the Hammerfest LNG plant... The preferred process setup is based on separate HHC/NGL extraction with subsequent lean feed gas compression.'' &
+Original in English &
+Linde GmbH / Linde Engineering (2018--2021), \textit{LNG Technology: Optimised solutions for small- to world-scale plants}, Brochure 49580\_LCS\_0121, p.~16 (see also pp.~14, 15, 17). &
+Local file: \texttt{linde-lng-technology-brochure.pdf}; \url{https://www.linde-engineering.com} &
+MFC general &
+Design &
+High for MFC1--MFC4; not Hammerfest-specific (explicitly describes post-Hammerfest MFC family). \\
+\midrule
+
+% --- B3 / B4 / B5: Exchanger type and approach temperature ---
+B4: Precooling vs liquefaction/subcooling exchanger types in MFC &
+Combination of PFHEs and CWHEs (PFHE for precooling) &
+``The MFC\textregistered{} process (licensed by Linde) is essentially a three-cycle mixed refrigerant cascade process using a combination of PFHEs and CWHEs.'' &
+Original in English &
+IEAGHG / Costain (2019), \textit{Techno-Economic Evaluation of CO$_2$ Capture in LNG Plants}, Report 2019-07, Part 1, Section~5.2 (p.~11, PDF p.~32) and Appendix~1, Section~A1.4 (PDF p.~74). &
+Local file: \texttt{ieaghg-2019-07-co2-capture-lng.pdf}; \url{https://www.ieaghg.org} &
+MFC general (Sn\o{}hvit is only operating MFC plant in A2.1) &
+Design &
+High: opened full report; confirms hybrid PFHE + CWHE architecture (does not give core/shell count). \\
+\midrule
+
+B4: MFC precooler exchanger type &
+PFHE (precooling); SWHE (liquefaction \& subcooling) &
+Table~13 row ``MFC'': Precooling R = ``MR'', H = ``PFHE''; Liquefaction R = ``MR'', H = ``SWHE''; Subcooling R = ``MR'', H = ``SWHE'' (where ``R = refrigerant, H = heat exchanger''). &
+Original in English &
+Zhang, J., Meerman, H., Benders, R. \& Faaij, A. (2020), ``Comprehensive review of current natural gas liquefaction processes on technical and economic performance'', \textit{Applied Thermal Engineering}, Vol.~166, 114736, Table~13, p.~10. &
+\url{https://doi.org/10.1016/j.applthermaleng.2019.114736} &
+MFC general &
+Design &
+Medium: opened full peer-reviewed review paper, but Table~13 is a secondary compilation (and contains an error in the driver/compressor column for MFC; see Section~3). \\
+\midrule
+
+B4: Capacity limit per single PFHE vs SWHE &
+Single PFHE $\le 1.5$ MTPA; single SWHE $\le 4$ MTPA &
+``The upper limit capacity for a single PFHE is 1.5 MTPA, and for a single SWHE it is 4 MTPA.'' &
+Original in English &
+Zhang, J. et al. (2020), \textit{Applied Thermal Engineering}, Vol.~166, 114736, Section~3.4, p.~5 (citing Lim et al., 2013; Finn et al., 1999). &
+\url{https://doi.org/10.1016/j.applthermaleng.2019.114736} &
+LNG general &
+Design &
+Medium: opened full review paper; implies a 4.3 MTPA plant using PFHE precoolers requires multiple parallel PFHE cores, though exact Hammerfest core count is not stated. \\
+\midrule
+
+B4: Linde in-house fabrication of PFHE and CWHE &
+Linde Engineering (Schalchen, Germany) manufactures both CWHE and PFHE &
+``Linde Engineering is the only manufacturer to specialise in both types of cryogenic heat exchanger typically deployed in industrial-scale LNG plants - coil-wound and plate-fin models - both produced at our Schalchen (Germany) plant'' &
+Original in English &
+Linde GmbH / Linde Engineering (2018--2021), \textit{LNG Technology}, Brochure 49580\_LCS\_0121, p.~23 (see also p.~2). &
+Local file: \texttt{linde-lng-technology-brochure.pdf}; \url{https://www.linde-engineering.com} &
+MFC general / LNG general &
+Design &
+High for vendor capability; does not explicitly name the vendor/core count of Hammerfest NG1A/NG1B. \\
+\midrule
+
+B5: Minimum temperature approach (MITA) in LNG heat exchangers &
+$>0$ to $5.36\,^\circ$C (academic modelling range) &
+``Minimum temperature approach (MITA) in heat exchanger ($>0$--$5.36\,^\circ$C)'' &
+Original in English &
+Zhang, J. et al. (2020), \textit{Applied Thermal Engineering}, Vol.~166, 114736, Section~5, p.~9 (citing Qyyum et al., 2018; Jackson et al., 2017). &
+\url{https://doi.org/10.1016/j.applthermaleng.2019.114736} &
+LNG general &
+Model &
+High as a review of published simulation bounds; does not separate PFHE vs CWHE or warm-end vs internal pinch. \\
+\midrule
+
+% --- C6 / C7: Precooling compressor & refrigerant ---
+C6: Precooling cycle evaporation pressure levels (MFC) &
+Two pressure levels (relieves LP suction of compressor C1) &
+``The pre-cooling cycle is designed as a mixed refrigerant loop with vaporisation of the fluid at two different pressure levels in E1 and E2. This design relieves the LP suction side of compressor C1 and helps to achieve large LNG capacities without parallel rotating equipment.'' &
+Original in English &
+Linde GmbH / Linde Engineering (2018--2021), \textit{LNG Technology}, Brochure 49580\_LCS\_0121, Section ``MFC\textregistered{}2 process'', p.~15. &
+Local file: \texttt{linde-lng-technology-brochure.pdf}; \url{https://www.linde-engineering.com} &
+MFC general (MFC2) &
+Design &
+High: opened full Linde brochure; confirms two-pressure evaporation into a single side-stream compressor C1. \\
+\midrule
+
+C6: Sn\o{}hvit refrigerant compressor count and driver type &
+Five compressors (2 precooling, 1 liquefaction, 2 subcooling); electric motors &
+``The refrigeration system design utilises five compressors, two on the pre-cooling circuit, one on the liquefaction circuit and two on the sub-cooling circuit. The Sn\o{}hvit plant uses electric motors as compressor drivers.'' &
+Original in English &
+IEAGHG / Costain (2019), \textit{Techno-Economic Evaluation of CO$_2$ Capture in LNG Plants}, Report 2019-07, Part 1, Appendix~1, Section~A1.4, p.~Appendix~1 (PDF p.~74). &
+Local file: \texttt{ieaghg-2019-07-co2-capture-lng.pdf}; \url{https://www.ieaghg.org} &
+Hammerfest / MFC general &
+Design &
+Low--Medium: opened full report, but conflicts with Bernocchi et al. (2007) (checked in HANDOFF/hammerfest-plant-sources.md and snippet leads), which describes 1 casing with 2 stages (side stream) for precooling. \\
+\midrule
+
+C6: Sn\o{}hvit refrigerant compressor electric motor drivers and power island &
+5$\times$ LM6000 GTs (230 MW) + 50 MW grid backup; ``Three 65 MW electrical motors with VSD'' &
+``The Sn\o{}hvit LNG plant uses the Linde MFC\textregistered{} and provides a capacity of 4.2 mtpa was the first major LNG liquefaction plant to choose electric motor drives (Ref 9). The development incorporates central power generation using five LM6000 aeroderivative gas turbines providing 230 MW of power to an internal grid. A back-up from the electricity grid provides 50 MW. Three 65 MW electrical motors with variable speed drives act as refrigerant compressor drivers.'' &
+Original in English &
+IEAGHG / Costain (2019), \textit{Techno-Economic Evaluation of CO$_2$ Capture in LNG Plants}, Report 2019-07, Part 1, Appendix~2, Section~A2.2, p.~Appendix~2 (PDF p.~76; cites Nored \& Brooks 2013, Statoil Memoir No.~6). &
+Local file: \texttt{ieaghg-2019-07-co2-capture-lng.pdf}; \url{https://www.ieaghg.org} &
+Hammerfest &
+Design &
+Low on motor rating (likely misstates the 32 MW liquefaction motor as 65 MW; contradicts Bernocchi et al. 2007); High on all-electric VSD + 5$\times$ LM6000 concept. \\
+\midrule
+
+C6: Hammerfest liquefaction specific energy &
+243 kWh/tLNG ($<250$ kWh/t) &
+``Total energy consumed by the liquefaction plant is as low as 243 kWh/tLNG, which is unsurpassed by any other baseload LNG plant worldwide.'' &
+Original in English &
+Linde GmbH / Linde Engineering (2018--2021), \textit{LNG Technology}, Brochure 49580\_LCS\_0121, p.~12. &
+Local file: \texttt{linde-lng-technology-brochure.pdf}; \url{https://www.linde-engineering.com} &
+Hammerfest &
+Measured / design claim &
+High: direct licensor (Linde) publication on Hammerfest LNG; no per-compressor breakdown given. \\
+\midrule
+
+C6: Sn\o{}hvit liquefaction specific power &
+0.23 kWh/kg LNG (230 kWh/tLNG) &
+``The lowest specific power quoted is 0.23 kWh/kg for the Sn\o{}hvit plant (Ref 22).'' &
+Original in English &
+IEAGHG / Costain (2019), \textit{Techno-Economic Evaluation of CO$_2$ Capture in LNG Plants}, Report 2019-07, Part 1, Section~5.4, p.~13 (PDF p.~34; cites Kuo \& Demakos 2009, not seen). &
+Local file: \texttt{ieaghg-2019-07-co2-capture-lng.pdf}; \url{https://www.ieaghg.org} &
+Hammerfest &
+Design / quoted benchmark &
+Medium: opened full IEAGHG report, which cites Kuo \& Demakos (2009) (not opened). \\
+\midrule
+
+C6: PR compressor pressures, flow, efficiency, and power (J\&S 2006 MFC model) &
+PRE1 $P_l=6.45$, PRE2 $P_l=2.00$, $P_m=6.45$, $P_h=15.03$ bar; $\eta_{\text{is}}=90\%$; Flow 464 / 685 mol/s; $W_s=1.2565+2.644$ MW (per 1 kmol/s NG) &
+``The compressors are isentropic with 90\% constant efficiencies.'' and Table~1 (PRE1 / PRE2): ``$P_l$ [Pa]: 6.45 | 2.00; $P_m$ [Pa]: -- | 6.45; $P_h$ [Pa]: 15.03 | 15.03; Flow [mol/s]: 464 | 685; $W_s$ [MW]: 1.2565 + 2.644'' (note: `[Pa]' is a printed unit typo for bar). &
+Original in English &
+Jensen, J.~B. \& Skogestad, S. (2006), ESCAPE-16, Section~2 (p.~1570) and Table~1 (p.~1573). &
+\url{https://doi.org/10.1016/S1570-7946(06)80271-3} (opened local OCR copy) &
+MFC general &
+Model &
+High: opened full paper OCR; values are optimization results for a 1~kmol/s model, not Hammerfest plant measurements. \\
+\midrule
+
+C6: Typical real compressor efficiency (general refrigeration / LNG) &
+$\eta = 0.6$--$0.8$ (real); 70--90\% (LNG academic models) &
+``The ratio between the real work and the reversible work is given by the efficiency $\eta$. $\eta$ is typically between 0.6 and 0.8. Skogestad (2011)'' and ``Compressor and expander efficiency (70--90\%) and number of stages (1--3)'' &
+Original in English &
+(1) Verheyleweghen, A. (2015), \textit{Modelling and Simulation of a Two-Stage Refrigeration Cycle}, NTNU MSc thesis, Section~2.1.1, p.~5 (citing Skogestad 2011, not seen). (2) Zhang, J. et al. (2020), \textit{Applied Thermal Engineering}, Vol.~166, 114736, Section~5, p.~9. &
+(1) Local file: \texttt{verheyleweghen-2015-msc-refrigeration-model.pdf}; (2) \url{https://doi.org/10.1016/j.applthermaleng.2019.114736} &
+LNG general &
+Design / model &
+High: both files opened in full; shows J\&S (2006)'s 90\% isentropic efficiency is at the top of academic assumptions and above typical real-machine efficiencies (60--80\%). \\
+\midrule
+
+C7: Precooling refrigerant components (MFC) &
+Blend of ethane and propane &
+``The pre-cooling cycle uses a blend of ethane and propane, the liquefaction cycle operates with a blend of methane, ethane and propane and the sub-cooling cycle uses a lighter mixture of methane, ethane and nitrogen.'' &
+Original in English &
+IEAGHG / Costain (2019), \textit{Techno-Economic Evaluation of CO$_2$ Capture in LNG Plants}, Report 2019-07, Part 1, Appendix~1, Section~A1.4, p.~Appendix~1 (PDF p.~74). &
+Local file: \texttt{ieaghg-2019-07-co2-capture-lng.pdf}; \url{https://www.ieaghg.org} &
+MFC general &
+Design &
+High for qualitative components; no numerical fractions or condensing pressure given. \\
+\midrule
+
+C7: PR composition and condensing pressure (J\&S 2006 MFC model) &
+37.70\% C$_2$, 62.30\% C$_3$ (0\% C$_1$, 0\% N$_2$); $P_h = 15.03$ bar (cooled to $11\,^\circ$C in SW condenser) &
+``The refrigerants are cooled to $11\,^\circ$C in all sea water (SW) coolers (assumed maximum cooling)'' and Table~1 (PRE1 / PRE2): ``$P_h$ [Pa]: 15.03 | 15.03; $C_1$ [\%]: 0.00 | 0.00; $C_2$ [\%]: 37.70 | 37.70; $C_3$ [\%]: 62.30 | 62.30; $N_2$ [\%]: 0.00 | 0.00'' &
+Original in English &
+Jensen, J.~B. \& Skogestad, S. (2006), ESCAPE-16, Section~2 (p.~1570) and Table~1 (p.~1573). &
+\url{https://doi.org/10.1016/S1570-7946(06)80271-3} (opened local OCR copy) &
+MFC general &
+Model &
+High: opened full paper OCR; model-optimized composition (mol\%) and condensing pressure at $11\,^\circ$C SW cooler outlet, not Hammerfest plant data. \\
+\midrule
+
+% --- D8: Feed gas seawater cooler interface ---
+D8: Feed gas temperature entering NG1A (after pretreatment / SW cooling) &
+$11\,^\circ$C (at 61.5 bar) &
+``Feed: NG enters with P=61.5 bar and T=$11\,^\circ$C after pretreatment.'' &
+Original in English &
+Jensen, J.~B. \& Skogestad, S. (2006), ESCAPE-16, Section~2, p.~1569. &
+\url{https://doi.org/10.1016/S1570-7946(06)80271-3} (opened local OCR copy) &
+MFC general &
+Model &
+High: opened full paper OCR; model assumption, not Hammerfest plant measurement. \\
+\midrule
+
+D8: Feed natural-gas temperature range in LNG literature &
+11--$40\,^\circ$C (pressure 5--90 bar) &
+``Feed natural-gas temperature (11--$40\,^\circ$C) pressure (5--90 bar), and composition'' &
+Original in English &
+Zhang, J. et al. (2020), \textit{Applied Thermal Engineering}, Vol.~166, 114736, Section~5, p.~9. &
+\url{https://doi.org/10.1016/j.applthermaleng.2019.114736} &
+LNG general &
+Model &
+High: opened full review paper; confirms 11--$40\,^\circ$C spans academic LNG simulations, without sourcing Hammerfest's cooler inlet. \\
+\midrule
+
+D8: Ambient seawater and feed gas T (pure cascade model) &
+Feed $T_{401}=20\,^\circ$C ($\pm 2\,^\circ$C); $T_{\text{ambient}}=5\,^\circ$C ($\pm 1\,^\circ$C) &
+Table~1: ``$T_{401}$ | 20 [$^\circ$C] | 2 [$^\circ$C]'' and ``$T_{\text{ambient}}$ | 5 [$^\circ$C] | 1 [$^\circ$C]'' &
+Original in English &
+Verheyleweghen, A. \& J\"aschke, J. (2018 preprint), ``Self-Optimizing Control of an LNG Liquefaction Plant'', submitted to \textit{Journal of Process Control}, Table~1, p.~15. &
+Local file: \texttt{verheyleweghen-jaschke-lng-soc-preprint.pdf} &
+LNG general (pure cascade) &
+Model &
+High: opened full preprint; applies to a pure propane--ethane--methane cascade model, not Hammerfest. \\
+\end{longtable}
+}
+
+\section{Contradictions with HANDOFF.md}
+
+\begin{enumerate}
+  \item \textbf{Scrub column position and expander/recompressor configuration (Questions A1--A2):}
+  \begin{itemize}
+    \item \textit{HANDOFF.md} (Section~0 and user prompt citing Jensen 2003 Table~E.5) places the scrub column between NG1A ($-21\,^\circ$C) and NG1B ($-27\,^\circ$C), and Section~11 notes that Section~7 places a liquid expander after NG2/NG3.
+    \item \textit{IEAGHG / Costain (2019)} (Part~1, Appendix~1, Section~A1.4, PDF p.~74) describes Linde's MFC\textregistered{} process as routing precooled dry feed gas ``via an expander to a scrub column'' and then ``recompressed, liquefied and sub-cooled in two separate CWHEs'' (consistent with the conflict already flagged as an open item at the end of \texttt{HANDOFF.md} Section~11). Linde's own brochure (2018--2021, pp.~14--17) further states that for newer MFC1--MFC4 designs, ``the preferred process setup is based on separate HHC/NGL extraction with subsequent lean feed gas compression.''
+  \end{itemize}
+
+  \item \textbf{Sn\o{}hvit refrigerant compressor motor ratings and number of precooling compressors (Question C6):}
+  \begin{itemize}
+    \item \textit{HANDOFF.md} (Section~11) and \texttt{hammerfest-plant-sources.md} (citing Bernocchi et al., 2007, checked locally by the team) report three trains rated at \textbf{65~MW} (precooling side-stream train), \textbf{32~MW} (liquefaction inline train, 1 casing, 6 impellers), and \textbf{65~MW} (subcooling tandem casings train).
+    \item \textit{IEAGHG / Costain (2019)} contradicts this in two places: Part~1, Appendix~2, Section~A2.2 (PDF p.~76) states ``Three 65 MW electrical motors with variable speed drives act as refrigerant compressor drivers'' (incorrectly stating 3$\times$65~MW instead of 65/32/65~MW), and Part~1, Appendix~1, Section~A1.4 (PDF p.~74) states ``five compressors, two on the pre-cooling circuit, one on the liquefaction circuit and two on the sub-cooling circuit'' (whereas Bernocchi et al., 2007 describes a single-casing, two-stage side-stream compressor for precooling; see Section~7).
+  \end{itemize}
+
+  \item \textbf{MFC compressor type and driver type (Question C6):}
+  \begin{itemize}
+    \item \textit{HANDOFF.md} (Sections~0 and~11), \textit{Linde brochure} (p.~12), and \textit{IEAGHG (2019)} (A1.4, A2.2) confirm Hammerfest uses \textbf{all-electric motor drives} (with GE centrifugal/side-stream compressors per \texttt{hammerfest-plant-sources.md}).
+    \item \textit{Zhang et al. (2020)}, Table~13 (p.~10) lists MFC as using ``Various turbine type / Axial compressor.'' This is a generic review-table claim that contradicts the actual Hammerfest LNG hardware.
+  \end{itemize}
+
+  \item \textbf{Precooler exchanger terminology slip in HANDOFF.md Section~7 (Question B4):}
+  \begin{itemize}
+    \item \textit{HANDOFF.md} Section~3 labels NG1A/NG1B as \texttt{pfhe} and \texttt{hammerfest-plant-sources.md} notes Mosbergvik (2007, OGJ) was used for the plate-fin quote; \textit{IEAGHG (2019)} (A1.4) and \textit{Zhang et al. (2020)} (Table~13) likewise assign PFHE to MFC precooling and SWHE/CWHE to liquefaction and subcooling.
+    \item However, \textit{HANDOFF.md} Section~7 (``The honest headline'') writes that Statoil's 3.3~bar gives ``a warm-end approach near 5 K, an ordinary margin for a large SWHE.'' Calling the precooler a ``large SWHE'' contradicts both Section~3 of \texttt{HANDOFF.md} and the opened MFC literature stating PFHEs are used for precooling.
+  \end{itemize}
+
+  \item \textbf{Sn\o{}hvit capacity and specific power figures across opened sources (Context):}
+  \begin{itemize}
+    \item \textit{HANDOFF.md} / \texttt{hammerfest-plant-sources.md} (citing Mosbergvik 2007) cite 4.3~mtpa and 127~MW compressor power (vs 152~MW in St.prp.\ nr.\ 35).
+    \item \textit{IEAGHG (2019)} reports both \textbf{4.3~mtpa} (Overview p.~4; Part~1 Section~7.2 p.~31) and \textbf{4.2~mtpa} (Part~1 Appendix~2, Sections~A2.1--A2.3) within the same report, and quotes \textbf{0.23~kWh/kg} (230~kWh/tLNG, Section~5.4 p.~13), whereas \textit{Linde brochure} (p.~12) reports \textbf{4.3~mtpa} and \textbf{243~kWh/tLNG}.
+  \end{itemize}
+
+  \item \textbf{Feed gas temperature entering NG1A and precooler pressures/temperatures (Questions A1, C6, C7, D8):}
+  \begin{itemize}
+    \item \textit{HANDOFF.md} Section~4 uses \textbf{13\,$^\circ$C} (Statoil 2001) at Equipment~1 outlet, Section~12 notes \textbf{12\,$^\circ$C} (Jensen 2003 Table~E.5) at Equipment~2 inlet, and Section~7 uses NG1A out \textbf{$-21\,^\circ$C}, PR pressures \textbf{8.7 / 3.3~bar}, and PR composition \textbf{65/35 wt\%}.
+    \item \textit{Jensen \& Skogestad (2006)} (pp.~1569, 1571, 1573) uses \textbf{11\,$^\circ$C} feed gas inlet (and $11\,^\circ$C SW cooler outlets), optimal NG1A out \textbf{255.9~K ($-17.25\,^\circ$C)}, PR pressures \textbf{6.45 / 2.00~bar} (condensing 15.03~bar), and optimal PR composition \textbf{37.70~mol\% C$_2$ / 62.30~mol\% C$_3$}.
+  \end{itemize}
+
+  \item \textbf{Compressor efficiency (90\% isentropic in model vs industrial range; Question C6):}
+  \begin{itemize}
+    \item \textit{HANDOFF.md} / STEP~1 notes the precooler model uses \textbf{90\% isentropic efficiency} (from Jensen \& Skogestad 2006, p.~1570), producing $58\,^\circ$C discharge vs $76\,^\circ$C in Jensen (2003) Table~E.5.
+    \item \textit{Verheyleweghen (2015)} (p.~5, citing Skogestad 2011) gives typical real compressor efficiency as \textbf{0.6--0.8}, and \textit{Zhang et al. (2020)} (p.~9) gives \textbf{70--90\%} across academic studies, indicating 90\% isentropic is an idealized upper bound.
+  \end{itemize}
+\end{enumerate}
+
+\section{NOT FOUND}
+
+Because direct external URL/PDF opening was OFF, every Hammerfest-specific numerical value that did not appear in the six uploaded primary PDFs is classified below as \textbf{NOT FOUND (not verified in an opened primary source)}, along with the queries and sources attempted. Where search snippets pointed to a promising external source, the exact lead is recorded in Section~7.
+
+\begin{enumerate}
+  \item \textbf{A1 --- Hammerfest design value, operating range, or stated physical limit for NG1A outlet / scrub column feed temperature ($-21\,^\circ$C) and sensitivity if warmer/colder:} NOT FOUND in opened primary sources. Jensen (2003) MSc thesis was not uploaded and could not be opened online. Queries tried: Round~A Q1; Round~B Q1, Q4; Round~C Q1, Q2, Q3; Round~D Q4, Q7, Q11. Opened sources checked: IEAGHG (2019) (gives qualitative benzene/aromatics freeze-out reason only), Jensen \& Skogestad (2006) (explicitly excludes NG1A/NG1B temperature constraints), Linde brochure, Zhang et al. (2020).
+  \item \textbf{A2 --- Official Hammerfest scrub column name/tag, operating pressure, and exact position between NG1A and NG1B:} NOT FOUND in opened primary sources. Havtil (2023/2024) investigation PDF (\texttt{2023\_809-rapport...}) and Heiersted (2002) could not be opened. Queries tried: Round~A Q1; Round~B Q1, Q4; Round~C Q1, Q3; Round~D Q7, Q11.
+  \item \textbf{B3 --- Hammerfest or Linde MFC design $\Delta T_{\min}$ / warm-end approach in NG1A and NG1B:} NOT FOUND in opened primary sources. Brodal et al. (2019, \textit{Energy} 189, 116207) and Ding et al. (2017, \textit{Cryogenics} 83) were cited in Zhang et al. (2020) and search snippets, but neither PDF was uploaded or opened. Queries tried: Round~A Q2; Round~B Q2; Round~C Q4, Q6; Round~D Q2, Q3, Q10.
+  \item \textbf{B4 --- Hammerfest NG1A/NG1B exact number of PFHE cores or shells and confirmed vendor:} NOT FOUND in opened primary sources. Opened sources confirm MFC uses PFHEs for precooling and Linde manufactures PFHEs in Schalchen, but do not state the Hammerfest core/shell count. Mosbergvik (2007, OGJ) and Forg et al. (1999) / Bach (2002) could not be opened. Queries tried: Round~A Q2; Round~B Q2; Round~C Q4; Round~D Q4.
+  \item \textbf{B5 --- Primary ALPEMA standard, Chart, or Linde PFHE vs CWHE design $\Delta T_{\min}$ and separate warm-end approach:} NOT FOUND in opened primary sources. Both ALPEMA Addendum (2024) and Linde Aluminium PFHE Brochure (2019) appeared only as search snippets (see Section~7) and could not be opened in full. Queries tried: Round~C Q6; Round~D Q2, Q3, Q8.
+  \item \textbf{C6 --- Hammerfest PR compressor full datasheet (suction pressures, discharge pressure, discharge temperature $76\,^\circ$C, polytropic/isentropic efficiency, actual shaft power, casings, impellers, volume flow):} NOT FOUND in opened primary sources. Crucially, Bernocchi et al. (2007) (\texttt{Paper\_30\_LNGInd\_2007\_Aut\_SATE\_copyright\_paid.pdf}) appeared in search snippets with Table~1 precooling data (see Section~7), but could not be opened directly; Jensen (2003) Table~E.5 was not uploaded. Queries tried: Round~A Q3; Round~B Q2, Q4; Round~C Q2; Round~D Q1, Q5, Q9, Q12, Q13.
+  \item \textbf{C7 --- Hammerfest PR refrigerant exact composition and condensing pressure after seawater condenser:} NOT FOUND in opened primary sources (only J\&S 2006 model values of 37.70/62.30~mol\% C$_2$/C$_3$ and 15.03~bar were verified in an opened file; Jensen 2003 Table~E.1/E.5 was not uploaded). Queries tried: Round~A Q3; Round~B Q2; Round~C Q2; Round~D Q13.
+  \item \textbf{D8 --- Hammerfest feed-gas seawater cooler inlet temperature ($40\,^\circ$C vs $27.5\,^\circ$C Aker Solutions claim), outlet temperature ($13\,^\circ$C Statoil 2001 vs $12\,^\circ$C Jensen 2003), and design seawater temperature ($5\,^\circ$C OGJ 2007 vs $6\,^\circ$C Jensen 2003):} NOT FOUND in opened primary sources. Statoil (2001) \texttt{097SnohvitKonsekvensutredning.pdf} matched the ``ca. 13 $^\circ$C'' snippet online but could not be opened in full; no source was found for either $40\,^\circ$C or $27.5\,^\circ$C. Queries tried: Round~A Q4; Round~B Q3; Round~C Q1, Q2.
+\end{enumerate}
+
+\section{Search Log}
+
+All external web searches were executed via Google Search (snippet return only; direct external URL opening was unavailable). No query was reused.
+
+\subsection*{Round A --- Direct English Keywords}
+\begin{enumerate}
+  \item \texttt{"Hammerfest LNG" OR "Sn\o{}hvit" "scrub column" OR "heavy hydrocarbon" temperature pressure} --- \textbf{Useful snippet leads (could not open):} Returned Linde LNG Technology PDF (already opened locally), ResearchGate pub 279407046 (``Modular Design of a Base Load LNG Plant'', mentions 40/20/40\% motor split in Hammerfest and scrub column NGL extraction), Equinor 2025 news (4.6~mtpa capacity), and Marshall Univ.\ thesis.
+  \item \texttt{"Sn\o{}hvit" "precooling" "plate-fin" OR "coil-wound" heat exchanger cores shells Linde} --- \textbf{Useful snippet leads (could not open):} Returned SPE-109522-PA (Scribd), \textit{Advanced Natural Gas Engineering} (geokniga.org, mentions ``two plate fin heat'' exchangers for Sn\o{}hvit precooling citing LNG~13), and Venkatarathnam book.
+  \item \texttt{"Simulating Sn\o{}hvit Compressors" Bernocchi "Table 1" precooling "65 MW" impellers casings} --- \textbf{Nothing:} Overly restrictive exact-phrase combination returned zero results.
+  \item \texttt{"Sn\o{}hvit" "seawater" "feed gas" cooler temperature "27.5" OR "40" OR "13" "Aker"} --- \textbf{Nothing relevant:} Returned unrelated FLNG Scribd document, Equinor 2013 annual report, and MDPI CCUS paper; no Sn\o{}hvit feed-gas cooler inlet temperature.
+\end{enumerate}
+\textbf{Round A summary:} Identified ResearchGate Linde paper on Hammerfest motor split (40/20/40\%) and textbook reference to two PFHEs for precooling; still missing scrub column temperature/pressure, $\Delta T_{\min}$, Bernocchi Table~1 precooling row, and seawater cooler inlet T. Shifted to Norwegian authority and operator documents in Round~B.
+
+\subsection*{Round B --- Norwegian Sources}
+\begin{enumerate}
+  \item \texttt{"Sn\o{}hvit" OR "Melk\o{}ya" "vaskekolonne" OR "tyngre hydrokarboner" OR "NGL" temperatur trykk} --- \textbf{Nothing specific:} Returned general Norwegian gas fact sheets (Energigass Norge, Sokkeldirektoratet Ressursrapport 2026, SSB 2025).
+  \item \texttt{"Sn\o{}hvit" "forkj\o{}ling" "varmeveksler" OR "platevarmeveksler" OR "kompressor" bar grader} --- \textbf{Could not open:} Returned Statoil (Feb 2002) \textit{Konsekvensutredning Hammerfest LNG-Energianlegg} PDF on \texttt{equinor.com}, snippet did not contain precooling pressures/temperatures.
+  \item \texttt{"Melk\o{}ya" "sj\o{}vann" "t\o{}rket gass" OR "f\o{}degass" temperatur "13" OR "40" OR "27,5" Statoil} --- \textbf{Useful snippet lead (could not open):} Returned \texttt{097SnohvitKonsekvensutredning.pdf} on \texttt{laohamutuk.org} with snippet ``T\o{}rket gass kj\o{}les deretter til ca.\ 13 $^\circ$C ved bruk av sj\o{}vann som kuldemedium''; also Havtil 2023 gas-leak investigation PDF and Equinor 2021 fire investigation PDF. No snippet for $40\,^\circ$C or $27.5\,^\circ$C.
+  \item \texttt{site:havtil.no OR site:ptil.no OR site:regjeringen.no "Hammerfest LNG" OR "Sn\o{}hvit" "kompressor" OR "forkj\o{}ling" OR "25-"} --- \textbf{Nothing specific to System 25 precooler:} Returned Havtil 2026 chemical-exposure investigation (Sn\o{}hvit Future) and Regjeringen 2023 Sn\o{}hvit Future PDO approval PDF.
+\end{enumerate}
+\textbf{Round B summary:} Located URLs for Statoil (2001/2002) impact assessments and Havtil (2023) report; confirmed snippet of ``ca.\ 13 $^\circ$C''; still missing scrub column data, $\Delta T_{\min}$, PR compressor specs, and $40\,^\circ$C vs $27.5\,^\circ$C inlet T. Shifted to academic repositories and citation chasing in Round~C.
+
+\subsection*{Round C --- Academic Literature and Citation Chasing}
+\begin{enumerate}
+  \item \texttt{site:ntnuopen.ntnu.no OR site:folk.ntnu.no "Sn\o{}hvit" OR "Hammerfest" "NG1A" OR "scrub column" OR "precooling"} --- \textbf{Nothing:} Returned zero indexed results.
+  \item \texttt{"Jensen" "2003" "Table E.5" OR "E.1" "Sn\o{}hvit" OR "NG1A" OR "MFC" NTNU} --- \textbf{Nothing relevant:} Returned unrelated theses (concrete, CO$_2$ capture, fuel cells); Jensen (2003) MSc thesis is not indexed in full text.
+  \item \texttt{"Mixed Fluid Cascade" "scrub column" OR "heavy hydrocarbon" "-21" OR "benzene" OR "precooling" temperature} --- \textbf{Useful snippet leads (could not open):} Returned Linde patent \texttt{US20080006053A1} explaining aromatics/C$_5+$ freeze-out and precooling definition, plus Linde brochure and KLM Technology Group LNG guideline PDF.
+  \item \texttt{"Forg" "1999" OR "Bach" "2002" "Mixed Fluid Cascade" "plate-fin" OR "spiral-wound" OR "approach" "Linde"} --- \textbf{Paywalled / citation-only (could not open):} Returned MDPI Energies (2022), Jensen \& Skogestad (2009) DOF paper on \texttt{folk.ntnu.no}, TalTech thesis (citing Berger, Forg, Heiersted \& Paurola on MFC), and SciSpace PDF; full text of Forg (1999) and Bach (2002) not accessible.
+  \item \texttt{"Mixed Fluid Cascade" "minimum temperature approach" OR "MITA" OR "pinch" "Ding" OR "Brodal" OR "Austb\o{}" OR "Jackson"} --- \textbf{Paywalled / citation-only (could not open):} Identified Brodal, Jackson \& Eiksund (2019, \textit{Energy} 189, 116207), Ding et al. (2017, \textit{Cryogenics} 83, 35--49), and Austb\o{} et al. (2014).
+  \item \texttt{"Brodal" "116207" "Mixed Fluid Cascade" "approach" OR "MITA" OR "pinch" OR "precooling"} --- \textbf{Paywalled / could not open:} Returned ResearchGate summary, Google Scholar, Frontiers (2021), PSE Community (2020), and Moldovan journal (2024) citing Brodal et al. (2019), but not the numerical $\Delta T_{\min}$ table from Brodal (2019).
+  \item \texttt{"Sn\o{}hvit" "scrub column" "bar" OR "MPa" OR "benzene" OR "heavy hydrocarbon" "precool" OR "NG1A"} --- \textbf{Could not open:} Returned \textit{Advanced Natural Gas Engineering} snippets mentioning BTEX and pressure levels (130--430 kPa, 430 kPa--1.2 MPa, etc.), without Hammerfest scrub-column pressure.
+\end{enumerate}
+\textbf{Round C summary:} Found Linde patent US20080006053A1 on aromatics/C$_5+$ removal and confirmed key academic references (Brodal 2019, Ding 2017, Forg 1999, Bach 2002, Berger et al.), but full PDFs could not be opened. Shifted to targeted OEM/industry/standard searches in Round~D.
+
+\subsection*{Round D --- Industry, OEMs, and Standards}
+\begin{enumerate}
+  \item \texttt{"Paper\_30\_LNGInd\_2007" OR "Simulating Sn\o{}hvit Compressors" "Precooling" "Table 1" OR "m3/s" OR "impellers"} --- \textbf{Could not open (low yield):} Returned ResearchGate profile of A.~Brighenti mentioning three modeling solutions (precooling, liquefaction, subcooling).
+  \item \texttt{"ALPEMA" "minimum approach temperature" OR "temperature approach" "plate-fin" LNG "1" OR "2" OR "3"} --- \textbf{Useful snippet leads (could not open):} Returned Linde Engineering (2019) \textit{Aluminium plate-fin heat exchangers} brochure PDF (snippet: temperature differences $<1$~K, max core 1.5$\times$3.4$\times$8.2~m, pressure up to 130~bar), WO2025022466A1 patent (3\,$^\circ$C PFHE MITA), and ResearchGate LNG ORC paper (2~K).
+  \item \texttt{"coil-wound" OR "spiral-wound" "minimum temperature approach" OR "warm end" LNG "Linde" OR "Air Products"} --- \textbf{Could not open:} Returned Air Products CWHE end-flash brochure (Scribd) and Air Products CWHE patent US11561049B2 (tube bundle details, no numerical $\Delta T_{\min}$ in snippet).
+  \item \texttt{"Sn\o{}hvit" "plate-fin" "cores" OR "brazed aluminum" "precooling" "Oil \& Gas Journal" OR "Mosbergvik" OR "Heiersted"} --- \textbf{Useful snippet leads (could not open):} Returned SPE-109522-PA, Giulia Pauli MSc thesis (Univ.\ Pisa, 2017, ``bank of brazed aluminum plate-fin heat exchangers (PFHE)''), and \textit{Advanced Natural Gas Engineering}.
+  \item \texttt{site:sate-italy.com "Sn\o{}hvit" OR "Precooling" "impellers" OR "polytropic" OR "65 MW"} --- \textbf{Highly useful snippet lead (could not open):} Returned \texttt{Paper\_30\_LNGInd\_2007\_Aut\_SATE\_copyright\_paid.pdf} (Part~One: 65~MW side-stream precooling train; polytropic heads 135 / 170 / 320~kJ/kg; driver ratings 65 / 32 / 65~MWe) and \texttt{Paper\_31\_LNGInd\_2008\_Spr\_SATE\_copyright\_paid.pdf} (Part~Two).
+  \item \texttt{"ALPEMA" "Standard" "temperature approach" OR "approach temperature" "1" "3" "K" OR "$^\circ$C"} --- \textbf{Useful snippet lead (could not open):} Returned \url{https://www.alpema.org/addendum.html} and Scribd 2024 Addendum snippet: ``A good guideline is 1 to 3 K depending upon the application. Minimum temperature approaches even lower than 1 K are possible...''
+  \item \texttt{"Sn\o{}hvit" "scrub column" OR "heavy hydrocarbon" "Heiersted" OR "Statoil" OR "Linde" "E1A" OR "E1B"} --- \textbf{Could not open:} Returned Linde brochure and Korean LNG textbook PDF showing Statoil--Linde MFC flowsheet tags E1A, E1B, C1, C2, C3, CW1, CW2A/B, CW3A/B.
+  \item \texttt{site:sate-italy.com "Inlet volume flow" OR "Inlet nozzle" OR "Number of casings" OR "impellers" "135" "170" "320"} --- \textbf{Highly useful snippet lead (could not open):} Returned Table~1 rows of Bernocchi et al. (2007): nozzle diameter 1400/1400/1400~mm, casings 1/1/2, impellers 4/6/13, polytropic head 135/170/320~kJ/kg.
+  \item \texttt{site:sate-italy.com "Inlet volume flow" "42" "Paper\_30" OR "Sn\o{}hvit"} --- \textbf{Highly useful snippet lead (could not open):} Returned Table~1 inlet volume flow row of Bernocchi et al. (2007): 36 / 42 / 42~m$^3$/s (Precooling / Liquefaction / Subcooling).
+  \item \texttt{site:sate-italy.com "Precooling" "bar" OR "bara" OR "$^\circ$C" OR "efficiency" OR "speed" "Sn\o{}hvit"} --- \textbf{Useful snippet lead (could not open):} Returned Bernocchi et al. (2007) snippet confirming ``two stages of the precooling and the subcooling compressors during startup''; no suction/discharge pressures or temperatures appeared in snippet.
+\end{enumerate}
+\textbf{Round D summary:} Located the exact Table~1 precooling compressor parameters in Bernocchi et al. (2007) via snippets (confirming the PDF already held/accessed by the team in \texttt{hammerfest-plant-sources.md} contains the precooling column!), plus ALPEMA 1--3~K and Linde PFHE $<1$~K guidelines; full external PDFs remain unopened by this assistant and must be verified locally.
+
+\section{Opened Sources}
+
+Every source actually opened and read in full in this session (all uploaded directly by the user from repository \texttt{830102726-main}):
+
+\begin{enumerate}
+  \item \textbf{Context file (project claims audited, not a primary source):} Siagian, B. \& Robianto, G.~Y. (2026), \texttt{HANDOFF.md} (W15, updated 7~Dec~2026), repository \url{https://github.com/sundaysiagian/830102726}.
+  \item \textbf{Context file:} \texttt{context/papers/README.md}, repository \url{https://github.com/sundaysiagian/830102726}. (Literature index; gave no new primary numbers.)
+  \item \textbf{Context file:} \texttt{context/papers/hammerfest-plant-sources.md}, repository \url{https://github.com/sundaysiagian/830102726}. (Team notes on cold-end sources; used to cross-check claims and identify Bernocchi et al. 2007 URL.)
+  \item \textbf{Context file:} \texttt{equipment/01-seawater-cooler/README.md} (uploaded as \texttt{README (1).md}), repository \url{https://github.com/sundaysiagian/830102726}. (Summary of Equipment~1 numbers and statuses.)
+  \item \textbf{Primary technical report (useful):} IEAGHG / Costain (2019), \textit{Techno-Economic Evaluation of CO$_2$ Capture in LNG Plants}, IEAGHG Technical Report 2019-07, October 2019 (Parts~1--2, Costain Refs.\ 7407234-0200-075-07-0001 Rev~B and 7407234-0200-075-07-0002 Rev~B), \url{https://www.ieaghg.org} (local file \texttt{papers/ieaghg-2019-07-co2-capture-lng.pdf}).
+  \item \textbf{Primary licensor brochure (useful):} Linde GmbH / Linde Engineering (2018--2021), \textit{LNG Technology: Optimised solutions for small- to world-scale plants}, Publication 49580\_LCS\_0121, Pullach, Germany, \url{https://www.linde-engineering.com} (local file \texttt{papers/linde-lng-technology-brochure.pdf}).
+  \item \textbf{Primary academic conference paper (useful):} Jensen, J.~B. \& Skogestad, S. (2006), ``Optimal operation of a mixed fluid cascade LNG plant'', \textit{Computer Aided Chemical Engineering}, Vol.~21 (ESCAPE-16 / PSE-9), pp.~1569--1574, \url{https://doi.org/10.1016/S1570-7946(06)80271-3} (local file \texttt{papers/jensen-skogestad-2006-mfc-escape16.ocr.txt}).
+  \item \textbf{Peer-reviewed review article (useful):} Zhang, J., Meerman, H., Benders, R. \& Faaij, A. (2020), ``Comprehensive review of current natural gas liquefaction processes on technical and economic performance'', \textit{Applied Thermal Engineering}, Vol.~166, Article~114736, \url{https://doi.org/10.1016/j.applthermaleng.2019.114736} (local file \texttt{papers/zhang-2019-ng-liquefaction-review.pdf}).
+  \item \textbf{Academic MSc thesis (marginal relevance):} Verheyleweghen, A. (2015), \textit{Modelling and Simulation of a Two-Stage Refrigeration Cycle}, MSc thesis, Department of Chemical Engineering, NTNU, Trondheim, June 2015 (local file \texttt{papers/verheyleweghen-2015-msc-refrigeration-model.pdf}). Gave general compressor efficiency range (0.6--0.8, citing Skogestad 2011); otherwise models an Exxon propylene petrochemical cycle, not Hammerfest LNG.
+  \item \textbf{Academic preprint (marginal relevance):} Verheyleweghen, A. \& J\"aschke, J. (2018), ``Self-Optimizing Control of an LNG Liquefaction Plant'', preprint submitted to \textit{Journal of Process Control}, 1~February~2018 (local file \texttt{papers/verheyleweghen-jaschke-lng-soc-preprint.pdf}). Models a pure propane--ethane--methane cascade (not MFC/Hammerfest); gave only model ambient/feed assumptions ($5\,^\circ$C / $20\,^\circ$C).
+\end{enumerate}
+
+\section{Additional Notes and Unverified Search-Snippet Leads}
+
+\textbf{Important separation:} The items below are \emph{not} verified primary results (the underlying external web pages/PDFs could not be opened in full during this session). They are provided strictly as high-priority leads to download and verify locally, followed by engineering observations relevant to the precooler audit.
+
+\subsection*{A. Unverified Search-Snippet Leads (Verify Locally Before Citing)}
+\begin{enumerate}
+  \item \textbf{Bernocchi et al. (2007) --- Precooling compressor column of Table~1 (Question C6):} Your own \texttt{hammerfest-plant-sources.md} confirms you already accessed \url{https://sate-italy.com/new/wp-content/uploads/2023/04/Paper_30_LNGInd_2007_Aut_SATE_copyright_paid.pdf} for the liquefaction column. Search snippets from that same PDF show the three columns (Precooling | Liquefaction | Subcooling) of Table~1 as:
+  \begin{itemize}
+    \item Inlet volume flow (m$^3$/s): \textbf{36} | 42 | 42
+    \item Inlet nozzle diameter (mm): \textbf{1400} | 1400 | 1400
+    \item Number of casings: \textbf{1} | 1 | 2
+    \item Total number of impellers: \textbf{4} | 6 | 13
+    \item Total polytropic head (kJ/kg): \textbf{135} | 170 | 320
+    \item Driver rating (MWe): \textbf{65} | 32 | 65
+  \end{itemize}
+  Another snippet confirms ``two stages of the precooling and the subcooling compressors during startup.'' Also check Part~Two at \url{https://sate-italy.com/new/wp-content/uploads/2023/04/Paper_31_LNGInd_2008_Spr_SATE_copyright_paid.pdf} for compressor curves, efficiencies, or operating pressures.
+  \item \textbf{ALPEMA Standard (4th Edition / 2024 Addendum) (Question B5):} Snippet from \url{https://www.alpema.org/addendum.html} reads: ``A good guideline is 1 to 3 K depending upon the application. Minimum temperature approaches even lower than 1 K are possible...'' Open locally to verify the exact section and wording.
+  \item \textbf{Linde Engineering PFHE Brochure (2019) (Questions B4--B5):} Snippet from \url{https://assets.linde.com/-/media/global/engineering/engineering/home/products-and-services/plant-components/aluminium-plate-fin-heat-exchanger-2019.pdf} states PFHEs support ``design pressures up to 130 bar, temperatures as low as 3 K and temperature differences of less than 1 K'' (and block-in-shell units ``less than 1 K''), with maximum single-core dimensions $1.5\times 3.4\times 8.2$~m.
+  \item \textbf{Linde Modular Base Load LNG Paper (2015) (Questions A1, C6):} Snippet from \url{https://www.researchgate.net/publication/279407046_Modular_Design_of_a_Base_Load_LNG_Plant} states: ``While the relative power consumption of these three motors is 40/20/40\% in Hammerfest, the present concept aims for identical motor sizes with 1/3 of the total power each...'' This directly explains why IEAGHG (2019) likely confused Hammerfest's 65/32/65~MW (40/20/40\%) motor split with Linde's second-generation 3-equal-motor concept.
+  \item \textbf{Linde Patent US20080006053A1 (Question A1):} Snippet from \url{https://patents.google.com/patent/US20080006053A1/en} (paragraph [0072]) states: ``All LNG plants require the extraction of at least of those hydrocarbons, which would freeze in the LNG under storage conditions (e.g.\ aromatics and C5+). In an LNG plant precooling is usually considered as first cooling step between ambient temperature and extraction of the mentioned hydrocarbons.''
+  \item \textbf{Statoil (2001) Impact Assessment (Question D8):} Snippet from \url{https://www.laohamutuk.org/Oil/LNG/Refs/097SnohvitKonsekvensutredning.pdf} matches the exact quote already in \texttt{HANDOFF.md}: ``T\o{}rket gass kj\o{}les deretter til ca.\ 13 $^\circ$C ved bruk av sj\o{}vann som kuldemedium.'' Open locally to check whether the inlet temperature before seawater cooling (e.g.\ after molecular sieve dehydration) is stated in the preceding sentences.
+  \item \textbf{Academic MFC design studies to obtain locally (Questions B3, B5):} Brodal, E., Jackson, S. \& Eiksund, O. (2019), ``Performance and design study of optimized LNG Mixed Fluid Cascade processes'', \textit{Energy} 189, 116207; Ding, H. et al. (2017), ``Analysis and optimisation of a mixed fluid cascade (MFC) process'', \textit{Cryogenics} 83, 35--49; Forg, W. et al. (1999), \textit{Linde Reports on Science and Technology} 61; Bach, W.~A. (2002), \textit{Linde Reports on Science and Technology} 63.
+\end{enumerate}
+
+\subsection*{B. Engineering Observations for the Precooler Audit}
+\begin{enumerate}
+  \item \textbf{Why your model gives $58\,^\circ$C vs Jensen (2003) Table~E.5's $76\,^\circ$C PR compressor discharge temperature:} Three independent causes should be checked once you open Bernocchi et al. (2007) Part~One/Two and Jensen (2003) Table~E.5: (a) \textit{efficiency}---Jensen \& Skogestad (2006)'s 90\% isentropic efficiency is substantially above typical multistage centrifugal compressor efficiencies (Verheyleweghen 2015 cites 60--80\%); (b) \textit{side-stream mixing without intercooling}---Bernocchi's snippet indicates a 1-casing, 4-impeller side-stream compressor, so LP stage discharge mixes adiabatically with the MP side stream inside the casing before the MP impellers, raising the second-stage suction temperature relative to an intercooled split-stage model; and (c) \textit{discharge pressure}---any discrepancy in condensing/discharge pressure directly shifts discharge temperature.
+  \item \textbf{Unit typo in Jensen \& Skogestad (2006) Table~1:} Table~1 prints ``[Pa]'' for $P_l$, $P_m$, and $P_h$, but the numerical entries (6.45, 2.00, 15.03, 20.58, 28.38, 56.99) are in \textbf{bar}, consistent with the paper's text (``$P=61.5$~bar'', ``$2\text{ bar} > P < 60\text{ bar}$'').
+  \item \textbf{Cross-check on PFHE vs SWHE terminology for C7:} \texttt{HANDOFF.md} Section~7 currently defends Statoil's $\sim 5$~K warm-end approach as ``an ordinary margin for a large SWHE.'' Because NG1A/NG1B are plate-fin heat exchangers (PFHEs) rather than SWHEs, revise that sentence in the precooler PDF and compare your 1.0~K assumption against ALPEMA's 1--3~K guideline (once verified locally) and any actual pinch reported in Brodal et al. (2019) or Jensen (2003).
+\end{enumerate}
+
+\end{document}

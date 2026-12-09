@@ -1,0 +1,345 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[landscape,margin=0.8cm]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\setlength{\LTpre}{3pt}
+\setlength{\LTpost}{3pt}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+
+\newcommand{\NF}{\textbf{NOT FOUND}}
+\newcommand{\HM}{Hammerfest / Snøhvit}
+\newcommand{\MG}{MFC general}
+\newcommand{\LG}{LNG general}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Independent Source Audit}\\
+{\large Hammerfest LNG / Snøhvit: NG Precooling, Scrub Column,
+PR Compressor and Feed-Gas Seawater Cooler}\\[4pt]
+GPT-6 \quad|\quad 9 December 2026 \quad|\quad Web browsing: ON\\
+Repository: \url{https://github.com/sundaysiagian/830102726}\\
+Research scope: verification of the NG1A/NG1B temperature constraints,
+heat-exchanger design, precooling compressor specifications, and
+feed-gas seawater-cooler boundary conditions.
+\end{center}
+
+\section{Header and research basis}
+
+\subsection{Repository context}
+
+The public repository was accessible. The following files were opened:
+
+\begin{enumerate}
+\item \url{https://raw.githubusercontent.com/sundaysiagian/830102726/main/HANDOFF.md}
+\item \url{https://raw.githubusercontent.com/sundaysiagian/830102726/main/context/papers/README.md}
+\item \url{https://raw.githubusercontent.com/sundaysiagian/830102726/main/context/papers/hammerfest-plant-sources.md}
+\item \url{https://raw.githubusercontent.com/sundaysiagian/830102726/main/equipment/01-seawater-cooler/README.md}
+\end{enumerate}
+
+All four files were successfully opened. HANDOFF.md contained 161 lines.
+
+The project concerns the ITB EE capstone on plantwide optimisation
+and self-optimising control of Hammerfest LNG (Snøhvit), System 25,
+using the Statoil--Linde Mixed Fluid Cascade (MFC) process.
+
+The process contains three refrigeration cycles:
+precooling (PR), liquefaction (LR), and subcooling (SR).
+
+The model boundary is:
+
+\[
+\text{Feed gas}
+\rightarrow \text{Precooling}
+\rightarrow \text{Liquefaction SWHE}
+\rightarrow \text{Subcooling SWHE}
+\rightarrow \text{LNG}
+\]
+
+The scrub column and nitrogen rejection unit are outside the
+current model boundary.
+
+The present research concerns equipment 2, the NG precooler,
+consisting of NG1A and NG1B, and its interface with equipment 1
+and the PR compressor.
+
+\subsection{Important distinction}
+
+Three categories of numbers must not be confused:
+
+\begin{itemize}
+\item Original Statoil-supplied plant data reproduced in Jensen (2003).
+\item Plant design information published by Statoil, Linde,
+  and equipment suppliers.
+\item Optimisation or simulation values published by Jensen and
+  Skogestad (2006), Brodal et al. (2019), and other researchers.
+\end{itemize}
+
+A simulation constraint is not automatically a plant design limit.
+A motor rating is not actual operating shaft power.
+A reported process temperature is not necessarily a hard
+operating constraint.
+
+\section{Results}
+
+\small
+
+\begin{longtable}{
+>{\raggedright\arraybackslash}p{1.25in}
+>{\raggedright\arraybackslash}p{0.72in}
+>{\raggedright\arraybackslash}p{1.75in}
+>{\raggedright\arraybackslash}p{1.45in}
+>{\raggedright\arraybackslash}p{1.55in}
+>{\raggedright\arraybackslash}p{1.55in}
+>{\raggedright\arraybackslash}p{0.65in}
+>{\raggedright\arraybackslash}p{0.65in}
+>{\raggedright\arraybackslash}p{0.85in}
+}
+\toprule
+Quantity &
+Value found &
+Exact quote (original language) &
+English translation &
+Full citation with page, table or section &
+URL or DOI &
+Scope &
+Type &
+Confidence and why\\
+\midrule
+\endfirsthead
+
+\toprule
+Quantity &
+Value found &
+Exact quote (original language) &
+English translation &
+Full citation with page, table or section &
+URL or DOI &
+Scope &
+Type &
+Confidence and why\\
+\midrule
+\endhead
+
+\bottomrule
+\endfoot
+
+NG temperature after NG1A &
+$-21^\circ$C &
+``NG1A(2) | 627 101 | 12 | -21'' &
+NG1A stream 2 enters at 12 C and exits at -21 C. &
+Jensen (2003), Appendix E, Table E.5, p.57.
+Table heading explicitly says data supplied by Statoil. &
+\url{https://skoge.folk.ntnu.no/diplom/diplom03/jensen/1_Rapporten/Rapporten.pdf} &
+Hammerfest &
+Plant data &
+High for reported value; not proof of a hard operating limit.\\
+
+NG temperature after NG1B / column overhead feed &
+$-27^\circ$C &
+``NG1B(2) | 613 706 | -27 | -53'' &
+NG1B natural-gas stream enters at -27 C and exits at -53 C. &
+Jensen (2003), Appendix E, Table E.5, p.57. &
+\url{https://skoge.folk.ntnu.no/diplom/diplom03/jensen/1_Rapporten/Rapporten.pdf} &
+Hammerfest &
+Plant data &
+High for reported stream data.\\
+
+NG1A to column relationship &
+Column downstream of NG1A &
+``Naturgassen ... føres gjennom NG1A og inn på en kolonne hvor tyngre hydrokarboner tas ut i væskefasen og sendes til fraksjonering.'' &
+Natural gas passes through NG1A and enters a column where heavier hydrocarbons are removed in liquid form and sent to fractionation. &
+Jensen (2003), Section 2.2.4, p.7, Figure 2.5 and accompanying description. &
+\url{https://skoge.folk.ntnu.no/diplom/diplom03/jensen/1_Rapporten/Rapporten.pdf} &
+Hammerfest &
+Plant description &
+High; detailed Snøhvit process description.\\
+
+Column location &
+Between NG1A and NG1B &
+``Separasjonskolonnen mellom NG1A og NG1B er fjernet.'' &
+The separation column between NG1A and NG1B has been removed. &
+Jensen (2003), Section 3.2, p.12. &
+\url{https://skoge.folk.ntnu.no/diplom/diplom03/jensen/1_Rapporten/Rapporten.pdf} &
+Hammerfest &
+Plant description &
+High; explicit equipment sequence.\\
+
+Column function &
+Heavy hydrocarbon condensation and removal &
+``Temperatur på naturgass etter NG1A og NG1B. Må få lav nok temperatur slik at tyngre komponenter kondenserer.'' &
+Natural gas after NG1A and NG1B must be sufficiently cold for heavier components to condense. &
+Jensen (2003), Section 3.3.4, p.15. &
+\url{https://skoge.folk.ntnu.no/diplom/diplom03/jensen/1_Rapporten/Rapporten.pdf} &
+Hammerfest &
+Plant description &
+High for stated purpose.\\
+
+Column naming &
+Column / separation column &
+``inn på en kolonne'' and ``Separasjonskolonnen mellom NG1A og NG1B'' &
+A column; the separation column between NG1A and NG1B. &
+Jensen (2003), Sections 2.2.4 and 3.2. &
+\url{https://skoge.folk.ntnu.no/diplom/diplom03/jensen/1_Rapporten/Rapporten.pdf} &
+Hammerfest &
+Plant description &
+High for the generic name. Exact official equipment tag not found.\\
+
+Column pressure &
+\NF &
+No explicit column-pressure sentence or column pressure table entry found. &
+Not established. &
+Jensen (2003), Figure 2.5 shows nominal NG pressure of 62 bar; it does not explicitly specify column operating pressure. &
+\url{https://skoge.folk.ntnu.no/diplom/diplom03/jensen/1_Rapporten/Rapporten.pdf} &
+Hammerfest &
+Not established &
+High confidence that the requested explicit column pressure was not established from the opened sources.\\
+
+NG pressure shown in process overview &
+Approximately 62 bar &
+Figure 2.5 labels the incoming stream ``NG 62 bar 12 grader''. &
+Natural gas enters the illustrated cooling network at 62 bar and 12 C. &
+Jensen (2003), Figure 2.5, p.7. &
+\url{https://skoge.folk.ntnu.no/diplom/diplom03/jensen/1_Rapporten/Rapporten.pdf} &
+Hammerfest &
+Plant process data &
+High for the diagram value; not a separately documented column pressure.\\
+
+Hammerfest fractionation purpose &
+Propane and butane removal &
+``It then passes into a fractionation column, where heavier components such as propane and butane are removed in order to adjust the calorific value to sales specification.'' &
+Heavier components such as propane and butane are removed to meet the sales calorific-value specification. &
+Mosbergvik (2007), OGJ, Section ``Processing flow''. &
+\url{https://www.ogj.com/general-interest/hse/article/17228683/special-report-statoil-to-begin-snhvit-lng-operations-by-yearend-2007} &
+Hammerfest &
+Plant description &
+High for the stated purpose.\\
+
+Hammerfest precooling temperature before fractionation, simplified description &
+$-50^\circ$C &
+``The Gas then goes through the first of the three stages of refrigeration in which it is precooled to -50° C. It then passes into a fractionation column'' &
+Gas is precooled to -50 C and then enters a fractionation column. &
+Mosbergvik (2007), OGJ, Section ``Processing flow''. &
+\url{https://www.ogj.com/general-interest/hse/article/17228683/special-report-statoil-to-begin-snhvit-lng-operations-by-yearend-2007} &
+Hammerfest &
+Design description &
+Medium; high-level description, not tagged NG1A/NG1B stream data.\\
+
+Scrub-column feed temperature, Hammerfest hard limit &
+\NF &
+No explicit design limit, allowable operating range, or operating envelope found. &
+Not established. &
+Jensen (2003), Table E.5 reports -21 C after NG1A; OGJ (2007) gives -50 C in its simplified precooling description. Neither specifies an allowable column feed range. &
+\url{https://skoge.folk.ntnu.no/diplom/diplom03/jensen/1_Rapporten/Rapporten.pdf} &
+Hammerfest &
+Not established &
+High for distinction between reported operating point and hard constraint.\\
+
+C5+ / benzene freeze-out reason at Hammerfest &
+\NF &
+No explicit statement linking the -21 C NG1A outlet limit to benzene or C5+ solidification was found. &
+Not established. &
+Jensen (2003), Section 3.3.4, states heavier-component condensation, not benzene-specific or C5+-specific freezing. &
+\url{https://skoge.folk.ntnu.no/diplom/diplom03/jensen/1_Rapporten/Rapporten.pdf} &
+Hammerfest &
+Not established &
+High for the wording of the opened source.\\
+
+Scrub-column feed temperature, separate LNG plant light feed &
+$-20^\circ$C &
+``Feed enters the scrub tower at either –20° C. for the light feed case or –26° C. for the heavy feed case.'' &
+The feed enters at -20 C for light feed or -26 C for heavy feed. &
+OGJ (2004), ``Optimized LPG extraction improves LNG high heating value'', Initial process design. &
+\url{https://www.ogj.com/refining-processing/gas-processing/lpg-markets/article/17231137/optimized-lpg-extraction-improves-lng-high-heating-value} &
+LNG general &
+Design &
+High for Sonatrach GL1-Z only; not transferable to Hammerfest.\\
+
+Scrub-column feed temperature, separate LNG plant heavy feed &
+$-26^\circ$C &
+``At those temperatures, heavy hydrocarbon components are partially condensed at an operating pressure of 39.5 barg.'' &
+At these temperatures, heavier hydrocarbons partially condense at 39.5 barg. &
+OGJ (2004), Initial process design. &
+\url{https://www.ogj.com/refining-processing/gas-processing/lpg-markets/article/17231137/optimized-lpg-extraction-improves-lng-high-heating-value} &
+LNG general &
+Design &
+High for the named plant only.\\
+
+Scrub-column pressure, separate LNG plant &
+39.5 barg &
+``operating pressure of 39.5 barg'' &
+Operating pressure of 39.5 barg. &
+OGJ (2004), Initial process design, Sonatrach GL1-Z. &
+\url{https://www.ogj.com/refining-processing/gas-processing/lpg-markets/article/17231137/optimized-lng-high-heating-value} &
+LNG general &
+Design &
+High for GL1-Z; not Hammerfest.\\
+
+Effect of feed composition on scrub temperature &
+Light vs heavy feed &
+``The plant originally processed a heavy natural gas. Currently ... the feed quality has become leaner with fewer heavy hydrocarbons.'' &
+The feed composition changed from heavier to leaner gas. &
+OGJ (2004), Initial process design and operating difficulties. &
+\url{https://www.ogj.com/refining-processing/gas-processing/lpg-markets/article/17231137/optimized-lng-high-heating-value} &
+LNG general &
+Operating experience &
+High for the separate plant. Supports composition-dependent temperature selection, not Hammerfest operating limits.\\
+
+Consequence of low temperature in downstream recovery &
+Pentane solids / plugging &
+``Pentanes that carried over with reinjected butane caused plugging ... and in the tubes of the main cryogenic heat exchanger.'' &
+Pentanes carried over with reinjected butane caused plugging in the LNG pump suction and main cryogenic heat exchanger. &
+OGJ (2004), Section ``The formation of solids''. &
+\url{https://www.ogj.com/refining-processing/gas-processing/lpg-markets/article/17231137/optimized-lpg-extraction-improves-lng-high-heating-value} &
+LNG general &
+Operating experience &
+High for GL1-Z; not evidence of a Hammerfest event.\\
+
+NG1A exchanger type &
+Plate-fin &
+Figure 2.5 labels NG1A ``Plate-finne v.v.'' &
+Plate-fin heat exchanger. &
+Jensen (2003), Figure 2.5, p.7. &
+\url{https://skoge.folk.ntnu.no/diplom/diplom03/jensen/1_Rapporten/Rapporten.pdf} &
+Hammerfest &
+Plant design &
+High.\\
+
+NG1B exchanger type &
+Plate-fin &
+Figure 2.5 labels NG1B ``Plate-finne v.v.'' &
+Plate-fin heat exchanger. &
+Jensen (2003), Figure 2.5, p.7. &
+\url{https://skoge.folk.ntnu.no/diplom/diplom03/jensen/1_Rapporten/Rapporten.pdf} &
+Hammerfest &
+Plant design &
+High.\\
+
+NG2 / NG3 exchanger type &
+Spiral-wound &
+Figure 2.5 labels NG2 and NG3 ``Spiral v.v.'' &
+Spiral heat exchangers. &
+Jensen (2003), Figure 2.5, p.7. &
+\url{https://skoge.folk.ntnu.no/diplom/diplom03/jensen/1_Rapporten/Rapporten.pdf} &
+Hammerfest &
+Plant design &
+High.\\
+
+Hammerfest precooling exchanger type, independent confirmation &
+Plate-fin &
+``Liquefaction and subcooling take place in the SWHEs and precooling in a plate-fin heat exchanger.'' &
+Liquefaction and subcooling use spiral-wound exchangers; precooling uses a plate-fin exchanger. &
+Mosbergvik (2007), OGJ, Section ``Snøhvit plant design''. &
+\url{https://www.ogj.com/general-interest/hse/article/17228683/special-report-statoil-to-begin-snhvit-lng-
