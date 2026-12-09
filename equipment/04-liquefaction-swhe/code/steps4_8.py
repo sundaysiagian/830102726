@@ -5,13 +5,15 @@ temperature follows from the MV and the disturbances. The design point is the no
 steps 1-3: P_low 2.0 bar, LR flow set by the compressor's 42 m3/s (Bernocchi et al. 2007),
 common hot outlet -78.60 C, UA 6.698 MW/K.
 
-Step 7 objective:  J = W_LR + k_down (T_out + 78.60)
-  W_LR    liquefaction compressor, isentropic 90 % (Jensen & Skogestad 2006)
-  k_down  price of the gas and SR leaving NG2 warmer, paid by the subcooling cycle:
-          (heat per K carried by NG + SR out of NG2) / (COP of the SUB cycle)
-          Both terms are computed here, not assumed.
+Step 7 objective:  J = W_LR + V_down(T_out),  V_down(-78.60 C) = 0
+  W_LR    liquefaction compressor, adiabatic 75 % (Jensen 2003 p.18, one basis with eq. 1 and 2)
+  V_down  full-plant cost of the NG2 outlet temperature: optim/mfc/downstream.py --k 3 holds it,
+          re-optimises the SR cycle, SR power x 10.107 x 1.2, cubic fit
+          (results/downstream_Tng3_plant.json; data -77.1 ... -67.5 C, below that extrapolated)
+  k_down  first-order check: (heat per K carried by NG + SR out of NG2) / (COP of the SUB cycle),
+          SR power at 75 %.
 """
-import os, sys
+import json, os, sys
 import numpy as np
 _here = os.path.dirname(os.path.abspath(__file__))
 for _p in (_here, os.path.join(_here, '..', '..', '01-seawater-cooler', 'code')):
@@ -25,6 +27,14 @@ DP = lchx.DP
 P_NG3 = {'NG': 62e5 - 3.5*DP, 'SR': 38e5 - 3.5*DP}       # mean pressure in NG3 [B1 extended]
 W_SR_MODEL = 3.6479 + 0.9776          # MW, SR1+SR2 in optim/mfc at the 1 kmol/s scale
 TG_COLD = np.arange(115.0, 215.0 + 1e-9, 0.2)            # K, down to the LNG temperature
+PLANT_JSON = os.path.join(_here, '..', 'results', 'downstream_Tng3_plant.json')
+COST = os.environ.get('LCHX_COST', 'plant')
+
+
+def v_down(Tout_C):
+    """W. Full-plant cost of the NG2 outlet temperature, zero at the fit's T_ref (-78.6 C)."""
+    v = json.load(open(PLANT_JSON))
+    return float(np.polyval(v['coef_MW'], Tout_C - v['T_ref_C'])) * 1e6
 
 
 def k_down(Tout, scale_ng):
@@ -39,7 +49,7 @@ def k_down(Tout, scale_ng):
                                          - np.interp(T_LNG+K, TG_COLD, tabs[s][0]))
                  for s in ('NG', 'SR'))                   # W
     n_ng = KGH['NG']/3600/(Z['NG'] @ MW/1000)
-    W_sr = W_SR_MODEL*1e6 * (n_ng/1000.0)                 # W, scaled to the plant
+    W_sr = W_SR_MODEL*1e6 * (n_ng/1000.0) * lchx.ETA_JS / lchx.ETA   # W, scaled to the plant, at 75 %
     cop = Q_schx / W_sr
     return dHdT/cop, dHdT, Q_schx, W_sr, cop
 
@@ -62,12 +72,15 @@ if __name__ == '__main__':
 
     def J(d, P_low, kd, Tref):
         W, info = lr_power(d, P_low)
-        return W + kd*(d['Tout'] - K - Tref), W, info
+        lin = W + kd*(d['Tout'] - K - Tref)
+        if COST == 'plant':
+            return W + v_down(d['Tout'] - K) - v_down(Tref), W, dict(info, J_lin=lin)
+        return lin, W, dict(info, J_lin=lin)
 
     print(f"\n--- Step 7, response to the MV (operation mode, UA fixed at {UA_D/1e6:.3f} MW/K) ---")
-    print(f"{'P_low':>6} {'Tout C':>8} {'LR t/h':>8} {'Q MW':>7} {'W MW':>7} {'k_down term':>12} {'J MW':>8} {'pinch':>6}")
-    base = None
-    for Pb in [2.0, 2.2, 2.4, 2.6, 2.8, 3.0]:
+    print(f"{'P_low':>6} {'Tout C':>8} {'LR t/h':>8} {'Q MW':>7} {'W MW':>7} {'J lin MW':>9} {'J MW':>8} {'pinch':>6}")
+    base = None; scan = []
+    for Pb in np.round(np.arange(2.0, 3.201, 0.05), 3):
         d = operate(S, Pb*1e5, UA_D)
         if d is None:
             print(f"{Pb:6.2f}   infeasible (cold outlet warmer than the hot inlet)")
@@ -75,7 +88,9 @@ if __name__ == '__main__':
         Jv, W, info = J(d, Pb*1e5, kd, Tnom)
         if base is None: base = Jv
         print(f"{Pb:6.2f} {d['Tout']-K:8.2f} {d['mc']*3.6:8.0f} {d['Q']/1e6:7.2f} {W/1e6:7.2f} "
-              f"{kd*(d['Tout']-K-Tnom)/1e6:12.2f} {Jv/1e6:8.2f} {d['pinch']:6.2f}")
+              f"{info['J_lin']/1e6:9.3f} {Jv/1e6:8.3f} {d['pinch']:6.2f}")
+        scan.append(dict(P_low=float(Pb), Tout=float(d['Tout']-K), W=W/1e6, J=Jv/1e6, J_lin=info['J_lin']/1e6,
+                         F_LR=float(d['mc']*3.6), pinch=float(d['pinch'])))
     S.P_low = lchx.P_LOW0
 
     print(f"\n--- Step 4, disturbances (at the nominal MV, UA fixed) ---")
@@ -103,5 +118,7 @@ if __name__ == '__main__':
     print(f"  C2 superheat >= 10 K (J&S 2006):         {SH_OUT:.1f} K, ACTIVE")
     print(f"  C3 positive gap everywhere:              min {d0['dT'].min():.2f} K, satisfied")
     print(f"  C4 UA <= design {UA_D/1e6:.3f} MW/K:            {d0['UA']/1e6:.3f} MW/K, ACTIVE by construction")
+    json.dump(dict(cost=COST, k_down_kW_per_K=kd/1e3, Tnom=Tnom, UA=UA_D, scan=scan),
+              open(os.path.join(_here, '..', 'results', 'lchx_steps4_8.json'), 'w'), indent=1)
     print(f"  C5 cold outlet colder than hot inlet:    {dew_T(lchx.P_LOW0)+SH_OUT-K:.2f} vs {T_IN:.1f} C, "
           f"margin {T_IN-(dew_T(lchx.P_LOW0)+SH_OUT-K):.2f} K")

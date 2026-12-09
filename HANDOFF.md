@@ -292,10 +292,20 @@ Equipment: the liquefaction heat exchanger NG2 (we call it LCHX), the main cryog
 Paste: "Read HANDOFF.md in https://github.com/sundaysiagian/830102726 (or W15) first, then do the Next task in section 10."
 
 **Next task: equipment 4, resolve k_down, then steps 9-12.**
-k_down for eq. 4 is replaced the same way as eq. 2: finish the march `optim/mfc/downstream.py --k 3`
-(output `downstream_Tng3_N16.json`; warm side from -75.87 C at 0.125 K steps, cold side still to do,
-to about -90 C), fit it with `equipment/tools/fit_downstream.py <json> 10.107 <T_ref> 2 <out> MW 1.2`,
-rerun eq. 4 with the dew-point fix and the 75 % basis, then steps 9-12 as the precooler.
+**State 9 Dec (late).** March done: `optim/mfc/results/downstream_Tng3_N16.json`, 70 points,
+-77.1 ... -67.5 C (colder stops: SR low pressure at its 2 bar bound). SR power jitters by about
++-0.3 MW at plant scale between neighbouring points (the split between cycles is not unique at the
+re-optimum; total W is smooth), so the cubic fit is used: `results/downstream_Tng3_plant.json`
+(= `_deg3`), rms 134 kW, slope 0.6 (-77) / 0.85 (-75) / 1.4 (-72) / 1.9 (-70) / 2.8 (-67.5) MW/K.
+Strongly convex: no single linear price describes it. Linear check at 75 %: k_down = 2.384 MW/K /
+COP 1.633 = 1460 kW/K.
+`code/steps4_8.py` rerun (75 %, plant cost, P_low 2.0-2.9 bar in 0.05 steps, `results/lchx_steps4_8.json`):
+J (plant) has an **interior minimum at P_low 2.80 bar, Tout -70.85 C, J 25.80 MW** (31.48 at 2.0 bar);
+J (linear 1460) falls monotonically to the feasibility edge (2.90 bar, pinch 0.01 K). At 2.80 bar
+the pinch is 0.80 K, so a 1 K minimum approach would bind at about 2.77 bar; J is flat there
+(25.83 at 2.75). Next: steps 9-12 (one MV, so a 1-D scan + IPOPT on the rigorous model, approach
+constraint in the NLP, sensitivity to dTmin and to the fit degree, SOC over the step 4
+disturbances, pairing + FOPTD + SIMC), then the PDF and guide (copy `annotate_precooler.py`).
 
 *Carry these over from the precooler (section 7), because equipment 4's optimum also sits at a
 constraint edge and the same three traps apply:* put every active constraint in the NLP, not only
