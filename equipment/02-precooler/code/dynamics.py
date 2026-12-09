@@ -1,15 +1,17 @@
 """Precooler: control loops for the active constraints, a first-order dynamic model, SIMC vs Ziegler-Nichols.
 
-Active constraints at the optimum (steps 10-12): C1 (T1 <= -21 C) and C7 (warm-end approach of NG1B,
-which with T1 held fixes P_LP). Pairing:
+Active constraint at the optimum (steps 10-12, full-plant cost): C1 (T1 <= -21 C) only; C7 is inactive
+and P_LP is a free degree of freedom. Pairing:
   loop 1  CV T1, NG out of NG1A      MV P_MP, MP suction pressure    TC cascaded onto the MP suction PC
-  loop 2  CV P_LP, at the C7 bound   MV LP compressor stage           PC (step 12: P_LP constant is exactly optimal)
+  loop 2  CV F_LP, PR flow through the LP stage (best single CV of step 12)
+          MV P_LP setpoint            FC cascaded onto the LP suction PC (inner loop: vapour residence time)
 Loop 1 model, first order plus delay:
   gain   k = dT1/dP_MP at the operating point (central difference on the rigorous model)
   lag    tau = C_A / W_A, the heat capacity of NG1A's metal and hot fluid hold-up (Jensen 2003, Table E.4:
          mass 90 t, stream volumes) over the heat-capacity flow of its hot streams, Q_A / (T_in - T1)
   delay  theta, temperature measurement and the inner pressure loop            [ASUMSI]
-Loop 2 time scale: vapour residence time of NG1B's boiling side (Table E.4 volume, Table E.5 flow).
+Loop 2 model, first order plus delay: gain dF_LP/dP_LP with T1 held, lag C_B / W_B (NG1B metal 70 t and
+hot hold-up, Table E.4), delay THETA_F; inner PC time scale = vapour residence time of NG1B's boiling side.
 
 Run: python3 dynamics.py  -> ../results/dynamics.json, ../precooler_dynamics.png
 """
@@ -43,16 +45,19 @@ M_METAL_A = 90e3              # kg, NG1A, Jensen 2003 Table E.4
 C_AL = 900.0                  # J/(kg K), aluminium near 300 K (Incropera, Table A.1: 903)  [Sebagian]
 V_HOT_A = {'NG': 7.0, 'PR': 7.0, 'LR': 5.0, 'SR': 5.0}      # m3, Jensen 2003 Table E.4 (streams 2-5)
 V_COLD_B = 14.0               # m3, NG1B stream 1 (PR evaporating, LP), Table E.4
+M_METAL_B = 70e3              # kg, NG1B, Jensen 2003 Table E.4
+V_HOT_B = {'NG': 10.0, 'PR': 6.0, 'LR': 4.0, 'SR': 4.0}     # m3, Jensen 2003 Table E.4 (streams 2-5)
+THETA_F = 5.0                 # s, flow measurement + closed inner pressure loop        [ASUMSI]
 M_LP_VAP = 505572 / 3600      # kg/s, PR evaporating in NG1B, Table E.5
 THETA = 10.0                  # s, measurement + inner pressure loop                  [ASUMSI]
 
 
-def hold_up_capacity(T1):
-    """Heat capacity (J/K) of the hot fluid inside NG1A at its mean temperature."""
-    Tm = 0.5 * (12.0 + T1) + K
+def hold_up_capacity(T1, Tw=12.0, vols=None):
+    """Heat capacity (J/K) of the hot fluid inside a stage at its mean temperature (NG1A by default)."""
+    Tm = 0.5 * (Tw + T1) + K
     phase = {'NG': 'V', 'PR': 'L', 'LR': 'V', 'SR': 'V'}
     C = 0.0; parts = {}
-    for s, V in V_HOT_A.items():
+    for s, V in (V_HOT_A if vols is None else vols).items():
         z, Pp = P.Z[s], P.P_HOT[s]
         rho = pr.rho(z, Tm, Pp, phase[s])
         mw = float(np.dot(z, P.MW if hasattr(P, 'MW') else [28.0134, 16.0428, 30.069, 44.0956])) / 1e3
@@ -90,20 +95,42 @@ def main():
             nominal = r
     out['tunings'] = {str(k_): v for k_, v in res.items()}
 
-    # loop 2: vapour residence time on NG1B's boiling side
-    Pl = S.plp_max(T1=T1)
+    # loop 2, outer: F_LP -> P_LP setpoint, at the optimum P_LP with T1 held (C1 active, C7 inactive)
+    ip = json.load(open(os.path.join(OUT, 'ipopt.json')))['rigorous']
+    Pl = ip['P_LP'] * 1e5
+    dpl = 0.05e5
+    rp, rm, r0 = S.full(a0, Pm0, Pl + dpl, d), S.full(a0, Pm0, Pl - dpl, d), S.full(a0, Pm0, Pl, d)
+    kF = (rp['F_LP'] - rm['F_LP']) / (2 * dpl / 1e5)                 # t/h per bar
+    Q_B = S.stageB(a0, Pl, d)['Q']
+    W_B = Q_B / (T1 - r0['T2'])                                        # W/K, hot streams of NG1B
+    C_flB, partsB = hold_up_capacity(r0['T2'], Tw=T1, vols=V_HOT_B)
+    C_B = M_METAL_B * C_AL + C_flB
+    tauF = C_B / W_B
+    rF = TU.compare(kF, tauF, THETA_F)
+    out['loop2'] = dict(P_LP=Pl / 1e5, F_LP=r0['F_LP'], T2=r0['T2'], k_tph_per_bar=kF, Q_B_MW=Q_B / 1e6,
+                        W_B_MW_per_K=W_B / 1e6, C_metal_MJ_per_K=M_METAL_B * C_AL / 1e6,
+                        C_fluid_MJ_per_K=C_flB / 1e6, tau_s=tauF, theta_s=THETA_F,
+                        tunings={n: {kk: vv for kk, vv in v.items() if kk not in ('t', 'y', 'u')} for n, v in rF.items()})
+    print(f'Loop 2 (F_LP -> P_LP sp): P_LP {Pl/1e5:.3f} bar, F_LP {r0["F_LP"]:.1f} t/h, k = {kF:.1f} t/h per bar')
+    print(f'  Q_B {Q_B/1e6:.1f} MW, W_B {W_B/1e6:.3f} MW/K; C metal {M_METAL_B*C_AL/1e6:.1f} + fluid {C_flB/1e6:.1f} MJ/K '
+          f'-> tau {tauF:.1f} s, theta {THETA_F:.0f} s')
+    for n, v in rF.items():
+        print(f'  {n:4s}: Kc {v["Kc"]:.5f} bar per t/h, tauI {v["tauI"]:.1f} s, Ms {v["Ms"]:.2f}, GM {v["GM"]:.2f}, '
+              f'PM {v["PM"]:.0f} deg, IAE sp {v["IAE_sp"]:.1f} d {v["IAE_d"]:.1f}, overshoot {v["overshoot_pct"]:.0f} %')
+
+    # loop 2, inner: LP suction pressure, vapour residence time on NG1B's boiling side
     Tv = P.dew_T(Pl) + S.SH_LP                     # K, vapour at the outlet (dew + superheat)
     rho_v = pr.rho(P.Z['PR'], Tv, Pl, 'V')
     tau_P = V_COLD_B * rho_v / M_LP_VAP
     out.update(P_LP=Pl / 1e5, rho_LP_vap=rho_v, tau_P_s=tau_P)
-    print(f'Loop 2 (P_LP): vapour {rho_v:.1f} kg/m3 in {V_COLD_B:.0f} m3, flow {M_LP_VAP:.0f} kg/s -> residence {tau_P:.2f} s '
-          f'({tau/tau_P:.0f}x faster than loop 1)')
+    print(f'Inner PC (P_LP): vapour {rho_v:.1f} kg/m3 in {V_COLD_B:.0f} m3, flow {M_LP_VAP:.0f} kg/s -> residence {tau_P:.2f} s '
+          f'({tauF/tau_P:.0f}x faster than the F_LP loop, {tau/tau_P:.0f}x faster than loop 1)')
     json.dump(out, open(os.path.join(OUT, 'dynamics.json'), 'w'), indent=1, default=float)
-    return out, nominal
+    return out, nominal, rF
 
 
 if __name__ == '__main__':
-    out, r = main()
+    out, r, rF = main()
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
     plt.rcParams.update({'font.size': 9, 'axes.labelsize': 9, 'xtick.labelsize': 8, 'ytick.labelsize': 8, 'axes.titlesize': 9})
     fig, (a1, a2) = plt.subplots(2, 1, figsize=(7.2, 4.6), sharex=True)

@@ -159,3 +159,19 @@ SWHE. The 1.17 MW difference is therefore mostly our assumed 1.0 K approach, not
 loss, and the document says so rather than claiming a saving. Establishing the real warm-end
 approach is now the open question for this equipment, ahead of any CV selection.
 
+
+## 9 Dec 2026 — precooler on the full-plant cost and the 75 % basis (audit 8 Dec, fix order b-f)
+
+Replaced the linear k_down by the full-plant downstream cost: T2 held in `optim/mfc` (k = 2), LR + SR
+re-optimised, scaled x 10.107 x 1.2, quadratic fit, slope 1409-1450 kW/K. Compressors at Jensen
+2003's 75 %. The optimum moves from the C1 + C7 corner to an interior P_LP: P_MP 8.6999 / P_LP
+3.5844 bar, J 60.105 MW, only C1 active (0.517 MW/K). Reason: along C1 the compressor saving per K
+of T2 falls from 1.83 to 1.30 MW/K while the downstream cost per K stays at 1.41-1.45; they cross
+at T2 -50.75 C. The linear price (1120 kW/K at 75 %) lies below the saving everywhere, which is
+why the 8 Dec result sat at the corner; the flip is between 1250 and 1300 kW/K.
+
+Consequences. The 1 K warm-end approach no longer decides anything (C7 inactive up to 3 K).
+Statoil's 3.3 bar is 0.125 MW above the optimum and corresponds to a ~6 K approach. SOC: F_LP is
+the best single CV (worst loss 0.012 MW); structure T1 -> P_MP (C1) and F_LP -> P_LP, SIMC tuning.
+The 8 Dec "1.17 MW is the approach, not recoverable loss" statement and the "large SWHE" wording
+are withdrawn (NG1A/B are PFHE).

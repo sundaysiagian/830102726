@@ -54,7 +54,7 @@ def main():
     cs = ax.contour(PM, PL, J, levels=lv[::4], colors='w', linewidths=0.5, alpha=0.8)
     ax.clabel(cs, levels=cs.levels[:-1], fmt='%.0f', fontsize=7)   # the top level runs along the bottom spine
     cb = fig.colorbar(cf, ax=ax, pad=0.015)
-    cb.set_label('J = daya kompresor PR + harga $T_2$ (MW)')
+    cb.set_label('J = daya kompresor PR + biaya hilir dari $T_2$ (MW)')
 
     # infeasible: NG1B cannot run at all (no solution on the grid)
     ax.contourf(PM, PL, np.isnan(J).astype(float), levels=[0.5, 1.5],
@@ -83,16 +83,22 @@ def main():
     ax.annotate('titik operasi Statoil (8,7; 3,3) bar', xy=(8.74, 3.3), xytext=(9.15, 3.08),
                 fontsize=8, va='center', zorder=6, bbox=BOX,
                 arrowprops=dict(arrowstyle='-', lw=0.7, color='k'))
-    oc = ip['corner']
-    ax.plot(oc['P_MP'], oc['P_LP'], '*', mfc='w', mec='k', ms=15, mew=1.1, zorder=5)
-    ax.annotate(f"optimum ({oc['P_MP']:.2f}; {oc['P_LP']:.2f}) bar\nC1 dan C7 aktif",
+    oc, op = ip['corner'], ip['rigorous']
+    ax.plot(oc['P_MP'], oc['P_LP'], 's', mfc='#1f4ea1', mec='k', ms=6, zorder=5)
+    ax.annotate(f"sudut C1 dan C7 ({oc['P_MP']:.2f}; {oc['P_LP']:.2f}) bar".replace('.', ','),
                 xy=(oc['P_MP'] - 0.04, oc['P_LP']), xytext=(7.68, 4.42), fontsize=8,
                 va='center', ha='left', zorder=6, bbox=BOX,
                 arrowprops=dict(arrowstyle='-', lw=0.7, color='k'))
-
+    ax.plot(op['P_MP'], op['P_LP'], '*', mfc='w', mec='k', ms=15, mew=1.1, zorder=6)
+    ax.annotate(f"optimum ({op['P_MP']:.2f}; {op['P_LP']:.2f}) bar\nhanya C1 aktif".replace('.', ','),
+                xy=(op['P_MP'] + 0.05, op['P_LP']), xytext=(9.15, 3.72), fontsize=8,
+                va='center', ha='left', zorder=6, bbox=BOX,
+                arrowprops=dict(arrowstyle='-', lw=0.7, color='k'))
+    # C1 violated to the right of the line
+    ax.axvspan(pm_c1, PM[-1], color='w', alpha=0.35, zorder=2, lw=0)
     ax.set_xlabel('Tekanan PR tahap MP, $P_{MP}$ (bar)')
     ax.set_ylabel('Tekanan PR tahap LP, $P_{LP}$ (bar)')
-    ax.set_title('Biaya J atas dua tekanan PR: optimum di sudut C1 dan C7')
+    ax.set_title('Biaya J atas dua tekanan PR: optimum pada C1, $P_{LP}$ di dalam daerah layak')
     ax.set_xlim(PM[0], PM[-1]); ax.set_ylim(PL[0], PLMAX_PLOT)
     fig.tight_layout()
     out = os.path.join(HERE, '..', 'precooler_step9_contour.png')

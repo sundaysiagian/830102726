@@ -44,7 +44,7 @@ One folder and one 1–12 PDF per equipment. Order follows the NG path first, th
 | # | Equipment (site key) | Folder / PDF | Status |
 |---|---|---|---|
 | 1 | Feed gas seawater cooler (`swcooler`, NG part) | `equipment/01-seawater-cooler/` | **Reworked 9 Dec (v3)**: Jensen 2003 / Statoil basis matching the precooler inlet, MVs seawater flow + bypass, full-plant outlet price, J vs T_so figure, PID pairing, FOPTD + SIMC vs ZN. PDF + guide rebuilt (10 pages, 31-entry table: 10 Terkonfirmasi / 10 Sebagian / 11 Belum). Code `code/v3*.py`; the v2 files stay for history. |
-| 2+3 | **Precooler NG1A + NG1B, merged** (NG + PR liquid + LR + SR hot, PR evaporating at two pressures) (`pfhe`) | `equipment/02-precooler/` | **Done and corrected 8 Dec — ready to present.** Merged model steps 1-12 computed (`code/precooler.py`, `code/steps4_8.py`, `code/steps9_12.py`, `results/*.json`, figures `precooler_step3_composite.png`, `precooler_step9_contour.png`); NG-only check in `ng-only-check/`. 1-12 PDF written: `precooler-1 to 12.tex/.pdf` (10 pp, Indonesian) — page 1 gives the three merge reasons, both figures embedded, assumption table at the end. Guide copy `precooler-1 to 12 (panduan).pdf`. Assumption table has 25 entries. Guide copy is rebuilt by `code/annotate_precooler.py`. See section 7 for what the 8 Dec correction changed. |
+| 2+3 | **Precooler NG1A + NG1B, merged** (NG + PR liquid + LR + SR hot, PR evaporating at two pressures) (`pfhe`) | `equipment/02-precooler/` | **Reworked 9 Dec**: 75 % basis, full-plant downstream cost from `optim/mfc` (k_down only as check), interior optimum with C1 active and C7 inactive, sensitivity to k, C1 and C7 limits, J-vs-CV figure, SOC picks F_LP, PID pairing + FOPTD + SIMC vs ZN. PDF + guide rebuilt (12 pages, 30-entry table: 6 Terkonfirmasi / 18 Sebagian / 6 Belum). See section 7. |
 | 4 | Liquefaction SWHE NG2 (`lchx`) — multistream: NG + LR + SR hot, LR boiling | `equipment/04-liquefaction-swhe/` | **In progress.** Steps 1-3 done (`code/lchx.py`, figure `lchx_step3_composite.png`, `results/lchx_steps1_3.json`), see section 11. Next: steps 4-8. |
 | 5 | Subcooling SWHE NG3 (`schx`) — multistream: NG + SR hot, SR boiling | `equipment/05-subcooling-swhe/` | Not started. **Kept separate from 4** (decided 7 Dec, section 11). |
 | 6 | Refrigerant seawater coolers and PR condenser (`swcooler`, refrigerant part) | `equipment/06-ref-sw-coolers/` | Not started (reuses model of #1) |
@@ -164,28 +164,58 @@ each only visible once the one before it was fixed:
    < 0.001 MW), and C7 at 1 K approach is 4.011 bar, not 4.000. The scan in `optimum()` stays (it is
    robust either way); the PDF's step 11 check 4 must be rewritten.
 
-**Result after the correction** (`results/ipopt.json`, `results/soc.json`, run 8 Dec):
+**Superseded 9 Dec.** The 8 Dec result (corner C1 + C7, J 48.558 MW, SOC = active-constraint control,
+"1.17 MW is the warm-end approach") was built on the linear k_down and the 90 % efficiency. Both are
+replaced; see the next subsection. Do not quote the 8 Dec numbers.
 
-| | old document | corrected |
-|---|---|---|
-| k_down | 1782 kW/K | **933 kW/K** |
-| optimum | interior, P_LP 2.32 bar | **corner C1 and C7**, P_MP 8.6997 / P_LP 4.0000 bar |
-| J | 47.09 MW | **48.558 MW** (T1 -21.00, T2 -47.59 C) |
-| gap to Statoil (8.7, 3.3) | 2.6 MW | **1.17 MW (2.3%)** |
-| active constraints | C1 only | **C1 (0.648 MW/K) and C7 (0.140 MW/K)** |
+### State 9 Dec: full-plant cost, 75 % basis -> interior optimum, C1 only
 
-**SOC collapses to active-constraint control.** Two MVs, two active constraints, no unconstrained
-DOF. The P_LP row of F is exactly zero, so optimal P_LP is the same in all 27 disturbance cases:
-holding P_LP is exactly optimal (loss 0.0000, 0 infeasible) and the nullspace H = (0, 10, 0, 0)
-can only pick P_LP itself, so `c = Hy` is identical to it. T2 and F_LP cost about 0.145 MW worst
-case and are infeasible in 12 of 27; compressor power 0.572 MW and 15 of 27.
+**Basis.** Compressors adiabatic 75 % (Jensen 2003 p.18 "Det brukes en virkningsgrad på 75 %";
+`precooler.ETA = 0.75`, `ETA_JS = 0.90` for anything taken from optim/mfc). Downstream cost
+`V_down(T2)` from `optim/mfc/downstream.py --k 2`: T2 held, LR + SR re-optimised, power x 10.107
+(NG into NG1B) x 1.2 (90 -> 75 %), quadratic fit `results/downstream_Tng2_plant.json`, slope
+1409 / 1427 / 1450 kW/K at -57.7 / -53 / -46.75 C, rms 44 kW. Below -57.7 C the J&S PR low pressure
+hits its 2 bar bound (cold side of the march cannot go further): extrapolation there. Linear
+k_down = 933 x 0.90/0.75 = **1120 kW/K** kept only as the first-order check (`PRECOOLER_COST=linear`).
 
-**The honest headline.** Back-off from C7 costs about 1.2 MW/bar (0.10 bar -> +0.10 MW;
-0.50 bar -> +0.72 MW, warm-end gap 4.40 K). Statoil's 3.3 bar is roughly a 0.7 bar back-off, i.e.
-a warm-end approach near 5 K, an ordinary margin for a large SWHE. So most of the 1.17 MW is the
-difference between our assumed 1.0 K and the plant's real approach, **not recoverable loss**.
-Do not present it as waste. Pinning down the right warm-end approach now matters more than the
-whole CV selection, and is the open question for this equipment.
+**Result** (`results/ipopt.json`, `soc.json`, `sensitivity.json`, `cost_cv.json`, `dynamics.json`):
+
+| | value |
+|---|---|
+| optimum (IPOPT, 5 starts) | P_MP 8.6999, **P_LP 3.5844 bar**, J_spline 60.1049 MW |
+| rigorous at that point | J 60.1048 MW, T1 -21.000, T2 -50.75 C, W_PR 56.89 MW (< 65 MW driver, Brighenti 2007) |
+| multipliers | **C1 0.517 MW/K, C7 0.000** -> C1 only |
+| scan along C1 (61 pts) | min P_LP 3.576 bar, J 60.1047 MW |
+| corner C1 + C7 (4.0114 bar) | J 60.3567 MW (+0.252) |
+| Statoil (8.7, 3.3) | J 60.2297 MW (+0.125, 0.2 %) = C7 with dTmin 6 K |
+| grid optimum | 60.359 at (8.6, 3.5) |
+
+Why interior: along C1 the PR compressor saving per K of T2 falls (1.83 MW/K at -57.7 C,
+1.54 at -53, 1.30 at -47.6) while the downstream cost per K rises slightly (1.41 -> 1.45). They
+cross at T2 -50.75 C (1.435 MW/K). The linear 1.12 MW/K is always below the saving -> corner.
+
+**Sensitivity** (`sensitivity.py`): linear k flips corner -> interior between 1250 and 1300 kW/K
+(plant slope 11 % above). T1max -25 ... -17 C: P_LP* 3.29 ... 3.93, J 62.64 ... 58.54, C1 always
+active. dTmin 0.5-3 K: C7 inactive; 4 K touches at 3.57; 6 K active at 3.30 (= Statoil). Efficiency:
+W_PR x1.21 and V_down x1.20 from 90 to 75 %, so the optimum hardly moves (not recomputed at 90 %).
+
+**SOC** (27 cases, loss NaN when a limit is violated): P_LP const 0.1226 / 0.2004 MW (mean/worst),
+T2 0.1718 / 0.2728, **F_LP 0.0049 / 0.0118**, W 0.0636 / 0.2450 (11 infeasible), c = Hy
+0.0026 / 0.0070 with H = (-0.735, 6.666, -0.00245, 1.2e-8) on (T2, P_LP, F_LP, W). Chosen: F_LP.
+
+**Control** (`dynamics.py`): loop 1 TC T1 -> MP suction PC: k 4.717 K/bar, tau 26.3 s (81.0 + 12.2
+MJ/K over 3.540 MW/K), theta 10 s [ASUMSI]; SIMC Kc 0.279 bar/K tauI 26.3 Ms 1.59; ZN 0.457 / 29.4,
+Ms 2.27, overshoot 28 %. Loop 2 FC F_LP -> LP suction PC: k -151.5 (t/h)/bar, tau 36.4 s (63.0 +
+12.5 MJ/K over 2.077 MW/K), theta 5 s [ASUMSI]; SIMC -0.0240 bar/(t/h) tauI 36.4 Ms 1.59; ZN
+-0.0358 / 15.8, Ms 2.51, overshoot 52 %. Inner PC residence 0.63 s. SIMC chosen (ZN overshoot
+would push T1 past C1).
+
+**PDF** rebuilt 9 Dec: 12 pages (step 7 and 8 on separate pages, implementation page), figures
+`precooler_step9_contour.png`, `precooler_cost_cv.png` (J vs P_LP and F_LP along C1, every
+constraint line, plant vs linear cost), `precooler_dynamics.png`. Table 30 entries:
+6 Terkonfirmasi / 18 Sebagian / 6 Belum (was 4/14/7 of 25). Most decisive: the downstream cost
+(11 % above the flip), then C1's value (0.517 MW/K). The "large SWHE" wording is gone (NG1A/B are
+PFHE; Statoil's 3.3 bar matches a ~6 K warm-end approach).
 
 ## 8. File map
 - `equipment/01-seawater-cooler/seawatercooler-1 to 12.pdf`: the 12 steps, ending with the assumption table (clean version).
@@ -262,6 +292,10 @@ Equipment: the liquefaction heat exchanger NG2 (we call it LCHX), the main cryog
 Paste: "Read HANDOFF.md in https://github.com/sundaysiagian/830102726 (or W15) first, then do the Next task in section 10."
 
 **Next task: equipment 4, resolve k_down, then steps 9-12.**
+k_down for eq. 4 is replaced the same way as eq. 2: finish the march `optim/mfc/downstream.py --k 3`
+(output `downstream_Tng3_N16.json`; warm side from -75.87 C at 0.125 K steps, cold side still to do,
+to about -90 C), fit it with `equipment/tools/fit_downstream.py <json> 10.107 <T_ref> 2 <out> MW 1.2`,
+rerun eq. 4 with the dew-point fix and the 75 % basis, then steps 9-12 as the precooler.
 
 *Carry these over from the precooler (section 7), because equipment 4's optimum also sits at a
 constraint edge and the same three traps apply:* put every active constraint in the NLP, not only
@@ -469,3 +503,6 @@ feasibility edge, near 2.75-2.85 bar.
 5. Smaller: IPOPT runs on a spline surrogate (flagged; acceptable for 2 MVs at a corner); compressor discharge 58 vs 76 °C unexplained; no search prompt was issued for the decisive limits (C1, C7, k_down basis).
 
 **Fix order:** (a) search prompt for C1, C7 and the compressor data; (b) replace k_down by the full-plant cost from `optim/mfc` for eq. 2 and eq. 4, keep k_down only as the first-order check, show the optimum against the limit values (C1, C7) as sensitivity; (c) one data basis from feed to LNG (Statoil/Jensen 2003, J&S as benchmark) and redo eq. 1 on it together with the section 6 rework; (d) CV-space contour figures; (e) PID pairing + first-order dynamic model + SIMC for eq. 1 and eq. 2; (f) rebuild both PDFs, then continue eq. 4.
+
+**Fix order status, 9 Dec.** (a) done: answers in `research/02-ng-precooler/*-2026-12-09*.tex`, verified items in `context/papers/hammerfest-plant-sources.md` ("Verified 9 Dec"). (b) done for eq. 2 (section 7); eq. 4 march `optim/mfc/downstream.py --k 3` running (warm side at 0.125 K steps), fit and rerun pending. (c) done: eq. 1 v3 on the Jensen 2003 basis, compressors 75 %. (d) done for eq. 1 (`v3_cost_vs_Tso.png`) and eq. 2 (`precooler_cost_cv.png`). (e) done for eq. 1 and eq. 2. (f) both PDFs and guides rebuilt; eq. 4 next.
+Status counts after the rework: eq. 1 10/10/11 (was 7/11/8), eq. 2 6/18/6 (was 4/14/7).

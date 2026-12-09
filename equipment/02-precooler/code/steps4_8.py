@@ -24,6 +24,15 @@ K = 273.15
 HERE = os.path.dirname(os.path.abspath(__file__))
 T2_REF = -53.0
 K_DOWN = 933e3 * 0.90 / 0.75   # 933 kW/K at the J&S 90 % efficiency; at Jensen 2003's 75 %: 1120 kW/K
+PLANT_JSON = os.path.join(HERE, '..', 'results', 'downstream_Tng2_plant.json')
+
+
+def cost_T2(T2):
+    """W. Full-plant cost of T2 (optim/mfc, fitted), zero at T2_REF; linear K_DOWN if the fit is missing."""
+    if os.path.exists(PLANT_JSON):
+        v = json.load(open(PLANT_JSON))
+        return float(np.polyval(v['coef_MW'], T2 - v['T_ref_C'])) * 1e6
+    return K_DOWN * (T2 - T2_REF)
 
 
 def k_down_from_full_model(SB):
@@ -48,12 +57,12 @@ def evaluate(SA, SB, UA_A, UA_B, Pm, Pl, **kw):
         return None
     W, info = P.pr_power(a, b, Pm, Pl)
     T1, T2 = a['Tout'] - K, b['Tout'] - K
-    return dict(T1=T1, T2=T2, W=W / 1e6, J=(W + K_DOWN * (T2 - T2_REF)) / 1e6,
+    return dict(T1=T1, T2=T2, W=W / 1e6, J=(W + cost_T2(T2)) / 1e6, J_lin=(W + K_DOWN * (T2 - T2_REF)) / 1e6,
                 F_MP=a['mc'] * 3.6, F_LP=b['mc'] * 3.6, T_dis=info['T_dis'])
 
 
 def fmt(r):
-    return 'infeasible' if r is None else (f"T1 {r['T1']:7.2f} C  T2 {r['T2']:7.2f} C  W {r['W']:6.2f} MW  J {r['J']:6.2f} MW  "
+    return 'infeasible' if r is None else (f"T1 {r['T1']:7.2f} C  T2 {r['T2']:7.2f} C  W {r['W']:6.2f} MW  J {r['J']:6.2f} MW (linear {r['J_lin']:6.2f})  "
                                           f"PR MP {r['F_MP']:5.0f} t/h  PR LP {r['F_LP']:4.0f} t/h")
 
 

@@ -111,15 +111,15 @@ Satu alat multistream per tahap. Semua aliran panas digabung jadi satu kurva kom
 
 \begin{center}\includegraphics[width=\textwidth]{precooler_step3_composite.png}\end{center}
 
-\textbf{Hasil.}
-\begin{tabularx}{\textwidth}{@{}l l l l L@{}}
+\textbf{Hasil.}\\[2pt]
+{\small\begin{tabularx}{\textwidth}{@{}l l l l L@{}}
 \toprule
 Tahap & Beban panas & UA & Pinch & PR menguap dibutuhkan\\
 \midrule
 NG1A (MP) & 116,8 MW & 13,57 MW/K & 3,0 K (ujung dingin) & 1400 t/h vs 969 t/h (Tabel E.5), 1,44$\times$\\
 NG1B (LP) & 67,3 MW & 9,75 MW/K & 2,0 K (ujung dingin) & 574 t/h vs 506 t/h, 1,14$\times$\\
 \bottomrule
-\end{tabularx}
+\end{tabularx}}
 
 Beban NG1A terbagi: NG 16,2; PR cair 45,6; LR 45,1 (termasuk mengembun ke 11,7\,\% uap); SR 9,9 MW. NG1B: NG 16,4; PR cair 12,6; LR 16,6; SR 21,8 MW. Keduanya pinch di ujung dingin, jadi UA ditentukan di sana.
 
@@ -132,14 +132,14 @@ Variabel yang masuk precooler, berubah sendiri, dan tidak diatur di sini. UA tet
 
 \begin{tabularx}{\textwidth}{@{}l L l@{}}
 \toprule
-Disturbance & Penyebab & Pengaruh ke $J$ (nominal 49,73 MW)\\
+Disturbance & Penyebab & Pengaruh ke $J$ (titik Statoil 8,7 / 3,3 bar: 60,23 MW)\\
 \midrule
-Throughput (semua laju panas $\pm$10\,\%) & produksi kilang & 90\,\% $\to$ 44,18 MW; 110\,\% $\to$ 55,27 MW\\
-Suhu masuk aliran panas (10--14\,°C) & seawater cooler di hulu & 10\,°C $\to$ 48,55 MW; 14\,°C $\to$ 55,59 MW\\
-Suhu PR cair dari kondensor (10--16\,°C) & air laut lewat kondensor PR & 10\,°C $\to$ 49,00 MW; 16\,°C $\to$ 61,22 MW\\
+Throughput (semua laju panas $\pm$10\,\%) & produksi kilang & 90\,\% $\to$ 53,83 MW; 110\,\% $\to$ 66,61 MW\\
+Suhu masuk aliran panas (10--14\,°C) & seawater cooler di hulu & 10\,°C $\to$ 58,82 MW; 14\,°C $\to$ 67,27 MW\\
+Suhu PR cair dari kondensor (10--16\,°C) & air laut lewat kondensor PR & 10\,°C $\to$ 59,36 MW; 16\,°C $\to$ 74,04 MW\\
 \bottomrule
 \end{tabularx}
-Disturbance terkuat adalah suhu PR cair dari kondensor: pada 16\,°C biaya naik 11,5 MW. Artinya air laut, lewat kondensor PR, adalah gangguan utama precooler, sama seperti pada seawater cooler.
+Disturbance terkuat adalah suhu PR cair dari kondensor: pada 16\,°C biaya naik 13,8 MW. Artinya air laut, lewat kondensor PR, adalah gangguan utama precooler, sama seperti pada seawater cooler.
 
 \pt{Langkah 5. Manipulated variable}
 Dua MV: tekanan suction kompresor PR tahap MP ($P_{MP}$) dan tahap LP ($P_{LP}$). Keduanya menggeser suhu didih PR, jadi menggeser suhu keluar gas. Dua valve PR menjaga superheat di tiap tahap, bukan DOF optimasi.
@@ -150,21 +150,30 @@ Besaran terukur yang bisa dijaga di setpoint: suhu gas keluar NG1A ($T_1$), suhu
 %======================================================================
 \clearpage
 \pt{Langkah 7. Fungsi objektif}
-Hanya bagian yang dipengaruhi precooler: daya kompresor PR, ditambah harga suhu gas yang masuk ke likuefaksi.
+Hanya bagian yang dipengaruhi precooler: daya kompresor PR, ditambah biaya yang ditanggung siklus hilir (likuefaksi dan subcooling) karena suhu gas keluar NG1B.
 \[
-J = \underbrace{W_{PR}(P_{MP},P_{LP})}_{\text{daya kompresor PR}} \;+\; \underbrace{k_{down}\,(T_2 + 53\,^{\circ}\mathrm{C})}_{\text{harga suhu ke likuefaksi}}
+J = \underbrace{W_{PR}(P_{MP},P_{LP})}_{\text{daya kompresor PR}} \;+\; \underbrace{V_{down}(T_2)}_{\text{daya LR + SR yang bertambah}},\qquad V_{down}(-53\,^{\circ}\mathrm{C}) = 0 .
 \]
 
-\textbf{Daya kompresor PR.} Uap PR tahap LP (3,3 bar) dimampatkan ke $P_{MP}$, bercampur dengan uap tahap MP, lalu ke tekanan buang 25 bar. Isentropik dengan efisiensi 90\,\% (J\&S 2006). Tekanan buang 25 bar = 24 bar setelah kondensor + 2$\times$0,5 bar SW cooler \textbf{[asumsi]}. Pada titik nominal, $W_{PR}$ = 49,73 MW dan suhu buang 58\,°C, sedangkan Tabel E.5 memberi 76\,°C; efisiensi sekitar 0,6 akan mencocokkan (ditandai, bukan diubah).
+\textbf{Daya kompresor PR.} Uap PR tahap LP dimampatkan ke $P_{MP}$, bercampur dengan uap tahap MP, lalu ke tekanan buang 25 bar \textbf{[asumsi]} (24 bar setelah kondensor + 2$\times$0,5 bar). Kompresor adiabatik dengan efisiensi 75\,\%, sama seperti model Jensen:
+\begin{kutipan}{Jensen (2003), hlm.\,18 §4.2}
+Det brukes en virkningsgrad på 75 \%.
+\end{kutipan}
+(Dipakai efisiensi 75\,\%.) Pada titik Statoil (8,7; 3,3) bar, $W_{PR}$ = 60,23 MW dengan suhu buang 66,7\,°C; Tabel E.5 memberi 76\,°C. Pada 90\,\% (J\&S 2006) $W_{PR}$ = 49,73 MW dan suhu buang 58,1\,°C. Kompresor PR Hammerfest digerakkan motor 65 MWe:
+\begin{kutipan}{Brighenti dkk.\ (2007), LNG Industry, Tabel 1 (precooling, liquefaction, subcooling)}
+Driver rating (MWe) 65 32 65
+\end{kutipan}
 
-\textbf{Harga suhu ke likuefaksi.} Gas dan refrigeran yang keluar NG1B lebih hangat menambah beban SWHE likuefaksi dan subcooling. Literatur tidak memberi angka khusus, jadi $k_{down}$ dihitung dari model kilang kami, dengan pembilang dan penyebut menghitung aliran yang sama. Pembilang: panas per K yang benar-benar dibawa ke hilir, yaitu NG (0,797) + LR (0,328) + SR (0,970) = \textbf{2,103 MW/K}. PR tidak ikut: sisi panas PR berakhir di NG1B, jadi PR tidak membawa apa pun ke NG2. Penyebut: beban yang memang ditangani alat di hilir per satuan kerja, $(Q_{NG2}+Q_{NG3})/(W_{LR}+W_{SR})$ = 13,924 / 6,178 = \textbf{2,254} (dari \texttt{optim/mfc}). Jadi $k_{down}$ = 2,103 / 2,254 = \textbf{933 kW/K} [Sebagian]. Ini ekspansi Taylor orde satu, sama seperti $k_{plant}$ pada seawater cooler.
+\textbf{Biaya hilir $V_{down}$, dari model kilang penuh.} Suhu $T_2$ ditahan di model MFC berorientasi persamaan (\texttt{optim/mfc}, CasADi + IPOPT, siklus J\&S 2006), lalu seluruh variabel operasi siklus LR dan SR dioptimasi ulang dengan UA tetap dan LNG keluar $-155$\,°C. $V_{down}$ adalah daya LR + SR1 + SR2 pada optimum itu, dikurangi nilainya pada $-53$\,°C. Basis model itu 1 kmol/s; hasilnya dikali 10,107 (laju NG masuk NG1B, 613\,706 kg/h) dan 0,90/0,75 = 1,2 (efisiensi 90\,\% ke 75\,\%). Dua puluh titik $T_2$ dari $-57{,}7$ sampai $-46{,}75$\,°C di-fit polinom orde dua (rms 44 kW). Kemiringannya 1409 kW/K di $-57{,}7$\,°C, 1427 kW/K di $-53$\,°C, 1450 kW/K di $-46{,}75$\,°C. Di bawah $-57{,}7$\,°C tekanan rendah PR model J\&S menempel di batas 2 bar dan optimasi tidak bisa diteruskan; nilai di luar rentang itu adalah ekstrapolasi.
 
-\textbf{Respons ke MV.}
+\textbf{Pembanding orde satu.} Harga linear $k_{down}$ = 2,103 MW/K (panas per K NG + LR + SR yang dibawa ke NG2) dibagi COP hilir 1,878 = \textbf{1120 kW/K}. Angka ini dipakai sebagai cek: langkah 11 menunjukkan bahwa dengan harga linear optimum pindah ke sudut.
+
+\textbf{Respons ke MV} (sekitar titik Statoil).
 \begin{itemize}
-\item \textbf{$P_{MP}$} (7,7 $\to$ 9,7 bar): $T_1$ bergerak $-25{,}9 \to -16{,}6$\,°C, $J$ turun $52{,}7 \to 48{,}5$ MW. Monoton, jadi optimum ada di batas atas $P_{MP}$ (dibatasi C1).
-\item \textbf{$P_{LP}$} (2,0 / 2,5 / 2,9 / 3,3 / 3,7 / 4,0 bar): $T_2$ = $-64{,}8$ / $-60{,}0$ / $-56{,}4$ / $-53{,}0$ / $-49{,}9$ / $-47{,}6$\,°C, $J$ = 57,70 / 53,13 / 51,04 / 49,73 / 48,92 / 48,55 MW. Turun secara keseluruhan, jadi optimum ada di batas atas $P_{LP}$, yaitu C7 (langkah 8). Kurvanya tidak unimodal: ada tekuk kecil tempat pinch NG1B berpindah ujung (langkah 11, cek 4).
+\item \textbf{$P_{MP}$} (7,7 $\to$ 9,7 bar, $P_{LP}$ 3,3 bar): $T_1$ bergerak $-25{,}85 \to -16{,}58$\,°C, $J$ turun $63{,}30 \to 58{,}97$ MW. Monoton, jadi optimum ada di batas atas $P_{MP}$ (dibatasi C1).
+\item \textbf{$P_{LP}$} (2,0 / 2,5 / 2,9 / 3,3 / 3,7 / 4,1 bar, $P_{MP}$ 8,7 bar): $T_2$ = $-64{,}83$ / $-59{,}96$ / $-56{,}35$ / $-53{,}00$ / $-49{,}86$ / $-46{,}82$\,°C; $J$ = 67,05 / 62,59 / 60,94 / 60,23 / 60,12 / 60,49 MW. Ada minimum di dalam, di sekitar 3,6 bar. Dengan harga linear 1120 kW/K deret yang sama turun terus: 70,42 / 64,64 / 61,95 / 60,23 / 59,14 / 58,52 MW.
 \end{itemize}
-$P_{LP}$ rendah mendinginkan gas lebih dalam (menurunkan suku $k_{down}$) tetapi menaikkan daya kompresor. Pada $k_{down}$ = 933 kW/K efek kedua menang di seluruh rentang, jadi kedua MV berhenti di constraint, bukan di titik datar.
+\textbf{Kenapa ada minimum di dalam.} Menaikkan $P_{LP}$ menghangatkan $T_2$. Tiap kelvin menghemat daya kompresor PR, tetapi penghematan itu mengecil: 1,83 MW/K di $T_2 = -57{,}7$\,°C, 1,54 MW/K di $-53$\,°C, 1,30 MW/K di $-47{,}6$\,°C (sepanjang C1), karena tekanan didih yang lebih tinggi memperkecil rasio kompresi tahap LP. Biaya hilir per kelvin justru sedikit naik, 1,41 $\to$ 1,45 MW/K. Kedua kemiringan sama di $T_2 = -50{,}75$\,°C (1,435 MW/K); di situlah optimum. Harga linear 1,12 MW/K selalu lebih kecil dari penghematan kompresor, jadi dengan harga itu $P_{LP}$ terdorong sampai batas.
 
 %======================================================================
 \pt{Langkah 8. Constraint}
@@ -172,22 +181,26 @@ $P_{LP}$ rendah mendinginkan gas lebih dalam (menurunkan suku $k_{down}$) tetapi
 \toprule
 & Batas & Alasan dan sumber\\
 \midrule
-C1 & $T_1 \le -21$\,°C & Gas umpan kolom pemisah; nilai Statoil dipakai sebagai batas [Belum]. Membatasi $P_{MP}$ dari atas (naikkan $P_{MP}$, $T_1$ ikut hangat).\\
+C1 & $T_1 \le -21$\,°C & Gas umpan kolom pemisah harus cukup dingin supaya komponen berat mengembun (Jensen 2003 §3.3.4, arah batas). Nilai $-21$\,°C adalah target operasi Statoil (Jensen 2003 §4.6.1), dipakai sebagai batas. Membatasi $P_{MP}$ dari atas.\\
 C2 & $P_{LP} \ge 2$ bar & J\&S (2006): batas bawah tekanan refrigeran.\\
 C3 & superheat PR dijaga & MP 1,8 K, LP 11,1 K (data kilang). J\&S memakai $\ge$ 10 K. Dijaga oleh valve PR.\\
 C4 & gap suhu $>0$ di semua titik & Panas mengalir dari panas ke dingin. Otomatis dengan UA terbatas.\\
 C5 & $P_{LP} < P_{MP} <$ buang & Urutan tekanan kompresi.\\
 C6 & NG1B bisa jalan & Pada $P_{MP}$ rendah dengan $P_{LP}$ tinggi, gas keluar NG1A terlalu hangat dan NG1B tak bisa operasi (daerah tak feasible di langkah 9).\\
-C7 & $T_{dew}(P_{LP}) + 11{,}1 + 1{,}0 \le T_1$ & PR tahap LP keluar NG1B pada titik embun ditambah superheat C3. Supaya panas tetap mengalir di ujung hangat, suhu itu harus berada di bawah suhu masuk sisi panas $T_1$, dengan jarak minimum 1,0 K \textbf{[asumsi]}. Pada jarak nol tidak ada gaya dorong sama sekali. Dengan C1 aktif ($T_1 = -21$\,°C) ini membatasi $P_{LP}$ pada \textbf{4,00 bar}.\\
+C7 & $T_{dew}(P_{LP}) + 11{,}1 + \Delta T_{min} \le T_1$ & PR tahap LP keluar NG1B pada titik embun ditambah superheat C3, dan harus tetap di bawah suhu masuk sisi panas $T_1$. $\Delta T_{min}$ = 1,0 K \textbf{[asumsi]}; Linde (2019) menyatakan PFHE mampu beda suhu sampai 1 K, Zhang dkk.\ (2020) mencatat 0--5,36\,°C di studi LNG. Dengan C1 aktif, batas ini ada di $P_{LP}$ = \textbf{4,01 bar}.\\
+C8 & $W_{PR} \le 65$ MW & Rating motor kompresor PR (Brighenti dkk.\ 2007).\\
 \bottomrule
 \end{tabularx}
 
 \vspace{6pt}
 {\footnotesize\textbf{Sumber langkah 1--8.}
+Brighenti, A., Bernocchi, A., Martini, S., dkk.\ (2007) Simulating Snøhvit compressors: part one, LNG Industry, Autumn 2007.
 Havtil (2023) Granskingsrapport Equinor Hammerfest LNG gasslekkasje 31.05.2023.
 Jensen, J.B.\ (2003) Overordnet reguleringsstruktur for LNG anlegg, Hovedoppgave (MSc), NTNU, dengan Statoil.
 Jensen, J.B., Skogestad, S.\ (2006) Optimal operation of a mixed fluid cascade LNG plant, ESCAPE-16, 1569--1574.
-Mosbergvik, O.A.\ (2007) Statoil to begin Snøhvit LNG operations by yearend 2007, Oil \& Gas Journal.\par}
+Linde Engineering (2019) Aluminium plate-fin heat exchangers, brosur.
+Mosbergvik, O.A.\ (2007) Statoil to begin Snøhvit LNG operations by yearend 2007, Oil \& Gas Journal.
+Zhang, J.\ dkk.\ (2020) Applied Thermal Engineering 166, 114736.\par}
 
 %======================================================================
 \clearpage
@@ -201,9 +214,9 @@ Mosbergvik, O.A.\ (2007) Statoil to begin Snøhvit LNG operations by yearend 200
 \textbf{Temuan.}
 \begin{enumerate}
 \item Minimum $J$ tanpa batas ada di daerah $T_1 > -21$\,°C (kanan garis merah): gas ke kolom terlalu hangat. Titik terbaik yang diizinkan ada di tepi C1.
-\item Optimum grid yang menghormati C1: $P_{MP}$ 8,6 bar, $P_{LP}$ 4,0 bar, $J$ = 48,797 MW ($T_1$ $-21{,}47$, $T_2$ $-47{,}50$\,°C).
-\item Sepanjang garis C1, $J$ turun terhadap $P_{LP}$ sampai batas atas C7. Jadi derajat kebebasan yang tersisa setelah C1 aktif juga berakhir di batas, bukan di dalam daerah feasible. Inilah yang menentukan bentuk langkah 12.
-\item Titik operasi Statoil (8,7; 3,3) bar tidak jatuh di simpul grid; dievaluasi langsung di model rigorous nilainya $J$ = 49,726 MW.
+\item Optimum grid yang menghormati C1: $P_{MP}$ 8,6 bar, $P_{LP}$ 3,5 bar, $J$ = 60,359 MW ($T_1$ $-21{,}47$, $T_2$ $-51{,}37$\,°C).
+\item Sepanjang garis C1, $J$ punya minimum di dalam, di bawah garis C7. Perbedaannya kecil dibanding jarak antarwarna peta (0,43 MW), jadi bentuknya dilihat di langkah 11 pada potongan sepanjang C1.
+\item Titik operasi Statoil (8,7; 3,3) bar dievaluasi langsung di model rigorous: $J$ = 60,230 MW.
 \end{enumerate}
 
 %======================================================================
@@ -215,35 +228,50 @@ In most cases some subset $g_2$ of inequality constraints $g_2$ are active (i.e.
 
 \textbf{Formulasi.} Minimalkan $J$ atas $u = (P_{MP}, P_{LP})$, dengan C1 dan C7 sebagai pertidaksamaan:
 \[
-\min_{P_{MP},P_{LP}}\ W_{PR} + k_{down}(T_2+53)\quad\text{s.t.}\quad T_1 \le -21\,^{\circ}\mathrm{C},\ \ T_{dew}(P_{LP}) + 12{,}1 \le T_1,\ \ P_{LP}\ge 2\text{ bar},\ \ P_{LP}<P_{MP}.
+\min_{P_{MP},P_{LP}}\ W_{PR} + V_{down}(T_2)\quad\text{s.t.}\quad T_1 \le -21\,^{\circ}\mathrm{C},\ \ T_{dew}(P_{LP}) + 12{,}1 \le T_1,\ \ P_{LP}\ge 2\text{ bar},\ \ P_{LP}<P_{MP}.
 \]
 
 \textbf{Kenapa pakai surrogat.} Model rigorous (flash Peng--Robinson tiap aliran, bisection UA) tidak punya turunan analitik dan mahal dipanggil ribuan kali. Jadi $J$, $T_1$ dan $T_{dew}$ di-fit dengan spline bikubik dari grid langkah 9 \textbf{[asumsi: surrogat]}, lalu IPOPT (CasADi) dijalankan di spline, dan hasilnya diverifikasi di model rigorous (langkah 11).
 
-Daerah feasible berbentuk pasak melengkung, jadi tidak ada kotak yang memuat optimum di dalamnya. Kotak spline karena itu dibuat melewati batas C7 ($P_{MP}$ 7,6--10,4 bar $\times$ $P_{LP}$ 2,0--4,2 bar) dan 31 dari 345 sel di luar C7 diisi dengan perpanjangan linear terhadap $P_{LP}$. C1 dan C7 di dalam NLP yang menjaga solusi tetap di daerah yang benar-benar feasible, sehingga pengisian itu hanya memuluskan spline di luarnya.
+Daerah feasible berbentuk pasak melengkung, jadi kotak spline dibuat melewati batas C7 ($P_{MP}$ 7,6--10,4 bar $\times$ $P_{LP}$ 2,0--4,2 bar) dan 31 dari 345 sel di luar C7 diisi dengan perpanjangan linear terhadap $P_{LP}$. C1 dan C7 di dalam NLP menjaga solusi tetap di daerah yang benar-benar feasible.
 
 \textbf{Hasil.} Lima titik awal yang berbeda ($P_{MP}$, $P_{LP}$ = [8,0; 3,2], [9,5; 2,2], [10,0; 3,0], [7,8; 2,1], [9,0; 2,7]) semuanya berakhir di titik yang sama:
 \begin{center}
-$P_{MP}^* = 8{,}6997$ bar,\quad $P_{LP}^* = 4{,}0078$ bar,\quad $J_{spline} = 48{,}556$ MW.
+$P_{MP}^* = 8{,}6999$ bar,\quad $P_{LP}^* = 3{,}5844$ bar,\quad $J_{spline} = 60{,}1049$ MW.
 \end{center}
-Kedua pengali Lagrange positif: C1 = 0,648 MW/K dan C7 = 0,140 MW/K. Jadi \textbf{C1 dan C7 dua-duanya aktif}, dan optimum berada di sudut tempat keduanya bertemu. Melonggarkan batas $T_1$ sebesar 1 K menurunkan $J$ 0,648 MW; melonggarkan jarak suhu minimum ujung hangat 1 K menurunkan $J$ 0,140 MW. Tidak ada derajat kebebasan yang berhenti di dalam daerah feasible.
+Pengali Lagrange C1 = 0,517 MW/K, C7 = 0,000. Jadi \textbf{hanya C1 aktif}; $P_{LP}$ berhenti di dalam daerah feasible, 0,43 bar di bawah batas C7. Melonggarkan batas $T_1$ sebesar 1 K menurunkan $J$ 0,517 MW. Melonggarkan jarak suhu minimum ujung hangat tidak mengubah apa pun.
 
 %======================================================================
 \clearpage
 \pt{Langkah 11. Verifikasi}
-\textbf{Kenapa.} IPOPT di spline hanya menjamin optimum spline. Yang bisa salah: spline meleset dari model rigorous, atau ada optimum lain. Jadi cek di model rigorous, independen.
+\textbf{Kenapa.} IPOPT di spline hanya menjamin optimum spline. Yang bisa salah: spline meleset dari model rigorous, ada optimum lain, atau hasilnya bergantung pada angka yang belum bersumber. Jadi cek di model rigorous, independen.
 
 \textbf{Empat cek.}
 \begin{enumerate}
-\item \textbf{Model rigorous di titik IPOPT.} Pada (8,6997; 4,0078) bar: $J$ = 48,580 MW (spline 48,556; beda 0,024 MW atau 0,05\,\%), $T_1 = -21{,}000$\,°C, $T_2 = -47{,}43$\,°C.
-\item \textbf{Sudut C1 $\cap$ C7 di model rigorous.} Menyelesaikan kedua batas bersama-sama: $P_{MP}$ = 8,6997 bar, $P_{LP}$ = 4,0000 bar, $J$ = 48,558 MW, $T_1 = -21{,}000$\,°C, $T_2 = -47{,}59$\,°C. Inilah titik operasi optimum yang dipakai di langkah 12.
-\item \textbf{Optimum grid.} 48,797 MW di (8,6; 4,0) bar, 0,24 MW di atas sudut: selisih sebesar kekasaran grid (langkah 0,2 bar pada $P_{MP}$).
-\item \textbf{Pinch berpindah.} $J$ terhadap $P_{LP}$ turun secara keseluruhan tetapi tidak unimodal. Pada throughput 0,9 jarak suhu minimum NG1B ada di ujung dingin saat $P_{LP}$ = 3,90 bar (1,65 K) dan berpindah ke ujung hangat pada 3,95 bar (1,05 K). Perpindahan itu memberi tekuk sebesar 0,01--0,03 MW pada kurva. Menaikkan jumlah segmen dari 200 ke 1600 menggeser $J$ kurang dari $10^{-4}$ MW dan tidak mengubah tekuknya, jadi tekuk itu sifat model, bukan galat diskretisasi. Karena itu optimum dicari dengan pemindaian, bukan dengan pencarian unimodal.
+\item \textbf{Model rigorous di titik IPOPT.} Pada (8,6999; 3,5844) bar: $J$ = 60,1048 MW (spline 60,1049), $T_1 = -21{,}000$\,°C, $T_2 = -50{,}75$\,°C, $W_{PR}$ = 56,89 MW (di bawah C8, 65 MW).
+\item \textbf{Potongan sepanjang C1.} 61 titik $P_{LP}$ dari 2 bar sampai batas C7 dengan $T_1 = -21$\,°C: minimum di $P_{LP}$ = 3,576 bar, $J$ = 60,1047 MW. Sama dengan IPOPT dalam 0,01 bar.
+\item \textbf{Sudut C1 $\cap$ C7.} Diselesaikan bersama di model rigorous: (8,6999; 4,0114) bar, $J$ = 60,3567 MW, 0,252 MW di atas optimum. Sudut itu tidak layak dituju.
+\item \textbf{Optimum grid.} 60,359 MW di (8,6; 3,5) bar, 0,25 MW di atas optimum: kekasaran grid (langkah 0,2 bar pada $P_{MP}$).
 \end{enumerate}
 
-\textbf{Titik Statoil.} (8,7; 3,3) bar memberi $J$ = 49,726 MW, yaitu 1,17 MW (2,3\,\%) di atas sudut optimum. Selisih ini bergantung pada $k_{down}$ dan pada tekanan PR yang diasumsikan.
+\begin{center}\includegraphics[width=\textwidth]{precooler_cost_cv.png}\end{center}
+{\small Gambar: $J$ sepanjang C1 ($T_1 = -21$\,°C ditahan oleh $P_{MP}$). Garis titik merah C2, garis biru C7 (daerah biru tidak boleh), daerah abu-abu di luar rentang fit biaya hilir. Bintang = optimum, lingkaran = Statoil, kotak = sudut C1+C7, segitiga = minimum dengan harga linear.\par}
 
-\textbf{Batas.} Cek ini membuktikan solver menyelesaikan masalah kami dengan benar, bukan bahwa asumsinya benar. C7 memakai jarak suhu minimum 1,0 K yang kami asumsikan, dan karena C7 aktif, nilai itu ikut menentukan letak optimum.
+\textbf{Kepekaan terhadap angka yang belum bersumber.}\\[2pt]
+{\small\begin{tabularx}{\textwidth}{@{}l l L@{}}
+\toprule
+Yang diubah & Rentang & Hasil\\
+\midrule
+Harga linear $k_{down}$ & 0--2500 kW/K & Sampai 1250 kW/K optimum di sudut C1+C7 (4,01 bar); dari 1300 kW/K $P_{LP}$ di dalam. Biaya hilir penuh punya kemiringan 1409--1450 kW/K, 11\,\% di atas titik balik.\\
+Batas C1, $T_{1,max}$ & $-25$ s.d.\ $-17$\,°C & $P_{LP}^*$ 3,29 $\to$ 3,93 bar, $J$ 62,64 $\to$ 58,54 MW. C1 selalu aktif, C7 tidak.\\
+$\Delta T_{min}$ C7 & 0,5--6 K & 0,5--3 K: $P_{LP}^*$ 3,56--3,59 bar, C7 tidak aktif. 4 K: C7 menyentuh di 3,57 bar, $J$ sama (60,105 MW). 6 K: C7 aktif di 3,30 bar, $J$ 60,230 MW.\\
+Efisiensi kompresor & 75\,\% vs 90\,\% & $W_{PR}$ naik 1,21$\times$, $V_{down}$ 1,20$\times$: kedua suku berubah hampir sebanding, jadi letak optimum hampir tidak bergeser (tidak dihitung ulang pada 90\,\%).\\
+\bottomrule
+\end{tabularx}}
+
+\textbf{Titik Statoil.} (8,7; 3,3) bar memberi $J$ = 60,230 MW, hanya 0,125 MW (0,2\,\%) di atas optimum. Dalam model ini 3,3 bar sama dengan C7 dengan $\Delta T_{min}$ = 6 K: tekanan Statoil konsisten dengan jarak ujung hangat sekitar 6 K pada PFHE.
+
+\textbf{Batas.} Cek ini membuktikan solver menyelesaikan masalah kami dengan benar, bukan bahwa asumsinya benar. Letak optimum bergantung pada biaya hilir, yang dihitung dari siklus J\&S (2006) dan diskalakan ke kilang.
 
 %======================================================================
 \clearpage
@@ -258,39 +286,68 @@ Self-optimizing control is when we can achieve an acceptable loss with constant 
 Identify active constraints (and control these).
 \end{kutipan}
 
-\textbf{Kedua batas aktif.} Langkah 10 menunjukkan C1 dan C7 dua-duanya aktif. C1 menetapkan $T_1$, dan batas C7 hanya bergantung pada $T_1$. Jadi $P_{LP}$ optimal sama untuk semua disturbance: baris $P_{LP}$ pada matriks sensitivitas optimal $F = \partial y_{opt}/\partial d$ nol persis untuk ketiga disturbance. Tidak ada derajat kebebasan tak terbatasi yang tersisa.
+\textbf{Satu batas aktif, satu derajat kebebasan tersisa.} C1 aktif: $T_1 \to P_{MP}$, setpoint $-21$\,°C. $P_{LP}$ bebas, jadi perlu satu CV yang setpoint tetapnya memberi loss kecil. Kandidat $y = (T_2, P_{LP}, F_{LP}, W_{PR})$.
 
-\textbf{Uji.} 27 kasus disturbance (throughput 0,9/1/1,1 $\times$ suhu masuk 10/12/14\,°C $\times$ PR cair 10/12/14\,°C). Setpoint tiap kandidat = nilai optimal nominal.\\[2pt]
+\textbf{Uji.} 27 kasus disturbance (throughput 0,9/1/1,1 $\times$ suhu masuk 10/12/14\,°C $\times$ PR cair 10/12/14\,°C). $J_{opt}(d)$ dicari ulang tiap kasus. Setpoint tiap kandidat = nilai optimal nominal. Kasus yang melanggar batas tidak ikut dirata-rata, dihitung sebagai tak feasible.\\[2pt]
 \begin{tabular}{@{}lccc l@{}}
 \toprule
 CV untuk $P_{LP}$ & Loss rata-rata & Loss terburuk & Tak feasible & \\
  & (MW) & (MW) & (dari 27) & \\
 \midrule
-\textbf{$P_{LP}$ tetap} & \textbf{0,0000} & \textbf{0,0000} & \textbf{0} & optimal persis\\
-$c = Hy$ & 0,0000 & 0,0000 & 0 & $H = (0;\,10;\,0;\,0)$, yaitu $P_{LP}$ sendiri\\
-$T_2$ tetap & 0,088 & 0,147 & 12 & \\
-$F_{LP}$ tetap & 0,086 & 0,144 & 12 & \\
-daya kompresor tetap & 0,260 & 0,572 & 15 & terburuk\\
+$P_{LP}$ tetap (3,589 bar) & 0,1226 & 0,2004 & 0 & \\
+$T_2$ tetap ($-50{,}72$\,°C) & 0,1718 & 0,2728 & 0 & \\
+\textbf{$F_{LP}$ tetap (529,4 t/h)} & \textbf{0,0049} & \textbf{0,0118} & \textbf{0} & terbaik, satu pengukuran\\
+$W_{PR}$ tetap (56,84 MW) & 0,0636 & 0,2450 & 11 & \\
+$c = Hy$ & 0,0026 & 0,0070 & 0 & nullspace\\
 \bottomrule
 \end{tabular}
 
-$y = (T_2, P_{LP}, F_{LP}, W)$. Karena baris $P_{LP}$ pada $F$ nol, kombinasi nullspace $c = Hy$ ($HF = 0$; Alstad \& Skogestad 2007) hanya bisa memilih $P_{LP}$ itu sendiri. Jadi metode nullspace di sini tidak memberi apa-apa di luar active constraint control: hasilnya identik.
+\textbf{Kenapa $F_{LP}$.} Matriks sensitivitas optimal $F = \partial y_{opt}/\partial d$ (kolom: throughput, suhu masuk, suhu PR cair) menunjukkan $P_{LP}$ optimal bergeser 3,52 bar per satuan throughput dan tidak bergeser dengan kedua suhu; $F_{LP}$ optimal bergeser $-109$ t/h per satuan throughput. Menahan $P_{LP}$ tetap mengabaikan pergeseran 3,52 bar itu, sehingga loss terburuknya 0,20 MW. Dengan $F_{LP}$ ditahan, $P_{LP}$ dibiarkan bergerak, dan uji di atas menunjukkan hasilnya hanya 0,012 MW dari optimum di ke-27 kasus.
 
-\textbf{Kesimpulan.} Self-optimizing control pada precooler runtuh menjadi \textbf{active constraint control}. Dua MV, dua batas aktif, nol derajat kebebasan tersisa. Strukturnya: (1) $T_1 \to P_{MP}$, setpoint $-21$\,°C; (2) $P_{LP}$ ditahan di batas C7. Menahan $T_2$, $F_{LP}$ atau daya kompresor justru merugikan dan tak feasible di 12--15 dari 27 kasus, karena ketiganya membiarkan $P_{LP}$ bergeser dari batas.
+\textbf{Nullspace.} $H = (-0{,}735;\ 6{,}666;\ -0{,}00245;\ 1{,}2\cdot10^{-8})$ untuk $y = (T_2\,[^{\circ}\mathrm{C}], P_{LP}\,[\mathrm{bar}], F_{LP}\,[\mathrm{t/h}], W_{PR}\,[\mathrm{W}])$, dengan $|HF| < 10^{-14}$ (Alstad \& Skogestad 2007). Loss terburuknya 0,007 MW, hanya 0,005 MW lebih baik dari $F_{LP}$ saja, dengan tiga pengukuran. $F_{LP}$ dipilih.
 
-\textbf{Back-off.} Menjalankan tepat di C7 tidak menyisakan margin. Biaya mundur dari batas, pada kondisi nominal:\\[2pt]
-\begin{tabular}{@{}lcccc@{}}
+\textbf{Kesimpulan.} Struktur precooler: (1) $T_1 \to P_{MP}$, setpoint $-21$\,°C (constraint aktif C1); (2) $F_{LP} \to P_{LP}$, setpoint 529 t/h (self-optimizing). Loss terburuk 0,012 MW dari 60,1 MW. C7 tidak aktif pada $\Delta T_{min} \le$ 3 K, jadi tidak perlu back-off dari C7; jarak ujung hangat di optimum sekitar 3,9 K (interpolasi kepekaan $\Delta T_{min}$).
+
+%======================================================================
+\clearpage
+\pt{Implementasi: pasangan loop, model dinamik, tuning}
+\textbf{Pasangan.}\\[2pt]
+{\small\begin{tabularx}{\textwidth}{@{}l l l L@{}}
 \toprule
-Back-off (bar) & 0 & 0,10 & 0,30 & 0,50\\
-$P_{LP}$ (bar) & 4,00 & 3,90 & 3,70 & 3,50\\
-$J$ (MW) & 48,556 & 48,657 & 48,920 & 49,273\\
-Jarak ujung hangat (K) & 1,00 & 1,65 & 3,00 & 4,40\\
+Loop & CV & MV & Alasan\\
+\midrule
+1 (TC) & $T_1$, NG keluar NG1A & setpoint PC suction MP ($P_{MP}$) & C1 aktif. $P_{MP}$ menggeser suhu didih tahap MP langsung.\\
+2 (FC) & $F_{LP}$, laju PR tahap LP & setpoint PC suction LP ($P_{LP}$) & CV self-optimizing langkah 12.\\
+PC dalam & $P_{MP}$, $P_{LP}$ & tahap kompresor PR & Waktu tinggal uap NG1B 0,63 s: 42$\times$ lebih cepat dari loop 1, 58$\times$ dari loop 2.\\
+TC superheat & superheat PR MP, LP & valve PR & C3.\\
 \bottomrule
-\end{tabular}
+\end{tabularx}}
 
-Sekitar 1,2 MW per bar di dekat batas. Back-off 0,10 bar sudah sebanding dengan loss terburuk kandidat CV lain, jadi besarnya back-off sama pentingnya dengan pemilihan CV.
+\textbf{Model orde satu + delay}, $G(s) = k\,e^{-\theta s}/(\tau s + 1)$.
+\begin{itemize}
+\item \textbf{Loop 1.} $k = \partial T_1/\partial P_{MP}$ = 4,717 K/bar (beda pusat, model rigorous). $\tau$ = kapasitas panas NG1A / laju kapasitas aliran panas = (81,0 MJ/K logam, 90 t aluminium \textbf{[Tabel E.4]}, + 12,2 MJ/K fluida) / 3,540 MW/K = 26,3 s. $\theta$ = 10 s \textbf{[asumsi]} (pengukuran + loop tekanan dalam).
+\item \textbf{Loop 2.} $k = \partial F_{LP}/\partial P_{LP}$ = $-151{,}5$ (t/h)/bar dengan $T_1$ ditahan. $\tau$ = (63,0 MJ/K logam NG1B, 70 t, + 12,5 MJ/K fluida) / 2,077 MW/K = 36,4 s. $\theta$ = 5 s \textbf{[asumsi]}.
+\end{itemize}
 
-\textbf{Arti untuk perbandingan dengan Statoil.} Titik Statoil (3,3 bar) kira-kira setara back-off 0,7 bar dari batas C7 kami, yaitu jarak ujung hangat sekitar 5 K. Angka itu margin desain yang wajar untuk SWHE besar. Jadi selisih 1,17 MW terhadap sudut optimum \textbf{sebagian besar adalah selisih antara jarak 1,0 K yang kami asumsikan dan jarak yang dipakai kilang}, bukan kerugian yang bisa dipungut. Pada back-off 0,5 bar saja selisihnya tinggal 0,45 MW. Menetapkan jarak ujung hangat yang benar karena itu lebih menentukan daripada seluruh pemilihan CV di atas, dan itu pekerjaan berikutnya.
+\textbf{Tuning.} SIMC (Skogestad 2003): $K_c = \tau/(k(\tau_c+\theta))$, $\tau_I = \min(\tau, 4(\tau_c+\theta))$, $\tau_c = \theta$. Ziegler--Nichols: PI dari penguatan dan periode ultimate, $K_c = 0{,}45K_u$, $\tau_I = P_u/1{,}2$.\\[2pt]
+{\small\begin{tabular}{@{}l l c c c c c c@{}}
+\toprule
+Loop & Metode & $K_c$ & $\tau_I$ (s) & $M_s$ & GM & PM & Overshoot\\
+\midrule
+1, $\theta$ 10 s & SIMC & 0,279 bar/K & 26,3 & 1,59 & 3,14 & 61° & 4\,\%\\
+ & ZN & 0,457 bar/K & 29,4 & 2,27 & 1,96 & 46° & 28\,\%\\
+1, $\theta$ 5 s & SIMC & 0,558 bar/K & 26,3 & 1,59 & 3,14 & 61° & 4\,\%\\
+ & ZN & 0,851 bar/K & 15,6 & 2,44 & 1,92 & 36° & 45\,\%\\
+1, $\theta$ 20 s & SIMC & 0,140 bar/K & 26,3 & 1,59 & 3,14 & 61° & 4\,\%\\
+ & ZN & 0,262 bar/K & 53,9 & 2,10 & 2,01 & 67° & 7\,\%\\
+2, $\theta$ 5 s & SIMC & $-0{,}0240$ bar/(t/h) & 36,4 & 1,59 & 3,14 & 61° & 4\,\%\\
+ & ZN & $-0{,}0358$ bar/(t/h) & 15,8 & 2,51 & 1,91 & 33° & 52\,\%\\
+\bottomrule
+\end{tabular}}
+
+\begin{center}\includegraphics[width=0.92\textwidth]{precooler_dynamics.png}\end{center}
+
+\textbf{Perbandingan.} ZN menolak gangguan lebih cepat (IAE gangguan loop 1: 13,6 vs 20,0 K$\cdot$s), tetapi dengan overshoot 28\,\% dan $M_s$ 2,27, di atas batas umum 2. SIMC memberi $M_s$ 1,59 yang sama di semua $\theta$, karena aturannya menskalakan $K_c$ dengan $1/\theta$. Untuk loop 1 overshoot berarti $T_1$ sesaat melewati $-21$\,°C, yaitu melanggar C1; SIMC dipakai.
 
 %======================================================================
 \clearpage
@@ -309,7 +366,7 @@ No & Besaran & Nilai & Status & Sumber atau dasar\\
 3 & Komposisi LR & 0/5/90/5 wt\% & Sebagian & Jensen (2003) Tabel E.1.\\
 4 & Komposisi SR & 10/50/40 wt\% N$_2$/C$_1$/C$_2$ & Sebagian & Jensen (2003) Tabel E.1; Havtil (2023) 53/35/11\,\% C$_1$/C$_2$/N$_2$.\\
 5 & Laju dan suhu aliran (kg/h, °C) & Tabel E.5 & Sebagian & Jensen (2003) Tabel E.5. Baris sisi panas tampak masukan model.\\
-6 & Tekanan NG & 62 bar (hot) & Sebagian & J\&S (2006) 61,5 bar + 0,5 bar.\\
+6 & Tekanan NG & 62 bar (hot) & Sebagian & J\&S (2006) 61,5 bar + 0,5 bar; Jensen (2003) §2.2 \q{omlag 62 bar}.\\
 7 & Tekanan PR cair (panas) & 24 bar & Belum & \textbf{[A1]} cair pada 12\,°C butuh $\ge$ 23,5 bar; teks Jensen (2003) 21 bar.\\
 8 & Tekanan LR & 20 bar & Sebagian & Jensen (2003) §3.1. Pada model ini LR mengembun di NG1A; tesis menaruh di NG1B.\\
 9 & Tekanan SR & 38 bar & Sebagian & Jensen (2003); Havtil (2023) 43 barg (ujung dingin).\\
@@ -323,19 +380,24 @@ No & Besaran & Nilai & Status & Sumber atau dasar\\
 16 & Persamaan keadaan & Peng--Robinson & Terkonfirmasi & Dicek ke GERG-2008 (seawater cooler): $\Delta h$ 0,04\,\%.\\
 17 & Fraksi uap PR masuk / superheat keluar & MP 0,315 / 1,8 K; LP 0,147 / 11,1 K & Sebagian & Dari suhu PR Tabel E.5 ($-24\to-9$, $-55\to-27$\,°C).\\
 \multicolumn{5}{@{}l}{\textit{Fungsi objektif}}\\
-18 & Efisiensi kompresor & 90\,\% & Sebagian & J\&S (2006). Buang 58\,°C vs 76\,°C (Tabel E.5); $\eta\approx0{,}6$ mencocokkan.\\
-19 & Tekanan buang kompresor & 25 bar & Belum & 24 bar kondensor + 2$\times$0,5 bar SW cooler.\\
-20 & $k_{down}$ & 933 kW/K & Sebagian & 2,103 MW/K (panas/K NG+LR+SR ke hilir; PR berakhir di NG1B) / 2,254 ($(Q_{NG2}+Q_{NG3})/(W_{LR}+W_{SR})$, model penuh).\\
+18 & Efisiensi kompresor & 75\,\% adiabatik & Sebagian & Jensen (2003, hlm.\,18 §4.2), kutipan; nilai model, bukan data Statoil. J\&S (2006) 90\,\%. Buang 66,7\,°C vs 76\,°C (Tabel E.5).\\
+19 & Tekanan buang kompresor & 25 bar & Belum & 24 bar kondensor + 2$\times$0,5 bar.\\
+20 & Biaya hilir $V_{down}(T_2)$ & 1409--1450 kW/K & Sebagian & \texttt{optim/mfc} (siklus J\&S 2006) $\times$10,107 $\times$1,2; fit orde dua, rms 44 kW, $-57{,}7$ s.d.\ $-46{,}75$\,°C.\\
+21 & Harga linear $k_{down}$ (cek) & 1120 kW/K & Sebagian & 2,103 MW/K / COP hilir 1,878.\\
+22 & C8: rating motor PR & 65 MWe & Terkonfirmasi & Brighenti dkk.\ (2007) Tabel 1, kutipan.\\
 \multicolumn{5}{@{}l}{\textit{Constraint dan SOC}}\\
-21 & C1: $T_1$ maksimum & $-21$\,°C & Belum & Nilai Statoil (umpan kolom) dipakai sebagai batas.\\
-22 & C2: $P_{LP}$ minimum & 2 bar & Terkonfirmasi & J\&S (2006).\\
-23 & Superheat PR (C3) & MP 1,8 K, LP 11,1 K & Sebagian & Data kilang; J\&S $\ge$ 10 K.\\
-24 & Pendekatan suhu minimum ujung hangat NG1B & 1,0 K & Belum & \textbf{[asumsi]}. Pada pendekatan nol tidak ada gaya dorong di ujung hangat, dan di sana penyelesaian numerik tidak lagi tunggal. Nilai ini membuat C7 aktif di 4,00 bar, jadi ikut menentukan letak optimum dan hampir seluruh selisih terhadap titik Statoil (langkah 12).\\
-\midrule
-25 & Surrogat IPOPT & spline bikubik & Belum & Diverifikasi di model rigorous (langkah 11).\\
+23 & C1: $T_1$ maksimum & $-21$\,°C & Sebagian & Arah: Jensen (2003) §3.3.4. Nilai: target operasi, Jensen (2003) §4.6.1.\\
+24 & C2: $P_{LP}$ minimum & 2 bar & Terkonfirmasi & J\&S (2006).\\
+25 & Superheat PR (C3) & MP 1,8 K, LP 11,1 K & Sebagian & Data kilang; J\&S $\ge$ 10 K.\\
+26 & $\Delta T_{min}$ ujung hangat NG1B (C7) & 1,0 K & Sebagian & Linde (2019): PFHE sampai 1 K; Zhang dkk.\ (2020): 0--5,36\,°C. Tidak aktif sampai 3 K (langkah 11).\\
+27 & Surrogat IPOPT & spline bikubik & Belum & Diverifikasi di model rigorous (langkah 11).\\
+\multicolumn{5}{@{}l}{\textit{Dinamika}}\\
+28 & Massa logam dan volume NG1A/NG1B & 90 / 70 t & Terkonfirmasi & Jensen (2003) Tabel E.4.\\
+29 & $c_p$ aluminium & 900 J/(kg\,K) & Sebagian & Incropera, Tabel A.1 (903, pada 300 K).\\
+30 & Delay $\theta$ loop 1 / loop 2 & 10 / 5 s & Belum & Pengukuran + loop tekanan dalam; kepekaan 5--20 s di halaman implementasi.\\
 \bottomrule
 \end{tabularx}}
 
-\textbf{Paling perlu dicek:} no.\ 24 (jarak suhu minimum ujung hangat) paling menentukan, karena C7 aktif: nilainya menetapkan $P_{LP}$ optimum dan hampir seluruh selisih 1,17 MW terhadap titik Statoil. Lalu no.\ 20 ($k_{down}$) dan no.\ 15 (laju PR, lewat kekurangan 25--35\,\% Tabel E.5), yang menentukan bentuk permukaan biaya; dan no.\ 7 (tekanan PR cair), yang menentukan apakah neraca energi tutup.
+\textbf{Paling perlu dicek:} no.\ 20 (biaya hilir). Kemiringannya hanya 11\,\% di atas titik balik 1250--1300 kW/K; kalau biaya hilir sebenarnya lebih rendah dari itu, optimum kembali ke sudut C1+C7 dan $\Delta T_{min}$ (no.\ 26) ikut menentukan. Lalu no.\ 23 (batas $T_1$, harga 0,517 MW per K) dan no.\ 15 (laju PR, kekurangan 25--35\,\% Tabel E.5).
 
 \end{document}
