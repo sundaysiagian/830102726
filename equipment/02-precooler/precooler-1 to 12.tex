@@ -166,6 +166,8 @@ Driver rating (MWe) 65 32 65
 
 \textbf{Biaya hilir $V_{down}$, dari model kilang penuh.} Suhu $T_2$ ditahan di model MFC berorientasi persamaan (\texttt{optim/mfc}, CasADi + IPOPT, siklus J\&S 2006), lalu seluruh variabel operasi siklus LR dan SR dioptimasi ulang dengan UA tetap dan LNG keluar $-155$\,°C. $V_{down}$ adalah daya LR + SR1 + SR2 pada optimum itu, dikurangi nilainya pada $-53$\,°C. Basis model itu 1 kmol/s; hasilnya dikali 10,107 (laju NG masuk NG1B, 613\,706 kg/h) dan 0,90/0,75 = 1,2 (efisiensi 90\,\% ke 75\,\%). Dua puluh titik $T_2$ dari $-57{,}7$ sampai $-46{,}75$\,°C di-fit polinom orde dua (rms 44 kW). Kemiringannya 1409 kW/K di $-57{,}7$\,°C, 1427 kW/K di $-53$\,°C, 1450 kW/K di $-46{,}75$\,°C. Di bawah $-57{,}7$\,°C tekanan rendah PR model J\&S menempel di batas 2 bar dan optimasi tidak bisa diteruskan; nilai di luar rentang itu adalah ekstrapolasi.
 
+\textbf{Cek skala.} Pada optimum operasi model penuh, daya siklus yang sudah diskalakan ke kilang (75\,\%) adalah PR 56,1 MW, LR 18,8 MW dan SR 56,1 MW, di bawah rating motor 65 / 32 / 65 MWe (Brighenti dkk.\ 2007): 0,86 / 0,59 / 0,86 dari rating. Daya PR dari model penuh (56,1 MW) dan dari model precooler kami di optimum (56,89 MW) berbeda 1,4\,\%, padahal keduanya dibangun terpisah. Skala itu konsisten dengan kilang, tetapi rating motor hanya batas atas, jadi ini bukan konfirmasi angka.
+
 \textbf{Pembanding orde satu.} Harga linear $k_{down}$ = 2,103 MW/K (panas per K NG + LR + SR yang dibawa ke NG2) dibagi COP hilir 1,878 = \textbf{1120 kW/K}. Angka ini dipakai sebagai cek: langkah 11 menunjukkan bahwa dengan harga linear optimum pindah ke sudut.
 
 \textbf{Respons ke MV} (sekitar titik Statoil).
@@ -382,7 +384,7 @@ No & Besaran & Nilai & Status & Sumber atau dasar\\
 \multicolumn{5}{@{}l}{\textit{Fungsi objektif}}\\
 18 & Efisiensi kompresor & 75\,\% adiabatik & Sebagian & Jensen (2003, hlm.\,18 §4.2), kutipan; nilai model, bukan data Statoil. J\&S (2006) 90\,\%. Buang 66,7\,°C vs 76\,°C (Tabel E.5).\\
 19 & Tekanan buang kompresor & 25 bar & Belum & 24 bar kondensor + 2$\times$0,5 bar.\\
-20 & Biaya hilir $V_{down}(T_2)$ & 1409--1450 kW/K & Sebagian & \texttt{optim/mfc} (siklus J\&S 2006) $\times$10,107 $\times$1,2; fit orde dua, rms 44 kW, $-57{,}7$ s.d.\ $-46{,}75$\,°C.\\
+20 & Biaya hilir $V_{down}(T_2)$ & 1409--1450 kW/K & Sebagian & \texttt{optim/mfc} (siklus J\&S 2006) $\times$10,107 $\times$1,2; fit orde dua, rms 44 kW, $-57{,}7$ s.d.\ $-46{,}75$\,°C. Daya LR / SR skala kilang 0,59 / 0,86 dari rating motor.\\
 21 & Harga linear $k_{down}$ (cek) & 1120 kW/K & Sebagian & 2,103 MW/K / COP hilir 1,878.\\
 22 & C8: rating motor PR & 65 MWe & Terkonfirmasi & Brighenti dkk.\ (2007) Tabel 1, kutipan.\\
 \multicolumn{5}{@{}l}{\textit{Constraint dan SOC}}\\

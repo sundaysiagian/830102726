@@ -1,0 +1,117 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,xcolor,enumitem,tikz}
+\usepackage[margin=1.6cm,top=1.4cm,bottom=1.4cm]{geometry}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\newcommand{\kotak}[1]{\tikz[baseline=-0.6ex]\node[circle,fill=red!85!black,text=white,inner sep=1.2pt,minimum size=12pt,font=\footnotesize\bfseries]{#1};}
+\newenvironment{halaman}[1]{\section*{#1}\begin{description}[leftmargin=1.1cm,labelwidth=0.9cm,itemsep=3pt]}{\end{description}}
+\newcommand{\bx}[2]{\item[\kotak{#1}] #2}
+\begin{document}
+{\Large\bfseries Naskah presentasi: precooler NG1A + NG1B}\\[2pt]
+Ikuti kotak merah di \emph{precooler-1 to 12 (panduan).pdf}. Satu nomor = satu bagian yang ditunjuk. \textit{Miring} = jawaban kalau ditanya.
+
+\begin{halaman}{Halaman 1. Kenapa equipment 2 dan 3 digabung}
+\bx{1}{Di daftar awal precooler saya pecah dua: equipment 2 untuk gas, equipment 3 untuk refrigeran. Setelah dicek, itu satu alat.}
+\bx{2}{Ada tiga temuan. Saya tunjukkan satu per satu.}
+\bx{3}{Pertama, data Statoil di tesis Jensen, Tabel E.5. Tiap tahap punya lima aliran: satu PR yang menguap, dan empat aliran panas, yaitu gas, PR cair, LR dan SR. Keempat aliran panas keluar pada suhu yang persis sama. Itu ciri satu alat multistream, bukan dua alat. Oil \& Gas Journal 2007 menyebut precooling memakai plate-fin.}
+\bx{4}{Kedua, kalau gas didinginkan sendiri, tahap LP tidak bisa jalan. Gas masuk NG1B minus 27 derajat, PR keluar juga minus 27. Beda suhunya nol, panas tidak mengalir. Di kilang asli PR keluar lebih hangat karena dipanaskan juga oleh tiga aliran lain yang masuk pada minus 21.}
+\bx{5}{Ketiga, biayanya terkopel. Semua aliran mendidihkan PR yang sama pada dua tekanan yang sama. Laju PR dan daya kompresor bergantung pada total panas keempat aliran. Jadi biaya gas dan biaya refrigeran tidak bisa dijumlah terpisah; harus satu fungsi objektif.}
+\bx{6}{Catatan posisi: di antara NG1A dan NG1B ada kolom pemisah. Ekspander ada setelah NG2 dan NG3, bukan di sini.}
+\end{halaman}
+
+\begin{halaman}{Halaman 2. Langkah 1--2: masukan dan keluaran}
+\bx{1}{Dua tahap seri. NG1A bekerja dengan PR menguap pada 8,7 bar, NG1B pada 3,3 bar. Keempat aliran panas turun dari 12 ke minus 21, lalu ke minus 53 derajat.}
+\bx{2}{Laju dan suhu dari Tabel E.5. Kolom kanan memberi sumber tiap angka. Tekanan PR cair 24 bar asumsi saya, karena di 21 bar Peng--Robinson memberi PR yang setengahnya uap, padahal PR keluar kondensor sebagai cairan.}
+\bx{3}{Komposisi dari Tabel E.1. PR 65 persen etana, 35 persen propana berat; itu ada kutipannya di teks Jensen.}
+\bx{4}{Kolom pemisah membuang komponen berat. Laju gas turun 2 persen dan gas masuk NG1B 6 K lebih dingin.}
+\bx{5}{Fasa keluar: LR mulai mengembun di NG1A, SR mengembun di NG1B. Gas tetap gas sampai NG1B.}
+\bx{6}{Saya cek neraca energi tabel Statoil dengan Peng--Robinson. Tidak ada pasangan tekanan yang menutup kedua tahap sekaligus. Baris sisi panas di tabel kemungkinan masukan model yang disederhanakan, bukan data ukur. Ini saya laporkan, tidak saya sembunyikan.}
+\end{halaman}
+
+\begin{halaman}{Halaman 3. Langkah 3: model}
+\bx{1}{Satu alat multistream per tahap. Semua aliran panas digabung menjadi satu kurva komposit, didinginkan oleh PR yang menguap.}
+\bx{2}{Asumsinya: steady state, counter-current, satu tekanan per aliran, semua aliran panas keluar pada satu suhu seperti tabel, satu UA per tahap.}
+\bx{3}{Entalpi tiap aliran dari flash Peng--Robinson, karena ada aliran yang mengembun. Laju PR dicari supaya kurva dingin menutup seluruh beban panas.}
+\bx{4}{Ini kurva kompositnya. Jarak vertikal terkecil antara kurva panas dan dingin adalah pinch.}
+\bx{5}{Beban NG1A 116,8 MW, NG1B 67,3 MW. UA 13,57 dan 9,75 MW/K. Pinch keduanya di ujung dingin.}
+\bx{6}{Pembagian bebannya: di NG1A sebagian besar ke PR cair dan LR, karena LR mulai mengembun di sana.}
+\bx{7}{Temuan: aliran panas di tabel butuh refrigerasi 25 sampai 35 persen lebih banyak dari PR yang dicatat tabel. Ini mendukung bahwa baris panas itu masukan model.}
+\end{halaman}
+
+\begin{halaman}{Halaman 4. Langkah 4--6}
+\bx{1}{Disturbance: throughput, suhu masuk aliran panas dari seawater cooler, dan suhu PR cair dari kondensor. Yang terkuat suhu PR cair: pada 16 derajat biaya naik 13,8 MW. Jadi air laut, lewat kondensor PR, tetap gangguan utama.}
+\bx{2}{MV ada dua.}
+\bx{3}{Tekanan suction kompresor PR tahap MP dan tahap LP. Tekanan menentukan suhu didih PR, jadi menentukan suhu gas keluar. Valve PR menjaga superheat, bukan DOF optimasi.}
+\bx{4}{Kandidat CV.}
+\bx{5}{Semua yang terukur: suhu gas keluar kedua tahap, kedua tekanan, laju PR tiap tahap, superheat. Pemilihannya di langkah 12.}
+\end{halaman}
+
+\begin{halaman}{Halaman 5. Langkah 7: fungsi objektif}
+\bx{1}{J adalah daya kompresor PR ditambah biaya yang ditanggung siklus likuefaksi dan subcooling karena gas keluar NG1B lebih hangat.}
+\bx{2}{Kompresor adiabatik 75 persen, sesuai model Jensen; ada kutipannya. Di titik Statoil dayanya 60,2 MW. Motor kompresor PR di Hammerfest 65 MW, dari Brighenti 2007.}
+\bx{3}{Biaya hilir saya ambil dari model kilang penuh. Suhu keluar NG1B saya tahan, lalu siklus LR dan SR dioptimasi ulang. Selisih dayanya itulah biaya. Hasilnya sekitar 1,43 MW per kelvin. Skala ke kilang saya cek: daya PR, LR, SR semuanya di bawah rating motor, dan daya PR dari dua model yang terpisah beda 1,4 persen.}
+\bx{4}{Harga linear 1120 kW/K hanya pembanding. Ini ekspansi orde satu, dan Bapak bilang kalau bagian-bagiannya terkopel, harus dibuat fungsi biaya baru. Itu yang saya lakukan.}
+\bx{5}{Respons ke MV. Tekanan MP: biaya turun terus, jadi berhenti di batas C1. Tekanan LP: ada minimum di sekitar 3,6 bar. Dengan harga linear minimum itu hilang.}
+\bx{6}{Fisikanya: menaikkan tekanan LP menghangatkan gas keluar. Tiap kelvin menghemat daya kompresor, tapi penghematannya mengecil dari 1,83 ke 1,30 MW per kelvin, karena rasio kompresi tahap LP makin kecil. Biaya hilir per kelvin tetap sekitar 1,43. Keduanya sama di minus 50,75 derajat, di situ optimumnya.}
+\end{halaman}
+
+\begin{halaman}{Halaman 6. Langkah 8: constraint}
+\bx{1}{C1: gas ke kolom maksimal minus 21 derajat, supaya komponen berat mengembun. Arah batasnya dari Jensen, nilainya target operasi Statoil. C7: PR keluar NG1B harus tetap lebih dingin dari gas yang masuk, dengan jarak minimum 1 K. Brosur Linde bilang plate-fin mampu sampai 1 K. C8: daya kompresor di bawah 65 MW.}
+\bx{2}{Sumbernya di bawah tabel. \textit{C2 tekanan minimum 2 bar dari Jensen \& Skogestad.}}
+\end{halaman}
+
+\begin{halaman}{Halaman 7. Langkah 9: contour map}
+\bx{1}{Sebelum percaya solver, saya lihat seluruh ruang solusinya.}
+\bx{2}{540 titik, dua tekanan. Tiap titik diselesaikan di model rigorous, lalu dicek ke semua constraint.}
+\bx{3}{Garis merah C1, garis biru C7. Arsir artinya NG1B tidak bisa jalan.}
+\bx{4}{Temuan.}
+\bx{5}{Minimum tanpa batas ada di kanan garis merah, artinya gas ke kolom terlalu hangat. Titik terbaik yang boleh ada di garis C1.}
+\bx{6}{Sepanjang garis C1 ada minimum di dalam, di bawah garis biru. Bedanya kecil dibanding jarak antarwarna, jadi bentuknya saya tunjukkan di langkah 11.}
+\bx{7}{Titik Statoil 60,23 MW.}
+\end{halaman}
+
+\begin{halaman}{Halaman 8. Langkah 10: IPOPT}
+\bx{1}{Skogestad: biasanya sebagian constraint aktif di optimum.}
+\bx{2}{Minimalkan J atas dua tekanan, dengan C1 dan C7 sebagai pertidaksamaan.}
+\bx{3}{IPOPT butuh turunan, model rigorous tidak punya. Jadi saya fit spline dari grid, IPOPT jalan di spline, lalu hasilnya dicek di model rigorous.}
+\bx{4}{Daerah feasible melengkung, jadi spline dibuat sedikit melewati batas, dan constraint di NLP yang menjaga solusinya.}
+\bx{5}{Lima titik awal, semua ke titik yang sama: tekanan MP 8,70, tekanan LP 3,58 bar, J 60,105 MW.}
+\bx{6}{Pengali Lagrange C1 0,517 MW per kelvin, C7 nol. Jadi hanya C1 aktif. Melonggarkan batas suhu gas ke kolom 1 derajat menghemat 0,5 MW.}
+\end{halaman}
+
+\begin{halaman}{Halaman 9. Langkah 11: verifikasi}
+\bx{1}{IPOPT di spline hanya menjamin optimum spline, jadi saya cek di model rigorous.}
+\bx{2}{Di titik IPOPT, model rigorous memberi J yang sama sampai desimal keempat. Daya kompresor 56,9 MW, di bawah 65.}
+\bx{3}{Potongan sepanjang C1, 61 titik: minimum di 3,576 bar, sama dengan IPOPT dalam 0,01 bar.}
+\bx{4}{Sudut C1 dan C7 0,25 MW lebih mahal, jadi tidak layak dituju. Optimum grid juga 0,25 MW lebih mahal karena gridnya kasar.}
+\bx{5}{Gambar ini: J sepanjang C1. Garis hitam biaya dari model kilang penuh, garis putus-putus harga linear. Dengan harga linear minimumnya lari ke batas biru. Dengan biaya penuh minimumnya di dalam. Kanan, J terhadap laju PR tahap LP.}
+\bx{6}{Kepekaan. Harga linear membalik hasil antara 1250 dan 1300 kW/K; biaya penuh 11 persen di atasnya. Batas C1 digeser: C1 selalu aktif. Jarak minimum C7 sampai 3 K: C7 tetap tidak aktif. Efisiensi: kedua suku berubah hampir sama.}
+\bx{7}{Titik Statoil hanya 0,125 MW di atas optimum. Dalam model ini 3,3 bar sama dengan jarak ujung hangat 6 K. \textit{Jadi tekanan Statoil masuk akal untuk plate-fin.}}
+\bx{8}{Cek ini membuktikan solver benar, bukan asumsi benar. Yang paling menentukan sekarang adalah biaya hilir.}
+\end{halaman}
+
+\begin{halaman}{Halaman 10. Langkah 12: self-optimizing control}
+\bx{1}{Definisi Skogestad: loss yang bisa diterima dengan setpoint tetap.}
+\bx{2}{Loss sama dengan J dikurangi J optimal untuk disturbance itu.}
+\bx{3}{Constraint aktif dikendalikan dulu.}
+\bx{4}{C1 aktif, jadi suhu gas keluar NG1A dikendalikan dengan tekanan MP. Tekanan LP bebas, jadi perlu satu CV.}
+\bx{5}{27 kasus disturbance. Laju PR tahap LP paling baik: loss terburuk 0,012 MW. Menahan tekanan LP 0,20 MW, menahan suhu gas keluar 0,27 MW.}
+\bx{6}{Alasannya: tekanan LP optimal bergeser dengan throughput, 3,52 bar per satuan. Menahan tekanan berarti mengabaikan pergeseran itu. Menahan laju PR membiarkan tekanan bergerak.}
+\bx{7}{Kombinasi nullspace sedikit lebih baik, 0,007 MW, tapi butuh tiga pengukuran. Saya pilih laju PR saja.}
+\bx{8}{Strukturnya: suhu gas ke tekanan MP, laju PR ke tekanan LP. C7 tidak aktif, jadi tidak perlu back-off.}
+\end{halaman}
+
+\begin{halaman}{Halaman 11. Implementasi}
+\bx{1}{Pasangan loop. Loop suhu mengatur setpoint loop tekanan MP. Loop laju PR mengatur setpoint loop tekanan LP. Loop tekanan di dalam 40 sampai 60 kali lebih cepat, jadi cascade masuk akal.}
+\bx{2}{Model orde satu plus delay. Gain dari model rigorous. Konstanta waktu dari kapasitas panas logam dan fluida di alat dibagi laju kapasitas panas aliran: 26 detik untuk NG1A, 36 detik untuk NG1B. Massa logam dari Tabel E.4. \textit{Delay 10 dan 5 detik masih asumsi; tabelnya menunjukkan 5 sampai 20 detik.}}
+\bx{3}{Tuning SIMC dan Ziegler--Nichols.}
+\bx{4}{Setpoint naik 1 K, lalu gangguan. Ziegler--Nichols lebih cepat menolak gangguan, tapi overshoot 28 persen.}
+\bx{5}{Overshoot berarti suhu gas sesaat melewati minus 21, melanggar C1. Jadi saya pakai SIMC.}
+\end{halaman}
+
+\begin{halaman}{Halaman 12. Ringkasan asumsi}
+\bx{1}{Semua angka dengan statusnya: 6 terkonfirmasi, 18 sebagian, 6 belum.}
+\bx{2}{Yang paling perlu dicek: biaya hilir, karena hanya 11 persen di atas titik balik. Lalu batas C1, dan laju PR di tabel Statoil. \textit{Kalau Bapak punya data operasi untuk salah satu dari ini, itu yang paling ingin saya ganti.}}
+\end{halaman}
+\end{document}
