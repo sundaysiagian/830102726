@@ -52,7 +52,7 @@ One folder and one 1–12 PDF per equipment. Order follows the NG path first, th
 | 8 | JT valves and level valves (`jtvalve`) | `model/v09/` (no PDF yet) | **v0.9**: isenthalpic let-down, IEC 60534 sizing of the two ratio valves (choked, flashing). |
 | 9 | Liquid expanders (`expander`) | `model/v09/` (no PDF yet) | **v0.9**: SR expander to 10 bar, ηs 0.76 [ASUMSI], 0.61 MW. No degree of freedom of its own. |
 | 10 | Drums and flash separators (`drum`) | `model/v09/` (no PDF yet) | **v0.9**: zero liquid at compressor suction at steady state (superheat floors). No degree of freedom of their own. |
-| 11 | Ratio control, refrigerant make-up FF-1/2/3 (`takeoff`) | `model/v09/` (no PDF yet) | **v0.9**: R1, R2 values, windows and valve locations; R3 at the PR LP suction drum. Section 14. |
+| 11 | Ratio control, refrigerant make-up FF-1/2/3 (`takeoff`) | — (no PDF yet) | **Open.** The reviewed design is FF-1/FF-2/FF-3 as make-up lines (AGENTS.md §4). `model/v09` analyses circulation-to-feed ratios instead (R1 = LR/NG, R2 = SR/NG) and an ethane R3: not the reviewed design; redesign pending. |
 
 Outside the model boundary (no 1–12 PDF): scrub column, NRU and end flash (System 27 appears only as the make-up source for FF-3), power island (gas turbine generators; enters only as compressor power demand).
 
@@ -556,12 +556,16 @@ savings).
   2 K, BNG and BMR superheat 10 K; two unconstrained degrees of freedom.
 - PR discharge free: 24.6 bar, −2.06 MW, PR condenser at capacity (capacity assumed).
 - Limits: feed +9.7 %, seawater 8.5 °C at full feed, xC2 down to 0.0531.
-- Operating windows are narrow (R1 −0.35/+0.78 %, R2 −0.32/+1.30 %): area equations plus 1 K slack
-  between design pinch and floor. Ratios are therefore not self-optimising (infeasible with ±1 % flow
-  error); R1/R2 are feedforward stations whose setpoints come from the LIQ and LNG temperature loops.
-- SOC decision: Pm 25.33 bar a and subcooler warm-end approach 2.40 K (back-off), worst loss 20.9 kW
-  over 8 disturbances with ±0.3 K approach error; needs the approach measured within ±0.3 K.
-  Same CV as equipment 5 (10 Dec).
+- Operating windows are narrow (LR/NG −0.35/+0.78 %, SR/NG −0.32/+1.30 %): area equations plus 1 K
+  slack between design pinch and floor. These circulation-to-feed ratios are not self-optimising
+  (infeasible with ±1 % flow error). Note: v0.9's R1/R2/R3 are NOT the reviewed FF-1/FF-2/FF-3
+  make-up design (AGENTS.md §4); the ratio-control design is open.
+- Re-check 15 Dec (AGENTS.md §6, P1–P12): v0.9 is a cross-check, not yet the defensible basis
+  (SLSQP not IPOPT, no 2-D contour or multistart, no benchmark run, DOF not mapped to J&S 2006,
+  SOC noise tighter than Verheyleweghen & Jäschke, objective in MW only).
+- SOC result (provisional): Pm 25.33 bar a and subcooler warm-end approach 2.40 K (back-off), worst
+  loss 20.9 kW over 8 disturbances with ±0.3 K approach error; fails at the benchmark noise level
+  (1 °C). Same CV as equipment 5 (10 Dec).
 - Regulatory layer: bundle outlet temperatures → refrigerant flows; ANG SH → pA, BNG SH → pB,
   BMR SH → pL, subcooler approach → pS, Pm; gain matrix lower triangular (RGA = I); SIMC.
 - GERG-2008: 122.51 MW, R1 +1.0 %, R2 −5.7 %; the PR optimum is infeasible on GERG properties.

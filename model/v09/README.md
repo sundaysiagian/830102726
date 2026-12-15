@@ -1,5 +1,7 @@
 # MFC-25 v0.9 · integrated steady-state model
 
+> Status 15 Dec: cross-check model. The re-check in `AGENTS.md` §6 (P1–P12) applies. In particular, the R1/R2/R3 "ratio control" below is a circulation-to-feed analysis, not the reviewed FF-1/FF-2/FF-3 make-up design (`AGENTS.md` §4).
+
 Hammerfest LNG System 25 (Statoil–Linde mixed fluid cascade), from the feed-gas seawater cooler to high-pressure LNG at −155 °C and 62 bar a. Three refrigerant cycles: precooling (PR, ethane/propane), liquefaction (LR, ethane/methane/propane), subcooling (SR, methane/ethane/nitrogen). Scrub column, NRU, end flash, pretreatment and power generation lie outside the model boundary.
 
 v0.9 sits on top of the v0.8 code (`../gpt-v0.8/code`): it imports the v0.8 thermodynamics (Peng–Robinson with fitted k_ij), the exchanger segmenting and the fixed-area problem, and never edits a v0.8 file. With v0.8 settings `core9.Fixed9` reproduces the v0.8 nominal optimum to 2 × 10⁻⁹ MW (`test9.py`).

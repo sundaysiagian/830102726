@@ -207,7 +207,10 @@ the same SR flow (464 vs 632 t/h); recommended next step is one cold-end closure
 Basis taken for the B200–B300 document: the integrated fixed-area model v0.9 on the v0.8 code.
 Superheat floors 10 K at B, L, S (sourced) replace v0.8's 2 K; the v0.8 areas are infeasible with them,
 so areas were re-sized at a 3 K design pinch. PR discharge pressure is a degree of freedom limited by
-the PR condenser. Ratio valves R1, R2 are the let-down valves into the LIQ and SUB shells (SR.L is 0.26
-bar above its bubble pressure); R3 enters the PR LP suction drum. SOC: Pm + subcooler warm-end approach
-(2.40 K, back-off), worst loss 20.9 kW; R1 and R2 are not self-optimising (windows narrower than a ±1 %
-flow error) and are trimmed by the LIQ and LNG temperature loops. Details: model/v09/README.md.
+the PR condenser. SOC (provisional): Pm + subcooler warm-end approach (2.40 K, back-off), worst loss
+20.9 kW. Details: model/v09/README.md.
+
+Correction, same day (re-check against the supervisor's notes and the reviewed P&ID): v0.9's "R1 =
+LR/NG, R2 = SR/NG, R3 ethane make-up" is not the reviewed ratio-control design. The reviewed design is
+FF-1/FF-2/FF-3 as make-up lines that set loop composition, with outlets still to identify (28 Nov
+answers). v0.9 is a cross-check, not the defensible basis, until P1–P12 in AGENTS.md §6 are closed.
