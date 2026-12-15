@@ -1,5 +1,14 @@
 # B100 → B200 → B300 traceability (basis for B200 revisi 002 and B300 revisi 001)
 
+**Update 16 Dec 2026 (rebuilt, `build/`; PDFs and DOCX in this folder):** the "Superseded in part" note below is resolved.
+B200-002 and B300-001 now state Peng–Robinson; E2 uses T_LNG 0,4 K (back-off max 180,0 USD/h, 0,99 %; random sign max
+309,5 USD/h, 1,69 %); the composition layer is in: B200 SP1(d) J*(x) ≤ J*(x_cap) + 0,1 % J_opt with x_cap = base composition at
+minimum make-up (all P&ID make-ups raise J), T-SP1d; B300 M1 composition analysis, M2.1 inventory/composition balances, M2.2
+R0 pairing (sh1←pr1, sh2←pr2, sh3←lr, sh4←sr, T_LNG←W_SR1, RGA 0,94/0,84/0,91/0,69/0,73) and ratio PI FF-1/2/3, M3.7
+composition layer, I2 80 B with 3 ratio slots, I6 slow frame. Numbers: equipment/06-ratio-control-composition/summary.json.
+Build: `bash context/b200-b300/build/make.sh b200|b300` (outputs in build/out, not committed).
+
+
 Written 15 Dec 2026. **Superseded in part on 15 Dec (night)**: this chain is built on the fixed-composition v10
 basis and says "EO SRK" for the model (it is Peng-Robinson). Composition through ratio control must enter F1/SP1, the
 model description and the M1/M3 outputs (CONTEXT.md §13, §15). Use it as the structure, not as final numbers. Numbers come from `model/v10/STATUS.md` and `model/v10/results/*.json` (rebuild:

@@ -5,14 +5,14 @@ import sys
 import docx
 from docx.oxml.ns import qn
 
-sys.path.insert(0, '/home/claude/docs')
+sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
 from lib import Builder, add_runs
 
 TEMPLATE = __import__('os').environ.get('B300_TEMPLATE', str(__import__('pathlib').Path(__file__).resolve().parents[3] / 'course' / 'templates' / 'B300-2026.docx'))
-OUT = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/docs/out/B300-TA2627.01.038-001.docx'
+OUT = sys.argv[1] if len(sys.argv) > 1 else str(__import__('pathlib').Path(__file__).resolve().parent / 'out' / 'B300-TA2627.01.038-001.docx')
 PAGES = sys.argv[2] if len(sys.argv) > 2 else 'XX'
 TOC = json.load(open(sys.argv[3])) if len(sys.argv) > 3 else None
-FIG = '/home/claude/docs/fig/'
+FIG = str(__import__('pathlib').Path(__file__).resolve().parent / 'fig') + '/'
 CALC = json.load(open(FIG + 'calc.json'))
 
 TITLE = 'Variabel Kendali untuk Operasi Optimal pada Kilang LNG Berjenjang dengan Fluida Campuran'
@@ -53,7 +53,7 @@ for r, name, role, date in [(1, 'Gregorius Yoga Robianto', 'Mahasiswa / 13223010
 th = d.tables[2]
 b.set_cell(th.cell(1, 0), '001, 16 Desember 2026, Tim TA')
 b.set_cell(th.cell(1, 1), 'Penyusunan awal B300: konsep, arsitektur, dekomposisi, model tingkah laku, dan jadwal, diturunkan dari '
-           'B100 Rev. 2 dan B200 revisi 002.')
+           'B100 Rev. 2 dan B200 revisi 002, termasuk lapisan komposisi (ratio control make-up FF-1/FF-2/FF-3) dan pasangan lapisan dasar.')
 for r in range(2, len(th.rows)):
     b.set_cell(th.cell(r, 0), '')
     b.set_cell(th.cell(r, 1), '')
@@ -65,8 +65,10 @@ x = b.after(p, 'Dokumen ini merancang pengendali lapisan setpoint untuk tiga sik
             'bersama model kilang virtual pada Jetson Orin Nano, dengan parameter dari alat desain offline di laptop. Pengendali '
             'menjalankan self-optimizing control per daerah batas aktif: tiga daerah dari 29 kasus uji, kombinasi pengukuran H_{r} '
             'per daerah, setpoint batas aktif digeser sebesar galat ukur (back-off), serta pemilih override untuk batas yang hampir '
-            'aktif [@jacobsen2011,alstad2009]. Anggaran galat menetapkan akurasi suhu LNG ≤ 0,8 K agar biaya back-off ≤ 2% '
-            '(hasil simulasi 1,73%). Siklus kendali 1 s dengan anggaran waktu hitung ≤ 10 ms terhadap tenggat 100 ms, mesin '
+            'aktif [@jacobsen2011,alstad2009]. Lapisan komposisi menjaga tiga ratio control make-up refrigeran (FF-1, FF-2, FF-3) pada '
+            'make-up minimum, karena setiap make-up dari sumber pada P&ID menaikkan biaya, dan memantau komposisi. Anggaran galat '
+            'menetapkan akurasi suhu LNG ≤ 0,4 K agar biaya back-off ≤ 2% juga dengan tanda galat acak (simulasi 0,99% dan 1,69%). '
+            'Siklus kendali 1 s dengan anggaran waktu hitung ≤ 10 ms terhadap tenggat 100 ms, mesin '
             'keadaan lima mode, kas Rp1.312.200 dari batas Rp1,5 juta, dan jadwal 16 minggu EL4091 dengan jalur kritis.', align='justify')
 b.drop(p)
 for t in ('Batasan Maksimum: 0,5 halaman.',):
@@ -217,11 +219,14 @@ x = b.after(h31, 'Tabel 2 memuat fungsi, masukan, dan luaran setiap modul besert
 x = b.caption(x, 'Tabel 2 Dekomposisi fungsi', keep_next=True)
 rows = [('Modul', 'Fungsi', 'Masukan', 'Luaran', 'SP'),
         ('M1 Alat desain offline (laptop)', 'Optimasi model v10 (CasADi + IPOPT [@casadi,ipopt]) per kasus D; identifikasi daerah; H_{r} '
-         'metode lokal eksak [@alstad2009]; back-off = galat E2; ambang override; penalaan SIMC [@simc2003]', 'Model, D, E2, batas SP2',
+         'metode lokal eksak [@alstad2009]; back-off = galat E2; ambang override; penalaan SIMC [@simc2003]; analisis komposisi J^{*}(x) '
+         'dan arah make-up (pita komposisi)', 'Model, D, E2, batas SP2, sumber make-up',
          'Berkas parameter biner + CRC-32', 'SP1, SP2, SP7'),
         ('M2.1 Model kuasi-tunak', 'Tiap 100 ms: selesaikan model EO dengan Newton dari titik sebelumnya, lalu lag orde satu dan '
-         'tunda per besaran (τ, θ Lampiran L3 B200)', 'Setpoint lapisan dasar, gangguan d', 'Nilai sebenarnya x, y, z', 'SP7, SP8a'),
-        ('M2.2 Lapisan dasar', 'PI SIMC untuk 4 SH, T_{LNG}, 3 tekanan; menahan setpoint terakhir bila I2 berhenti', 'Bingkai I2', 'MV model', 'SP5'),
+         'tunda per besaran (τ, θ Lampiran L3 B200); neraca inventori dan komposisi tiap loop (make-up, kehilangan [ASUMSI])',
+         'Setpoint lapisan dasar, gangguan d', 'Nilai sebenarnya x, y, z', 'SP1d, SP7, SP8a'),
+        ('M2.2 Lapisan dasar', 'PI SIMC untuk 4 SH, T_{LNG}, 3 tekanan; pasangan di R0: SH1←katup pr1, SH2←pr2, SH3←lr, SH4←sr, T_{LNG}←W_{SR1} '
+         '(diagonal RGA 0,94/0,84/0,91/0,69/0,73); 3 pengendali rasio FF-1/2/3; menahan setpoint terakhir bila I2 berhenti', 'Bingkai I2', 'MV model', 'SP5'),
         ('M2.3 Injeksi', 'Galat E1/E2 bertanda acak dengan seed; bias ±5%; bingkai hilang, rusak, terlambat', 'x, y, z, skenario uji', 'Bingkai I1', 'SP8'),
         ('M2.4 Perekam', 'Simpan nilai sebenarnya dan terukur 10 Hz', 'x, y, z', 'Berkas uji (I5)', 'SP2, SP6'),
         ('M3.1 Tautan', 'Terima I1 via DMA; periksa CRC-16, urutan, rentang; catat umur data', 'Bingkai I1', 'y, z valid; status data', 'SP3, SP5, SP8c'),
@@ -231,6 +236,8 @@ rows = [('Modul', 'Fungsi', 'Masukan', 'Luaran', 'SP'),
         ('M3.4 Pembatas', 'Batas mutlak (batas SP2 − back-off) dan laju 1% rentang per detik', 'Setpoint mentah', 'Bingkai I2', 'SP2'),
         ('M3.5 Mode', 'Mesin keadaan Gambar 3; muat dan periksa parameter; tugas pengawas umur data 10 ms', 'Status data, tombol, berkas', 'Mode, LED', 'SP4, SP5'),
         ('M3.6 Perekam', 'Kirim data, perintah, mode, dan kejadian berstempel waktu 1 ms', 'Semua modul M3', 'Aliran rekaman (I4)', 'SP6'),
+        ('M3.7 Lapisan komposisi', 'Tiap 60 s: rasio make-up FF-1/2/3 pada minimum; make-up hanya bila indikator inventori loop di bawah pita; '
+         'alarm bila fraksi kunci keluar pita [ASUMSI]', 'Bingkai I6', 'Rasio FF-1/2/3 (I2); alarm', 'SP1d, SP2'),
         ('M4 Papan', 'OLED 128×64 (mode, daerah, batas terdekat, status data), 4 LED, 4 tombol, TP1–TP4', 'Mode, status', 'Tampilan, tombol', 'SP4'),
         ('M5 Daya', 'USB 5 V ke regulator 3,3 V DevKitC; arus papan ≤ 100 mA [ASUMSI]', 'USB 5 V', '3,3 V', '–')]
 x = b.table(x, rows, [2.4, 6.4, 2.6, 2.4, 1.6], size=8.5, first_col_bold=True)
@@ -238,10 +245,11 @@ x = b.caption(x, 'Tabel 3 Antarmuka antarmodul', keep_next=True)
 x.paragraph_format.space_before = docx.shared.Pt(6)
 rows = [('Antarmuka', 'Sinyal dan format', 'Laju dan waktu', 'SP'),
         ('I1 M2 → M3', 'UART 3,3 V, 460,8 kbaud, 8N1; 124 B: sinkron, urutan, waktu, 28 × float32 (y 17, z 11), status, CRC-16', '10 Hz; 2,7 ms per bingkai (2,7% beban)', 'SP3, SP5'),
-        ('I2 M3 → M2', 'UART 3,3 V; 76 B: sinkron, urutan, urutan data terakhir, mode, daerah, 16 × float32, status, CRC-16', '1 Hz; 1,6 ms per bingkai', 'SP3, SP5'),
+        ('I2 M3 → M2', 'UART 3,3 V; 80 B: sinkron, urutan, urutan data terakhir, mode, daerah, 17 × float32, status, CRC-16', '1 Hz; 1,7 ms per bingkai', 'SP3, SP5'),
         ('I3 M3 ↔ M4', 'SPI 8 MHz ke OLED; GPIO untuk LED, tombol (debounce 20 ms), TP1 RX, TP2 TX, TP3 BACKUP, TP4 siklus', 'Tampilan 4 Hz; LED segera', 'SP4, SP5'),
         ('I4 M1 ↔ M3', 'USB-serial DevKitC 115,2 kbaud; berkas parameter + CRC-32; aliran rekaman', 'Saat INIT; rekaman kontinu', 'SP6'),
-        ('I5 M2 → laptop', 'Ethernet; berkas uji berstempel waktu', 'Kontinu', 'SP6')]
+        ('I5 M2 → laptop', 'Ethernet; berkas uji berstempel waktu', 'Kontinu', 'SP6'),
+        ('I6 M2 → M3', 'Jalur I1, di antara bingkai I1; 32 B: sinkron, urutan, 3 fraksi kunci, 3 indikator inventori, status, CRC-16', '0,1 Hz; 0,7 ms per bingkai', 'SP1d')]
 x = b.table(x, rows, [2.4, 8.3, 3.6, 1.5], size=8.5, first_col_bold=True)
 
 h32_children = []
@@ -262,7 +270,9 @@ x = b.after(h, 'Gambar 4 adalah satu siklus 1 s. Tiga daerah berasal dari optima
             'margin subcooling LR > 2e untuk R2, dengan e galat ukur 0,5 K; histeresis 2e dan tunda ≥ 60 s (sekitar tiga kali τ '
             'superheat PR) mencegah perpindahan bolak-balik [ASUMSI, diuji SP8b]. Override menjaga batas yang hampir aktif dan pernah '
             'terlampaui dalam simulasi: tekanan isap SR, ΔT_{min} SCHX, dan daya motor SR di R21 (Lampiran L4). Kapasitas: bila daya '
-            'semua motor di batas dan margin T_{LNG} habis, batas laju umpan diturunkan (permintaan 110% pada SP8b).', align='justify')
+            'semua motor di batas dan margin T_{LNG} habis, batas laju umpan diturunkan (permintaan 110% pada SP8b). Lapisan komposisi '
+            '(M3.7) berjalan sekali tiap 60 siklus di tugas yang sama; keluarannya hanya rasio make-up, sehingga tidak mengubah '
+            'anggaran waktu SP3.', align='justify')
 x = b.picture(x, FIG + 'flow.png', 16.0)
 x = b.caption(x, 'Gambar 4 Diagram alir siklus kendali M3 (1 s)')
 h = b.after(x, 'Aliran data', style='Heading 3')
@@ -278,7 +288,8 @@ x = b.caption(x, 'Tabel 4 Keputusan desain dan alternatifnya', keep_next=True)
 rows = [('Keputusan', 'Dipilih', 'Alternatif', 'Dasar pemilihan'),
         ('Variabel terkendali SOC', 'c = H_{r} y, 17 pengukuran', 'Pasangan pengukuran tunggal terbaik', 'Rugi lokal 0,65 vs 6,11 USD/jam pada E1; 0,041 vs 0,59 pada E2 (SP1a)'),
         ('Struktur terhadap gangguan', 'H_{r} per daerah + pemilih', 'Satu struktur tetap', 'Tetap: 25/33 kasus layak, rugi maks 22,34 USD/jam; per daerah: 29/29, maks 3,47 USD/jam [@jacobsen2011]'),
-        ('Setpoint batas aktif', 'Back-off = galat E2', 'Tepat di batas', 'Tanpa back-off, galat ukur melanggar SP2; biaya back-off maks 1,73% ≤ 2% [@govatsmark2005]'),
+        ('Setpoint batas aktif', 'Back-off = galat E2', 'Tepat di batas', 'Tanpa back-off, galat ukur melanggar SP2; biaya back-off maks 0,99% ≤ 2% (tanda acak 1,69%) [@govatsmark2005]'),
+        ('Lapisan komposisi', 'Rasio make-up minimum + alarm', 'Komposisi sebagai MV yang dioptimasi', 'Setiap make-up dari sumber P&ID menaikkan J (FF-3 +10,4; FF-1 +0,55; FF-2 +1,0 USD/jam per 0,1% inventori; 26/26 titik gangguan); optimum komposisi −0,61% perlu sumber C2/C3'),
         ('Model kilang di M2', 'Kuasi-tunak EO + lag', 'Optimasi ulang IPOPT; model dinamik penuh; linear per daerah', 'Newton rata-rata 12 ms, maks 18 ms pada 10 kasus (IPOPT 395 ms > 100 ms; model/v10/diag/timing.txt); dinamik penuh perlu volume peralatan yang tidak tersedia; linear tidak menguji perpindahan daerah'),
         ('Penalaan PI', 'SIMC, τ_{c} = θ', 'Ziegler–Nichols', 'ZN: IAE T_{LNG} 0,74 vs 2,25 K·s, tetapi puncak MV 39% lebih besar dan margin lebih kecil [@simc2003]'),
         ('Mikrokontroler', 'ESP32-DevKitC V4', 'STM32 Nucleo-F446RE', 'Milik tim, dua inti (kendali dan tampilan terpisah), FPU, 3 UART [@espuart]'),
@@ -292,9 +303,10 @@ x = b.after(x, '**Anggaran waktu SP3.** Dari bit henti bingkai I1 terakhir: pene
 x.paragraph_format.space_before = docx.shared.Pt(6)
 x = b.after(x, '**Anggaran galat SP1b.** Biaya back-off kira-kira Σ λ_{i} e_{i}, dengan λ_{i} harga bayangan batas aktif dari IPOPT. '
             'Suhu LNG mendominasi (λ = 248,3 USD/jam per K). Dengan galat lain pada tingkat instrumen [@ros214,ros3051], perkiraan '
-            'linear memberi 233,6 USD/jam (1,28%) bila e_{T,LNG} = 0,8 K; simulasi memberi maksimum 316,4 USD/jam (1,73%). Elemen '
-            'kelas B pada −196 °C (1,28 K) menghasilkan maksimum 2,67%, sehingga penerapan memerlukan pengukuran T_{LNG} ≤ 0,8 K '
-            '(Lampiran L4).', align='justify')
+            'linear memberi 134,3 USD/jam (0,74%) bila e_{T,LNG} = 0,4 K; simulasi memberi maksimum 180,0 USD/jam (0,99%), dan 309,5 '
+            'USD/jam (1,69%) dengan tanda galat acak. Pada 0,8 K maksimum dengan tanda acak 586,6 USD/jam (3,21%) melampaui 2%; elemen '
+            'kelas B pada −196 °C (1,28 K) memberi 2,67%. Penerapan memerlukan pengukuran T_{LNG} ≤ 0,4 K, misalnya elemen yang '
+            'dikalibrasi bersama transmitter [ASUMSI, diperiksa pada B400] (Lampiran L4).', align='justify')
 for q in [q for q in d.paragraphs if q.text.startswith('Batasan Maksimum')]:
     b.drop(q)
 
@@ -323,6 +335,7 @@ x = b.after(p, '**L1 Penelusuran B100 → B200 → B300.** Setiap spesifikasi di
 x = b.caption(x, 'Tabel L1 Penelusuran spesifikasi ke modul dan uji', keep_next=True)
 rows = [('B100', 'B200', 'B300', 'Uji B500'),
         ('N1, F1', 'SP1', 'M1 (daerah, H_{r}, c_{s,r}, back-off); M3.2; M3.3', 'T-SP1: D × E1, E2'),
+        ('N1, F1, B100 (komposisi)', 'SP1d', 'M1 analisis komposisi; M3.7 rasio make-up; M2.1 neraca inventori; M2.2 rasio FF-1/2/3', 'T-SP1d (7 hari)'),
         ('N2, F2', 'SP2, SP8a', 'M1 (batas, ambang override); M3.3 pemilih; M3.4 pembatas', 'T-SP2, T-SP8a'),
         ('N3, F3', 'SP3, SP8b', 'M3.1 DMA; tugas kendali inti 1; anggaran 2,2 ms', 'T-SP3 (1 jam), uji 8 jam'),
         ('N4, F4', 'SP4, SP5', 'M3.5 mesin keadaan dan pengawas 10 ms; M4 OLED SPI, LED, tombol', 'T-SP4, T-SP5'),
@@ -350,27 +363,30 @@ x = b.table(x, rows, [2.0, 1.6, 1.6, 1.6, 1.6, 1.6, 2.0], size=9, first_col_bold
 x = b.after(x, '**L3 Format bingkai.** Semua nilai little-endian. CRC-16/CCITT-FALSE atas seluruh byte sebelum CRC. Nilai di luar rentang '
             'fisik yang tercatat pada berkas parameter menandai bingkai tidak valid.', align='justify')
 x.paragraph_format.space_before = docx.shared.Pt(6)
-x = b.caption(x, 'Tabel L3 Isi bingkai I1 dan I2', keep_next=True)
+x = b.caption(x, 'Tabel L3 Isi bingkai I1, I2, dan I6', keep_next=True)
 rows = [('Bingkai', 'Isi (byte)'),
         ('I1 (124 B)', 'sinkron 0xA55A (2), urutan (2), waktu ms (4), y: T_{NG1–3}, P_{m} dan P_{l} PR, P_{h} dan P_{l} LR, P_{h}, P_{m}, P_{l} SR, laju PR1, '
          'PR2, LR, SR, T campuran PR, T keluar LR, T keluar SR1 (17 × 4), z: 4 SH, T_{LNG}, 3 daya motor, margin kondensasi PR, ΔT_{min} SCHX, '
          'margin subcooling LR (11 × 4), status (2), CRC-16 (2)'),
-        ('I2 (76 B)', 'sinkron 0x5AA5 (2), urutan (2), urutan I1 terakhir yang dipakai (2), mode (1), daerah (1), 16 setpoint × 4: 4 SH, '
-         'T_{LNG}, 3 tekanan buang, tekanan antara SR, 4 perintah daya kompresor (PR1, PR2, LR, SR2), batas laju umpan, 2 cadangan; '
-         'status (2), CRC-16 (2). Slot yang digerakkan PI SOC ditetapkan di berkas parameter (tugas F, Gambar 6)')]
+        ('I2 (80 B)', 'sinkron 0x5AA5 (2), urutan (2), urutan I1 terakhir yang dipakai (2), mode (1), daerah (1), 17 setpoint × 4: 4 SH, '
+         'T_{LNG}, 3 tekanan buang, tekanan antara SR, 4 perintah daya kompresor (PR1, PR2, LR, SR2), batas laju umpan, 3 rasio make-up '
+         'FF-1/FF-2/FF-3; status (2), CRC-16 (2). Slot yang digerakkan PI SOC ditetapkan di berkas parameter (tugas F, Gambar 6)'),
+        ('I6 (32 B)', 'sinkron 0xA66A (2), urutan (2), 3 fraksi kunci × 4: C3 di PR, C1 di LR, N2 di SR; 3 indikator inventori × 4: '
+         'level akumulator PR, level drum LR, tekanan SR saat tunak [ASUMSI]; status (2), CRC-16 (2)')]
 x = b.table(x, rows, [2.4, 13.4], size=8.5, first_col_bold=True, keep=True)
 
 x = b.after(x, '**L4 Anggaran galat dan margin.** Harga bayangan pada titik nominal dari pengali IPOPT; galat tingkat E2.', align='justify')
 x.paragraph_format.space_before = docx.shared.Pt(6)
 x = b.caption(x, 'Tabel L4 Biaya back-off per batas aktif', keep_next=True)
 rows = [('Batas aktif', 'λ (USD/jam per satuan)', 'Galat e', 'λ e (USD/jam)'),
-        ('Suhu LNG ≤ −155 °C', '248,3 per K', '0,8 K', '198,6'),
+        ('Suhu LNG ≤ −155 °C', '248,3 per K', '0,4 K', '99,3'),
         ('SH SR / PR MP / PR LP / LR ≥ 10 K', '24,7 / 6,9 / 7,9 / 6,2 per K', '0,5 K', '12,4 / 3,5 / 4,0 / 3,1'),
         ('Daya motor LR ≤ 32 MWe', '41,8 per MW', '0,16 MW (0,5%)', '6,7'),
         ('Kondensasi PR (tekanan)', '219,4 per bar', '0,024 bar', '5,3'),
         ('Tekanan buang SR ≤ 60 bar', '8,5 per bar', '0,024 bar', '0,2'),
-        ('Jumlah linear', '', '', '233,6 (1,28%)'),
-        ('Simulasi 29 kasus D, E2', '', '', 'rata-rata 256,4; maks 316,4 (1,73%)')]
+        ('Jumlah linear', '', '', '134,3 (0,74%)'),
+        ('Simulasi 29 kasus D, E2', '', '', 'rata-rata 143,9; maks 180,0 (0,99%)'),
+        ('Simulasi, E2 tanda acak', '', '', 'rata-rata 142,1; maks 309,5 (1,69%)')]
 x = b.table(x, rows, [5.2, 4.2, 3.0, 3.4], size=9, keep=True)
 x = b.after(x, 'Margin yang diperlukan agar batas tidak terlampaui pada galat E1 (simulasi): tekanan isap SR 0,205 bar, ΔT_{min} SCHX '
             '1,342 K (1,729 K di R2), daya motor SR di R21 13,98 MW. Ketiganya menjadi override dengan ambang batas + galat E2.', align='justify')

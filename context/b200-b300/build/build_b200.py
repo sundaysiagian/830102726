@@ -1,12 +1,12 @@
 """Build B200-TA2627.01.038-002.docx on the ITB B200-2026 template."""
 import sys
-sys.path.insert(0, '/home/claude/docs')
+sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
 import docx
 from lib import Builder, add_runs
 from docx.oxml.ns import qn
 
 TEMPLATE = __import__('os').environ.get('B200_TEMPLATE', str(__import__('pathlib').Path(__file__).resolve().parents[3] / 'course' / 'templates' / 'B200-2026.docx'))
-OUT = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/docs/out/B200-TA2627.01.038-002.docx'
+OUT = sys.argv[1] if len(sys.argv) > 1 else str(__import__('pathlib').Path(__file__).resolve().parent / 'out' / 'B200-TA2627.01.038-002.docx')
 PAGES = sys.argv[2] if len(sys.argv) > 2 else 'XX'
 TOC = None
 if len(sys.argv) > 3:
@@ -50,7 +50,9 @@ b.set_cell(th.cell(2, 0), '002, 16 Desember 2026, Tim TA')
 b.set_cell(th.cell(2, 1), 'Angka spesifikasi diturunkan dari model kilang terintegrasi yang dioptimasi dengan IPOPT; skenario dipakai sebagai '
            'himpunan uji, bukan cara mencari optimum. Biaya operasi dinyatakan sebagai biaya bahan bakar dan CO₂ (USD/jam). '
            'SP1 dipecah menjadi rugi struktur kendali dan biaya back-off. Nilai yang tertunda pada revisi 001 ditetapkan. '
-           'SP8 (ketahanan dan uji batas) ditambahkan. Alat ukur setiap verifikasi dinyatakan.')
+           'SP8 (ketahanan dan uji batas) ditambahkan. Alat ukur setiap verifikasi dinyatakan. Model memakai persamaan keadaan '
+           'Peng–Robinson. Komposisi refrigeran dianalisis sebagai variabel operasi melalui tiga ratio control make-up (SP1d). '
+           'Akurasi suhu LNG pada galat E2 ditetapkan 0,4 K.')
 for r in (3, 4):
     if r < len(th.rows):
         b.set_cell(th.cell(r, 0), '')
@@ -64,7 +66,8 @@ p1 = b.after(p, 'Produk yang dispesifikasikan adalah pengendali lapisan setpoint
              'rugi struktur kendali ≤ 0,1% dan biaya back-off ≤ 2% dari biaya operasi optimum (SP1), nol pelanggaran batas proses (SP2), '
              'perintah ≤ 100 ms setelah data valid (SP3), status ≤ 1 s dan tiga tugas operator ≤ 30 s (SP4), mode cadangan ≤ 300 ms (SP5), '
              'rekaman lengkap yang dapat diulang (SP6), model yang lolos uji neraca dan dua pembanding literatur (SP7), serta ketahanan '
-             'pada uji batas (SP8).', align='justify')
+             'pada uji batas (SP8). Komposisi refrigeran diperlakukan sebagai variabel operasi lambat melalui tiga ratio control '
+             'make-up (FF-1, FF-2, FF-3); targetnya ditetapkan dari analisis model (SP1d).', align='justify')
 b.after(p1, 'Kilang diwakili model MFC virtual yang terhubung ke perangkat kendali fisik (hardware-in-the-loop, HIL). Besaran proses '
         'dibaca dari log model, besaran waktu diukur dengan penganalisis logika, dan kemudahan pemakaian diuji dengan peserta di luar tim.', align='justify')
 b.drop(p)
@@ -132,6 +135,8 @@ abbr = [('Singkatan', 'Arti'),
         ('LNG, MFC', 'Liquefied Natural Gas; Mixed Fluid Cascade'),
         ('PR, LR, SR', 'Siklus pra-pendinginan, pencairan, pendinginan lanjut (B100: PRE, LIQ, SUB)'),
         ('SOC', 'Self-Optimizing Control'),
+        ('FF-1, FF-2, FF-3', 'Ratio control make-up refrigeran: NG → LR, NG → SR, System 27 → PR (P&ID System 25)'),
+        ('x, x_{cap}, J^{*}(x)', 'Komposisi refrigeran; komposisi termurah yang dapat dicapai; optimum J pada komposisi x'),
         ('UA, ΔT_{sup}', 'Konduktansi penukar kalor (W/K); superheat isap kompresor T − T_{dew} (K)')]
 ta = d.tables[3]
 for i, (a, bb) in enumerate(abbr):
@@ -162,7 +167,8 @@ x = b.after(x, '**Definisi bersama.** Biaya operasi J adalah biaya bahan bakar d
             'produksi LNG tetap (rumus dan parameter pada Lampiran L2). J_{opt} adalah optimum model yang sama pada gangguan yang sama, '
             'dicari dengan IPOPT dan diperiksa dengan 30 titik awal. Rugi L = J − J_{opt}. Karena produksi tetap dan J sebanding dengan daya '
             'kompresor, L/J_{opt} sama dengan selisih relatif energi per ton LNG pada SP1 B100. Nilai nominal J_{opt} = 18.259,21 USD/jam '
-            '(139,82 MW).', align='justify')
+            '(139,82 MW) pada komposisi refrigeran basis Jensen (2003). J^{*}(x) adalah optimum yang sama dengan komposisi refrigeran x '
+            'ditetapkan; x_{cap} adalah komposisi dengan J^{*} terkecil yang dapat dicapai dari sumber make-up pada P&ID.', align='justify')
 x = b.after(x, '**Kondisi uji.** D adalah 33 kasus gangguan (umpan, air laut, suhu umpan, N₂) [@thinkstep,vj2019]; E1 dan E2 adalah galat ukur '
             'pembanding [@vj2019] dan instrumen [@ros214,ros3051]; T27 adalah 27 kondisi penerimaan Tabel A4 B100. Rinciannya pada Lampiran L2. '
             '**Konstrain** B100 tetap: dua orang, 32 minggu, kas ≤ Rp1,5 juta, tanpa data kilang, produk hanya lapisan setpoint, proteksi kilang '
@@ -192,7 +198,10 @@ specs = [
      '**Alasan:** 0,1% adalah seperdua puluh anggaran 2% B100, sehingga struktur kendali hampir tidak memakai anggaran itu. (b) dan (c) '
      'mempertahankan 2% B100 dan sekaligus menetapkan akurasi instrumen: tanda galat bias tidak diketahui, sehingga rugi nyata berada '
      'antara 0 dan 2 L_{BO} dengan rata-rata L_{BO}; maksimumnya dilaporkan. Pada galat E1, L_{BO} mencapai 3,2%, sehingga instrumen '
-     'setara E1 tidak cukup (Lampiran L4).'),
+     'setara E1 tidak cukup (Lampiran L4). (d) Lapisan komposisi: J^{*} pada komposisi yang dihasilkan rasio make-up FF-1/FF-2/FF-3 '
+     '≤ J^{*}(x_{cap}) + 0,1% J_{opt}. **Alasan (d):** ketiga sumber make-up pada P&ID kaya metana; setiap make-up menaikkan J (FF-3 +10,4; '
+     'FF-1 +0,55; FF-2 +1,0 USD/jam per 0,1% inventori), sehingga x_{cap} = komposisi basis dengan make-up minimum; 0,1% J_{opt} setara '
+     '≈ 0,18% inventori PR. Optimum komposisi bebas 0,61% (B100 Tabel A5: 2,22% pada model akademik) memerlukan sumber C2/C3 (L4).'),
     ('SP2 Pemenuhan batas proses',
      '**Asal:** F2, N2 (syarat gugur), O2, P2. **Spesifikasi:** 0 pelanggaran nilai sebenarnya pada setiap sampel tunak dan transien, '
      'pada D × E2 dengan tanda galat acak dan pada T27, untuk: superheat isap keempat kompresor ≥ 10 K [@js2006]; suhu LNG ≤ −155 °C '
@@ -268,7 +277,7 @@ for r in list(cap2._p):
 add_runs(cap2, 'Tabel 2 Spesifikasi Produk')
 cap2.paragraph_format.keep_with_next = True
 rows2 = [('No', 'Karakteristik', 'Spesifikasi', 'Target / Rincian'),
-         ('1', 'F1', 'SP1 Kinerja ekonomi', 'L_{SOC} ≤ 0,1% J_{opt} (E1); L_{BO} ≤ 2% J_{opt} dan rata-rata J − J_{opt} ≤ 2% J_{opt} (E2); setiap kasus D, tunak'),
+         ('1', 'F1', 'SP1 Kinerja ekonomi', 'L_{SOC} ≤ 0,1% J_{opt} (E1); L_{BO} ≤ 2% J_{opt} dan rata-rata J − J_{opt} ≤ 2% J_{opt} (E2); J^{*} komposisi ≤ J^{*}(x_{cap}) + 0,1% J_{opt}; setiap kasus D, tunak'),
          ('2', 'F2', 'SP2 Batas proses', '0 pelanggaran nilai sebenarnya: ΔT_{sup} ≥ 10 K; T_{LNG} ≤ −155 °C; motor ≤ 65/32/65 MWe; 2 ≤ P ≤ 60 bar; PR cair penuh; ΔT_{min} ≥ 2 K'),
          ('3', 'F3', 'SP3 Tenggat perintah', '≤ 100 ms dari bingkai data valid ke perintah; seluruh perintah selama 1 jam'),
          ('4', 'F4', 'SP4 Status dan kemudahan', 'status ≤ 1 s; ≥ 4 dari 5 peserta menyelesaikan T1–T3 masing-masing ≤ 30 s dan ≤ 3 aksi'),
@@ -290,12 +299,13 @@ b.drop(p)
 
 verif = [
     ('SP1 Kinerja ekonomi', [
-        ('Rincian', 'L_{SOC} ≤ 0,1% J_{opt} (E1); L_{BO} ≤ 2% J_{opt} (E2); rata-rata J − J_{opt} ≤ 2% J_{opt} (E2, tanda acak); setiap kasus D, tunak. USD/jam dan % J_{opt}.'),
+        ('Rincian', 'L_{SOC} ≤ 0,1% J_{opt} (E1); L_{BO} ≤ 2% J_{opt} (E2); rata-rata J − J_{opt} ≤ 2% J_{opt} (E2, tanda acak); (d) J^{*}(x) ≤ J^{*}(x_{cap}) + 0,1% J_{opt}; setiap kasus D, tunak. USD/jam dan % J_{opt}.'),
         ('Metode Pengukuran', 'J dihitung dari daya kompresor pada log model dengan rumus Lampiran L2. J_{opt} dan J_{BO} dari optimasi IPOPT model '
                               'yang sama, masing-masing diperiksa dengan 30 titik awal.'),
         ('Prosedur Pengujian', '(1) SP7 lulus. (2) Kasus D sebagai langkah pada t = 0; simulasi 3.600 s mode otomatis. (3) J tunak = rata-rata '
                                '300 s terakhir dengan perubahan < 0,1 USD/jam. (4) E1 tanpa back-off → L_{SOC}; batas digeser E2 → L_{BO}; E2 bertanda '
-                               'acak, seed tetap → rata-rata dan maksimum.'),
+                               'acak, seed tetap → rata-rata dan maksimum. (5) (d): simulasi inventori dan komposisi 7 hari, laju kehilangan '
+                               '[ASUMSI]; J^{*} akhir dibanding J^{*}(x_{cap}).'),
         ('Kriteria Lulus', 'Ketiga batas terpenuhi pada seluruh kasus D yang lolos SP7; rugi maksimum dan kasus yang tidak lolos SP7 dilaporkan terpisah.')]),
     ('SP2 Pemenuhan batas proses', [
         ('Rincian', '0 pelanggaran nilai sebenarnya untuk enam jenis batas pada Tabel 2, tunak dan transien.'),
@@ -366,7 +376,7 @@ for i, (head, rows) in enumerate(verif):
     else:
         h = b.after(anchor, head, style='Heading 3')
         cap = b.after(h, f'Tabel {tabno} Verifikasi {head}', style='Caption', keep_next=True)
-    anchor = b.table(cap, rows, [3.2, 12.5], size=9, first_col_bold=True, keep=True)
+    anchor = b.table(cap, rows, [3.2, 12.5], size=8.5, first_col_bold=True, keep=True)
     tabno += 1
 for p in cap_tables:
     b.drop(p)
@@ -380,7 +390,7 @@ x = b.after(p, '**L1 Matriks penelusuran.** Setiap baris menghubungkan submasala
             align='justify')
 x = b.caption(x, 'Tabel L1 Penelusuran B100 → B200 → B300 → B500', keep_next=True)
 rowsL1 = [('B100', 'B200', 'B300 (rancangan)', 'B500 (uji)'),
-          ('P1 → O1 → N1 → F1', 'SP1', 'Optimasi offline: daerah batas aktif, H, c_{s}, back-off; c = Hy dan PI pada pengendali', 'T-SP1 di D, E1 dan E2'),
+          ('P1 → O1 → N1 → F1', 'SP1', 'Optimasi offline: daerah batas aktif, H, c_{s}, back-off, analisis komposisi J^{*}(x); c = Hy dan PI pada pengendali; lapisan komposisi: rasio make-up FF-1/2/3', 'T-SP1 di D, E1 dan E2; T-SP1d (7 hari)'),
           ('P2 → O2 → N2 → F2', 'SP2, SP8a', 'Pemilih min/maks per batas, pembatas mutlak dan laju, back-off', 'T-SP2, T-SP8a'),
           ('P3 → O3 → N3 → F3', 'SP3, SP8b', 'Siklus kendali 1 s, anggaran waktu bingkai', 'T-SP3, uji 8 jam'),
           ('P4 → O4 → N4 → F4', 'SP4, SP5', 'Papan antarmuka, mesin keadaan mode, pengawas umur data, pelacakan integrator', 'T-SP4, T-SP5'),
@@ -395,7 +405,7 @@ x = b.caption(x, 'Tabel L2 Himpunan gangguan, galat ukur, dan kategori uji', kee
 rowsL2 = [('Butir', 'Isi', 'Dasar'),
           ('D (33 kasus)', 'Umpan ±3% (±309,8 mol/s), air laut ±3 K di sekitar 6 °C, suhu umpan ±2 K, N₂ ±0,002; tunggal, 16 sudut, dan ukuran 2%', 'Rentang operasi [@thinkstep]; [@vj2019]'),
           ('E1', 'Aliran 1%, suhu 1 K, tekanan isap 0,2 bar, tekanan buang 1 bar, daya motor 1%', 'Pembanding SOC LNG [@vj2019]'),
-          ('E2', 'Superheat 0,5 K (dua elemen 0,35 K), T_{LNG} 0,8 K, suhu lain 0,25–0,35 K, tekanan isap 0,004 bar, buang 0,024 bar, aliran 0,8%, daya 0,5%', '[@ros214,ros3051]; T_{LNG} dari anggaran galat B300'),
+          ('E2', 'Superheat 0,5 K (dua elemen 0,35 K), T_{LNG} 0,4 K, suhu lain 0,25–0,35 K, tekanan isap 0,004 bar, buang 0,024 bar, aliran 0,8%, daya 0,5%', '[@ros214,ros3051]; T_{LNG} dari anggaran galat B300'),
           ('T27', 'Air laut 3/6/9 °C × permintaan umpan 90/100/110% × daya penggerak 90/95/100% dari 65/32/65 MWe', 'Tabel A4 B100; [@thinkstep], [@bernocchi]'),
           ('Kategori uji', 'Tipikal: D; batas: perbatasan daerah aktif dan T27; ekstrem: SP8b; tidak sah: SP8c', 'Ford dan Coulston, Bab 7 [@dece]')]
 x = b.table(x, rowsL2, [2.6, 9.4, 3.7], size=9)
@@ -411,12 +421,16 @@ rowsL3 = [('Besaran', 'τ (s)', 'θ (s)', 'Diatur oleh'),
           ('Tekanan isap PR / LR / SR', '1,16 / 0,94 / 0,99', '0,35 / 0,28 / 0,30', 'pengendali dasar')]
 x = b.table(x, rowsL3, [5.6, 3.3, 3.3, 3.5], size=9, align_center_cols=(1, 2))
 
-x = b.after(x, '**L4 Bukti realisme dari model saat ini.** Model kilang terintegrasi (persamaan SRK, CasADi + IPOPT) beserta seluruh hasil dapat '
-            'dibangun ulang dengan satu perintah dari repositori proyek (model/v10, STATUS.md).', align='justify')
+x = b.after(x, '**L4 Bukti realisme dari model saat ini.** Model kilang terintegrasi (persamaan Peng–Robinson, CasADi + IPOPT) beserta seluruh hasil '
+            'dapat dibangun ulang dari repositori proyek (model/v10: STATUS.md, run_all.py; komposisi: composition_run.py).', align='justify')
 x = b.caption(x, 'Tabel L4 Angka acuan untuk realisme target', keep_next=True)
 rowsL4 = [('Spesifikasi', 'Hasil model saat ini'),
-          ('SP1', 'L_{SOC} maks 3,47 USD/jam (0,019%) pada E1 dan 0,40 USD/jam pada E2, 29 kasus D; L_{BO} maks 316,4 USD/jam (1,73%) pada E2 dan '
-                  '581 USD/jam (3,2%) pada E1; E2 dengan tanda acak: rata-rata 260,6 USD/jam (1,43%), maksimum 586,6 USD/jam (3,21%)'),
+          ('SP1', 'L_{SOC} maks 3,47 USD/jam (0,019%) pada E1 dan 0,40 USD/jam pada E2, 29 kasus D; L_{BO} maks 180,0 USD/jam (0,99%) pada E2 '
+                  '(T_{LNG} 0,4 K; 316,4 USD/jam pada 0,8 K) dan 581 USD/jam (3,2%) pada E1; E2 dengan tanda acak: rata-rata 142,1 USD/jam (0,78%), '
+                  'maksimum 309,5 USD/jam (1,69%)'),
+          ('SP1d', 'Optimum komposisi (komponen yang ada di tiap loop) 18.147,14 USD/jam, −112,1 USD/jam (−0,61%): PR −32,3, LR −6,2, SR −70,3. '
+                   'Make-up FF-3/FF-1/FF-2: +10,4/+0,55/+1,0 USD/jam per 0,1% inventori; positif pada semua 26 titik gangguan yang konvergen. '
+                   'Bila sumber C2/C3 tersedia, menahan x^{*}(0) rugi 1,1–40,5 USD/jam terhadap x^{*}(d)'),
           ('SP2', 'D × E2 dengan galat acak: 29 dari 29 kasus tanpa pelanggaran. Pada E1 terdapat pelampauan tekanan isap SR, pendekatan suhu SCHX, '
                   'dan motor SR; ditangani pemilih pada B300. Empat sudut D (umpan −3%, air laut 3 °C) belum lolos SP7 (rezim fasa)'),
           ('SP7', 'Residu energi 1,3 × 10^{−6}; 0 ketidaksesuaian fasa; hitung ulang 0,09 kW; COP 1,34187 terhadap 1,342 (−0,01%); Jensen–Skogestad '
@@ -431,6 +445,20 @@ x = b.after(x, '**L5 Alat ukur.** Penganalisis logika USB 8 kanal ≥ 24 MHz (SP
 b.drop(p)
 
 unbreak(d, 'Spesifikasi', 'Lampiran')
+
+
+def trim_before(doc, heading):
+    """Remove empty paragraphs right before a Heading 1 that starts with a page break (they spill onto a blank page)."""
+    for el in list(doc.element.body):
+        if el.tag.endswith('}p') and ''.join(x.text or '' for x in el.iter(qn('w:t'))).strip() == heading:
+            prev = el.getprevious()
+            while (prev is not None and prev.tag.endswith('}p') and not ''.join(x.text or '' for x in prev.iter(qn('w:t'))).strip()
+                   and prev.find('.//' + qn('w:sectPr')) is None and prev.find('.//' + qn('w:drawing')) is None):
+                nxt = prev.getprevious(); prev.getparent().remove(prev); prev = nxt
+            break
+
+
+trim_before(d, 'Lampiran')
 b.cite(REFS, ref_anchor)
 b.fix_footer('B200-TA2627.01.038', '002', '16/12/2026')
 if TOC:

@@ -595,7 +595,9 @@ templates in `course/templates/`):
   interface board, M5 power), a state diagram (INIT, MANUAL, AUTO, BACKUP, FAULT), a DFD level 0/1,
   architecture alternatives (K-A, K-B, K-C), the error budget, BOM Rp1.312.200, and a Gantt chart.
   Bab 1–4 ≤ 8 pages.
-- **Known errors in the deleted drafts, to fix in the rebuild**:
+- **Rebuilt 16 Dec** (`context/b200-b300/B200-TA2627.01.038-002.pdf`, `B300-TA2627.01.038-001.pdf`): the errors below are
+  fixed and the composition layer is in (TRACE.md, top note).
+- **Known errors in the deleted drafts, fixed in the rebuild**:
   - "persamaan SRK" (the model is Peng-Robinson);
   - the fixed-composition basis everywhere, with no ratio-control or composition layer;
   - E2 at T_LNG 0.8 K (design level 0.4 K);
@@ -643,7 +645,8 @@ templates in `course/templates/`):
   - (b) A card per position with steps 1–3, split out of v10's equations, every parameter sourced
     or [ASUMSI].
   - (c) Ratio control and composition inside each loop's subsystem: make-up sources as on the P&ID,
-    outlet assumption. *Checkpoint 2*: GOY approves the outlet assumption.
+    outlet assumption. *Checkpoint 2*: GOY approves the outlet assumption. **Done 16 Dec**
+    (`equipment/06-ratio-control-composition/`), checkpoint 2 sent; (a) and (b) done, checkpoint 1 sent.
   - (d) Steps 4–12 per cost-relevant subsystem with composition free (make-up directions θk); plant
     cost as the sum, checked against v10. Slow-layer CV loss table. *Checkpoint 3*: results.
 - **Phase 3, documents (16 Dec evening to 17 Dec 06:00)**:

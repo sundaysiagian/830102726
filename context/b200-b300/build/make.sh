@@ -1,7 +1,7 @@
 #!/bin/bash
 # usage: make.sh b200|b300
 set -e
-K=$1; cd /home/claude/docs
+K=$1; cd "$(dirname "$(readlink -f "$0")")"   # the build folder; outputs go to ./out (not committed)
 case $K in
  b200) NAME=B200-TA2627.01.038-002; FRONT='[["Daftar Isi","DAFTAR ISI"],["Catatan Sejarah Perbaikan Dokumen","Catatan Sejarah Perbaikan Dokumen"]]';;
  b300) NAME=B300-TA2627.01.038-001; FRONT='[["Daftar Isi","DAFTAR ISI"],["Catatan Sejarah Perbaikan Dokumen","Catatan Sejarah Perbaikan Dokumen"]]';;
