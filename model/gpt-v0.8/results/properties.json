@@ -1,0 +1,163 @@
+{
+  "version": "8.1.0",
+  "revision": "4e19537788421c957d7dab7ba5d6bff34404a023",
+  "data": {
+    "Methane": {
+      "Tc_K": 190.564,
+      "Pc_Pa": 4599200.0,
+      "omega": 0.01142,
+      "kg_mol": 0.0160428,
+      "alpha0": [
+        {
+          "a1": 9.91243972,
+          "a2": -6.33270087,
+          "type": "IdealGasHelmholtzLead"
+        },
+        {
+          "a": 3.0016,
+          "type": "IdealGasHelmholtzLogTau"
+        },
+        {
+          "Tcrit": 190.564,
+          "Tcrit_units": "K",
+          "n": [
+            0.008449,
+            4.6942,
+            3.4865,
+            1.6572,
+            1.4115
+          ],
+          "type": "IdealGasHelmholtzPlanckEinsteinFunctionT",
+          "v": [
+            648,
+            1957,
+            3895,
+            5705,
+            15080
+          ]
+        },
+        {
+          "a1": -12.8829893867948,
+          "a2": 9.22344625310864,
+          "reference": "NBP",
+          "type": "IdealGasHelmholtzEnthalpyEntropyOffset"
+        }
+      ],
+      "ref": "Setzmann-JPCRD-1991"
+    },
+    "Ethane": {
+      "Tc_K": 305.322,
+      "Pc_Pa": 4872200.0,
+      "omega": 0.099,
+      "kg_mol": 0.03006904,
+      "alpha0": [
+        {
+          "a1": 9.212802589,
+          "a2": -4.68224855,
+          "type": "IdealGasHelmholtzLead"
+        },
+        {
+          "a": 3.003039265,
+          "type": "IdealGasHelmholtzLogTau"
+        },
+        {
+          "n": [
+            1.117433359,
+            3.467773215,
+            6.94194464,
+            5.970850948
+          ],
+          "t": [
+            1.409105233,
+            4.009917071,
+            6.596709834,
+            13.97981027
+          ],
+          "type": "IdealGasHelmholtzPlanckEinstein"
+        },
+        {
+          "a1": -12.3066235581354,
+          "a2": 7.93255065878148,
+          "reference": "NBP",
+          "type": "IdealGasHelmholtzEnthalpyEntropyOffset"
+        }
+      ],
+      "ref": "Buecker-JPCRD-2006"
+    },
+    "Propane": {
+      "Tc_K": 369.89,
+      "Pc_Pa": 4251200.0,
+      "omega": 0.1521,
+      "kg_mol": 0.04409562,
+      "alpha0": [
+        {
+          "a1": -4.970583,
+          "a2": 4.29352,
+          "type": "IdealGasHelmholtzLead"
+        },
+        {
+          "a": 3,
+          "type": "IdealGasHelmholtzLogTau"
+        },
+        {
+          "n": [
+            3.043,
+            5.874,
+            9.337,
+            7.922
+          ],
+          "t": [
+            1.062478,
+            3.344237,
+            5.363757,
+            11.762957
+          ],
+          "type": "IdealGasHelmholtzPlanckEinstein"
+        }
+      ],
+      "ref": "Lemmon-JCED-2009"
+    },
+    "Nitrogen": {
+      "Tc_K": 126.192,
+      "Pc_Pa": 3395800.0,
+      "omega": 0.0372,
+      "kg_mol": 0.02801348,
+      "alpha0": [
+        {
+          "a1": -12.76952708,
+          "a2": -0.00784163,
+          "type": "IdealGasHelmholtzLead"
+        },
+        {
+          "a": 2.5,
+          "type": "IdealGasHelmholtzLogTau"
+        },
+        {
+          "n": [
+            -0.0001934819,
+            -1.247742e-05,
+            6.678326e-08
+          ],
+          "t": [
+            -1,
+            -2,
+            -3
+          ],
+          "type": "IdealGasHelmholtzPower"
+        },
+        {
+          "Tcrit": 126.192,
+          "Tcrit_units": "K",
+          "n": [
+            1.012941
+          ],
+          "type": "IdealGasHelmholtzPlanckEinsteinFunctionT",
+          "v": [
+            3364.011
+          ]
+        }
+      ],
+      "ref": "Span-JPCRD-2000"
+    }
+  }
+}

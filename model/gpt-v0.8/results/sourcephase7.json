@@ -1,0 +1,352 @@
+{
+  "nominal": {
+    "MU": {
+      "T_C": 12.0,
+      "p_bara": 26.0,
+      "C2_mass": 0.9,
+      "C2_mole": 0.9295690938473653,
+      "PR_indicator": 1.0,
+      "PR_kg_m3": 50.70301847946768,
+      "GERG_phase": "iphase_gas",
+      "GERG_beta": null,
+      "GERG_kg_m3": 49.988233851843965
+    },
+    "PR.0": {
+      "T_C": 12.0,
+      "p_bara": 26.0,
+      "C2_mass": 0.649975,
+      "C2_mole": 0.7314110966184061,
+      "PR_indicator": 0.0,
+      "PR_kg_m3": 430.36846396835267,
+      "GERG_phase": "iphase_liquid",
+      "GERG_beta": null,
+      "GERG_kg_m3": 425.80629679823954
+    },
+    "PR.add": {
+      "T_C": 12.007747920075303,
+      "p_bara": 26.0,
+      "C2_mass": 0.65,
+      "C2_mole": 0.7314326835053164,
+      "PR_indicator": 0.0,
+      "PR_kg_m3": 430.3370345267272,
+      "GERG_phase": "iphase_liquid",
+      "GERG_beta": null,
+      "GERG_kg_m3": 425.7841127787422
+    }
+  },
+  "Flow-": {
+    "MU": {
+      "T_C": 12.0,
+      "p_bara": 26.0,
+      "C2_mass": 0.9,
+      "C2_mole": 0.9295690938473653,
+      "PR_indicator": 1.0,
+      "PR_kg_m3": 50.70301847946768,
+      "GERG_phase": "iphase_gas",
+      "GERG_beta": null,
+      "GERG_kg_m3": 49.988233851843965
+    },
+    "PR.0": {
+      "T_C": 12.0,
+      "p_bara": 26.0,
+      "C2_mass": 0.6499749999999999,
+      "C2_mole": 0.731411096618406,
+      "PR_indicator": 0.0,
+      "PR_kg_m3": 430.3684639683526,
+      "GERG_phase": "iphase_liquid",
+      "GERG_beta": null,
+      "GERG_kg_m3": 425.80629679823977
+    },
+    "PR.add": {
+      "T_C": 12.007747920075303,
+      "p_bara": 26.0,
+      "C2_mass": 0.65,
+      "C2_mole": 0.7314326835053164,
+      "PR_indicator": 0.0,
+      "PR_kg_m3": 430.33703452672717,
+      "GERG_phase": "iphase_liquid",
+      "GERG_beta": null,
+      "GERG_kg_m3": 425.7841127787422
+    }
+  },
+  "Sea-": {
+    "MU": {
+      "T_C": 9.0,
+      "p_bara": 26.0,
+      "C2_mass": 0.9,
+      "C2_mole": 0.9295690938473653,
+      "PR_indicator": 0.7080661962883932,
+      "PR_kg_m3": 69.43289358833186,
+      "GERG_phase": "split",
+      "GERG_beta": 0.6266978628668446,
+      "GERG_kg_m3": 75.52884921514683
+    },
+    "PR.0": {
+      "T_C": 9.0,
+      "p_bara": 26.0,
+      "C2_mass": 0.649975,
+      "C2_mole": 0.7314110966184061,
+      "PR_indicator": 0.0,
+      "PR_kg_m3": 440.2305189682674,
+      "GERG_phase": "iphase_liquid",
+      "GERG_beta": null,
+      "GERG_kg_m3": 432.67216080680987
+    },
+    "PR.add": {
+      "T_C": 9.005763706563926,
+      "p_bara": 26.0,
+      "C2_mass": 0.65,
+      "C2_mole": 0.7314326835053164,
+      "PR_indicator": 0.0,
+      "PR_kg_m3": 440.2073689052367,
+      "GERG_phase": "iphase_liquid",
+      "GERG_beta": null,
+      "GERG_kg_m3": 432.655620138207
+    }
+  },
+  "Sea+ limited": {
+    "MU": {
+      "T_C": 15.0,
+      "p_bara": 26.0,
+      "C2_mass": 0.9,
+      "C2_mole": 0.9295690938473653,
+      "PR_indicator": 1.0,
+      "PR_kg_m3": 49.07692982929286,
+      "GERG_phase": "iphase_gas",
+      "GERG_beta": null,
+      "GERG_kg_m3": 48.246713944360735
+    },
+    "PR.0": {
+      "T_C": 15.0,
+      "p_bara": 26.0,
+      "C2_mass": 0.6499750000000001,
+      "C2_mole": 0.7314110966184062,
+      "PR_indicator": 0.0,
+      "PR_kg_m3": 419.80361509428656,
+      "GERG_phase": "iphase_liquid",
+      "GERG_beta": null,
+      "GERG_kg_m3": 418.49432252492613
+    },
+    "PR.add": {
+      "T_C": 15.007258124028908,
+      "p_bara": 26.0,
+      "C2_mass": 0.65,
+      "C2_mole": 0.7314326835053164,
+      "PR_indicator": 0.0,
+      "PR_kg_m3": 419.77160663135055,
+      "GERG_phase": "iphase_liquid",
+      "GERG_beta": null,
+      "GERG_kg_m3": 418.47187161922375
+    }
+  },
+  "C2-": {
+    "MU": {
+      "T_C": 12.0,
+      "p_bara": 26.0,
+      "C2_mass": 0.9,
+      "C2_mole": 0.9295690938473653,
+      "PR_indicator": 1.0,
+      "PR_kg_m3": 50.70301847946768,
+      "GERG_phase": "iphase_gas",
+      "GERG_beta": null,
+      "GERG_kg_m3": 49.988233851843965
+    },
+    "PR.0": {
+      "T_C": 12.0,
+      "p_bara": 26.0,
+      "C2_mass": 0.6499750000000001,
+      "C2_mole": 0.7314110966184062,
+      "PR_indicator": 0.0,
+      "PR_kg_m3": 430.3684639683525,
+      "GERG_phase": "iphase_liquid",
+      "GERG_beta": null,
+      "GERG_kg_m3": 425.8062967982394
+    },
+    "PR.add": {
+      "T_C": 12.007747920075474,
+      "p_bara": 26.0,
+      "C2_mass": 0.65,
+      "C2_mole": 0.7314326835053164,
+      "PR_indicator": 0.0,
+      "PR_kg_m3": 430.3370345267261,
+      "GERG_phase": "iphase_liquid",
+      "GERG_beta": null,
+      "GERG_kg_m3": 425.78411277874187
+    }
+  },
+  "Flow+": {
+    "MU": {
+      "T_C": 12.0,
+      "p_bara": 26.0,
+      "C2_mass": 0.9,
+      "C2_mole": 0.9295690938473653,
+      "PR_indicator": 1.0,
+      "PR_kg_m3": 50.70301847946768,
+      "GERG_phase": "iphase_gas",
+      "GERG_beta": null,
+      "GERG_kg_m3": 49.988233851843965
+    },
+    "PR.0": {
+      "T_C": 12.0,
+      "p_bara": 26.0,
+      "C2_mass": 0.6499750000000001,
+      "C2_mole": 0.7314110966184062,
+      "PR_indicator": 0.0,
+      "PR_kg_m3": 430.36846396835244,
+      "GERG_phase": "iphase_liquid",
+      "GERG_beta": null,
+      "GERG_kg_m3": 425.8062967982394
+    },
+    "PR.add": {
+      "T_C": 12.00774792007536,
+      "p_bara": 26.0,
+      "C2_mass": 0.65,
+      "C2_mole": 0.7314326835053164,
+      "PR_indicator": 0.0,
+      "PR_kg_m3": 430.3370345267256,
+      "GERG_phase": "iphase_liquid",
+      "GERG_beta": null,
+      "GERG_kg_m3": 425.7841127787422
+    }
+  },
+  "C2+": {
+    "MU": {
+      "T_C": 12.0,
+      "p_bara": 26.0,
+      "C2_mass": 0.9,
+      "C2_mole": 0.9295690938473653,
+      "PR_indicator": 1.0,
+      "PR_kg_m3": 50.70301847946767,
+      "GERG_phase": "iphase_gas",
+      "GERG_beta": null,
+      "GERG_kg_m3": 49.988233851843965
+    },
+    "PR.0": {
+      "T_C": 12.0,
+      "p_bara": 26.0,
+      "C2_mass": 0.649975,
+      "C2_mole": 0.7314110966184061,
+      "PR_indicator": 0.0,
+      "PR_kg_m3": 430.36846396835256,
+      "GERG_phase": "iphase_liquid",
+      "GERG_beta": null,
+      "GERG_kg_m3": 425.80629679823954
+    },
+    "PR.add": {
+      "T_C": 12.007747920075303,
+      "p_bara": 26.0,
+      "C2_mass": 0.65,
+      "C2_mole": 0.7314326835053164,
+      "PR_indicator": 0.0,
+      "PR_kg_m3": 430.3370345267273,
+      "GERG_phase": "iphase_liquid",
+      "GERG_beta": null,
+      "GERG_kg_m3": 425.7841127787422
+    }
+  },
+  "FeedT-": {
+    "MU": {
+      "T_C": 12.0,
+      "p_bara": 26.0,
+      "C2_mass": 0.9,
+      "C2_mole": 0.9295690938473653,
+      "PR_indicator": 1.0,
+      "PR_kg_m3": 50.70301847946768,
+      "GERG_phase": "iphase_gas",
+      "GERG_beta": null,
+      "GERG_kg_m3": 49.988233851843965
+    },
+    "PR.0": {
+      "T_C": 12.0,
+      "p_bara": 26.0,
+      "C2_mass": 0.649975,
+      "C2_mole": 0.7314110966184061,
+      "PR_indicator": 0.0,
+      "PR_kg_m3": 430.36846396835267,
+      "GERG_phase": "iphase_liquid",
+      "GERG_beta": null,
+      "GERG_kg_m3": 425.80629679823954
+    },
+    "PR.add": {
+      "T_C": 12.007747920075303,
+      "p_bara": 26.0,
+      "C2_mass": 0.65,
+      "C2_mole": 0.7314326835053164,
+      "PR_indicator": 0.0,
+      "PR_kg_m3": 430.3370345267272,
+      "GERG_phase": "iphase_liquid",
+      "GERG_beta": null,
+      "GERG_kg_m3": 425.7841127787422
+    }
+  },
+  "FeedT+": {
+    "MU": {
+      "T_C": 12.0,
+      "p_bara": 26.0,
+      "C2_mass": 0.9,
+      "C2_mole": 0.9295690938473653,
+      "PR_indicator": 1.0,
+      "PR_kg_m3": 50.70301847946768,
+      "GERG_phase": "iphase_gas",
+      "GERG_beta": null,
+      "GERG_kg_m3": 49.988233851843965
+    },
+    "PR.0": {
+      "T_C": 12.0,
+      "p_bara": 26.0,
+      "C2_mass": 0.649975,
+      "C2_mole": 0.7314110966184061,
+      "PR_indicator": 0.0,
+      "PR_kg_m3": 430.36846396835267,
+      "GERG_phase": "iphase_liquid",
+      "GERG_beta": null,
+      "GERG_kg_m3": 425.80629679823954
+    },
+    "PR.add": {
+      "T_C": 12.007747920075303,
+      "p_bara": 26.0,
+      "C2_mass": 0.65,
+      "C2_mole": 0.7314326835053164,
+      "PR_indicator": 0.0,
+      "PR_kg_m3": 430.3370345267272,
+      "GERG_phase": "iphase_liquid",
+      "GERG_beta": null,
+      "GERG_kg_m3": 425.7841127787422
+    }
+  },
+  "Water4": {
+    "MU": {
+      "T_C": 10.0,
+      "p_bara": 26.0,
+      "C2_mass": 0.9,
+      "C2_mole": 0.9295690938473653,
+      "PR_indicator": 0.8644763514893637,
+      "PR_kg_m3": 58.41013556259244,
+      "GERG_phase": "split",
+      "GERG_beta": 0.7958098791879835,
+      "GERG_kg_m3": 61.632891533341656
+    },
+    "PR.0": {
+      "T_C": 10.0,
+      "p_bara": 26.0,
+      "C2_mass": 0.6499750000000001,
+      "C2_mole": 0.7314110966184062,
+      "PR_indicator": 0.0,
+      "PR_kg_m3": 437.0134863771027,
+      "GERG_phase": "iphase_liquid",
+      "GERG_beta": null,
+      "GERG_kg_m3": 430.4279138232438
+    },
+    "PR.add": {
+      "T_C": 10.006927502558597,
+      "p_bara": 26.0,
+      "C2_mass": 0.65,
+      "C2_mole": 0.7314326835053164,
+      "PR_indicator": 0.0,
+      "PR_kg_m3": 436.9860694749635,
+      "GERG_phase": "iphase_liquid",
+      "GERG_beta": null,
+      "GERG_kg_m3": 430.4084346272989
+    }
+  }
+}

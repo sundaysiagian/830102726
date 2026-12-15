@@ -1,0 +1,151 @@
+parameter,value,unit,status,basis,effect_minus10_plus10
+feed,627101,kg/h,Partial,J03 E.5,"Fixed-area reoptimisation, ΔMW −10 / +10 = -15.059730 / +16.080823"
+scrub_out,613706,kg/h,Partial,J03 E.5 linked by ratio,"Fixed-area screen, ΔMW −10 / +10 = ValueError net external cut outside feed propane inventory / ValueError net external cut outside feed propane inventory"
+scrub_cut,pure propane,species,Unconfirmed,net proxy ignores C4+,categorical
+feed_x,0.888 0.057 0.0275 0.0275,mol/mol,Partial,J06 generic,see feed_x component rows
+feed_T,30,degC,Unconfirmed,treated feed scenario,+0.000000 MW / +0.000000 MW
+feed_P,62,bar abs,Partial,J03 p7,"Fixed-area screen, ΔMW −10 / +10 = no converged feasible trial / no converged feasible trial"
+water_T,6,degC,Partial,E.5,-0.371170 MW / +0.380199 MW
+water_range,3 to 9,degC,Partial,thinkstep p51,disturbance
+targets,12 -21 -27 -53 -80 -155,degC,Partial,E5 and OGJ,"See input_screens.json. Feed and A, B, L, S varied individually in °C. Scrub uses A minus temperature drop."
+PR_wt,0 65 35 0,wt%,Partial,J03 p10,"Fixed-area screen, ΔMW −10 / +10 = +2.060398 / no converged feasible trial"
+LR_wt,5 90 5 0,wt%,Partial,J03 p10,"Fixed-area screen, ΔMW −10 / +10 = no converged feasible trial / no converged feasible trial"
+SR_wt,50 40 0 10,wt%,Partial,J03 p10,"Fixed-area screen, ΔMW −10 / +10 = -1.194102 / no converged feasible trial"
+PR_pressures,21 8.7 3.3,bar abs,Partial,J03 p10,source comparison only. See scenario_pressures
+LR_pressures,20 4,bar abs,Partial,J03 p10,source comparison only. See scenario_pressures
+SR_pressures,44.01325 4.11325,bar abs,Partial,HAV p9 p14,source comparison only. See scenario_pressures
+pressure_loss,0,bar,Unconfirmed,optimistic duty and power,Zero has no relative perturbation. Absolute fractional loss screens in line_losses.json.
+driver_ratings,65 32 65,MWe,Confirmed,B07 Table 1,"Min nominal MWe spare, local optimum retained 1.356268 / 7.756268"
+fluid_parameters,results/properties.json,SI,Confirmed,CoolProp EOS tables,fixed library inputs. See individual JSON fields
+kij_propane_pairs,0,dimensionless,Unconfirmed,no propane interactions estimated,Zero base. Absolute perturbations reported for the three pairs individually.
+water_cp,4,kJ/kg/K,Unconfirmed,constant water heat capacity,C1 water kg/s at 12°C 228.017647 / 186.559893
+C1_UA,0.88,MW/K,Unconfirmed,illustrative capacity,272.122706 kg/s C1 LMTD water / 205.215882 kg/s C1 LMTD water
+C1_bank,0.5 to 1,fraction,Unconfirmed,available area,"Change upper fraction, clip at 1. Water kg/s 276.874614 / 205.215882"
+C1_water,100 to 1200,kg/s,Unconfirmed,trial valve limits,"Nominal minimum slack kg/s, unchanged 115.215882 / 95.215882"
+C1_water_cap,10,K rise,Partial,P26 section 4.3 applies to cooling water. Conservative per-service interpretation,"Water kg/s 228.017647 / 201.743980 at 12°C gas, shaft unchanged. See utility_tests"
+gap_min,2,K,Unconfirmed,screening margin,-0.047410 MW / +0.047406 MW
+scenario_pressures,26 8.7 3.3 20 2.6 44.01325 2.5 15,bar abs,Unconfirmed,PR HP IP LP LR HP LP SR HP LP IP thermal scenario,see P_ rows. SR intermediate reoptimized
+suction_targets,-7 -32 -56 -83,degC,Unconfirmed,dry returns and positive approach trial,free within bound for design. Fixed-core comparison in fixed_cores.json
+expander_out,10,bar abs,Unconfirmed,turbine then JT,"Fixed-area screen, ΔMW −10 / +10 = -0.072264 / +0.072290"
+eta_expander,0.76,fraction,Unconfirmed,scenario,+0.161381 MW / -0.160978 MW
+eta_compressor,0.82,fraction,Unconfirmed,adiabatic isentropic,±10% from 0.82. Net MW 137.693151 / 112.022324. Low case fails fixed 6 K water policy and passes variable TEOS water. See capacity7.csv.
+eta_motor,0.97,fraction,Unconfirmed,shaft per electrical,Low 0.873 gives 142.213267 MWe. At +10% above 0.97 the efficiency exceeds unity.
+water_approach,6,K,Unconfirmed,constant refrigerant cooler approach,"Fixed-area screen, ΔMW −10 / +10 = -0.301091 / +0.459226"
+scrub_temperature_drop,6,K,Partial,derived from J03 E5,"Fixed-area screen, ΔMW −10 / +10 = +0.167583 / -0.131826"
+superheat_min,2,K,Unconfirmed,screen against wet suction,-0.002085 MW / +0.002068 MW
+SR_mid_bounds,12 to 26,bar abs,Unconfirmed,restricted intermediate pressure search,Change upper pressure only. ΔMW 0.029068 / 0.000000
+R1_limits,100 to 200,kg/s,Unconfirmed,equivalent valve flow window,"Nominal slack kg/s, unchanged 25.728560 / 44.271440"
+R2_limits,85 to 175,kg/s,Unconfirmed,equivalent valve flow window,"Nominal slack kg/s, unchanged 24.609090 / 39.390910"
+R3_limit,0,kg/s,Unconfirmed,no verified removal,Zero unmatched flow. See balanced and failed scenarios.
+C6_SW_rise,6,K,Unconfirmed,water allocation,"Accepted nominal water allocations out of 4, fixed shaft demand = 4 / 4"
+C6_intercool_min,2,K,Unconfirmed,minimum sensible cooling,"Slack K, unchanged 60.728634 / 60.328634"
+annual_duration,365,days,Unconfirmed,continuous equivalent only,annualized mass scales directly. No shaft work change
+H2O_mass,0.01801528,kg/mol,Unconfirmed,pure water equivalent not salinity model,reporting only
+disturbance_feedT,27 to 33,degC,Unconfirmed,trial perturbation,see soc.json
+disturbance_xC2,0.052 to 0.062,mol/mol,Unconfirmed,C1 remainder to sum one,see soc.json
+Wilson_seed,5.373,dimensionless,Unconfirmed,standard initializer for stability iteration,algorithm only
+C1_lag_delay,40 5,s,Unconfirmed,illustrative first order model,tuning only
+cryogenic_lag_delay,120 15,s,Unconfirmed,illustrative first order model,tuning only
+ratio_lag_delay,5 1,s,Unconfirmed,illustrative first order model,tuning only
+dynamic_saturation,0.25,relative flow,Unconfirmed,deviation guard,tuning only
+thermal_step,0.0005,fraction of flow,Unconfirmed,linearized local experiment,tuning only
+load_step,0.002,fraction,Unconfirmed,fixed UA local perturbation,numerical derivative
+ratio_step,0.1,fraction of flow,Unconfirmed,inner setpoint test,tuning only
+kij_Nitrogen-Methane,0.03215903451054405,dimensionless,FITTED,N74 and V07 as applicable. See binary_regression.json,-0.055354 MW / +0.054899 MW
+kij_Nitrogen-Ethane,0.0653998745877351,dimensionless,FITTED,N74 and V07 as applicable. See binary_regression.json,-0.083115 MW / +0.082555 MW
+kij_Methane-Ethane,0.00844460051224364,dimensionless,FITTED,N74 and V07 as applicable. See binary_regression.json,-0.063057 MW / +0.063182 MW
+P_PR_H,26.0,bar abs,Unconfirmed,scenario_pressures component,rejected (PR high-pressure supply not fully condensed) / +3.559534 MW
+P_PR_M,8.7,bar abs,Unconfirmed,scenario_pressures component,+2.868567 MW / -2.544219 MW
+P_PR_L,3.3,bar abs,Unconfirmed,scenario_pressures component,+1.677509 MW / rejected (cold end below required approach)
+P_LR_H,20.0,bar abs,Unconfirmed,scenario_pressures component,+0.103929 MW / +0.332089 MW
+P_LR_L,2.6,bar abs,Unconfirmed,scenario_pressures component,+1.710351 MW / rejected (IPOPT no solution)
+P_SR_H,44.01325,bar abs,Unconfirmed,scenario_pressures component,+2.126694 MW / -0.123043 MW
+P_SR_L,2.5,bar abs,Unconfirmed,scenario_pressures component,+2.093607 MW / -1.822562 MW
+feed_xCH4,0.888,mol/mol,Partial,J06 nominal with proportional renormalisation of other species,-10.638814 MW / rejected (input has insufficient propane for assumed scrub)
+feed_xC2,0.057,mol/mol,Partial,J06 nominal with proportional renormalisation of other species,+0.564146 MW / -0.559816 MW
+feed_xC3,0.0275,mol/mol,Partial,J06 nominal with proportional renormalisation of other species,+0.546639 MW / -0.542514 MW
+feed_xN2,0.0275,mol/mol,Partial,J06 nominal with proportional renormalisation of other species,+0.167662 MW / -0.167103 MW
+recovery_bounds,7-9.1 2.7-3.41 2.1-2.7 2-3,bar abs,Unconfirmed,trial A B L S pressure brackets for target recovery,Map domain also restricts optimisation. Moving brackets requires new property maps. Open.
+PR_band_clearance,0.1,fraction,Unconfirmed,avoid ends of common interval in pressure recovery,Initialisation of historical pressure recovery only. No direct economic constraint.
+HP_outlet_P,62,bar abs,Unconfirmed,zero pressure loss approximation,"Linked to feed_P throughout, zero pressure loss"
+HAV_operating_pct,53 35 11,% basis unspecified,Partial,HAVno pp.9 and 14,separate hypotheses only in SR_diagnosis.json
+HAV_model_pct,53 36 11,% basis unspecified,Partial,HAVno p.25,separate hypotheses only in SR_diagnosis.json
+ambient_reference,1.01325,bar abs,Partial,standard atmosphere used as convention for local gauge conversion,conversion only
+C1_partial_load_offset,1e-06,fraction feed,Unconfirmed,stay below segmented numerical upper bound,numerical guard
+UA_ANG,1.633888397907458,MW/K,Unconfirmed,sized from trial duties and approaches. No hardware data,"Fixed-area smooth screen, ΔMW −10 / +10 = +1.145021 / -0.034870"
+UA_BNG,3.354385173781377,MW/K,Unconfirmed,sized from trial duties and approaches. No hardware data,"Fixed-area smooth screen, ΔMW −10 / +10 = +0.952061 / no converged trial"
+UA_AMR,10.286868246600479,MW/K,Unconfirmed,sized from trial duties and approaches. No hardware data,"Fixed-area smooth screen, ΔMW −10 / +10 = +0.957680 / -0.027545"
+UA_BMR,5.717151161865949,MW/K,Unconfirmed,sized from trial duties and approaches. No hardware data,"Fixed-area smooth screen, ΔMW −10 / +10 = no converged trial / +1.120310"
+UA_L,13.559416384792186,MW/K,Unconfirmed,sized from trial duties and approaches. No hardware data,"Fixed-area smooth screen, ΔMW −10 / +10 = +0.471692 / -0.371050"
+UA_S,8.358702126263475,MW/K,Unconfirmed,sized from trial duties and approaches. No hardware data,"Fixed-area smooth screen, ΔMW −10 / +10 = +1.623869 / -1.267659"
+water_check,4 to 9,°C,Partial,"TU15 intake, SW 3°C retained as stress",Water4 and Sea+ results
+C6_reserve,1.2,ratio,Unconfirmed,Reference service rates and UA in restoration.json,"Accepted nominal water allocations out of 4, fixed shaft demand = 4 / 4"
+PR_flow_screen,0.60 to 1.55,relative to recovery flow,Unconfirmed,"Numerical search box per branch, no physical valve data","Smallest branch slack kg/s, unchanged 17.937391 / 16.637919"
+R3_hypothesis,0.0001,kg/kg,Unconfirmed,Matched composition withdrawal per PR circulated,Scales make-up linearly. No duty if boundary states match
+R3_assay,0.9,mass fraction C2,Unconfirmed,"illustrative alternate source, propane balance",Mixed bleed C2 drift kg/h 28.340703 / 60.223994
+R3_hypothetical_capacity,0.15,kg/s,Unconfirmed,trial only,tenfold loss exceeds trial range
+coupled_load,0.01,relative,Unconfirmed,step after 60 s,local response test only
+coupled_step,0.2,s,Unconfirmed,explicit Euler response experiment,numerical step only
+ratio_trim_limit,0.1,fraction nominal flow,Unconfirmed,illustrative outer demand range,dynamic comparison only
+slope_probes,0.01 1 0.5 0.0005,relative K K mol/mol,Unconfirmed,"feed, feed temperature, sea, ethane half intervals",local identification only
+R3_alternate_assay,0.4,mass fraction C2,Unconfirmed,propane-rich stress case,reverses C2 inventory drift
+line_fraction,0 0.005 0.01 0.02,fraction per line,Unconfirmed,Diagnostic inlet and discharge throttles at each section,Fixed operating point effects in line_losses.json. No site pressure data.
+propane_k_trials,-0.05 0.05 and -0.01 0.01 for ethane,dimensionless,Unconfirmed,Symmetric absolute probes on the three propane pairs,Each affects one pair. See propane_stress.json for optimum and rejections.
+flow_sensor_probes,-0.005 -0.001 0.001 0.005,relative,Unconfirmed,Selected flow reading divided by true flow minus one,Simulation only. Conditional losses in branch_holds.json.
+phase_test_grid,20 trials per pair,states,Unconfirmed,Temperature and composition grid in compare4.py,Model comparison only. No parameter tuning.
+diagnostic_volume,"weighted residual at max(P,Psat)",method,Unconfirmed,Apply only if all present species are subcritical and saturation calls succeed,No change to balance model. See volume_comparison.json.
+P26_deltaT,10,K,Confirmed,P26 p.6 site cooling discharge. Individual application is Partial.,"9 and 11 K caps, kg/s at same shaft load 7057.06 / 5789.14"
+P26_volume,51000,m3/h,Confirmed,"P26 p.6 site cooling discharge, total","External break-even, m3/h, local cp=4 schedule 23596.78 / 33796.78"
+P26_LNG,4.9,Mt/y,Confirmed,P26 p.3 regulatory scope,Comparison only. Equivalent fractions of HP maximum 0.820303 / 1.002592
+EQ20_design,4.6,Mt/y,Confirmed,EQ20 p.28 design,Comparison only. Equivalent fractions of HP maximum 0.770080 / 0.941209
+ST19_total,373833261,m3/y,Confirmed,ST19 p.4 historical discharge 2018,Historical mean m3/h only 38407.53 / 46942.53
+ST19_SP,34.26,practical salinity,Partial,ST19 p.27 Rigg 1 depth 25. SA approximated by SR.,TEOS nominal minimum m3/h 22287.62 / 22377.53
+water_pressure,0,dbar sea pressure,Unconfirmed,"GSW evaluation pressure, 0 dbar relative to standard atmospheric pressure",Zero has no relative change. 30 and 35 dbar trials m3/h 22334.79 / 22335.07
+R3_crossfeed,pure CH4 or N2,mass fractions,Unconfirmed,Incompatible end members only. No site assay inferred.,Component accumulation scales with hypothetical loss. See makeup_routes.json.
+joint_derate,0.99999 and 0.01,relative to limit and absolute feed step,Unconfirmed,Numerical clearance from calculated capacity and separate recovery grid,No equipment meaning. See joint_cases.json and recovery_cases.json. No global maximum asserted.
+zero_C2_C3,0,dimensionless,Unconfirmed,"ethane and propane, baseline zero. Unverified. No measurements used.",Zero has no relative shift. Absolute ±0.01 gives ΔMW 0.2861965 / -0.2537154
+zero_N2_C3,0,dimensionless,Unconfirmed,"nitrogen and propane, baseline zero. Unverified. No measurements used.",Zero has no relative shift. Absolute ±0.05 gives ΔMW -0.0002903 / 0.0002496
+zero_C1_C3,0,dimensionless,Unconfirmed,"methane and propane, baseline zero. M15 tests the choice, no fitting.",Zero has no relative shift. Absolute ±0.05 gives ΔMW 0.0574171 / 0.0776507
+V6_ST02_PR,57.0,MWe,Confirmed,"ST02 Table 2.1 early design only, comparison outside optimisation",No change to optimum. Signed difference in MWe if comparator scaled 0.9 / 1.1 = +1.7517 / -9.6483
+V6_ST02_LR,32.0,MWe,Confirmed,"ST02 Table 2.1 early design only, comparison outside optimisation",No change to optimum. Signed difference in MWe if comparator scaled 0.9 / 1.1 = -1.3563 / -7.7563
+V6_ST02_SR,55.0,MWe,Confirmed,"ST02 Table 2.1 early design only, comparison outside optimisation",No change to optimum. Signed difference in MWe if comparator scaled 0.9 / 1.1 = -2.0035 / -13.0035
+V6_selector_reserve,0.02,"K for approach, kJ/kg for PR dry residual",Unconfirmed,Numerical operating policy. Superheat floor retained.,"At ±10% of reserve, nominal difference vs unguarded optimum kW = 0.358409 / 0.438905"
+V6_thermal_reserve,0.2,K,Unconfirmed,Additional approach and dew superheat screen. No change to the economic optimum.,Larger ±0.10 K sweep and tighter ±10% nominal policy results in reserve_check.csv.
+V6_common_error,-0.10 / 0 / +0.10,K,Unconfirmed,"Common signal offset for the margin study, discrete tests only",Zero has no relative perturbation. See temperature_guard.csv for absolute cases.
+V6_controller_bias,0.005,relative,Unconfirmed,"Four flow signals, signed patterns",Stress scenarios only. Optimum unaffected. See control_stress.csv and reserve_check.csv for ±10% changes to the SR bias magnitude.
+V6_feed_grid,0.01 / 0.001 / 0.0005 / 0.00025 / 0.0001,fraction of nominal,Unconfirmed,"Discrete recovery search, final small steps conditional on failure",Numerical choices only. No maximum claimed. All trials in envelope.csv.
+V6_policy_inputs,eight static cases,F / water / Tin / xC2,Unconfirmed,Interior scenarios in policy6.fresh. H calculated from nominal sensitivities.,Inputs to an evaluation set only. Observed losses in control_trials.csv.
+V6_MU_inventory_time,60.0,s,Unconfirmed,R3 isolated response only. No shaft feedback. Matched-loss ratio and cap repeat the R3 trial values.,No effect on sealed optimum. C2_drift_kg low / high = 18.302711 / 18.307301
+V6_MU_base,0.0001,kg/kg,Unconfirmed,R3 isolated response only. No shaft feedback. Matched-loss ratio and cap repeat the R3 trial values.,No effect on sealed optimum. IAE_kg_s low / high = 7.651990 / 9.352432
+V6_MU_lag,5.0,s,Unconfirmed,R3 isolated response only. No shaft feedback. Matched-loss ratio and cap repeat the R3 trial values.,No effect on sealed optimum. IAE_kg_s low / high = 7.144219 / 9.978289
+V6_MU_delay,1.0,s,Unconfirmed,R3 isolated response only. No shaft feedback. Matched-loss ratio and cap repeat the R3 trial values.,No effect on sealed optimum. IAE_kg_s low / high = 8.221166 / 8.787980
+V6_MU_cap,0.15,kg/s,Unconfirmed,R3 isolated response only. No shaft feedback. Matched-loss ratio and cap repeat the R3 trial values.,No effect on sealed optimum. peak_mass_kg low / high = 37.867524 / 20.288101
+V6_MU_excitation,300 / 900 / 1000 / 1800,s,Unconfirmed,Reference 100 to 110 to 90%. Overload four times base between 300 and 900 s.,"Test definition, independent of optimum. Half-step rerun for both PI designs in makeup_dynamics.json."
+V6_volume_proxy,36 / 42 / 42,m³/s,Partial,B07 design volumes used as hypothetical screens. No new machine limit.,0.9 / 1.0 / 1.1 screening counts in review6.json. No change to the motor-rating constrained optimum.
+V7_efficiency_J03,0.75,fraction,Partial,J03 §4.2 model input. Only compressor efficiency changed.,Alternative nominal electrical demand 140.238126 MW. Baseline ±10% in eta_compressor.
+V7_efficiency_B19,0.85,fraction,Partial,B19 Table 3 model input. Only compressor efficiency changed.,Alternative nominal electrical demand 123.374000 MW. Baseline ±10% in eta_compressor.
+V7_path_eta,constant by section,path definition,Unconfirmed,"TE21 integration, each eta_p solved from the simulated discharge","No change to optimum. Equivalent path heads compared at 32, 64 and 128 log-pressure increments."
+V7_heads,135 / 170 / 320,kJ/kg,Confirmed,B07 Table 1 total polytropic heads. Used only as benchmarks.,No change to optimum. Head ratios against design divided by 0.9 or 1.1. See benchmark7.csv.
+V7_R3_B_route,both B letdowns,hypothesis,Unconfirmed,"Loss sampled from equilibrium phases, same fraction removed from each branch. Pre-addition PR reference.",Discrete route. A fails at 90 wt% ethane. See grade7.csv.
+V7_R3_source_state,26 / sea+6,bara / °C,Unconfirmed,"Conditioned at the HP header, after valve, same T as cooler outlet.",Boundary supply pressure fixed to header. Changed supply conditioning and valve pressure drop remain open. No upstream cost model.
+V7_R3_ratio,0.0001,kg/kg PR,Unconfirmed,Hypothetical proportional loss case only. Sealed optimum stays zero.,±10% untrimmed PR shaft difference in kW vs sealed = -3.730595 / -4.560694
+V7_R3_grade,0.9,ethane mass fraction,Unconfirmed,Propane balances the binary makeup. System 27 assay unknown.,81 wt% gives -2.48212 kW before pressure trim. 99 wt% is outside the coexisting B grades.
+V7_R3_flat_loss,0.04922575260364505,kg/s,Unconfirmed,Nominal simulated loss imposed across ten labels as alternative disturbance.,At fixed PR reference the required ratio changes by ±10% for ±10% loss. See trim7.csv for re-solved rates.
+V7_pressure_steps,0.001 / 0.01,bar,Unconfirmed,Counterfactual pressure resolution. Nearest and downward quantization in absolute bar.,"±10% around 0.001 bar, nominal nearest-grid minimum superheat K = 2.202819 / 2.101977"
+V7_exergy_T0,sea+273.15,K,Unconfirmed,Reference at the measured-variable inlet. External scrub excluded.,"No change to optimum. At fixed flows and entropy generation, ±10% of T0 scales destroyed exergy ±10%."
+V8_stage_A,90000,kg,Partial,"J03 Table E.4. Design mass used once as effective storage, split by branch UA.",No change in steady optimum. Joint positive step minimum K at −10% / +10% = 1.728930 / 1.723230
+V8_stage_B,70000,kg,Partial,"J03 Table E.4. Design mass used once as effective storage, split by branch UA.",No change in steady optimum. Joint positive step minimum K at −10% / +10% = 1.730418 / 1.721926
+V8_cp_fit,46.6467 -314.292 866.662 -1298.3 1162.27 -637.795 210.351 -38.3094 2.96344,log10 polynomial,Confirmed,NIST Al 3003F a through i. See sources.md. Valid over 4–300 K.,No change in steady optimum. Joint positive step minimum K at −10% / +10% = 1.733462 / 1.719320 Scale evaluated heat capacity as one physical property.
+V8_metal_proxy,Al 3003F at 268.65 / 236.15,K,Unconfirmed,"Unverified alloy. Mean stage endpoints, lumped capacity follows outlet.",No change in steady optimum. Joint positive step minimum K at −10% / +10% = 1.733462 / 1.719320
+V8_LS_time,120,s,Unconfirmed,Effective storage from diagonal derivative. Unmeasured.,No change in steady optimum. Joint positive step minimum K at −10% / +10% = 1.725844 / 1.725843
+V8_cooler_time,40,s,Unconfirmed,C1 and C6 diagonal derivative. Unmeasured.,No change in steady optimum. Joint positive step minimum K at −10% / +10% = 1.726224 / 1.725531
+V8_actuator_lag,5 flow / 10 pressure,s,Unconfirmed,"Unit-gain, first order, all loops. Pressure authority assumed.",No change in steady optimum. Joint positive step minimum K at −10% / +10% = 1.689767 / 1.755722
+V8_actuator_delay,1 flow / 2 pressure,s,Unconfirmed,Transport delay on commands. Unmeasured.,No change in steady optimum. Joint positive step minimum K at −10% / +10% = 1.760592 / 1.691419
+V8_sensor,15 cryogenic / 5 cooler,s,Unconfirmed,First order temperature signals. Other measurements ideal.,No change in steady optimum. Joint positive step minimum K at −10% / +10% = 1.725845 / 1.725842
+V8_outer_trim,0.1,K/K,Unconfirmed,Static setpoint correction on filtered temperature deviation.,No change in steady optimum. Joint positive step minimum K at −10% / +10% = 1.725847 / 1.725840
+V8_SIMC_ratio,1 and 3,closed loop time / delay,Unconfirmed,SIMC formula S03. Comparison choice. Normalized PI values in tuning8.csv.,"No change to optimum. Two discrete tunings tested, no isolated ±10% retuning."
+V8_trial_set,"±0.5% / ±1% feed, ±0.25 K feed T, ±0.1 K sea, ±0.0001 ethane",prescribed deviations,Unconfirmed,"Local test inputs, individual and combined at the 0.5% rate change.","No effect on nominal optimum. Step, ramp and sign tests in trials8.csv. No claim of a measured disturbance distribution."
+V8_ramp,180,s,Unconfirmed,Test waveform. Only feed is potentially schedulable.,No change in endpoint. Duration sweep in ramp8.csv includes instantaneous changes.
+V8_water_C1,8,K,Unconfirmed,"Nominal water rise for dynamic dispatch. Keep process targets. Recompute UA, then hold it for a transient.",Steady net shaft unchanged. Nominal header flow in m³/h at −10% / +10% = 37002.512 / 36820.515
+V8_water_C6,6,K,Unconfirmed,"Nominal water rise for dynamic dispatch. Keep process targets. Recompute UA, then hold it for a transient.",Steady net shaft unchanged. Nominal header flow in m³/h at −10% / +10% = 40899.701 / 33632.000
+V8_UA_water,0.8089473990934357 / 13.598791239152748 / 0.7719075807128974 / 0.7299484383665695 / 0.7093373566791064,MW/K,Unconfirmed,"Calculated C1, PR, LR, SR inter and after conductance at selected service rates. No installed values verified.",No isolated UA reoptimization here. Alternate sizing and flow fractions in water8.csv. Existing availability studies retained.

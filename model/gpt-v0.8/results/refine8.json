@@ -1,0 +1,22 @@
+{
+  "local": {
+    "min_K": 2.0045476134128415,
+    "t_min_s": 8.450000000000001,
+    "at": "dry_BMR",
+    "energy_error_MJ": 1.3259886522121178e-09,
+    "max_UA_relative": 0.0,
+    "max_component_mol_s": 1.8189894035458565e-12,
+    "max_energy_MW": 1.7123191753398714e-10,
+    "max_mass_kg_s": 0.0
+  },
+  "nonlinear": {
+    "min_K": 2.0031235707733117,
+    "t_min_s": 8.450000000000001,
+    "at": "dry_BMR",
+    "energy_error_MJ": 7.46276263008383e-09,
+    "max_UA_relative": 9.983650017808543e-09,
+    "max_component_mol_s": 1.8189894035458565e-12,
+    "max_energy_MW": 6.277947051103183e-10,
+    "max_mass_kg_s": 0.0
+  }
+}
