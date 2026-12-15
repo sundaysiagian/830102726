@@ -1,0 +1,187 @@
+{
+ "ratios_PR": {
+  "nominal": {
+   "R1": 0.9067599578173829,
+   "R2": 0.7804663852333772
+  },
+  "Flow-10%": {
+   "R1": 0.9044839057954951,
+   "R2": 0.7788643846507117
+  },
+  "Flow+5%": {
+   "R1": 0.904365758454124,
+   "R2": 0.7790444765383211
+  },
+  "Sea 3C": {
+   "R1": 0.9071107871421745,
+   "R2": 0.7803007778395895
+  },
+  "Sea 4C": {
+   "R1": 0.9069961523736794,
+   "R2": 0.7803548912986606
+  },
+  "Sea 7.5C": {
+   "R1": 0.9059398943540887,
+   "R2": 0.7804473543732277
+  },
+  "C2+ (0.062)": {
+   "R1": 0.9022090778189381,
+   "R2": 0.7746747944222326
+  },
+  "C2- (0.054)": {
+   "R1": 0.9066838827623217,
+   "R2": 0.7824081888550425
+  },
+  "FeedT 33C": {
+   "R1": 0.9067599399087376,
+   "R2": 0.7804663936906925
+  }
+ },
+ "ratios_GERG_first_order": {
+  "R1": 0.9350123334283911,
+  "R2": 0.7345702186294701
+ },
+ "range": {
+  "R1": [
+   0.9022090778189381,
+   0.9071107871421745
+  ],
+  "R2": [
+   0.7746747944222326,
+   0.7824081888550425
+  ]
+ },
+ "valve_location_check": {
+  "FV-L at LR.B (v0.8 location)": {
+   "stream": "LR.B",
+   "T_C": -53.0,
+   "P_bar": 20.0,
+   "rho_kg_m3": 486.06049994642206,
+   "bubble_P_bar": 11.258068551422891,
+   "subcooling_margin_bar": 8.741931448577109,
+   "assumed_dp_bar": 1.0
+  },
+  "FV-S at SR.L (v0.8 location)": {
+   "stream": "SR.L",
+   "T_C": -80.0,
+   "P_bar": 44.01325,
+   "rho_kg_m3": 376.23583572045237,
+   "bubble_P_bar": 43.75202493658679,
+   "subcooling_margin_bar": 0.2612250634132067,
+   "assumed_dp_bar": 1.0
+  }
+ },
+ "valve_sizing": {
+  "FV-L = LR let-down into the LIQ shell (C8 L)": {
+   "Q_m3_h": 1061.90704904676,
+   "dp_bar": 17.501927692872535,
+   "dp_sizing_bar": 12.299902677101935,
+   "choked": true,
+   "flashing": true,
+   "Kv_m3_h": 219.1890052671463,
+   "FF": 0.8705816971025016,
+   "FL": 0.9,
+   "pv_bar": 5.530710078750848,
+   "pc_bar": 54.23056260498788,
+   "stream": "L.HP",
+   "T_C": -80.0,
+   "P1_bar": 20.0,
+   "P2_bar": 2.498072307127466,
+   "m_kg_s": 154.57889629785413,
+   "rho_kg_m3": 524.0421251293254,
+   "window_kg_s": [
+    100.0,
+    200.0
+   ],
+   "Kv_rated_m3_h": 315.1055480645181,
+   "travel_linear": {
+    "low": 0.45,
+    "nominal": 0.6956050333403435,
+    "high": 0.9
+   }
+  },
+  "FV-S = SR let-down into the SUB shell (C8 S, after the expander)": {
+   "Q_m3_h": 942.0968559879047,
+   "dp_bar": 7.508239817776097,
+   "dp_sizing_bar": 4.533850635812903,
+   "choked": true,
+   "flashing": true,
+   "Kv_m3_h": 315.479728885548,
+   "FF": 0.96,
+   "FL": 0.9,
+   "pv_bar": 4.586097433368182,
+   "pc_bar": NaN,
+   "stream": "S.exp",
+   "T_C": -155.18180479376338,
+   "P1_bar": 10.0,
+   "P2_bar": 2.4917601822239024,
+   "m_kg_s": 133.0491398377875,
+   "rho_kg_m3": 508.41577526948504,
+   "window_kg_s": [
+    85.0,
+    175.0
+   ],
+   "Kv_rated_m3_h": 461.057325822802,
+   "travel_linear": {
+    "low": 0.43714285714285717,
+    "nominal": 0.6842527191657642,
+    "high": 0.9
+   }
+  }
+ },
+ "measurements": {
+  "R1 reference": "NG mass flow, NG.B (62 bar, -53 C, single phase), upstream of the liquefaction SWHE",
+  "R1 controlled flow": "LR mass flow on LR.B (20 bar, -53 C, liquid, 8.7 bar subcooled by GERG)",
+  "R2 reference": "NG mass flow, NG.L (62 bar, -80 C), upstream of the subcooling SWHE",
+  "R2 controlled flow": "SR mass flow on SR.0 (44 bar, 12 C, gas, after the aftercooler): SR.L is only 0.26 bar above its bubble pressure, so a meter there may see flashing",
+  "R3 reference": "PR return mass flow B.ret upstream of the LP suction drum",
+  "R3 controlled flow": "make-up mass flow from System 27 (Coriolis, 0-0.15 kg/s window)"
+ },
+ "R3": {
+  "location": "PR LP suction drum (upstream of the first PR compressor section), as drawn by the supervisor",
+  "reference_kg_s": 159.65838016510918,
+  "total_PR_kg_s": 487.81410113597167,
+  "cases": [
+   {
+    "loss_kg_kg_circulated": 0.0,
+    "loss_kg_s": 0.0,
+    "makeup_kg_s": 0.0,
+    "R3_kg_per_kg_reference": 0.0,
+    "R3_note": "sealed loop"
+   },
+   {
+    "loss_kg_kg_circulated": 1e-05,
+    "loss_kg_s": 0.004878141011359717,
+    "makeup_kg_s": 0.004878141011359717,
+    "R3_kg_per_kg_reference": 3.055361708113933e-05,
+    "R3_note": "make-up equals loss"
+   },
+   {
+    "loss_kg_kg_circulated": 0.0001,
+    "loss_kg_s": 0.04878141011359717,
+    "makeup_kg_s": 0.04878141011359717,
+    "R3_kg_per_kg_reference": 0.0003055361708113933,
+    "R3_note": "make-up equals loss"
+   },
+   {
+    "loss_kg_kg_circulated": 0.0003,
+    "loss_kg_s": 0.1463442303407915,
+    "makeup_kg_s": 0.1463442303407915,
+    "R3_kg_per_kg_reference": 0.0009166085124341799,
+    "R3_note": "make-up equals loss"
+   }
+  ],
+  "grade_effect": {
+   "65 wt% C2": {
+    "ethane_drift_kg_h_per_0p05kg_s": 0.0
+   },
+   "90 wt% C2": {
+    "ethane_drift_kg_h_per_0p05kg_s": 45.0
+   },
+   "40 wt% C2": {
+    "ethane_drift_kg_h_per_0p05kg_s": -45.0
+   }
+  },
+  "structure": "FV-27 flow = R3 x measured PR LP return; R3 setpoint from the PR inventory controller (HP receiver level or suction-drum pressure), so the ratio is feedforward and the level trim removes the steady error; zero for a sealed loop"
+ }
+}

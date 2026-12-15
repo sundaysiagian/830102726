@@ -1,0 +1,6930 @@
+{
+ "nominal": {
+  "net_MW": 125.83870662061742,
+  "u": [
+   53.33010354805618,
+   274.82561742463156,
+   46.634490044222254,
+   113.02389012151473,
+   154.5788962991849,
+   133.04913983778752,
+   8.704742564697018,
+   3.0044377625474077,
+   2.498072307127466,
+   2.4917601822239024,
+   25.32566006658435
+  ],
+  "R": [
+   0.9067599578251893,
+   0.7804663852333773
+  ],
+  "G": {
+   "motor PR MW": 10.170714754191508,
+   "motor LR MW": 3.921088078193833,
+   "motor SR MW": 17.55207778016115,
+   "intercooler K": 60.25573893535358,
+   "ANG dry kJ/kg": -4.263256414560601e-14,
+   "AMR dry kJ/kg": 3.1638744417922027,
+   "BNG dry kJ/kg": -2.842170943040401e-14,
+   "BMR dry kJ/kg": -2.842170943040401e-14,
+   "L dry kJ/kg": 1.0636355023104045,
+   "S dry kJ/kg": 5.141863902943243,
+   "ANG approach K": 3.8085332234408895,
+   "AMR approach K": 3.8085332234408895,
+   "BNG approach K": 1.425524173731958,
+   "BMR approach K": 3.3625342288389106,
+   "L approach K": 0.6225823608980079,
+   "S approach K": 0.6638552934803954
+  },
+  "cp_kJ_kgK": {
+   "L dry kJ/kg": 1.5343417218202235,
+   "S dry kJ/kg": 1.743163117725417,
+   "AMR dry kJ/kg": 1.7512817542890018
+  }
+ },
+ "noise": {
+  "R1 (LR/NG)": 0.01,
+  "R2 (SR/NG)": 0.01,
+  "pA": 0.02,
+  "pB": 0.02,
+  "pL": 0.02,
+  "pS": 0.02,
+  "Pm": 0.02,
+  "SH L (LR return superheat)": 0.7671708609101118,
+  "SH S (SR return superheat)": 0.8715815588627085,
+  "SH AMR (PR A refrigerant-bundle superheat)": 0.8756408771445009,
+  "dT L (liquefier warm-end approach)": 0.5,
+  "dT S (subcooler warm-end approach)": 0.5
+ },
+ "cases": {
+  "Flow-10%": {
+   "free_MW": 110.27731630919664,
+   "active": [
+    "AMR dry kJ/kg",
+    "BNG dry kJ/kg",
+    "L approach K"
+   ],
+   "R": [
+    0.9044839057954951,
+    0.7788643846507117
+   ],
+   "u": [
+    46.86699792783157,
+    247.84390544822335,
+    41.86615911983027,
+    99.3830280357643,
+    138.77179997253253,
+    119.49843651161243,
+    9.00504227551307,
+    3.107309023358683,
+    2.5715909767052687,
+    2.6562359026356064,
+    25.893496601974082
+   ],
+   "pairs": {
+    "R1 (LR/NG) + R2 (SR/NG)": {
+     "feasible": true,
+     "loss_kW": 14.069579220773676,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + pA": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R1 (LR/NG) + pB": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R1 (LR/NG) + pL": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R1 (LR/NG) + pS": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R1 (LR/NG) + Pm": {
+     "feasible": true,
+     "loss_kW": 14.938028625593347,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + SH L (LR return superheat)": {
+     "feasible": true,
+     "loss_kW": 46.885868395335706,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + SH S (SR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R1 (LR/NG) + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": true,
+     "loss_kW": 35.56495776676627,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 12.160468989620199,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 19.721995319855523,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + pA": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + pB": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + pL": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + pS": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + Pm": {
+     "feasible": true,
+     "loss_kW": 9.76237324383078,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + SH L (LR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + SH S (SR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": true,
+     "loss_kW": 29.462565719271083,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 17.46290176239995,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + pB": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + pL": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + pS": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + Pm": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + SH L (LR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + SH S (SR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + dT L (liquefier warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + pL": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + pS": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + Pm": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + SH L (LR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + SH S (SR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + dT L (liquefier warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pL + pS": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pL + Pm": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pL + SH L (LR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pL + SH S (SR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pL + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pL + dT L (liquefier warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pL + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pS + Pm": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pS + SH L (LR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pS + SH S (SR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pS + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pS + dT L (liquefier warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pS + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "Pm + SH L (LR return superheat)": {
+     "feasible": true,
+     "loss_kW": 15.30714434368008,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "Pm + SH S (SR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "Pm + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": true,
+     "loss_kW": 25.7545148902949,
+     "loss_with_noise_kW": 32.699752801889304,
+     "noise_infeasible": []
+    },
+    "Pm + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 13.802449642113856,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "Pm + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 19.04687366017299,
+     "loss_with_noise_kW": 49.00869880437142,
+     "noise_infeasible": []
+    },
+    "SH L (LR return superheat) + SH S (SR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "SH L (LR return superheat) + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": true,
+     "loss_kW": 34.47056336426613,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "SH L (LR return superheat) + dT L (liquefier warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "SH L (LR return superheat) + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 14.451448069110029,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "SH S (SR return superheat) + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "SH S (SR return superheat) + dT L (liquefier warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "SH S (SR return superheat) + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "SH AMR (PR A refrigerant-bundle superheat) + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 34.902331078313864,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "SH AMR (PR A refrigerant-bundle superheat) + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 37.90568409276318,
+     "loss_with_noise_kW": 72.74906440650852,
+     "noise_infeasible": []
+    },
+    "dT L (liquefier warm-end approach) + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 25.881965473331547,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "Flow+5%": {
+   "free_MW": 134.03943062991718,
+   "active": [
+    "ANG dry kJ/kg",
+    "BMR dry kJ/kg"
+   ],
+   "R": [
+    0.904365758454124,
+    0.7790444765383211
+   ],
+   "u": [
+    56.088923374200256,
+    282.2071398640128,
+    48.82955703579355,
+    118.59926308786211,
+    161.87928521270527,
+    139.44707860954117,
+    8.547660353641373,
+    2.942324692308625,
+    2.4564001811021523,
+    2.3955676329676563,
+    24.823166766154518
+   ],
+   "pairs": {
+    "R1 (LR/NG) + R2 (SR/NG)": {
+     "feasible": true,
+     "loss_kW": 9.007729804181963,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + pA": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R1 (LR/NG) + pB": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R1 (LR/NG) + pL": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R1 (LR/NG) + pS": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R1 (LR/NG) + Pm": {
+     "feasible": true,
+     "loss_kW": 7.633527107259397,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + SH L (LR return superheat)": {
+     "feasible": true,
+     "loss_kW": 6.629202709603987,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + SH S (SR return superheat)": {
+     "feasible": true,
+     "loss_kW": 23.67783129548684,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R1 (LR/NG) + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 12.900282063782242,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 6.798333227436615,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + pA": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + pB": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + pL": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + pS": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + Pm": {
+     "feasible": true,
+     "loss_kW": 6.861982096410202,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + SH L (LR return superheat)": {
+     "feasible": true,
+     "loss_kW": 12.217718651811538,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + SH S (SR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 8.155282500780459,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + pB": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + pL": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + pS": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + Pm": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + SH L (LR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + SH S (SR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + dT L (liquefier warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + pL": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + pS": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + Pm": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + SH L (LR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + SH S (SR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + dT L (liquefier warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pL + pS": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pL + Pm": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pL + SH L (LR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pL + SH S (SR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pL + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pL + dT L (liquefier warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pL + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pS + Pm": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pS + SH L (LR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pS + SH S (SR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pS + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pS + dT L (liquefier warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pS + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "Pm + SH L (LR return superheat)": {
+     "feasible": true,
+     "loss_kW": 8.703663729960454,
+     "loss_with_noise_kW": 17.53844298008289,
+     "noise_infeasible": []
+    },
+    "Pm + SH S (SR return superheat)": {
+     "feasible": true,
+     "loss_kW": 22.965930033564064,
+     "loss_with_noise_kW": 50.39173746845904,
+     "noise_infeasible": []
+    },
+    "Pm + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": true,
+     "loss_kW": 122.88246329114827,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       1,
+       -1
+      ]
+     ]
+    },
+    "Pm + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 4.689329396143194,
+     "loss_with_noise_kW": 11.98187472709833,
+     "noise_infeasible": []
+    },
+    "Pm + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 4.106808757484259,
+     "loss_with_noise_kW": 21.952748693450985,
+     "noise_infeasible": []
+    },
+    "SH L (LR return superheat) + SH S (SR return superheat)": {
+     "feasible": true,
+     "loss_kW": 29.1049853837535,
+     "loss_with_noise_kW": 65.59932959405046,
+     "noise_infeasible": []
+    },
+    "SH L (LR return superheat) + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "SH L (LR return superheat) + dT L (liquefier warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "SH L (LR return superheat) + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 9.155043653123585,
+     "loss_with_noise_kW": 36.669401432163795,
+     "noise_infeasible": []
+    },
+    "SH S (SR return superheat) + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "SH S (SR return superheat) + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 24.946812238795246,
+     "loss_with_noise_kW": 59.741726537481554,
+     "noise_infeasible": []
+    },
+    "SH S (SR return superheat) + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "SH AMR (PR A refrigerant-bundle superheat) + dT L (liquefier warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "SH AMR (PR A refrigerant-bundle superheat) + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "dT L (liquefier warm-end approach) + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 5.110036836299514,
+     "loss_with_noise_kW": 30.908629766969398,
+     "noise_infeasible": []
+    }
+   }
+  },
+  "Sea 3C": {
+   "free_MW": 124.40478297848712,
+   "active": [
+    "ANG dry kJ/kg",
+    "BNG dry kJ/kg",
+    "BMR dry kJ/kg"
+   ],
+   "R": [
+    0.9071107871421745,
+    0.7803007778395895
+   ],
+   "u": [
+    51.63202778880457,
+    239.24911860319412,
+    46.63449004419273,
+    113.03012997290372,
+    154.6387035371876,
+    133.02090810133976,
+    8.557326687454404,
+    3.0044377625729073,
+    2.499064835239605,
+    2.4906548783913016,
+    24.763669899840522
+   ],
+   "pairs": {
+    "R1 (LR/NG) + R2 (SR/NG)": {
+     "feasible": true,
+     "loss_kW": 0.18665865648870295,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + pA": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R1 (LR/NG) + pB": {
+     "feasible": true,
+     "loss_kW": 0.18665863443345643,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + pL": {
+     "feasible": true,
+     "loss_kW": 0.18665992905653184,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + pS": {
+     "feasible": true,
+     "loss_kW": 0.18665869578171623,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + Pm": {
+     "feasible": true,
+     "loss_kW": 2.708583980364665,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + SH L (LR return superheat)": {
+     "feasible": true,
+     "loss_kW": 0.1866587360837002,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + SH S (SR return superheat)": {
+     "feasible": true,
+     "loss_kW": 0.18665866137723697,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R1 (LR/NG) + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.18665863493083634,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.1866586551813043,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + pA": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + pB": {
+     "feasible": true,
+     "loss_kW": 0.18665864173783575,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + pL": {
+     "feasible": true,
+     "loss_kW": 0.1866588583112616,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + pS": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + Pm": {
+     "feasible": true,
+     "loss_kW": 2.7085884371871316,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + SH L (LR return superheat)": {
+     "feasible": true,
+     "loss_kW": 0.18665864438105473,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + SH S (SR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.18665866072353765,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + pB": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + pL": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + pS": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + Pm": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + SH L (LR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + SH S (SR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + dT L (liquefier warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + pL": {
+     "feasible": true,
+     "loss_kW": 0.1866587425780608,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pB + pS": {
+     "feasible": true,
+     "loss_kW": 0.18665865505340662,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pB + Pm": {
+     "feasible": true,
+     "loss_kW": 2.6373451649845947,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pB + SH L (LR return superheat)": {
+     "feasible": true,
+     "loss_kW": 0.18665864048728054,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pB + SH S (SR return superheat)": {
+     "feasible": true,
+     "loss_kW": 0.1866586433578732,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pB + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.1866586339360765,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pB + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.18665864170941404,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pL + pS": {
+     "feasible": true,
+     "loss_kW": 0.18665884255142373,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pL + Pm": {
+     "feasible": true,
+     "loss_kW": 2.7085842788352466,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pL + SH L (LR return superheat)": {
+     "feasible": true,
+     "loss_kW": 0.1866634542295742,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pL + SH S (SR return superheat)": {
+     "feasible": true,
+     "loss_kW": 0.1866588564638505,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pL + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pL + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.18666345440010446,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pL + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.18665885967550366,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pS + Pm": {
+     "feasible": true,
+     "loss_kW": 2.7085886511173385,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ]
+     ]
+    },
+    "pS + SH L (LR return superheat)": {
+     "feasible": true,
+     "loss_kW": 0.18665869018263948,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ]
+     ]
+    },
+    "pS + SH S (SR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pS + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pS + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.18665870578615795,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ]
+     ]
+    },
+    "pS + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "Pm + SH L (LR return superheat)": {
+     "feasible": true,
+     "loss_kW": 2.7085857405921843,
+     "loss_with_noise_kW": 6.387234067616987,
+     "noise_infeasible": []
+    },
+    "Pm + SH S (SR return superheat)": {
+     "feasible": true,
+     "loss_kW": 2.7085867418747966,
+     "loss_with_noise_kW": 18.36371275190629,
+     "noise_infeasible": []
+    },
+    "Pm + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "Pm + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 2.7085863328437654,
+     "loss_with_noise_kW": 6.876163162218063,
+     "noise_infeasible": []
+    },
+    "Pm + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 2.7085863406455246,
+     "loss_with_noise_kW": 22.04900059800252,
+     "noise_infeasible": []
+    },
+    "SH L (LR return superheat) + SH S (SR return superheat)": {
+     "feasible": true,
+     "loss_kW": 0.1866586497527578,
+     "loss_with_noise_kW": 22.95160989118017,
+     "noise_infeasible": []
+    },
+    "SH L (LR return superheat) + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "SH L (LR return superheat) + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.186663454641689,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "SH L (LR return superheat) + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.18665864334366233,
+     "loss_with_noise_kW": 26.807656000357838,
+     "noise_infeasible": []
+    },
+    "SH S (SR return superheat) + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "SH S (SR return superheat) + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.18665866603839731,
+     "loss_with_noise_kW": 23.222774173092375,
+     "noise_infeasible": []
+    },
+    "SH S (SR return superheat) + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "SH AMR (PR A refrigerant-bundle superheat) + dT L (liquefier warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "SH AMR (PR A refrigerant-bundle superheat) + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "dT L (liquefier warm-end approach) + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.1866586593308739,
+     "loss_with_noise_kW": 27.065349819949347,
+     "noise_infeasible": []
+    }
+   }
+  },
+  "Sea 4C": {
+   "free_MW": 124.8559560842011,
+   "active": [
+    "ANG dry kJ/kg",
+    "BNG dry kJ/kg",
+    "BMR dry kJ/kg"
+   ],
+   "R": [
+    0.9069961523736794,
+    0.7803548912986606
+   ],
+   "u": [
+    52.176821941131564,
+    247.5964455896807,
+    46.634490044222254,
+    113.02809112946409,
+    154.61916130240036,
+    133.03013303314884,
+    8.609388862622733,
+    3.0044377625474077,
+    2.498744866258042,
+    2.491017647513937,
+    24.94966634624069
+   ],
+   "pairs": {
+    "R1 (LR/NG) + R2 (SR/NG)": {
+     "feasible": true,
+     "loss_kW": 0.08484866125968438,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + pA": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R1 (LR/NG) + pB": {
+     "feasible": true,
+     "loss_kW": 0.08484863946023324,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + pL": {
+     "feasible": true,
+     "loss_kW": 0.08484993229274096,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + pS": {
+     "feasible": true,
+     "loss_kW": 0.0848487006663845,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + Pm": {
+     "feasible": true,
+     "loss_kW": 1.2042970479626547,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + SH L (LR return superheat)": {
+     "feasible": true,
+     "loss_kW": 0.0848487404567777,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + SH S (SR return superheat)": {
+     "feasible": true,
+     "loss_kW": 0.08484866580715789,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R1 (LR/NG) + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.08484863953128752,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.08484865971070121,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + pA": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + pB": {
+     "feasible": true,
+     "loss_kW": 0.08484864412139359,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + pL": {
+     "feasible": true,
+     "loss_kW": 0.08484881402637257,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + pS": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + Pm": {
+     "feasible": true,
+     "loss_kW": 1.2042995087711006,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + SH L (LR return superheat)": {
+     "feasible": true,
+     "loss_kW": 0.0848486471625165,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + SH S (SR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.08484866592084472,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + pB": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + pL": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + pS": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + Pm": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + SH L (LR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + SH S (SR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + dT L (liquefier warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + pL": {
+     "feasible": true,
+     "loss_kW": 0.08484871217717682,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pB + pS": {
+     "feasible": true,
+     "loss_kW": 0.0848486539410942,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pB + Pm": {
+     "feasible": true,
+     "loss_kW": 1.1712647286259426,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pB + SH L (LR return superheat)": {
+     "feasible": true,
+     "loss_kW": 0.08484864322610974,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pB + SH S (SR return superheat)": {
+     "feasible": true,
+     "loss_kW": 0.08484864508773171,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pB + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.08484863820967803,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pB + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.08484864409297188,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pL + pS": {
+     "feasible": true,
+     "loss_kW": 0.08484893176330388,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pL + Pm": {
+     "feasible": true,
+     "loss_kW": 1.2042972443566669,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pL + SH L (LR return superheat)": {
+     "feasible": true,
+     "loss_kW": 0.08485355816389983,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pL + SH S (SR return superheat)": {
+     "feasible": true,
+     "loss_kW": 0.08485284908488211,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pL + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pL + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.08485355824916496,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pL + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.08485320773843341,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pS + Pm": {
+     "feasible": true,
+     "loss_kW": 1.204299845298351,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ]
+     ]
+    },
+    "pS + SH L (LR return superheat)": {
+     "feasible": true,
+     "loss_kW": 0.08484869405833706,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ]
+     ]
+    },
+    "pS + SH S (SR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pS + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pS + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.08484871254665904,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ]
+     ]
+    },
+    "pS + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "Pm + SH L (LR return superheat)": {
+     "feasible": true,
+     "loss_kW": 1.2042979528530395,
+     "loss_with_noise_kW": 4.557359889901136,
+     "noise_infeasible": []
+    },
+    "Pm + SH S (SR return superheat)": {
+     "feasible": true,
+     "loss_kW": 1.2042983984628108,
+     "loss_with_noise_kW": 17.096301119593704,
+     "noise_infeasible": []
+    },
+    "Pm + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "Pm + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 1.2042982066873265,
+     "loss_with_noise_kW": 5.0267432704202974,
+     "noise_infeasible": []
+    },
+    "Pm + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 1.2042982134090607,
+     "loss_with_noise_kW": 20.902792259605008,
+     "noise_infeasible": []
+    },
+    "SH L (LR return superheat) + SH S (SR return superheat)": {
+     "feasible": true,
+     "loss_kW": 0.08484865237790018,
+     "loss_with_noise_kW": 23.66213149441876,
+     "noise_infeasible": []
+    },
+    "SH L (LR return superheat) + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "SH L (LR return superheat) + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.08485355800758043,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "SH L (LR return superheat) + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.08484864562774419,
+     "loss_with_noise_kW": 27.566540112943017,
+     "noise_infeasible": []
+    },
+    "SH S (SR return superheat) + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "SH S (SR return superheat) + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.08484867146307806,
+     "loss_with_noise_kW": 23.957162857612957,
+     "noise_infeasible": []
+    },
+    "SH S (SR return superheat) + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "SH AMR (PR A refrigerant-bundle superheat) + dT L (liquefier warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "SH AMR (PR A refrigerant-bundle superheat) + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "dT L (liquefier warm-end approach) + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.08484866421554216,
+     "loss_with_noise_kW": 27.846923686311698,
+     "noise_infeasible": []
+    }
+   }
+  },
+  "Sea 7.5C": {
+   "free_MW": 126.97760283104793,
+   "active": [
+    "ANG dry kJ/kg",
+    "BNG dry kJ/kg"
+   ],
+   "R": [
+    0.9059398943540887,
+    0.7804473543732277
+   ],
+   "u": [
+    54.322176126369456,
+    275.2996383065695,
+    46.63449004422223,
+    112.93233500831485,
+    154.43909689013066,
+    133.0458955730489,
+    8.654140250960369,
+    3.004437762547421,
+    2.4962323549343117,
+    2.491633902247691,
+    25.60115866961489
+   ],
+   "pairs": {
+    "R1 (LR/NG) + R2 (SR/NG)": {
+     "feasible": true,
+     "loss_kW": 0.550165881534781,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + pA": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R1 (LR/NG) + pB": {
+     "feasible": true,
+     "loss_kW": 0.5501668416201255,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + pL": {
+     "feasible": true,
+     "loss_kW": 0.550156605953589,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + pS": {
+     "feasible": true,
+     "loss_kW": 0.55015550613291,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + Pm": {
+     "feasible": true,
+     "loss_kW": 1.1802982415503038,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + SH L (LR return superheat)": {
+     "feasible": true,
+     "loss_kW": 0.5501555046265594,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + SH S (SR return superheat)": {
+     "feasible": true,
+     "loss_kW": 0.5501554454667712,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R1 (LR/NG) + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.5501554234399464,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.5501554391571517,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + pA": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + pB": {
+     "feasible": true,
+     "loss_kW": 0.0007972919604526396,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + pL": {
+     "feasible": true,
+     "loss_kW": 0.5501651776143035,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + pS": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + Pm": {
+     "feasible": true,
+     "loss_kW": 0.63093823244742,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + SH L (LR return superheat)": {
+     "feasible": true,
+     "loss_kW": 0.5501666004192884,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + SH S (SR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.550166682728559,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + pB": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + pL": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + pS": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + Pm": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + SH L (LR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + SH S (SR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + dT L (liquefier warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + pL": {
+     "feasible": true,
+     "loss_kW": 0.538311598276664,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pB + pS": {
+     "feasible": true,
+     "loss_kW": 0.0008043437702554002,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pB + Pm": {
+     "feasible": true,
+     "loss_kW": 0.6009654491379024,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pB + SH L (LR return superheat)": {
+     "feasible": true,
+     "loss_kW": 0.5497681803490195,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pB + SH S (SR return superheat)": {
+     "feasible": true,
+     "loss_kW": 0.0008062309859724337,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pB + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.5499554283545649,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pB + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.0008062330465463674,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pL + pS": {
+     "feasible": true,
+     "loss_kW": 0.5501667635314789,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pL + Pm": {
+     "feasible": true,
+     "loss_kW": 1.1171463015244854,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pL + SH L (LR return superheat)": {
+     "feasible": true,
+     "loss_kW": 0.5501622788841587,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pL + SH S (SR return superheat)": {
+     "feasible": true,
+     "loss_kW": 0.5501560425784646,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pL + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pL + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.5501623098922437,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pL + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.5501560396794503,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pS + Pm": {
+     "feasible": true,
+     "loss_kW": 0.6309338239560702,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ]
+     ]
+    },
+    "pS + SH L (LR return superheat)": {
+     "feasible": true,
+     "loss_kW": 0.5501681897470689,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ]
+     ]
+    },
+    "pS + SH S (SR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pS + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pS + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.5501682729658341,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ]
+     ]
+    },
+    "pS + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "Pm + SH L (LR return superheat)": {
+     "feasible": true,
+     "loss_kW": 1.1531053518183398,
+     "loss_with_noise_kW": 5.352298006926048,
+     "noise_infeasible": []
+    },
+    "Pm + SH S (SR return superheat)": {
+     "feasible": true,
+     "loss_kW": 0.6309341799521917,
+     "loss_with_noise_kW": 16.757515687160662,
+     "noise_infeasible": []
+    },
+    "Pm + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "Pm + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 1.1548717108951223,
+     "loss_with_noise_kW": 5.757215661418513,
+     "noise_infeasible": []
+    },
+    "Pm + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.6309341899850551,
+     "loss_with_noise_kW": 21.24268266470608,
+     "noise_infeasible": []
+    },
+    "SH L (LR return superheat) + SH S (SR return superheat)": {
+     "feasible": true,
+     "loss_kW": 0.5501561647633935,
+     "loss_with_noise_kW": 30.5126314960944,
+     "noise_infeasible": []
+    },
+    "SH L (LR return superheat) + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "SH L (LR return superheat) + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.5501630449060713,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "SH L (LR return superheat) + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.5501561560379287,
+     "loss_with_noise_kW": 34.84454860604558,
+     "noise_infeasible": []
+    },
+    "SH S (SR return superheat) + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "SH S (SR return superheat) + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.5501562046674735,
+     "loss_with_noise_kW": 30.98023761874913,
+     "noise_infeasible": []
+    },
+    "SH S (SR return superheat) + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "SH AMR (PR A refrigerant-bundle superheat) + dT L (liquefier warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "SH AMR (PR A refrigerant-bundle superheat) + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "dT L (liquefier warm-end approach) + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.5501561957004242,
+     "loss_with_noise_kW": 35.28909250321988,
+     "noise_infeasible": []
+    }
+   }
+  },
+  "C2+ (0.062)": {
+   "free_MW": 125.31234844315215,
+   "active": [
+    "ANG dry kJ/kg",
+    "BNG dry kJ/kg"
+   ],
+   "R": [
+    0.9022090778189381,
+    0.7746747944222326
+   ],
+   "u": [
+    53.42772479202302,
+    267.21093466122454,
+    47.35453722927581,
+    110.31954062873578,
+    153.80309008665256,
+    132.06182482935853,
+    8.697674872530468,
+    2.983857601847929,
+    2.5122548921367835,
+    2.497501062547044,
+    25.342228057999183
+   ],
+   "pairs": {
+    "R1 (LR/NG) + R2 (SR/NG)": {
+     "feasible": true,
+     "loss_kW": 56.05881235713639,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + pA": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R1 (LR/NG) + pB": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R1 (LR/NG) + pL": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R1 (LR/NG) + pS": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R1 (LR/NG) + Pm": {
+     "feasible": true,
+     "loss_kW": 44.65394643671061,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + SH L (LR return superheat)": {
+     "feasible": true,
+     "loss_kW": 127.44155245654554,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + SH S (SR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R1 (LR/NG) + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R1 (LR/NG) + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 114.2063179810151,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + pA": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + pB": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + pL": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + pS": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + Pm": {
+     "feasible": true,
+     "loss_kW": 56.6363696612342,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + SH L (LR return superheat)": {
+     "feasible": true,
+     "loss_kW": 54.28932262262265,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + SH S (SR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 54.32354062683942,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + pB": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + pL": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + pS": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + Pm": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + SH L (LR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + SH S (SR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + dT L (liquefier warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + pL": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + pS": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + Pm": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + SH L (LR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + SH S (SR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + dT L (liquefier warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pL + pS": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pL + Pm": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pL + SH L (LR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pL + SH S (SR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pL + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pL + dT L (liquefier warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pL + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pS + Pm": {
+     "feasible": true,
+     "loss_kW": 1.592986807409602,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ]
+     ]
+    },
+    "pS + SH L (LR return superheat)": {
+     "feasible": true,
+     "loss_kW": 1.5607380628637202,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ]
+     ]
+    },
+    "pS + SH S (SR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pS + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pS + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 1.6903589233692173,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ]
+     ]
+    },
+    "pS + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "Pm + SH L (LR return superheat)": {
+     "feasible": true,
+     "loss_kW": 0.002205307438885029,
+     "loss_with_noise_kW": 2.179480574127979,
+     "noise_infeasible": []
+    },
+    "Pm + SH S (SR return superheat)": {
+     "feasible": true,
+     "loss_kW": 0.002379928034201839,
+     "loss_with_noise_kW": 6.626731211028414,
+     "noise_infeasible": []
+    },
+    "Pm + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": true,
+     "loss_kW": 148.51525439871693,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       1,
+       -1
+      ]
+     ]
+    },
+    "Pm + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.11770578913683494,
+     "loss_with_noise_kW": 2.7117072334448267,
+     "noise_infeasible": []
+    },
+    "Pm + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.05853964279367574,
+     "loss_with_noise_kW": 8.603160821181177,
+     "noise_infeasible": []
+    },
+    "SH L (LR return superheat) + SH S (SR return superheat)": {
+     "feasible": true,
+     "loss_kW": 9.57828376613179e-05,
+     "loss_with_noise_kW": 8.575855740104998,
+     "noise_infeasible": []
+    },
+    "SH L (LR return superheat) + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "SH L (LR return superheat) + dT L (liquefier warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "SH L (LR return superheat) + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.05073032781410802,
+     "loss_with_noise_kW": 10.36562859120238,
+     "noise_infeasible": []
+    },
+    "SH S (SR return superheat) + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "SH S (SR return superheat) + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.11545534447066075,
+     "loss_with_noise_kW": 9.222307126208307,
+     "noise_infeasible": []
+    },
+    "SH S (SR return superheat) + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "SH AMR (PR A refrigerant-bundle superheat) + dT L (liquefier warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "SH AMR (PR A refrigerant-bundle superheat) + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "dT L (liquefier warm-end approach) + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 0.16350945384147053,
+     "loss_with_noise_kW": 10.683831250005937,
+     "noise_infeasible": []
+    }
+   }
+  },
+  "C2- (0.054)": {
+   "free_MW": 126.26598482321255,
+   "active": [
+    "ANG dry kJ/kg",
+    "BMR dry kJ/kg"
+   ],
+   "R": [
+    0.9066838827623217,
+    0.7824081888550425
+   ],
+   "u": [
+    53.273612615433,
+    275.7290580368195,
+    46.018070487682564,
+    113.18109114121646,
+    154.5659274873704,
+    133.38016665263132,
+    8.708842249215653,
+    3.002385980535593,
+    2.4857013520481197,
+    2.476868673713173,
+    25.16185358914223
+   ],
+   "pairs": {
+    "R1 (LR/NG) + R2 (SR/NG)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R1 (LR/NG) + pA": {
+     "feasible": true,
+     "loss_kW": 11.678599653762944,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + pB": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R1 (LR/NG) + pL": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R1 (LR/NG) + pS": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R1 (LR/NG) + Pm": {
+     "feasible": true,
+     "loss_kW": 0.21849978570287476,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + SH L (LR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R1 (LR/NG) + SH S (SR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R1 (LR/NG) + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": true,
+     "loss_kW": 10.371624705697968,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + dT L (liquefier warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R1 (LR/NG) + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + pA": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + pB": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + pL": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + pS": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + Pm": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + SH L (LR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + SH S (SR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + dT L (liquefier warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + pB": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + pL": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + pS": {
+     "feasible": true,
+     "loss_kW": 23.779732789051877,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pA + Pm": {
+     "feasible": true,
+     "loss_kW": 11.884127152356427,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pA + SH L (LR return superheat)": {
+     "feasible": true,
+     "loss_kW": 15.164666590763431,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pA + SH S (SR return superheat)": {
+     "feasible": true,
+     "loss_kW": 18.730844040888428,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pA + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": true,
+     "loss_kW": 11.74473655422048,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pA + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 14.43981534551142,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pA + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 17.993614022088877,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pB + pL": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + pS": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + Pm": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + SH L (LR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + SH S (SR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + dT L (liquefier warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pB + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pL + pS": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pL + Pm": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pL + SH L (LR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pL + SH S (SR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pL + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pL + dT L (liquefier warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pL + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pS + Pm": {
+     "feasible": true,
+     "loss_kW": 11.937822038362356,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pS + SH L (LR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pS + SH S (SR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pS + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": true,
+     "loss_kW": 29.90432949376043,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pS + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 19.826239846267413,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pS + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "Pm + SH L (LR return superheat)": {
+     "feasible": true,
+     "loss_kW": 3.4549394235199316,
+     "loss_with_noise_kW": 15.769582964509254,
+     "noise_infeasible": []
+    },
+    "Pm + SH S (SR return superheat)": {
+     "feasible": true,
+     "loss_kW": 6.9277069183470985,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       1,
+       -1
+      ]
+     ]
+    },
+    "Pm + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": true,
+     "loss_kW": 6.009241498745155,
+     "loss_with_noise_kW": 13.962751682058183,
+     "noise_infeasible": []
+    },
+    "Pm + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 2.7651161116182266,
+     "loss_with_noise_kW": 14.170920169831902,
+     "noise_infeasible": []
+    },
+    "Pm + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 6.200990448078869,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "SH L (LR return superheat) + SH S (SR return superheat)": {
+     "feasible": true,
+     "loss_kW": 14.655217904063988,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       1,
+       -1
+      ]
+     ]
+    },
+    "SH L (LR return superheat) + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": true,
+     "loss_kW": 24.63844371922619,
+     "loss_with_noise_kW": 50.184126305154564,
+     "noise_infeasible": []
+    },
+    "SH L (LR return superheat) + dT L (liquefier warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "SH L (LR return superheat) + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 13.453493722266785,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "SH S (SR return superheat) + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": true,
+     "loss_kW": 22.227174384724435,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ]
+     ]
+    },
+    "SH S (SR return superheat) + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 12.105655544800697,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ]
+     ]
+    },
+    "SH S (SR return superheat) + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "SH AMR (PR A refrigerant-bundle superheat) + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 22.41388650534759,
+     "loss_with_noise_kW": 48.59865433633104,
+     "noise_infeasible": []
+    },
+    "SH AMR (PR A refrigerant-bundle superheat) + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 21.044889678350387,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "dT L (liquefier warm-end approach) + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 10.915890503213177,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "FeedT 33C": {
+   "free_MW": 125.838706620375,
+   "active": [
+    "ANG dry kJ/kg",
+    "BNG dry kJ/kg",
+    "BMR dry kJ/kg"
+   ],
+   "R": [
+    0.9067599399087376,
+    0.7804663936906925
+   ],
+   "u": [
+    53.33010354805617,
+    274.8256028230304,
+    46.63449004422225,
+    113.02388980284745,
+    154.5788932448977,
+    133.04914127953893,
+    8.704742564697016,
+    3.004437762547409,
+    2.4980722554030494,
+    2.491760238301992,
+    25.325709950874632
+   ],
+   "pairs": {
+    "R1 (LR/NG) + R2 (SR/NG)": {
+     "feasible": true,
+     "loss_kW": -1.2626628631551284e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + pA": {
+     "feasible": true,
+     "loss_kW": -1.2969394447281957e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + pB": {
+     "feasible": true,
+     "loss_kW": -1.2969536555829109e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + pL": {
+     "feasible": true,
+     "loss_kW": 4.4778403207601514e-08,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + pS": {
+     "feasible": true,
+     "loss_kW": -1.2264820270502241e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + Pm": {
+     "feasible": true,
+     "loss_kW": -9.854090876615373e-07,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + SH L (LR return superheat)": {
+     "feasible": true,
+     "loss_kW": -1.1822720580312307e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + SH S (SR return superheat)": {
+     "feasible": true,
+     "loss_kW": -1.2588969866556e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": true,
+     "loss_kW": 1.6907506505958736e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": -1.2914256330986973e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R1 (LR/NG) + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": -1.2650502867472824e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + pA": {
+     "feasible": true,
+     "loss_kW": -1.3333618653632584e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + pB": {
+     "feasible": true,
+     "loss_kW": -1.3336460824575624e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + pL": {
+     "feasible": true,
+     "loss_kW": -1.2297505236347206e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + pS": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + Pm": {
+     "feasible": true,
+     "loss_kW": -1.022243623083341e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + SH L (LR return superheat)": {
+     "feasible": true,
+     "loss_kW": -1.3327223769010743e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + SH S (SR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "R2 (SR/NG) + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": true,
+     "loss_kW": -9.006271284306422e-07,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": -1.311803998760297e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ]
+     ]
+    },
+    "R2 (SR/NG) + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pA + pB": {
+     "feasible": true,
+     "loss_kW": 1.7053025658242404e-10,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pA + pL": {
+     "feasible": true,
+     "loss_kW": -1.324053755524801e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pA + pS": {
+     "feasible": true,
+     "loss_kW": -1.3453416158881737e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pA + Pm": {
+     "feasible": true,
+     "loss_kW": 2.021494083237485e-07,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pA + SH L (LR return superheat)": {
+     "feasible": true,
+     "loss_kW": -1.3421157518678228e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pA + SH S (SR return superheat)": {
+     "feasible": true,
+     "loss_kW": -1.342343125543266e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pA + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": true,
+     "loss_kW": -1.3420873301583924e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pA + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": -1.3422152278508293e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pA + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": -1.3423573363979813e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pB + pL": {
+     "feasible": true,
+     "loss_kW": -1.3240395446700859e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pB + pS": {
+     "feasible": true,
+     "loss_kW": -1.3451142422127305e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pB + Pm": {
+     "feasible": true,
+     "loss_kW": 2.0239099285390694e-07,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pB + SH L (LR return superheat)": {
+     "feasible": true,
+     "loss_kW": -1.3422436495602597e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pB + SH S (SR return superheat)": {
+     "feasible": true,
+     "loss_kW": -1.3429115597318741e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pB + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": true,
+     "loss_kW": -1.3422294387055445e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pB + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": -1.3419594324659556e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pB + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": -1.3421868061413988e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pL + pS": {
+     "feasible": true,
+     "loss_kW": -1.253908976650564e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pL + Pm": {
+     "feasible": true,
+     "loss_kW": 7.254440959059139e-05,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pL + SH L (LR return superheat)": {
+     "feasible": true,
+     "loss_kW": 4.0107295262714615e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pL + SH S (SR return superheat)": {
+     "feasible": true,
+     "loss_kW": -1.2410765748427366e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pL + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": true,
+     "loss_kW": -2.637676743688644e-07,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pL + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 4.0109426890921895e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pL + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": -1.2394423265504884e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "pS + Pm": {
+     "feasible": true,
+     "loss_kW": -1.0339817890780978e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ]
+     ]
+    },
+    "pS + SH L (LR return superheat)": {
+     "feasible": true,
+     "loss_kW": -1.2914256330986973e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ]
+     ]
+    },
+    "pS + SH S (SR return superheat)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "pS + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": true,
+     "loss_kW": -9.208633855450898e-07,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ]
+     ]
+    },
+    "pS + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": -1.2666134807659546e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       -1,
+       1
+      ]
+     ]
+    },
+    "pS + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "Pm + SH L (LR return superheat)": {
+     "feasible": true,
+     "loss_kW": -1.0303722319804365e-06,
+     "loss_with_noise_kW": 2.575055058429143,
+     "noise_infeasible": []
+    },
+    "Pm + SH S (SR return superheat)": {
+     "feasible": true,
+     "loss_kW": -1.0309548770237598e-06,
+     "loss_with_noise_kW": 16.366988990469622,
+     "noise_infeasible": []
+    },
+    "Pm + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": true,
+     "loss_kW": -1.0305285513823037e-06,
+     "loss_with_noise_kW": 2.2830998434528738,
+     "noise_infeasible": []
+    },
+    "Pm + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": -1.0304290753992973e-06,
+     "loss_with_noise_kW": 2.947601538096478,
+     "noise_infeasible": []
+    },
+    "Pm + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": -1.030684870784171e-06,
+     "loss_with_noise_kW": 20.46994868446461,
+     "noise_infeasible": []
+    },
+    "SH L (LR return superheat) + SH S (SR return superheat)": {
+     "feasible": true,
+     "loss_kW": -1.3321965752766118e-06,
+     "loss_with_noise_kW": 25.330621474992654,
+     "noise_infeasible": []
+    },
+    "SH L (LR return superheat) + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": true,
+     "loss_kW": 6.846789801784325e-08,
+     "loss_with_noise_kW": 53.42601291573601,
+     "noise_infeasible": []
+    },
+    "SH L (LR return superheat) + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 4.042362888867501e-06,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ],
+      [
+       1,
+       -1
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "SH L (LR return superheat) + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": -1.3395435871643713e-06,
+     "loss_with_noise_kW": 29.33475156918064,
+     "noise_infeasible": []
+    },
+    "SH S (SR return superheat) + SH AMR (PR A refrigerant-bundle superheat)": {
+     "feasible": true,
+     "loss_kW": -9.111573717746069e-07,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       1,
+       -1
+      ]
+     ]
+    },
+    "SH S (SR return superheat) + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": -1.306531771660957e-06,
+     "loss_with_noise_kW": 25.667756223029414,
+     "noise_infeasible": []
+    },
+    "SH S (SR return superheat) + dT S (subcooler warm-end approach)": {
+     "feasible": false,
+     "loss_kW": null,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": []
+    },
+    "SH AMR (PR A refrigerant-bundle superheat) + dT L (liquefier warm-end approach)": {
+     "feasible": true,
+     "loss_kW": 9.625011898606317e-08,
+     "loss_with_noise_kW": 57.85692717444135,
+     "noise_infeasible": []
+    },
+    "SH AMR (PR A refrigerant-bundle superheat) + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": -9.099494491238147e-07,
+     "loss_with_noise_kW": null,
+     "noise_infeasible": [
+      [
+       -1,
+       -1
+      ]
+     ]
+    },
+    "dT L (liquefier warm-end approach) + dT S (subcooler warm-end approach)": {
+     "feasible": true,
+     "loss_kW": -1.3143903743184637e-06,
+     "loss_with_noise_kW": 29.654281926596582,
+     "noise_infeasible": []
+    }
+   }
+  }
+ },
+ "ranking": [
+  {
+   "pair": "Pm + dT L (liquefier warm-end approach)",
+   "feasible_all": false,
+   "n_feasible": 8,
+   "n_feasible_noise": 7,
+   "n": 8,
+   "worst_loss_kW": 14.170920169831902,
+   "worst_loss_no_noise_kW": 13.802449642113856,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "Pm + SH L (LR return superheat)",
+   "feasible_all": false,
+   "n_feasible": 8,
+   "n_feasible_noise": 7,
+   "n": 8,
+   "worst_loss_kW": 17.53844298008289,
+   "worst_loss_no_noise_kW": 15.30714434368008,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "Pm + dT S (subcooler warm-end approach)",
+   "feasible_all": false,
+   "n_feasible": 8,
+   "n_feasible_noise": 7,
+   "n": 8,
+   "worst_loss_kW": 49.00869880437142,
+   "worst_loss_no_noise_kW": 19.04687366017299,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "dT L (liquefier warm-end approach) + dT S (subcooler warm-end approach)",
+   "feasible_all": false,
+   "n_feasible": 8,
+   "n_feasible_noise": 6,
+   "n": 8,
+   "worst_loss_kW": 35.28909250321988,
+   "worst_loss_no_noise_kW": 25.881965473331547,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "SH L (LR return superheat) + dT S (subcooler warm-end approach)",
+   "feasible_all": false,
+   "n_feasible": 8,
+   "n_feasible_noise": 6,
+   "n": 8,
+   "worst_loss_kW": 36.669401432163795,
+   "worst_loss_no_noise_kW": 14.451448069110029,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "Pm + SH S (SR return superheat)",
+   "feasible_all": false,
+   "n_feasible": 7,
+   "n_feasible_noise": 6,
+   "n": 8,
+   "worst_loss_kW": 50.39173746845904,
+   "worst_loss_no_noise_kW": 22.965930033564064,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "SH S (SR return superheat) + dT L (liquefier warm-end approach)",
+   "feasible_all": false,
+   "n_feasible": 7,
+   "n_feasible_noise": 6,
+   "n": 8,
+   "worst_loss_kW": 59.741726537481554,
+   "worst_loss_no_noise_kW": 24.946812238795246,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "SH L (LR return superheat) + SH S (SR return superheat)",
+   "feasible_all": false,
+   "n_feasible": 7,
+   "n_feasible_noise": 6,
+   "n": 8,
+   "worst_loss_kW": 65.59932959405046,
+   "worst_loss_no_noise_kW": 29.1049853837535,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "Pm + SH AMR (PR A refrigerant-bundle superheat)",
+   "feasible_all": false,
+   "n_feasible": 5,
+   "n_feasible_noise": 3,
+   "n": 8,
+   "worst_loss_kW": 32.699752801889304,
+   "worst_loss_no_noise_kW": 148.51525439871693,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "SH L (LR return superheat) + SH AMR (PR A refrigerant-bundle superheat)",
+   "feasible_all": false,
+   "n_feasible": 3,
+   "n_feasible_noise": 2,
+   "n": 8,
+   "worst_loss_kW": 53.42601291573601,
+   "worst_loss_no_noise_kW": 34.47056336426613,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "SH AMR (PR A refrigerant-bundle superheat) + dT L (liquefier warm-end approach)",
+   "feasible_all": false,
+   "n_feasible": 3,
+   "n_feasible_noise": 2,
+   "n": 8,
+   "worst_loss_kW": 57.85692717444135,
+   "worst_loss_no_noise_kW": 34.902331078313864,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "SH AMR (PR A refrigerant-bundle superheat) + dT S (subcooler warm-end approach)",
+   "feasible_all": false,
+   "n_feasible": 3,
+   "n_feasible_noise": 1,
+   "n": 8,
+   "worst_loss_kW": 72.74906440650852,
+   "worst_loss_no_noise_kW": 37.90568409276318,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "R1 (LR/NG) + Pm",
+   "feasible_all": false,
+   "n_feasible": 8,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 44.65394643671061,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "R1 (LR/NG) + R2 (SR/NG)",
+   "feasible_all": false,
+   "n_feasible": 7,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 56.05881235713639,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "R1 (LR/NG) + SH L (LR return superheat)",
+   "feasible_all": false,
+   "n_feasible": 7,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 127.44155245654554,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "R1 (LR/NG) + dT L (liquefier warm-end approach)",
+   "feasible_all": false,
+   "n_feasible": 7,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 114.2063179810151,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "R2 (SR/NG) + Pm",
+   "feasible_all": false,
+   "n_feasible": 7,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 56.6363696612342,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "R2 (SR/NG) + dT L (liquefier warm-end approach)",
+   "feasible_all": false,
+   "n_feasible": 7,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 54.32354062683942,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "R1 (LR/NG) + dT S (subcooler warm-end approach)",
+   "feasible_all": false,
+   "n_feasible": 6,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 19.721995319855523,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "R2 (SR/NG) + SH L (LR return superheat)",
+   "feasible_all": false,
+   "n_feasible": 6,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 54.28932262262265,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "pS + Pm",
+   "feasible_all": false,
+   "n_feasible": 6,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 11.937822038362356,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "pS + dT L (liquefier warm-end approach)",
+   "feasible_all": false,
+   "n_feasible": 6,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 19.826239846267413,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "R1 (LR/NG) + SH S (SR return superheat)",
+   "feasible_all": false,
+   "n_feasible": 5,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 23.67783129548684,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "pS + SH L (LR return superheat)",
+   "feasible_all": false,
+   "n_feasible": 5,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 1.5607380628637202,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "R1 (LR/NG) + pB",
+   "feasible_all": false,
+   "n_feasible": 4,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 0.5501668416201255,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "R1 (LR/NG) + pL",
+   "feasible_all": false,
+   "n_feasible": 4,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 0.550156605953589,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "R1 (LR/NG) + pS",
+   "feasible_all": false,
+   "n_feasible": 4,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 0.55015550613291,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "R2 (SR/NG) + pB",
+   "feasible_all": false,
+   "n_feasible": 4,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 0.18665864173783575,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "R2 (SR/NG) + pL",
+   "feasible_all": false,
+   "n_feasible": 4,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 0.5501651776143035,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "pB + pL",
+   "feasible_all": false,
+   "n_feasible": 4,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 0.538311598276664,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "pB + pS",
+   "feasible_all": false,
+   "n_feasible": 4,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 0.18665865505340662,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "pB + Pm",
+   "feasible_all": false,
+   "n_feasible": 4,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 2.6373451649845947,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "pB + SH L (LR return superheat)",
+   "feasible_all": false,
+   "n_feasible": 4,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 0.5497681803490195,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "pB + SH S (SR return superheat)",
+   "feasible_all": false,
+   "n_feasible": 4,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 0.1866586433578732,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "pB + dT L (liquefier warm-end approach)",
+   "feasible_all": false,
+   "n_feasible": 4,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 0.5499554283545649,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "pB + dT S (subcooler warm-end approach)",
+   "feasible_all": false,
+   "n_feasible": 4,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 0.18665864170941404,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "pL + pS",
+   "feasible_all": false,
+   "n_feasible": 4,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 0.5501667635314789,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "pL + Pm",
+   "feasible_all": false,
+   "n_feasible": 4,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 2.7085842788352466,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "pL + SH L (LR return superheat)",
+   "feasible_all": false,
+   "n_feasible": 4,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 0.5501622788841587,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "pL + SH S (SR return superheat)",
+   "feasible_all": false,
+   "n_feasible": 4,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 0.5501560425784646,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "pL + dT L (liquefier warm-end approach)",
+   "feasible_all": false,
+   "n_feasible": 4,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 0.5501623098922437,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "pL + dT S (subcooler warm-end approach)",
+   "feasible_all": false,
+   "n_feasible": 4,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 0.5501560396794503,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "SH L (LR return superheat) + dT L (liquefier warm-end approach)",
+   "feasible_all": false,
+   "n_feasible": 4,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 0.5501630449060713,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "R1 (LR/NG) + SH AMR (PR A refrigerant-bundle superheat)",
+   "feasible_all": false,
+   "n_feasible": 3,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 35.56495776676627,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "R1 (LR/NG) + pA",
+   "feasible_all": false,
+   "n_feasible": 2,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 11.678599653762944,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "R2 (SR/NG) + SH AMR (PR A refrigerant-bundle superheat)",
+   "feasible_all": false,
+   "n_feasible": 2,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 29.462565719271083,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "pA + pS",
+   "feasible_all": false,
+   "n_feasible": 2,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 23.779732789051877,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "pA + Pm",
+   "feasible_all": false,
+   "n_feasible": 2,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 11.884127152356427,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "pA + SH L (LR return superheat)",
+   "feasible_all": false,
+   "n_feasible": 2,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 15.164666590763431,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "pA + SH S (SR return superheat)",
+   "feasible_all": false,
+   "n_feasible": 2,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 18.730844040888428,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "pA + SH AMR (PR A refrigerant-bundle superheat)",
+   "feasible_all": false,
+   "n_feasible": 2,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 11.74473655422048,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "pA + dT L (liquefier warm-end approach)",
+   "feasible_all": false,
+   "n_feasible": 2,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 14.43981534551142,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "pA + dT S (subcooler warm-end approach)",
+   "feasible_all": false,
+   "n_feasible": 2,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 17.993614022088877,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "pS + SH AMR (PR A refrigerant-bundle superheat)",
+   "feasible_all": false,
+   "n_feasible": 2,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 29.90432949376043,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "SH S (SR return superheat) + SH AMR (PR A refrigerant-bundle superheat)",
+   "feasible_all": false,
+   "n_feasible": 2,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 22.227174384724435,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "R2 (SR/NG) + pA",
+   "feasible_all": false,
+   "n_feasible": 1,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": -1.3333618653632584e-06,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "pA + pB",
+   "feasible_all": false,
+   "n_feasible": 1,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": 1.7053025658242404e-10,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "pA + pL",
+   "feasible_all": false,
+   "n_feasible": 1,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": -1.324053755524801e-06,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "pB + SH AMR (PR A refrigerant-bundle superheat)",
+   "feasible_all": false,
+   "n_feasible": 1,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": -1.3422294387055445e-06,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "pL + SH AMR (PR A refrigerant-bundle superheat)",
+   "feasible_all": false,
+   "n_feasible": 1,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": -2.637676743688644e-07,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "R2 (SR/NG) + pS",
+   "feasible_all": false,
+   "n_feasible": 0,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": null,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "R2 (SR/NG) + SH S (SR return superheat)",
+   "feasible_all": false,
+   "n_feasible": 0,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": null,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "R2 (SR/NG) + dT S (subcooler warm-end approach)",
+   "feasible_all": false,
+   "n_feasible": 0,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": null,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "pS + SH S (SR return superheat)",
+   "feasible_all": false,
+   "n_feasible": 0,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": null,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "pS + dT S (subcooler warm-end approach)",
+   "feasible_all": false,
+   "n_feasible": 0,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": null,
+   "mean_loss_kW": null
+  },
+  {
+   "pair": "SH S (SR return superheat) + dT S (subcooler warm-end approach)",
+   "feasible_all": false,
+   "n_feasible": 0,
+   "n_feasible_noise": 0,
+   "n": 8,
+   "worst_loss_kW": null,
+   "worst_loss_no_noise_kW": null,
+   "mean_loss_kW": null
+  }
+ ]
+}

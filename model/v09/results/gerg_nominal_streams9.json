@@ -1,0 +1,92 @@
+{
+ "source": "nominal_streams9.csv",
+ "bundles": {
+  "ANG": {
+   "Q_hot_PR_MW": 21.710031720581313,
+   "Q_hot_GERG_MW": 21.667627921000403,
+   "Q_cold_GERG_at_model_outlet_MW": 22.59229825567831,
+   "imbalance_pct": -4.092856442551172,
+   "cold_out_model_C": -8.808598369506342,
+   "cold_out_closed_GERG_C": -11.254041647558505,
+   "min_dT_GERG_K": 5.772558760793352,
+   "at_hot_T_C": -20.984466282368313,
+   "dew_GERG_C": -10.612390896513773,
+   "superheat_GERG_closed_K": -0.6416507510447325,
+   "superheat_floor_K": 2.0
+  },
+  "AMR": {
+   "Q_hot_PR_MW": 112.74765526413655,
+   "Q_hot_GERG_MW": 111.1148855348709,
+   "Q_cold_GERG_at_model_outlet_MW": 117.35052456328452,
+   "imbalance_pct": -5.313686540063899,
+   "cold_out_model_C": -7.001993331532276,
+   "cold_out_closed_GERG_C": -11.345789239092353,
+   "min_dT_GERG_K": 5.773451793992905,
+   "at_hot_T_C": -20.982280231083084,
+   "dew_GERG_C": -10.612390896513773,
+   "superheat_GERG_closed_K": -0.7333983425785799,
+   "superheat_floor_K": 2.0
+  },
+  "BNG": {
+   "Q_hot_PR_MW": 21.95555147000795,
+   "Q_hot_GERG_MW": 22.869506369534772,
+   "Q_cold_GERG_at_model_outlet_MW": 22.748204274504847,
+   "imbalance_pct": 0.5332381121874976,
+   "cold_out_model_C": -30.425524173280337,
+   "cold_out_closed_GERG_C": -28.802341853765853,
+   "min_dT_GERG_K": 5.272739656863251,
+   "at_hot_T_C": -52.97150120465669,
+   "dew_GERG_C": -40.22492278149292,
+   "superheat_GERG_closed_K": 11.422580927727068,
+   "superheat_floor_K": 10.0
+  },
+  "BMR": {
+   "Q_hot_PR_MW": 53.21172879859438,
+   "Q_hot_GERG_MW": 53.91256704312256,
+   "Q_cold_GERG_at_model_outlet_MW": 55.132811314875106,
+   "imbalance_pct": -2.2132814247100088,
+   "cold_out_model_C": -30.425524173280337,
+   "cold_out_closed_GERG_C": -37.19347604964977,
+   "min_dT_GERG_K": 5.292531701130201,
+   "at_hot_T_C": -52.95205601764034,
+   "dew_GERG_C": -40.22492278149292,
+   "superheat_GERG_closed_K": 3.031446731843154,
+   "superheat_floor_K": 10.0
+  },
+  "L": {
+   "Q_hot_PR_MW": 77.68388459163693,
+   "Q_hot_GERG_MW": 80.06234945408103,
+   "Q_cold_GERG_at_model_outlet_MW": 77.9701804778597,
+   "imbalance_pct": 2.6832937456332036,
+   "cold_out_model_C": -55.62258235856211,
+   "cold_out_closed_GERG_C": -47.06823634734262,
+   "min_dT_GERG_K": -5.931763652657381,
+   "at_hot_T_C": -53.0,
+   "dew_GERG_C": -65.8846389534587,
+   "superheat_GERG_closed_K": 18.816402606116085,
+   "superheat_floor_K": 10.0
+  },
+  "S": {
+   "Q_hot_PR_MW": 79.75954740513474,
+   "Q_hot_GERG_MW": 77.39607636345514,
+   "Q_cold_GERG_at_model_outlet_MW": 80.31196828587491,
+   "imbalance_pct": -3.630706586645337,
+   "cold_out_model_C": -82.6638552942911,
+   "cold_out_closed_GERG_C": -95.04646995805233,
+   "min_dT_GERG_K": 3.9572871526862343,
+   "at_hot_T_C": -150.74389339576138,
+   "dew_GERG_C": -95.50301994564418,
+   "superheat_GERG_closed_K": 0.45654998759185617,
+   "superheat_floor_K": 10.0
+  }
+ },
+ "ratios": {
+  "R1_PR": 0.9067599578173829,
+  "R1_GERG": 0.9350123334283911,
+  "R2_PR": 0.7804663852333772,
+  "R2_GERG": 0.7345702186294701,
+  "R1_change_pct": 3.1157502454136843,
+  "R2_change_pct": -5.880607733052212,
+  "dh_NG_L_PR_minus_GERG": -10.143415561609288
+ }
+}

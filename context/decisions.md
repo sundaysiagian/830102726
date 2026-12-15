@@ -201,3 +201,13 @@ with a W_LR <= 32 MW override (max-selector); the 9 Dec T_out + dTw selector is 
 Equipment 5: only C1 (T_LNG -155 C) active at 2.27 MW/K; the free DOF is controlled through the
 warm-end approach with a superheat >= 10 K override; worst loss 0.024 MW. Open: NG2 and NG3 do not use
 the same SR flow (464 vs 632 t/h); recommended next step is one cold-end closure (HANDOFF section 13).
+
+## 15 Dec 2026 — integrated model v0.9 (model/v09)
+
+Basis taken for the B200–B300 document: the integrated fixed-area model v0.9 on the v0.8 code.
+Superheat floors 10 K at B, L, S (sourced) replace v0.8's 2 K; the v0.8 areas are infeasible with them,
+so areas were re-sized at a 3 K design pinch. PR discharge pressure is a degree of freedom limited by
+the PR condenser. Ratio valves R1, R2 are the let-down valves into the LIQ and SUB shells (SR.L is 0.26
+bar above its bubble pressure); R3 enters the PR LP suction drum. SOC: Pm + subcooler warm-end approach
+(2.40 K, back-off), worst loss 20.9 kW; R1 and R2 are not self-optimising (windows narrower than a ±1 %
+flow error) and are trimmed by the LIQ and LNG temperature loops. Details: model/v09/README.md.

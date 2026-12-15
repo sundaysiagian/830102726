@@ -1,0 +1,775 @@
+{
+ "Pm + dT L at 2.623 K, error 0.5 K": {
+  "setpoint_K": 2.622582360898008,
+  "nominal_K": 2.622582360898008,
+  "cases": {
+   "Flow-10%": {
+    "feasible": true,
+    "loss_kW": 13.802449642113856,
+    "loss_with_noise_kW": null,
+    "noise_infeasible": [
+     [
+      -1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "Flow+5%": {
+    "feasible": true,
+    "loss_kW": 4.689329396143194,
+    "loss_with_noise_kW": 11.98187472709833,
+    "noise_infeasible": []
+   },
+   "Sea 3C": {
+    "feasible": true,
+    "loss_kW": 2.7085863328437654,
+    "loss_with_noise_kW": 6.876163162218063,
+    "noise_infeasible": []
+   },
+   "Sea 4C": {
+    "feasible": true,
+    "loss_kW": 1.2042982066873265,
+    "loss_with_noise_kW": 5.0267432704202974,
+    "noise_infeasible": []
+   },
+   "Sea 7.5C": {
+    "feasible": true,
+    "loss_kW": 1.1548717108951223,
+    "loss_with_noise_kW": 5.757215661418513,
+    "noise_infeasible": []
+   },
+   "C2+ (0.062)": {
+    "feasible": true,
+    "loss_kW": 0.11770578913683494,
+    "loss_with_noise_kW": 2.7117072334448267,
+    "noise_infeasible": []
+   },
+   "C2- (0.054)": {
+    "feasible": true,
+    "loss_kW": 2.7651161116182266,
+    "loss_with_noise_kW": 14.170920169831902,
+    "noise_infeasible": []
+   },
+   "FeedT 33C": {
+    "feasible": true,
+    "loss_kW": -1.0304290753992973e-06,
+    "loss_with_noise_kW": 2.947601538096478,
+    "noise_infeasible": []
+   }
+  },
+  "n_feasible_noise": 7,
+  "n": 8,
+  "worst_loss_kW": 14.170920169831902,
+  "error_K": 0.5
+ },
+ "Pm + dT L at 2.550 K, error 0.5 K": {
+  "setpoint_K": 2.55,
+  "nominal_K": 2.622582360898008,
+  "cases": {
+   "Flow-10%": {
+    "feasible": true,
+    "loss_kW": 12.197717373780392,
+    "loss_with_noise_kW": null,
+    "noise_infeasible": [
+     [
+      -1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "Flow+5%": {
+    "feasible": true,
+    "loss_kW": 3.993218329043202,
+    "loss_with_noise_kW": 10.727911548315205,
+    "noise_infeasible": []
+   },
+   "Sea 3C": {
+    "feasible": true,
+    "loss_kW": 2.8983371515778344,
+    "loss_with_noise_kW": 8.03758669142951,
+    "noise_infeasible": []
+   },
+   "Sea 4C": {
+    "feasible": true,
+    "loss_kW": 1.3529080653000847,
+    "loss_with_noise_kW": 6.126509839290861,
+    "noise_infeasible": []
+   },
+   "Sea 7.5C": {
+    "feasible": true,
+    "loss_kW": 0.8853482068786889,
+    "loss_with_noise_kW": 4.788167346760019,
+    "noise_infeasible": []
+   },
+   "C2+ (0.062)": {
+    "feasible": true,
+    "loss_kW": 0.02061991632729132,
+    "loss_with_noise_kW": 2.1547378002964024,
+    "noise_infeasible": []
+   },
+   "C2- (0.054)": {
+    "feasible": true,
+    "loss_kW": 2.1194332191782905,
+    "loss_with_noise_kW": 11.312273201056655,
+    "noise_infeasible": []
+   },
+   "FeedT 33C": {
+    "feasible": true,
+    "loss_kW": 0.05881891254944094,
+    "loss_with_noise_kW": 3.8515510150318732,
+    "noise_infeasible": []
+   }
+  },
+  "n_feasible_noise": 7,
+  "n": 8,
+  "worst_loss_kW": 11.312273201056655,
+  "error_K": 0.5
+ },
+ "Pm + dT L at 2.500 K, error 0.5 K": {
+  "setpoint_K": 2.5,
+  "nominal_K": 2.622582360898008,
+  "cases": {
+   "Flow-10%": {
+    "feasible": true,
+    "loss_kW": 11.127542003592339,
+    "loss_with_noise_kW": null,
+    "noise_infeasible": [
+     [
+      -1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "Flow+5%": {
+    "feasible": true,
+    "loss_kW": 3.5723258582152084,
+    "loss_with_noise_kW": 9.903589024617077,
+    "noise_infeasible": []
+   },
+   "Sea 3C": {
+    "feasible": true,
+    "loss_kW": 3.10071479522378,
+    "loss_with_noise_kW": 8.93530422241895,
+    "noise_infeasible": []
+   },
+   "Sea 4C": {
+    "feasible": true,
+    "loss_kW": 1.5269234793038322,
+    "loss_with_noise_kW": 6.963761981722882,
+    "noise_infeasible": []
+   },
+   "Sea 7.5C": {
+    "feasible": true,
+    "loss_kW": 0.7495010745799391,
+    "loss_with_noise_kW": 156.45032842316198,
+    "noise_infeasible": []
+   },
+   "C2+ (0.062)": {
+    "feasible": true,
+    "loss_kW": 0.0022021025074536738,
+    "loss_with_noise_kW": 2.620158258906713,
+    "noise_infeasible": []
+   },
+   "C2- (0.054)": {
+    "feasible": true,
+    "loss_kW": 1.7227968161961371,
+    "loss_with_noise_kW": 9.381073971752585,
+    "noise_infeasible": []
+   },
+   "FeedT 33C": {
+    "feasible": true,
+    "loss_kW": 0.16996566898797028,
+    "loss_with_noise_kW": 4.551573340194182,
+    "noise_infeasible": []
+   }
+  },
+  "n_feasible_noise": 7,
+  "n": 8,
+  "worst_loss_kW": 156.45032842316198,
+  "error_K": 0.5
+ },
+ "Pm + dT S at 2.664 K, error 0.5 K": {
+  "setpoint_K": 2.6638552934803954,
+  "nominal_K": 2.6638552934803954,
+  "cases": {
+   "Flow-10%": {
+    "feasible": true,
+    "loss_kW": 19.04687366017299,
+    "loss_with_noise_kW": 49.00869880437142,
+    "noise_infeasible": []
+   },
+   "Flow+5%": {
+    "feasible": true,
+    "loss_kW": 4.106808757484259,
+    "loss_with_noise_kW": 21.952748693450985,
+    "noise_infeasible": []
+   },
+   "Sea 3C": {
+    "feasible": true,
+    "loss_kW": 2.7085863406455246,
+    "loss_with_noise_kW": 22.04900059800252,
+    "noise_infeasible": []
+   },
+   "Sea 4C": {
+    "feasible": true,
+    "loss_kW": 1.2042982134090607,
+    "loss_with_noise_kW": 20.902792259605008,
+    "noise_infeasible": []
+   },
+   "Sea 7.5C": {
+    "feasible": true,
+    "loss_kW": 0.6309341899850551,
+    "loss_with_noise_kW": 21.24268266470608,
+    "noise_infeasible": []
+   },
+   "C2+ (0.062)": {
+    "feasible": true,
+    "loss_kW": 0.05853964279367574,
+    "loss_with_noise_kW": 8.603160821181177,
+    "noise_infeasible": []
+   },
+   "C2- (0.054)": {
+    "feasible": true,
+    "loss_kW": 6.200990448078869,
+    "loss_with_noise_kW": null,
+    "noise_infeasible": [
+     [
+      -1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "FeedT 33C": {
+    "feasible": true,
+    "loss_kW": -1.030684870784171e-06,
+    "loss_with_noise_kW": 20.46994868446461,
+    "noise_infeasible": []
+   }
+  },
+  "n_feasible_noise": 7,
+  "n": 8,
+  "worst_loss_kW": 49.00869880437142,
+  "error_K": 0.5
+ },
+ "Pm + dT S at 2.550 K, error 0.5 K": {
+  "setpoint_K": 2.55,
+  "nominal_K": 2.6638552934803954,
+  "cases": {
+   "Flow-10%": {
+    "feasible": true,
+    "loss_kW": 14.39791516817479,
+    "loss_with_noise_kW": 41.074071960110814,
+    "noise_infeasible": []
+   },
+   "Flow+5%": {
+    "feasible": true,
+    "loss_kW": 2.585340549501325,
+    "loss_with_noise_kW": 16.517164584939792,
+    "noise_infeasible": []
+   },
+   "Sea 3C": {
+    "feasible": true,
+    "loss_kW": 3.4059451422336906,
+    "loss_with_noise_kW": 24.02853319154019,
+    "noise_infeasible": []
+   },
+   "Sea 4C": {
+    "feasible": true,
+    "loss_kW": 2.0966785917693187,
+    "loss_with_noise_kW": 21.658767479223684,
+    "noise_infeasible": []
+   },
+   "Sea 7.5C": {
+    "feasible": true,
+    "loss_kW": 0.8408346722887927,
+    "loss_with_noise_kW": 14.147398265748734,
+    "noise_infeasible": []
+   },
+   "C2+ (0.062)": {
+    "feasible": true,
+    "loss_kW": 0.1797235168936595,
+    "loss_with_noise_kW": 12.996056458135286,
+    "noise_infeasible": []
+   },
+   "C2- (0.054)": {
+    "feasible": true,
+    "loss_kW": 3.2455120565231255,
+    "loss_with_noise_kW": null,
+    "noise_infeasible": [
+     [
+      -1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "FeedT 33C": {
+    "feasible": true,
+    "loss_kW": 1.0474611818409585,
+    "loss_with_noise_kW": 18.624701265466115,
+    "noise_infeasible": []
+   }
+  },
+  "n_feasible_noise": 7,
+  "n": 8,
+  "worst_loss_kW": 41.074071960110814,
+  "error_K": 0.5
+ },
+ "Pm + dT S at 2.500 K, error 0.5 K": {
+  "setpoint_K": 2.5,
+  "nominal_K": 2.6638552934803954,
+  "cases": {
+   "Flow-10%": {
+    "feasible": true,
+    "loss_kW": 12.557573579172754,
+    "loss_with_noise_kW": 37.721449462310375,
+    "noise_infeasible": []
+   },
+   "Flow+5%": {
+    "feasible": true,
+    "loss_kW": 2.2648284394790608,
+    "loss_with_noise_kW": 14.371885631248915,
+    "noise_infeasible": []
+   },
+   "Sea 3C": {
+    "feasible": true,
+    "loss_kW": 4.463116590443406,
+    "loss_with_noise_kW": 27.426428737285846,
+    "noise_infeasible": []
+   },
+   "Sea 4C": {
+    "feasible": true,
+    "loss_kW": 3.08720428479603,
+    "loss_with_noise_kW": 24.95254632266608,
+    "noise_infeasible": []
+   },
+   "Sea 7.5C": {
+    "feasible": true,
+    "loss_kW": 1.2210850711511512,
+    "loss_with_noise_kW": 16.824681818889076,
+    "noise_infeasible": []
+   },
+   "C2+ (0.062)": {
+    "feasible": true,
+    "loss_kW": 0.5165355934764193,
+    "loss_with_noise_kW": 15.609755131620773,
+    "noise_infeasible": []
+   },
+   "C2- (0.054)": {
+    "feasible": true,
+    "loss_kW": 2.2429984305745165,
+    "loss_with_noise_kW": 19.805504005304897,
+    "noise_infeasible": []
+   },
+   "FeedT 33C": {
+    "feasible": true,
+    "loss_kW": 1.8631168386065156,
+    "loss_with_noise_kW": null,
+    "noise_infeasible": [
+     [
+      1,
+      -1
+     ]
+    ]
+   }
+  },
+  "n_feasible_noise": 7,
+  "n": 8,
+  "worst_loss_kW": 37.721449462310375,
+  "error_K": 0.5
+ },
+ "Pm + dT S at 2.520 K, error 0.5 K": {
+  "setpoint_K": 2.52,
+  "nominal_K": 2.6638552934803954,
+  "cases": {
+   "Flow-10%": {
+    "feasible": true,
+    "loss_kW": 13.278403596714838,
+    "loss_with_noise_kW": 39.0525447279515,
+    "noise_infeasible": []
+   },
+   "Flow+5%": {
+    "feasible": true,
+    "loss_kW": 2.3669625443574205,
+    "loss_with_noise_kW": 15.21171901728735,
+    "noise_infeasible": []
+   },
+   "Sea 3C": {
+    "feasible": true,
+    "loss_kW": 4.003655150256691,
+    "loss_with_noise_kW": 26.032429102755827,
+    "noise_infeasible": []
+   },
+   "Sea 4C": {
+    "feasible": true,
+    "loss_kW": 2.669142305137484,
+    "loss_with_noise_kW": 23.600354710097804,
+    "noise_infeasible": []
+   },
+   "Sea 7.5C": {
+    "feasible": true,
+    "loss_kW": 1.0470484523210644,
+    "loss_with_noise_kW": 15.718878546124415,
+    "noise_infeasible": []
+   },
+   "C2+ (0.062)": {
+    "feasible": true,
+    "loss_kW": 0.3602202991999093,
+    "loss_with_noise_kW": 14.530046532129859,
+    "noise_infeasible": []
+   },
+   "C2- (0.054)": {
+    "feasible": true,
+    "loss_kW": 2.6215272976486403,
+    "loss_with_noise_kW": 20.945420188652975,
+    "noise_infeasible": []
+   },
+   "FeedT 33C": {
+    "feasible": true,
+    "loss_kW": 1.5153238660872148,
+    "loss_with_noise_kW": 20.446792777264022,
+    "noise_infeasible": []
+   }
+  },
+  "n_feasible_noise": 8,
+  "n": 8,
+  "worst_loss_kW": 39.0525447279515,
+  "error_K": 0.5
+ },
+ "Pm + dT S at 2.530 K, error 0.5 K": {
+  "setpoint_K": 2.53,
+  "nominal_K": 2.6638552934803954,
+  "cases": {
+   "Flow-10%": {
+    "feasible": true,
+    "loss_kW": 13.646512919791576,
+    "loss_with_noise_kW": 39.72309171199129,
+    "noise_infeasible": []
+   },
+   "Flow+5%": {
+    "feasible": true,
+    "loss_kW": 2.43098946060627,
+    "loss_with_noise_kW": 15.640815868124491,
+    "noise_infeasible": []
+   },
+   "Sea 3C": {
+    "feasible": true,
+    "loss_kW": 3.786761531898719,
+    "loss_with_noise_kW": 25.352970887112747,
+    "noise_infeasible": []
+   },
+   "Sea 4C": {
+    "feasible": true,
+    "loss_kW": 2.4710981447952918,
+    "loss_with_noise_kW": 22.941667989073267,
+    "noise_infeasible": []
+   },
+   "Sea 7.5C": {
+    "feasible": true,
+    "loss_kW": 0.9710602333825591,
+    "loss_with_noise_kW": 15.183542140704276,
+    "noise_infeasible": []
+   },
+   "C2+ (0.062)": {
+    "feasible": true,
+    "loss_kW": 0.2929174024615122,
+    "loss_with_noise_kW": 14.007424167161275,
+    "noise_infeasible": []
+   },
+   "C2- (0.054)": {
+    "feasible": true,
+    "loss_kW": 2.8220897781494614,
+    "loss_with_noise_kW": null,
+    "noise_infeasible": [
+     [
+      -1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "FeedT 33C": {
+    "feasible": true,
+    "loss_kW": 1.3522540462957977,
+    "loss_with_noise_kW": 19.828028386683627,
+    "noise_infeasible": []
+   }
+  },
+  "n_feasible_noise": 7,
+  "n": 8,
+  "worst_loss_kW": 39.72309171199129,
+  "error_K": 0.5
+ },
+ "Pm + dT L at 2.623 K, error 0.3 K": {
+  "setpoint_K": 2.622582360898008,
+  "error_K": 0.3,
+  "nominal_K": 2.622582360898008,
+  "cases": {
+   "Flow-10%": {
+    "feasible": true,
+    "loss_kW": 13.802449642113856,
+    "loss_with_noise_kW": null,
+    "noise_infeasible": [
+     [
+      -1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "Flow+5%": {
+    "feasible": true,
+    "loss_kW": 4.689329396143194,
+    "loss_with_noise_kW": 8.694033502649745,
+    "noise_infeasible": []
+   },
+   "Sea 3C": {
+    "feasible": true,
+    "loss_kW": 2.7085863328437654,
+    "loss_with_noise_kW": 4.492106181501754,
+    "noise_infeasible": []
+   },
+   "Sea 4C": {
+    "feasible": true,
+    "loss_kW": 1.2042982066873265,
+    "loss_with_noise_kW": 2.756557837216178,
+    "noise_infeasible": []
+   },
+   "Sea 7.5C": {
+    "feasible": true,
+    "loss_kW": 1.1548717108951223,
+    "loss_with_noise_kW": 3.3387477013917533,
+    "noise_infeasible": []
+   },
+   "C2+ (0.062)": {
+    "feasible": true,
+    "loss_kW": 0.11770578913683494,
+    "loss_with_noise_kW": 1.3146417226010954,
+    "noise_infeasible": []
+   },
+   "C2- (0.054)": {
+    "feasible": true,
+    "loss_kW": 2.7651161116182266,
+    "loss_with_noise_kW": 6.842928331906251,
+    "noise_infeasible": []
+   },
+   "FeedT 33C": {
+    "feasible": true,
+    "loss_kW": -1.0304290753992973e-06,
+    "loss_with_noise_kW": 1.0715763180400018,
+    "noise_infeasible": []
+   }
+  },
+  "n_feasible_noise": 7,
+  "n": 8,
+  "worst_loss_kW": 8.694033502649745
+ },
+ "Pm + dT L at 2.400 K, error 0.3 K": {
+  "setpoint_K": 2.4,
+  "error_K": 0.3,
+  "nominal_K": 2.622582360898008,
+  "cases": {
+   "Flow-10%": {
+    "feasible": true,
+    "loss_kW": 9.079135642693359,
+    "loss_with_noise_kW": null,
+    "noise_infeasible": [
+     [
+      -1,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   "Flow+5%": {
+    "feasible": true,
+    "loss_kW": 2.883604825569819,
+    "loss_with_noise_kW": 5.711166021569625,
+    "noise_infeasible": []
+   },
+   "Sea 3C": {
+    "feasible": true,
+    "loss_kW": 3.6880949094353355,
+    "loss_with_noise_kW": 7.2196634707779594,
+    "noise_infeasible": []
+   },
+   "Sea 4C": {
+    "feasible": true,
+    "loss_kW": 2.057562020368664,
+    "loss_with_noise_kW": 5.35474390626689,
+    "noise_infeasible": []
+   },
+   "Sea 7.5C": {
+    "feasible": true,
+    "loss_kW": 0.6078731636591783,
+    "loss_with_noise_kW": 1.622858997620824,
+    "noise_infeasible": []
+   },
+   "C2+ (0.062)": {
+    "feasible": true,
+    "loss_kW": 0.09199495889333775,
+    "loss_with_noise_kW": 1.572191938706169,
+    "noise_infeasible": []
+   },
+   "C2- (0.054)": {
+    "feasible": true,
+    "loss_kW": 1.0556163638710814,
+    "loss_with_noise_kW": 3.59566304913983,
+    "noise_infeasible": []
+   },
+   "FeedT 33C": {
+    "feasible": true,
+    "loss_kW": 0.5724070232560052,
+    "loss_with_noise_kW": 3.215104139215441,
+    "noise_infeasible": []
+   }
+  },
+  "n_feasible_noise": 7,
+  "n": 8,
+  "worst_loss_kW": 7.2196634707779594
+ },
+ "Pm + dT S at 2.664 K, error 0.3 K": {
+  "setpoint_K": 2.6638552934803954,
+  "error_K": 0.3,
+  "nominal_K": 2.6638552934803954,
+  "cases": {
+   "Flow-10%": {
+    "feasible": true,
+    "loss_kW": 19.04687366017299,
+    "loss_with_noise_kW": 35.35017390937867,
+    "noise_infeasible": []
+   },
+   "Flow+5%": {
+    "feasible": true,
+    "loss_kW": 4.106808757484259,
+    "loss_with_noise_kW": 12.916529984778435,
+    "noise_infeasible": []
+   },
+   "Sea 3C": {
+    "feasible": true,
+    "loss_kW": 2.7085863406455246,
+    "loss_with_noise_kW": 12.221169176328317,
+    "noise_infeasible": []
+   },
+   "Sea 4C": {
+    "feasible": true,
+    "loss_kW": 1.2042982134090607,
+    "loss_with_noise_kW": 10.730815697058915,
+    "noise_infeasible": []
+   },
+   "Sea 7.5C": {
+    "feasible": true,
+    "loss_kW": 0.6309341899850551,
+    "loss_with_noise_kW": 9.144483492576683,
+    "noise_infeasible": []
+   },
+   "C2+ (0.062)": {
+    "feasible": true,
+    "loss_kW": 0.05853964279367574,
+    "loss_with_noise_kW": 3.60372800419384,
+    "noise_infeasible": []
+   },
+   "C2- (0.054)": {
+    "feasible": true,
+    "loss_kW": 6.200990448078869,
+    "loss_with_noise_kW": 18.00024228583652,
+    "noise_infeasible": []
+   },
+   "FeedT 33C": {
+    "feasible": true,
+    "loss_kW": -1.030684870784171e-06,
+    "loss_with_noise_kW": 9.451273806973859,
+    "noise_infeasible": []
+   }
+  },
+  "n_feasible_noise": 8,
+  "n": 8,
+  "worst_loss_kW": 35.35017390937867
+ },
+ "Pm + dT S at 2.400 K, error 0.3 K": {
+  "setpoint_K": 2.4,
+  "error_K": 0.3,
+  "nominal_K": 2.6638552934803954,
+  "cases": {
+   "Flow-10%": {
+    "feasible": true,
+    "loss_kW": 9.272367228007283,
+    "loss_with_noise_kW": 20.893725420677356,
+    "noise_infeasible": []
+   },
+   "Flow+5%": {
+    "feasible": true,
+    "loss_kW": 2.311399298463357,
+    "loss_with_noise_kW": 8.95046113259923,
+    "noise_infeasible": []
+   },
+   "Sea 3C": {
+    "feasible": true,
+    "loss_kW": 7.216589130251805,
+    "loss_with_noise_kW": 20.91314392799859,
+    "noise_infeasible": []
+   },
+   "Sea 4C": {
+    "feasible": true,
+    "loss_kW": 5.633597724994388,
+    "loss_with_noise_kW": 18.647191138839503,
+    "noise_infeasible": []
+   },
+   "Sea 7.5C": {
+    "feasible": true,
+    "loss_kW": 2.549060351384469,
+    "loss_with_noise_kW": 11.75305041492436,
+    "noise_infeasible": []
+   },
+   "C2+ (0.062)": {
+    "feasible": true,
+    "loss_kW": 1.7493065690672438,
+    "loss_with_noise_kW": 10.659983871363465,
+    "noise_infeasible": []
+   },
+   "C2- (0.054)": {
+    "feasible": true,
+    "loss_kW": 0.8190962130356638,
+    "loss_with_noise_kW": 7.3297200589621525,
+    "noise_infeasible": []
+   },
+   "FeedT 33C": {
+    "feasible": true,
+    "loss_kW": 4.051851772999271,
+    "loss_with_noise_kW": 15.810452986741552,
+    "noise_infeasible": []
+   }
+  },
+  "n_feasible_noise": 8,
+  "n": 8,
+  "worst_loss_kW": 20.91314392799859
+ }
+}

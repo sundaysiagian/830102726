@@ -1,1 +1,3 @@
 __pycache__/
+*.log
+v09/results/soc9_partial.json

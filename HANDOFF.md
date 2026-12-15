@@ -1,7 +1,7 @@
 # HANDOFF — TA2627.01.038 LNG Control (W15)
 
 Read this first in every session (Claude, GPT, Gemini Neon). Update it after every milestone.
-Last update: Mon 7 Dec 2026, 16:45 WIB.
+Last update: Tue 15 Dec 2026 (integrated model v0.9, section 14).
 
 ---
 
@@ -47,12 +47,12 @@ One folder and one 1–12 PDF per equipment. Order follows the NG path first, th
 | 2+3 | **Precooler NG1A + NG1B, merged** (NG + PR liquid + LR + SR hot, PR evaporating at two pressures) (`pfhe`) | `equipment/02-precooler/` | **Reworked 9 Dec**: 75 % basis, full-plant downstream cost from `optim/mfc` (k_down only as check), interior optimum with C1 active and C7 inactive, sensitivity to k, C1 and C7 limits, J-vs-CV figure, SOC picks F_LP, PID pairing + FOPTD + SIMC vs ZN. PDF + guide rebuilt (12 pages, 30-entry table: 6 Terkonfirmasi / 18 Sebagian / 6 Belum). See section 7. |
 | 4 | Liquefaction SWHE NG2 (`lchx`) — multistream: NG + LR + SR hot, LR boiling | `equipment/04-liquefaction-swhe/` | **Steps 7-12 redone 10 Dec on the NG3 cost** (GOY's choice, 9 Dec): downstream cost = SR power at NG3's optimum (equipment 5, Jensen basis), 2.4-4.3 MW/K. Optimum P_low 2.0 bar = design (C1 active), J 31.462 MW; C7 (SR motor 65 MW, through NG3) 0.046 bar above. No free DOF: PC at 2 bar + W_LR <= 32 MW override (max-selector), loss 0 in the 16 feasible cases, 11 of 27 beyond capacity (C7). SIMC on the override loop. PDF + guide 10 pages, 24-entry table 5/10/9. See section 10. |
 | 5 | Subcooling SWHE NG3 (`schx`) — multistream: NG + SR hot, SR boiling | `equipment/05-subcooling-swhe/` | **Steps 1-12 done 10 Dec.** Closure SH 10 K + 42 m3/s: P_low 3.08 bar, SR 632 t/h, W 63.57 MW. Optimum only C1 (T_LNG -155 C, 2.27 MW/K), SH 11.72 K, W 63.440 MW. SOC: T_LNG -> P_low, warm-end approach dTw -> F_SR with SH >= 10 K override, worst loss 0.024 MW. SIMC. PDF + guide 11 pages, 24-entry table 5/9/10. See section 13. **Open: SR flow differs from NG2's (632 vs 464 t/h).** |
-| 6 | Refrigerant seawater coolers and PR condenser (`swcooler`, refrigerant part) | `equipment/06-ref-sw-coolers/` | Not started (reuses model of #1) |
-| 7 | Refrigerant compressors PR/LR/SR (`compressor`) | `equipment/07-compressors/` | Not started |
-| 8 | JT valves and level valves (`jtvalve`) | `equipment/08-valves/` | Not started |
-| 9 | Liquid expanders (`expander`) | `equipment/09-expanders/` | Not started |
-| 10 | Drums and flash separators (`drum`) | `equipment/10-drums/` | Not started |
-| 11 | Ratio control, refrigerant make-up FF-1/2/3 (`takeoff`) | `equipment/11-ratio-control/` | Not started |
+| 6 | Refrigerant seawater coolers and PR condenser (`swcooler`, refrigerant part) | `model/v09/` (no PDF yet) | **Integrated model v0.9 (15 Dec)**: duties, water, area use, PR discharge as a degree of freedom (optimum 24.6 bar, condenser at capacity). Section 14. |
+| 7 | Refrigerant compressors PR/LR/SR (`compressor`) | `model/v09/` (no PDF yet) | **v0.9**: sections and trains against B07 (heads 0.85–0.98, suction volumes 0.83–0.94 of B07), motor margins. No compressor maps. |
+| 8 | JT valves and level valves (`jtvalve`) | `model/v09/` (no PDF yet) | **v0.9**: isenthalpic let-down, IEC 60534 sizing of the two ratio valves (choked, flashing). |
+| 9 | Liquid expanders (`expander`) | `model/v09/` (no PDF yet) | **v0.9**: SR expander to 10 bar, ηs 0.76 [ASUMSI], 0.61 MW. No degree of freedom of its own. |
+| 10 | Drums and flash separators (`drum`) | `model/v09/` (no PDF yet) | **v0.9**: zero liquid at compressor suction at steady state (superheat floors). No degree of freedom of their own. |
+| 11 | Ratio control, refrigerant make-up FF-1/2/3 (`takeoff`) | `model/v09/` (no PDF yet) | **v0.9**: R1, R2 values, windows and valve locations; R3 at the PR LP suction drum. Section 14. |
 
 Outside the model boundary (no 1–12 PDF): scrub column, NRU and end flash (System 27 appears only as the make-up source for FF-3), power island (gas turbine generators; enters only as compressor power demand).
 
@@ -539,3 +539,34 @@ have room. Options: (A) keep each equipment on its own closure and flag it (curr
 cold-end closure for NG2 + NG3 with one SR flow, solving P_low(LR), P_low(SR), both flows and the
 interface temperature together, with the efficiency as the stated sensitivity. Recommended: B.
 
+
+## 14. Integrated model v0.9 (15 Dec) — current basis for the B200–B300 document
+
+Folder `model/v09/` (on top of the independent build `model/gpt-v0.8/`, which is unchanged). Read
+`model/v09/README.md` first; `model/v09/EQUIPMENT_12_STEPS.md` has Risvan's 12 steps per equipment
+(C1, C2+C3, C4, C5, C6, C7, C8–C10, C11), every number generated from `model/v09/results/`.
+Figures: `model/v09/figures/` (cost against each variable with the constraint lines, NG setpoint grid,
+PR discharge scan, ratio-control schematic). Audit of v0.8: Claude Docs "Independent audit of MFC-25
+v0.8"; its F2 was corrected on 15 Dec (the 21 bar PR / 4.1 bar SR levers are physically forced, not
+savings).
+
+- Basis: PR EOS (v0.8 fit), superheat floors A 2 K, B/L/S 10 K (sourced), areas re-sized at a 3 K
+  design pinch, operating floor 2 K, ηs 0.82 [ASUMSI], J03 E.5 feed 627 101 kg/h.
+- Nominal optimum 125.84 MW (OGJ 127 MW for 4.3 Mt/yr; bases differ, see README). Active: ANG superheat
+  2 K, BNG and BMR superheat 10 K; two unconstrained degrees of freedom.
+- PR discharge free: 24.6 bar, −2.06 MW, PR condenser at capacity (capacity assumed).
+- Limits: feed +9.7 %, seawater 8.5 °C at full feed, xC2 down to 0.0531.
+- Operating windows are narrow (R1 −0.35/+0.78 %, R2 −0.32/+1.30 %): area equations plus 1 K slack
+  between design pinch and floor. Ratios are therefore not self-optimising (infeasible with ±1 % flow
+  error); R1/R2 are feedforward stations whose setpoints come from the LIQ and LNG temperature loops.
+- SOC decision: Pm 25.33 bar a and subcooler warm-end approach 2.40 K (back-off), worst loss 20.9 kW
+  over 8 disturbances with ±0.3 K approach error; needs the approach measured within ±0.3 K.
+  Same CV as equipment 5 (10 Dec).
+- Regulatory layer: bundle outlet temperatures → refrigerant flows; ANG SH → pA, BNG SH → pB,
+  BMR SH → pL, subcooler approach → pS, Pm; gain matrix lower triangular (RGA = I); SIMC.
+- GERG-2008: 122.51 MW, R1 +1.0 %, R2 −5.7 %; the PR optimum is infeasible on GERG properties.
+- The single-equipment PDFs for equipment 2–5 used per-equipment closures (75 % efficiency, Jensen
+  basis). Where they differ from v0.9, v0.9 is the integrated basis; say so in the document rather
+  than mixing numbers.
+
+Rerun: `model/v09/README.md`, Files table (venv as `model/gpt-v0.8/requirements.txt`).
