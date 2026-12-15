@@ -1,0 +1,65 @@
+from draw import *
+plt.rcParams['mathtext.fontset']='custom'; plt.rcParams['mathtext.rm']='Liberation Sans'; plt.rcParams['mathtext.it']='Liberation Sans:italic'
+from matplotlib.patches import Circle
+W, H = 6.3, 2.95
+fig, ax = canvas(W, H)
+F = 7
+def proc(x, y, t, r=0.34):
+    ax.add_patch(Circle((x, y), r, fc='white', ec='black', lw=0.8))
+    ax.text(x, y, t, ha='center', va='center', fontsize=F, linespacing=1.05)
+def ent(x, y, w, h, t):
+    box(ax, x, y, w, h, t, fs=F, round_=False, lw=1.0)
+def store(x, y, w, h, t):
+    ax.plot([x, x + w], [y + h, y + h], color='black', lw=0.8)
+    ax.plot([x, x + w], [y, y], color='black', lw=0.8)
+    ax.plot([x, x], [y, y + h], color='black', lw=0.8)
+    ax.text(x + 0.06, y + h / 2, t, ha='left', va='center', fontsize=F)
+def fl(p, q, t=None, dx=0.03, dy=0.05, ha='left', rot=0, lpos=0.5):
+    arrow(ax, p, q)
+    if t:
+        mx = p[0] + (q[0] - p[0]) * lpos + dx; my = p[1] + (q[1] - p[1]) * lpos + dy
+        ax.text(mx, my, t, fontsize=6.4, ha=ha, va='bottom', rotation=rot, linespacing=1.0)
+r = 0.34
+ent(0.05, 2.25, 1.1, 0.45, 'Kilang virtual\n(M2)')
+proc(1.85, 2.45, '1 Validasi\ndata')
+proc(3.2, 2.45, '2 Hitung\nc dan z')
+proc(4.55, 2.45, '3 Hitung\nsetpoint')
+proc(5.85, 2.45, '4 Batasi\nsetpoint', r=0.33)
+ent(5.3, 1.1, 0.95, 0.42, 'Kilang virtual\n(M2)*')
+proc(1.85, 1.3, '5 Kelola\nmode')
+store(2.55, 1.28, 1.3, 0.34, 'D1 Parameter\n(flash, hash)')
+proc(4.55, 1.3, '6 Rekam')
+store(4.0, 0.12, 1.2, 0.34, 'D2 Rekaman')
+ent(5.45, 0.08, 0.8, 0.42, 'Arsip\n(laptop)')
+proc(1.85, 0.36, '7 Tampilkan\nstatus', r=0.33)
+ent(0.05, 0.75, 0.95, 0.42, 'Operator')
+ent(2.55, 0.08, 1.15, 0.42, 'Insinyur\n(M1)')
+fl((1.15, 2.47), (1.85 - r, 2.47))
+ax.text(1.33, 2.53, 'bingkai\ny, z', fontsize=6.4, ha='center', va='bottom', linespacing=1.0)
+fl((1.85 + r, 2.47), (3.2 - r, 2.47), 'y, z valid', dx=-0.3)
+fl((3.2 + r, 2.47), (4.55 - r, 2.47), 'c, z', dx=-0.12)
+fl((4.55 + r, 2.47), (5.85 - 0.33, 2.47), 'u mentah', dx=-0.22)
+fl((5.85, 2.45 - 0.33), (5.85, 1.52), 'setpoint u', dx=0.04, dy=-0.02)
+fl((1.85, 2.45 - r), (1.85, 1.3 + r), 'status\ndata', dx=0.04, dy=-0.08)
+fl((2.09, 1.54), (4.25, 2.29))
+ax.text(2.35, 1.8, 'mode, daerah', fontsize=6.4, rotation=18)
+fl((1.0, 0.96), (1.85 - r, 1.2))
+ax.text(1.1, 1.13, 'tombol', fontsize=6.4, rotation=14)
+fl((1.85, 1.3 - r), (1.85, 0.36 + 0.33), 'mode, daerah,\nbatas terdekat', dx=0.04, dy=-0.12)
+fl((1.85 - 0.33, 0.36), (0.53, 0.75))
+ax.text(0.45, 0.3, 'tampilan, LED', fontsize=6.4)
+fl((3.12, 0.5), (3.12, 1.28))
+ax.text(3.16, 0.62, 'berkas\nparameter', fontsize=6.4, linespacing=1.0)
+fl((3.2, 1.62), (3.2, 2.45 - r))
+ax.text(3.15, 1.65, '$H_r$, $c_{s,r}$', fontsize=6.4, ha='right')
+fl((3.75, 1.62), (4.55 - r * 0.7, 2.45 - r * 0.72))
+ax.text(3.26, 1.65, 'PI, override', fontsize=6.4, ha='left')
+fl((2.55, 1.45), (2.155, 1.45))
+ax.text(2.33, 1.31, 'hash', fontsize=6.4, ha='center')
+fl((4.55, 2.45 - r), (4.55, 1.3 + r), 'u', dx=0.04, dy=-0.05)
+fl((2.09, 1.05), (4.31, 1.05))
+ax.text(3.6, 1.07, 'kejadian', fontsize=6.4)
+fl((4.55, 1.3 - r), (4.55, 0.46), 'rekaman', dx=0.04, dy=-0.05)
+fl((5.2, 0.29), (5.45, 0.29))
+ax.text(5.32, 1.04, '* entitas yang sama,\n  digambar dua kali', fontsize=6.2, style='italic', va='top')
+fig.savefig('dfd.png', dpi=300)

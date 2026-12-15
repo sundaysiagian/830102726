@@ -102,8 +102,7 @@ class Builder:
                     if (header and i == 0) or (first_col_bold and j == 0):
                         for r in pp.runs:
                             r.bold = True
-                    if j in align_center_cols:
-                        pp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                    pp.alignment = WD_ALIGN_PARAGRAPH.CENTER if j in align_center_cols else WD_ALIGN_PARAGRAPH.LEFT
                 if header and i == 0 and shade_header:
                     tcPr = c._tc.get_or_add_tcPr()
                     shd = OxmlElement('w:shd')
@@ -190,13 +189,15 @@ class Builder:
         ps = cell.paragraphs
         p = ps[0]
         runs = p.runs
-        keep = runs[0] if runs else None
-        for r in runs[1:]:
-            r._r.getparent().remove(r._r)
+        rpr = copy.deepcopy(runs[0]._r.find(W + 'rPr')) if runs and runs[0]._r.find(W + 'rPr') is not None else None
+        for child in list(p._p):
+            if child.tag != W + 'pPr':
+                p._p.remove(child)
         for extra in ps[1:]:
             extra._p.getparent().remove(extra._p)
-        if keep is None:
-            keep = p.add_run()
+        keep = p.add_run()
+        if rpr is not None:
+            keep._r.insert(0, rpr)
         keep.text = text
         if size:
             keep.font.size = Pt(size)

@@ -1,0 +1,22 @@
+digraph S {
+  rankdir=TB; nodesep=0.3; ranksep=0.32;
+  node [fontname="Liberation Sans", fontsize=9.5, shape=box, style="rounded", margin="0.08,0.05"];
+  edge [fontname="Liberation Sans", fontsize=9, arrowsize=0.55];
+  start [shape=point, width=0.08];
+  INIT [label="INIT\nmuat parameter, periksa\nhash CRC-32 dan rentang"];
+  MAN [label="MANUAL\nsetpoint dari operator;\nintegrator PI melacak u"];
+  AUTO [label="AUTO\nsiklus 1 s: SOC per daerah,\npemilih, pembatas"];
+  BKP [label="BACKUP\ntahan setpoint valid\nterakhir; LED merah"];
+  FLT [label="FAULT\ntahan setpoint; LED merah\nberkedip; hanya restart"];
+  start -> INIT [label="daya"];
+  INIT -> MAN [label="parameter sah"];
+  INIT -> FLT [label="hash/rentang salah"];
+  MAN -> AUTO [label="MODE ditekan\n∧ data valid"];
+  AUTO -> MAN [label="MODE ditekan\n(|Δu| ≤ 0,1%)"];
+  AUTO -> BKP [label="umur > 200 ms ∨ CRC salah\n∨ di luar rentang (≤ 300 ms)"];
+  BKP -> MAN [label="data valid ≥ 1 s\n∧ MODE ditekan"];
+  AUTO -> FLT [label="galat internal\n∨ watchdog"];
+  MAN -> FLT [label="galat internal"];
+  BKP -> FLT [label="galat internal"];
+  {rank=same; MAN; FLT;}
+}

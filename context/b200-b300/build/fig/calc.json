@@ -1,0 +1,286 @@
+{
+ "w": [
+  0.2978339312553557,
+  0.29783393125535523,
+  0.15777224173874263,
+  0.15777224173874263,
+  0.08878765401180376
+ ],
+ "CR": 0.002960463936578307,
+ "lam": 5.013262878435871,
+ "A": [
+  [
+   1.0,
+   1.0,
+   2.0,
+   2.0,
+   3.0
+  ],
+  [
+   1.0,
+   1.0,
+   2.0,
+   2.0,
+   3.0
+  ],
+  [
+   0.5,
+   0.5,
+   1.0,
+   1.0,
+   2.0
+  ],
+  [
+   0.5,
+   0.5,
+   1.0,
+   1.0,
+   2.0
+  ],
+  [
+   0.3333333333333333,
+   0.3333333333333333,
+   0.5,
+   0.5,
+   1.0
+  ]
+ ],
+ "S": {
+  "K-A": [
+   5,
+   5,
+   4,
+   4,
+   4
+  ],
+  "K-B": [
+   3,
+   2,
+   3,
+   3,
+   2
+  ],
+  "K-C": [
+   3,
+   4,
+   3,
+   2,
+   5
+  ]
+ },
+ "tot": {
+  "K-A": 4.595667862510711,
+  "K-B": 2.6133784147328405,
+  "K-C": 3.31763699754022
+ },
+ "tasks": [
+  {
+   "id": "A",
+   "name": "Uji waktu hitung model pada Jetson",
+   "dur": 1,
+   "pre": [],
+   "who": "Y",
+   "es": 0,
+   "ef": 1,
+   "ls": 4,
+   "lf": 5,
+   "float": 4
+  },
+  {
+   "id": "B",
+   "name": "Format dan ekspor berkas parameter (M1)",
+   "dur": 2,
+   "pre": [],
+   "who": "B",
+   "es": 0,
+   "ef": 2,
+   "ls": 0,
+   "lf": 2,
+   "float": 0
+  },
+  {
+   "id": "C",
+   "name": "Model kilang virtual 10 Hz dan lapisan dasar (M2)",
+   "dur": 3,
+   "pre": [],
+   "who": "B",
+   "es": 0,
+   "ef": 3,
+   "ls": 0,
+   "lf": 3,
+   "float": 0
+  },
+  {
+   "id": "D",
+   "name": "Desain dan fabrikasi PCB papan antarmuka (M4)",
+   "dur": 3,
+   "pre": [],
+   "who": "Y",
+   "es": 0,
+   "ef": 3,
+   "ls": 1,
+   "lf": 4,
+   "float": 1
+  },
+  {
+   "id": "E",
+   "name": "Firmware pengendali M3.1\u2013M3.6",
+   "dur": 3,
+   "pre": [
+    "B"
+   ],
+   "who": "Y",
+   "es": 2,
+   "ef": 5,
+   "ls": 2,
+   "lf": 5,
+   "float": 0
+  },
+  {
+   "id": "F",
+   "name": "Pemilihan ulang pasangan MV dan penalaan PI",
+   "dur": 2,
+   "pre": [
+    "C"
+   ],
+   "who": "B",
+   "es": 3,
+   "ef": 5,
+   "ls": 3,
+   "lf": 5,
+   "float": 0
+  },
+  {
+   "id": "G",
+   "name": "Perakitan dan uji papan (M4, M5)",
+   "dur": 1,
+   "pre": [
+    "D"
+   ],
+   "who": "Y",
+   "es": 3,
+   "ef": 4,
+   "ls": 4,
+   "lf": 5,
+   "float": 1
+  },
+  {
+   "id": "H",
+   "name": "Integrasi HIL; milestone B400",
+   "dur": 1,
+   "pre": [
+    "A",
+    "C",
+    "E",
+    "F",
+    "G"
+   ],
+   "who": "B+Y",
+   "es": 5,
+   "ef": 6,
+   "ls": 5,
+   "lf": 6,
+   "float": 0
+  },
+  {
+   "id": "I",
+   "name": "Uji unit dan integrasi",
+   "dur": 2,
+   "pre": [
+    "H"
+   ],
+   "who": "B+Y",
+   "es": 6,
+   "ef": 8,
+   "ls": 6,
+   "lf": 8,
+   "float": 0
+  },
+  {
+   "id": "J",
+   "name": "Uji SP1, SP2, SP7 pada model",
+   "dur": 3,
+   "pre": [
+    "I"
+   ],
+   "who": "B",
+   "es": 8,
+   "ef": 11,
+   "ls": 8,
+   "lf": 11,
+   "float": 0
+  },
+  {
+   "id": "K",
+   "name": "Uji SP3, SP4a, SP5 (penganalisis logika)",
+   "dur": 2,
+   "pre": [
+    "I"
+   ],
+   "who": "Y",
+   "es": 8,
+   "ef": 10,
+   "ls": 9,
+   "lf": 11,
+   "float": 1
+  },
+  {
+   "id": "L",
+   "name": "Uji kemudahan SP4b (5 peserta)",
+   "dur": 1,
+   "pre": [
+    "K"
+   ],
+   "who": "Y",
+   "es": 10,
+   "ef": 11,
+   "ls": 15,
+   "lf": 16,
+   "float": 5
+  },
+  {
+   "id": "M",
+   "name": "Uji ketahanan dan uji batas SP8",
+   "dur": 3,
+   "pre": [
+    "J",
+    "K"
+   ],
+   "who": "B+Y",
+   "es": 11,
+   "ef": 14,
+   "ls": 11,
+   "lf": 14,
+   "float": 0
+  },
+  {
+   "id": "N",
+   "name": "Uji keterulangan SP6",
+   "dur": 1,
+   "pre": [
+    "M"
+   ],
+   "who": "B",
+   "es": 14,
+   "ef": 15,
+   "ls": 15,
+   "lf": 16,
+   "float": 1
+  },
+  {
+   "id": "O",
+   "name": "Laporan B500; milestone akhir TA II",
+   "dur": 2,
+   "pre": [
+    "M"
+   ],
+   "who": "B+Y",
+   "es": 14,
+   "ef": 16,
+   "ls": 14,
+   "lf": 16,
+   "float": 0
+  }
+ ],
+ "end": 16
+}

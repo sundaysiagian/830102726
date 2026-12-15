@@ -28,7 +28,7 @@ b.set_cell(t0.cell(6, 1), '002')
 b.set_cell(t0.cell(8, 1), 'B200-TA2627.01.038-002')
 b.set_cell(t0.cell(10, 1), DATE)
 b.set_cell(t0.cell(12, 1), 'Prodi Teknik Elektro - ITB')
-b.set_cell(t0.cell(14, 1), PAGES)
+b.set_cell(t0.cell(14, 1), PAGES, bold=True)
 b.set_cell(t0.cell(14, 2), '(termasuk lembar sampul ini)')
 t1 = d.tables[1]
 people = [(1, 'Gregorius Yoga Robianto', 'Mahasiswa / 13223010', DATE),
@@ -293,9 +293,9 @@ verif = [
         ('Rincian', 'L_{SOC} ≤ 0,1% J_{opt} (E1); L_{BO} ≤ 2% J_{opt} (E2); rata-rata J − J_{opt} ≤ 2% J_{opt} (E2, tanda acak); setiap kasus D, tunak. USD/jam dan % J_{opt}.'),
         ('Metode Pengukuran', 'J dihitung dari daya kompresor pada log model dengan rumus Lampiran L2. J_{opt} dan J_{BO} dari optimasi IPOPT model '
                               'yang sama, masing-masing diperiksa dengan 30 titik awal.'),
-        ('Prosedur Pengujian', '(1) SP7 harus lulus. (2) Setiap kasus D diberikan sebagai langkah pada t = 0; simulasi 3.600 s dalam mode otomatis. '
-                               '(3) J tunak = rata-rata 300 s terakhir; tunak bila perubahan J pada jendela itu < 0,1 USD/jam. (4) Jalankan dengan E1 '
-                               'tanpa back-off (L_{SOC}); optimasi dengan batas digeser E2 (L_{BO}); E2 dengan tanda acak, seed tetap (rata-rata dan maksimum).'),
+        ('Prosedur Pengujian', '(1) SP7 lulus. (2) Kasus D sebagai langkah pada t = 0; simulasi 3.600 s mode otomatis. (3) J tunak = rata-rata '
+                               '300 s terakhir dengan perubahan < 0,1 USD/jam. (4) E1 tanpa back-off → L_{SOC}; batas digeser E2 → L_{BO}; E2 bertanda '
+                               'acak, seed tetap → rata-rata dan maksimum.'),
         ('Kriteria Lulus', 'Ketiga batas terpenuhi pada seluruh kasus D yang lolos SP7; rugi maksimum dan kasus yang tidak lolos SP7 dilaporkan terpisah.')]),
     ('SP2 Pemenuhan batas proses', [
         ('Rincian', '0 pelanggaran nilai sebenarnya untuk enam jenis batas pada Tabel 2, tunak dan transien.'),
@@ -305,8 +305,8 @@ verif = [
         ('Kriteria Lulus', 'Margin minimum ≥ 0 untuk semua batas, sampel, dan kasus.')]),
     ('SP3 Tenggat perintah', [
         ('Rincian', '≤ 100 ms dari bit henti terakhir bingkai data valid sampai bit awal bingkai perintah; 1 jam.'),
-        ('Metode Pengukuran', 'Penganalisis logika (laju sampel ≥ 24 MHz) pada jalur serial masuk dan keluar perangkat kendali, dengan dekoder protokol '
-                              'untuk mencocokkan nomor urut bingkai. Satuan ms, resolusi ≤ 0,1 ms.'),
+        ('Metode Pengukuran', 'Penganalisis logika ≥ 24 MHz pada jalur serial masuk dan keluar, dekoder protokol mencocokkan nomor urut bingkai; '
+                              'resolusi ≤ 0,1 ms.'),
         ('Prosedur Pengujian', 'HIL pada kondisi nominal dan laju data maksimum (10 Hz) selama 1 jam (3.600 perintah). Ekspor tepi waktu, hitung jeda '
                                'setiap perintah, laporkan n, maksimum, rata-rata, simpangan baku, persentil ke-99.'),
         ('Kriteria Lulus', 'Maksimum ≤ 100 ms (0 perintah melampaui). Dengan n = 3.600 tanpa kegagalan, keandalan ≥ 99,9% pada kepercayaan 95%.')]),
@@ -319,21 +319,19 @@ verif = [
         ('Kriteria Lulus', '(a) 30 dari 30 jeda ≤ 1 s. (b) Setiap tugas diselesaikan ≥ 4 dari 5 peserta dalam ≤ 30 s dan ≤ 3 aksi.')]),
     ('SP5 Mode cadangan dan peralihan manual', [
         ('Rincian', 'Cadangan aktif ≤ 300 ms setelah data tidak valid; |Δu| ≤ 0,1% rentang saat peralihan.'),
-        ('Metode Pengukuran', 'Penganalisis logika pada jalur data masuk dan pin indikator mode cadangan; waktu tidak valid = bingkai valid terakhir + '
-                              '200 ms, atau saat bingkai rusak/di luar rentang diterima. |Δu| dari bingkai perintah sebelum dan sesudah peralihan.'),
+        ('Metode Pengukuran', 'Penganalisis logika pada jalur data masuk dan pin indikator cadangan; waktu tidak valid = bingkai valid terakhir + '
+                              '200 ms, atau saat bingkai cacat diterima. |Δu| dari bingkai perintah sebelum dan sesudah peralihan.'),
         ('Prosedur Pengujian', 'Empat gangguan data: bingkai terlambat > 200 ms, bingkai rusak, kabel data dicabut, nilai di luar rentang, masing-masing '
                                '30 kali; 30 peralihan otomatis → manual dan 30 manual → otomatis, kondisi nominal.'),
         ('Kriteria Lulus', 'Seluruh 180 percobaan lulus. 0 kegagalan dari 30 per jenis memberi keandalan ≥ 90% pada kepercayaan 95%.')]),
     ('SP6 Perekaman dan keterulangan', [
         ('Rincian', '100% butir rekaman setiap uji; ulangan J dalam ±0,5 USD/jam.'),
         ('Metode Pengukuran', 'Skrip audit yang membandingkan isi rekaman dengan daftar butir; J tunak dari log model.'),
-        ('Prosedur Pengujian', 'Audit seluruh uji B500. Ulangi tiga kasus T27 (nominal, sudut terdingin, sudut terhangat) hanya dari rekaman konfigurasi '
-                               'pada komputer lain, lalu bandingkan J tunak.'),
+        ('Prosedur Pengujian', 'Audit seluruh uji B500; ulangi tiga kasus T27 (nominal, terdingin, terhangat) dari rekaman konfigurasi pada komputer lain.'),
         ('Kriteria Lulus', '100% butir lengkap pada seluruh uji dan |ΔJ| ≤ 0,5 USD/jam pada ketiga kasus.')]),
     ('SP7 Konsistensi model', [
         ('Rincian', 'Residu massa ≤ 0,1%, energi ≤ 1%; fasa 100%; hitung ulang ≤ 1 kW; COP ±0,1%; Jensen–Skogestad ±1%.'),
-        ('Metode Pengukuran', 'Skrip audit independen (hitung ulang sekuensial dengan perhitungan flash sendiri) pada setiap titik tunak; residu relatif '
-                              'terhadap aliran dan energi masuk.'),
+        ('Metode Pengukuran', 'Skrip audit independen (hitung ulang sekuensial dengan flash sendiri); residu relatif terhadap aliran dan energi masuk.'),
         ('Prosedur Pengujian', 'Jalankan audit pada setiap titik tunak uji SP1 dan SP2, pada siklus Verheyleweghen [@vh2015], dan pada MFC Jensen–Skogestad '
                                '(1 kmol/s, SRK) [@js2006].'),
         ('Kriteria Lulus', 'Seluruh butir terpenuhi pada setiap titik; titik yang gagal tidak dipakai untuk SP1 dan dilaporkan.')]),
