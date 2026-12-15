@@ -26,7 +26,9 @@ JS=dict(ng=dict(z=[.0275,.888,.057,.0275],F=1000.,T=11.,P=61.5),Tsw=11.,eta=.9,
     sr=dict(z=norm([.0455,.5299,.4245,0.]),Ph=56.99,Pm=28.38,Pl=2.))
 JZ={c:mol(w) for c,w in dict(ng=[3,90,5,2],pr=[0,0,65,35],lr=[0,5,90,5],sr=[10,50,40,0]).items()}
 FN=627101/3.6/(MW@JZ['ng'])
-S27=[0,.913,.059,.028]
+# System 27 = nitrogen removal; its stream is the liquefied product without N2 (Pak Risvan, 28 Nov). Inside the
+# model boundary the product has the feed composition, so: feed without N2 [ASUMSI: NRU removes N2 only].
+S27=[0.]+[v/sum(JZ['ng'][1:]) for v in JZ['ng'][1:]]
 def j03():
     p=deepcopy(JS)
     for c,z in JZ.items():p[c]['z']=z[:]

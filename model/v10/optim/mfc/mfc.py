@@ -33,6 +33,11 @@ LAST = {'pr': 2, 'lr': 3, 'sr': 4}          # boundary where each refrigerant le
 COLD = {'pr1': ('pr', 1, 'Pm'), 'pr2': ('pr', 2, 'Pl'), 'lr': ('lr', 3, 'Pl'), 'sr': ('sr', 4, 'Pl')}
 
 
+# Margin (K) on the validity constraint of a guarded block, by block name (default 0). Used by
+# model/v10/composition.py for the PR condenser outlet when the PR composition is free.
+GUARD_MARGIN = {}
+
+
 def point_from_site(params=None):
     """Primary variables of a site-model run: the starting point of the EO model."""
     r = site.run(params)
@@ -134,7 +139,7 @@ class MFC:
                 Ts = nlp.var(name + '.Tdewg', Tsn, 60, 400)
                 state(nlp, name + '.dewg', z, Ts, P, 'dew', site_dew_init(zn, Tsn, Pn))
                 gap = T - Ts
-            nlp.ineq(gap, 0, INF, name + '.valid')
+            nlp.ineq(gap, GUARD_MARGIN.get(name, 0.0), INF, name + '.valid')
             self.guards[name] = (guard, gap)
         return st
 

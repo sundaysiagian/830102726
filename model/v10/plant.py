@@ -43,10 +43,10 @@ def pr_limit(p):
         if site.flash([(p['pr']['z'],p['Tsw']+273.15,(mid-.5)*1e5)])[0]['phase']=='L':b=mid
         else:a=mid
     return b
-def system(p,N=6,ua=None,mode='I',floor=FLOOR,free=FREE,hold=None,limits=True,design_run=False,box=None):
+def system(p,N=6,ua=None,mode='I',floor=FLOOR,free=FREE,hold=None,limits=True,design_run=False,box=None,allcomp=False):
     pt,b=mfc.point_from_site(p)
     kinds=dict(REGIME) if limits and not design_run else None
-    m=mfc.MFC(pt,b,N=N,dTmin=floor,free=free,ua=ua,hold=hold,sup_eq=design_run,box=box,kinds=kinds)
+    m=mfc.MFC(pt,b,N=N,dTmin=floor,free=free,ua=ua,hold=hold,sup_eq=design_run,box=box,kinds=kinds,allcomp=allcomp)
     n=m.nlp
     m.motor=ca.vertcat(m.W['PR1']+m.W['PR2'],m.W['LR'],m.W['SR1']+m.W['SR2'])/1e6/MOTOR
     if limits:

@@ -1127,12 +1127,12 @@ Model:
 
 | Parameter | Nilai | Status | Sumber |
 |---|---|---|---|
-| Komposisi sumber | 0,0000 / 0,9130 / 0,0590 / 0,0280 | Belum | System 27 = NG tanpa N2 [P27]; komposisi pasti belum diketahui (v10 memakai umpan J&S tanpa N2, perlu diselaraskan). |
+| Komposisi sumber | 0,0000 / 0,9636 / 0,0286 / 0,0078 | Belum | System 27 = NG tanpa N2 [P27]; komposisi pasti belum diketahui (v10 memakai umpan J&S tanpa N2, perlu diselaraskan). |
 | Outlet loop | belum diketahui | Belum | "perlu identifikasi outletnya" [P27] |
 
 Hasil:
 - Aliran wild (sirkulasi) = 15.030,8 mol/s (S11); rasio make-up = 0 pada basis v10; aliran make-up = 0
-- Komposisi sumber (N2/C1/C2/C3) = 0,0000 / 0,9130 / 0,0590 / 0,0280
+- Komposisi sumber (N2/C1/C2/C3) = 0,0000 / 0,9636 / 0,0286 / 0,0078
 
 Cek:
 - • Aliran wild 15,030,8 mol/s (S11)

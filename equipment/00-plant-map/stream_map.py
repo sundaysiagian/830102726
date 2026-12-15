@@ -28,7 +28,10 @@ r = site.run(pt)
 S = r['pts']
 F = r['F']
 split = {x['id']: x['Fc'] for x in r['split']}
-zc = {'ng': pt['ng']['z'], 'pr': pt['pr']['z'], 'lr': pt['lr']['z'], 'sr': pt['sr']['z'], 's27': pt['zS27']}
+# System 27 stream: liquefied product without N2 (Pak Risvan, 28 Nov) = v10 feed without N2 [ASUMSI], as basis.S27;
+# results/mode_I.json still stores the older J&S-based value, which is not used.
+_s27 = [0.0] + [v / sum(pt['ng']['z'][1:]) for v in pt['ng']['z'][1:]]
+zc = {'ng': pt['ng']['z'], 'pr': pt['pr']['z'], 'lr': pt['lr']['z'], 'sr': pt['sr']['z'], 's27': _s27}
 Fng = pt['ng']['F']
 dPsw = pt['dPsw']
 

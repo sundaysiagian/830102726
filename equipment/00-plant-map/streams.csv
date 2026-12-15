@@ -31,8 +31,8 @@ S29,Uap PR LP dari td2,pr,td2 (+ kanal LP pc-ng),header uap LP,2.902,-31.27,V,1.
 S30,Uap PR LP dari td4,pr,td4 (+ kanal LP pc-ref),header uap LP,2.902,-31.27,V,1.0000,4358.0,147.46,33.836,0.0000,0.0000,0.7314,0.2686,-3.346,17,D3.
 S31,Header uap PR LP,pr,header uap LP,pr-sd-lp,2.902,-31.27,V,1.0000,5605.3,189.66,33.836,0.0000,0.0000,0.7314,0.2686,-3.346,16,Titik masuk FF-3 (S34) di header ini.
 S32,PR ke sistem 26/27,pr,header uap LP,System 26/27 (di luar model),2.902,-31.27,V,1.0000,0.0,0.00,33.836,0.0000,0.0000,0.7314,0.2686,-3.346,24,D7: tidak dimodelkan; kandidat outlet PR.
-S33,Dari System 27 (produk cair tanpa N2),s27,System 27 (di luar model),rv-27,,,,,0.0,0.00,17.656,0.0000,0.9130,0.0590,0.0280,,25,D7: keadaan sumber belum diketahui.
-S34,Make-up System 27 ke header PR LP,s27,rv-27,S31 (header uap LP),,,,,0.0,0.00,17.656,0.0000,0.9130,0.0590,0.0280,,26,D7.
+S33,Dari System 27 (produk cair tanpa N2),s27,System 27 (di luar model),rv-27,,,,,0.0,0.00,16.662,0.0000,0.9636,0.0286,0.0078,,25,D7: keadaan sumber belum diketahui.
+S34,Make-up System 27 ke header PR LP,s27,rv-27,S31 (header uap LP),,,,,0.0,0.00,16.662,0.0000,0.9636,0.0286,0.0078,,26,D7.
 S35,Uap PR LP ke casing LP,pr,pr-sd-lp,pr-k1,2.902,-31.27,V,1.0000,5605.3,189.66,33.836,0.0000,0.0000,0.7314,0.2686,-3.346,18,
 S36,Uap PR MP ke side inlet casing HP,pr,pr-sd-mp,pr-k2 (side inlet),8.487,-1.61,V,1.0000,9425.5,318.92,33.836,0.0000,0.0000,0.7314,0.2686,-2.253,20,
 S37,Discharge casing LP,pr,pr-k1,pr-k2 (titik campur),8.487,24.43,V,1.0000,5605.3,189.66,33.836,0.0000,0.0000,0.7314,0.2686,-0.677,19,

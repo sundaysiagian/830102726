@@ -630,7 +630,7 @@ Superheat minimum di suction & 10 K & Sebagian & Kendala model [JS06]; nilai kil
 \textbf{Langkah 1, masukan}\\[-6pt]
 {\tabfont\scriptsize\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{5.4cm}rrlrrl@{}}\toprule Aliran & Nama & P (bar) & T (°C) & Fasa (β) & F (mol/s) & m (kg/s) & N$_2$/C$_1$/C$_2$/C$_3$\\\midrule
 S31 & Header uap PR LP & 2,902 & −31,27 & V & 5.605,3 & 189,66 & 0,0000 / 0,0000 / 0,7314 / 0,2686\\
-S34 & Make-up System 27 ke header PR LP &  &  &  & 0,0 & 0,00 & 0,0000 / 0,9130 / 0,0590 / 0,0280\\
+S34 & Make-up System 27 ke header PR LP &  &  &  & 0,0 & 0,00 & 0,0000 / 0,9636 / 0,0286 / 0,0078\\
 \bottomrule\end{longtable}}
 \textbf{Langkah 2, keluaran}\\[-6pt]
 {\tabfont\scriptsize\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{5.4cm}rrlrrl@{}}\toprule Aliran & Nama & P (bar) & T (°C) & Fasa (β) & F (mol/s) & m (kg/s) & N$_2$/C$_1$/C$_2$/C$_3$\\\midrule
@@ -1406,11 +1406,11 @@ Outlet loop & belum diketahui & Belum & "perlu identifikasi outletnya" [P27]\\
 
 \textbf{Langkah 1, masukan}\\[-6pt]
 {\tabfont\scriptsize\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{5.4cm}rrlrrl@{}}\toprule Aliran & Nama & P (bar) & T (°C) & Fasa (β) & F (mol/s) & m (kg/s) & N$_2$/C$_1$/C$_2$/C$_3$\\\midrule
-S33 & Dari System 27 (produk cair tanpa N2) &  &  &  & 0,0 & 0,00 & 0,0000 / 0,9130 / 0,0590 / 0,0280\\
+S33 & Dari System 27 (produk cair tanpa N2) &  &  &  & 0,0 & 0,00 & 0,0000 / 0,9636 / 0,0286 / 0,0078\\
 \bottomrule\end{longtable}}
 \textbf{Langkah 2, keluaran}\\[-6pt]
 {\tabfont\scriptsize\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{5.4cm}rrlrrl@{}}\toprule Aliran & Nama & P (bar) & T (°C) & Fasa (β) & F (mol/s) & m (kg/s) & N$_2$/C$_1$/C$_2$/C$_3$\\\midrule
-S34 & Make-up System 27 ke header PR LP &  &  &  & 0,0 & 0,00 & 0,0000 / 0,9130 / 0,0590 / 0,0280\\
+S34 & Make-up System 27 ke header PR LP &  &  &  & 0,0 & 0,00 & 0,0000 / 0,9636 / 0,0286 / 0,0078\\
 \bottomrule\end{longtable}}
 \textbf{Langkah 3, model}
 \begin{itemize}[leftmargin=12pt]
@@ -1420,13 +1420,13 @@ S34 & Make-up System 27 ke header PR LP &  &  &  & 0,0 & 0,00 & 0,0000 / 0,9130 
 \item $\displaystyle \text{Steady: } z_i = y_i \text{ bila make-up kontinu; komposisi loop berpindah ke arah } z$
 \end{itemize}
 {\tabfont\scriptsize\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{3.3cm}l>{\raggedright\arraybackslash}p{7.2cm}@{}}\toprule Parameter & Nilai & Status & Sumber atau dasar\\\midrule
-Komposisi sumber & 0,0000 / 0,9130 / 0,0590 / 0,0280 & Belum & System 27 = NG tanpa N2 [P27]; komposisi pasti belum diketahui (v10 memakai umpan J\&S tanpa N2, perlu diselaraskan).\\
+Komposisi sumber & 0,0000 / 0,9636 / 0,0286 / 0,0078 & Belum & System 27 = NG tanpa N2 [P27]; komposisi pasti belum diketahui (v10 memakai umpan J\&S tanpa N2, perlu diselaraskan).\\
 Outlet loop & belum diketahui & Belum & "perlu identifikasi outletnya" [P27]\\
 \bottomrule\end{longtable}}
 \textbf{Hasil (neraca dengan angka)}
 \begin{itemize}[leftmargin=12pt]
 \item Aliran wild (sirkulasi) = 15.030,8 mol/s (S11); rasio make-up = 0 pada basis v10; aliran make-up = 0
-\item Komposisi sumber (N2/C1/C2/C3) = 0,0000 / 0,9130 / 0,0590 / 0,0280
+\item Komposisi sumber (N2/C1/C2/C3) = 0,0000 / 0,9636 / 0,0286 / 0,0078
 \end{itemize}
 \textbf{Cek}
 \begin{itemize}[leftmargin=12pt]

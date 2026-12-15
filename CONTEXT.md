@@ -428,11 +428,11 @@ Known inconsistency: the SR flow is 464 t/h in NG2 and 632 t/h in NG3.
 | LR | ethane/methane/propane 90/5/5 wt% (Table E.1) → C1 0.0912 / C2 0.8756 / C3 0.0332 | C1 0.0402 / C2 0.8296 / C3 0.1302 | = Jensen 2003 |
 | SR | methane/ethane/nitrogen 50/40/10 wt% (text) → N2 0.0743 / C1 0.6488 / C2 0.2769; Havtil 2024: 53/35/11 % without a basis | N2 0.0455 / C1 0.5299 / C2 0.4245 | = Jensen 2003 |
 | Feed | N2/C1/C2/C3 0.0181 / 0.9462 / 0.0280 / 0.0077 | 0.0275 / 0.888 / 0.057 / 0.0275 | = Jensen 2003 |
-| System 27 stream (FF-3 source) | — | — | 0 / 0.913 / 0.059 / 0.028 (J&S feed without N2) |
+| System 27 stream (FF-3 source) | — | — | 0 / 0.9636 / 0.0286 / 0.0078 (v10 feed without N2, `basis.S27` since 16 Dec) |
 
 - The J&S values come from a poorly rendered PDF; verify them against the publisher's version.
-- **Inconsistency**: v10's System 27 stream is the *J&S* feed without N2, while v10's feed is
-  Jensen 2003. On v10's own feed it would be about 0 / 0.9636 / 0.0285 / 0.0078. Fix in Phase 2.
+- **Fixed 16 Dec**: the System 27 stream was the *J&S* feed without N2; it is now v10's own feed without
+  N2 (basis.py, stream map). Make-up flows are zero in v10, so no v10 number changed.
 
 **The three ratio controls on the reviewed P&ID** (`src/flowsheet.js` l.127–132, `src/pid.js` l.119–131):
 - **FF-1**, at the liquefaction SWHE: NG take-off (precooled NG at the LCHX inlet) → LR loop make-up.
@@ -452,10 +452,12 @@ Known inconsistency: the SR flow is 464 t/h in NG2 and 632 t/h in NG3.
 - This is why Pak Risvan asked on 14 Nov how composition can be optimised before the ratio control
   is defined.
 
-**Not yet done anywhere**:
-- composition as a decision variable in the Hammerfest model;
-- make-up and outlet streams as model streams;
-- slow-layer CV selection.
+**Done 16 Dec (Phase 2c)**, `equipment/06-ratio-control-composition/`, `model/v10/composition*.py`:
+- composition as a decision variable in v10 (J*(x) by rebuilt models, contours, IPOPT per loop and all loops);
+- make-up directions FF-1/2/3 evaluated; all raise J (methane-rich sources); optimum make-up = minimum;
+- composition optimum (heavier refrigerants) −112.1 USD/h, reachable only with a C2/C3 source or a light-end outlet.
+**Still open**: make-up and outlet as model streams with flows (needs the outlet, §14); slow-layer CV loss
+for the case that a C2/C3 source exists (loss of holding x*(0) is in composition_dist/zfix).
 
 `optim/mfc` can free composition groups (`z_pr`, `z_lr`, `z_sr`, option `allcomp`), but this was
 never run to a result. A first test on 15 Dec had a bookkeeping bug and was deleted.
@@ -503,6 +505,9 @@ never run to a result. A first test on 15 Dec had a bookkeeping bug and was dele
 |---|---|---|
 | `model/v10/` | Plantwide equation-oriented model, CasADi + IPOPT, PR, Hammerfest scale (Jensen 2003 feed), 12 MVs (W_PR1, W_PR2, W_LR, W_SR1, W_SR2; valves pr1, pr2, lr, sr; Ph PR, LR, SR), regime switching, region SOC, back-off, RGA, dynamics, ratio balances | **Base for all further work.** `STATUS.md` is generated from `results/*.json`. Rebuild: `python -I model/v10/run_all.py` from the repo root (about 5–10 min). `docs/*.md` predate the regime correction: method text yes, numbers no. `soc_region.py` has error levels `benchmark`, `instrument`, `design` (T_LNG 0.4 K) and `tlng<x>` |
 | `optim/mfc/` | EO MFC on the J&S basis (SRK and PR state blocks, flash kinds, sections in N intervals, regime rules); `downstream.py` gives full-plant downstream cost curves | **Required by the equipment code**: equipment 01 uses `downstream.py`, equipment 02 reads `optim/mfc/results/op.json`. v10 carries its own copy in `model/v10/optim/mfc/` (newer `mfc.py`, `eo.py`, `srk.py`), which is what `basis.py` imports when v10 runs. Do not delete either. |
+| `model/v10/composition.py`, `composition_run.py` | Composition as an operating variable: J*(x) by rebuilt models with continuation and guard release, make-up directions, contours, composition optimum (per loop, all loops), disturbances | 16 Dec. Results `results/composition_*.json`; logs `logs/`. Every new module must call `choose('PR')` |
+| `equipment/00-plant-map/` | Stream map S01–S63 and unit cards (steps 1–3) for all P&ID positions, from v10 mode I | 16 Dec; checkpoint 1 sent to GOY |
+| `equipment/06-ratio-control-composition/` | Steps 1–12 for the ratio controls FF-1/2/3 and loop compositions; figures and checkpoint-2 PDF | 16 Dec |
 | `optim/vh2015/` | Verheyleweghen 2015 two-stage cycle in CasADi + IPOPT | Reproduces the thesis |
 | `optim/cooler/` | Seawater cooler helpers | — |
 | `equipment/01, 02, 04, 05` | 12-step code, results, figures, PDFs | Done on per-unit closures (§7). `equipment/tools/` holds fitting, annotation and SIMC tuning |
@@ -608,7 +613,9 @@ templates in `course/templates/`):
 
 1. **Outlet of each refrigerant loop** that balances its make-up: vent or bleed to fuel gas, or an
    inventory change. Pak Risvan 28 Nov: "perlu identifikasi outletnya." This decides which
-   compositions are reachable (§9).
+   compositions are reachable (§9). 16 Dec result: with the P&ID's methane-rich sources no outlet
+   reverses the direction (C1 still rises per mole exchanged even with a vapour vent); the heavier
+   optimum needs a C2/C3 source. Asked in checkpoint 2: is there a C2/C3 make-up off the System 25 P&ID?
 2. Meaning of "50-50" in the 27 Nov ratio-control remark: a 50-50 flow split, or a mixture fraction.
 3. Where exactly the System 27 stream enters the PR loop, and the exact take-off points of FF-1 and
    FF-2 (ours are approximate).

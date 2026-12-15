@@ -274,3 +274,29 @@ answers). v0.9 is a cross-check, not the defensible basis, until P1–P12 in AGE
   composition other than the source's, so steady demand is zero without losses, and make-up is
   inventory-driven with an analyser trim. Open question for the supervisor: meaning of "50-50".
 
+
+## 16 Dec 2026 (night) — Phase 2c: refrigerant composition as an operating variable
+
+Code `model/v10/composition.py`, `composition_run.py`; results `model/v10/results/composition_*.json`;
+document `equipment/06-ratio-control-composition/komposisi-refrigeran.pdf` (checkpoint 2).
+
+- J*(x) = v10 operation optimum (mode I, fixed UA) with the refrigerant compositions x given. Each point is
+  a model rebuilt at that composition, started from the neighbouring optimum (continuation), with guards
+  added and released by the rules of regime.py; valid = site flash agrees, PR liquid at the condenser,
+  power cross-check < 1 kW. A fixed-kind model with composition moved by bounds failed for LR moves.
+- Base (Jensen 2003 compositions): 18,259.21 USD/h, 139.819 MW. All five composition directions inside
+  the present components point the same way: heavier refrigerants are cheaper (PR more C3; LR less C1,
+  more C3; SR less N2, more C2), the direction of the Jensen & Skogestad (2006) optimum.
+- Composition optimum, components of each loop free (5 directions): 18,147.14 USD/h (−112.1 USD/h,
+  −0.61 %), 138.961 MW. Per loop: PR −32.3, LR −6.2, SR −70.3; sum −108.8, so the loops are nearly
+  separable in composition (4 Dec rule). IPOPT and the grid (contours, steps 9–11) agree per loop.
+- System 27 stream = liquefied product without N2 (Pak Risvan 28 Nov) = v10 feed without N2
+  (0/0.9636/0.0286/0.0078) [ASUMSI: NRU removes N2 only]; `basis.S27` and the stream map changed from the
+  J&S-based 0/0.913/0.059/0.028. No effect on v10 numbers (make-up flows are zero there).
+- Make-up directions with an outlet at loop composition: every P&ID source is methane-rich, so J* rises
+  along every direction: per 0.1 % of the inventory replaced, FF-3 +10.7, FF-1 +0.6, FF-2 +1.0 USD/h.
+  The optimum of the ratio controls is the minimum make-up (θ ≥ 0 active); the heavier optimum needs a
+  C2/C3 source or a light-end outlet, neither on the reviewed P&ID. Proposed for B200/B300 pending GOY.
+- When the PR composition is free inside an optimisation stage, pr.cond (a pressure computed for the
+  stage's starting composition) is released and the condenser outlet is guarded liquid (same condition
+  at dPsw = 0.5 bar). A 0.3 K guard margin cost about 22 USD/h, so the margin is 0.001 K.

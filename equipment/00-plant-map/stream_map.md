@@ -40,8 +40,8 @@ Dokumen ini memetakan setiap garis pada P&ID System 25 yang sudah ditinjau menja
 | S30 | Uap PR LP dari td4 | td4 (+ kanal LP pc-ref) → header uap LP | 2,902 | −31,27 | V | 4.358,0 | 147,46 | 0,0000 / 0,0000 / 0,7314 / 0,2686 | −3,346 | D3. |
 | S31 | Header uap PR LP | header uap LP → pr-sd-lp | 2,902 | −31,27 | V | 5.605,3 | 189,66 | 0,0000 / 0,0000 / 0,7314 / 0,2686 | −3,346 | Titik masuk FF-3 (S34) di header ini. |
 | S32 | PR ke sistem 26/27 | header uap LP → System 26/27 (di luar model) | 2,902 | −31,27 | V | 0,0 | 0,00 | 0,0000 / 0,0000 / 0,7314 / 0,2686 | −3,346 | D7: tidak dimodelkan; kandidat outlet PR. |
-| S33 | Dari System 27 (produk cair tanpa N2) | System 27 (di luar model) → rv-27 |  |  |  | 0,0 | 0,00 | 0,0000 / 0,9130 / 0,0590 / 0,0280 |  | D7: keadaan sumber belum diketahui. |
-| S34 | Make-up System 27 ke header PR LP | rv-27 → S31 (header uap LP) |  |  |  | 0,0 | 0,00 | 0,0000 / 0,9130 / 0,0590 / 0,0280 |  | D7. |
+| S33 | Dari System 27 (produk cair tanpa N2) | System 27 (di luar model) → rv-27 |  |  |  | 0,0 | 0,00 | 0,0000 / 0,9636 / 0,0286 / 0,0078 |  | D7: keadaan sumber belum diketahui. |
+| S34 | Make-up System 27 ke header PR LP | rv-27 → S31 (header uap LP) |  |  |  | 0,0 | 0,00 | 0,0000 / 0,9636 / 0,0286 / 0,0078 |  | D7. |
 | S35 | Uap PR LP ke casing LP | pr-sd-lp → pr-k1 | 2,902 | −31,27 | V | 5.605,3 | 189,66 | 0,0000 / 0,0000 / 0,7314 / 0,2686 | −3,346 |  |
 | S36 | Uap PR MP ke side inlet casing HP | pr-sd-mp → pr-k2 (side inlet) | 8,487 | −1,61 | V | 9.425,5 | 318,92 | 0,0000 / 0,0000 / 0,7314 / 0,2686 | −2,253 |  |
 | S37 | Discharge casing LP | pr-k1 → pr-k2 (titik campur) | 8,487 | 24,43 | V | 5.605,3 | 189,66 | 0,0000 / 0,0000 / 0,7314 / 0,2686 | −0,677 |  |
@@ -248,7 +248,7 @@ Dokumen ini memetakan setiap garis pada P&ID System 25 yang sudah ditinjau menja
 
 **ff-3 + rv-27**, Ratio control FF-3. Masuk S33; keluar S34. Lingkup: full 12 (di subsistem loop). D7.
 - Aliran wild (sirkulasi) = 15.030,8 mol/s (S11); rasio make-up = 0 pada basis v10; aliran make-up = 0
-- Komposisi sumber (N2/C1/C2/C3) = 0,0000 / 0,9130 / 0,0590 / 0,0280
+- Komposisi sumber (N2/C1/C2/C3) = 0,0000 / 0,9636 / 0,0286 / 0,0078
 
 **lng-out**, Batas model: produk LNG. Masuk S10; keluar -. Lingkup: -. End flash, NRU, storage di luar model.
 - 10.327,5 mol/s = 174,19 kg/s = 627,1 t/jam pada −155,00 °C, 60,000 bar

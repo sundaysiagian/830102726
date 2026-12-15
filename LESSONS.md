@@ -83,3 +83,7 @@ Follow-ups that define the method:
 9. Ask GOY before any step that is expensive or cannot be undone; otherwise proceed without stopping.
 10. When GOY's words and an agent's assumption disagree, GOY's and Pak Risvan's words win, unless a
     source shows they are physically impossible. In that case, say so plainly.
+11. Every new v10 module calls `choose('PR')` before it builds a model. The basis default is SRK: the
+    same build without it gave 19,264 USD/h instead of 18,259 (16 Dec).
+12. A margin on an active constraint is not free: 0.3 K on the PR condenser guard cost ~22 USD/h
+    (pr.cond shadow price ~219 USD/h per bar). Check the shadow price before adding a margin.
