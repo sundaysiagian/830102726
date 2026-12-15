@@ -22,7 +22,9 @@ from validation import *
 SIGNS_SEED = 4801
 # error levels: 'benchmark' = Verheyleweghen & Jaeschke; 'instrument' = vendor specifications in REPORT.md [26-29]
 LEVEL = os.environ.get('SOC_LEVEL', 'benchmark')
-CERR = {'benchmark': dict(T=1.0, Pl=0.2, Ph=1.0, motor=0.01), 'instrument': dict(T=0.5, Pl=0.004, Ph=0.024, motor=0.005)}[LEVEL]
+CERR = {'benchmark': dict(T=1.0, Pl=0.2, Ph=1.0, motor=0.01), 'instrument': dict(T=0.5, Pl=0.004, Ph=0.024, motor=0.005),
+        # design: instrument level with the LNG temperature at the accuracy allocated by the error budget (B300)
+        'design': dict(T=0.5, Pl=0.004, Ph=0.024, motor=0.005, Tng4=0.8)}[LEVEL]
 VENDOR = np.array([.25, .35, .35, .004, .004, .024, .004, .024, .024, .004, None, None, None, None, .35, .35, .35], dtype=object)
 
 
@@ -32,7 +34,7 @@ def measured(name):
     of two temperatures: 0.5 K is the root-sum-square of two 0.35 K elements (REPORT.md WP0d)."""
     if name.endswith('.superheat') or name == 'Tng4':
         # Tng4 near -155 C: only the class B element of [26] covers it (1.28 K at -196 C, conservative)
-        return CERR['T'] if name.endswith('.superheat') else (CERR['T'] if LEVEL == 'benchmark' else 1.28)
+        return CERR['T'] if name.endswith('.superheat') else CERR.get('Tng4', CERR['T'] if LEVEL == 'benchmark' else 1.28)
     if name.endswith('.Pl'):
         return CERR['Pl']
     if name.endswith('.Ph') or name == 'pr.cond':   # high-side pressure (pr.cond is a bound on pr.Ph)
