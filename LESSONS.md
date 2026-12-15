@@ -87,3 +87,7 @@ Follow-ups that define the method:
     same build without it gave 19,264 USD/h instead of 18,259 (16 Dec).
 12. A margin on an active constraint is not free: 0.3 K on the PR condenser guard cost ~22 USD/h
     (pr.cond shadow price ~219 USD/h per bar). Check the shadow price before adding a margin.
+
+13. A phase-regime guard that binds at an optimum is a model artefact until shown otherwise: release it
+    to two-phase, re-solve, and keep the result if the site flash agrees and J drops. On 16 Dec the stored
+    guard RPC-LP.sr5 = V! held mode I at the SR dew point (4.5 USD/h, and 2 false active constraints).

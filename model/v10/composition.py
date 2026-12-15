@@ -171,8 +171,13 @@ def audit_m(m):
                 pr_phase=b['pts']['prLiq']['phase'])
 
 
+def costs_of(m):
+    """Plant cost J (USD/h) of a solved model (plant objective stored before any override)."""
+    return m.val(getattr(m, 'J_expr', m.nlp.f)) * 1000
+
+
 def summary(m, au):
-    r = dict(J=m.val(m.nlp.f) * 1000, W_MW=float(m.val(m.Wtot)),
+    r = dict(J=float(costs_of(m)), W_MW=float(m.val(m.Wtot)),
              z={c: [float(m.val(x)) for x in m.z[c]] for c in LOOPS},
              P={c: {k: float(m.val(m.P[c][k])) for k in mfc.CYC[c]} for c in mfc.CYC},
              Tng=[float(m.val(t_)) - 273.15 for t_ in m.Tng[1:]],
@@ -184,7 +189,7 @@ def summary(m, au):
     return r
 
 
-def solve_at(p, free=FREE, box=None, extra=None, tries=6, log=print, relax=()):
+def solve_at(p, free=FREE, box=None, extra=None, tries=6, log=print, relax=(), fix=None, obj=None):
     """Operation optimum at the operating point p (compositions inside p), model rebuilt at p: phase kinds
     from the site flash at p plus the stored regime, plus guards added here by the rules of regime.py
     (a two-phase block at vV = 0 or 1 becomes guarded single phase; a single-phase block that the site
@@ -199,6 +204,10 @@ def solve_at(p, free=FREE, box=None, extra=None, tries=6, log=print, relax=()):
             plant.REGIME.clear(); plant.REGIME.update(saved)
         for g in relax:     # constraints replaced by a composition-consistent guard (see optimise)
             i = m.nlp.gname.index(g); m.nlp.lbg[i] = -1e20; m.nlp.ubg[i] = 1e20
+        for name, v in (fix or {}).items():   # operating variables held at given values (model units)
+            i = m.nlp.xname.index(name); m.nlp.lbx[i] = m.nlp.ubx[i] = float(v); m.nlp.x0[i] = float(v)
+        m.J_expr = m.nlp.f
+        if obj is not None: m.nlp.f = obj(m)   # objective override (loop studies); summary() still reports plant J
         st = m.solve(OPTS)
         for _ in range(2):
             if st in ACCEPT or not np.all(np.isfinite(m.nlp.sol)) or m.max_violation() > 1e-6: break
@@ -224,15 +233,15 @@ def solve_at(p, free=FREE, box=None, extra=None, tries=6, log=print, relax=()):
     return m, r
 
 
-def solve_rel(p, free=FREE, box=None, extra=None, log=print, relax=()):
+def solve_rel(p, free=FREE, box=None, extra=None, log=print, relax=(), fix=None, obj=None):
     """solve_at, then one attempt to release every guard added here that binds (gap < 1e-3 K) to a
     two-phase block (rule of mfc.next_kinds); the released solution is kept if it is valid and cheaper."""
-    m, r = solve_at(p, free=free, box=box, extra=extra, log=log, relax=relax)
+    m, r = solve_at(p, free=free, box=box, extra=extra, log=log, relax=relax, fix=fix, obj=obj)
     if not r.get('ok'): return m, r
     bind = [k for k, (ph, gap) in m.guards.items() if k in r['extra'] and k not in plant.REGIME and m.val(gap) < 1e-3]
     if not bind: return m, r
     ex2 = dict(r['extra']); ex2.update({k: '2P' for k in bind})
-    m2, r2 = solve_at(p, free=free, box=box, extra=ex2, log=log, relax=relax)
+    m2, r2 = solve_at(p, free=free, box=box, extra=ex2, log=log, relax=relax, fix=fix, obj=obj)
     log(f'    release {bind}: ok {r2.get("ok")} valid {r2.get("valid")} J {r2.get("J", float("nan")):.3f} vs {r["J"]:.3f}')
     if r2.get('ok') and r2.get('valid') and r2['J'] < r['J'] - 1e-3:
         r2['released'] = bind

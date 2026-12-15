@@ -300,3 +300,21 @@ document `equipment/06-ratio-control-composition/komposisi-refrigeran.pdf` (chec
 - When the PR composition is free inside an optimisation stage, pr.cond (a pressure computed for the
   stage's starting composition) is released and the condenser outlet is guarded liquid (same condition
   at dPsw = 0.5 bar). A 0.3 K guard margin cost about 22 USD/h, so the margin is 0.001 K.
+
+## 16 Dec 2026 (morning, GOY away from Pak Risvan until 14:00)
+- Open assumptions settled from public sources, most defensible value each, no questions to Pak Risvan
+  (GOY's instruction): `context/research/2026-12-16-hammerfest-assumptions.md` (A1–A14). Model basis stays
+  Statoil design data (Jensen 2003); as-operated Hammerfest facts are validation or sensitivity cases.
+  FF-3: base case zero flow as in v10; two readings recorded (Pak Risvan: liquefied product without N2;
+  public sources: PR return from System 26/27 users). To confirm at 14:00.
+- Composition is movable in practice (component make-up from on-site C2/C3 and the ASU, plus vent and
+  drain valves): the composition optimum of komposisi-refrigeran.pdf is reachable. That document's
+  conclusion is to be revised (cluster E/F).
+- Every source used this session is in `papers/` (public documents) or in W15\Sources (magazine
+  articles), indexed with the page of each claim in `context/papers/README.md`.
+- Mode I corrected. The stored regime guard RPC-LP.sr5 = V! (SR vapour at node 5 of the LP refrigerant
+  precooler) held the optimum at the SR dew point, and RPC-LP.lr5 at the LR bubble point. With SR allowed
+  two-phase there (site flash agrees), J* = 18,254.657 USD/h (was 18,259.205), W 139.784 MW,
+  12 active constraints (the two guards drop out), 4 unconstrained directions: PR 2, LR 1, SR 1.
+  Stored in model/v10/results/mode_I_released.json; loops.py starts from it. soc.json, the robust SOC,
+  B200/B300 numbers and the composition study were computed on the old point: redo in cluster E/F.
