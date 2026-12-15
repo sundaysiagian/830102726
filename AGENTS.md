@@ -110,6 +110,16 @@ refrigerant composition, and **the outlet that balances each make-up must be ide
 - Open: the outlets; exact take-off points; where System 27 enters the PR loop
   (`context/open-questions.md`).
 
+**Make-up balance (model/v10, 15 Dec):** for a loop of inventory M with circulation F, make-up
+ratio R = m/F from a source of composition z, and an equal withdrawal b = m, the loop composition
+obeys x(t) = z + (x0 − z)·exp(−R·F·t/M). A constant ratio only sets how fast the loop moves to the
+source composition; it cannot hold any other composition at steady state. So in steady operation
+the FF-1/FF-2/FF-3 demands are zero unless a loss exists; make-up is driven by inventory (pressure /
+level) with a slow composition trim from an analyser. Whether "50-50" means a split or a mixture
+fraction is still a question for the supervisor. Details: `model/v10/docs/ratio.md`,
+`results/ratios.json`. A circulation-to-feed ratio (US 5,791,160; US 10,571,189) is a separate
+regulatory-layer feedforward.
+
 **Known mismatch (15 Dec):** `model/gpt-v0.8` and `model/v09` define "R1 = LR circulation / NG
 flow" and "R2 = SR circulation / NG flow", and analyse R3 with ethane make-up. That is the
 refrigerant-to-feed flow ratio used in industry for LNG temperature control (e.g. US 5,791,160).
@@ -152,10 +162,12 @@ the reviewed design and the verbatim words above.
 | `optim/mfc/` | EO MFC in CasADi + IPOPT, J&S basis | Benchmarked; used as downstream cost by equipment 2 |
 | `equipment/01,02,04,05` | 12-step PDFs, code, results | Done (eq. 1 v3 approved by the supervisor) |
 | `model/gpt-v0.8/` | Independent Snøhvit-scale build (PR EOS, SLSQP) | Audited 15 Dec |
-| `model/v09/` | Integrated plant on v0.8 (sourced superheat floors, re-sized areas, sweeps, brute-force SOC) | Cross-check only. Re-check 15 Dec found: P1 ratio controls not the reviewed design; P2 no DOF mapping to J&S 2006 (HP fixed, NG temperatures fixed, LR/SR discharge never optimised); P3 no benchmark run; P4 SLSQP, not IPOPT; P5 no 2-D contour / multistart; P6 SOC noise tighter than the benchmark, no exact local method; P7 objective in MW only; P8 pairing not reconciled with J&S; P9 PID τ, θ assumed; P10 2 K superheat at precooler A vs 10 °C in J&S; P11 feed basis vs nameplate; P12 GERG-2008 cases unconverged |
+| `model/v10/` | Plantwide equation-oriented model, CasADi + IPOPT, SRK, Hammerfest scale (J03 feed); steps 1–12 for the plant and equipment 6–11; make-up mass balances FF-1/2/3; region-based SOC with back-off prices | **Current basis (15 Dec).** Start with `model/v10/STATUS.md` (generated from `results/`). Phase-regime correction of 15 Dec in `regime.py`. `docs/*.md` (Indonesian) predate that correction: use their method text, take numbers from STATUS.md. Handover report of the build: `model/v10/REPORT-handover.md` |
+| `model/v09/` | Integrated plant on v0.8 (sourced superheat floors, re-sized areas, sweeps, brute-force SOC) | Superseded by v10; cross-check only. Re-check 15 Dec found: P1 ratio controls not the reviewed design; P2 no DOF mapping to J&S 2006 (HP fixed, NG temperatures fixed, LR/SR discharge never optimised); P3 no benchmark run; P4 SLSQP, not IPOPT; P5 no 2-D contour / multistart; P6 SOC noise tighter than the benchmark, no exact local method; P7 objective in MW only; P8 pairing not reconciled with J&S; P9 PID τ, θ assumed; P10 2 K superheat at precooler A vs 10 °C in J&S; P11 feed basis vs nameplate; P12 GERG-2008 cases unconverged |
 
 Equipment 6–11 (refrigerant seawater coolers and PR condenser; compressors; JT and level valves;
-liquid expanders; drums and separators; ratio controls) have no 12-step document yet.
+liquid expanders; drums and separators; ratio controls): `model/v10/docs/06.md`–`11.md` (method and
+figures; numbers in `model/v10/STATUS.md`).
 
 Key data and sources: `model/gpt-v0.8/sources.md` (with pages), `context/papers/*.md`,
 `context/papers/hammerfest-plant-sources.md` (plant-side quotes checked at source),

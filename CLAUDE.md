@@ -63,7 +63,11 @@ session by reading this file, then only the `context/` files the task needs.
    commits authored by the owner) and push to `main`. Vercel redeploys in ~1 min.
 4. Log supervisor-driven changes in `context/decisions.md`.
 
-## Current status (2026-11-28, after the 27 Nov corrections)
+## Current status
+- 15 Dec 2026: the model basis is `model/v10/` (start with `model/v10/STATUS.md`; HANDOFF.md §15,
+  AGENTS.md §6). The notes below describe the site as of 28 Nov.
+
+## Site status (2026-11-28, after the 27 Nov corrections)
 - Six pages (keep it that way, add sections not pages): Goal and problem (#overview);
   Plant: P&ID, stream map, every unit (#plant); Thermodynamics and model (#model);
   Method, optimisation, control (#method); Plan (#plan); Sources (#sources).

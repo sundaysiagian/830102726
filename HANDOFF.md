@@ -540,7 +540,7 @@ cold-end closure for NG2 + NG3 with one SR flow, solving P_low(LR), P_low(SR), b
 interface temperature together, with the efficiency as the stated sensitivity. Recommended: B.
 
 
-## 14. Integrated model v0.9 (15 Dec) — current basis for the B200–B300 document
+## 14. Integrated model v0.9 (15 Dec) — superseded by §15 (model v10)
 
 Folder `model/v09/` (on top of the independent build `model/gpt-v0.8/`, which is unchanged). Read
 `model/v09/README.md` first; `model/v09/EQUIPMENT_12_STEPS.md` has Risvan's 12 steps per equipment
@@ -574,3 +574,26 @@ savings).
   than mixing numbers.
 
 Rerun: `model/v09/README.md`, Files table (venv as `model/gpt-v0.8/requirements.txt`).
+
+## 15. Model v10 (15 Dec) — current basis for the B200–B300 document
+
+Folder `model/v10/`. Read `model/v10/STATUS.md` first: every number there is generated from
+`model/v10/results/*.json` by `status.py`. Rebuild everything with `python -I model/v10/run_all.py`
+from the repository root (venv: `model/v10/requirements.txt`; about 8 min).
+
+- Method chain as AGENTS.md §5: VH2015 reproduced (COP 1.341870 vs 1.342); J&S 2006 bracketed
+  (strict replay 10.551 MW, site basis 10.860, area-limited re-optimisation 10.796, all twelve
+  published active constraints forced 11.161, against 10.896 MW); then Hammerfest scale.
+- Phase-regime correction (15 Dec, `regime.py`): the first v10 optimum held the SR at its bubble
+  point at the LCHX outlet (a fixed two-phase block at vV = 0). Regime switching gives the corrected
+  optimum; a regime-free complementarity flash gives the same point within 4.6 USD/h.
+- Mode I: 139.82 MW, 18,259.21 USD/h; motors PR/LR/SR 58.11/32.00/54.03 MWe; 14 active constraints
+  (two are node guards of the phase regime), 2 free directions. ηs 0.90 gives 127.1 MW (OGJ 127 MW).
+- Verification: 30/30 multistarts, seven 21 × 21 sections with the optimum at the best point.
+- SOC: region-based (selectors, H per region), 29/29 cases feasible with benchmark noise, maximum loss
+  3.47 USD/h; back-off on measured active constraints costs about 400–545 USD/h, most of it the LNG
+  temperature (248 USD/h per K). Near-active sr.Pl and SCHX approach need extra margin (STATUS §5).
+- Ratio control: make-up balance result in AGENTS.md §4.
+- Superseded: the 142.597 MW / 18,621.97 USD/h numbers in `model/v10/docs/*.md` and in the handover
+  report.
+

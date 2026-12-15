@@ -214,3 +214,20 @@ Correction, same day (re-check against the supervisor's notes and the reviewed P
 LR/NG, R2 = SR/NG, R3 ethane make-up" is not the reviewed ratio-control design. The reviewed design is
 FF-1/FF-2/FF-3 as make-up lines that set loop composition, with outlets still to identify (28 Nov
 answers). v0.9 is a cross-check, not the defensible basis, until P1–P12 in AGENTS.md §6 are closed.
+
+## 15 Dec 2026 (afternoon) — model v10 is the basis; phase-regime correction; SOC by regions
+
+- Basis for the B200–B300 document: `model/v10/` (CasADi + IPOPT, SRK, Hammerfest scale), replacing v0.9.
+  It follows the supervisor's 12 steps and the method chain VH2015 → J&S 2006 → Hammerfest.
+- Correction: the first v10 optimum (142.597 MW) held the SR at its bubble point at the LCHX outlet, an
+  artefact of a fixed two-phase state block. With regime switching the optimum is 139.82 MW,
+  18,259.21 USD/h; an independent regime-free formulation agrees within 4.6 USD/h (0.025 %).
+- SOC structure: active constraints controlled (selectors for region changes); two unconstrained
+  directions controlled by measurement combinations H (exact local method) per region. Loss with the
+  benchmark noise of Verheyleweghen & Jäschke is at most 3.47 USD/h over 29 disturbance cases. The
+  cost of measurement error on the active constraints (back-off) is reported separately with shadow
+  prices; the LNG outlet temperature dominates.
+- Ratio control: FF-1/FF-2/FF-3 stay the reviewed make-up lines; a constant make-up ratio cannot hold a
+  composition other than the source's, so steady demand is zero without losses, and make-up is
+  inventory-driven with an analyser trim. Open question for the supervisor: meaning of "50-50".
+
