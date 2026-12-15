@@ -18,8 +18,9 @@ def idn_text(t):
         a, b = m.group(1), m.group(2)
         neg = a.startswith('-')
         a = a.lstrip('-')
+        zero = int(a) == 0 and int(b) == 0
         a = f'{int(a):,}'.replace(',', '.')
-        return ('−' if neg else '') + a + ',' + b
+        return ('−' if neg and not zero else '') + a + ',' + b
     t = re.sub(r'(?<![\w.,])(-?\d+)\.(\d+)', rep, t)
     return t.replace('-(', '−(').replace('(-', '(−')
 

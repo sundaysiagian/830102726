@@ -1,0 +1,1802 @@
+{
+ "feed-sw": {
+  "fungsi": "Mendinginkan gas umpan kering dari pretreatment sebelum masuk precooler. Gas tetap satu fasa uap (cricondentherm sekitar −46 °C [EQ01]). Panas dibuang ke air laut. Alat ini berada di hulu batas model v10, yang mulai dari gas 12 °C.",
+  "model": [
+   "Q = F\\,(h_{\\mathrm{S01}} - h_{\\mathrm{S02}})",
+   "P_{\\mathrm{S02}} = P_{\\mathrm{S01}} - \\Delta P",
+   "Q = \\dot m_{\\mathrm{sw}}\\, c_p\\,(T_{\\mathrm{sw,out}} - T_{\\mathrm{sw,in}})",
+   "Q = UA\\cdot \\mathrm{LMTD}\\ \\text{(rancangan; di equipment 01)}"
+  ],
+  "params": [
+   [
+    "Persamaan keadaan",
+    "Peng–Robinson",
+    "Terkonfirmasi",
+    "Pilihan pembimbing [P27]; benchmark SRK hanya untuk [JS06]."
+   ],
+   [
+    "Suhu gas masuk",
+    "40 °C",
+    "Belum",
+    "[EQ01] no. 5; diuji 35–45 °C."
+   ],
+   [
+    "Suhu keluar sisi proses",
+    "12 °C",
+    "Sebagian",
+    "Basis Statoil: gas dan refrigeran 12 °C di seksi dingin [J03]. Air laut 3–9 °C [TS20], titik tengah 6 °C [ASUMSI]."
+   ],
+   [
+    "Pressure drop seawater cooler",
+    "0,5 bar",
+    "Sebagian",
+    "[JS06] hlm. 1570, untuk model mereka."
+   ],
+   [
+    "Suhu air laut masuk",
+    "6 °C",
+    "Belum",
+    "Titik tengah 3–9 °C [TS20]."
+   ],
+   [
+    "Suhu air laut keluar maksimum",
+    "15 °C",
+    "Terkonfirmasi",
+    "[SFT04]"
+   ],
+   [
+    "c_p air laut",
+    "3995 J/(kg K)",
+    "Terkonfirmasi",
+    "[SH10]"
+   ]
+  ],
+  "cek": [
+   [
+    "Gas tetap uap di keluaran (S02 V)",
+    true
+   ],
+   [
+    "Air laut minimum 354 kg/s pada batas 15 °C",
+    null
+   ]
+  ],
+  "var": {
+   "DV": "suhu dan laju gas umpan, suhu air laut masuk",
+   "MV": "laju air laut",
+   "CV": "suhu air laut keluar (batas 15 °C aktif di equipment 01) atau suhu gas keluar"
+  },
+  "note": "Model 12 langkah penuh sudah ada di equipment/01 pada basis lain (J&S, 1000 mol/s); di sini diskalakan ke laju v10."
+ },
+ "pc-ng": {
+  "fungsi": "Plate-fin heat exchanger yang mendinginkan gas alam dalam dua tahap. Di tahap MP, gas didinginkan oleh PR yang mendidih pada tekanan menengah; di tahap LP, oleh PR yang mendidih pada tekanan rendah. Gas tetap uap di kedua tahap. PR masuk dari katup level (lv1, lv2) sebagai campuran dua fasa, mendidih di kanal exchanger lewat loop thermosiphon drum td1/td2, dan keluar sebagai uap.",
+  "model": [
+   "\\text{Seksi }k\\in\\{\\mathrm{MP},\\mathrm{LP}\\}:\\ F_{\\mathrm{NG}}\\,(h_{\\mathrm{NG},in}-h_{\\mathrm{NG},out}) = Q_k = F_{\\mathrm{PR},k}\\,(h_{\\mathrm{PR},out}-h_{\\mathrm{PR},in})",
+   "\\text{Interval } j=1..N:\\ \\sum_{\\mathrm{panas}} F\\,(h(T_{h,j})-h_{out}) = \\tfrac{j}{N}Q_k,\\quad F_{\\mathrm{PR},k}\\,(h(T_{c,j})-h_{\\mathrm{PR},in}) = \\tfrac{j}{N}Q_k",
+   "T_{h,j}-T_{c,j} \\ge \\Delta T_{\\min}\\ \\text{di setiap node},\\qquad UA_k = \\sum_j \\frac{Q_k/N}{\\mathrm{LMTD}_j} \\le UA_{k,\\max}",
+   "T_{\\mathrm{PR},out} \\ge T_{\\mathrm{dew}}(z_{\\mathrm{PR}},P_{\\mathrm{PR}}) + 10\\ \\mathrm{K}"
+  ],
+  "params": [
+   [
+    "Persamaan keadaan",
+    "Peng–Robinson",
+    "Terkonfirmasi",
+    "Pilihan pembimbing [P27]; benchmark SRK hanya untuk [JS06]."
+   ],
+   [
+    "Pressure drop sisi panas per seksi",
+    "0,5 bar",
+    "Sebagian",
+    "[JS06] hlm. 1570."
+   ],
+   [
+    "Pressure drop sisi dingin",
+    "0,2 bar",
+    "Sebagian",
+    "[JS06] hlm. 1570."
+   ],
+   [
+    "Approach minimum di setiap node",
+    "2 K",
+    "Sebagian",
+    "1–2 K untuk exchanger modern [DTU]; 2 K dipilih di v10."
+   ],
+   [
+    "Jumlah interval duty sama",
+    "8",
+    "Belum",
+    "Pilihan numerik v10; pinch diperiksa di setiap node."
+   ],
+   [
+    "Batas UA (ukuran alat tetap)",
+    "1,08 × UA titik desain",
+    "Belum",
+    "Asumsi v10 (area.json): luas alat tidak diketahui."
+   ],
+   [
+    "UA NGPC-MP (hasil / batas)",
+    "1,137 / 1,137 MW/K",
+    "hasil",
+    "mode_I.json"
+   ],
+   [
+    "UA NGPC-LP (hasil / batas)",
+    "1,784 / 1,784 MW/K",
+    "hasil",
+    "mode_I.json"
+   ]
+  ],
+  "cek": [
+   [
+    "Gas tetap uap di S03 dan S04",
+    true
+   ],
+   [
+    "Approach minimum MP 6,88 K dan LP 5,18 K ≥ 2 K",
+    true
+   ],
+   [
+    "UA MP dan LP pada batasnya (aktif); harga bayangan 1.239,6 dan 581,1 USD/jam per MW/K: luas NG precooler adalah batas paling bernilai di kilang",
+    null
+   ],
+   [
+    "Suhu NG setelah precooling −52,4 °C; Statoil −50 °C [OGJ07]",
+    true
+   ]
+  ],
+  "var": {
+   "DV": "laju dan suhu gas, suhu air laut (lewat kondensor PR)",
+   "MV": "tekanan PR MP dan LP (kecepatan pr-k1/pr-k2), katup lv1/lv2",
+   "CV": "suhu NG setelah MP dan LP (usulan J&S: T_NG1A, T_NG1B), superheat PR"
+  },
+  "note": "Satu subsistem dengan pc-ref: keduanya mendidihkan PR pada tekanan yang sama, jadi biayanya tidak bisa dipisah (equipment/02)."
+ },
+ "pc-ref": {
+  "fungsi": "Plate-fin heat exchanger yang mendinginkan LR, SR dan (di model) PR cair dalam dua tahap yang sama dengan pc-ng. LR mulai mengembun di tahap MP (β = 0,218 di S41) dan keluar sebagai cairan subcooled di tahap LP. SR tetap uap di MP dan menjadi dua fasa di LP (β = 0,392 di S54). PR cair didinginkan dari 12 °C ke −19,9 °C lalu −52,4 °C sebelum katup (D1).",
+  "model": [
+   "\\text{Seksi }k:\\ \\sum_{s\\in\\{\\mathrm{PR},\\mathrm{LR},\\mathrm{SR}\\}} F_s\\,(h_{s,in}-h_{s,out}) = Q_k = F_{\\mathrm{PR},k}\\,(h_{\\mathrm{PR},out}-h_{\\mathrm{PR},in})",
+   "\\text{Node }j:\\ T_{h,j}-T_{c,j}\\ge \\Delta T_{\\min},\\quad UA_k\\le UA_{k,\\max}",
+   "\\text{Blok fasa: setiap keadaan diberi jenis V, L atau 2P; batas fasa dijaga dengan } T \\le T_{\\mathrm{bub}} \\text{ (cair) atau } T \\ge T_{\\mathrm{dew}} \\text{ (uap)}"
+  ],
+  "params": [
+   [
+    "Persamaan keadaan",
+    "Peng–Robinson",
+    "Terkonfirmasi",
+    "Pilihan pembimbing [P27]; benchmark SRK hanya untuk [JS06]."
+   ],
+   [
+    "Pressure drop sisi panas per seksi",
+    "0,5 bar",
+    "Sebagian",
+    "[JS06] hlm. 1570."
+   ],
+   [
+    "Pressure drop sisi dingin",
+    "0,2 bar",
+    "Sebagian",
+    "[JS06] hlm. 1570."
+   ],
+   [
+    "Approach minimum di setiap node",
+    "2 K",
+    "Sebagian",
+    "1–2 K untuk exchanger modern [DTU]; 2 K dipilih di v10."
+   ],
+   [
+    "Jumlah interval duty sama",
+    "8",
+    "Belum",
+    "Pilihan numerik v10; pinch diperiksa di setiap node."
+   ],
+   [
+    "Batas UA (ukuran alat tetap)",
+    "1,08 × UA titik desain",
+    "Belum",
+    "Asumsi v10 (area.json): luas alat tidak diketahui."
+   ],
+   [
+    "UA RPC-MP (hasil / batas)",
+    "10,879 / 11,418 MW/K",
+    "hasil",
+    "mode_I.json"
+   ],
+   [
+    "UA RPC-LP (hasil / batas)",
+    "5,283 / 6,182 MW/K",
+    "hasil",
+    "mode_I.json"
+   ]
+  ],
+  "cek": [
+   [
+    "LR keluar seksi LP sebagai cair (S42 L), tidak ada uap ke tube lchx",
+    true
+   ],
+   [
+    "Approach minimum MP 6,88 K, LP 5,18 K ≥ 2 K",
+    true
+   ],
+   [
+    "UA MP dan LP di bawah batas (tidak aktif). Aktif: penjaga fasa LR dan SR di node 5 seksi LP (RPC-LP.lr5.valid, .sr5.valid): keadaan berada tepat di titik gelembung",
+    null
+   ],
+   [
+    "SR masuk lchx dua fasa (39,2 % uap): butuh distributor dua fasa atau separator HP di kilang nyata",
+    null
+   ]
+  ],
+  "var": {
+   "DV": "suhu LR/SR keluar cooler, laju sirkulasi LR dan SR",
+   "MV": "tekanan PR (bersama pc-ng), katup lv3/lv4",
+   "CV": "sama dengan pc-ng (subsistem PR)"
+  },
+  "note": "Basis Statoil [J03] Tabel E.5 memperlakukan precooler sebagai satu alat multistream per tahap (NG, PR cair, LR, SR). v10 memisah core NG dan core refrigeran yang berbagi tekanan PR."
+ },
+ "td1": {
+  "fungsi": "Drum thermosiphon PR level MP untuk pc-ng. Campuran dari katup level masuk ke drum; cairan drum turun ke kanal pc-ng, mendidih karena panas dari aliran panas, dan kembali ke drum sebagai dua fasa. Uap keluar dari atas drum ke header uap MP. Level drum dijaga oleh katup level.",
+  "model": [
+   "F_{in} = V_{out}\\ \\text{(steady, level tetap)}",
+   "F_{in}\\,z_i = V_{out}\\,y_i \\Rightarrow y = z_{\\mathrm{PR}}",
+   "\\text{Model v10: drum + kanal digabung: } F\\,(h_{out}-h_{in}) = Q_{\\mathrm{kanal}}",
+   "\\text{Drum nyata: } T_{out} = T_{\\mathrm{dew}}(z,P)\\ \\text{(uap jenuh)}"
+  ],
+  "params": [
+   [
+    "Persamaan keadaan",
+    "Peng–Robinson",
+    "Terkonfirmasi",
+    "Pilihan pembimbing [P27]; benchmark SRK hanya untuk [JS06]."
+   ],
+   [
+    "Pressure drop sisi dingin",
+    "0,2 bar",
+    "Sebagian",
+    "[JS06] hlm. 1570."
+   ],
+   [
+    "Superheat minimum di suction",
+    "10 K",
+    "Sebagian",
+    "Kendala model [JS06]; nilai kilang tidak diketahui."
+   ]
+  ],
+  "cek": [
+   [
+    "Masuk dua fasa β = 5,2 % pada −26,81 °C",
+    true
+   ],
+   [
+    "Uap keluar −1,61 °C, superheat 10,0 K (asumsi J&S); drum nyata memberi uap hampir jenuh (D3)",
+    null
+   ],
+   [
+    "Laju sirkulasi thermosiphon (cairan drum ke kanal) tidak dimodelkan",
+    null
+   ]
+  ],
+  "var": null,
+  "note": "Lingkup langkah 1–3 dan cek: tidak ada biaya sendiri. Variabelnya (level) diatur oleh katup level."
+ },
+ "td2": {
+  "fungsi": "Drum thermosiphon PR level LP untuk pc-ng. Campuran dari katup level masuk ke drum; cairan drum turun ke kanal pc-ng, mendidih karena panas dari aliran panas, dan kembali ke drum sebagai dua fasa. Uap keluar dari atas drum ke header uap LP. Level drum dijaga oleh katup level.",
+  "model": [
+   "F_{in} = V_{out}\\ \\text{(steady, level tetap)}",
+   "F_{in}\\,z_i = V_{out}\\,y_i \\Rightarrow y = z_{\\mathrm{PR}}",
+   "\\text{Model v10: drum + kanal digabung: } F\\,(h_{out}-h_{in}) = Q_{\\mathrm{kanal}}",
+   "\\text{Drum nyata: } T_{out} = T_{\\mathrm{dew}}(z,P)\\ \\text{(uap jenuh)}"
+  ],
+  "params": [
+   [
+    "Persamaan keadaan",
+    "Peng–Robinson",
+    "Terkonfirmasi",
+    "Pilihan pembimbing [P27]; benchmark SRK hanya untuk [JS06]."
+   ],
+   [
+    "Pressure drop sisi dingin",
+    "0,2 bar",
+    "Sebagian",
+    "[JS06] hlm. 1570."
+   ],
+   [
+    "Superheat minimum di suction",
+    "10 K",
+    "Sebagian",
+    "Kendala model [JS06]; nilai kilang tidak diketahui."
+   ]
+  ],
+  "cek": [
+   [
+    "Masuk dua fasa β = 3,4 % pada −57,55 °C",
+    true
+   ],
+   [
+    "Uap keluar −31,27 °C, superheat 10,0 K (asumsi J&S); drum nyata memberi uap hampir jenuh (D3)",
+    null
+   ],
+   [
+    "Laju sirkulasi thermosiphon (cairan drum ke kanal) tidak dimodelkan",
+    null
+   ]
+  ],
+  "var": null,
+  "note": "Lingkup langkah 1–3 dan cek: tidak ada biaya sendiri. Variabelnya (level) diatur oleh katup level."
+ },
+ "td3": {
+  "fungsi": "Drum thermosiphon PR level MP untuk pc-ref. Campuran dari katup level masuk ke drum; cairan drum turun ke kanal pc-ref, mendidih karena panas dari aliran panas, dan kembali ke drum sebagai dua fasa. Uap keluar dari atas drum ke header uap MP. Level drum dijaga oleh katup level.",
+  "model": [
+   "F_{in} = V_{out}\\ \\text{(steady, level tetap)}",
+   "F_{in}\\,z_i = V_{out}\\,y_i \\Rightarrow y = z_{\\mathrm{PR}}",
+   "\\text{Model v10: drum + kanal digabung: } F\\,(h_{out}-h_{in}) = Q_{\\mathrm{kanal}}",
+   "\\text{Drum nyata: } T_{out} = T_{\\mathrm{dew}}(z,P)\\ \\text{(uap jenuh)}"
+  ],
+  "params": [
+   [
+    "Persamaan keadaan",
+    "Peng–Robinson",
+    "Terkonfirmasi",
+    "Pilihan pembimbing [P27]; benchmark SRK hanya untuk [JS06]."
+   ],
+   [
+    "Pressure drop sisi dingin",
+    "0,2 bar",
+    "Sebagian",
+    "[JS06] hlm. 1570."
+   ],
+   [
+    "Superheat minimum di suction",
+    "10 K",
+    "Sebagian",
+    "Kendala model [JS06]; nilai kilang tidak diketahui."
+   ]
+  ],
+  "cek": [
+   [
+    "Masuk dua fasa β = 5,2 % pada −26,81 °C",
+    true
+   ],
+   [
+    "Uap keluar −1,61 °C, superheat 10,0 K (asumsi J&S); drum nyata memberi uap hampir jenuh (D3)",
+    null
+   ],
+   [
+    "Laju sirkulasi thermosiphon (cairan drum ke kanal) tidak dimodelkan",
+    null
+   ]
+  ],
+  "var": null,
+  "note": "Lingkup langkah 1–3 dan cek: tidak ada biaya sendiri. Variabelnya (level) diatur oleh katup level."
+ },
+ "td4": {
+  "fungsi": "Drum thermosiphon PR level LP untuk pc-ref. Campuran dari katup level masuk ke drum; cairan drum turun ke kanal pc-ref, mendidih karena panas dari aliran panas, dan kembali ke drum sebagai dua fasa. Uap keluar dari atas drum ke header uap LP. Level drum dijaga oleh katup level.",
+  "model": [
+   "F_{in} = V_{out}\\ \\text{(steady, level tetap)}",
+   "F_{in}\\,z_i = V_{out}\\,y_i \\Rightarrow y = z_{\\mathrm{PR}}",
+   "\\text{Model v10: drum + kanal digabung: } F\\,(h_{out}-h_{in}) = Q_{\\mathrm{kanal}}",
+   "\\text{Drum nyata: } T_{out} = T_{\\mathrm{dew}}(z,P)\\ \\text{(uap jenuh)}"
+  ],
+  "params": [
+   [
+    "Persamaan keadaan",
+    "Peng–Robinson",
+    "Terkonfirmasi",
+    "Pilihan pembimbing [P27]; benchmark SRK hanya untuk [JS06]."
+   ],
+   [
+    "Pressure drop sisi dingin",
+    "0,2 bar",
+    "Sebagian",
+    "[JS06] hlm. 1570."
+   ],
+   [
+    "Superheat minimum di suction",
+    "10 K",
+    "Sebagian",
+    "Kendala model [JS06]; nilai kilang tidak diketahui."
+   ]
+  ],
+  "cek": [
+   [
+    "Masuk dua fasa β = 3,4 % pada −57,55 °C",
+    true
+   ],
+   [
+    "Uap keluar −31,27 °C, superheat 10,0 K (asumsi J&S); drum nyata memberi uap hampir jenuh (D3)",
+    null
+   ],
+   [
+    "Laju sirkulasi thermosiphon (cairan drum ke kanal) tidak dimodelkan",
+    null
+   ]
+  ],
+  "var": null,
+  "note": "Lingkup langkah 1–3 dan cek: tidak ada biaya sendiri. Variabelnya (level) diatur oleh katup level."
+ },
+ "lv1": {
+  "fungsi": "Katup level drum td1; karena menurunkan tekanan PR cair dari tekanan kondensor ke tekanan MP, katup ini juga berfungsi sebagai katup JT. Sebagian cairan menguap (flash) dan suhunya turun.",
+  "model": [
+   "h_{out} = h_{in}\\ \\text{(isentalpik, tanpa kerja dan panas)}",
+   "P_{out} = P_{\\mathrm{PR},MP} + \\Delta P_{\\mathrm{cold}}",
+   "(T_{out},\\beta) = \\mathrm{flash}_{PH}(z_{\\mathrm{PR}}, P_{out}, h_{out})"
+  ],
+  "params": [
+   [
+    "Persamaan keadaan",
+    "Peng–Robinson",
+    "Terkonfirmasi",
+    "Pilihan pembimbing [P27]; benchmark SRK hanya untuk [JS06]."
+   ],
+   [
+    "Pressure drop sisi dingin",
+    "0,2 bar",
+    "Sebagian",
+    "[JS06] hlm. 1570."
+   ]
+  ],
+  "cek": [
+   [
+    "Masuk cair (S16 L, −19,93 °C)",
+    true
+   ],
+   [
+    "Keluar −26,81 °C, β = 5,2 %",
+    null
+   ]
+  ],
+  "var": {
+   "DV": "tekanan hulu (kondensor), boil-off drum",
+   "MV": "bukaan katup",
+   "CV": "level drum td1 (regulatori); di struktur J&S: superheat uap PR MP = 10 K (aktif)"
+  },
+  "note": "v10 memakai satu katup per level tekanan (pr1 untuk MP, pr2 untuk LP); pembagian ke core NG dan core refrigeran mengikuti duty masing-masing core."
+ },
+ "lv2": {
+  "fungsi": "Katup level drum td2; karena menurunkan tekanan PR cair dari tekanan kondensor ke tekanan LP, katup ini juga berfungsi sebagai katup JT. Sebagian cairan menguap (flash) dan suhunya turun.",
+  "model": [
+   "h_{out} = h_{in}\\ \\text{(isentalpik, tanpa kerja dan panas)}",
+   "P_{out} = P_{\\mathrm{PR},LP} + \\Delta P_{\\mathrm{cold}}",
+   "(T_{out},\\beta) = \\mathrm{flash}_{PH}(z_{\\mathrm{PR}}, P_{out}, h_{out})"
+  ],
+  "params": [
+   [
+    "Persamaan keadaan",
+    "Peng–Robinson",
+    "Terkonfirmasi",
+    "Pilihan pembimbing [P27]; benchmark SRK hanya untuk [JS06]."
+   ],
+   [
+    "Pressure drop sisi dingin",
+    "0,2 bar",
+    "Sebagian",
+    "[JS06] hlm. 1570."
+   ]
+  ],
+  "cek": [
+   [
+    "Masuk cair (S20 L, −52,37 °C)",
+    true
+   ],
+   [
+    "Keluar −57,55 °C, β = 3,4 %",
+    null
+   ]
+  ],
+  "var": {
+   "DV": "tekanan hulu (kondensor), boil-off drum",
+   "MV": "bukaan katup",
+   "CV": "level drum td2 (regulatori); di struktur J&S: superheat uap PR LP = 10 K (aktif)"
+  },
+  "note": "v10 memakai satu katup per level tekanan (pr1 untuk MP, pr2 untuk LP); pembagian ke core NG dan core refrigeran mengikuti duty masing-masing core."
+ },
+ "lv3": {
+  "fungsi": "Katup level drum td3; karena menurunkan tekanan PR cair dari tekanan kondensor ke tekanan MP, katup ini juga berfungsi sebagai katup JT. Sebagian cairan menguap (flash) dan suhunya turun.",
+  "model": [
+   "h_{out} = h_{in}\\ \\text{(isentalpik, tanpa kerja dan panas)}",
+   "P_{out} = P_{\\mathrm{PR},MP} + \\Delta P_{\\mathrm{cold}}",
+   "(T_{out},\\beta) = \\mathrm{flash}_{PH}(z_{\\mathrm{PR}}, P_{out}, h_{out})"
+  ],
+  "params": [
+   [
+    "Persamaan keadaan",
+    "Peng–Robinson",
+    "Terkonfirmasi",
+    "Pilihan pembimbing [P27]; benchmark SRK hanya untuk [JS06]."
+   ],
+   [
+    "Pressure drop sisi dingin",
+    "0,2 bar",
+    "Sebagian",
+    "[JS06] hlm. 1570."
+   ]
+  ],
+  "cek": [
+   [
+    "Masuk cair (S17 L, −19,93 °C)",
+    true
+   ],
+   [
+    "Keluar −26,81 °C, β = 5,2 %",
+    null
+   ]
+  ],
+  "var": {
+   "DV": "tekanan hulu (kondensor), boil-off drum",
+   "MV": "bukaan katup",
+   "CV": "level drum td3 (regulatori); di struktur J&S: superheat uap PR MP = 10 K (aktif)"
+  },
+  "note": "v10 memakai satu katup per level tekanan (pr1 untuk MP, pr2 untuk LP); pembagian ke core NG dan core refrigeran mengikuti duty masing-masing core."
+ },
+ "lv4": {
+  "fungsi": "Katup level drum td4; karena menurunkan tekanan PR cair dari tekanan kondensor ke tekanan LP, katup ini juga berfungsi sebagai katup JT. Sebagian cairan menguap (flash) dan suhunya turun.",
+  "model": [
+   "h_{out} = h_{in}\\ \\text{(isentalpik, tanpa kerja dan panas)}",
+   "P_{out} = P_{\\mathrm{PR},LP} + \\Delta P_{\\mathrm{cold}}",
+   "(T_{out},\\beta) = \\mathrm{flash}_{PH}(z_{\\mathrm{PR}}, P_{out}, h_{out})"
+  ],
+  "params": [
+   [
+    "Persamaan keadaan",
+    "Peng–Robinson",
+    "Terkonfirmasi",
+    "Pilihan pembimbing [P27]; benchmark SRK hanya untuk [JS06]."
+   ],
+   [
+    "Pressure drop sisi dingin",
+    "0,2 bar",
+    "Sebagian",
+    "[JS06] hlm. 1570."
+   ]
+  ],
+  "cek": [
+   [
+    "Masuk cair (S21 L, −52,37 °C)",
+    true
+   ],
+   [
+    "Keluar −57,55 °C, β = 3,4 %",
+    null
+   ]
+  ],
+  "var": {
+   "DV": "tekanan hulu (kondensor), boil-off drum",
+   "MV": "bukaan katup",
+   "CV": "level drum td4 (regulatori); di struktur J&S: superheat uap PR LP = 10 K (aktif)"
+  },
+  "note": "v10 memakai satu katup per level tekanan (pr1 untuk MP, pr2 untuk LP); pembagian ke core NG dan core refrigeran mengikuti duty masing-masing core."
+ },
+ "pr-acc": {
+  "fungsi": "Akumulator PR menampung PR yang sudah terkondensasi. Inventori cair di akumulator menentukan muatan aktif (active charge) loop PR, yang ikut menentukan tekanan loop [JS06].",
+  "model": [
+   "\\frac{dM}{dt} = F_{in}-F_{out} = 0\\ \\text{(steady)}",
+   "M_{\\mathrm{loop}} = \\sum_{\\mathrm{alat}} \\rho V \\ \\text{(menentukan tekanan; tidak dimodelkan di v10)}"
+  ],
+  "params": [
+   [
+    "Persamaan keadaan",
+    "Peng–Robinson",
+    "Terkonfirmasi",
+    "Pilihan pembimbing [P27]; benchmark SRK hanya untuk [JS06]."
+   ]
+  ],
+  "cek": [
+   [
+    "Keluar cair jenuh pada 12 °C (batas kondensasi pr.cond aktif)",
+    true
+   ],
+   [
+    "Harga bayangan pr.cond 219,4 USD/jam per bar: tekanan discharge PR ditentukan oleh syarat kondensasi pada 12 °C",
+    null
+   ]
+  ],
+  "var": null,
+  "note": "Inventori dan komposisi loop PR berubah di sini bila ada make-up (FF-3) dan outlet."
+ },
+ "pr-aux1": {
+  "fungsi": "Flash drum PR dengan side exchanger pada jalur PR cair dari akumulator ke drum thermosiphon. Fungsinya belum dikonfirmasi (D1); kemungkinan subcooler/economizer PR cair. Tidak dimodelkan di v10.",
+  "model": [
+   "\\text{belum ada model}"
+  ],
+  "params": [],
+  "cek": [
+   [
+    "Aliran yang lewat di P&ID: 2345.0 mol/s PR cair (ke td1/td2)",
+    null
+   ]
+  ],
+  "var": null,
+  "note": "Pertanyaan terbuka ke Pak Risvan."
+ },
+ "pr-aux2": {
+  "fungsi": "Flash drum PR dengan side exchanger pada jalur PR cair dari akumulator ke drum thermosiphon. Fungsinya belum dikonfirmasi (D1); kemungkinan subcooler/economizer PR cair. Tidak dimodelkan di v10.",
+  "model": [
+   "\\text{belum ada model}"
+  ],
+  "params": [],
+  "cek": [
+   [
+    "Aliran yang lewat di P&ID: 12685.8 mol/s PR cair (ke td3/td4)",
+    null
+   ]
+  ],
+  "var": null,
+  "note": "Pertanyaan terbuka ke Pak Risvan."
+ },
+ "pr-c1": {
+  "fungsi": "Mendinginkan uap PR panas dari discharge kompresor sampai titik embunnya (desuperheating). Uap tetap uap.",
+  "model": [
+   "Q = F_{\\mathrm{PR}}\\,(h_{in}-h_{out})",
+   "Q = \\dot m_{\\mathrm{sw}}\\,c_p\\,(T_{\\mathrm{sw,out}}-T_{\\mathrm{sw,in}})",
+   "T_{out} = T_{\\mathrm{dew}}(z_{\\mathrm{PR}},P)\\ \\text{[ASUMSI batas pr-c1/pr-c2]}"
+  ],
+  "params": [
+   [
+    "Persamaan keadaan",
+    "Peng–Robinson",
+    "Terkonfirmasi",
+    "Pilihan pembimbing [P27]; benchmark SRK hanya untuk [JS06]."
+   ],
+   [
+    "Suhu keluar sisi proses",
+    "12 °C",
+    "Sebagian",
+    "Basis Statoil: gas dan refrigeran 12 °C di seksi dingin [J03]. Air laut 3–9 °C [TS20], titik tengah 6 °C [ASUMSI]."
+   ],
+   [
+    "Pressure drop seawater cooler",
+    "0,5 bar",
+    "Sebagian",
+    "[JS06] hlm. 1570, untuk model mereka."
+   ],
+   [
+    "Batas pr-c1/pr-c2",
+    "titik embun",
+    "Belum",
+    "Asumsi peta ini (D4)."
+   ],
+   [
+    "Suhu air laut keluar maksimum",
+    "15 °C",
+    "Terkonfirmasi",
+    "[SFT04]"
+   ],
+   [
+    "c_p air laut",
+    "3995 J/(kg K)",
+    "Terkonfirmasi",
+    "[SH10]"
+   ]
+  ],
+  "cek": [
+   [
+    "68,59 → 24,85 °C, Q = 49,403 MW",
+    null
+   ],
+   [
+    "Air laut minimum 1.374 kg/s",
+    null
+   ]
+  ],
+  "var": {
+   "DV": "suhu air laut",
+   "MV": "laju air laut",
+   "CV": "suhu PR keluar (sw1: pendinginan maksimum, aktif [JS06])"
+  },
+  "note": "v10 menggabungkan kedua cooler (D4)."
+ },
+ "pr-c2": {
+  "fungsi": "Mengondensasikan PR dari uap jenuh menjadi cair jenuh pada 12 °C. Panas laten dibuang ke air laut; ini cooler dengan beban terbesar di kilang.",
+  "model": [
+   "Q = F_{\\mathrm{PR}}\\,(h_{in}-h_{out})",
+   "Q = \\dot m_{\\mathrm{sw}}\\,c_p\\,(T_{\\mathrm{sw,out}}-T_{\\mathrm{sw,in}})",
+   "T_{out} = 12\\ ^\\circ\\mathrm{C},\\quad \\beta_{out} = 0\\ \\text{(terkondensasi penuh)}"
+  ],
+  "params": [
+   [
+    "Persamaan keadaan",
+    "Peng–Robinson",
+    "Terkonfirmasi",
+    "Pilihan pembimbing [P27]; benchmark SRK hanya untuk [JS06]."
+   ],
+   [
+    "Suhu keluar sisi proses",
+    "12 °C",
+    "Sebagian",
+    "Basis Statoil: gas dan refrigeran 12 °C di seksi dingin [J03]. Air laut 3–9 °C [TS20], titik tengah 6 °C [ASUMSI]."
+   ],
+   [
+    "Pressure drop seawater cooler",
+    "0,5 bar",
+    "Sebagian",
+    "[JS06] hlm. 1570, untuk model mereka."
+   ],
+   [
+    "Batas pr-c1/pr-c2",
+    "titik embun",
+    "Belum",
+    "Asumsi peta ini (D4)."
+   ],
+   [
+    "Suhu air laut keluar maksimum",
+    "15 °C",
+    "Terkonfirmasi",
+    "[SFT04]"
+   ],
+   [
+    "c_p air laut",
+    "3995 J/(kg K)",
+    "Terkonfirmasi",
+    "[SH10]"
+   ]
+  ],
+  "cek": [
+   [
+    "24,85 → 12,00 °C, Q = 162,660 MW",
+    null
+   ],
+   [
+    "Air laut minimum 4.524 kg/s",
+    null
+   ],
+   [
+    "PR keluar cair (S13 L)",
+    true
+   ]
+  ],
+  "var": {
+   "DV": "suhu air laut",
+   "MV": "laju air laut",
+   "CV": "suhu PR keluar (sw1: pendinginan maksimum, aktif [JS06])"
+  },
+  "note": "v10 menggabungkan kedua cooler (D4)."
+ },
+ "pr-sd-mp": {
+  "fungsi": "Suction drum (knock-out) PR MP: menahan tetesan cairan agar tidak masuk kompresor. Pada titik desain tidak ada cairan.",
+  "model": [
+   "F_{out} = F_{in},\\quad L_{\\mathrm{drain}} = 0"
+  ],
+  "params": [
+   [
+    "Superheat minimum di suction",
+    "10 K",
+    "Sebagian",
+    "Kendala model [JS06]; nilai kilang tidak diketahui."
+   ]
+  ],
+  "cek": [
+   [
+    "Uap kering, superheat 10,0 K ≥ 10 K",
+    true
+   ]
+  ],
+  "var": null,
+  "note": ""
+ },
+ "pr-sd-lp": {
+  "fungsi": "Suction drum (knock-out) PR LP: menahan tetesan cairan agar tidak masuk kompresor. Pada titik desain tidak ada cairan. Make-up dari System 27 (FF-3) masuk di header sebelum drum ini.",
+  "model": [
+   "F_{out} = F_{in} + F_{\\mathrm{S34}},\\quad L_{\\mathrm{drain}} = 0"
+  ],
+  "params": [
+   [
+    "Superheat minimum di suction",
+    "10 K",
+    "Sebagian",
+    "Kendala model [JS06]; nilai kilang tidak diketahui."
+   ]
+  ],
+  "cek": [
+   [
+    "Uap kering, superheat 10,0 K ≥ 10 K",
+    true
+   ]
+  ],
+  "var": null,
+  "note": ""
+ },
+ "pr-k1": {
+  "fungsi": "Casing LP kompresor PR: menaikkan uap PR LP ke tekanan MP.",
+  "model": [
+   "s(T_{2s},P_2,z) = s(T_1,P_1,z)",
+   "h_2 = h_1 + \\frac{h_{2s}-h_1}{\\eta_s}",
+   "W = F\\,(h_2-h_1)"
+  ],
+  "params": [
+   [
+    "Persamaan keadaan",
+    "Peng–Robinson",
+    "Terkonfirmasi",
+    "Pilihan pembimbing [P27]; benchmark SRK hanya untuk [JS06]."
+   ],
+   [
+    "Efisiensi isentropik ηs",
+    "0,82",
+    "Belum",
+    "Asumsi v10. Jensen (2003) memakai 0,75 [J03], J&S memakai 0,90 [JS06]. Pada 0,90 kilang butuh 127,1 MW, sama dengan 127 MW [OGJ07]."
+   ]
+  ],
+  "cek": [
+   [
+    "P2/P1 = 2,92; W = 14,959 MW; −31,27 → 24,43 °C",
+    null
+   ],
+   [
+    "Suction uap kering, superheat 10,0 K",
+    true
+   ],
+   [
+    "Volume suction 36,7 m3/s; SATE 2007: 36 m3/s untuk kompresor PR [SATE07]",
+    true
+   ]
+  ],
+  "var": {
+   "DV": "beban precooler, suhu air laut",
+   "MV": "kecepatan motor pr-m (bersama casing HP)",
+   "CV": "tekanan PR LP atau suhu NG setelah LP (kandidat SOC)"
+  },
+  "note": ""
+ },
+ "pr-k2": {
+  "fungsi": "Casing MP/HP kompresor PR. Discharge casing LP bercampur dengan uap MP (side stream) di dalam casing, lalu dinaikkan ke tekanan kondensor.",
+  "model": [
+   "F_{\\mathrm{S38}}\\,h_{\\mathrm{S38}} = F_{\\mathrm{S37}}\\,h_{\\mathrm{S37}} + F_{\\mathrm{S36}}\\,h_{\\mathrm{S36}}\\ \\text{(campur di side inlet)}",
+   "s(T_{2s},P_2,z) = s(T_1,P_1,z)",
+   "h_2 = h_1 + \\frac{h_{2s}-h_1}{\\eta_s}",
+   "W = F\\,(h_2-h_1)"
+  ],
+  "params": [
+   [
+    "Persamaan keadaan",
+    "Peng–Robinson",
+    "Terkonfirmasi",
+    "Pilihan pembimbing [P27]; benchmark SRK hanya untuk [JS06]."
+   ],
+   [
+    "Efisiensi isentropik ηs",
+    "0,82",
+    "Belum",
+    "Asumsi v10. Jensen (2003) memakai 0,75 [J03], J&S memakai 0,90 [JS06]. Pada 0,90 kilang butuh 127,1 MW, sama dengan 127 MW [OGJ07]."
+   ]
+  ],
+  "cek": [
+   [
+    "P2/P1 = 2,83; W = 41,408 MW; 8,21 → 68,59 °C",
+    null
+   ],
+   [
+    "Suction uap kering, superheat 19,8 K",
+    true
+   ],
+   [
+    "Volume suction tahap HP 36,9 m3/s",
+    null
+   ]
+  ],
+  "var": {
+   "DV": "sama dengan pr-k1",
+   "MV": "kecepatan motor pr-m",
+   "CV": "tekanan PR MP atau suhu NG setelah MP (kandidat SOC)"
+  },
+  "note": ""
+ },
+ "pr-m": {
+  "fungsi": "Motor listrik sinkron berkecepatan variabel yang memutar kompresor PR; dikendalikan kecepatan (SC) dan daya (JC). Listrik dari power island.",
+  "model": [
+   "P_e = \\frac{W_{\\mathrm{poros}}}{\\eta_m} \\le P_{e,\\mathrm{rating}}"
+  ],
+  "params": [
+   [
+    "Efisiensi motor",
+    "0,97",
+    "Belum",
+    "Asumsi v10 [V10]."
+   ],
+   [
+    "Rating",
+    "65 MWe",
+    "Terkonfirmasi",
+    "[SATE07]; total 2 × 65 + 32 MW (Siemens 2020). Siklus mana yang 32 MW belum dipastikan."
+   ]
+  ],
+  "cek": [
+   [
+    "Poros 56,366 MW, listrik 58,110 MWe dari 65 MWe",
+    true
+   ],
+   [
+    "Statoil 2002: beban 57 MW [ST02]; model 56,4 MW",
+    true
+   ]
+  ],
+  "var": {
+   "DV": "—",
+   "MV": "setpoint kecepatan",
+   "CV": "lihat kompresor"
+  },
+  "note": ""
+ },
+ "lr-k": {
+  "fungsi": "Kompresor LR: menaikkan uap LR dari tekanan shell lchx ke tekanan tinggi LR.",
+  "model": [
+   "s(T_{2s},P_2,z) = s(T_1,P_1,z)",
+   "h_2 = h_1 + \\frac{h_{2s}-h_1}{\\eta_s}",
+   "W = F\\,(h_2-h_1)"
+  ],
+  "params": [
+   [
+    "Persamaan keadaan",
+    "Peng–Robinson",
+    "Terkonfirmasi",
+    "Pilihan pembimbing [P27]; benchmark SRK hanya untuk [JS06]."
+   ],
+   [
+    "Efisiensi isentropik ηs",
+    "0,82",
+    "Belum",
+    "Asumsi v10. Jensen (2003) memakai 0,75 [J03], J&S memakai 0,90 [JS06]. Pada 0,90 kilang butuh 127,1 MW, sama dengan 127 MW [OGJ07]."
+   ]
+  ],
+  "cek": [
+   [
+    "P2/P1 = 9,45; W = 31,040 MW; −60,15 → 67,77 °C",
+    null
+   ],
+   [
+    "Suction uap kering, superheat 10,0 K",
+    true
+   ],
+   [
+    "Volume suction 45,3 m3/s; SATE 2007: 42 m3/s [SATE07]",
+    true
+   ],
+   [
+    "Rasio tekanan 9,45 dalam satu casing: tinggi; susunan tahap aktual belum diketahui",
+    null
+   ]
+  ],
+  "var": {
+   "DV": "beban lchx, suhu air laut",
+   "MV": "kecepatan lr-m (pada batas 32 MWe)",
+   "CV": "daya motor LR = maksimum (aktif) atau suhu NG setelah lchx"
+  },
+  "note": ""
+ },
+ "lr-m": {
+  "fungsi": "Motor listrik sinkron berkecepatan variabel yang memutar kompresor LR; dikendalikan kecepatan (SC) dan daya (JC). Listrik dari power island.",
+  "model": [
+   "P_e = \\frac{W_{\\mathrm{poros}}}{\\eta_m} \\le P_{e,\\mathrm{rating}}"
+  ],
+  "params": [
+   [
+    "Efisiensi motor",
+    "0,97",
+    "Belum",
+    "Asumsi v10 [V10]."
+   ],
+   [
+    "Rating",
+    "32 MWe",
+    "Terkonfirmasi",
+    "[SATE07]; total 2 × 65 + 32 MW (Siemens 2020). Siklus mana yang 32 MW belum dipastikan."
+   ]
+  ],
+  "cek": [
+   [
+    "Poros 31,040 MW, listrik 32,000 MWe dari 32 MWe",
+    true
+   ],
+   [
+    "Statoil 2002: beban 32 MW [ST02]; model 31,0 MW",
+    true
+   ],
+   [
+    "Batas motor LR aktif; harga bayangan 41,8 USD/jam per MWe",
+    null
+   ]
+  ],
+  "var": {
+   "DV": "—",
+   "MV": "setpoint kecepatan",
+   "CV": "lihat kompresor"
+  },
+  "note": ""
+ },
+ "lr-c": {
+  "fungsi": "Seawater cooler LR: mendinginkan LR panas dari discharge kompresor ke 12 °C. LR tetap uap (mengembun baru di precooler).",
+  "model": [
+   "Q = F_{\\mathrm{LR}}\\,(h_{in}-h_{out})",
+   "T_{out} = 12\\ ^\\circ\\mathrm{C}"
+  ],
+  "params": [
+   [
+    "Persamaan keadaan",
+    "Peng–Robinson",
+    "Terkonfirmasi",
+    "Pilihan pembimbing [P27]; benchmark SRK hanya untuk [JS06]."
+   ],
+   [
+    "Suhu keluar sisi proses",
+    "12 °C",
+    "Sebagian",
+    "Basis Statoil: gas dan refrigeran 12 °C di seksi dingin [J03]. Air laut 3–9 °C [TS20], titik tengah 6 °C [ASUMSI]."
+   ],
+   [
+    "Pressure drop seawater cooler",
+    "0,5 bar",
+    "Sebagian",
+    "[JS06] hlm. 1570, untuk model mereka."
+   ],
+   [
+    "Suhu air laut keluar maksimum",
+    "15 °C",
+    "Terkonfirmasi",
+    "[SFT04]"
+   ],
+   [
+    "c_p air laut",
+    "3995 J/(kg K)",
+    "Terkonfirmasi",
+    "[SH10]"
+   ]
+  ],
+  "cek": [
+   [
+    "67,77 → 12,00 °C, Q = 18,592 MW, air laut minimum 517 kg/s",
+    null
+   ],
+   [
+    "Keluar uap (S40 V)",
+    true
+   ]
+  ],
+  "var": {
+   "DV": "suhu air laut",
+   "MV": "laju air laut",
+   "CV": "suhu LR keluar (sw2, aktif)"
+  },
+  "note": ""
+ },
+ "lr-sd": {
+  "fungsi": "Suction drum LR: knock-out sebelum kompresor LR.",
+  "model": [
+   "F_{out}=F_{in},\\quad L_{\\mathrm{drain}} = 0"
+  ],
+  "params": [
+   [
+    "Superheat minimum di suction",
+    "10 K",
+    "Sebagian",
+    "Kendala model [JS06]; nilai kilang tidak diketahui."
+   ]
+  ],
+  "cek": [
+   [
+    "Uap kering, superheat 10,0 K",
+    true
+   ]
+  ],
+  "var": null,
+  "note": ""
+ },
+ "lchx": {
+  "fungsi": "Spiral-wound heat exchanger (SWHE) liquefaction. Tiga aliran di sisi tube didinginkan: gas alam mengembun menjadi cair, LR cair didinginkan lanjut (subcooled), dan SR yang dua fasa menjadi cair. Di sisi shell, LR setelah katup JT menguap dan keluar superheated ke kompresor LR. Tekanan NG di tube sekitar 60 bar.",
+  "model": [
+   "\\sum_{s\\in\\{\\mathrm{NG},\\mathrm{LR},\\mathrm{SR}\\}} F_s\\,(h_{s,in}-h_{s,out}) = Q = F_{\\mathrm{LR}}\\,h_{\\mathrm{S47}} - V h_{\\mathrm{S45}} - L h_{\\mathrm{S46}}",
+   "\\text{Node }j:\\ T_{h,j}-T_{c,j}\\ge\\Delta T_{\\min},\\quad UA = \\sum_j \\frac{Q/N}{\\mathrm{LMTD}_j}\\le UA_{\\max}",
+   "T_{\\mathrm{S47}} \\ge T_{\\mathrm{dew}} + 10\\ \\mathrm{K}"
+  ],
+  "params": [
+   [
+    "Persamaan keadaan",
+    "Peng–Robinson",
+    "Terkonfirmasi",
+    "Pilihan pembimbing [P27]; benchmark SRK hanya untuk [JS06]."
+   ],
+   [
+    "Pressure drop sisi panas per seksi",
+    "0,5 bar",
+    "Sebagian",
+    "[JS06] hlm. 1570."
+   ],
+   [
+    "Pressure drop sisi dingin",
+    "0,2 bar",
+    "Sebagian",
+    "[JS06] hlm. 1570."
+   ],
+   [
+    "Approach minimum di setiap node",
+    "2 K",
+    "Sebagian",
+    "1–2 K untuk exchanger modern [DTU]; 2 K dipilih di v10."
+   ],
+   [
+    "Jumlah interval duty sama",
+    "8",
+    "Belum",
+    "Pilihan numerik v10; pinch diperiksa di setiap node."
+   ],
+   [
+    "Batas UA (ukuran alat tetap)",
+    "1,08 × UA titik desain",
+    "Belum",
+    "Asumsi v10 (area.json): luas alat tidak diketahui."
+   ],
+   [
+    "UA LCHX (hasil / batas)",
+    "12,282 / 12,282 MW/K",
+    "hasil",
+    "mode_I.json"
+   ]
+  ],
+  "cek": [
+   [
+    "NG keluar cair (S07 L)",
+    true
+   ],
+   [
+    "LR keluar tube cair (S43 L)",
+    true
+   ],
+   [
+    "SR keluar tube cair (S55 L)",
+    true
+   ],
+   [
+    "Approach minimum 3,75 K ≥ 2 K",
+    true
+   ],
+   [
+    "UA pada batas; harga bayangan 82,0 USD/jam per MW/K",
+    null
+   ],
+   [
+    "Suhu NG keluar −85,0 °C; Statoil −80 °C [OGJ07]",
+    true
+   ]
+  ],
+  "var": {
+   "DV": "suhu NG masuk, laju gas",
+   "MV": "kecepatan lr-k, katup lr-jt, (FF-1)",
+   "CV": "suhu NG setelah lchx (usulan J&S: T_NG2), superheat LR"
+  },
+  "note": "Model 12 langkah penuh pada basis lain ada di equipment/04."
+ },
+ "lr-drum": {
+  "fungsi": "Separator LR setelah katup JT: memisahkan uap dan cairan supaya keduanya bisa disebar merata ke bundel tube lchx lewat distributor masing-masing. Kedua fasa bergabung lagi di shell.",
+  "model": [
+   "F = V + L",
+   "F z_i = V y_i + L x_i",
+   "y_i = K_i(T,P,x,y)\\, x_i\\ \\text{(kesetimbangan fugasitas PR)}",
+   "h_F = \\beta h_V + (1-\\beta) h_L\\ \\text{(adiabatik)}"
+  ],
+  "params": [
+   [
+    "Persamaan keadaan",
+    "Peng–Robinson",
+    "Terkonfirmasi",
+    "Pilihan pembimbing [P27]; benchmark SRK hanya untuk [JS06]."
+   ]
+  ],
+  "cek": [
+   [
+    "F = V + L: 5568.6 = 368.6 + 5199.9 mol/s (β = 6.62 %)",
+    null
+   ],
+   [
+    "Uap kaya C1, cairan kaya C2: pembagian komponen di drum ini relevan untuk outlet atau make-up selektif",
+    null
+   ]
+  ],
+  "var": null,
+  "note": "D6."
+ },
+ "lr-jt": {
+  "fungsi": "Katup JT LR: menurunkan tekanan LR cair subcooled ke tekanan shell lchx. Suhu turun karena flash sebagian.",
+  "model": [
+   "h_{out}=h_{in}",
+   "P_{out} = P_{\\mathrm{LR,low}} + \\Delta P_{\\mathrm{cold}}",
+   "(T_{out},\\beta) = \\mathrm{flash}_{PH}"
+  ],
+  "params": [
+   [
+    "Persamaan keadaan",
+    "Peng–Robinson",
+    "Terkonfirmasi",
+    "Pilihan pembimbing [P27]; benchmark SRK hanya untuk [JS06]."
+   ],
+   [
+    "Pressure drop sisi dingin",
+    "0,2 bar",
+    "Sebagian",
+    "[JS06] hlm. 1570."
+   ]
+  ],
+  "cek": [
+   [
+    "17,705 → 2,286 bar, −85,02 → −93,18 °C, β = 6,6 %",
+    null
+   ],
+   [
+    "Masuk cair (S43 L)",
+    true
+   ]
+  ],
+  "var": {
+   "DV": "laju LR, suhu tube",
+   "MV": "bukaan katup",
+   "CV": "superheat LR keluar shell = 10 K (sh3, aktif)"
+  },
+  "note": "v10: katup lr."
+ },
+ "sr-k1": {
+  "fungsi": "Kompresor SR tingkat 1: menaikkan uap SR dari tekanan shell schx ke tekanan menengah SR.",
+  "model": [
+   "s(T_{2s},P_2,z) = s(T_1,P_1,z)",
+   "h_2 = h_1 + \\frac{h_{2s}-h_1}{\\eta_s}",
+   "W = F\\,(h_2-h_1)"
+  ],
+  "params": [
+   [
+    "Persamaan keadaan",
+    "Peng–Robinson",
+    "Terkonfirmasi",
+    "Pilihan pembimbing [P27]; benchmark SRK hanya untuk [JS06]."
+   ],
+   [
+    "Efisiensi isentropik ηs",
+    "0,82",
+    "Belum",
+    "Asumsi v10. Jensen (2003) memakai 0,75 [J03], J&S memakai 0,90 [JS06]. Pada 0,90 kilang butuh 127,1 MW, sama dengan 127 MW [OGJ07]."
+   ]
+  ],
+  "cek": [
+   [
+    "P2/P1 = 14,38; W = 40,856 MW; −88,03 → 93,15 °C",
+    null
+   ],
+   [
+    "Suction uap kering, superheat 10,0 K",
+    true
+   ],
+   [
+    "Volume suction 43,0 m3/s; SATE 2007: 42 m3/s [SATE07]",
+    true
+   ],
+   [
+    "Rasio tekanan 14,38 pada satu tingkat: sangat tinggi; susunan aktual belum diketahui (tekanan menengah adalah variabel optimasi)",
+    null
+   ],
+   [
+    "Suhu discharge 93,1 °C",
+    null
+   ]
+  ],
+  "var": {
+   "DV": "beban schx, suhu air laut",
+   "MV": "kecepatan sr-m",
+   "CV": "suhu LNG = −155 °C (tc1, aktif)"
+  },
+  "note": ""
+ },
+ "sr-k2": {
+  "fungsi": "Kompresor SR tingkat 2: dari tekanan menengah (setelah intercooler) ke tekanan tinggi SR.",
+  "model": [
+   "s(T_{2s},P_2,z) = s(T_1,P_1,z)",
+   "h_2 = h_1 + \\frac{h_{2s}-h_1}{\\eta_s}",
+   "W = F\\,(h_2-h_1)"
+  ],
+  "params": [
+   [
+    "Persamaan keadaan",
+    "Peng–Robinson",
+    "Terkonfirmasi",
+    "Pilihan pembimbing [P27]; benchmark SRK hanya untuk [JS06]."
+   ],
+   [
+    "Efisiensi isentropik ηs",
+    "0,82",
+    "Belum",
+    "Asumsi v10. Jensen (2003) memakai 0,75 [J03], J&S memakai 0,90 [JS06]. Pada 0,90 kilang butuh 127,1 MW, sama dengan 127 MW [OGJ07]."
+   ]
+  ],
+  "cek": [
+   [
+    "P2/P1 = 1,97; W = 11,557 MW; 12,00 → 67,14 °C",
+    null
+   ],
+   [
+    "Suction uap kering, superheat 54,8 K",
+    true
+   ],
+   [
+    "Tekanan tinggi SR = 60 bar (batas atas aktif; harga bayangan 8,5 USD/jam per bar). SWHE sekitar 60 bar [OGJ07]",
+    true
+   ]
+  ],
+  "var": {
+   "DV": "—",
+   "MV": "kecepatan sr-m (satu poros dengan tingkat 1)",
+   "CV": "tekanan menengah SR (usulan J&S: P_SUB,m; kandidat SOC)"
+  },
+  "note": ""
+ },
+ "sr-m": {
+  "fungsi": "Motor listrik sinkron berkecepatan variabel yang memutar kompresor SR; dikendalikan kecepatan (SC) dan daya (JC). Listrik dari power island.",
+  "model": [
+   "P_e = \\frac{W_{\\mathrm{poros}}}{\\eta_m} \\le P_{e,\\mathrm{rating}}"
+  ],
+  "params": [
+   [
+    "Efisiensi motor",
+    "0,97",
+    "Belum",
+    "Asumsi v10 [V10]."
+   ],
+   [
+    "Rating",
+    "65 MWe",
+    "Terkonfirmasi",
+    "[SATE07]; total 2 × 65 + 32 MW (Siemens 2020). Siklus mana yang 32 MW belum dipastikan."
+   ]
+  ],
+  "cek": [
+   [
+    "Poros 52,413 MW, listrik 54,034 MWe dari 65 MWe",
+    true
+   ],
+   [
+    "Statoil 2002: beban 55 MW [ST02]; model 52,4 MW",
+    true
+   ]
+  ],
+  "var": {
+   "DV": "—",
+   "MV": "setpoint kecepatan",
+   "CV": "lihat kompresor"
+  },
+  "note": ""
+ },
+ "sr-ic": {
+  "fungsi": "Intercooler air laut SR: mendinginkan SR ke 12 °C di antara dua tingkat kompresi. SR tetap uap.",
+  "model": [
+   "Q = F_{\\mathrm{SR}}\\,(h_{in}-h_{out})",
+   "T_{out}=12\\ ^\\circ\\mathrm{C}"
+  ],
+  "params": [
+   [
+    "Persamaan keadaan",
+    "Peng–Robinson",
+    "Terkonfirmasi",
+    "Pilihan pembimbing [P27]; benchmark SRK hanya untuk [JS06]."
+   ],
+   [
+    "Suhu keluar sisi proses",
+    "12 °C",
+    "Sebagian",
+    "Basis Statoil: gas dan refrigeran 12 °C di seksi dingin [J03]. Air laut 3–9 °C [TS20], titik tengah 6 °C [ASUMSI]."
+   ],
+   [
+    "Pressure drop seawater cooler",
+    "0,5 bar",
+    "Sebagian",
+    "[JS06] hlm. 1570, untuk model mereka."
+   ],
+   [
+    "Suhu air laut keluar maksimum",
+    "15 °C",
+    "Terkonfirmasi",
+    "[SFT04]"
+   ],
+   [
+    "c_p air laut",
+    "3995 J/(kg K)",
+    "Terkonfirmasi",
+    "[SH10]"
+   ]
+  ],
+  "cek": [
+   [
+    "93,15 → 12,00 °C, Q = 22,783 MW, air laut minimum 634 kg/s",
+    null
+   ],
+   [
+    "Keluar uap",
+    true
+   ],
+   [
+    "Kendala v10: intercooler tidak boleh memanaskan (T discharge tingkat 1 ≥ suhu air laut)",
+    true
+   ]
+  ],
+  "var": {
+   "DV": "suhu air laut",
+   "MV": "laju air laut",
+   "CV": "suhu SR keluar (sw3, aktif)"
+  },
+  "note": ""
+ },
+ "sr-ac": {
+  "fungsi": "Aftercooler air laut SR: mendinginkan SR ke 12 °C setelah tingkat 2, sebelum precooler. SR tetap uap.",
+  "model": [
+   "Q = F_{\\mathrm{SR}}\\,(h_{in}-h_{out})",
+   "T_{out}=12\\ ^\\circ\\mathrm{C}"
+  ],
+  "params": [
+   [
+    "Persamaan keadaan",
+    "Peng–Robinson",
+    "Terkonfirmasi",
+    "Pilihan pembimbing [P27]; benchmark SRK hanya untuk [JS06]."
+   ],
+   [
+    "Suhu keluar sisi proses",
+    "12 °C",
+    "Sebagian",
+    "Basis Statoil: gas dan refrigeran 12 °C di seksi dingin [J03]. Air laut 3–9 °C [TS20], titik tengah 6 °C [ASUMSI]."
+   ],
+   [
+    "Pressure drop seawater cooler",
+    "0,5 bar",
+    "Sebagian",
+    "[JS06] hlm. 1570, untuk model mereka."
+   ],
+   [
+    "Suhu air laut keluar maksimum",
+    "15 °C",
+    "Terkonfirmasi",
+    "[SFT04]"
+   ],
+   [
+    "c_p air laut",
+    "3995 J/(kg K)",
+    "Terkonfirmasi",
+    "[SH10]"
+   ]
+  ],
+  "cek": [
+   [
+    "67,14 → 12,00 °C, Q = 17,327 MW, air laut minimum 482 kg/s",
+    null
+   ],
+   [
+    "Keluar uap",
+    true
+   ]
+  ],
+  "var": {
+   "DV": "suhu air laut",
+   "MV": "laju air laut",
+   "CV": "suhu SR keluar (sw4, aktif)"
+  },
+  "note": ""
+ },
+ "sr-sd": {
+  "fungsi": "Suction drum SR: knock-out sebelum tingkat 1.",
+  "model": [
+   "F_{out}=F_{in},\\quad L_{\\mathrm{drain}}=0"
+  ],
+  "params": [
+   [
+    "Superheat minimum di suction",
+    "10 K",
+    "Sebagian",
+    "Kendala model [JS06]; nilai kilang tidak diketahui."
+   ]
+  ],
+  "cek": [
+   [
+    "Uap kering, superheat 10,0 K",
+    true
+   ]
+  ],
+  "var": null,
+  "note": ""
+ },
+ "schx": {
+  "fungsi": "Spiral-wound heat exchanger (SWHE) subcooling. Di sisi tube, LNG cair didinginkan lanjut ke −155 °C dan SR cair juga. Di sisi shell, SR setelah ekspansi menguap dan keluar superheated ke kompresor SR. Produk LNG keluar pada sekitar 60 bar, N2 masih di dalamnya.",
+  "model": [
+   "\\sum_{s\\in\\{\\mathrm{NG},\\mathrm{SR}\\}} F_s\\,(h_{s,in}-h_{s,out}) = Q = F_{\\mathrm{SR}}\\,h_{\\mathrm{S62}} - V h_{\\mathrm{S60}} - L h_{\\mathrm{S61}}",
+   "\\text{Node }j:\\ T_{h,j}-T_{c,j}\\ge\\Delta T_{\\min},\\quad UA\\le UA_{\\max}",
+   "T_{\\mathrm{S10}}\\le -155\\ ^\\circ\\mathrm{C}"
+  ],
+  "params": [
+   [
+    "Persamaan keadaan",
+    "Peng–Robinson",
+    "Terkonfirmasi",
+    "Pilihan pembimbing [P27]; benchmark SRK hanya untuk [JS06]."
+   ],
+   [
+    "Pressure drop sisi panas per seksi",
+    "0,5 bar",
+    "Sebagian",
+    "[JS06] hlm. 1570."
+   ],
+   [
+    "Pressure drop sisi dingin",
+    "0,2 bar",
+    "Sebagian",
+    "[JS06] hlm. 1570."
+   ],
+   [
+    "Approach minimum di setiap node",
+    "2 K",
+    "Sebagian",
+    "1–2 K untuk exchanger modern [DTU]; 2 K dipilih di v10."
+   ],
+   [
+    "Jumlah interval duty sama",
+    "8",
+    "Belum",
+    "Pilihan numerik v10; pinch diperiksa di setiap node."
+   ],
+   [
+    "Batas UA (ukuran alat tetap)",
+    "1,08 × UA titik desain",
+    "Belum",
+    "Asumsi v10 (area.json): luas alat tidak diketahui."
+   ],
+   [
+    "UA SCHX (hasil / batas)",
+    "9,614 / 9,614 MW/K",
+    "hasil",
+    "mode_I.json"
+   ],
+   [
+    "Suhu LNG maksimum",
+    "−155 °C",
+    "Terkonfirmasi",
+    "[JS06], [OGJ07]"
+   ]
+  ],
+  "cek": [
+   [
+    "LNG cair −155 °C (S10 L)",
+    true
+   ],
+   [
+    "Approach minimum 3,01 K ≥ 2 K",
+    true
+   ],
+   [
+    "Batas suhu LNG aktif; harga bayangan 248,3 USD/jam per K: setiap 1 K lebih dingin dari perlu memakan biaya sebesar ini",
+    null
+   ],
+   [
+    "UA pada batas; harga bayangan 168,6 USD/jam per MW/K",
+    null
+   ]
+  ],
+  "var": {
+   "DV": "laju gas, suhu NG masuk",
+   "MV": "kecepatan sr-m, katup sr-byp, (FF-2)",
+   "CV": "suhu LNG (aktif), superheat SR"
+  },
+  "note": "Model 12 langkah penuh pada basis lain ada di equipment/05."
+ },
+ "sr-drum": {
+  "fungsi": "Separator SR setelah expander/katup JT: memisahkan uap dan cairan sebelum didistribusikan ke shell schx (25-VD-114 [HAV23], tag kemungkinan).",
+  "model": [
+   "F = V + L",
+   "F z_i = V y_i + L x_i",
+   "y_i = K_i x_i\\ \\text{(PR)}"
+  ],
+  "params": [
+   [
+    "Persamaan keadaan",
+    "Peng–Robinson",
+    "Terkonfirmasi",
+    "Pilihan pembimbing [P27]; benchmark SRK hanya untuk [JS06]."
+   ]
+  ],
+  "cek": [
+   [
+    "F = V + L: 6177.5 = 399.7 + 5777.8 mol/s (β = 6.47 %)",
+    null
+   ],
+   [
+    "Uap kaya N2 (y_N2 = 0,6155): vent uap di sini akan membuang N2 lebih dulu (relevan untuk outlet SR)",
+    null
+   ]
+  ],
+  "var": null,
+  "note": "D6."
+ },
+ "sr-exp": {
+  "fungsi": "Liquid expander SR dengan generator (25-CT-101 [HAV23]): menurunkan tekanan SR cair sambil menghasilkan kerja, sehingga cairan keluar lebih dingin dan fraksi uap lebih kecil dibanding katup.",
+  "model": [
+   "h_{2s} = h(P_2, s_1)",
+   "h_2 = h_1 - \\eta_{\\mathrm{exp}}\\,(h_1-h_{2s})",
+   "W_{\\mathrm{exp}} = F\\,(h_1-h_2)"
+  ],
+  "params": [
+   [
+    "Persamaan keadaan",
+    "Peng–Robinson",
+    "Terkonfirmasi",
+    "Pilihan pembimbing [P27]; benchmark SRK hanya untuk [JS06]."
+   ],
+   [
+    "Efisiensi expander",
+    "0,76",
+    "Belum",
+    "Uji terpisah v10 (docs/09) [ASUMSI]."
+   ]
+  ],
+  "cek": [
+   [
+    "Aliran 0 pada basis terpadu v10 (D5)",
+    null
+   ]
+  ],
+  "var": {
+   "DV": "—",
+   "MV": "kecepatan/beban generator",
+   "CV": "superheat SR (bersama sr-byp)"
+  },
+  "note": "D5."
+ },
+ "sr-byp": {
+  "fungsi": "Katup bypass JT SR (25-PV-1282B [HAV23]), paralel dengan expander. Di basis v10 seluruh SR lewat katup ini.",
+  "model": [
+   "h_{out}=h_{in}",
+   "P_{out}=P_{\\mathrm{SR,low}}+\\Delta P_{\\mathrm{cold}}"
+  ],
+  "params": [
+   [
+    "Persamaan keadaan",
+    "Peng–Robinson",
+    "Terkonfirmasi",
+    "Pilihan pembimbing [P27]; benchmark SRK hanya untuk [JS06]."
+   ],
+   [
+    "Pressure drop sisi dingin",
+    "0,2 bar",
+    "Sebagian",
+    "[JS06] hlm. 1570."
+   ]
+  ],
+  "cek": [
+   [
+    "57,500 → 2,349 bar, −155,00 → −158,89 °C, β = 6,5 %",
+    null
+   ],
+   [
+    "Masuk cair (S56 L)",
+    true
+   ]
+  ],
+  "var": {
+   "DV": "laju SR",
+   "MV": "bukaan katup",
+   "CV": "superheat SR keluar shell = 10 K (sh4, aktif)"
+  },
+  "note": "v10: katup sr."
+ },
+ "ff-1 + rv-1": {
+  "fungsi": "Ratio control make-up loop LR: satu katup di jalur make-up, setpoint aliran = rasio × aliran sirkulasi loop (wild). Make-up masuk di masukan tube LR di lchx. Pada basis v10 rasionya nol, jadi komposisi loop tetap. Inilah jalur yang mengubah komposisi refrigeran (fase 2c).",
+  "model": [
+   "\\dot m_{\\mathrm{mk}} = R\\cdot F_{\\mathrm{wild}}",
+   "\\frac{dM}{dt} = \\dot m_{\\mathrm{mk}} - \\dot m_{\\mathrm{out}}",
+   "\\frac{d(M x_i)}{dt} = \\dot m_{\\mathrm{mk}} z_i - \\dot m_{\\mathrm{out}} y_i",
+   "\\text{Steady: } z_i = y_i \\text{ bila make-up kontinu; komposisi loop berpindah ke arah } z"
+  ],
+  "params": [
+   [
+    "Komposisi sumber",
+    "0,0181 / 0,9462 / 0,0280 / 0,0077",
+    "Sebagian",
+    "NG umpan [J03]"
+   ],
+   [
+    "Outlet loop",
+    "belum diketahui",
+    "Belum",
+    "\"perlu identifikasi outletnya\" [P27]"
+   ]
+  ],
+  "cek": [
+   [
+    "Aliran wild 5.568,6 mol/s (S47)",
+    null
+   ],
+   [
+    "Aliran make-up 0 pada basis v10",
+    null
+   ],
+   [
+    "Setelah katup: 18,205 bar, −92,22 °C, fasa 2P (β = 0,972)",
+    null
+   ]
+  ],
+  "var": {
+   "DV": "aliran sirkulasi, kehilangan inventori, komposisi umpan",
+   "MV": "bukaan katup make-up",
+   "CV": "rasio make-up / sirkulasi (dasar), atau komposisi atau tekanan suction (lapis lambat; dipilih di fase 2d)"
+  },
+  "note": ""
+ },
+ "ff-2 + rv-2": {
+  "fungsi": "Ratio control make-up loop SR: satu katup di jalur make-up, setpoint aliran = rasio × aliran sirkulasi loop (wild). Make-up masuk di masukan tube SR di schx. Pada basis v10 rasionya nol, jadi komposisi loop tetap. Inilah jalur yang mengubah komposisi refrigeran (fase 2c).",
+  "model": [
+   "\\dot m_{\\mathrm{mk}} = R\\cdot F_{\\mathrm{wild}}",
+   "\\frac{dM}{dt} = \\dot m_{\\mathrm{mk}} - \\dot m_{\\mathrm{out}}",
+   "\\frac{d(M x_i)}{dt} = \\dot m_{\\mathrm{mk}} z_i - \\dot m_{\\mathrm{out}} y_i",
+   "\\text{Steady: } z_i = y_i \\text{ bila make-up kontinu; komposisi loop berpindah ke arah } z"
+  ],
+  "params": [
+   [
+    "Komposisi sumber",
+    "0,0181 / 0,9462 / 0,0280 / 0,0077",
+    "Sebagian",
+    "NG umpan [J03]"
+   ],
+   [
+    "Outlet loop",
+    "belum diketahui",
+    "Belum",
+    "\"perlu identifikasi outletnya\" [P27]"
+   ]
+  ],
+  "cek": [
+   [
+    "Aliran wild 6.177,5 mol/s (S62)",
+    null
+   ],
+   [
+    "Aliran make-up 0 pada basis v10",
+    null
+   ],
+   [
+    "Setelah katup: 58,000 bar, −85,34 °C, fasa L",
+    null
+   ]
+  ],
+  "var": {
+   "DV": "aliran sirkulasi, kehilangan inventori, komposisi umpan",
+   "MV": "bukaan katup make-up",
+   "CV": "rasio make-up / sirkulasi (dasar), atau komposisi atau tekanan suction (lapis lambat; dipilih di fase 2d)"
+  },
+  "note": ""
+ },
+ "ff-3 + rv-27": {
+  "fungsi": "Ratio control make-up loop PR: satu katup di jalur make-up, setpoint aliran = rasio × aliran sirkulasi loop (wild). Make-up masuk di header uap PR LP. Pada basis v10 rasionya nol, jadi komposisi loop tetap. Inilah jalur yang mengubah komposisi refrigeran (fase 2c).",
+  "model": [
+   "\\dot m_{\\mathrm{mk}} = R\\cdot F_{\\mathrm{wild}}",
+   "\\frac{dM}{dt} = \\dot m_{\\mathrm{mk}} - \\dot m_{\\mathrm{out}}",
+   "\\frac{d(M x_i)}{dt} = \\dot m_{\\mathrm{mk}} z_i - \\dot m_{\\mathrm{out}} y_i",
+   "\\text{Steady: } z_i = y_i \\text{ bila make-up kontinu; komposisi loop berpindah ke arah } z"
+  ],
+  "params": [
+   [
+    "Komposisi sumber",
+    "0,0000 / 0,9130 / 0,0590 / 0,0280",
+    "Belum",
+    "System 27 = NG tanpa N2 [P27]; komposisi pasti belum diketahui (v10 memakai umpan J&S tanpa N2, perlu diselaraskan)."
+   ],
+   [
+    "Outlet loop",
+    "belum diketahui",
+    "Belum",
+    "\"perlu identifikasi outletnya\" [P27]"
+   ]
+  ],
+  "cek": [
+   [
+    "Aliran wild 15.030,8 mol/s (S11)",
+    null
+   ],
+   [
+    "Aliran make-up 0 pada basis v10",
+    null
+   ]
+  ],
+  "var": {
+   "DV": "aliran sirkulasi, kehilangan inventori, komposisi umpan",
+   "MV": "bukaan katup make-up",
+   "CV": "rasio make-up / sirkulasi (dasar), atau komposisi atau tekanan suction (lapis lambat; dipilih di fase 2d)"
+  },
+  "note": ""
+ }
+}

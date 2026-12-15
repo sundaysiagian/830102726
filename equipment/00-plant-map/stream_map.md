@@ -233,7 +233,7 @@ Dokumen ini memetakan setiap garis pada P&ID System 25 yang sudah ditinjau menja
 - Daya poros = 14,958 + 41,408 = 56,366 MW; listrik = poros / 0,97 = 58,110 MWe; rating 65 MWe; sisa 6,890 MWe
 
 **lr-m**, Motor listrik (SC, JC). Masuk -; keluar -. Lingkup: di dalam subsistem kompresor. v10: batas motor.
-- Daya poros = 31,040 = 31,040 MW; listrik = poros / 0,97 = 32,000 MWe; rating 32 MWe; sisa −0,000 MWe
+- Daya poros = 31,040 = 31,040 MW; listrik = poros / 0,97 = 32,000 MWe; rating 32 MWe; sisa 0,000 MWe
 
 **sr-m**, Motor listrik (SC, JC). Masuk -; keluar -. Lingkup: di dalam subsistem kompresor. v10: batas motor.
 - Daya poros = 40,856 + 11,557 = 52,413 MW; listrik = poros / 0,97 = 54,034 MWe; rating 65 MWe; sisa 10,966 MWe
