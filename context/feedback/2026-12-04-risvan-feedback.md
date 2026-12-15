@@ -2,7 +2,7 @@
 
 Verbatim as typed by GOY right after the meeting (Indonesian). The supervisor was very satisfied
 with equipment 1 (`equipment/01-seawater-cooler/`): its format and method are the reference for
-every later equipment and for the plantwide model. English reading of each line: HANDOFF.md section 5.
+every later equipment and for the plantwide model. English reading of each line: CONTEXT.md §4 (and context/history/HANDOFF-2026-12-15.md section 5).
 
 "Risvan was super satisfied. Here are the feedbacks:"
 

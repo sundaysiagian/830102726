@@ -1,6 +1,6 @@
 # B200 revisi 002 and B300 revisi 001 builders
 
-Templates: ITB B200-2026 and B300-2026 (W15/drive-download-20261215T072804Z-1-001), copied to
+Templates: ITB B200-2026 and B300-2026, in `course/templates/` (override with B200_TEMPLATE / B300_TEMPLATE). Earlier builds used copies at
 /home/claude/docs/src/t_b200.docx and t_b300.docx by the builder session.
 
 - `calc_b300.py` → fig/calc.json (AHP weights and CR, decision matrix, CPM schedule with float).

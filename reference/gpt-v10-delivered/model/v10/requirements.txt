@@ -1,6 +1,0 @@
-numpy==2.4.6
-scipy==1.17.1
-casadi==3.8.2
-matplotlib==3.10.8
-CoolProp==8.1.0
-pillow==12.1.0

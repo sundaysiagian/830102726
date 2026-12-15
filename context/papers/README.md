@@ -22,6 +22,19 @@ not in this repo.
 - linde-lng-technology-brochure.pdf: Linde, "LNG Technology" brochure. Process
   descriptions including MFC. Industrial source, not peer-reviewed.
 
+- jensen-skogestad-2009-dof-iecr.pdf: Jensen & Skogestad (2009), IECR 48, 6652–6659,
+  steady-state operational DOF of refrigeration cycles: composition DOFs (NC−1 per cycle), active
+  charge, and why composition is in practice "changed on a longer time scale by utilizing the makeup
+  system". **Primary source for composition as the slow layer.** Note to write.
+- jensen-2008-phd-optimal-operation-refrigeration-cycles.pdf: Jensen (2008), NTNU PhD thesis,
+  190 pp.: MFC and PRICO operation studies, composition held constant in operation. Note to write.
+- linde-coil-wound-heat-exchangers-brochure.pdf, linde-plate-fin-heat-exchangers-brochure.pdf:
+  Linde vendor brochures (SWHE / coil-wound for LCHX and SCHX; plate-fin for NG and refrigerant
+  precoolers). Industrial source, for equipment descriptions and typical ranges.
+
+Research note (web, 15 Dec 2026, composition / make-up practice / Hammerfest facts / EOS):
+`context/research/2026-12-15-composition-research.md`.
+
 ## Cited on the site, PDF not held
 Jensen & Skogestad 2007, 2009; Skogestad 2004 (plantwide control, CCE 28);
 Jacobsen & Skogestad 2011 (IECR, active-constraint regions); Dirza & Skogestad 2024

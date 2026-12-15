@@ -1,0 +1,6168 @@
+{
+  "method": "Region-based self-optimising control with robust setpoints (step 12, plantwide).\n\nsoc_region.py showed that, inside each active-constraint region, the exact-local combination H keeps\nthe loss below 1 USD/h under the benchmark noise when the active constraints are held exactly. Two\nthings fail once measurement error is admitted on the active constraints as well:\n1. the back-off on measured active constraints (superheat, Tng4, motor power) has a cost;\n2. constraints that are close to active but not controlled (LR suction pressure, refrigerant-precooler\n   area, SR motor) are crossed by the combined error.\nRobust setpoints in the sense of Govatsmark & Skogestad (2005) remove (2): every crossed constraint is\ntightened by the largest crossing seen over the cases of its region (plus 20 %), the region optimum is\nrecomputed with the tightened limits, H is designed again at that optimum, and the test is repeated\nuntil no case crosses a true limit. The loss is always measured against the re-optimised plant with\nthe true limits and no error, so it contains the cost of the back-off. The cost of each back-off is\nalso predicted from the Lagrange multipliers of the region optimum (shadow prices).\nError levels: SOC_LEVEL=benchmark (Verheyleweghen & Jaeschke 2019) or instrument (vendor accuracies\nlisted in REPORT.md WP0d).\n",
+  "level": "tlng0.6",
+  "constraint_errors": {
+    "T": 0.5,
+    "Pl": 0.004,
+    "Ph": 0.024,
+    "motor": 0.005,
+    "Tng4": 0.6
+  },
+  "regions": [
+    {
+      "representative": 0,
+      "margins_needed": {},
+      "cases": [
+        0,
+        1,
+        4,
+        6,
+        7,
+        8,
+        17,
+        18,
+        19,
+        20,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "active": [
+        "Tng4",
+        "sr.Ph",
+        "pr1.superheat",
+        "pr2.superheat",
+        "lr.superheat",
+        "sr.superheat",
+        "NGPC-MP.UA",
+        "NGPC-LP.UA",
+        "RPC-LP.lr5.valid",
+        "RPC-LP.sr5.valid",
+        "LCHX.UA",
+        "SCHX.UA",
+        "lr.motor",
+        "pr.cond"
+      ],
+      "free": 2,
+      "independent": [
+        "SR1.T2",
+        "F.pr2"
+      ],
+      "eig": [
+        0.0008843326671600896,
+        0.22618345157919545
+      ],
+      "H": [
+        [
+          -0.003271172540427841,
+          -0.004195877877672185,
+          -0.025378932246195307,
+          -7.074697663581436,
+          -3.114531438349069,
+          -0.007593486000440052,
+          -6.597866853148668,
+          0.0,
+          2.4744968335967283,
+          -7.502247909285651,
+          -0.002462838927249284,
+          -0.0001927272381414386,
+          -6.819555208804593e-05,
+          -0.0004168604887451239,
+          0.06777084223123882,
+          0.012994962908788672,
+          0.05355669848884237
+        ],
+        [
+          -1.2791314806705654,
+          -0.030586257631624588,
+          -4.348560260275393,
+          101.82039303015202,
+          -334.23023763194914,
+          -1.4186863274000034,
+          -448.92126904317877,
+          0.0,
+          -9.180531126695934,
+          -1175.2041640806126,
+          -0.02868058321534936,
+          -0.04616578050378378,
+          -0.0046019148790606545,
+          -0.08281642265039087,
+          0.2452826249583298,
+          0.8706425599804242,
+          3.511361207339532
+        ]
+      ],
+      "measurements": [
+        "Tng1",
+        "Tng2",
+        "Tng3",
+        "pr.Pm",
+        "pr.Pl",
+        "lr.Ph",
+        "lr.Pl",
+        "sr.Ph",
+        "sr.Pm",
+        "sr.Pl",
+        "F.pr1",
+        "F.pr2",
+        "F.lr",
+        "F.sr",
+        "PR.Tmix",
+        "LR.T2",
+        "SR1.T2"
+      ],
+      "iterations": [
+        {
+          "iteration": 0,
+          "tightened": {},
+          "failed": 0,
+          "crossed": {}
+        }
+      ],
+      "tightened": {},
+      "shadow_prices": [
+        {
+          "name": "Tng4",
+          "price": 248.25068799306464,
+          "error": 0.6,
+          "predicted": 148.9504127958388
+        },
+        {
+          "name": "sr.Ph",
+          "price": 8.520666445038536,
+          "error": 0.024,
+          "predicted": 0.20449599468092486
+        },
+        {
+          "name": "pr1.superheat",
+          "price": 6.920246663985725,
+          "error": 0.5,
+          "predicted": 3.4601233319928624
+        },
+        {
+          "name": "pr2.superheat",
+          "price": 7.900803442091608,
+          "error": 0.5,
+          "predicted": 3.950401721045804
+        },
+        {
+          "name": "lr.superheat",
+          "price": 6.192350992765014,
+          "error": 0.5,
+          "predicted": 3.096175496382507
+        },
+        {
+          "name": "sr.superheat",
+          "price": 24.685298416961498,
+          "error": 0.5,
+          "predicted": 12.342649208480749
+        },
+        {
+          "name": "NGPC-MP.UA",
+          "price": 1239.5890023597653,
+          "error": null,
+          "predicted": null
+        },
+        {
+          "name": "NGPC-LP.UA",
+          "price": 581.0899473892813,
+          "error": null,
+          "predicted": null
+        },
+        {
+          "name": "RPC-LP.lr5.valid",
+          "price": 0.42021680827386426,
+          "error": null,
+          "predicted": null
+        },
+        {
+          "name": "RPC-LP.sr5.valid",
+          "price": 8.3268843209037,
+          "error": null,
+          "predicted": null
+        },
+        {
+          "name": "LCHX.UA",
+          "price": 81.96025490783684,
+          "error": null,
+          "predicted": null
+        },
+        {
+          "name": "SCHX.UA",
+          "price": 168.62967571497543,
+          "error": null,
+          "predicted": null
+        },
+        {
+          "name": "lr.motor",
+          "price": 41.83810140374629,
+          "error": 0.16000000001480488,
+          "predicted": 6.694096225218815
+        },
+        {
+          "name": "pr.cond",
+          "price": 219.4378161446209,
+          "error": 0.024,
+          "predicted": 5.266507587470902
+        }
+      ],
+      "J_reference": 18259.20546208399,
+      "J_true_optimum": 18259.20546208393
+    },
+    {
+      "representative": 2,
+      "margins_needed": {},
+      "cases": [
+        2,
+        3,
+        5,
+        13,
+        14,
+        15,
+        16
+      ],
+      "active": [
+        "Tng4",
+        "sr.Ph",
+        "pr1.superheat",
+        "pr2.superheat",
+        "lr.superheat",
+        "sr.superheat",
+        "NGPC-MP.UA",
+        "NGPC-LP.UA",
+        "RPC-LP.sr5.valid",
+        "LCHX.UA",
+        "SCHX.UA",
+        "lr.motor",
+        "pr.cond"
+      ],
+      "free": 3,
+      "independent": [
+        "SR1.T2",
+        "F.sr",
+        "F.pr2"
+      ],
+      "eig": [
+        0.00038577638372981084,
+        0.0006632004903094426,
+        0.22748290723964953
+      ],
+      "H": [
+        [
+          0.018228750190464754,
+          -0.005929648922377036,
+          -0.03667861046997647,
+          -7.723189906928168,
+          -2.311835894569994,
+          2.1458605427558424,
+          -8.428376655486286,
+          0.0,
+          2.4227974746130427,
+          -8.370070798073794,
+          -0.0018994495924773119,
+          -0.00032960691531071603,
+          -0.00017572692915771398,
+          -0.0006724816206472116,
+          0.05258510770865934,
+          0.0480063229785576,
+          0.05488412899814944
+        ],
+        [
+          1.0138850694088666,
+          0.046893329687792785,
+          7.162546966443392,
+          158.81023325877172,
+          72.87597826625618,
+          -91.27018109659775,
+          1005.0781232974078,
+          0.0,
+          13.107367008632844,
+          1718.0030423665737,
+          -0.05618709788270594,
+          0.07951360243708508,
+          0.014180628253045897,
+          0.13609957375946696,
+          3.4121539008695514,
+          -3.319473701710215,
+          -5.113089606832911
+        ],
+        [
+          -1.9099529723122008,
+          -0.004867175228156877,
+          -0.04429909833350891,
+          595.4121360951867,
+          -831.2889392388025,
+          -159.22078121473547,
+          482.6264412712497,
+          0.0,
+          -1.4782629640663192,
+          -193.7582329090092,
+          -0.17962692467196262,
+          0.007140556209277169,
+          0.011558166521503727,
+          -0.0019862408419910396,
+          6.754736919422411,
+          -3.27995866565931,
+          0.5766597511731514
+        ]
+      ],
+      "measurements": [
+        "Tng1",
+        "Tng2",
+        "Tng3",
+        "pr.Pm",
+        "pr.Pl",
+        "lr.Ph",
+        "lr.Pl",
+        "sr.Ph",
+        "sr.Pm",
+        "sr.Pl",
+        "F.pr1",
+        "F.pr2",
+        "F.lr",
+        "F.sr",
+        "PR.Tmix",
+        "LR.T2",
+        "SR1.T2"
+      ],
+      "iterations": [
+        {
+          "iteration": 0,
+          "tightened": {},
+          "failed": 0,
+          "crossed": {}
+        }
+      ],
+      "tightened": {},
+      "shadow_prices": [
+        {
+          "name": "Tng4",
+          "price": 255.8502802016937,
+          "error": 0.6,
+          "predicted": 153.51016812101622
+        },
+        {
+          "name": "sr.Ph",
+          "price": 10.574852416596594,
+          "error": 0.024,
+          "predicted": 0.25379645799831824
+        },
+        {
+          "name": "pr1.superheat",
+          "price": 7.132142695937191,
+          "error": 0.5,
+          "predicted": 3.5660713479685957
+        },
+        {
+          "name": "pr2.superheat",
+          "price": 7.395821006330485,
+          "error": 0.5,
+          "predicted": 3.6979105031652426
+        },
+        {
+          "name": "lr.superheat",
+          "price": 6.357285208807069,
+          "error": 0.5,
+          "predicted": 3.1786426044035343
+        },
+        {
+          "name": "sr.superheat",
+          "price": 22.293881956362235,
+          "error": 0.5,
+          "predicted": 11.146940978181117
+        },
+        {
+          "name": "NGPC-MP.UA",
+          "price": 1280.9074398087662,
+          "error": null,
+          "predicted": null
+        },
+        {
+          "name": "NGPC-LP.UA",
+          "price": 620.4706918580198,
+          "error": null,
+          "predicted": null
+        },
+        {
+          "name": "RPC-LP.sr5.valid",
+          "price": 6.945853257688717,
+          "error": null,
+          "predicted": null
+        },
+        {
+          "name": "LCHX.UA",
+          "price": 83.0353215259988,
+          "error": null,
+          "predicted": null
+        },
+        {
+          "name": "SCHX.UA",
+          "price": 173.06241650384695,
+          "error": null,
+          "predicted": null
+        },
+        {
+          "name": "lr.motor",
+          "price": 47.50949642900317,
+          "error": 0.16000000001493941,
+          "predicted": 7.6015194293502715
+        },
+        {
+          "name": "pr.cond",
+          "price": 213.58212334177432,
+          "error": 0.024,
+          "predicted": 5.125970960202584
+        }
+      ],
+      "J_reference": 18876.683484857815,
+      "J_true_optimum": 18876.6834848578
+    },
+    {
+      "representative": 21,
+      "margins_needed": {},
+      "cases": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "active": [
+        "Tng4",
+        "sr.Ph",
+        "pr1.superheat",
+        "pr2.superheat",
+        "lr.superheat",
+        "sr.superheat",
+        "NGPC-MP.UA",
+        "NGPC-LP.UA",
+        "RPC-LP.sr5.valid",
+        "LCHX.UA",
+        "SCHX.UA",
+        "pr.motor",
+        "lr.motor",
+        "pr.cond"
+      ],
+      "free": 2,
+      "independent": [
+        "SR1.T2",
+        "F.pr2"
+      ],
+      "eig": [
+        0.0004805888868024409,
+        0.24334977168988828
+      ],
+      "H": [
+        [
+          0.018509675632413746,
+          -0.008064937067252332,
+          0.012761909736242385,
+          -4.1338565092263755,
+          -8.059718246881376,
+          0.6637375579411109,
+          -1.209772887943119,
+          0.0,
+          2.4816981839396637,
+          0.515113757816133,
+          -2.3192006945808248e-05,
+          0.0003087347278268061,
+          -3.965567799263021e-05,
+          0.00028998674592043506,
+          0.007824279764057748,
+          0.01211623054182247,
+          0.028243699758628105
+        ],
+        [
+          -3.0547801151075857,
+          0.06309761977414156,
+          2.968832477091794,
+          1061.3134916376741,
+          -1224.3747277297064,
+          -333.71325407206007,
+          1072.3415713430272,
+          0.0,
+          0.5557372026677369,
+          74.19955215995847,
+          -0.04022435121152081,
+          0.0435957186595025,
+          0.024601347158053333,
+          0.05382135389794769,
+          3.3753862316434162,
+          -6.980628659616325,
+          -0.21760951088483307
+        ]
+      ],
+      "measurements": [
+        "Tng1",
+        "Tng2",
+        "Tng3",
+        "pr.Pm",
+        "pr.Pl",
+        "lr.Ph",
+        "lr.Pl",
+        "sr.Ph",
+        "sr.Pm",
+        "sr.Pl",
+        "F.pr1",
+        "F.pr2",
+        "F.lr",
+        "F.sr",
+        "PR.Tmix",
+        "LR.T2",
+        "SR1.T2"
+      ],
+      "iterations": [
+        {
+          "iteration": 0,
+          "tightened": {},
+          "failed": 0,
+          "crossed": {}
+        }
+      ],
+      "tightened": {},
+      "shadow_prices": [
+        {
+          "name": "Tng4",
+          "price": 295.8621720048829,
+          "error": 0.6,
+          "predicted": 177.51730320292972
+        },
+        {
+          "name": "sr.Ph",
+          "price": 20.421861592906982,
+          "error": 0.024,
+          "predicted": 0.4901246782297676
+        },
+        {
+          "name": "pr1.superheat",
+          "price": 9.923468777920144,
+          "error": 0.5,
+          "predicted": 4.961734388960072
+        },
+        {
+          "name": "pr2.superheat",
+          "price": 9.256125296635084,
+          "error": 0.5,
+          "predicted": 4.628062648317542
+        },
+        {
+          "name": "lr.superheat",
+          "price": 8.00551223957436,
+          "error": 0.5,
+          "predicted": 4.00275611978718
+        },
+        {
+          "name": "sr.superheat",
+          "price": 9.389296609730689,
+          "error": 0.5,
+          "predicted": 4.6946483048653445
+        },
+        {
+          "name": "NGPC-MP.UA",
+          "price": 1518.8143734865369,
+          "error": null,
+          "predicted": null
+        },
+        {
+          "name": "NGPC-LP.UA",
+          "price": 770.4458618091769,
+          "error": null,
+          "predicted": null
+        },
+        {
+          "name": "RPC-LP.sr5.valid",
+          "price": 9.397949742097266,
+          "error": null,
+          "predicted": null
+        },
+        {
+          "name": "LCHX.UA",
+          "price": 100.99099137810002,
+          "error": null,
+          "predicted": null
+        },
+        {
+          "name": "SCHX.UA",
+          "price": 206.81906746845831,
+          "error": null,
+          "predicted": null
+        },
+        {
+          "name": "pr.motor",
+          "price": 20.114802041795535,
+          "error": 0.32500000003001994,
+          "predicted": 6.537310664187394
+        },
+        {
+          "name": "lr.motor",
+          "price": 78.15291678617649,
+          "error": 0.16000000001536005,
+          "predicted": 12.504466686988671
+        },
+        {
+          "name": "pr.cond",
+          "price": 254.6377552815522,
+          "error": 0.024,
+          "predicted": 6.111306126757253
+        }
+      ],
+      "J_reference": 19622.476063647875,
+      "J_true_optimum": 19622.476063647842
+    }
+  ],
+  "summary": {
+    "noise": {
+      "tested": 29,
+      "compared": 29,
+      "failed": 0,
+      "mean": 0.08170975571644296,
+      "maximum": 0.40028919560063514,
+      "regime_flags": 0
+    },
+    "back-off": {
+      "tested": 29,
+      "compared": 29,
+      "failed": 0,
+      "mean": 199.3173336184857,
+      "maximum": 247.42030593591335,
+      "regime_flags": 1
+    },
+    "both": {
+      "tested": 29,
+      "compared": 29,
+      "failed": 0,
+      "mean": 199.42622771453358,
+      "maximum": 444.92886689764055,
+      "regime_flags": 0
+    }
+  },
+  "cases": [
+    {
+      "case": 0,
+      "d": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "region": 0,
+      "policies": {
+        "noise": {
+          "status": "compared",
+          "loss": 0.07418222612614045,
+          "crossed": {},
+          "minDT": 2.9691561596062286,
+          "dW": -5.0353142057701916e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 118.14999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 60.0,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 32.0,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 23.97867818828672,
+              "error": 0.024
+            }
+          ]
+        },
+        "back-off": {
+          "status": "compared",
+          "loss": 190.91216059826183,
+          "crossed": {},
+          "minDT": 3.2407611164177865,
+          "dW": -0.00018523627844047041,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 24.002678188286723,
+              "error": 0.024
+            }
+          ]
+        },
+        "both": {
+          "status": "compared",
+          "loss": 15.121511155997723,
+          "crossed": {},
+          "minDT": 3.0190662913375093,
+          "dW": -0.00021092182549864447,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 24.002678188286723,
+              "error": 0.024
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": 1,
+      "d": [
+        309.82578586631314,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "region": 0,
+      "policies": {
+        "noise": {
+          "status": "compared",
+          "loss": 0.014179477468132973,
+          "crossed": {},
+          "minDT": 3.485921350023574,
+          "dW": 5.76814477994958e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 118.14999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 60.0,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 32.0,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 23.97867818828672,
+              "error": 0.024
+            }
+          ]
+        },
+        "back-off": {
+          "status": "compared",
+          "loss": 206.19045942149023,
+          "crossed": {},
+          "minDT": 3.301814257377572,
+          "dW": -0.00017159576941594423,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 24.002678188286723,
+              "error": 0.024
+            }
+          ]
+        },
+        "both": {
+          "status": "compared",
+          "loss": 359.2131189613465,
+          "crossed": {},
+          "minDT": 3.113109345325256,
+          "dW": 2.707644529209574e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 24.002678188286723,
+              "error": 0.024
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": 2,
+      "d": [
+        0.0,
+        3.0,
+        0.0,
+        0.0
+      ],
+      "region": 2,
+      "policies": {
+        "noise": {
+          "status": "compared",
+          "loss": 0.07480653402308235,
+          "crossed": {},
+          "minDT": 3.1163094062713697,
+          "dW": -0.00024465746335522454,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 118.14999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 60.0,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 32.0,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 25.550595010863617,
+              "setpoint": 25.550595010863617,
+              "error": 0.024
+            }
+          ]
+        },
+        "back-off": {
+          "status": "compared",
+          "loss": 195.56334991289623,
+          "crossed": {},
+          "minDT": 3.2022330870150455,
+          "dW": -1.8663833259324747e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 25.550595010863617,
+              "setpoint": 25.574595010863618,
+              "error": 0.024
+            }
+          ]
+        },
+        "both": {
+          "status": "compared",
+          "loss": 56.74131643383953,
+          "crossed": {},
+          "minDT": 2.594215603039231,
+          "dW": -0.0001014147269984278,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 25.550595010863617,
+              "setpoint": 25.574595010863618,
+              "error": 0.024
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": 3,
+      "d": [
+        0.0,
+        0.0,
+        2.0,
+        0.0
+      ],
+      "region": 2,
+      "policies": {
+        "noise": {
+          "status": "compared",
+          "loss": 0.38901073670058395,
+          "crossed": {},
+          "minDT": 3.0958125870235165,
+          "dW": 0.00013286940267676073,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 118.14999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 60.0,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 32.0,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 23.97867818828672,
+              "error": 0.024
+            }
+          ]
+        },
+        "back-off": {
+          "status": "compared",
+          "loss": 191.29015941743273,
+          "crossed": {},
+          "minDT": 3.230277847892552,
+          "dW": -5.494158861552023e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 24.002678188286723,
+              "error": 0.024
+            }
+          ]
+        },
+        "both": {
+          "status": "compared",
+          "loss": 395.30308442629394,
+          "crossed": {},
+          "minDT": 3.036705282183604,
+          "dW": 0.00011631499475583951,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 24.002678188286723,
+              "error": 0.024
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": 4,
+      "d": [
+        0.0,
+        0.0,
+        0.0,
+        0.002
+      ],
+      "region": 0,
+      "policies": {
+        "noise": {
+          "status": "compared",
+          "loss": 0.002909122882556403,
+          "crossed": {},
+          "minDT": 2.999289556257196,
+          "dW": -7.878284921503109e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 118.14999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 60.0,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 32.0,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 23.97867818828672,
+              "error": 0.024
+            }
+          ]
+        },
+        "back-off": {
+          "status": "compared",
+          "loss": 191.4033737381178,
+          "crossed": {},
+          "minDT": 3.241675384644907,
+          "dW": -0.00017868475191562538,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 24.002678188286723,
+              "error": 0.024
+            }
+          ]
+        },
+        "both": {
+          "status": "compared",
+          "loss": 10.52081632597401,
+          "crossed": {},
+          "minDT": 2.999361951864074,
+          "dW": 2.8685535170325238e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 24.002678188286723,
+              "error": 0.024
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": 5,
+      "d": [
+        -309.82578586631314,
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "region": 2,
+      "policies": {
+        "noise": {
+          "status": "compared",
+          "loss": 0.10004490310529945,
+          "crossed": {},
+          "minDT": 2.634713061752933,
+          "dW": -8.227868477206357e-06,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 118.14999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 60.0,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 32.0,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 23.97867818828672,
+              "error": 0.024
+            }
+          ]
+        },
+        "back-off": {
+          "status": "compared",
+          "loss": 180.14491025464667,
+          "crossed": {},
+          "minDT": 2.94563871455253,
+          "dW": -2.3215763945927392e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 24.002678188286723,
+              "error": 0.024
+            }
+          ]
+        },
+        "both": {
+          "status": "compared",
+          "loss": 39.88754763430552,
+          "crossed": {},
+          "minDT": 2.1812712752819152,
+          "dW": -3.655690241544107e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 24.002678188286723,
+              "error": 0.024
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": 6,
+      "d": [
+        -0.0,
+        -3.0,
+        -0.0,
+        -0.0
+      ],
+      "region": 0,
+      "policies": {
+        "noise": {
+          "status": "compared",
+          "loss": 0.024892998448194703,
+          "crossed": {},
+          "minDT": 3.0489406506424928,
+          "dW": -5.753825601573226e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 118.14999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 60.0,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 32.0,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 22.474351015407592,
+              "setpoint": 22.474351015407592,
+              "error": 0.024
+            }
+          ]
+        },
+        "back-off": {
+          "status": "compared",
+          "loss": 190.31182699222336,
+          "crossed": {},
+          "minDT": 3.2230364445041744,
+          "dW": -3.35859128881566e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 22.474351015407592,
+              "setpoint": 22.498351015407593,
+              "error": 0.024
+            }
+          ]
+        },
+        "both": {
+          "status": "compared",
+          "loss": 341.5685601643272,
+          "crossed": {},
+          "minDT": 3.0118964641273465,
+          "dW": 0.00014199855863239463,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 22.474351015407592,
+              "setpoint": 22.498351015407593,
+              "error": 0.024
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": 7,
+      "d": [
+        -0.0,
+        -0.0,
+        -2.0,
+        -0.0
+      ],
+      "region": 0,
+      "policies": {
+        "noise": {
+          "status": "compared",
+          "loss": 0.10592735792306485,
+          "crossed": {},
+          "minDT": 3.0739299420763473,
+          "dW": 6.86174734312317e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 118.14999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 60.0,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 32.0,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 23.97867818828672,
+              "error": 0.024
+            }
+          ]
+        },
+        "back-off": {
+          "status": "compared",
+          "loss": 191.7348471473415,
+          "crossed": {},
+          "minDT": 3.235909174784666,
+          "dW": -6.130657709491061e-06,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 24.002678188286723,
+              "error": 0.024
+            }
+          ]
+        },
+        "both": {
+          "status": "compared",
+          "loss": 377.0521310060212,
+          "crossed": {},
+          "minDT": 3.0624074921489353,
+          "dW": -2.3147628553488175e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 24.002678188286723,
+              "error": 0.024
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": 8,
+      "d": [
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.002
+      ],
+      "region": 0,
+      "policies": {
+        "noise": {
+          "status": "compared",
+          "loss": 0.14090250313529395,
+          "crossed": {},
+          "minDT": 2.9692694420668317,
+          "dW": 9.687545008318921e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 118.14999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 60.0,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 32.0,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 23.97867818828672,
+              "error": 0.024
+            }
+          ]
+        },
+        "back-off": {
+          "status": "compared",
+          "loss": 190.44708628306034,
+          "crossed": {},
+          "minDT": 3.239907737872855,
+          "dW": 2.567375975104369e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 24.002678188286723,
+              "error": 0.024
+            }
+          ]
+        },
+        "both": {
+          "status": "compared",
+          "loss": 35.226881832997606,
+          "crossed": {},
+          "minDT": 2.4573006574628664,
+          "dW": -3.24312344162081e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 24.002678188286723,
+              "error": 0.024
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": 9,
+      "d": [
+        -309.82578586631314,
+        -3.0,
+        -2.0,
+        -0.002
+      ],
+      "region": null,
+      "note": "no valid reference optimum"
+    },
+    {
+      "case": 10,
+      "d": [
+        -309.82578586631314,
+        -3.0,
+        -2.0,
+        0.002
+      ],
+      "region": null,
+      "note": "no valid reference optimum"
+    },
+    {
+      "case": 11,
+      "d": [
+        -309.82578586631314,
+        -3.0,
+        2.0,
+        -0.002
+      ],
+      "region": null,
+      "note": "no valid reference optimum"
+    },
+    {
+      "case": 12,
+      "d": [
+        -309.82578586631314,
+        -3.0,
+        2.0,
+        0.002
+      ],
+      "region": null,
+      "note": "no valid reference optimum"
+    },
+    {
+      "case": 13,
+      "d": [
+        -309.82578586631314,
+        3.0,
+        -2.0,
+        -0.002
+      ],
+      "region": 2,
+      "policies": {
+        "noise": {
+          "status": "compared",
+          "loss": 0.20559191362553975,
+          "crossed": {},
+          "minDT": 2.715466056038366,
+          "dW": -6.431608633761243e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 118.14999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 60.0,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 32.0,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 25.550595010863617,
+              "setpoint": 25.550595010863617,
+              "error": 0.024
+            }
+          ]
+        },
+        "back-off": {
+          "status": "compared",
+          "loss": 184.29008195116694,
+          "crossed": {},
+          "minDT": 3.0495008452243724,
+          "dW": -7.101174739432281e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 25.550595010863617,
+              "setpoint": 25.574595010863618,
+              "error": 0.024
+            }
+          ]
+        },
+        "both": {
+          "status": "compared",
+          "loss": 368.16951847474047,
+          "crossed": {},
+          "minDT": 2.9265123456268185,
+          "dW": 8.267057154398572e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 25.550595010863617,
+              "setpoint": 25.574595010863618,
+              "error": 0.024
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": 14,
+      "d": [
+        -309.82578586631314,
+        3.0,
+        -2.0,
+        0.002
+      ],
+      "region": 2,
+      "policies": {
+        "noise": {
+          "status": "compared",
+          "loss": 0.0426723793571,
+          "crossed": {},
+          "minDT": 2.6934949181657544,
+          "dW": 8.652844365997225e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 118.14999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 60.0,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 32.0,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 25.550595010863617,
+              "setpoint": 25.550595010863617,
+              "error": 0.024
+            }
+          ]
+        },
+        "back-off": {
+          "status": "compared",
+          "loss": 185.29944437277663,
+          "crossed": {},
+          "minDT": 3.057915534873416,
+          "dW": 4.255267404573715e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 25.550595010863617,
+              "setpoint": 25.574595010863618,
+              "error": 0.024
+            }
+          ]
+        },
+        "both": {
+          "status": "compared",
+          "loss": 348.3250403522652,
+          "crossed": {},
+          "minDT": 2.8762526213449746,
+          "dW": 3.906577836687575e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 25.550595010863617,
+              "setpoint": 25.574595010863618,
+              "error": 0.024
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": 15,
+      "d": [
+        -309.82578586631314,
+        3.0,
+        2.0,
+        -0.002
+      ],
+      "region": 2,
+      "policies": {
+        "noise": {
+          "status": "compared",
+          "loss": 0.11080985602166038,
+          "crossed": {},
+          "minDT": 2.848357670140871,
+          "dW": 1.1202423024769814e-06,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 118.14999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 60.0,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 32.0,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 25.550595010863617,
+              "setpoint": 25.550595010863617,
+              "error": 0.024
+            }
+          ]
+        },
+        "back-off": {
+          "status": "compared",
+          "loss": 184.28692574942033,
+          "crossed": {},
+          "minDT": 3.082033995583771,
+          "dW": 8.643648388328984e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 25.550595010863617,
+              "setpoint": 25.574595010863618,
+              "error": 0.024
+            }
+          ]
+        },
+        "both": {
+          "status": "compared",
+          "loss": 6.0428139709438256,
+          "crossed": {},
+          "minDT": 2.8647423666648706,
+          "dW": -0.0002503212835449631,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 25.550595010863617,
+              "setpoint": 25.574595010863618,
+              "error": 0.024
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": 16,
+      "d": [
+        -309.82578586631314,
+        3.0,
+        2.0,
+        0.002
+      ],
+      "region": 2,
+      "policies": {
+        "noise": {
+          "status": "compared",
+          "loss": 0.09400890002871165,
+          "crossed": {},
+          "minDT": 2.823486607353061,
+          "dW": -9.625955181036261e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 118.14999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 60.0,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 32.0,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 25.550595010863617,
+              "setpoint": 25.550595010863617,
+              "error": 0.024
+            }
+          ]
+        },
+        "back-off": {
+          "status": "compared",
+          "loss": 185.28212735244597,
+          "crossed": {},
+          "minDT": 3.0828267387607724,
+          "dW": 0.000271877095912032,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 25.550595010863617,
+              "setpoint": 25.574595010863618,
+              "error": 0.024
+            }
+          ]
+        },
+        "both": {
+          "status": "compared",
+          "loss": 58.658519434982736,
+          "crossed": {},
+          "minDT": 2.3202699591107034,
+          "dW": 0.0001329080210439315,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 25.550595010863617,
+              "setpoint": 25.574595010863618,
+              "error": 0.024
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": 17,
+      "d": [
+        309.82578586631314,
+        -3.0,
+        -2.0,
+        -0.002
+      ],
+      "region": 0,
+      "policies": {
+        "noise": {
+          "status": "compared",
+          "loss": 0.001163119883131003,
+          "crossed": {},
+          "minDT": 3.4531177203964916,
+          "dW": 6.190300709363328e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 118.14999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 60.0,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 32.0,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 22.474351015407592,
+              "setpoint": 22.474351015407592,
+              "error": 0.024
+            }
+          ]
+        },
+        "back-off": {
+          "status": "compared",
+          "loss": 206.01349146874782,
+          "crossed": {},
+          "minDT": 3.2793852970568906,
+          "dW": -0.00013230597173219394,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 22.474351015407592,
+              "setpoint": 22.498351015407593,
+              "error": 0.024
+            }
+          ]
+        },
+        "both": {
+          "status": "compared",
+          "loss": 358.7300453113421,
+          "crossed": {},
+          "minDT": 3.088077755445326,
+          "dW": -3.157491849492544e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 22.474351015407592,
+              "setpoint": 22.498351015407593,
+              "error": 0.024
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": 18,
+      "d": [
+        309.82578586631314,
+        -3.0,
+        -2.0,
+        0.002
+      ],
+      "region": 0,
+      "policies": {
+        "noise": {
+          "status": "compared",
+          "loss": 0.40028919560063514,
+          "crossed": {},
+          "minDT": 3.4395403646421414,
+          "dW": -7.430668520669315e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 118.14999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 60.0,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 32.0,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 22.474351015407592,
+              "setpoint": 22.474351015407592,
+              "error": 0.024
+            }
+          ]
+        },
+        "back-off": {
+          "status": "compared",
+          "loss": 207.11656427660273,
+          "crossed": {},
+          "minDT": 3.2821499641551384,
+          "dW": 0.0001606381549663638,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 22.474351015407592,
+              "setpoint": 22.498351015407593,
+              "error": 0.024
+            }
+          ]
+        },
+        "both": {
+          "status": "compared",
+          "loss": 399.2896909090159,
+          "crossed": {},
+          "minDT": 3.0577451368677373,
+          "dW": 0.00014838176613807263,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 22.474351015407592,
+              "setpoint": 22.498351015407593,
+              "error": 0.024
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": 19,
+      "d": [
+        309.82578586631314,
+        -3.0,
+        2.0,
+        -0.002
+      ],
+      "region": 0,
+      "policies": {
+        "noise": {
+          "status": "compared",
+          "loss": 0.012987582660571206,
+          "crossed": {},
+          "minDT": 3.468448943816668,
+          "dW": 1.7265292910906282e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 118.14999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 60.0,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 32.0,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 22.474351015407592,
+              "setpoint": 22.474351015407592,
+              "error": 0.024
+            }
+          ]
+        },
+        "back-off": {
+          "status": "compared",
+          "loss": 204.32357127198338,
+          "crossed": {},
+          "minDT": 3.2891801274524113,
+          "dW": -8.63888699313975e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 22.474351015407592,
+              "setpoint": 22.498351015407593,
+              "error": 0.024
+            }
+          ]
+        },
+        "both": {
+          "status": "compared",
+          "loss": 419.0179723791007,
+          "crossed": {},
+          "minDT": 3.1306371966251447,
+          "dW": -0.00013961249888438942,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 22.474351015407592,
+              "setpoint": 22.498351015407593,
+              "error": 0.024
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": 20,
+      "d": [
+        309.82578586631314,
+        -3.0,
+        2.0,
+        0.002
+      ],
+      "region": 0,
+      "policies": {
+        "noise": {
+          "status": "compared",
+          "loss": 0.006545307274791412,
+          "crossed": {},
+          "minDT": 3.4739350515604457,
+          "dW": -0.00012723140170578517,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 118.14999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 60.0,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 32.0,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 22.474351015407592,
+              "setpoint": 22.474351015407592,
+              "error": 0.024
+            }
+          ]
+        },
+        "back-off": {
+          "status": "compared",
+          "loss": 205.4125191841522,
+          "crossed": {},
+          "minDT": 3.29182738495102,
+          "dW": -2.8960086183360545e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 22.474351015407592,
+              "setpoint": 22.498351015407593,
+              "error": 0.024
+            }
+          ]
+        },
+        "both": {
+          "status": "compared",
+          "loss": 41.487533831194014,
+          "crossed": {},
+          "minDT": 3.0782291511208655,
+          "dW": 0.00023257173162960498,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 22.474351015407592,
+              "setpoint": 22.498351015407593,
+              "error": 0.024
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": 21,
+      "d": [
+        309.82578586631314,
+        3.0,
+        -2.0,
+        -0.002
+      ],
+      "region": 21,
+      "policies": {
+        "noise": {
+          "status": "compared",
+          "loss": 0.1694699244617368,
+          "crossed": {},
+          "minDT": 3.3368193870476404,
+          "dW": 9.577910361713293e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 118.14999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 60.0,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "pr.motor",
+              "limit": 65.0,
+              "setpoint": 65.0,
+              "error": 0.325
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 32.0,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 25.550595010863617,
+              "setpoint": 25.550595010863617,
+              "error": 0.024
+            }
+          ]
+        },
+        "back-off": {
+          "status": "compared",
+          "loss": 235.1333737315581,
+          "crossed": {},
+          "minDT": 3.149253297356637,
+          "dW": 7.938160050002807e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr.motor",
+              "limit": 65.0,
+              "setpoint": 64.675,
+              "error": 0.325
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 25.550595010863617,
+              "setpoint": 25.574595010863618,
+              "error": 0.024
+            }
+          ]
+        },
+        "both": {
+          "status": "compared",
+          "loss": 444.92886689764055,
+          "crossed": {},
+          "minDT": 3.0371158324296914,
+          "dW": -7.904387661028522e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr.motor",
+              "limit": 65.0,
+              "setpoint": 64.675,
+              "error": 0.325
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 25.550595010863617,
+              "setpoint": 25.574595010863618,
+              "error": 0.024
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": 22,
+      "d": [
+        309.82578586631314,
+        3.0,
+        -2.0,
+        0.002
+      ],
+      "region": 21,
+      "policies": {
+        "noise": {
+          "status": "compared",
+          "loss": 0.033991371925367275,
+          "crossed": {},
+          "minDT": 3.355314902918181,
+          "dW": -0.00014392271992846872,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 118.14999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 60.0,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "pr.motor",
+              "limit": 65.0,
+              "setpoint": 65.0,
+              "error": 0.325
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 32.0,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 25.550595010863617,
+              "setpoint": 25.550595010863617,
+              "error": 0.024
+            }
+          ]
+        },
+        "back-off": {
+          "status": "compared",
+          "loss": 234.11061356738355,
+          "crossed": {},
+          "minDT": 3.165561934354855,
+          "dW": -0.00012230252275458042,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr.motor",
+              "limit": 65.0,
+              "setpoint": 64.675,
+              "error": 0.325
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 25.550595010863617,
+              "setpoint": 25.574595010863618,
+              "error": 0.024
+            }
+          ]
+        },
+        "both": {
+          "status": "compared",
+          "loss": 56.95308527200541,
+          "crossed": {},
+          "minDT": 3.2768021817958726,
+          "dW": 0.0001101874631785904,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr.motor",
+              "limit": 65.0,
+              "setpoint": 64.675,
+              "error": 0.325
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 25.550595010863617,
+              "setpoint": 25.574595010863618,
+              "error": 0.024
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": 23,
+      "d": [
+        309.82578586631314,
+        3.0,
+        2.0,
+        -0.002
+      ],
+      "region": 21,
+      "policies": {
+        "noise": {
+          "status": "compared",
+          "loss": 0.00019605596389737912,
+          "crossed": {},
+          "minDT": 3.2504092797676805,
+          "dW": 8.068603497690674e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 118.14999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 60.0,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "pr.motor",
+              "limit": 65.0,
+              "setpoint": 65.0,
+              "error": 0.325
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 32.0,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 25.550595010863617,
+              "setpoint": 25.550595010863617,
+              "error": 0.024
+            }
+          ]
+        },
+        "back-off": {
+          "status": "compared",
+          "loss": 247.42030593591335,
+          "crossed": {},
+          "minDT": 3.0824647347704115,
+          "dW": 0.00013399878878317395,
+          "regime": [
+            {
+              "block": "LCHX.sr5",
+              "model": "L",
+              "site": "2P",
+              "beta": 0.0018769168627956597,
+              "T": 209.25030134758532,
+              "P": 58.27889480397313
+            },
+            {
+              "block": "LCHX.sr5.valid",
+              "crossed": 0.05146338654449778
+            }
+          ],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr.motor",
+              "limit": 65.0,
+              "setpoint": 64.675,
+              "error": 0.325
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 25.550595010863617,
+              "setpoint": 25.574595010863618,
+              "error": 0.024
+            }
+          ]
+        },
+        "both": {
+          "status": "compared",
+          "loss": 19.991181182918808,
+          "crossed": {},
+          "minDT": 3.2357626749630555,
+          "dW": -7.718020574998263e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr.motor",
+              "limit": 65.0,
+              "setpoint": 64.675,
+              "error": 0.325
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 25.550595010863617,
+              "setpoint": 25.574595010863618,
+              "error": 0.024
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": 24,
+      "d": [
+        309.82578586631314,
+        3.0,
+        2.0,
+        0.002
+      ],
+      "region": 21,
+      "policies": {
+        "noise": {
+          "status": "compared",
+          "loss": 0.02604374790826114,
+          "crossed": {},
+          "minDT": 3.2680662389631863,
+          "dW": -6.458741435722004e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 118.14999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 60.0,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "pr.motor",
+              "limit": 65.0,
+              "setpoint": 65.0,
+              "error": 0.325
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 32.0,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 25.550595010863617,
+              "setpoint": 25.550595010863617,
+              "error": 0.024
+            }
+          ]
+        },
+        "back-off": {
+          "status": "compared",
+          "loss": 246.21787698869957,
+          "crossed": {},
+          "minDT": 3.0980996237886416,
+          "dW": -8.976556486572917e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr.motor",
+              "limit": 65.0,
+              "setpoint": 64.675,
+              "error": 0.325
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 25.550595010863617,
+              "setpoint": 25.574595010863618,
+              "error": 0.024
+            }
+          ]
+        },
+        "both": {
+          "status": "compared",
+          "loss": 33.41093126677879,
+          "crossed": {},
+          "minDT": 3.1928986258506598,
+          "dW": -0.00018469982586566402,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr.motor",
+              "limit": 65.0,
+              "setpoint": 64.675,
+              "error": 0.325
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 25.550595010863617,
+              "setpoint": 25.574595010863618,
+              "error": 0.024
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": 25,
+      "d": [
+        6.196515717326263,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "region": 0,
+      "policies": {
+        "noise": {
+          "status": "compared",
+          "loss": 0.14873558327235514,
+          "crossed": {},
+          "minDT": 2.96504996960212,
+          "dW": 6.016627216354209e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 118.14999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 60.0,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 32.0,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 23.97867818828672,
+              "error": 0.024
+            }
+          ]
+        },
+        "back-off": {
+          "status": "compared",
+          "loss": 191.21045109768602,
+          "crossed": {},
+          "minDT": 3.2418356856967847,
+          "dW": 3.968902026940668e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 24.002678188286723,
+              "error": 0.024
+            }
+          ]
+        },
+        "both": {
+          "status": "compared",
+          "loss": 32.82516938203116,
+          "crossed": {},
+          "minDT": 3.066390838161226,
+          "dW": -5.636201157699361e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 24.002678188286723,
+              "error": 0.024
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": 26,
+      "d": [
+        0.0,
+        0.06,
+        0.0,
+        0.0
+      ],
+      "region": 0,
+      "policies": {
+        "noise": {
+          "status": "compared",
+          "loss": 0.030273114825831726,
+          "crossed": {},
+          "minDT": 2.9831212864287693,
+          "dW": 0.00011628186845769051,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 118.14999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 60.0,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 32.0,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 24.009451415622607,
+              "setpoint": 24.009451415622607,
+              "error": 0.024
+            }
+          ]
+        },
+        "back-off": {
+          "status": "compared",
+          "loss": 190.9238208866118,
+          "crossed": {},
+          "minDT": 3.2411343055419763,
+          "dW": 0.00018545563656857667,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 24.009451415622607,
+              "setpoint": 24.033451415622608,
+              "error": 0.024
+            }
+          ]
+        },
+        "both": {
+          "status": "compared",
+          "loss": 60.142804354465625,
+          "crossed": {},
+          "minDT": 2.504919797837232,
+          "dW": 0.00013318604962364589,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 24.009451415622607,
+              "setpoint": 24.033451415622608,
+              "error": 0.024
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": 27,
+      "d": [
+        0.0,
+        0.0,
+        0.04,
+        0.0
+      ],
+      "region": 0,
+      "policies": {
+        "noise": {
+          "status": "compared",
+          "loss": 0.005069351209385786,
+          "crossed": {},
+          "minDT": 3.0140282544522563,
+          "dW": -0.00011768580102966553,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 118.14999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 60.0,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 32.0,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 23.97867818828672,
+              "error": 0.024
+            }
+          ]
+        },
+        "back-off": {
+          "status": "compared",
+          "loss": 190.89665775514004,
+          "crossed": {},
+          "minDT": 3.2408968412914305,
+          "dW": -4.952457572926505e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 24.002678188286723,
+              "error": 0.024
+            }
+          ]
+        },
+        "both": {
+          "status": "compared",
+          "loss": 382.839840542998,
+          "crossed": {},
+          "minDT": 3.0821986696022066,
+          "dW": 6.544304750377705e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 24.002678188286723,
+              "error": 0.024
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": 28,
+      "d": [
+        0.0,
+        0.0,
+        0.0,
+        4e-05
+      ],
+      "region": 0,
+      "policies": {
+        "noise": {
+          "status": "compared",
+          "loss": 0.05901047023871797,
+          "crossed": {},
+          "minDT": 3.043290666227051,
+          "dW": -0.0002330721631835786,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 118.14999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 60.0,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 32.0,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 23.97867818828672,
+              "error": 0.024
+            }
+          ]
+        },
+        "back-off": {
+          "status": "compared",
+          "loss": 190.9217285086961,
+          "crossed": {},
+          "minDT": 3.240793227238953,
+          "dW": -0.000218268217139439,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 24.002678188286723,
+              "error": 0.024
+            }
+          ]
+        },
+        "both": {
+          "status": "compared",
+          "loss": 335.2607893062486,
+          "crossed": {},
+          "minDT": 3.013141439646958,
+          "dW": 2.9277292242113617e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 24.002678188286723,
+              "error": 0.024
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": 29,
+      "d": [
+        -6.196515717326263,
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "region": 0,
+      "policies": {
+        "noise": {
+          "status": "compared",
+          "loss": 0.017232318696187576,
+          "crossed": {},
+          "minDT": 2.980341256441619,
+          "dW": -0.0002451966283842921,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 118.14999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 60.0,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 32.0,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 23.97867818828672,
+              "error": 0.024
+            }
+          ]
+        },
+        "back-off": {
+          "status": "compared",
+          "loss": 190.6141669437602,
+          "crossed": {},
+          "minDT": 3.2397303155250796,
+          "dW": 6.412777196374009e-06,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 24.002678188286723,
+              "error": 0.024
+            }
+          ]
+        },
+        "both": {
+          "status": "compared",
+          "loss": 36.305617345908104,
+          "crossed": {},
+          "minDT": 2.4317189169732387,
+          "dW": 0.00016592122383940477,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 24.002678188286723,
+              "error": 0.024
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": 30,
+      "d": [
+        -0.0,
+        -0.06,
+        -0.0,
+        -0.0
+      ],
+      "region": 0,
+      "policies": {
+        "noise": {
+          "status": "compared",
+          "loss": 0.031641411584132584,
+          "crossed": {},
+          "minDT": 3.0308457964360684,
+          "dW": 2.1452208926575622e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 118.14999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 60.0,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 32.0,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.947931993752718,
+              "setpoint": 23.947931993752718,
+              "error": 0.024
+            }
+          ]
+        },
+        "back-off": {
+          "status": "compared",
+          "loss": 190.90048247605955,
+          "crossed": {},
+          "minDT": 3.2403880535983234,
+          "dW": -1.7813085236184634e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.947931993752718,
+              "setpoint": 23.97193199375272,
+              "error": 0.024
+            }
+          ]
+        },
+        "both": {
+          "status": "compared",
+          "loss": 372.79861647029975,
+          "crossed": {},
+          "minDT": 3.070129910554968,
+          "dW": -3.125165829942489e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.947931993752718,
+              "setpoint": 23.97193199375272,
+              "error": 0.024
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": 31,
+      "d": [
+        -0.0,
+        -0.0,
+        -0.04,
+        -0.0
+      ],
+      "region": 0,
+      "policies": {
+        "noise": {
+          "status": "compared",
+          "loss": 0.038568889005546225,
+          "crossed": {},
+          "minDT": 2.982914782211111,
+          "dW": 3.647573728926545e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 118.14999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 60.0,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 32.0,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 23.97867818828672,
+              "error": 0.024
+            }
+          ]
+        },
+        "back-off": {
+          "status": "compared",
+          "loss": 190.9276945080528,
+          "crossed": {},
+          "minDT": 3.2406666511789552,
+          "dW": 5.3612358499322e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 24.002678188286723,
+              "error": 0.024
+            }
+          ]
+        },
+        "both": {
+          "status": "compared",
+          "loss": 21.86022344542289,
+          "crossed": {},
+          "minDT": 3.0447415578050254,
+          "dW": -4.997485663693624e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 24.002678188286723,
+              "error": 0.024
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": 32,
+      "d": [
+        -0.0,
+        -0.0,
+        -0.0,
+        -4e-05
+      ],
+      "region": 0,
+      "policies": {
+        "noise": {
+          "status": "compared",
+          "loss": 0.008426562420936534,
+          "crossed": {},
+          "minDT": 3.0132623304109245,
+          "dW": 2.890774041475197e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 118.14999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 60.0,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.0,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 32.0,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 23.97867818828672,
+              "error": 0.024
+            }
+          ]
+        },
+        "back-off": {
+          "status": "compared",
+          "loss": 190.902603143757,
+          "crossed": {},
+          "minDT": 3.2407702461148205,
+          "dW": 8.716011564047221e-06,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 24.002678188286723,
+              "error": 0.024
+            }
+          ]
+        },
+        "both": {
+          "status": "compared",
+          "loss": 355.68737565006813,
+          "crossed": {},
+          "minDT": 3.0853316700140994,
+          "dW": -6.18446240139292e-05,
+          "regime": [],
+          "controlled": [
+            {
+              "name": "Tng4",
+              "limit": 118.14999999999998,
+              "setpoint": 117.54999999999998,
+              "error": 0.6
+            },
+            {
+              "name": "sr.Ph",
+              "limit": 60.0,
+              "setpoint": 59.976,
+              "error": 0.024
+            },
+            {
+              "name": "pr1.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "pr2.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "sr.superheat",
+              "limit": 10.0,
+              "setpoint": 10.5,
+              "error": 0.5
+            },
+            {
+              "name": "lr.motor",
+              "limit": 32.0,
+              "setpoint": 31.84,
+              "error": 0.16
+            },
+            {
+              "name": "pr.cond",
+              "limit": 23.97867818828672,
+              "setpoint": 24.002678188286723,
+              "error": 0.024
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

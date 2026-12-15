@@ -2,6 +2,49 @@
 
 Newest first. Each entry: date, decision, why, source (feedback file or paper).
 
+## 2026-12-15 (night) — realignment: composition is the core; per-equipment method; PR; repo cleaned
+
+GOY, after reading the full WhatsApp group chat (`context/feedback/whatsapp-group-chat.txt`) with Claude.
+Read `LESSONS.md` for the why.
+
+- **Core objective restated.** Refrigerant composition is an operating variable, moved through the
+  three ratio controls FF-1/FF-2/FF-3. That is the edge over Jensen & Skogestad 2006, who fixed it
+  (Pak Risvan 3 Oct and 14 Nov; B100 rev 2 already promised "composition changed via add/remove
+  ratio"). Every model so far (site JS, optim/mfc, v0.8, v0.9, v10) held composition fixed. That was
+  the main drift.
+- **Method.** Pak Risvan's 12 steps for every position on the P&ID, by ID/tag: 35 process units, 3
+  motors, 3 ratio-control loops. Per-position cards, not one template per type.
+  - **Full 12 steps** where cost is a concern (the unit or subsystem has an MV that moves the cost).
+  - **Steps 1–3 plus checks** for drums, separators, the mixing point and the accumulator.
+  - Unit costs are added where they separate. Otherwise the units are merged into a subsystem with
+    a new cost function (4 Dec).
+  - Ratio controls sit inside the subsystem of the loop they feed (8 Dec).
+  - Per-position models are split out of model v10's equations, not rebuilt.
+- **EOS: Peng-Robinson** for all Hammerfest work (GOY confirmed; Pak Risvan 28 Nov). SRK only for the
+  J&S 2006 benchmark replay.
+  - **Correction**: the 15 Dec (afternoon) entry below and the old AGENTS.md call v10 "SRK". v10's
+    plant model runs `choose('PR')`; SRK is used only in its J&S benchmark replays.
+- **Entry files.** `LESSONS.md` (must read first) and `CONTEXT.md` (full context) at the root.
+  HANDOFF.md and AGENTS.md moved to `context/history/`. AGENTS.md is now a pointer. CLAUDE.md holds
+  the site rules and pointers.
+- **Deleted** (in git at 7fa383f): `model/gpt-v0.8`, `model/v09`, `reference/gpt-v10-delivered`,
+  the B200-002/B300-001 drafts, `submissions/b200-001.pdf`, and the invalid composition test.
+  - Kept: v0.8's source lists (`context/sources-gpt-v08/`) and v0.9's 12-step notes
+    (`context/history/`).
+  - `optim/mfc` stays, because v10 and the equipment code import it.
+- **Added**:
+  - the WhatsApp chat;
+  - Jensen & Skogestad 2009 (DOF), the Jensen 2008 PhD thesis, the Linde CWHE and PFHE brochures;
+  - the Monev slides;
+  - the 2026 B100/B200/B300/logbook templates;
+  - Ford & Coulston 2024 (CC BY-NC-SA);
+  - the B100 digest;
+  - the 15 Dec research note.
+
+  The commercial textbooks are indexed in `course/textbooks/README.md`, not stored.
+- **Plan.** Phase 1 tidy-up (done), Phase 2 per-position models with composition, Phase 3
+  B200-002/B300-001 rebuild. Details in CONTEXT.md §15.
+
 ## 2026-11-28 (afternoon)
 - **Step 1 done: Verheyleweghen's model runs in CasADi + IPOPT and reproduces his thesis**
   (economic optimum and COP-max optimum, values and active bounds). Multi-start: single

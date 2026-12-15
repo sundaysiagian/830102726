@@ -8,7 +8,7 @@ from docx.oxml.ns import qn
 sys.path.insert(0, '/home/claude/docs')
 from lib import Builder, add_runs
 
-TEMPLATE = '/home/claude/docs/src/t_b300.docx'
+TEMPLATE = __import__('os').environ.get('B300_TEMPLATE', str(__import__('pathlib').Path(__file__).resolve().parents[3] / 'course' / 'templates' / 'B300-2026.docx'))
 OUT = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/docs/out/B300-TA2627.01.038-001.docx'
 PAGES = sys.argv[2] if len(sys.argv) > 2 else 'XX'
 TOC = json.load(open(sys.argv[3])) if len(sys.argv) > 3 else None

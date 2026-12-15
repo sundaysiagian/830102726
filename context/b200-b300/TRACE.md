@@ -1,8 +1,9 @@
 # B100 → B200 → B300 traceability (basis for B200 revisi 002 and B300 revisi 001)
 
-Written 15 Dec 2026. Numbers come from `model/v10/STATUS.md` and `model/v10/results/*.json` (rebuild:
-`python -I model/v10/run_all.py`). Templates: `W15/drive-download-20261215T072804Z-1-001/B200-2026.docx`
-and `B300-2026.docx`. Page limits: B200 Bab 1–2 ≤ 6 pages; B300 Bab 1–4 ≤ 8 pages. Appendices are not counted.
+Written 15 Dec 2026. **Superseded in part on 15 Dec (night)**: this chain is built on the fixed-composition v10
+basis and says "EO SRK" for the model (it is Peng-Robinson). Composition through ratio control must enter F1/SP1, the
+model description and the M1/M3 outputs (CONTEXT.md §13, §15). Use it as the structure, not as final numbers. Numbers come from `model/v10/STATUS.md` and `model/v10/results/*.json` (rebuild:
+`python -I model/v10/run_all.py`). Templates: `course/templates/B200-2026.docx` and `B300-2026.docx`. Page limits: B200 Bab 1–2 ≤ 6 pages; B300 Bab 1–4 ≤ 8 pages. Appendices are not counted.
 Documents in Bahasa Indonesia; this file is the reference any later session uses to continue.
 
 ## 0. Fixed inputs from B100 Rev. 2 (29 Okt 2026), not changed

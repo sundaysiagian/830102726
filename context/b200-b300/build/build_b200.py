@@ -5,7 +5,7 @@ import docx
 from lib import Builder, add_runs
 from docx.oxml.ns import qn
 
-TEMPLATE = '/home/claude/docs/src/t_b200.docx'
+TEMPLATE = __import__('os').environ.get('B200_TEMPLATE', str(__import__('pathlib').Path(__file__).resolve().parents[3] / 'course' / 'templates' / 'B200-2026.docx'))
 OUT = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/docs/out/B200-TA2627.01.038-002.docx'
 PAGES = sys.argv[2] if len(sys.argv) > 2 else 'XX'
 TOC = None
