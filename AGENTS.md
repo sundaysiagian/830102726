@@ -9,7 +9,7 @@ For every AI assistant working in this repository (Claude, GPT, Gemini, others).
 3. Then read only the files that CONTEXT.md names for your task.
 
 You work on top of what exists, as a member of the team. Do not invent a new flowsheet, naming or
-method. Extend `model/v10` and `optim/mfc` rather than starting a new model. Use the P&ID ids of
+method. Extend `model/v10` (it carries its own copy of `optim/mfc`) rather than starting a new model. Use the P&ID ids of
 `src/pid.js` in anything the supervisor sees.
 
 The previous version of this file is in `context/history/AGENTS-2026-12-15.md`.

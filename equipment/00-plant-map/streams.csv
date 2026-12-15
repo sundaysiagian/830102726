@@ -1,0 +1,64 @@
+id,nama,siklus,dari,ke,P_bar,T_C,fasa,fraksi_uap,F_mol_s,m_kg_s,MW_g_mol,zN2,zC1,zC2,zC3,H_kJ_mol,garis_PID,catatan
+S01,Gas umpan kering ke seawater cooler,ng,"pretreatment (hulu, di luar model)",feed-sw,62.500,40.00,V,1.0000,10327.5,174.19,16.867,0.0181,0.9462,0.0280,0.0077,-0.548,0,D8
+S02,Gas umpan keluar seawater cooler,ng,feed-sw,pc-ng (MP),62.000,12.00,V,1.0000,10327.5,174.19,16.867,0.0181,0.9462,0.0280,0.0077,-1.782,1,
+S03,NG di antara level MP dan LP,ng,pc-ng (MP),pc-ng (LP),61.500,-19.93,V,1.0000,10327.5,174.19,16.867,0.0181,0.9462,0.0280,0.0077,-3.283,,Di dalam blok pc-ng (tidak digambar terpisah).
+S04,NG hasil precooling,ng,pc-ng (LP),lchx (tube NG),61.000,-52.37,V,1.0000,10327.5,174.19,16.867,0.0181,0.9462,0.0280,0.0077,-5.198,2,Take-off FF-1 di jalur ini.
+S05,Take-off NG untuk make-up LR,ng,S04 (take-off),rv-1,61.000,-52.37,V,1.0000,0.0,0.00,16.867,0.0181,0.9462,0.0280,0.0077,-5.198,49,D7: aliran nol pada basis tunak v10.
+S06,Make-up NG ke loop LR,ng,rv-1,S42 (jalur LR sebelum lchx),18.205,-92.22,2P,0.9716,0.0,0.00,16.867,0.0181,0.9462,0.0280,0.0077,-5.198,50,D7. Setelah katup (isentalpik) pada tekanan jalur LR.
+S07,NG cair,ng,lchx (tube NG),schx (tube NG),60.500,-85.02,L,0.0000,10327.5,174.19,16.867,0.0181,0.9462,0.0280,0.0077,-9.767,47,Take-off FF-2 di jalur ini.
+S08,Take-off NG cair untuk make-up SR,ng,S07 (take-off),rv-2,60.500,-85.02,L,0.0000,0.0,0.00,16.867,0.0181,0.9462,0.0280,0.0077,-9.767,52,D7.
+S09,Make-up NG ke loop SR,ng,rv-2,S55 (jalur SR sebelum schx),58.000,-85.34,L,0.0000,0.0,0.00,16.867,0.0181,0.9462,0.0280,0.0077,-9.767,53,D7. Setelah katup (isentalpik) pada tekanan jalur SR.
+S10,Produk LNG,ng,schx (tube NG),lng-out (batas model),60.000,-155.00,L,0.0000,10327.5,174.19,16.867,0.0181,0.9462,0.0280,0.0077,-14.461,48,N2 masih di dalam produk.
+S11,Discharge kompresor PR,pr,pr-k2,pr-c1,23.979,68.59,V,1.0000,15030.8,508.58,33.836,0.0000,0.0000,0.7314,0.2686,1.089,21,
+S12,PR di antara seawater cooler (uap jenuh),pr,pr-c1,pr-c2,23.729,24.85,V,1.0000,15030.8,508.58,33.836,0.0000,0.0000,0.7314,0.2686,-2.197,22,D4: v10 menggabungkan pr-c1 dan pr-c2; titik antara [ASUMSI].
+S13,PR terkondensasi ke akumulator,pr,pr-c2,pr-acc,23.479,12.00,L,0.0000,15030.8,508.58,33.836,0.0000,0.0000,0.7314,0.2686,-13.019,23,
+S14,PR cair dari akumulator,pr,pr-acc,"pc-ref (MP, lintasan panas PR)",23.479,12.00,L,0.0000,15030.8,508.58,33.836,0.0000,0.0000,0.7314,0.2686,-13.019,3 4,D1: di P&ID lewat pr-aux1/pr-aux2; di v10 lewat pc-ref.
+S15,PR cair setelah subcooling MP,pr,pc-ref (MP),titik bagi MP,22.979,-19.93,L,0.0000,15030.8,508.58,33.836,0.0000,0.0000,0.7314,0.2686,-16.379,,D1.
+S16,PR cair ke katup lv1,pr,titik bagi MP,lv1,22.979,-19.93,L,0.0000,1097.7,37.14,33.836,0.0000,0.0000,0.7314,0.2686,-16.379,5,D1: P&ID lewat pr-aux1.
+S17,PR cair ke katup lv3,pr,titik bagi MP,lv3,22.979,-19.93,L,0.0000,8327.8,281.78,33.836,0.0000,0.0000,0.7314,0.2686,-16.379,7,D1: P&ID lewat pr-aux2.
+S18,PR cair ke subcooling LP,pr,titik bagi MP,"pc-ref (LP, lintasan panas PR)",22.979,-19.93,L,0.0000,5605.3,189.66,33.836,0.0000,0.0000,0.7314,0.2686,-16.379,,D1.
+S19,PR cair setelah subcooling LP,pr,pc-ref (LP),titik bagi LP,22.479,-52.37,L,0.0000,5605.3,189.66,33.836,0.0000,0.0000,0.7314,0.2686,-19.203,,D1.
+S20,PR cair ke katup lv2,pr,titik bagi LP,lv2,22.479,-52.37,L,0.0000,1247.3,42.20,33.836,0.0000,0.0000,0.7314,0.2686,-19.203,6,D2: di P&ID cabang dari jalur MP (keadaan S16).
+S21,PR cair ke katup lv4,pr,titik bagi LP,lv4,22.479,-52.37,L,0.0000,4358.0,147.46,33.836,0.0000,0.0000,0.7314,0.2686,-19.203,8,
+S22,PR setelah lv1 ke drum td1,pr,lv1,td1,8.687,-26.81,2P,0.0520,1097.7,37.14,33.836,0.0000,0.0000,0.7314,0.2686,-16.379,5,
+S23,PR setelah lv2 ke drum td2,pr,lv2,td2,3.102,-57.55,2P,0.0339,1247.3,42.20,33.836,0.0000,0.0000,0.7314,0.2686,-19.203,6,
+S24,PR setelah lv3 ke drum td3,pr,lv3,td3,8.687,-26.81,2P,0.0520,8327.8,281.78,33.836,0.0000,0.0000,0.7314,0.2686,-16.379,7,
+S25,PR setelah lv4 ke drum td4,pr,lv4,td4,3.102,-57.55,2P,0.0339,4358.0,147.46,33.836,0.0000,0.0000,0.7314,0.2686,-19.203,8,
+S26,Uap PR MP dari td1,pr,td1 (+ kanal MP pc-ng),header uap MP,8.487,-1.61,V,1.0000,1097.7,37.14,33.836,0.0000,0.0000,0.7314,0.2686,-2.253,14,D3.
+S27,Uap PR MP dari td3,pr,td3 (+ kanal MP pc-ref),header uap MP,8.487,-1.61,V,1.0000,8327.8,281.78,33.836,0.0000,0.0000,0.7314,0.2686,-2.253,15,D3.
+S28,Header uap PR MP,pr,header uap MP,pr-sd-mp,8.487,-1.61,V,1.0000,9425.5,318.92,33.836,0.0000,0.0000,0.7314,0.2686,-2.253,14,
+S29,Uap PR LP dari td2,pr,td2 (+ kanal LP pc-ng),header uap LP,2.902,-31.27,V,1.0000,1247.3,42.20,33.836,0.0000,0.0000,0.7314,0.2686,-3.346,16,D3.
+S30,Uap PR LP dari td4,pr,td4 (+ kanal LP pc-ref),header uap LP,2.902,-31.27,V,1.0000,4358.0,147.46,33.836,0.0000,0.0000,0.7314,0.2686,-3.346,17,D3.
+S31,Header uap PR LP,pr,header uap LP,pr-sd-lp,2.902,-31.27,V,1.0000,5605.3,189.66,33.836,0.0000,0.0000,0.7314,0.2686,-3.346,16,Titik masuk FF-3 (S34) di header ini.
+S32,PR ke sistem 26/27,pr,header uap LP,System 26/27 (di luar model),2.902,-31.27,V,1.0000,0.0,0.00,33.836,0.0000,0.0000,0.7314,0.2686,-3.346,24,D7: tidak dimodelkan; kandidat outlet PR.
+S33,Dari System 27 (produk cair tanpa N2),s27,System 27 (di luar model),rv-27,,,,,0.0,0.00,17.656,0.0000,0.9130,0.0590,0.0280,,25,D7: keadaan sumber belum diketahui.
+S34,Make-up System 27 ke header PR LP,s27,rv-27,S31 (header uap LP),,,,,0.0,0.00,17.656,0.0000,0.9130,0.0590,0.0280,,26,D7.
+S35,Uap PR LP ke casing LP,pr,pr-sd-lp,pr-k1,2.902,-31.27,V,1.0000,5605.3,189.66,33.836,0.0000,0.0000,0.7314,0.2686,-3.346,18,
+S36,Uap PR MP ke side inlet casing HP,pr,pr-sd-mp,pr-k2 (side inlet),8.487,-1.61,V,1.0000,9425.5,318.92,33.836,0.0000,0.0000,0.7314,0.2686,-2.253,20,
+S37,Discharge casing LP,pr,pr-k1,pr-k2 (titik campur),8.487,24.43,V,1.0000,5605.3,189.66,33.836,0.0000,0.0000,0.7314,0.2686,-0.677,19,
+S38,Suction casing HP (campuran),pr,titik campur di pr-k2,pr-k2 (tahap HP),8.487,8.21,V,1.0000,15030.8,508.58,33.836,0.0000,0.0000,0.7314,0.2686,-1.665,19,Pencampuran di dalam pr-k2.
+S39,Discharge kompresor LR,lr,lr-k,lr-c,19.705,67.77,V,1.0000,5568.6,162.91,29.255,0.0000,0.0912,0.8756,0.0332,1.366,28,
+S40,LR setelah seawater cooler,lr,lr-c,pc-ref (MP),19.205,12.00,V,1.0000,5568.6,162.91,29.255,0.0000,0.0912,0.8756,0.0332,-1.972,29,
+S41,LR di antara level MP dan LP,lr,pc-ref (MP),pc-ref (LP),18.705,-19.93,2P,0.2176,5568.6,162.91,29.255,0.0000,0.0912,0.8756,0.0332,-11.926,29,Di dalam blok pc-ref.
+S42,LR hasil precooling,lr,pc-ref (LP),lchx (tube LR),18.205,-52.37,L,0.0000,5568.6,162.91,29.255,0.0000,0.0912,0.8756,0.0332,-16.684,29,Titik masuk FF-1 (S06).
+S43,LR subcooled ke katup JT,lr,lchx (tube LR),lr-jt,17.705,-85.02,L,0.0000,5568.6,162.91,29.255,0.0000,0.0912,0.8756,0.0332,-19.125,30,
+S44,LR setelah katup JT,lr,lr-jt,lr-drum,2.286,-93.18,2P,0.0662,5568.6,162.91,29.255,0.0000,0.0912,0.8756,0.0332,-19.125,31,
+S45,Uap LR dari separator,lr,lr-drum,"lchx (shell, distributor uap)",2.286,-93.18,V,1.0000,368.6,7.64,20.728,0.0000,0.6669,0.3321,0.0009,-4.660,32,D6.
+S46,Cairan LR dari separator,lr,lr-drum,"lchx (shell, distributor cair)",2.286,-93.18,L,0.0000,5199.9,155.27,29.860,0.0000,0.0504,0.9142,0.0355,-20.151,32,D6.
+S47,"LR menguap, superheated",lr,lchx (shell),lr-sd,2.086,-60.15,V,1.0000,5568.6,162.91,29.255,0.0000,0.0912,0.8756,0.0332,-4.208,33,
+S48,Uap LR ke kompresor,lr,lr-sd,lr-k,2.086,-60.15,V,1.0000,5568.6,162.91,29.255,0.0000,0.0912,0.8756,0.0332,-4.208,34,
+S49,Discharge SR tingkat 1,sr,sr-k1,sr-ic,30.905,93.15,V,1.0000,6177.5,128.59,20.816,0.0743,0.6488,0.2769,0.0000,2.288,35,
+S50,SR setelah intercooler,sr,sr-ic,sr-k2,30.405,12.00,V,1.0000,6177.5,128.59,20.816,0.0743,0.6488,0.2769,0.0000,-1.400,36,
+S51,Discharge SR tingkat 2,sr,sr-k2,sr-ac,60.000,67.14,V,1.0000,6177.5,128.59,20.816,0.0743,0.6488,0.2769,0.0000,0.471,37,
+S52,SR setelah aftercooler,sr,sr-ac,pc-ref (MP),59.500,12.00,V,1.0000,6177.5,128.59,20.816,0.0743,0.6488,0.2769,0.0000,-2.334,38,
+S53,SR di antara level MP dan LP,sr,pc-ref (MP),pc-ref (LP),59.000,-19.93,V,1.0000,6177.5,128.59,20.816,0.0743,0.6488,0.2769,0.0000,-4.229,38,Di dalam blok pc-ref.
+S54,SR hasil precooling,sr,pc-ref (LP),lchx (tube SR),58.500,-52.37,2P,0.3924,6177.5,128.59,20.816,0.0743,0.6488,0.2769,0.0000,-8.565,38,Dua fasa masuk lchx.
+S55,SR keluar lchx,sr,lchx (tube SR),schx (tube SR),58.000,-85.02,L,0.0000,6177.5,128.59,20.816,0.0743,0.6488,0.2769,0.0000,-12.173,39,Titik masuk FF-2 (S09).
+S56,SR subcooled ke katup bypass,sr,schx (tube SR),sr-byp,57.500,-155.00,L,0.0000,6177.5,128.59,20.816,0.0743,0.6488,0.2769,0.0000,-16.543,40,D5: seluruh aliran lewat bypass pada basis v10.
+S57,SR subcooled ke expander,sr,schx (tube SR),sr-exp,57.500,-155.00,L,0.0000,0.0,0.00,20.816,0.0743,0.6488,0.2769,0.0000,-16.543,42,D5.
+S58,SR setelah bypass JT,sr,sr-byp,sr-drum,2.349,-158.89,2P,0.0647,6177.5,128.59,20.816,0.0743,0.6488,0.2769,0.0000,-16.543,41 43,
+S59,SR setelah expander,sr,sr-exp,sr-drum,2.349,-158.89,2P,0.0647,0.0,0.00,20.816,0.0743,0.6488,0.2769,0.0000,-16.543,43,D5.
+S60,Uap SR dari separator,sr,sr-drum,schx (shell),2.349,-158.89,V,1.0000,399.7,9.36,23.415,0.6155,0.3842,0.0003,0.0000,-5.807,44,D6.
+S61,Cairan SR dari separator,sr,sr-drum,schx (shell),2.349,-158.89,L,0.0000,5777.8,119.23,20.637,0.0369,0.6671,0.2960,0.0000,-17.285,44,D6.
+S62,"SR menguap, superheated",sr,schx (shell),sr-sd,2.149,-88.03,V,1.0000,6177.5,128.59,20.816,0.0743,0.6488,0.2769,0.0000,-4.325,45,
+S63,Uap SR ke tingkat 1,sr,sr-sd,sr-k1,2.149,-88.03,V,1.0000,6177.5,128.59,20.816,0.0743,0.6488,0.2769,0.0000,-4.325,46,

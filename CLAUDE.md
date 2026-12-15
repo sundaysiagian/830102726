@@ -55,9 +55,9 @@ Risvan's 12 steps, Peng-Robinson. This file holds the website rules.
               PPA slides (`course/ppa/`), digests (`course/notes/`), 2026 templates
               (`course/templates/`), textbook index (`course/textbooks/`).
 - `model/v10/` plantwide equation-oriented model (CasADi + IPOPT, Peng-Robinson, Hammerfest scale).
-              The base for all further work; it imports `optim/mfc`.
+              The base for all further work; it carries its own copy of optim/mfc (model/v10/optim/mfc).
 - `optim/`     equation-oriented models (CasADi + IPOPT, Python). `vh2015/` = reference cycle,
-              `mfc/` = MFC on the J&S basis (required by v10 and the equipment code).
+              `mfc/` = MFC on the J&S basis (required by the equipment code 01/02).
 - `equipment/` Pak Risvan's 12 steps per equipment (01, 02, 04, 05 done).
 - `reference/` third-party code: Verheyleweghen 2015 MATLAB model (note in
               context/papers/verheyleweghen-2015-code.md).

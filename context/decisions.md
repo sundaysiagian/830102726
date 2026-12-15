@@ -31,7 +31,7 @@ Read `LESSONS.md` for the why.
   the B200-002/B300-001 drafts, `submissions/b200-001.pdf`, and the invalid composition test.
   - Kept: v0.8's source lists (`context/sources-gpt-v08/`) and v0.9's 12-step notes
     (`context/history/`).
-  - `optim/mfc` stays, because v10 and the equipment code import it.
+  - `optim/mfc` stays, because the equipment code uses it (equipment 01: `downstream.py`; 02: `results/op.json`). Correction 16 Dec: v10 itself runs on its own copy, `model/v10/optim/mfc`.
 - **Added**:
   - the WhatsApp chat;
   - Jensen & Skogestad 2009 (DOF), the Jensen 2008 PhD thesis, the Linde CWHE and PFHE brochures;

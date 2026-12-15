@@ -69,7 +69,7 @@ Follow-ups that define the method:
 
 1. Before any task, write one line saying which part of the 3 Oct goal it moves. If it moves none,
    do not do it without GOY's agreement.
-2. **Extend, do not rebuild.** The code base is `model/v10` plus `optim/mfc`. The per-equipment
+2. **Extend, do not rebuild.** The code base is `model/v10`, which carries its own copy of `optim/mfc`. The per-equipment
    models are split out of it, with the same equations and the same numbers.
 3. **Composition is free, through the ratio controls**, unless GOY decides otherwise for a stated reason.
 4. **Peng-Robinson** for all Hammerfest work. SRK is used only to replay the Jensen & Skogestad 2006

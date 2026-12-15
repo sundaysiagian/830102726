@@ -502,7 +502,7 @@ never run to a result. A first test on 15 Dec had a bookkeeping bug and was dele
 | Path | What | State |
 |---|---|---|
 | `model/v10/` | Plantwide equation-oriented model, CasADi + IPOPT, PR, Hammerfest scale (Jensen 2003 feed), 12 MVs (W_PR1, W_PR2, W_LR, W_SR1, W_SR2; valves pr1, pr2, lr, sr; Ph PR, LR, SR), regime switching, region SOC, back-off, RGA, dynamics, ratio balances | **Base for all further work.** `STATUS.md` is generated from `results/*.json`. Rebuild: `python -I model/v10/run_all.py` from the repo root (about 5–10 min). `docs/*.md` predate the regime correction: method text yes, numbers no. `soc_region.py` has error levels `benchmark`, `instrument`, `design` (T_LNG 0.4 K) and `tlng<x>` |
-| `optim/mfc/` | EO MFC on the J&S basis (SRK and PR state blocks, flash kinds, sections in N intervals, regime rules); `downstream.py` gives full-plant downstream cost curves | **Required by v10** (`basis.py` imports it) and by equipment 01/02/04/05. Do not delete. |
+| `optim/mfc/` | EO MFC on the J&S basis (SRK and PR state blocks, flash kinds, sections in N intervals, regime rules); `downstream.py` gives full-plant downstream cost curves | **Required by the equipment code**: equipment 01 uses `downstream.py`, equipment 02 reads `optim/mfc/results/op.json`. v10 carries its own copy in `model/v10/optim/mfc/` (newer `mfc.py`, `eo.py`, `srk.py`), which is what `basis.py` imports when v10 runs. Do not delete either. |
 | `optim/vh2015/` | Verheyleweghen 2015 two-stage cycle in CasADi + IPOPT | Reproduces the thesis |
 | `optim/cooler/` | Seawater cooler helpers | — |
 | `equipment/01, 02, 04, 05` | 12-step code, results, figures, PDFs | Done on per-unit closures (§7). `equipment/tools/` holds fitting, annotation and SIMC tuning |

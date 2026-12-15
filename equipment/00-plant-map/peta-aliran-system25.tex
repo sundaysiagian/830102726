@@ -1,0 +1,417 @@
+\documentclass[9pt,a4paper,landscape]{extarticle}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}\setsansfont{DejaVu Sans}
+\newfontfamily\tabfont{DejaVu Sans Condensed}
+\usepackage[margin=1.3cm,top=1.2cm,bottom=1.3cm]{geometry}
+\usepackage{longtable,booktabs,array,xcolor,colortbl,graphicx,enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist{itemsep=1pt,topsep=2pt}
+\renewcommand{\arraystretch}{1.08}
+\setlength{\LTpre}{2pt}\setlength{\LTpost}{2pt}
+\definecolor{ng}{HTML}{8F8800}\definecolor{pr}{HTML}{2238B8}\definecolor{lr}{HTML}{8B2C95}\definecolor{sr}{HTML}{CF2B2B}\definecolor{st}{HTML}{1D8F99}
+\begin{document}
+{\Large\bfseries Peta aliran dan unit System 25: P\&ID yang sudah ditinjau, angka model v10}\\[2pt]
+TA2627.01.038 · LNG Control · basis: \texttt{model/v10/results/mode\_I.json} (Peng--Robinson) · dihasilkan oleh \texttt{equipment/00-plant-map/}
+\par\medskip
+Dokumen ini memetakan setiap garis pada P\&ID System 25 yang sudah ditinjau menjadi satu aliran bernomor (S01–S63), lengkap dengan unit asal dan unit tujuan (id P\&ID), tekanan, suhu, fasa, fraksi uap, laju molar dan massa, komposisi, dan entalpi. Setiap posisi P\&ID mendapat aliran masuk dan keluarnya beserta neraca yang ditulis dengan angka. Angka berasal dari titik optimum mode I model v10 (Peng–Robinson, skala Hammerfest, komposisi refrigeran tetap), dihitung ulang dengan paket sifat fisik yang sama. Peta ini menjadi langkah 1–2 (informasi masukan dan keluaran) untuk setiap alat, dan dasar untuk menambahkan komposisi lewat ratio control.
+
+\textbf{Hasil utama.} Neraca energi seluruh kilang menutup: panas ke air laut dari cooler refrigeran 270,765 MW = daya kompresor 139,819 MW + panas yang diambil dari gas (12 °C ke −155 °C) 130,947 MW; sisa −0,0004 MW. Setiap neraca unit menutup dan sama dengan duty v10. Biaya J = 18.259,21 USD/jam pada daya 139,819 MW. Ada sembilan perbedaan antara P\&ID dan model v10 (D1–D9); semuanya ditulis di bagian 5, tidak disembunyikan.
+
+\textbf{Cara membaca.} Fasa: V uap, L cair, 2P dua fasa (β = fraksi uap molar). Komposisi dalam fraksi mol N$_2$/C$_1$/C$_2$/C$_3$. Entalpi relatif terhadap gas ideal pada 298,15 K (acuan model); hanya selisihnya yang bermakna. Tekanan absolut. Warna id unit di gambar: biru = 12 langkah penuh, abu = langkah 1--3 dan cek, jingga = fungsi belum dikonfirmasi.
+\section*{Yang perlu dicek (checkpoint 1)}
+\begin{enumerate}[leftmargin=14pt]
+\item Garis P\&ID: apakah setiap aliran S01–S63 sudah keluar dari unit dan masuk ke unit yang benar? Terutama distribusi PR cair (S14–S25), titik masuk make-up System 27 (S34, di header uap LP sebelum pr-sd-lp) dan garis PR ke sistem 26/27 (S32).
+\item D1: jalur PR cair. Usul: ikuti v10 (PR cair didinginkan di pc-ref), karena didukung Tabel E.5 basis Statoil. pr-aux1/pr-aux2 ditanyakan ke Pak Risvan.
+\item D2: umpan td2. Usul: tetap seperti v10 (cairan dari seksi LP) sampai ada konfirmasi; dampak alternatif dihitung di kartu td2.
+\item D3: superheat 10 K di keluaran PR (asumsi Jensen \& Skogestad 2006) dipertahankan di model; drum thermosiphon nyata memberi uap mendekati jenuh. Ini dicatat di kartu td1–td4 dan pr-sd.
+\item D5: expander SR di luar basis terpadu (semua lewat bypass), seperti v10. Bila expander dimasukkan, daya kompresi SR turun dan suhu SR setelah ekspansi lebih rendah.
+\item Suhu gas umpan masuk 40 °C (asumsi equipment 01) untuk feed-sw.
+\end{enumerate}
+\textbf{Temuan untuk outlet PR (rincian di bagian 5).} Tabel E.5 (Jensen 2003, basis Statoil) tidak menutup neraca massa PR. Di NG1A masuk 1.606.918 kg/jam PR cair dan 969.466 kg/jam menguap, jadi tersisa 637.452 kg/jam; yang masuk NG1B hanya 551.308 kg/jam (selisih 86.144 kg/jam). Di NG1B 551.308 kg/jam masuk dan 505.572 kg/jam menguap (selisih 45.736 kg/jam). Total sekitar 131.880 kg/jam, kira-kira 8,2 \% sirkulasi PR, keluar dari rangkaian precooler. Selisih ini cocok dengan garis P\&ID "PR ke sistem lain (refrigeran ke heat exchanger 26-/27-)" (S32). Ini interpretasi, belum dikonfirmasi; relevan untuk pertanyaan outlet loop PR.
+\section*{Apakah angkanya wajar untuk kilang nyata?}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{7cm}>{\raggedright\arraybackslash}p{6.5cm}>{\raggedright\arraybackslash}p{10cm}@{}}\toprule Besaran & Model (peta ini) & Data publik\\\midrule
+Suhu NG setelah precooling & −52,4 °C & −50 °C (OGJ 2007, Statoil)\\
+Suhu NG setelah liquefaction & −85,0 °C & −80 °C (OGJ 2007)\\
+Suhu LNG & −155,0 °C & −155 °C (OGJ 2007; J\&S 2006)\\
+Tekanan NG di SWHE & 61,0 → 60,0 bar & sekitar 60 bar (OGJ 2007)\\
+Daya kompresor total & 139,8 MW (ηs 0,82 [ASUMSI]) & 127 MW untuk 4,3 Mtpa (OGJ 2007)\\
+Beban motor PR/LR/SR & 58,1 / 32,0 / 54,0 MWe & rating 65 / 32 / 65 MWe (Siemens 2020: 2×65 + 32 MW)\\
+Produksi LNG & 627 t/jam & 4,3 Mtpa ≈ 491 t/jam pada 8760 jam\\
+Energi spesifik & 223 kWh/t & 234 (Statoil) – 243 (Linde) kWh/t\\
+Air laut minimum (semua cooler refrigeran + umpan) & 7885 kg/s = 27693 m3/jam & 43 000 m3/jam (data Hammerfest, equipment 01 no. 19)\\
+\bottomrule\end{longtable}}
+Produksi model 627 t/jam setara 5,49 Mt per tahun pada 8760 jam; 4,3 Mtpa tercapai pada sekitar 6857 jam operasi. Laju umpan 627.101 kg/jam berasal dari basis desain Statoil (Jensen 2003).
+\newpage\section*{1. P\&ID dengan nomor aliran}
+\begin{center}\includegraphics[width=\linewidth,height=0.86\textheight,keepaspectratio]{pid_streams.pdf}\end{center}
+\newpage\section*{2. Tabel aliran}
+{\tabfont\scriptsize
+\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{5.1cm}rrlrrlr>{\raggedright\arraybackslash}p{3.0cm}@{}}
+\toprule ID & Nama & Dari → Ke & P (bar) & T (°C) & Fasa (β) & F (mol/s) & m (kg/s) & N$_2$ / C$_1$ / C$_2$ / C$_3$ & h (kJ/mol) & Catatan\\\midrule\endfirsthead\toprule ID & Nama & Dari → Ke & P (bar) & T (°C) & Fasa (β) & F (mol/s) & m (kg/s) & N$_2$ / C$_1$ / C$_2$ / C$_3$ & h (kJ/mol) & Catatan\\\midrule\endhead\bottomrule\endfoot
+\textcolor{ng}{\textbf{S01}} & Gas umpan kering ke seawater cooler & pretreatment (hulu, di luar model) → feed-sw & 62,500 & 40,00 & V & 10.327,5 & 174,19 & 0,0181 / 0,9462 / 0,0280 / 0,0077 & −0,548 & D8\\
+\textcolor{ng}{\textbf{S02}} & Gas umpan keluar seawater cooler & feed-sw → pc-ng (MP) & 62,000 & 12,00 & V & 10.327,5 & 174,19 & 0,0181 / 0,9462 / 0,0280 / 0,0077 & −1,782 & \\
+\textcolor{ng}{\textbf{S03}} & NG di antara level MP dan LP & pc-ng (MP) → pc-ng (LP) & 61,500 & −19,93 & V & 10.327,5 & 174,19 & 0,0181 / 0,9462 / 0,0280 / 0,0077 & −3,283 & Di dalam blok pc-ng (tidak digambar terpisah).\\
+\textcolor{ng}{\textbf{S04}} & NG hasil precooling & pc-ng (LP) → lchx (tube NG) & 61,000 & −52,37 & V & 10.327,5 & 174,19 & 0,0181 / 0,9462 / 0,0280 / 0,0077 & −5,198 & Take-off FF-1 di jalur ini.\\
+\textcolor{ng}{\textbf{S05}} & Take-off NG untuk make-up LR & S04 (take-off) → rv-1 & 61,000 & −52,37 & V & 0,0 & 0,00 & 0,0181 / 0,9462 / 0,0280 / 0,0077 & −5,198 & D7: aliran nol pada basis tunak v10.\\
+\textcolor{ng}{\textbf{S06}} & Make-up NG ke loop LR & rv-1 → S42 (jalur LR sebelum lchx) & 18,205 & −92,22 & 2P (0,972) & 0,0 & 0,00 & 0,0181 / 0,9462 / 0,0280 / 0,0077 & −5,198 & D7. Setelah katup (isentalpik) pada tekanan jalur LR.\\
+\textcolor{ng}{\textbf{S07}} & NG cair & lchx (tube NG) → schx (tube NG) & 60,500 & −85,02 & L & 10.327,5 & 174,19 & 0,0181 / 0,9462 / 0,0280 / 0,0077 & −9,767 & Take-off FF-2 di jalur ini.\\
+\textcolor{ng}{\textbf{S08}} & Take-off NG cair untuk make-up SR & S07 (take-off) → rv-2 & 60,500 & −85,02 & L & 0,0 & 0,00 & 0,0181 / 0,9462 / 0,0280 / 0,0077 & −9,767 & D7.\\
+\textcolor{ng}{\textbf{S09}} & Make-up NG ke loop SR & rv-2 → S55 (jalur SR sebelum schx) & 58,000 & −85,34 & L & 0,0 & 0,00 & 0,0181 / 0,9462 / 0,0280 / 0,0077 & −9,767 & D7. Setelah katup (isentalpik) pada tekanan jalur SR.\\
+\textcolor{ng}{\textbf{S10}} & Produk LNG & schx (tube NG) → lng-out (batas model) & 60,000 & −155,00 & L & 10.327,5 & 174,19 & 0,0181 / 0,9462 / 0,0280 / 0,0077 & −14,461 & N2 masih di dalam produk.\\
+\textcolor{pr}{\textbf{S11}} & Discharge kompresor PR & pr-k2 → pr-c1 & 23,979 & 68,59 & V & 15.030,8 & 508,58 & 0,0000 / 0,0000 / 0,7314 / 0,2686 & 1,089 & \\
+\textcolor{pr}{\textbf{S12}} & PR di antara seawater cooler (uap jenuh) & pr-c1 → pr-c2 & 23,729 & 24,85 & V & 15.030,8 & 508,58 & 0,0000 / 0,0000 / 0,7314 / 0,2686 & −2,197 & D4: v10 menggabungkan pr-c1 dan pr-c2; titik antara [ASUMSI].\\
+\textcolor{pr}{\textbf{S13}} & PR terkondensasi ke akumulator & pr-c2 → pr-acc & 23,479 & 12,00 & L & 15.030,8 & 508,58 & 0,0000 / 0,0000 / 0,7314 / 0,2686 & −13,019 & \\
+\textcolor{pr}{\textbf{S14}} & PR cair dari akumulator & pr-acc → pc-ref (MP, lintasan panas PR) & 23,479 & 12,00 & L & 15.030,8 & 508,58 & 0,0000 / 0,0000 / 0,7314 / 0,2686 & −13,019 & D1: di P\&ID lewat pr-aux1/pr-aux2; di v10 lewat pc-ref.\\
+\textcolor{pr}{\textbf{S15}} & PR cair setelah subcooling MP & pc-ref (MP) → titik bagi MP & 22,979 & −19,93 & L & 15.030,8 & 508,58 & 0,0000 / 0,0000 / 0,7314 / 0,2686 & −16,379 & D1.\\
+\textcolor{pr}{\textbf{S16}} & PR cair ke katup lv1 & titik bagi MP → lv1 & 22,979 & −19,93 & L & 1.097,7 & 37,14 & 0,0000 / 0,0000 / 0,7314 / 0,2686 & −16,379 & D1: P\&ID lewat pr-aux1.\\
+\textcolor{pr}{\textbf{S17}} & PR cair ke katup lv3 & titik bagi MP → lv3 & 22,979 & −19,93 & L & 8.327,8 & 281,78 & 0,0000 / 0,0000 / 0,7314 / 0,2686 & −16,379 & D1: P\&ID lewat pr-aux2.\\
+\textcolor{pr}{\textbf{S18}} & PR cair ke subcooling LP & titik bagi MP → pc-ref (LP, lintasan panas PR) & 22,979 & −19,93 & L & 5.605,3 & 189,66 & 0,0000 / 0,0000 / 0,7314 / 0,2686 & −16,379 & D1.\\
+\textcolor{pr}{\textbf{S19}} & PR cair setelah subcooling LP & pc-ref (LP) → titik bagi LP & 22,479 & −52,37 & L & 5.605,3 & 189,66 & 0,0000 / 0,0000 / 0,7314 / 0,2686 & −19,203 & D1.\\
+\textcolor{pr}{\textbf{S20}} & PR cair ke katup lv2 & titik bagi LP → lv2 & 22,479 & −52,37 & L & 1.247,3 & 42,20 & 0,0000 / 0,0000 / 0,7314 / 0,2686 & −19,203 & D2: di P\&ID cabang dari jalur MP (keadaan S16).\\
+\textcolor{pr}{\textbf{S21}} & PR cair ke katup lv4 & titik bagi LP → lv4 & 22,479 & −52,37 & L & 4.358,0 & 147,46 & 0,0000 / 0,0000 / 0,7314 / 0,2686 & −19,203 & \\
+\textcolor{pr}{\textbf{S22}} & PR setelah lv1 ke drum td1 & lv1 → td1 & 8,687 & −26,81 & 2P (0,052) & 1.097,7 & 37,14 & 0,0000 / 0,0000 / 0,7314 / 0,2686 & −16,379 & \\
+\textcolor{pr}{\textbf{S23}} & PR setelah lv2 ke drum td2 & lv2 → td2 & 3,102 & −57,55 & 2P (0,034) & 1.247,3 & 42,20 & 0,0000 / 0,0000 / 0,7314 / 0,2686 & −19,203 & \\
+\textcolor{pr}{\textbf{S24}} & PR setelah lv3 ke drum td3 & lv3 → td3 & 8,687 & −26,81 & 2P (0,052) & 8.327,8 & 281,78 & 0,0000 / 0,0000 / 0,7314 / 0,2686 & −16,379 & \\
+\textcolor{pr}{\textbf{S25}} & PR setelah lv4 ke drum td4 & lv4 → td4 & 3,102 & −57,55 & 2P (0,034) & 4.358,0 & 147,46 & 0,0000 / 0,0000 / 0,7314 / 0,2686 & −19,203 & \\
+\textcolor{pr}{\textbf{S26}} & Uap PR MP dari td1 & td1 (+ kanal MP pc-ng) → header uap MP & 8,487 & −1,61 & V & 1.097,7 & 37,14 & 0,0000 / 0,0000 / 0,7314 / 0,2686 & −2,253 & D3.\\
+\textcolor{pr}{\textbf{S27}} & Uap PR MP dari td3 & td3 (+ kanal MP pc-ref) → header uap MP & 8,487 & −1,61 & V & 8.327,8 & 281,78 & 0,0000 / 0,0000 / 0,7314 / 0,2686 & −2,253 & D3.\\
+\textcolor{pr}{\textbf{S28}} & Header uap PR MP & header uap MP → pr-sd-mp & 8,487 & −1,61 & V & 9.425,5 & 318,92 & 0,0000 / 0,0000 / 0,7314 / 0,2686 & −2,253 & \\
+\textcolor{pr}{\textbf{S29}} & Uap PR LP dari td2 & td2 (+ kanal LP pc-ng) → header uap LP & 2,902 & −31,27 & V & 1.247,3 & 42,20 & 0,0000 / 0,0000 / 0,7314 / 0,2686 & −3,346 & D3.\\
+\textcolor{pr}{\textbf{S30}} & Uap PR LP dari td4 & td4 (+ kanal LP pc-ref) → header uap LP & 2,902 & −31,27 & V & 4.358,0 & 147,46 & 0,0000 / 0,0000 / 0,7314 / 0,2686 & −3,346 & D3.\\
+\textcolor{pr}{\textbf{S31}} & Header uap PR LP & header uap LP → pr-sd-lp & 2,902 & −31,27 & V & 5.605,3 & 189,66 & 0,0000 / 0,0000 / 0,7314 / 0,2686 & −3,346 & Titik masuk FF-3 (S34) di header ini.\\
+\textcolor{pr}{\textbf{S32}} & PR ke sistem 26/27 & header uap LP → System 26/27 (di luar model) & 2,902 & −31,27 & V & 0,0 & 0,00 & 0,0000 / 0,0000 / 0,7314 / 0,2686 & −3,346 & D7: tidak dimodelkan; kandidat outlet PR.\\
+\textcolor{st}{\textbf{S33}} & Dari System 27 (produk cair tanpa N2) & System 27 (di luar model) → rv-27 &  &  &  & 0,0 & 0,00 & 0,0000 / 0,9130 / 0,0590 / 0,0280 &  & D7: keadaan sumber belum diketahui.\\
+\textcolor{st}{\textbf{S34}} & Make-up System 27 ke header PR LP & rv-27 → S31 (header uap LP) &  &  &  & 0,0 & 0,00 & 0,0000 / 0,9130 / 0,0590 / 0,0280 &  & D7.\\
+\textcolor{pr}{\textbf{S35}} & Uap PR LP ke casing LP & pr-sd-lp → pr-k1 & 2,902 & −31,27 & V & 5.605,3 & 189,66 & 0,0000 / 0,0000 / 0,7314 / 0,2686 & −3,346 & \\
+\textcolor{pr}{\textbf{S36}} & Uap PR MP ke side inlet casing HP & pr-sd-mp → pr-k2 (side inlet) & 8,487 & −1,61 & V & 9.425,5 & 318,92 & 0,0000 / 0,0000 / 0,7314 / 0,2686 & −2,253 & \\
+\textcolor{pr}{\textbf{S37}} & Discharge casing LP & pr-k1 → pr-k2 (titik campur) & 8,487 & 24,43 & V & 5.605,3 & 189,66 & 0,0000 / 0,0000 / 0,7314 / 0,2686 & −0,677 & \\
+\textcolor{pr}{\textbf{S38}} & Suction casing HP (campuran) & titik campur di pr-k2 → pr-k2 (tahap HP) & 8,487 & 8,21 & V & 15.030,8 & 508,58 & 0,0000 / 0,0000 / 0,7314 / 0,2686 & −1,665 & Pencampuran di dalam pr-k2.\\
+\textcolor{lr}{\textbf{S39}} & Discharge kompresor LR & lr-k → lr-c & 19,705 & 67,77 & V & 5.568,6 & 162,91 & 0,0000 / 0,0912 / 0,8756 / 0,0332 & 1,366 & \\
+\textcolor{lr}{\textbf{S40}} & LR setelah seawater cooler & lr-c → pc-ref (MP) & 19,205 & 12,00 & V & 5.568,6 & 162,91 & 0,0000 / 0,0912 / 0,8756 / 0,0332 & −1,972 & \\
+\textcolor{lr}{\textbf{S41}} & LR di antara level MP dan LP & pc-ref (MP) → pc-ref (LP) & 18,705 & −19,93 & 2P (0,218) & 5.568,6 & 162,91 & 0,0000 / 0,0912 / 0,8756 / 0,0332 & −11,926 & Di dalam blok pc-ref.\\
+\textcolor{lr}{\textbf{S42}} & LR hasil precooling & pc-ref (LP) → lchx (tube LR) & 18,205 & −52,37 & L & 5.568,6 & 162,91 & 0,0000 / 0,0912 / 0,8756 / 0,0332 & −16,684 & Titik masuk FF-1 (S06).\\
+\textcolor{lr}{\textbf{S43}} & LR subcooled ke katup JT & lchx (tube LR) → lr-jt & 17,705 & −85,02 & L & 5.568,6 & 162,91 & 0,0000 / 0,0912 / 0,8756 / 0,0332 & −19,125 & \\
+\textcolor{lr}{\textbf{S44}} & LR setelah katup JT & lr-jt → lr-drum & 2,286 & −93,18 & 2P (0,066) & 5.568,6 & 162,91 & 0,0000 / 0,0912 / 0,8756 / 0,0332 & −19,125 & \\
+\textcolor{lr}{\textbf{S45}} & Uap LR dari separator & lr-drum → lchx (shell, distributor uap) & 2,286 & −93,18 & V & 368,6 & 7,64 & 0,0000 / 0,6669 / 0,3321 / 0,0009 & −4,660 & D6.\\
+\textcolor{lr}{\textbf{S46}} & Cairan LR dari separator & lr-drum → lchx (shell, distributor cair) & 2,286 & −93,18 & L & 5.199,9 & 155,27 & 0,0000 / 0,0504 / 0,9142 / 0,0355 & −20,151 & D6.\\
+\textcolor{lr}{\textbf{S47}} & LR menguap, superheated & lchx (shell) → lr-sd & 2,086 & −60,15 & V & 5.568,6 & 162,91 & 0,0000 / 0,0912 / 0,8756 / 0,0332 & −4,208 & \\
+\textcolor{lr}{\textbf{S48}} & Uap LR ke kompresor & lr-sd → lr-k & 2,086 & −60,15 & V & 5.568,6 & 162,91 & 0,0000 / 0,0912 / 0,8756 / 0,0332 & −4,208 & \\
+\textcolor{sr}{\textbf{S49}} & Discharge SR tingkat 1 & sr-k1 → sr-ic & 30,905 & 93,15 & V & 6.177,5 & 128,59 & 0,0743 / 0,6488 / 0,2769 / 0,0000 & 2,288 & \\
+\textcolor{sr}{\textbf{S50}} & SR setelah intercooler & sr-ic → sr-k2 & 30,405 & 12,00 & V & 6.177,5 & 128,59 & 0,0743 / 0,6488 / 0,2769 / 0,0000 & −1,400 & \\
+\textcolor{sr}{\textbf{S51}} & Discharge SR tingkat 2 & sr-k2 → sr-ac & 60,000 & 67,14 & V & 6.177,5 & 128,59 & 0,0743 / 0,6488 / 0,2769 / 0,0000 & 0,471 & \\
+\textcolor{sr}{\textbf{S52}} & SR setelah aftercooler & sr-ac → pc-ref (MP) & 59,500 & 12,00 & V & 6.177,5 & 128,59 & 0,0743 / 0,6488 / 0,2769 / 0,0000 & −2,334 & \\
+\textcolor{sr}{\textbf{S53}} & SR di antara level MP dan LP & pc-ref (MP) → pc-ref (LP) & 59,000 & −19,93 & V & 6.177,5 & 128,59 & 0,0743 / 0,6488 / 0,2769 / 0,0000 & −4,229 & Di dalam blok pc-ref.\\
+\textcolor{sr}{\textbf{S54}} & SR hasil precooling & pc-ref (LP) → lchx (tube SR) & 58,500 & −52,37 & 2P (0,392) & 6.177,5 & 128,59 & 0,0743 / 0,6488 / 0,2769 / 0,0000 & −8,565 & Dua fasa masuk lchx.\\
+\textcolor{sr}{\textbf{S55}} & SR keluar lchx & lchx (tube SR) → schx (tube SR) & 58,000 & −85,02 & L & 6.177,5 & 128,59 & 0,0743 / 0,6488 / 0,2769 / 0,0000 & −12,173 & Titik masuk FF-2 (S09).\\
+\textcolor{sr}{\textbf{S56}} & SR subcooled ke katup bypass & schx (tube SR) → sr-byp & 57,500 & −155,00 & L & 6.177,5 & 128,59 & 0,0743 / 0,6488 / 0,2769 / 0,0000 & −16,543 & D5: seluruh aliran lewat bypass pada basis v10.\\
+\textcolor{sr}{\textbf{S57}} & SR subcooled ke expander & schx (tube SR) → sr-exp & 57,500 & −155,00 & L & 0,0 & 0,00 & 0,0743 / 0,6488 / 0,2769 / 0,0000 & −16,543 & D5.\\
+\textcolor{sr}{\textbf{S58}} & SR setelah bypass JT & sr-byp → sr-drum & 2,349 & −158,89 & 2P (0,065) & 6.177,5 & 128,59 & 0,0743 / 0,6488 / 0,2769 / 0,0000 & −16,543 & \\
+\textcolor{sr}{\textbf{S59}} & SR setelah expander & sr-exp → sr-drum & 2,349 & −158,89 & 2P (0,065) & 0,0 & 0,00 & 0,0743 / 0,6488 / 0,2769 / 0,0000 & −16,543 & D5.\\
+\textcolor{sr}{\textbf{S60}} & Uap SR dari separator & sr-drum → schx (shell) & 2,349 & −158,89 & V & 399,7 & 9,36 & 0,6155 / 0,3842 / 0,0003 / 0,0000 & −5,807 & D6.\\
+\textcolor{sr}{\textbf{S61}} & Cairan SR dari separator & sr-drum → schx (shell) & 2,349 & −158,89 & L & 5.777,8 & 119,23 & 0,0369 / 0,6671 / 0,2960 / 0,0000 & −17,285 & D6.\\
+\textcolor{sr}{\textbf{S62}} & SR menguap, superheated & schx (shell) → sr-sd & 2,149 & −88,03 & V & 6.177,5 & 128,59 & 0,0743 / 0,6488 / 0,2769 / 0,0000 & −4,325 & \\
+\textcolor{sr}{\textbf{S63}} & Uap SR ke tingkat 1 & sr-sd → sr-k1 & 2,149 & −88,03 & V & 6.177,5 & 128,59 & 0,0743 / 0,6488 / 0,2769 / 0,0000 & −4,325 & \\
+\end{longtable}}
+\newpage\section*{3. Tabel unit (posisi P\&ID)}
+{\tabfont\scriptsize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{8.0cm}@{}}
+\toprule Id & Unit & Masuk & Keluar & Lingkup & Model v10\\\midrule\endfirsthead\toprule Id & Unit & Masuk & Keluar & Lingkup & Model v10\\\midrule\endhead\bottomrule\endfoot
+\textbf{feed-sw} & Seawater cooler gas umpan & S01 & S02 & full 12 (equipment/01) & Di hulu batas v10 (D8). Model 12 langkah ada di equipment/01 pada basis lain.\\
+\textbf{pc-ng} & NG precooler (plate-fin, PR pada level MP dan LP) & S02, S03, S22, S23 & S03, S04, S26, S29 & full 12 (subsistem PR; equipment/02) & v10: NGPC-MP dan NGPC-LP. Sisi dingin = drum td1/td2 + kanal (D3).\\
+\textbf{pc-ref} & Refrigerant precooler (plate-fin): LR, SR, dan PR cair di v10 & S14, S40, S52, S18, S41, S53, S24, S25 & S15, S41, S53, S19, S42, S54, S27, S30 & full 12 (subsistem PR; equipment/02) & v10: RPC-MP dan RPC-LP. PR cair sebagai aliran panas (D1).\\
+\textbf{td1} & Thermosiphon drum PR, level MP (pc-ng) & S22 & S26 & 1-3 + cek & Digabung dengan kanal exchanger di v10 (D3).\\
+\textbf{td2} & Thermosiphon drum PR, level LP (pc-ng) & S23 & S29 & 1-3 + cek & Digabung dengan kanal exchanger di v10 (D3).\\
+\textbf{td3} & Thermosiphon drum PR, level MP (pc-ref) & S24 & S27 & 1-3 + cek & Digabung dengan kanal exchanger di v10 (D3).\\
+\textbf{td4} & Thermosiphon drum PR, level LP (pc-ref) & S25 & S30 & 1-3 + cek & Digabung dengan kanal exchanger di v10 (D3).\\
+\textbf{lv1} & Katup level PR (MP), berfungsi sebagai katup JT & S16 & S22 & full 12 (MV; subsistem PR) & v10: katup pr1 (MP) dan pr2 (LP), satu katup per level; pembagian NG/refrigerant precooler mengikuti duty.\\
+\textbf{lv2} & Katup level PR (LP), berfungsi sebagai katup JT & S20 & S23 & full 12 (MV; subsistem PR) & v10: katup pr1 (MP) dan pr2 (LP), satu katup per level; pembagian NG/refrigerant precooler mengikuti duty.\\
+\textbf{lv3} & Katup level PR (MP), berfungsi sebagai katup JT & S17 & S24 & full 12 (MV; subsistem PR) & v10: katup pr1 (MP) dan pr2 (LP), satu katup per level; pembagian NG/refrigerant precooler mengikuti duty.\\
+\textbf{lv4} & Katup level PR (LP), berfungsi sebagai katup JT & S21 & S25 & full 12 (MV; subsistem PR) & v10: katup pr1 (MP) dan pr2 (LP), satu katup per level; pembagian NG/refrigerant precooler mengikuti duty.\\
+\textbf{pr-acc} & Akumulator PR & S13 & S14 & 1-3 + cek & Tidak ada persamaan di v10 selain neraca massa.\\
+\textbf{pr-aux1} & Flash drum PR dengan side exchanger (fungsi belum dikonfirmasi) &  &  & terbuka & Tidak dimodelkan (D1).\\
+\textbf{pr-aux2} & Flash drum PR dengan side exchanger (fungsi belum dikonfirmasi) &  &  & terbuka & Tidak dimodelkan (D1).\\
+\textbf{pr-c1} & Desuperheater/kondensor air laut PR (1) & S11 & S12 & full 12 (subsistem PR) & D4.\\
+\textbf{pr-c2} & Kondensor air laut PR (2) & S12 & S13 & full 12 (subsistem PR) & D4.\\
+\textbf{pr-sd-mp} & Suction drum PR, MP & S28 & S36 & 1-3 + cek & Tidak ada persamaan di v10.\\
+\textbf{pr-sd-lp} & Suction drum PR, LP & S31, S34 & S35 & 1-3 + cek & Tidak ada persamaan di v10.\\
+\textbf{pr-k1} & Kompresor PR, casing LP & S35 & S37 & full 12 (subsistem PR) & v10: PR1.\\
+\textbf{pr-k2} & Kompresor PR, casing MP/HP (dengan titik campur) & S37, S36 & S11 & full 12 (subsistem PR) & v10: PR.mix dan PR2.\\
+\textbf{lr-k} & Kompresor LR & S48 & S39 & full 12 (subsistem LR) & v10: LR.\\
+\textbf{lr-c} & Seawater cooler LR & S39 & S40 & full 12 (subsistem LR) & v10: swLR.\\
+\textbf{lr-sd} & Suction drum LR & S47 & S48 & 1-3 + cek & Tidak ada persamaan di v10.\\
+\textbf{lchx} & Liquefaction SWHE (tube NG, LR, SR; LR menguap di shell) & S04, S42, S54, S45, S46 & S07, S43, S55, S47 & full 12 (equipment/04) & v10: LCHX.\\
+\textbf{lr-drum} & Separator LR setelah katup JT & S44 & S45, S46 & 1-3 + cek & D6.\\
+\textbf{lr-jt} & Katup JT LR & S43 & S44 & full 12 (MV; subsistem LR) & v10: katup lr.\\
+\textbf{sr-k1} & Kompresor SR, tingkat 1 & S63 & S49 & full 12 (subsistem SR) & v10: SR1.\\
+\textbf{sr-k2} & Kompresor SR, tingkat 2 & S50 & S51 & full 12 (subsistem SR) & v10: SR2.\\
+\textbf{sr-ic} & Intercooler air laut SR & S49 & S50 & full 12 (subsistem SR) & v10: swSRic.\\
+\textbf{sr-ac} & Aftercooler air laut SR & S51 & S52 & full 12 (subsistem SR) & v10: swSRac.\\
+\textbf{sr-sd} & Suction drum SR & S62 & S63 & 1-3 + cek & Tidak ada persamaan di v10.\\
+\textbf{schx} & Subcooling SWHE (tube NG, SR; SR menguap di shell) & S07, S55, S60, S61 & S10, S56, S62 & full 12 (equipment/05) & v10: SCHX.\\
+\textbf{sr-drum} & Separator SR setelah expander/JT & S58, S59 & S60, S61 & 1-3 + cek & D6.\\
+\textbf{sr-exp} & Liquid expander SR dengan generator & S57 & S59 & full 12 (subsistem SR) & D5.\\
+\textbf{sr-byp} & Katup bypass JT SR & S56 & S58 & full 12 (MV; subsistem SR) & v10: katup sr (jtSR).\\
+\textbf{pr-m} & Motor listrik (SC, JC) &  &  & di dalam subsistem kompresor & v10: batas motor.\\
+\textbf{lr-m} & Motor listrik (SC, JC) &  &  & di dalam subsistem kompresor & v10: batas motor.\\
+\textbf{sr-m} & Motor listrik (SC, JC) &  &  & di dalam subsistem kompresor & v10: batas motor.\\
+\textbf{ff-1 + rv-1} & Ratio control FF-1 & S05 & S06 & full 12 (di subsistem loop) & D7.\\
+\textbf{ff-2 + rv-2} & Ratio control FF-2 & S08 & S09 & full 12 (di subsistem loop) & D7.\\
+\textbf{ff-3 + rv-27} & Ratio control FF-3 & S33 & S34 & full 12 (di subsistem loop) & D7.\\
+\textbf{lng-out} & Batas model: produk LNG & S10 &  & - & End flash, NRU, storage di luar model.\\
+\textbf{gtg} & Power island (5 GT generator, di luar System 25) &  &  & - & Konstanta di model/v10/plant.py.\\
+\end{longtable}}
+\newpage\section*{4. Neraca setiap unit, ditulis dengan angka}
+{\small
+\textbf{feed-sw} · Seawater cooler gas umpan\\
+\begin{itemize}[leftmargin=12pt]
+\item Q ke air laut = F(h\_S01 − h\_S02) = 10.327,5 × (−0,548 − (−1,782)) / 1000 = 12,737 MW
+\item Air laut minimum (6 → 15 °C): 354 kg/s = 1244 m3/jam
+\end{itemize}
+\textbf{pc-ng} · NG precooler (plate-fin, PR pada level MP dan LP)\\
+\begin{itemize}[leftmargin=12pt]
+\item Seksi MP: NG: S02 → S03, 10.327,5 mol/s × (−1,782 − (−3,283)) kJ/mol = 15,507 MW
+\item   sisi dingin PR MP: 1.097,7 mol/s × (−2,253 − (−16,379)) = 15,507 MW
+\item Seksi LP: NG: S03 → S04, 10.327,5 mol/s × (−3,283 − (−5,198)) kJ/mol = 19,779 MW
+\item   sisi dingin PR LP: 1.247,3 mol/s × (−3,346 − (−19,203)) = 19,779 MW
+\item UA v10: MP 1,137 MW/K, LP 1,784 MW/K (aktif pada batas UA). Approach minimum MP 6,88 K, LP 5,18 K
+\end{itemize}
+\textbf{pc-ref} · Refrigerant precooler (plate-fin): LR, SR, dan PR cair di v10\\
+\begin{itemize}[leftmargin=12pt]
+\item Seksi MP, PR cair: S14 → S15, 15.030,8 mol/s × (−13,019 − (−16,379)) kJ/mol = 50,507 MW
+\item Seksi MP, LR: S40 → S41, 5.568,6 mol/s × (−1,972 − (−11,926)) kJ/mol = 55,426 MW
+\item Seksi MP, SR: S52 → S53, 6.177,5 mol/s × (−2,334 − (−4,229)) kJ/mol = 11,707 MW
+\item   total panas MP = 117,639 MW; sisi dingin PR MP: 8.327,8 × (−2,253 − (−16,379)) = 117,639 MW
+\item Seksi LP, PR cair: S18 → S19, 5.605,3 mol/s × (−16,379 − (−19,203)) kJ/mol = 15,827 MW
+\item Seksi LP, LR: S41 → S42, 5.568,6 mol/s × (−11,926 − (−16,684)) kJ/mol = 26,494 MW
+\item Seksi LP, SR: S53 → S54, 6.177,5 mol/s × (−4,229 − (−8,565)) kJ/mol = 26,785 MW
+\item   total panas LP = 69,106 MW; sisi dingin PR LP: 4.358,0 × (−3,346 − (−19,203)) = 69,106 MW
+\item UA v10: MP 10,879 MW/K, LP 5,283 MW/K. Approach minimum MP 6,88 K, LP 5,18 K
+\end{itemize}
+\textbf{td1} · Thermosiphon drum PR, level MP (pc-ng)\\
+\begin{itemize}[leftmargin=12pt]
+\item Massa: 1.097,7 mol/s masuk = 1.097,7 mol/s uap keluar (cairan bersirkulasi di loop thermosiphon, tidak keluar)
+\item Masuk dua fasa: β = 5,2 \% uap pada −26,81 °C, 8,687 bar
+\item Panas penguapan diambil dari kanal pc-ng (MP): 1.097,7 × (−2,253 − (−16,379)) = 15,507 MW
+\end{itemize}
+\textbf{td2} · Thermosiphon drum PR, level LP (pc-ng)\\
+\begin{itemize}[leftmargin=12pt]
+\item Massa: 1.247,3 mol/s masuk = 1.247,3 mol/s uap keluar (cairan bersirkulasi di loop thermosiphon, tidak keluar)
+\item Masuk dua fasa: β = 3,4 \% uap pada −57,55 °C, 3,102 bar
+\item Panas penguapan diambil dari kanal pc-ng (LP): 1.247,3 × (−3,346 − (−19,203)) = 19,779 MW
+\end{itemize}
+\textbf{td3} · Thermosiphon drum PR, level MP (pc-ref)\\
+\begin{itemize}[leftmargin=12pt]
+\item Massa: 8.327,8 mol/s masuk = 8.327,8 mol/s uap keluar (cairan bersirkulasi di loop thermosiphon, tidak keluar)
+\item Masuk dua fasa: β = 5,2 \% uap pada −26,81 °C, 8,687 bar
+\item Panas penguapan diambil dari kanal pc-ref (MP): 8.327,8 × (−2,253 − (−16,379)) = 117,639 MW
+\end{itemize}
+\textbf{td4} · Thermosiphon drum PR, level LP (pc-ref)\\
+\begin{itemize}[leftmargin=12pt]
+\item Massa: 4.358,0 mol/s masuk = 4.358,0 mol/s uap keluar (cairan bersirkulasi di loop thermosiphon, tidak keluar)
+\item Masuk dua fasa: β = 3,4 \% uap pada −57,55 °C, 3,102 bar
+\item Panas penguapan diambil dari kanal pc-ref (LP): 4.358,0 × (−3,346 − (−19,203)) = 69,106 MW
+\end{itemize}
+\textbf{lv1} · Katup level PR (MP), berfungsi sebagai katup JT\\
+\begin{itemize}[leftmargin=12pt]
+\item Isentalpik: h = −16,379 kJ/mol; P 22,979 → 8,687 bar; T −19,93 → −26,81 °C; uap keluar 5,2 \%
+\end{itemize}
+\textbf{lv2} · Katup level PR (LP), berfungsi sebagai katup JT\\
+\begin{itemize}[leftmargin=12pt]
+\item Isentalpik: h = −19,203 kJ/mol; P 22,479 → 3,102 bar; T −52,37 → −57,55 °C; uap keluar 3,4 \%
+\end{itemize}
+\textbf{lv3} · Katup level PR (MP), berfungsi sebagai katup JT\\
+\begin{itemize}[leftmargin=12pt]
+\item Isentalpik: h = −16,379 kJ/mol; P 22,979 → 8,687 bar; T −19,93 → −26,81 °C; uap keluar 5,2 \%
+\end{itemize}
+\textbf{lv4} · Katup level PR (LP), berfungsi sebagai katup JT\\
+\begin{itemize}[leftmargin=12pt]
+\item Isentalpik: h = −19,203 kJ/mol; P 22,479 → 3,102 bar; T −52,37 → −57,55 °C; uap keluar 3,4 \%
+\end{itemize}
+\textbf{pr-acc} · Akumulator PR\\
+\begin{itemize}[leftmargin=12pt]
+\item Massa: 508,6 kg/s masuk = keluar (level tetap, dM/dt = 0)
+\item Cair jenuh pada 12,00 °C, 23,479 bar (batas kondensasi pr.cond aktif)
+\end{itemize}
+\textbf{pr-aux1} · Flash drum PR dengan side exchanger (fungsi belum dikonfirmasi)\\
+\begin{itemize}[leftmargin=12pt]
+\item Aliran yang lewat di P\&ID: 2.345,0 mol/s PR cair (ke td1/td2)
+\end{itemize}
+\textbf{pr-aux2} · Flash drum PR dengan side exchanger (fungsi belum dikonfirmasi)\\
+\begin{itemize}[leftmargin=12pt]
+\item Aliran yang lewat di P\&ID: 12.685,8 mol/s PR cair (ke td3/td4)
+\end{itemize}
+\textbf{pr-c1} · Desuperheater/kondensor air laut PR (1)\\
+\begin{itemize}[leftmargin=12pt]
+\item Q = 15.030,8 × (1,089 − (−2,197)) / 1000 = 49,403 MW
+\item Air laut minimum: 1374 kg/s = 4826 m3/jam
+\end{itemize}
+\textbf{pr-c2} · Kondensor air laut PR (2)\\
+\begin{itemize}[leftmargin=12pt]
+\item Q = 15.030,8 × (−2,197 − (−13,019)) / 1000 = 162,660 MW
+\item Air laut minimum: 4524 kg/s = 15889 m3/jam
+\item Total pr-c1 + pr-c2 = 212,063 MW (v10 swDuty.pr = 212,063 MW)
+\end{itemize}
+\textbf{pr-sd-mp} · Suction drum PR, MP\\
+\begin{itemize}[leftmargin=12pt]
+\item Uap kering 9.425,5 mol/s pada −1,61 °C, 8,487 bar; cairan dikeluarkan = 0
+\end{itemize}
+\textbf{pr-sd-lp} · Suction drum PR, LP\\
+\begin{itemize}[leftmargin=12pt]
+\item Uap kering 5.605,3 mol/s pada −31,27 °C, 2,902 bar; cairan dikeluarkan = 0
+\end{itemize}
+\textbf{pr-k1} · Kompresor PR, casing LP\\
+\begin{itemize}[leftmargin=12pt]
+\item P2/P1 = 8,487 / 2,902 = 2,924
+\item W = F (h2 − h1) = 5.605,3 × (−0,677 − (−3,346)) / 1000 = 14,958 MW (ηs = 0,82)
+\item Suhu −31,27 → 24,43 °C
+\end{itemize}
+\textbf{pr-k2} · Kompresor PR, casing MP/HP (dengan titik campur)\\
+\begin{itemize}[leftmargin=12pt]
+\item Campur: (5.605,3 × −0,677 + 9.425,5 × −2,253) / 15.030,8 = −1,665 kJ/mol → 8,21 °C (S38)
+\item P2/P1 = 23,979 / 8,487 = 2,825
+\item W = F (h2 − h1) = 15.030,8 × (1,089 − (−1,665)) / 1000 = 41,408 MW (ηs = 0,82)
+\item Suhu 8,21 → 68,59 °C
+\end{itemize}
+\textbf{lr-k} · Kompresor LR\\
+\begin{itemize}[leftmargin=12pt]
+\item P2/P1 = 19,705 / 2,086 = 9,448
+\item W = F (h2 − h1) = 5.568,6 × (1,366 − (−4,208)) / 1000 = 31,040 MW (ηs = 0,82)
+\item Suhu −60,15 → 67,77 °C
+\end{itemize}
+\textbf{lr-c} · Seawater cooler LR\\
+\begin{itemize}[leftmargin=12pt]
+\item Q = 5.568,6 × (1,366 − (−1,972)) / 1000 = 18,592 MW
+\item Air laut minimum: 517 kg/s = 1816 m3/jam
+\end{itemize}
+\textbf{lr-sd} · Suction drum LR\\
+\begin{itemize}[leftmargin=12pt]
+\item Uap kering 5.568,6 mol/s pada −60,15 °C, 2,086 bar; cairan = 0
+\end{itemize}
+\textbf{lchx} · Liquefaction SWHE (tube NG, LR, SR; LR menguap di shell)\\
+\begin{itemize}[leftmargin=12pt]
+\item Tube NG: S04 → S07, 10.327,5 mol/s × (−5,198 − (−9,767)) kJ/mol = 47,180 MW
+\item Tube LR: S42 → S43, 5.568,6 mol/s × (−16,684 − (−19,125)) kJ/mol = 13,596 MW
+\item Tube SR: S54 → S55, 6.177,5 mol/s × (−8,565 − (−12,173)) kJ/mol = 22,292 MW
+\item Total tube = 83,068 MW; shell: 5.568,6 × −4,208 − (368,6 × −4,660 + 5.199,9 × −20,151) = 83,068 MW
+\item UA v10 12,282 MW/K (aktif), approach minimum 3,75 K
+\end{itemize}
+\textbf{lr-drum} · Separator LR setelah katup JT\\
+\begin{itemize}[leftmargin=12pt]
+\item F = V + L: 5.568,6 = 368,6 + 5.199,9 mol/s (β = 6,62 \%)
+\item Uap y (N2/C1/C2/C3) = 0,0000 / 0,6669 / 0,3321 / 0,0009
+\item Cair x = 0,0000 / 0,0504 / 0,9142 / 0,0355
+\end{itemize}
+\textbf{lr-jt} · Katup JT LR\\
+\begin{itemize}[leftmargin=12pt]
+\item Isentalpik: h = −19,125 kJ/mol; P 17,705 → 2,286 bar; T −85,02 → −93,18 °C; uap 6,6 \%
+\end{itemize}
+\textbf{sr-k1} · Kompresor SR, tingkat 1\\
+\begin{itemize}[leftmargin=12pt]
+\item P2/P1 = 30,905 / 2,149 = 14,382
+\item W = F (h2 − h1) = 6.177,5 × (2,288 − (−4,325)) / 1000 = 40,856 MW (ηs = 0,82)
+\item Suhu −88,03 → 93,15 °C
+\end{itemize}
+\textbf{sr-k2} · Kompresor SR, tingkat 2\\
+\begin{itemize}[leftmargin=12pt]
+\item P2/P1 = 60,000 / 30,405 = 1,973
+\item W = F (h2 − h1) = 6.177,5 × (0,471 − (−1,400)) / 1000 = 11,557 MW (ηs = 0,82)
+\item Suhu 12,00 → 67,14 °C
+\end{itemize}
+\textbf{sr-ic} · Intercooler air laut SR\\
+\begin{itemize}[leftmargin=12pt]
+\item Q = 6.177,5 × (2,288 − (−1,400)) / 1000 = 22,783 MW
+\item Air laut minimum: 634 kg/s = 2226 m3/jam
+\end{itemize}
+\textbf{sr-ac} · Aftercooler air laut SR\\
+\begin{itemize}[leftmargin=12pt]
+\item Q = 6.177,5 × (0,471 − (−2,334)) / 1000 = 17,327 MW
+\item Air laut minimum: 482 kg/s = 1693 m3/jam
+\end{itemize}
+\textbf{sr-sd} · Suction drum SR\\
+\begin{itemize}[leftmargin=12pt]
+\item Uap kering 6.177,5 mol/s pada −88,03 °C, 2,149 bar; cairan = 0
+\end{itemize}
+\textbf{schx} · Subcooling SWHE (tube NG, SR; SR menguap di shell)\\
+\begin{itemize}[leftmargin=12pt]
+\item Tube NG: S07 → S10, 10.327,5 mol/s × (−9,767 − (−14,461)) kJ/mol = 48,481 MW
+\item Tube SR: S55 → S56, 6.177,5 mol/s × (−12,173 − (−16,543)) kJ/mol = 26,992 MW
+\item Total tube = 75,473 MW; shell: 75,473 MW
+\item UA v10 9,614 MW/K (aktif), approach minimum 3,01 K
+\end{itemize}
+\textbf{sr-drum} · Separator SR setelah expander/JT\\
+\begin{itemize}[leftmargin=12pt]
+\item F = V + L: 6.177,5 = 399,7 + 5.777,8 mol/s (β = 6,47 \%)
+\item Uap y = 0,6155 / 0,3842 / 0,0003 / 0,0000
+\item Cair x = 0,0369 / 0,6671 / 0,2960 / 0,0000
+\end{itemize}
+\textbf{sr-exp} · Liquid expander SR dengan generator\\
+\begin{itemize}[leftmargin=12pt]
+\item Aliran 0 pada basis v10 (D5). Uji terpisah: model/v10/docs/09.md.
+\end{itemize}
+\textbf{sr-byp} · Katup bypass JT SR\\
+\begin{itemize}[leftmargin=12pt]
+\item Isentalpik: h = −16,543 kJ/mol; P 57,500 → 2,349 bar; T −155,00 → −158,89 °C; uap 6,5 \%
+\end{itemize}
+\textbf{pr-m} · Motor listrik (SC, JC)\\
+\begin{itemize}[leftmargin=12pt]
+\item Daya poros = 14,958 + 41,408 = 56,366 MW; listrik = poros / 0,97 = 58,110 MWe; rating 65 MWe; sisa 6,890 MWe
+\end{itemize}
+\textbf{lr-m} · Motor listrik (SC, JC)\\
+\begin{itemize}[leftmargin=12pt]
+\item Daya poros = 31,040 = 31,040 MW; listrik = poros / 0,97 = 32,000 MWe; rating 32 MWe; sisa −0,000 MWe
+\end{itemize}
+\textbf{sr-m} · Motor listrik (SC, JC)\\
+\begin{itemize}[leftmargin=12pt]
+\item Daya poros = 40,856 + 11,557 = 52,413 MW; listrik = poros / 0,97 = 54,034 MWe; rating 65 MWe; sisa 10,966 MWe
+\end{itemize}
+\textbf{ff-1 + rv-1} · Ratio control FF-1\\
+\begin{itemize}[leftmargin=12pt]
+\item Aliran wild (sirkulasi) = 5.568,6 mol/s (S47); rasio make-up = 0 pada basis v10; aliran make-up = 0
+\item Komposisi sumber (N2/C1/C2/C3) = 0,0181 / 0,9462 / 0,0280 / 0,0077
+\end{itemize}
+\textbf{ff-2 + rv-2} · Ratio control FF-2\\
+\begin{itemize}[leftmargin=12pt]
+\item Aliran wild (sirkulasi) = 6.177,5 mol/s (S62); rasio make-up = 0 pada basis v10; aliran make-up = 0
+\item Komposisi sumber (N2/C1/C2/C3) = 0,0181 / 0,9462 / 0,0280 / 0,0077
+\end{itemize}
+\textbf{ff-3 + rv-27} · Ratio control FF-3\\
+\begin{itemize}[leftmargin=12pt]
+\item Aliran wild (sirkulasi) = 15.030,8 mol/s (S11); rasio make-up = 0 pada basis v10; aliran make-up = 0
+\item Komposisi sumber (N2/C1/C2/C3) = 0,0000 / 0,9130 / 0,0590 / 0,0280
+\end{itemize}
+\textbf{lng-out} · Batas model: produk LNG\\
+\begin{itemize}[leftmargin=12pt]
+\item 10.327,5 mol/s = 174,19 kg/s = 627,1 t/jam pada −155,00 °C, 60,000 bar
+\item Nilai energi produk (HHV) = 31.837,4 MMBtu/jam
+\end{itemize}
+\textbf{gtg} · Power island (5 GT generator, di luar System 25)\\
+\begin{itemize}[leftmargin=12pt]
+\item Listrik ke motor = 144,143 MWe; bahan bakar = W/0,97/0,42 × 3,6/1,0551 × 1,109 = 1.298,7 MMBtu/jam
+\item CO2 = 68,91 t/jam; biaya bahan bakar 11.688,18 + karbon 6.571,03 = J 18.259,21 USD/jam
+\end{itemize}
+}
+\newpage\section*{5. Perbedaan P\&ID dan model v10}
+\begin{itemize}[leftmargin=14pt]
+\item \textbf{D1.} Jalur PR cair. Di P\&ID: akumulator → pr-aux1/pr-aux2 (flash drum dengan side exchanger, fungsi belum dikonfirmasi) → katup level. Di v10: seluruh PR cair didinginkan lanjut (subcooling) sebagai aliran panas di pc-ref seksi MP, lalu dibagi; sisanya didinginkan lagi di seksi LP. P\&ID menulis pc-ref "mendinginkan LR dan SR" saja. Basis Statoil (Jensen 2003, Tabel E.5) mencantumkan PR cair sebagai aliran panas di tahap NG1A, 1.606.918 kg/jam dari 12 ke −21 °C, dan di NG1B, 551.308 kg/jam dari −21 ke −53 °C. Data ini mendukung jalur v10. Fungsi pr-aux1/pr-aux2 tetap perlu dikonfirmasi.
+\item \textbf{D2.} Umpan drum td2 (level LP di NG precooler). Di P\&ID cabangnya keluar dari jalur MP (cairan pada keadaan S16, sekitar −20 °C). Di v10 drum ini diberi cairan dari seksi LP (keadaan S19, sekitar −52 °C).
+\item \textbf{D3.} Thermosiphon. Di P\&ID: cairan drum bersirkulasi ke kanal exchanger dan kembali dua fasa. Di v10: drum dan kanal digabung menjadi satu sisi dingin; PR keluar sebagai uap superheated 10 K (asumsi Jensen \& Skogestad 2006). Drum nyata memberi uap yang mendekati jenuh. Laju sirkulasi internal tidak dimodelkan.
+\item \textbf{D4.} pr-c1 dan pr-c2 digabung di v10 (satu duty prDis → prLiq). Pembagian di titik embun adalah asumsi peta ini.
+\item \textbf{D5.} Expander SR (sr-exp). v10 menurunkan tekanan SR lewat bypass JT (isentalpik). Expander hanya diuji terpisah (model/v10/docs/09.md).
+\item \textbf{D6.} Separator lr-drum dan sr-drum. v10 mengirim aliran dua fasa ke shell sebagai satu aliran. Pembagian uap/cair di peta ini adalah flash pada kondisi drum, sebelum kedua fasa bergabung lagi di shell.
+\item \textbf{D7.} Make-up dan outlet. Aliran FF-1, FF-2, FF-3 nol pada basis tunak v10 (komposisi tetap). Jalur "PR ke sistem 26/27" (garis 24) tidak dimodelkan: kandidat outlet PR. Outlet LR dan SR tidak tergambar.
+\item \textbf{D8.} Seawater cooler umpan berada di hulu batas v10 (v10 mulai dari gas 12 °C, 62 bar). Keadaan masuk dari basis equipment 01 [ASUMSI 40 °C].
+\item \textbf{D9.} Air laut tidak dimodelkan di v10: refrigeran keluar setiap cooler pada 12 °C. Laju air laut di peta ini adalah laju minimum pada batas izin 15 °C.
+\end{itemize}
+\textbf{Temuan untuk outlet PR.} Tabel E.5 (Jensen 2003, basis Statoil) tidak menutup neraca massa PR. Di NG1A masuk 1.606.918 kg/jam PR cair dan 969.466 kg/jam menguap, jadi tersisa 637.452 kg/jam; yang masuk NG1B hanya 551.308 kg/jam (selisih 86.144 kg/jam). Di NG1B 551.308 kg/jam masuk dan 505.572 kg/jam menguap (selisih 45.736 kg/jam). Total sekitar 131.880 kg/jam, kira-kira 8,2 \% sirkulasi PR, keluar dari rangkaian precooler. Selisih ini cocok dengan garis P\&ID "PR ke sistem lain (refrigeran ke heat exchanger 26-/27-)" (S32). Ini interpretasi, belum dikonfirmasi; relevan untuk pertanyaan outlet loop PR.
+\section*{6. Asumsi yang hanya dipakai di peta ini}
+{\small\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{2.6cm}l>{\raggedright\arraybackslash}p{16cm}@{}}\toprule Besaran & Nilai & Status & Dasar\\\midrule
+feed\_Tin\_C & 40,0 & ASUMSI & Suhu gas umpan masuk seawater cooler. Basis equipment 01 (no. 5, status Belum): tidak ada sumber, diuji 35–45 °C.\\
+feed\_dP\_bar & 0,5 & ASUMSI & Pressure drop gas di seawater cooler umpan, sama dengan dPsw v10 (Jensen \& Skogestad 2006, hlm. 1570, untuk SW cooler refrigeran).\\
+Tsw\_in\_C & 6,0 & ASUMSI & Suhu air laut masuk: titik tengah 3–9 °C (thinkstep, LNG study, hlm. 51, Hammerfest). Sama dengan v10 docs/06.\\
+Tsw\_out\_max\_C & 15,0 & Terkonfirmasi & Batas suhu air laut keluar 15 °C (SFT 2004, kondisi 3.4), dipakai di equipment 01 (C1).\\
+cp\_sw & 3.995,0 & Terkonfirmasi & c\_p air laut 3995 J/(kg K) (Sharqawy dkk. 2010, lewat CoolProp), equipment 01 no. 9.\\
+rho\_sw & 1.025,0 & ASUMSI & Densitas air laut 1025 kg/m3, hanya untuk konversi ke m3/jam.\\
+prc\_split & dew & ASUMSI & Batas pr-c1/pr-c2: pr-c1 mendinginkan uap PR sampai titik embun (desuperheating); pr-c2 mengondensasikan sampai cair jenuh 12 °C. Pressure drop 0,5 bar dibagi dua.\\
+\bottomrule\end{longtable}}
+Parameter lain (ηs 0,82, pressure drop 0,5/0,5/0,2 bar, superheat 10 K, Tsw keluar 12 °C, batas UA, rating motor 65/32/65 MWe, konstanta biaya) adalah parameter model v10, dengan sumber di model/v10/REPORT-handover.md dan CONTEXT.md §10. Sumbernya diberikan lagi per unit di kartu langkah 1–3.
+\end{document}
