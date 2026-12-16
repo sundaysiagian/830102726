@@ -1,0 +1,221 @@
+{
+ "source": "model/v10/results/feed_temperature.json",
+ "units": "kW",
+ "T_ref_C": 12.0,
+ "degree": 2,
+ "coef_kW": [
+  0.9632238854851228,
+  156.13610302925363,
+  0.0
+ ],
+ "slope_kW_per_K": 156.13610302925363,
+ "points": [
+  {
+   "dT": -5.0,
+   "J": 18123.321523662842,
+   "W_MW": 138.77865388330738,
+   "valid": true,
+   "active": [
+    "Tng4+",
+    "sr.Ph+",
+    "pr1.superheat-",
+    "pr2.superheat-",
+    "lr.superheat-",
+    "sr.superheat-",
+    "NGPC-MP.UA+",
+    "NGPC-LP.UA+",
+    "LCHX.UA+",
+    "SCHX.UA+",
+    "lr.motor+",
+    "pr.cond-"
+   ]
+  },
+  {
+   "dT": -2.0,
+   "J": 18179.63615058895,
+   "W_MW": 139.2098810239031,
+   "valid": true,
+   "active": [
+    "Tng4+",
+    "sr.Ph+",
+    "pr1.superheat-",
+    "pr2.superheat-",
+    "lr.superheat-",
+    "sr.superheat-",
+    "NGPC-MP.UA+",
+    "NGPC-LP.UA+",
+    "LCHX.UA+",
+    "SCHX.UA+",
+    "lr.motor+",
+    "pr.cond-"
+   ]
+  },
+  {
+   "dT": 0.0,
+   "J": 18219.952113473624,
+   "W_MW": 139.51859899548683,
+   "valid": true
+  },
+  {
+   "dT": 2.0,
+   "J": 18261.814404848374,
+   "W_MW": 139.83915791940555,
+   "valid": true,
+   "active": [
+    "Tng4+",
+    "sr.Ph+",
+    "pr1.superheat-",
+    "pr2.superheat-",
+    "lr.superheat-",
+    "sr.superheat-",
+    "NGPC-MP.UA+",
+    "NGPC-LP.UA+",
+    "LCHX.UA+",
+    "SCHX.UA+",
+    "lr.motor+",
+    "pr.cond-"
+   ]
+  },
+  {
+   "dT": 5.0,
+   "J": 18326.71281744165,
+   "W_MW": 140.33611507635376,
+   "valid": true,
+   "active": [
+    "Tng4+",
+    "sr.Ph+",
+    "pr1.superheat-",
+    "pr2.superheat-",
+    "lr.superheat-",
+    "sr.superheat-",
+    "NGPC-MP.UA+",
+    "NGPC-LP.UA+",
+    "LCHX.UA+",
+    "SCHX.UA+",
+    "lr.motor+",
+    "pr.cond-"
+   ]
+  },
+  {
+   "dT": 9.0,
+   "J": 18415.955270423947,
+   "W_MW": 141.01948580825615,
+   "valid": true,
+   "active": [
+    "Tng4+",
+    "sr.Ph+",
+    "pr1.superheat-",
+    "pr2.superheat-",
+    "lr.superheat-",
+    "sr.superheat-",
+    "NGPC-MP.UA+",
+    "NGPC-LP.UA+",
+    "LCHX.UA+",
+    "SCHX.UA+",
+    "lr.motor+",
+    "pr.cond-"
+   ]
+  },
+  {
+   "dT": 14.0,
+   "J": 18530.304607194077,
+   "W_MW": 141.89511155978786,
+   "valid": true,
+   "active": [
+    "Tng4+",
+    "sr.Ph+",
+    "pr1.superheat-",
+    "pr2.superheat-",
+    "lr.superheat-",
+    "sr.superheat-",
+    "NGPC-MP.UA+",
+    "NGPC-LP.UA+",
+    "LCHX.UA+",
+    "SCHX.UA+",
+    "lr.motor+",
+    "pr.cond-"
+   ]
+  }
+ ],
+ "soc": {
+  "Tso 15.0 (m), beta 0": {
+   "mean": 10.453408642200621,
+   "worst": 42.61340993643877,
+   "violations": 0,
+   "violations_with_sensor_error": 27
+  },
+  "Tso 14.5 (m), beta 0": {
+   "mean": 9.116621880847054,
+   "worst": 31.047539970999082,
+   "violations": 0,
+   "violations_with_sensor_error": 0
+  },
+  "Tso optimum 14.17 (m), beta 0": {
+   "mean": 9.76486953056749,
+   "worst": 24.29383333580813,
+   "violations": 0,
+   "violations_with_sensor_error": 0
+  },
+  "Tmix nominal (m), beta 0": {
+   "mean": 31.157675603491235,
+   "worst": 109.11195232557316,
+   "violations": 20,
+   "violations_with_sensor_error": 4
+  },
+  "m constant, beta 0": {
+   "mean": 1.9447961802944982,
+   "worst": 7.306805484523409,
+   "violations": 8,
+   "violations_with_sensor_error": 8
+  },
+  "m design, Tmix 12 C by bypass": {
+   "mean": 164.21967848934443,
+   "worst": 432.71844558570166,
+   "violations": 12,
+   "violations_with_sensor_error": 12
+  }
+ },
+ "optimum": {
+  "lama": {
+   "start": [
+    0.7,
+    0.3
+   ],
+   "m": 352.982677969511,
+   "beta": -9.999994321244064e-09,
+   "Tc": 285.24723183129254,
+   "Tso": 288.15000000999737,
+   "Tmix": 285.2472315597943,
+   "Q": 12691492.200491777,
+   "J": 264.5470690067609,
+   "ok": true,
+   "active": [
+    "C1",
+    "beta closed"
+   ],
+   "lam_C1": -3.758304629531955,
+   "lam_m": -4.8466547734282665e-14,
+   "lam_beta": -1712.5664801132875
+  },
+  "v10": {
+   "start": [
+    1.0,
+    0.0
+   ],
+   "m": 391.6137535482668,
+   "beta": -9.999994417185991e-09,
+   "Tc": 285.04771915825114,
+   "Tso": 287.3218122054407,
+   "Tmix": 285.0477188848667,
+   "Q": 12784775.234001435,
+   "J": 265.7672362681198,
+   "ok": true,
+   "active": [
+    "beta closed"
+   ],
+   "lam_C1": -1.713871597690681e-11,
+   "lam_m": -4.1529956563157024e-14,
+   "lam_beta": -2542.479689740783
+  }
+ }
+}

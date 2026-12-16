@@ -1,0 +1,32 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tabularx,array,enumitem,float}
+\usepackage[margin=1.5cm,top=1.3cm,bottom=1.4cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{graphicx,xcolor,tcolorbox}
+\newtcolorbox{kutipan}[1]{colback=gray!4,colframe=black!60,boxrule=0.5pt,arc=0pt,left=4pt,right=4pt,top=2pt,bottom=2pt,fontupper=\itshape,after={\par\vspace{-2pt}{\small\hfill #1}\par}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\setlist{itemsep=1pt,topsep=2pt}
+\newcommand{\pt}[1]{\section*{#1}}
+\begin{document}
+{\Large\bfseries Precooler NG dan refrigeran (NGPC, RPC): pembaruan v10}\\[4pt]
+Model kilang: v10 (equation-oriented, CasADi + IPOPT, Peng--Robinson, basis data Statoil/Jensen 2003), titik mode~I terkoreksi, batas motor dibaca sebagai daya poros (IEC 60034-1). Dokumen 1--12 di folder ini dibuat dengan model kilang sebelumnya (optim/mfc); halaman ini memberi angka v10 untuk alat yang sama.
+
+\textbf{Langkah 1--3 pada v10.} Angka seksi penukar panas di titik dasar:
+
+{\small\begin{tabularx}{\textwidth}{@{}l r l r r r@{}}
+\toprule
+Seksi & $Q$ (MW) & UA (MW/K) & $T$ panas masuk (°C) & $T$ panas keluar (°C) & $\Delta T$ terkecil (K)\\
+\midrule
+NGPC-MP & 15,37 & 1,137 (pada batas) & 12,00 & $-$19,67 & 6,85\\
+RPC-MP & 119,09 & 10,830 & 12,00 & $-$19,67 & 6,85\\
+NGPC-LP & 19,88 & 1,784 (pada batas) & $-$19,67 & $-$52,33 & 5,17\\
+RPC-LP & 66,49 & 5,156 & $-$19,67 & $-$52,33 & 5,17\\
+\bottomrule
+\end{tabularx}}
+
+\textbf{Langkah 4--12.} Alat ini bagian dari subsistem PR (siklus PR lengkap). Uji kopling menurut aturan 4 Desember menunjukkan subsistem itu tidak terpisah dari kilang: harga linear pada antarmukanya tidak menggeser optimumnya, dan subsistem yang dioptimasi sendiri memilih titik yang lebih mahal bagi kilang. Karena itu disturbance, MV, CV, constraint, contour, IPOPT, verifikasi, dan SOC alat ini dihitung pada tingkat subsistem, di \texttt{equipment/07-pr-loop}. Angka di dokumen 1--12 lama tidak dipakai lagi.
+\end{document}

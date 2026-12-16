@@ -78,7 +78,7 @@ def ratios(r):
                 pinch=min(gaps(b,True).values())
                 if not np.all(np.isfinite(w)) or min(w)<0 or min(b['F'].values())<0:raise ArithmeticError()
                 item.update(shaft_MW=w.sum(),delta_MW=w.sum()-r['Wsite'],prLiq=cond,minDT=pinch,
-                            motorMargin=RATED-w/MOTOR,capacity_and_pinch_screen=cond=='L' and pinch>=FLOOR and min(RATED-w/MOTOR)>-1e-4)
+                            motorMargin=limit()-w/MOTOR,capacity_and_pinch_screen=cond=='L' and pinch>=FLOOR and min(limit()-w/MOTOR)>-1e-4)
             except (RuntimeError,ValueError,ArithmeticError,KeyError,TypeError):
                 item.update(shaft_MW=None,reason='invalid or unavailable phase/energy solution')
             drift.append(item)

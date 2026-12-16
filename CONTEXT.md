@@ -672,6 +672,13 @@ templates in `course/templates/`):
   receiver temperature (-156.8 vs -157 C).
 - **D (done):** LR loop → `equipment/09-lr-loop/`. LR motor (32 MW) is the only active machine limit (37.5 USD/h per MWe);
   LR optimised in the plant model; CV T_ng,3. Decide in E: motor ratings as shaft power (IEC 60034-1) or electrical (v10 now).
+- **E (done, 16 Dec late morning):** motor ratings read as shaft power (GOY; Siemens 2020 "output", IEC 60034-1 5.5.3;
+  SATE 2007 labels them MWe: confirm with Pak Risvan). regime.derive releases binding guards (rule 3); every model build
+  starts from the regime optimum (LESSONS 14-15). New mode I: J* 18,219.95 USD/h, W 139.519 MW, same 12 active constraints;
+  regime-free cross-check 18,219.94. Redone at this point: run_all pipeline (RGA, closed loop, multistart, borders, dynamics,
+  robust SOC benchmark/instrument/design, regions, figures, status), composition study (joint optimum -163.3 USD/h from the
+  combined per-loop optima), PR/SR/LR loop documents, plant map and 41 unit cards, v10 update pages for equipment 01/02/04/05
+  (01: v10 price 156 kW/K, C1 drops out, hold T_so at 14.2 C; 02/04/05: steps 4-12 in the loop documents).
 - **Next after GOY's re-nudge:** E plant-level redo at the corrected point (SOC, robust back-off,
   RGA/dynamics, composition study) and the five old unit studies on v10; F B200/B300, website, study guide.
 

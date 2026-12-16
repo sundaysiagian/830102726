@@ -90,4 +90,9 @@ Follow-ups that define the method:
 
 13. A phase-regime guard that binds at an optimum is a model artefact until shown otherwise: release it
     to two-phase, re-solve, and keep the result if the site flash agrees and J drops. On 16 Dec the stored
-    guard RPC-LP.sr5 = V! held mode I at the SR dew point (4.5 USD/h, and 2 false active constraints).
+    guard RPC-LP.sr5 = V! held mode I at the SR dew point (4.5 USD/h, and 2 false active constraints).14. A rating means what its standard says. Motor ratings are shaft power (IEC 60034-1, clause 5.5.3); v10
+    first read the 2 x 65 + 32 MW ratings as electrical power, which cut the active LR limit by 3 % and
+    cost ~35 USD/h (16 Dec). `plant.RATING_AT_SHAFT` now holds the reading.
+15. Once a phase guard is released (lesson 13), every build of the plant model must start from the regime's
+    optimum (results/regime.json 'point'), not from design(): the released regime does not converge from
+    the design seed. control.resume(), study.nominal(), composition_run.base_point() and loops.start() do this.

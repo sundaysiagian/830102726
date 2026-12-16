@@ -8,7 +8,10 @@ The rules below are those of optim/mfc/mfc.py solve_stage, applied at the optimu
 1. a two-phase block at vV = 0 (or 1) becomes guarded liquid L! (or vapour V!): single phase with an
    explicit validity constraint T <= T_bubble (or T >= T_dew);
 2. a single-phase block that the site flash finds two-phase becomes guarded in its model phase.
-A guard that binds is kept (releasing it to 2P did not converge from this start). The regime found this
+3. a guard whose validity constraint binds holds the optimum by an assumption of the model, not by the plant:
+   it is released to 2P, starting from the guarded optimum, and the release is kept when the plant converges,
+   the site flash agrees and J falls (16 Dec 2026: RPC-LP.sr5 = V! held mode I at the SR dew point, LESSONS 13).
+The regime found this
 way is checked against an independent, regime-free formulation: every SR hot-side block (RPC-LP, LCHX,
 separator and LCHX outlet) is given the complementarity flash of optim/mfc/eo.py (kind 'any'), in which
 the phase is a result of the optimisation (Gopal & Biegler 1999; Kamath, Biegler & Grossmann 2010).
@@ -19,8 +22,8 @@ from study import *
 from control import Program
 
 
-def build(ua):
-    m = system(design(), N=N, ua=ua)
+def build(ua, p=None):
+    m = system(design() if p is None else p, N=N, ua=ua)
     solve(m)
     P = Program(m)
     z, o = P.solve()
@@ -53,21 +56,41 @@ def derive(ua, max_it=16):
     else:
         raise ArithmeticError('regime did not settle')
     assert o['ok'] and not bad, (o, bad)
+    released = []
+    p0 = reconstruction(m)
+    for g in [a[:-len('.valid')] for a in o['active'] if a.endswith('.valid')]:
+        was = plant.REGIME.get(g)
+        plant.REGIME[g] = '2P'
+        try:
+            m2 = system(p0, N=N, ua=ua); s2 = solve(m2)
+            P2 = Program(m2); z2, o2 = P2.solve(); m2.nlp.sol = z2
+            bad2 = m2.phase_check()
+            okk = s2 in ACCEPT and o2['ok'] and not bad2 and o2['J'] < o['J'] - 1e-3
+        except Exception as e:
+            okk, o2 = False, dict(J=float('nan'), err=str(e))
+        print('regime release', g, okk, round(o['J'], 3), round(o2['J'], 3), flush=True)
+        if okk:
+            released.append(dict(block=g, was=was, J_before=o['J'], J_after=o2['J']))
+            m, P, z, o = m2, P2, z2, o2
+            p0 = reconstruction(m)
+        else:
+            plant.REGIME[g] = was
     keep = dict(plant.REGIME)
     names = [b[0] for b in m.blocks if re.match(r'^(RPC-LP\.sr|LCHX\.sr|sr\.b[23]$)', b[0])]
     plant.REGIME.clear()
     plant.REGIME.update({k: v for k, v in keep.items() if k not in names})
     plant.REGIME.update({k: 'any' for k in names})
     try:
-        m2, P2, z2, o2 = build(ua)
+        # Started from the regime's optimum: from the design start the regime-free problem stalls (16 Dec 2026).
+        m2, P2, z2, o2 = build(ua, p0)
         au2 = P2.audit(z2)
-        cross = dict(blocks=names, J=o2['J'], W=float(m2.val(m2.Wtot)), ok=o2['ok'], minDT=float(au2['minDT']),
+        cross = dict(start='regime optimum', blocks=names, J=o2['J'], W=float(m2.val(m2.Wtot)), ok=o2['ok'], minDT=float(au2['minDT']),
                      dW_kW=float(au2['dW']) * 1000, mismatch=list(map(str, au2['mismatch'])),
                      vV={b[0]: float(m2.val(b[5]['vV'])) for b in m2.blocks if b[0] in names})
     finally:
         plant.REGIME.clear()
         plant.REGIME.update(keep)
     print('regime cross-check', round(cross['J'], 3), round(cross['W'], 4), cross['ok'], flush=True)
-    save('regime', dict(method=__doc__, kinds=keep, steps=hist, crosscheck=cross,
-                        J_final=hist[-1]['J'], W_final=hist[-1]['W'], J_first=hist[0]['J'], W_first=hist[0]['W']))
+    save('regime', dict(method=__doc__, kinds=keep, steps=hist, released=released, crosscheck=cross, point=p0,
+                        J_final=o['J'], W_final=float(m.val(m.Wtot)), J_first=hist[0]['J'], W_first=hist[0]['W']))
     return keep

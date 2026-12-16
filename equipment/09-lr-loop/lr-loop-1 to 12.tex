@@ -13,7 +13,7 @@
 \newcommand{\pt}[1]{\section*{#1}}
 \begin{document}
 {\Large\bfseries Subsistem liquefaction (siklus LR), Hammerfest LNG System 25: langkah 1--12}\\[2pt]
-TA2627.01.038. Model steady state v10: equation-oriented (CasADi + IPOPT), persamaan keadaan Peng--Robinson, basis data Statoil (Jensen 2003). Titik dasar: optimum mode~I kilang, $J^* = 18\,254,7$\,USD/jam, daya kompresor total 139,784\,MW. Tanda \textbf{[asumsi]} berarti belum ada sumbernya.
+TA2627.01.038. Model steady state v10: equation-oriented (CasADi + IPOPT), persamaan keadaan Peng--Robinson, basis data Statoil (Jensen 2003). Titik dasar: optimum mode~I kilang, $J^* = 18\,220,0$\,USD/jam, daya kompresor total 139,519\,MW. Tanda \textbf{[asumsi]} berarti belum ada sumbernya.
 
 \pt{Langkah 1--2. Masukan dan keluaran}
 \textbf{Batas subsistem.} Subsistem liquefaction adalah siklus LR lengkap: kompresor LR (dari $P_{\mathrm{LR,l}}$ ke $P_{\mathrm{LR,h}}$), pendingin akhir dengan air laut, katup ekspansi LR, dan penukar panas liquefaction LCHX (sisi dingin LR; lintasan panas gas alam, LR, dan SR). Ratio control FF-1 (make-up dari gas alam sebelum LCHX) termasuk subsistem ini. LR bertekanan tinggi didinginkan di RPC-MP dan RPC-LP (beban PR) sebelum masuk LCHX. Bagi LR, $T_{\mathrm{ng,2}}$ (dari PR) dan laju SR (beban SR di LCHX) adalah masukan dari loop lain; $T_{\mathrm{ng,3}}$ yang dipilih LR adalah masukan bagi SR. Alat-alat ini digabung karena biayanya tidak terpisah: LCHX memakai LR yang sama yang dikompresi kompresor LR.
@@ -22,22 +22,22 @@ TA2627.01.038. Model steady state v10: equation-oriented (CasADi + IPOPT), persa
 \toprule
 Aliran & $T$ (°C) & $P$ (bar) & Laju (mol/s) & Keterangan\\
 \midrule
-NG masuk LCHX & $-$52,87 &  & 10\,327,5 & $T_{\mathrm{ng,2}}$ dari NGPC-LP (variabel PR)\\
-NG keluar LCHX & $-$85,24 &  & 10\,327,5 & $T_{\mathrm{ng,3}}$, variabel LR, masuk SCHX\\
-LR keluar pendingin akhir & 12,0 & 20,035 & 5\,498,4 & ke RPC-MP, RPC-LP, LCHX\\
-LR masuk LCHX (sisi panas) & $-$52,87 &  & 5\,498,4 & setelah RPC-LP\\
-LR setelah katup (masuk sisi dingin) & $-$93,38 & 2,068 & 5\,498,4 & dua fasa\\
-LR uap kembali ke kompresor & $-$60,33 & 2,068 & 5\,498,4 & superheat 10\,K\\
-LR keluar kompresor & 69,1 & 20,035 & 5\,498,4 & ke pendingin akhir (12\,°C)\\
+NG masuk LCHX & $-$52,33 &  & 10\,327,5 & $T_{\mathrm{ng,2}}$ dari NGPC-LP (variabel PR)\\
+NG keluar LCHX & $-$85,40 &  & 10\,327,5 & $T_{\mathrm{ng,3}}$, variabel LR, masuk SCHX\\
+LR keluar pendingin akhir & 12,0 & 20,439 & 5\,605,2 & ke RPC-MP, RPC-LP, LCHX\\
+LR masuk LCHX (sisi panas) & $-$52,33 &  & 5\,605,2 & setelah RPC-LP\\
+LR setelah katup (masuk sisi dingin) & $-$93,48 & 2,063 & 5\,605,2 & dua fasa\\
+LR uap kembali ke kompresor & $-$60,37 & 2,063 & 5\,605,2 & superheat 10\,K\\
+LR keluar kompresor & 70,4 & 20,439 & 5\,605,2 & ke pendingin akhir (12\,°C)\\
 FF-1 (make-up gas alam) &  &  & 0 & kasus dasar v10\\
 \bottomrule
 \end{tabularx}}
 
 Komposisi LR C$_1$/C$_2$/C$_3$ = 9,12 / 87,56 / 3,32\,\%-mol (basis v10, Jensen 2003): LR hampir seluruhnya etana. Komposisi LR saat operasi tidak dipublikasikan.
 
-LCHX: beban 82,07\,MW, UA 12,282\,MW/K (aktif pada batas), $\Delta T$ terkecil 3,70\,K.
+LCHX: beban 83,71\,MW, UA 12,282\,MW/K (aktif pada batas), $\Delta T$ terkecil 3,71\,K.
 
-Keluaran daya: kompresor LR 31,04\,MW kerja poros; motor LR 32,00\,MWe, tepat pada batas 32\,MWe (Siemens 2020). Biaya LR 4\,054\,USD/jam, 22,2\,\% dari $J^*$.
+Keluaran daya: kompresor LR 32,00\,MW kerja poros, tepat pada batas motor 32\,MW daya poros (Siemens 2020; rating motor = daya poros, IEC 60034-1). Biaya LR 4\,179\,USD/jam, 22,9\,\% dari $J^*$.
 \clearpage
 \pt{Langkah 3. Model}
 LCHX dibagi $N = 8$ interval dengan beban sama \textbf{[asumsi numerik]}; neraca energi per interval, kesetimbangan fasa dan entalpi Peng--Robinson per blok (jenis fasa dicek dengan flash independen), $\Delta T_{\mathrm{min}} = 2$\,K di tiap node, dan UA dari LMTD dibatasi $1{,}08\,\mathrm{UA}_{\mathrm{desain}}$:
@@ -66,7 +66,7 @@ Kandidat untuk 1 arah bebas LR: $T_{\mathrm{ng,3}}$ (suhu gas alam keluar LCHX, 
 \pt{Langkah 7. Fungsi objektif}
 Sama dengan subsistem PR: $J = 130,59\,W$ (USD/jam, $W$ dalam MW kerja poros) dari biaya bahan bakar turbin gas (9\,USD/MMBtu) dan CO$_2$ (53,06\,kg/MMBtu, 86,69\,EUR/t), $\eta_{\mathrm{motor}} = 0{,}97$ \textbf{[asumsi]}, $\eta_{\mathrm{GT}} = 0{,}42$.
 
-\textbf{Kopling.} Aturan 4 Desember: biaya unit digabung bila terpisah pada antarmukanya; bila tidak, unit dioptimasi di dalam model kilang. Antarmuka utama LR adalah $T_{\mathrm{ng,3}}$. Harga antarmuka dihitung dari model kilang: $T_{\mathrm{ng,3}}$ ditahan $\pm$1,00\,K, variabel lain dioptimasi ulang. Daya subsistem lain berubah 0,000\,MW per K (0,0\,USD/jam per K).
+\textbf{Kopling.} Aturan 4 Desember: biaya unit digabung bila terpisah pada antarmukanya; bila tidak, unit dioptimasi di dalam model kilang. Antarmuka utama LR adalah $T_{\mathrm{ng,3}}$. Harga antarmuka dihitung dari model kilang: $T_{\mathrm{ng,3}}$ ditahan $\pm$1,00\,K, variabel lain dioptimasi ulang. Daya subsistem lain berubah $-$0,003\,MW per K ($-$0,4\,USD/jam per K).
 
 Lalu subsistem dioptimasi sendiri: semua variabel operasi subsistem lain ditahan di optimum kilang, objektifnya daya LR ditambah harga $\times$ $T_{\mathrm{ng,3}}$, untuk 0; 0,7; 1,0 dan 1,3 kali harga.
 
@@ -74,20 +74,20 @@ Lalu subsistem dioptimasi sendiri: semua variabel operasi subsistem lain ditahan
 \toprule
 Kasus & Faktor harga & Status IPOPT & $T_{\mathrm{ng,3}}$ optimum & Daya LR (MW)\\
 \midrule
-batas operasi loop lain tetap & 0,0 & Error In Step Computation & -- & --\\
- & 0,7 & Solve Succeeded & $-$85,24\,°C & 31,040\\
- & 1,0 & Solve Succeeded & $-$85,24\,°C & 31,040\\
- & 1,3 & Solve Succeeded & $-$85,24\,°C & 31,040\\
-batas operasi loop lain dilepas & 0,0 & Solve Succeeded & $-$85,08\,°C & 30,479\\
- & 0,7 & Solve Succeeded & $-$85,08\,°C & 30,479\\
- & 1,0 & Solve Succeeded & $-$85,08\,°C & 30,479\\
- & 1,3 & Solve Succeeded & $-$85,08\,°C & 30,479\\
+batas operasi loop lain tetap & 0,0 & Solve Succeeded & $-$85,40\,°C & 32,000\\
+ & 0,7 & Solve Succeeded & $-$85,40\,°C & 32,000\\
+ & 1,0 & Solve Succeeded & $-$85,40\,°C & 32,000\\
+ & 1,3 & Solve Succeeded & $-$85,40\,°C & 32,000\\
+batas operasi loop lain dilepas & 0,0 & Solve Succeeded & $-$85,26\,°C & 31,452\\
+ & 0,7 & Solve Succeeded & $-$85,26\,°C & 31,452\\
+ & 1,0 & Solve Succeeded & $-$85,26\,°C & 31,452\\
+ & 1,3 & Solve Succeeded & $-$85,26\,°C & 31,452\\
 \bottomrule
 \end{tabularx}}
 
-Dengan batas operasi loop lain tetap, optimum LR sama dengan optimum kilang untuk semua faktor harga, juga tanpa harga: selama variabel loop lain ditahan, $T_{\mathrm{ng,3}}$ tidak bisa bergerak tanpa melanggar neraca energi penukar panas yang dipakai bersama. Bila batas operasi loop lain dilepas, $T_{\mathrm{ng,3}}$ pilihan LR sama untuk semua faktor harga: $-$85,08\,°C. 
+Dengan batas operasi loop lain tetap, optimum LR sama dengan optimum kilang untuk semua faktor harga, juga tanpa harga: selama variabel loop lain ditahan, $T_{\mathrm{ng,3}}$ tidak bisa bergerak tanpa melanggar neraca energi penukar panas yang dipakai bersama. Bila batas operasi loop lain dilepas, $T_{\mathrm{ng,3}}$ pilihan LR sama untuk semua faktor harga: $-$85,26\,°C. 
 
-\textbf{Kenapa harga tidak menggeser LR.} Harga kedua, untuk $F_{\mathrm{LR}}$ ($\pm$1\,\%), juga hampir nol: 0,000\,MW per 1\,\% laju. Di optimum kilang daya LR terkunci pada batas motor, dan daya loop lain stasioner terhadap $T_{\mathrm{ng,3}}$ dan $F_{\mathrm{LR}}$, jadi harga linear di titik itu nol dan tidak bisa mengarahkan LR. Faktor 0 berhenti dengan galat numerik IPOPT; karena harganya hampir nol, soal itu praktis sama dengan faktor 0,7--1,3 yang konvergen ke optimum kilang. Bila batas operasi loop lain dilepas, LR memilih $P_{\mathrm{LR,h}}$ = 19,57\,bar (bukan 20,03\,bar) dan $F_{\mathrm{LR}}$ = 5\,478,0\,mol/s (bukan 5\,498,4); daya LR turun ke 30,48\,MW dan motor LR tidak lagi pada batas. Biaya kilang pada titik itu +22,1\,USD/jam terhadap $J^*$, dan batas operasi loop lain tidak dijaga. Seperti SR, kopling LR lewat tekanan dan profil suhu LR di RPC (beban PR), bukan lewat satu variabel antarmuka.
+\textbf{Kenapa harga tidak menggeser LR.} Harga kedua, untuk $F_{\mathrm{LR}}$ ($\pm$1\,\%), juga hampir nol: 0,000\,MW per 1\,\% laju. Di optimum kilang daya LR terkunci pada batas motor, dan daya loop lain stasioner terhadap $T_{\mathrm{ng,3}}$ dan $F_{\mathrm{LR}}$, jadi harga linear di titik itu nol dan tidak bisa mengarahkan LR. Bila batas operasi loop lain dilepas, LR memilih $P_{\mathrm{LR,h}}$ = 19,97\,bar (bukan 20,44\,bar) dan $F_{\mathrm{LR}}$ = 5\,586,7\,mol/s (bukan 5\,605,2); daya LR turun ke 31,45\,MW dan motor LR tidak lagi pada batas. Biaya kilang pada titik itu +19,9\,USD/jam terhadap $J^*$, dan batas operasi loop lain tidak dijaga. Seperti SR, kopling LR lewat tekanan dan profil suhu LR di RPC (beban PR), bukan lewat satu variabel antarmuka.
 
 \textbf{Keputusan.} LR tidak dioptimasi terpisah: biaya LR dihitung di model kilang dengan $T_{\mathrm{ng,3}}$ sebagai variabel bersama. Peta di langkah 9 memakai cara ini.
 \pt{Langkah 8. Constraint}
@@ -95,15 +95,15 @@ Dengan batas operasi loop lain tetap, optimum LR sama dengan optimum kilang untu
 \toprule
 Constraint & Batas & $\partial J/\partial$batas (USD/jam) & Back-off (USD/jam) & Sumber\\
 \midrule
-daya motor LR & 32,00 MWe & $-$37,5 per MWe & 6,0 & Siemens (2020): motor LR 32\,MW\\
-superheat hisap LR & 10,00 K & 6,1 per K & 3,0 & Jensen \& Skogestad (2006)\\
-UA LCHX & 12,282 MW/K & $-$9,6 per 1\,\% UA & -- & 1,08 $\times$ UA desain \textbf{[asumsi]}\\
-tekanan hisap LR & 2 bar & tidak aktif (2,068 bar) & -- & Jensen \& Skogestad (2006)\\
-tekanan tinggi LR & 60 bar & tidak aktif (20,03 bar) & -- & Jensen \& Skogestad (2006)\\
+daya motor LR & 32,00 MW & $-$33,7 per MW & 5,4 & Siemens (2020): motor LR 32\,MW; IEC 60034-1 (5.5.3): daya poros\\
+superheat hisap LR & 10,00 K & 5,6 per K & 2,8 & Jensen \& Skogestad (2006)\\
+UA LCHX & 12,282 MW/K & $-$9,7 per 1\,\% UA & -- & 1,08 $\times$ UA desain \textbf{[asumsi]}\\
+tekanan hisap LR & 2 bar & tidak aktif (2,063 bar) & -- & Jensen \& Skogestad (2006)\\
+tekanan tinggi LR & 60 bar & tidak aktif (20,44 bar) & -- & Jensen \& Skogestad (2006)\\
 \bottomrule
 \end{tabularx}}
 
-Back-off: galat ukur daya motor 0,5\,\% \textbf{[asumsi]} (0,16\,MWe), superheat 0,5\,K. Batas motor LR adalah satu-satunya batas peralatan putar yang aktif di kilang: tiap MWe tambahan bernilai sekitar 37\,USD/jam.
+Back-off: galat ukur daya motor 0,5\,\% \textbf{[asumsi]} (0,16\,MW), superheat 0,5\,K. Batas motor LR adalah satu-satunya batas peralatan putar yang aktif di kilang: tiap MW tambahan bernilai sekitar 34\,USD/jam.
 \clearpage
 \pt{Langkah 9. Contour map}
 \textbf{Tujuan.} Melihat bentuk $J$ di sekitar optimum terhadap $T_{\mathrm{ng,2}}$ dan $T_{\mathrm{ng,3}}$, dan di mana constraint aktif berubah.
@@ -111,21 +111,21 @@ Back-off: galat ukur daya motor 0,5\,\% \textbf{[asumsi]} (0,16\,MWe), superheat
 \textbf{Cara.} Grid 7$\times$7: $T_{\mathrm{ng,2}}$ $\pm$3\,K, $T_{\mathrm{ng,3}}$ $\pm$3\,K. Di tiap titik dua variabel itu ditahan dan 14 variabel operasi lain dioptimasi ulang di model kilang, jadi constraint aktif boleh berubah. Titik diselesaikan dari tengah ke luar dengan solusi tetangga sebagai titik awal dan dicek dengan flash independen. Titik yang rezim fasanya berubah dibangun ulang dengan rezim baru; titik yang tertahan batas fasa diselesaikan ulang dengan batas itu dilepas. Titik di luar daerah feasible ditandai silang.
 
 \begin{center}\includegraphics[width=0.92\textwidth]{fig_contour.png}\end{center}
-\textbf{Hasil.} 20 dari 49 titik feasible dan konsisten dengan flash independen. Kenaikan $J$ satu langkah grid dari optimum: $T_{\mathrm{ng,2}}$ +1\,K: 11,7\,USD/jam; $T_{\mathrm{ng,2}}$ $-$1\,K: 12,0\,USD/jam; $T_{\mathrm{ng,3}}$ +1\,K: 14,2\,USD/jam; $T_{\mathrm{ng,3}}$ $-$1\,K: 14,2\,USD/jam. Batas daerah feasible lewat titik optimum: $T_{\mathrm{ng,2}}$ naik: batas antara $-$51,87\,°C dan $-$50,87\,°C; $T_{\mathrm{ng,3}}$ turun: batas antara $-$86,24\,°C dan $-$87,24\,°C.
+\textbf{Hasil.} 17 dari 49 titik feasible dan konsisten dengan flash independen. Kenaikan $J$ satu langkah grid dari optimum: $T_{\mathrm{ng,2}}$ $-$1\,K: 11,6\,USD/jam; $T_{\mathrm{ng,3}}$ +1\,K: 13,9\,USD/jam; $T_{\mathrm{ng,3}}$ $-$1\,K: 14,0\,USD/jam. Batas daerah feasible lewat titik optimum: $T_{\mathrm{ng,2}}$ naik: batas antara $-$52,33\,°C dan $-$51,33\,°C; $T_{\mathrm{ng,3}}$ turun: batas antara $-$86,40\,°C dan $-$87,40\,°C.
 
 \textbf{Temuan} (huruf sesuai legenda; + constraint ikut aktif, $-$ constraint lepas).
 \begin{itemize}
-\item A (10 titik): constraint aktif sama dengan optimum.
-\item B (2 titik): $-$tekanan tinggi SR.
-\item C (1 titik): +batas fasa LR node 7 di RPC-LP; $-$tekanan tinggi SR.
-\item D (7 titik): +batas fasa SR node 5 di LCHX; $-$daya motor LR, $-$tekanan tinggi SR.
+\item A (7 titik): constraint aktif sama dengan optimum.
+\item B (2 titik): +batas fasa SR node 4 di LCHX; $-$daya motor LR, $-$tekanan tinggi SR.
+\item C (2 titik): +batas fasa SR node 4 di LCHX; $-$tekanan tinggi SR.
+\item D (6 titik): +batas fasa SR node 5 di LCHX; $-$daya motor LR, $-$tekanan tinggi SR.
 \item Di titik dengan batas fasa aktif, $J$ adalah batas atas: melepas batas itu tidak memberi solusi valid yang lebih murah.
-\item 6 titik turun biayanya setelah diselesaikan ulang (batas fasa dilepas atau titik awal dari tetangga).
+\item 5 titik turun biayanya setelah diselesaikan ulang (batas fasa dilepas atau titik awal dari tetangga).
 \end{itemize}
 $J$ terhadap $T_{\mathrm{ng,3}}$ (suhu gas alam keluar LCHX, masuk SCHX), variabel lain dioptimasi ulang:
 
 \begin{center}\includegraphics[width=0.62\textwidth]{fig_sweep.png}\end{center}
-Daerah valid $-$86,24\,°C sampai $-$81,24\,°C; di ujung itu $J$ naik 9,1 dan 207,3\,USD/jam. Di luar daerah itu model berganti rezim fasa atau tidak feasible.
+Daerah valid $-$86,40\,°C sampai $-$81,40\,°C; di ujung itu $J$ naik 9,8 dan 148,2\,USD/jam. Di luar daerah itu model berganti rezim fasa atau tidak feasible.
 \clearpage
 \pt{Langkah 10. IPOPT}
 \textbf{Formulasi.} $\min_x J(x)$ dengan semua persamaan model sebagai constraint kesamaan (neraca massa dan energi per interval, kesetimbangan fasa Peng--Robinson, kompresor, pencampuran) dan constraint operasi sebagai pertidaksamaan. Disturbance ditahan pada nilai nominal. Solver IPOPT lewat CasADi, turunan eksak dengan diferensiasi otomatis.
@@ -134,35 +134,35 @@ Daerah valid $-$86,24\,°C sampai $-$81,24\,°C; di ujung itu $J$ naik 9,1 dan 2
 \toprule
 Variabel & Arti & Optimum\\
 \midrule
-$T_{\mathrm{ng,1}}$ & suhu gas alam keluar NGPC-MP & $-$20,25\,°C\\
-$T_{\mathrm{ng,2}}$ & suhu gas alam keluar NGPC-LP, masuk LCHX & $-$52,87\,°C\\
-$T_{\mathrm{ng,3}}$ & suhu gas alam keluar LCHX, masuk SCHX & $-$85,24\,°C\\
+$T_{\mathrm{ng,1}}$ & suhu gas alam keluar NGPC-MP & $-$19,67\,°C\\
+$T_{\mathrm{ng,2}}$ & suhu gas alam keluar NGPC-LP, masuk LCHX & $-$52,33\,°C\\
+$T_{\mathrm{ng,3}}$ & suhu gas alam keluar LCHX, masuk SCHX & $-$85,40\,°C\\
 $T_{\mathrm{ng,4}}$ & suhu LNG keluar SCHX & $-$155,00\,°C\\
 $P_{\mathrm{PR,h}}$ & tekanan tinggi PR (kondensor) & 23,979\,bar\\
-$P_{\mathrm{PR,m}}$ & tekanan tingkat MP PR & 8,397\,bar\\
-$P_{\mathrm{PR,l}}$ & tekanan tingkat LP PR & 2,833\,bar\\
-$P_{\mathrm{LR,h}}$ & tekanan tinggi LR & 20,035\,bar\\
-$P_{\mathrm{LR,l}}$ & tekanan hisap LR & 2,068\,bar\\
+$P_{\mathrm{PR,m}}$ & tekanan tingkat MP PR & 8,561\,bar\\
+$P_{\mathrm{PR,l}}$ & tekanan tingkat LP PR & 2,909\,bar\\
+$P_{\mathrm{LR,h}}$ & tekanan tinggi LR & 20,439\,bar\\
+$P_{\mathrm{LR,l}}$ & tekanan hisap LR & 2,063\,bar\\
 $P_{\mathrm{SR,h}}$ & tekanan tinggi SR & 60,000\,bar\\
-$P_{\mathrm{SR,m}}$ & tekanan antara SR, keluar SR1 & 30,856\,bar\\
-$P_{\mathrm{SR,l}}$ & tekanan hisap SR & 2,136\,bar\\
-$F_{\mathrm{PR,MP}}$ & laju PR ke tingkat MP & 9\,537,6\,mol/s\\
-$F_{\mathrm{PR,LP}}$ & laju PR ke tingkat LP & 5\,470,5\,mol/s\\
-$F_{\mathrm{LR}}$ & laju LR & 5\,498,4\,mol/s\\
-$F_{\mathrm{SR}}$ & laju SR & 6\,138,7\,mol/s\\
+$P_{\mathrm{SR,m}}$ & tekanan antara SR, keluar SR1 & 30,818\,bar\\
+$P_{\mathrm{SR,l}}$ & tekanan hisap SR & 2,126\,bar\\
+$F_{\mathrm{PR,MP}}$ & laju PR ke tingkat MP & 9\,529,4\,mol/s\\
+$F_{\mathrm{PR,LP}}$ & laju PR ke tingkat LP & 5\,447,0\,mol/s\\
+$F_{\mathrm{LR}}$ & laju LR & 5\,605,2\,mol/s\\
+$F_{\mathrm{SR}}$ & laju SR & 6\,110,3\,mol/s\\
 \bottomrule
 \end{tabularx}}
 
-\textbf{Hasil.} $J^* = 18\,254,66$\,USD/jam, daya 139,784\,MW. Constraint aktif (12): suhu LNG, tekanan tinggi SR, superheat hisap PR tingkat MP, superheat hisap PR tingkat LP, superheat hisap LR, superheat hisap SR, UA NGPC-MP, UA NGPC-LP, UA LCHX, UA SCHX, daya motor LR, tekanan kondensasi PR.
+\textbf{Hasil.} $J^* = 18\,219,95$\,USD/jam, daya 139,519\,MW. Constraint aktif (12): suhu LNG, tekanan tinggi SR, superheat hisap PR tingkat MP, superheat hisap PR tingkat LP, superheat hisap LR, superheat hisap SR, UA NGPC-MP, UA NGPC-LP, UA LCHX, UA SCHX, daya motor LR, tekanan kondensasi PR.
 
 \textbf{Multistart.} 30 titik awal (12 suhu dan tekanan digeser acak sampai 0,8--2,4\,K dan 0,1--3\,bar). 30 konvergen dan valid; 30 di antaranya kembali ke $J^*$ dalam 0,01\,USD/jam; tidak ada yang lebih murah.
 \clearpage
 \pt{Langkah 11. Verifikasi}
 \begin{itemize}
 \item Grid langkah 9: titik termurah 0,000\,USD/jam terhadap $J^*$, di titik optimum sendiri; tidak ada titik grid di bawah optimum IPOPT.
-\item Sapuan $T_{\mathrm{ng,3}}$: minimum 0,000\,USD/jam di $-$85,24\,°C.
-\item Flash independen di optimum: jenis fasa semua blok cocok, PR keluar kondensor cair, selisih daya model dan flash 0,108\,kW, $\Delta T$ terkecil 2,89\,K.
-\item Optimum dicek ulang dari titik dasar lama dengan batas fasa SR dilepas: hasilnya sama.
+\item Sapuan $T_{\mathrm{ng,3}}$: minimum 0,000\,USD/jam di $-$85,40\,°C.
+\item Flash independen di optimum: jenis fasa semua blok cocok, PR keluar kondensor cair, selisih daya model dan flash $-$0,132\,kW, $\Delta T$ terkecil 2,81\,K.
+\item Formulasi tanpa rezim fasa tetap (flash komplementaritas pada blok SR di RPC-LP dan LCHX, Gopal \& Biegler 1999): $J$ = 18\,219,94\,USD/jam, sama dengan optimum.
 \end{itemize}
 \clearpage
 \pt{Langkah 12. Uji self-optimizing control}
@@ -170,35 +170,35 @@ Urutan Skogestad: constraint aktif dikendalikan dulu, lalu untuk arah bebas dipi
 
 \textbf{Kontrol constraint aktif.} 12 constraint aktif dipegang: superheat oleh katup ekspansi, suhu LNG oleh daya SR1, tekanan tinggi SR dan tekanan kondensasi PR oleh inventori, daya motor LR pada batasnya; UA aktif berarti luas terpakai penuh dan tidak perlu loop.
 
-\textbf{Arah bebas.} 4 arah bebas (PR 2, LR 1, SR 1); nilai eigen Hessian tereduksi 0,000241, 0,000576, 0,225, 1,69 (USD/jam per satuan terskala); dua nilai yang sangat kecil berarti dua arah hampir datar. Kandidat dinilai dengan metode exact local (Alstad, Skogestad \& Hori 2009) untuk 396 kombinasi 2 CV PR + 1 CV LR + 1 CV SR, lalu delapan set terbaik dan kombinasi $H$ diuji nonlinear: CV ditahan pada nilai nominal, kilang diselesaikan dengan Newton, dibandingkan dengan optimum kilang untuk delapan disturbance (umpan $\pm$5\,\%, air laut $\pm$3\,K, suhu umpan $\pm$5\,K, N$_2$ $\pm$0,5\,\%).
+\textbf{Arah bebas.} 4 arah bebas (PR 2, LR 1, SR 1); nilai eigen Hessian tereduksi 0,000238, 0,00058, 0,224, 1,65 (USD/jam per satuan terskala); dua nilai yang sangat kecil berarti dua arah hampir datar. Kandidat dinilai dengan metode exact local (Alstad, Skogestad \& Hori 2009) untuk 396 kombinasi 2 CV PR + 1 CV LR + 1 CV SR, lalu delapan set terbaik dan kombinasi $H$ diuji nonlinear: CV ditahan pada nilai nominal, kilang diselesaikan dengan Newton, dibandingkan dengan optimum kilang untuk delapan disturbance (umpan $\pm$5\,\%, air laut $\pm$3\,K, suhu umpan $\pm$5\,K, N$_2$ $\pm$0,5\,\%).
 
 {\small\begin{tabularx}{\textwidth}{@{}L r r r r l@{}}
 \toprule
 CV: PR, PR $|$ LR $|$ SR & Lin. rata2 & Lin. terburuk & Nonlin. rata2 & Nonlin. maks & Selesai\\
 \midrule
-$T_{\mathrm{PR,mix}}$, $F_{\mathrm{PR,LP}}$/$F_{\mathrm{ng}}$ $|$ $T_{\mathrm{ng,3}}$ $|$ $T_{\mathrm{SR1,2}}$ & 31,8 & 19,6 & 7,4 & 35,4 & 9/9\\
-$T_{\mathrm{PR,mix}}$, $F_{\mathrm{PR,LP}}$/$F_{\mathrm{ng}}$ $|$ $T_{\mathrm{ng,3}}$ $|$ $P_{\mathrm{SR,m}}$ & 32,4 & 19,6 & 7,4 & 35,4 & 9/9\\
-$T_{\mathrm{ng,2}}$, $F_{\mathrm{PR,LP}}$/$F_{\mathrm{ng}}$ $|$ $T_{\mathrm{ng,3}}$ $|$ $T_{\mathrm{SR1,2}}$ & 40,2 & 30,4 & 6,2 & 22,3 & 9/9\\
-$T_{\mathrm{ng,2}}$, $F_{\mathrm{PR,LP}}$/$F_{\mathrm{ng}}$ $|$ $T_{\mathrm{ng,3}}$ $|$ $P_{\mathrm{SR,m}}$ & 40,8 & 30,2 & 6,2 & 22,3 & 9/9\\
-$T_{\mathrm{ng,2}}$, $F_{\mathrm{PR,LP}}$/$F_{\mathrm{ng}}$ $|$ $P_{\mathrm{LR,h}}$ $|$ $T_{\mathrm{SR1,2}}$ & 43,5 & 33,0 & 10,0 & 40,1 & 9/9\\
-$T_{\mathrm{ng,2}}$, $F_{\mathrm{PR,LP}}$ $|$ $T_{\mathrm{ng,3}}$ $|$ $T_{\mathrm{SR1,2}}$ & 43,5 & 30,9 & 8,6 & 32,7 & 9/9\\
-$T_{\mathrm{ng,2}}$, $F_{\mathrm{PR,LP}}$/$F_{\mathrm{ng}}$ $|$ $P_{\mathrm{LR,h}}$ $|$ $P_{\mathrm{SR,m}}$ & 44,0 & 32,8 & 10,0 & 40,0 & 9/9\\
-$T_{\mathrm{ng,2}}$, $F_{\mathrm{PR,LP}}$ $|$ $T_{\mathrm{ng,3}}$ $|$ $P_{\mathrm{SR,m}}$ & 44,1 & 30,8 & 8,5 & 32,7 & 9/9\\
-kombinasi $c = Hy$ (18 pengukuran) & 2,0 & 0,9 & 0,2 & 0,8 & 9/9\\
+$T_{\mathrm{PR,mix}}$, $F_{\mathrm{PR,LP}}$/$F_{\mathrm{ng}}$ $|$ $T_{\mathrm{ng,3}}$ $|$ $T_{\mathrm{SR1,2}}$ & 31,8 & 19,7 & 7,4 & 36,0 & 9/9\\
+$T_{\mathrm{PR,mix}}$, $F_{\mathrm{PR,LP}}$/$F_{\mathrm{ng}}$ $|$ $T_{\mathrm{ng,3}}$ $|$ $P_{\mathrm{SR,m}}$ & 32,4 & 19,6 & 7,4 & 35,9 & 9/9\\
+$T_{\mathrm{ng,2}}$, $F_{\mathrm{PR,LP}}$/$F_{\mathrm{ng}}$ $|$ $T_{\mathrm{ng,3}}$ $|$ $T_{\mathrm{SR1,2}}$ & 39,4 & 29,7 & 6,2 & 22,5 & 9/9\\
+$T_{\mathrm{ng,2}}$, $F_{\mathrm{PR,LP}}$/$F_{\mathrm{ng}}$ $|$ $T_{\mathrm{ng,3}}$ $|$ $P_{\mathrm{SR,m}}$ & 40,0 & 29,5 & 6,2 & 22,4 & 9/9\\
+$T_{\mathrm{ng,2}}$, $F_{\mathrm{PR,LP}}$ $|$ $T_{\mathrm{ng,3}}$ $|$ $T_{\mathrm{SR1,2}}$ & 42,8 & 30,4 & 8,6 & 33,0 & 9/9\\
+$T_{\mathrm{ng,2}}$, $F_{\mathrm{PR,LP}}$/$F_{\mathrm{ng}}$ $|$ $P_{\mathrm{LR,h}}$ $|$ $T_{\mathrm{SR1,2}}$ & 43,4 & 33,2 & 10,4 & 41,3 & 9/9\\
+$T_{\mathrm{ng,2}}$, $F_{\mathrm{PR,LP}}$ $|$ $T_{\mathrm{ng,3}}$ $|$ $P_{\mathrm{SR,m}}$ & 43,4 & 30,2 & 8,6 & 32,9 & 9/9\\
+$T_{\mathrm{ng,2}}$, $F_{\mathrm{PR,LP}}$/$F_{\mathrm{ng}}$ $|$ $P_{\mathrm{LR,h}}$ $|$ $P_{\mathrm{SR,m}}$ & 44,0 & 33,0 & 10,3 & 41,2 & 9/9\\
+kombinasi $c = Hy$ (18 pengukuran) & 2,0 & 0,9 & 0,1 & 0,9 & 9/9\\
 \bottomrule
 \end{tabularx}}
 
 {\small Loss dalam USD/jam. Lin. rata2: nilai harapan $\tfrac12\|M\|_F^2$ bila disturbance dan noise terskala berdistribusi normal; Lin. terburuk: $\tfrac12\bar\sigma^2(M)$ untuk $\|[d^{\prime};\,n^{\prime}]\|_2 \le 1$ (Alstad, Skogestad \& Hori 2009), karena itu rata-rata bisa lebih besar daripada terburuk. Noise ukur \textbf{[asumsi]}: 1\,K untuk suhu, 0,2\,bar untuk tekanan hisap, 1\,bar untuk tekanan lain, 1\,\% untuk laju. Nonlin.: delapan disturbance plus nominal.}
 
 \begin{center}\includegraphics[width=0.8\textwidth]{fig_soc.png}\end{center}
-\textbf{Hasil.} Urutan linear menaruh $T_{\mathrm{PR,mix}}$, $F_{\mathrm{PR,LP}}$/$F_{\mathrm{ng}}$, $T_{\mathrm{ng,3}}$, $T_{\mathrm{SR1,2}}$ di atas, tetapi uji nonlinear yang menentukan: loss terbesar terkecil dicapai $T_{\mathrm{ng,2}}$, $F_{\mathrm{PR,LP}}$/$F_{\mathrm{ng}}$, $T_{\mathrm{ng,3}}$, $P_{\mathrm{SR,m}}$, yaitu 22,3\,USD/jam (0,12\,\% dari $J^*$), rata-rata 6,2\,USD/jam. Disturbance yang paling mahal adalah laju umpan. Kombinasi $H$ dari semua pengukuran menurunkan loss terbesar ke 0,78\,USD/jam, tetapi memerlukan 18 pengukuran dalam satu persamaan.
+\textbf{Hasil.} Urutan linear menaruh $T_{\mathrm{PR,mix}}$, $F_{\mathrm{PR,LP}}$/$F_{\mathrm{ng}}$, $T_{\mathrm{ng,3}}$, $T_{\mathrm{SR1,2}}$ di atas, tetapi uji nonlinear yang menentukan: loss terbesar terkecil dicapai $T_{\mathrm{ng,2}}$, $F_{\mathrm{PR,LP}}$/$F_{\mathrm{ng}}$, $T_{\mathrm{ng,3}}$, $P_{\mathrm{SR,m}}$, yaitu 22,4\,USD/jam (0,12\,\% dari $J^*$), rata-rata 6,2\,USD/jam. Disturbance yang paling mahal adalah laju umpan. Kombinasi $H$ dari semua pengukuran menurunkan loss terbesar ke 0,89\,USD/jam, tetapi memerlukan 18 pengukuran dalam satu persamaan.
 
-\textbf{Keputusan.} Untuk arah bebas LR: $T_{\mathrm{ng,3}}$, bersama $T_{\mathrm{ng,2}}$ dan $F_{\mathrm{PR,LP}}$/$F_{\mathrm{ng}}$ untuk PR dan $P_{\mathrm{SR,m}}$ untuk SR. Dengan CV PR dan SR itu tetap, pilihan LR (loss rata-rata linear; nonlinear maksimum, USD/jam): $T_{\mathrm{ng,3}}$ 40,8; 22,27; $P_{\mathrm{LR,h}}$ 44,0; 39,98; $T_{\mathrm{LR,2}}$ 53,4; $F_{\mathrm{LR}}$/$F_{\mathrm{ng}}$ 79,8. $T_{\mathrm{ng,3}}$ paling baik dengan kedua ukuran: suhu gas alam keluar LCHX langsung mengatur pembagian beban antara LR dan SR.
+\textbf{Keputusan.} Untuk arah bebas LR: $T_{\mathrm{ng,3}}$, bersama $T_{\mathrm{ng,2}}$ dan $F_{\mathrm{PR,LP}}$/$F_{\mathrm{ng}}$ untuk PR dan $P_{\mathrm{SR,m}}$ untuk SR. Dengan CV PR dan SR itu tetap, pilihan LR (loss rata-rata linear; nonlinear maksimum, USD/jam): $T_{\mathrm{ng,3}}$ 40,0; 22,45; $P_{\mathrm{LR,h}}$ 44,0; 41,19; $T_{\mathrm{LR,2}}$ 54,5; $F_{\mathrm{LR}}$/$F_{\mathrm{ng}}$ 81,5. $T_{\mathrm{ng,3}}$ paling baik dengan kedua ukuran: suhu gas alam keluar LCHX langsung mengatur pembagian beban antara LR dan SR.
 
 \textbf{Back-off.} Galat 0,4\,K pada suhu LNG berharga sekitar 100\,USD/jam dan galat 0,5\,\% pada daya motor LR sekitar 6\,USD/jam (tabel langkah 8).
 \clearpage
 \pt{Implementasi: loop PID, model dinamik, dan tuning}
-\textbf{Kontrol constraint aktif.} Daya motor LR dipegang pada batasnya oleh kecepatan kompresor (pengendali daya dengan override). Superheat LR dipasangkan dengan katup LR (elemen diagonal RGA 0,906, dari RGA titik dasar lama). Tekanan hisap LR dipegang inventori LR. UA LCHX tidak perlu loop.
+\textbf{Kontrol constraint aktif.} Daya motor LR dipegang pada batasnya oleh kecepatan kompresor (pengendali daya dengan override). Superheat LR dipasangkan dengan katup LR (elemen diagonal RGA 0,902). Tekanan hisap LR dipegang inventori LR. UA LCHX tidak perlu loop.
 
 \textbf{Model dinamik.} Orde satu dengan waktu mati: kapasitas panas \textbf{[asumsi]} dibagi laju perpindahan panas per kelvin, waktu mati dari pipa 20\,m \textbf{[asumsi]}, gain dari linearisasi model. Tuning PI SIMC ($\tau_c = \theta$) dan Ziegler--Nichols.
 
@@ -206,36 +206,36 @@ kombinasi $c = Hy$ (18 pengukuran) & 2,0 & 0,9 & 0,2 & 0,8 & 9/9\\
 \toprule
 Loop & CV & MV & $k$; $\tau$ (s); $\theta$ (s) & Aturan & $K_c$ & $\tau_I$ (s) & IAE umpan / air laut\\
 \midrule
-sh3 & superheat hisap LR & katup ekspansi LR ($F_{\mathrm{LR}}$) & $-$0,0258; 56,6; 0,28 & SIMC & $-$3\,913,3 & 2,25 & 0,018 / 0,023\\
- &  &  &  & ZN & $-$5\,543,4 & 0,93 & 0,006 / 0,008\\
-pc2 & tekanan hisap LR $P_{\mathrm{LR,l}}$ & tekanan tinggi LR (inventori) & 0,0142; 0,9; 0,28 & SIMC & 117,5 & 0,94 & 0,010 / 0,013\\
- &  &  &  & ZN & 186,9 & 0,84 & 0,006 / 0,007\\
+sh3 & superheat hisap LR & katup ekspansi LR ($F_{\mathrm{LR}}$) & $-$0,0260; 56,9; 0,28 & SIMC & $-$3\,956,5 & 2,21 & 0,017 / 0,022\\
+ &  &  &  & ZN & $-$5\,604,4 & 0,92 & 0,006 / 0,008\\
+pc2 & tekanan hisap LR $P_{\mathrm{LR,l}}$ & tekanan tinggi LR (inventori) & 0,0154; 0,9; 0,28 & SIMC & 108,1 & 0,92 & 0,010 / 0,012\\
+ &  &  &  & ZN & 171,9 & 0,83 & 0,006 / 0,007\\
 \bottomrule
 \end{tabularx}}
 
 \begin{center}\includegraphics[width=\textwidth]{fig_dyn.png}\end{center}
-\textbf{Hasil.} IAE total untuk gangguan umpan +1\,\% lebih kecil dengan ZN. ZN memakai gain lebih besar dan menggerakkan MV lebih jauh; karena parameter dinamik masih [asumsi], SIMC dipakai. Parameter dinamik dihitung di titik dasar lama.
+\textbf{Hasil.} IAE total untuk gangguan umpan +1\,\% lebih kecil dengan ZN. ZN memakai gain lebih besar dan menggerakkan MV lebih jauh; karena parameter dinamik masih [asumsi], SIMC dipakai.
 
-\textbf{Komposisi.} FF-1 bekerja pada komposisi LR. Inventori LR 3,34\,juta mol (600\,s laju sirkulasi \textbf{[asumsi]}) dan laju make-up 5,6\,mol/s (0,1\,\% laju sirkulasi \textbf{[asumsi]}), di titik dasar lama, memberi konstanta waktu 6,9 hari.
+\textbf{Komposisi.} FF-1 bekerja pada komposisi LR. Inventori LR 3,36\,juta mol (600\,s laju sirkulasi \textbf{[asumsi]}) dan laju make-up 5,6\,mol/s (0,1\,\% laju sirkulasi \textbf{[asumsi]}) memberi konstanta waktu 6,9 hari.
 \pt{Sensitivitas terhadap asumsi terbuka}
-\textbf{Batas motor LR.} v10 membaca rating 32\,MW (Siemens 2020) sebagai daya listrik, sehingga batas daya poros $32 \times 0{,}97 = 31{,}04$\,MW dengan efisiensi motor 0,97 \textbf{[asumsi]}. Batas motor digeser ke 31 dan 33\,MWe, semua variabel operasi dioptimasi ulang:
+\textbf{Batas motor LR.} Rating 32\,MW (Siemens 2020) dibaca sebagai daya poros: menurut IEC 60034-1 (klausul 5.5.3), rated output motor adalah daya mekanis yang tersedia di poros. Batas digeser ke 31 dan 33\,MW, semua variabel operasi dioptimasi ulang:
 
 {\small\begin{tabularx}{\textwidth}{@{}l l r r r@{}}
 \toprule
-Batas (MWe) & Valid & $J^*$ (USD/jam) & Selisih & Linear (harga bayangan)\\
+Batas (MW poros) & Valid & $J^*$ (USD/jam) & Selisih & Linear (harga bayangan)\\
 \midrule
-31,0 & ya & 18\,294,7 & 40,0 & 37,5\\
-31,5 & ya & 18\,274,0 & 19,4 & 18,7\\
-32,5 & ya & 18\,236,5 & $-$18,1 & $-$18,7\\
-33,0 & ya & 18\,219,6 & $-$35,0 & $-$37,5\\
+31,0 & ya & 18\,256,2 & 36,3 & 33,7\\
+31,5 & ya & 18\,237,4 & 17,5 & 16,8\\
+32,5 & ya & 18\,203,7 & $-$16,2 & $-$16,8\\
+33,0 & ya & 18\,188,7 & $-$31,2 & $-$33,7\\
 \bottomrule
 \end{tabularx}}
 
-Harga bayangan memperkirakan selisih dengan baik; manfaat tiap MWe tambahan sedikit menurun. Galat efisiensi motor $\pm$0,01 setara $\pm$0,33\,MWe, sekitar $\pm$12\,USD/jam. Menurut IEC 60034-1 (klausul 5.5.3), rated output motor adalah daya mekanis yang tersedia di poros. Bila 32\,MW dibaca dengan cara itu, batas daya poros LR 32\,MW, setara 33,0\,MWe pada tabel: $J^*$ sekitar 35\,USD/jam lebih rendah. Cara baca ini diputuskan di tingkat kilang, karena mengubah titik dasar semua subsistem.
+Harga bayangan memperkirakan selisih dengan baik; manfaat tiap MW tambahan sedikit menurun. Bila rating dibaca sebagai daya listrik, batas poros menjadi $32 \times 0{,}97 = 31{,}04$\,MW dan $J^*$ naik sekitar 32\,USD/jam. Dengan bacaan daya poros, efisiensi motor tidak lagi memengaruhi batas; efisiensi itu hanya masuk ke biaya.
 
-\textbf{UA LCHX.} Batas UA 1,08 $\times$ desain adalah \textbf{[asumsi]}; tiap 1\,\% UA bernilai 9,6\,USD/jam (harga bayangan langkah 8).
+\textbf{UA LCHX.} Batas UA 1,08 $\times$ desain adalah \textbf{[asumsi]}; tiap 1\,\% UA bernilai 9,7\,USD/jam (harga bayangan langkah 8).
 
-\textbf{FF-1 dan komposisi LR.} Pada titik dasar lama, optimum komposisi LR menurunkan $J^*$ hanya 6,2\,USD/jam, terkecil di antara tiga loop; make-up FF-1 dengan gas alam menambah biaya 0,55\,USD/jam per 0,1\,\% inventori. Komposisi LR bisa digeser dengan make-up etana dan propana dari System~26. Dihitung ulang di titik terkoreksi bersama studi komposisi.
+\textbf{FF-1 dan komposisi LR.} Optimum komposisi LR (C$_1$/C$_2$/C$_3$ = 7,9 / 88,9 / 3,2\,\%) menurunkan $J^*$ 8,4\,USD/jam, terkecil di antara tiga loop. Make-up FF-1 dari sumbernya menambah biaya 0,83\,USD/jam per 0,1\,\% inventori, jadi FF-1 dijaga pada make-up minimum. Komposisi bisa digeser dengan etana dan propana dari System~26, dengan vent atau drain sebagai outlet (komposisi-refrigeran.pdf).
 \clearpage
 \pt{Ringkasan angka dan asumsi}
 {\small\textbf{Terkonfirmasi}: ada sumber yang cocok dengan angka dan cara pakainya. \textbf{Sebagian}: ada sumber, tetapi untuk alat, kilang, atau kondisi lain. \textbf{Belum}: belum ada sumber.}
@@ -248,7 +248,7 @@ No & Besaran & Nilai & Status & Sumber atau dasar\\
 1 & Komposisi umpan & 1,81 / 94,62 / 2,80 / 0,77\,\%-mol & Terkonfirmasi & Jensen (2003, Tabel E.1)\\
 2 & Laju umpan & 10\,327,5 mol/s & Terkonfirmasi & Jensen (2003, Tabel E.5)\\
 3 & Komposisi LR C$_1$/C$_2$/C$_3$ & 9,12 / 87,56 / 3,32\,\% & Sebagian & Jensen (2003) desain; komposisi operasi tidak dipublikasikan\\
-4 & Batas motor LR & 32\,MW & Sebagian & angka: Siemens (2020); v10 membacanya sebagai daya listrik, IEC 60034-1 (5.5.3): daya poros\\
+4 & Batas motor LR (daya poros) & 32\,MW & Terkonfirmasi & Siemens (2020); IEC 60034-1 (5.5.3): rating = daya poros\\
 5 & Superheat minimum & 10\,K & Sebagian & Jensen \& Skogestad (2006)\\
 6 & Tekanan hisap LR minimum & 2\,bar & Sebagian & Jensen \& Skogestad (2006)\\
 7 & Tekanan tinggi maksimum & 60\,bar & Sebagian & Jensen \& Skogestad (2006)\\
@@ -267,5 +267,5 @@ No & Besaran & Nilai & Status & Sumber atau dasar\\
 \bottomrule
 \end{tabularx}}
 
-Jumlah: 4 Terkonfirmasi, 7 Sebagian, 8 Belum (alat 1: 7/11/8). Yang paling menentukan optimum LR: batas motor LR 32\,MW (aktif) dan cara membacanya (daya listrik atau daya poros), UA LCHX, dan suhu LNG $-155$\,°C lewat pembagian beban LR--SR.
+Jumlah: 5 Terkonfirmasi, 6 Sebagian, 8 Belum (alat 1: 7/11/8). Yang paling menentukan optimum LR: batas motor LR 32\,MW daya poros (aktif), UA LCHX, dan suhu LNG $-155$\,°C lewat pembagian beban LR--SR.
 \end{document}

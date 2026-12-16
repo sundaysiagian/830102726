@@ -9,8 +9,11 @@ def load(k):return json.loads((ROOT/'results'/f'{k}.json').read_text())
 def resume():
     choose('PR')
     a=load('area')
-    # Start from the seed in order to reconstruct the same phase branches.
-    m=system(design(),N=N,ua=a['limits'])
+    # Start from the regime's optimum (results/regime.json). The phase kinds fix the branches; since the release of
+    # binding guards (regime.derive rule 3, 16 Dec 2026) the design seed no longer converges.
+    f=ROOT/'results'/'regime.json'
+    p=json.loads(f.read_text()).get('point') if f.exists() else None
+    m=system(p or design(),N=N,ua=a['limits'])
     assert solve(m) in ACCEPT
     return m
 class Program:

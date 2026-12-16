@@ -3,6 +3,10 @@ from basis import *
 import casadi as ca
 MOTOR=.97
 RATED=np.array([65.,32.,65.])
+# Motor ratings (Siemens 2020) read as rated output at the shaft: IEC 60034-1:2004, clause 5.5.3 (16 Dec 2026, GOY).
+# The motor variable stays electrical power (shaft / MOTOR); its bound is the shaft rating / MOTOR.
+RATING_AT_SHAFT=True
+def limit():return RATED/MOTOR if RATING_AT_SHAFT else RATED
 FLOOR=2.
 ETA=.82
 FREE={'Tng1','Tng2','Tng3','Tng4','P_pr','P_lr','P_sr'}
@@ -51,7 +55,7 @@ def system(p,N=6,ua=None,mode='I',floor=FLOOR,free=FREE,hold=None,limits=True,de
     m.motor=ca.vertcat(m.W['PR1']+m.W['PR2'],m.W['LR'],m.W['SR1']+m.W['SR2'])/1e6/MOTOR
     if limits:
         for i,c in enumerate(mfc.CYC):
-            n.ineq(m.motor[i],0,RATED[i],c+'.motor')
+            n.ineq(m.motor[i],0,limit()[i],c+'.motor')
         n.ineq(m.P['pr']['Ph'],pr_limit(b['p']),60,'pr.cond')
         n.ineq(m.W['SR1']/1e6,0,1e4,'SR1.work')
         # A seawater intercooler cannot supply heat.

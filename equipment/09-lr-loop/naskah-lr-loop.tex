@@ -17,14 +17,14 @@ Urutan bicara mengikuti dokumen langkah 1--12.
 
 \begin{enumerate}[leftmargin=*]
 \item \textbf{Batas.} Siklus LR lengkap: kompresor LR, pendingin akhir, katup ekspansi, LCHX, dan FF-1. LR didinginkan dulu oleh PR; $T_{\mathrm{ng,2}}$ dan laju SR adalah masukan, $T_{\mathrm{ng,3}}$ adalah keluaran bagi SR.
-\item \textbf{Angka utama.} Gas alam masuk LCHX $-$52,87\,°C, keluar $-$85,24\,°C. Daya LR 31,04\,MW, 22\,\% dari biaya kilang. Motor LR tepat pada batas 32\,MWe.
+\item \textbf{Angka utama.} Gas alam masuk LCHX $-$52,33\,°C, keluar $-$85,40\,°C. Daya LR 32,00\,MW, 23\,\% dari biaya kilang. Kompresor LR tepat pada batas motor 32\,MW daya poros.
 \item \textbf{Model.} LCHX delapan interval, Peng--Robinson, UA dari LMTD. Empat variabel, tiga constraint aktif, satu arah bebas.
-\item \textbf{Constraint termahal di LR.} Batas motor: 37,5\,USD/jam per MWe. Ini satu-satunya batas mesin putar yang aktif di kilang.
-\item \textbf{Kopling.} Harga linear pada $T_{\mathrm{ng,3}}$ dan laju LR hampir nol karena daya LR terkunci di batas motor. Bila batas loop lain dilepas, LR memilih tekanan tinggi lebih rendah dan biaya kilang naik 22\,USD/jam. LR dioptimasi di model kilang.
+\item \textbf{Constraint termahal di LR.} Batas motor: 33,7\,USD/jam per MW daya poros. Ini satu-satunya batas mesin putar yang aktif di kilang.
+\item \textbf{Kopling.} Harga linear pada $T_{\mathrm{ng,3}}$ dan laju LR hampir nol karena daya LR terkunci di batas motor. Bila batas loop lain dilepas, LR memilih tekanan tinggi lebih rendah dan biaya kilang naik 20\,USD/jam. LR dioptimasi di model kilang.
 \item \textbf{Contour dan sapuan.} Lihat bentuk $J$ terhadap $T_{\mathrm{ng,2}}$ dan $T_{\mathrm{ng,3}}$; sebut batas feasible.
 \item \textbf{IPOPT dan verifikasi.} Multistart dan grid sama dengan subsistem PR: optimum tunggal, flash cocok.
-\item \textbf{SOC.} CV LR: $T_{\mathrm{ng,3}}$. Loss terbesar 22,3\,USD/jam untuk set lengkap; $P_{\mathrm{LR,h}}$ sebagai CV LR memberi sekitar 40\,USD/jam.
+\item \textbf{SOC.} CV LR: $T_{\mathrm{ng,3}}$. Loss terbesar 22,4\,USD/jam untuk set lengkap; $P_{\mathrm{LR,h}}$ sebagai CV LR memberi sekitar 40\,USD/jam.
 \item \textbf{Dinamik.} Superheat LR dan tekanan hisap LR; daya motor dipegang di batas; SIMC dipakai.
-\item \textbf{Sensitivitas.} Batas motor 31 dan 33\,MWe: biaya naik dan turun sekitar 37\,USD/jam per MWe. Rating 32\,MW dibaca v10 sebagai daya listrik; menurut IEC 60034-1 rating motor adalah daya poros, dan dengan bacaan itu $J^*$ sekitar 35\,USD/jam lebih rendah.
+\item \textbf{Sensitivitas.} Batas motor 31 dan 33\,MW: lihat tabel; harga per MW di langkah 8. Rating 32\,MW dibaca sebagai daya poros (IEC 60034-1); bacaan daya listrik akan menaikkan biaya, lihat teks sensitivitas.
 \end{enumerate}
 \end{document}

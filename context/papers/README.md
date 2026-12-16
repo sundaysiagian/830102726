@@ -68,6 +68,7 @@ Magazine articles (publisher copyright): not in this public repo. Copies on GOY'
 | ogj-snohvit-compressors-ready-to-go-finally.pdf | "Snøhvit compressors ready to go—finally", Oil & Gas Journal, https://www.ogj.com/pipelines-transportation/lng/article/17232160 | 65 MW compressor drives | 5 |
 | offshore-magazine-snohvit-gas-supply-routes.pdf | "Gas supply routes to determine future phases of Snøhvit development", Offshore Magazine, https://www.offshore-mag.com/home/article/16760328 | S10: ethane and propane stripped on site | 3 |
 | siemens-energy-2020-all-electric-lng-arctic.pdf | "All-electric LNG maximizes process control in the Arctic", Gas Processing & LNG, Mar/Apr 2020 (reprint hosted by Siemens Energy, link S15) | S15: drives 2 × 65 MW + 32 MW, 16 MW nitrogen removal | 1 |
+| sate-2007-simulating-snohvit-compressors-lng-industry.pdf | SATE, "Simulating Snøhvit compressors", LNG Industry, Autumn 2007, https://sate-italy.com/new/wp-content/uploads/2023/04/Paper_30_LNGInd_2007_Aut_SATE_copyright_paid.pdf | Table 1: driver rating 65 / 32 / 65 "MWe", inlet volume flows; text: 65 MW precooling, 32 MW liquefaction, 65 MW subcooling trains | 1–2 |
 | saxena-2003-dry-gas-seals-hydrocarbon-processing.pdf | Saxena, dry gas seals, Hydrocarbon Processing, Nov 2003 (reprint, link S20) | S20: seal leakage rates | 1–4 |
 
 Not retrieved: Bauer (2012), "Mixed Fluid Cascade, Experience and Outlook", AIChE Spring Meeting

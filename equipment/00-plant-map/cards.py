@@ -170,15 +170,15 @@ for mid, key, i in [('pr-m', ['PR1', 'PR2'], 0), ('lr-m', ['LR'], 1), ('sr-m', [
     mw_ = mode['motors'][i]; shaft = sum(mode['W'][k] for k in key)
     st02 = [57, 32, 55][i]
     card(mid, f'Motor listrik sinkron berkecepatan variabel yang memutar kompresor {"PR" if i == 0 else "LR" if i == 1 else "SR"}; dikendalikan kecepatan (SC) dan daya (JC). Listrik dari power island.',
-         [r'P_e = \frac{W_{\mathrm{poros}}}{\eta_m} \le P_{e,\mathrm{rating}}'],
-         [P_MOT, ('Rating', f'{[65,32,65][i]} MWe', 'Terkonfirmasi', '[SATE07]; total 2 × 65 + 32 MW (Siemens 2020). Siklus mana yang 32 MW belum dipastikan.')],
-         [(f'Poros {idn(shaft,3)} MW, listrik {idn(mw_,3)} MWe dari {[65,32,65][i]} MWe', mw_ <= [65, 32, 65][i] + 1e-6),
-          (f'Statoil 2002: beban {st02} MW [ST02]; model {idn(shaft,1)} MW', abs(shaft - st02) / st02 < 0.1)] + ([(f'Batas motor LR aktif; harga bayangan {idn(price.get("lr.motor",0),1)} USD/jam per MWe', None)] if i == 1 else []),
+         [r'W_{\mathrm{poros}} \le P_{\mathrm{rating}},\qquad P_e = \frac{W_{\mathrm{poros}}}{\eta_m}'],
+         [P_MOT, ('Rating (daya poros)', f'{[65,32,65][i]} MW', 'Sebagian', 'Siemens (2020): motor "with an output of 65 MW", 2 × 65 + 32 MW; IEC 60034-1 (5.5.3): rated output motor = daya mekanis di poros. [SATE07] Tabel 1 menulis "Driver rating (MWe)": cara baca dikonfirmasi ke pembimbing.')],
+         [(f'Poros {idn(shaft,3)} MW dari {[65,32,65][i]} MW (listrik {idn(mw_,3)} MWe)', shaft <= [65, 32, 65][i] + 1e-6),
+          (f'Statoil 2002: beban {st02} MW [ST02]; model {idn(shaft,1)} MW', abs(shaft - st02) / st02 < 0.1)] + ([(f'Batas motor LR aktif; harga bayangan {idn(price.get("lr.motor",0),1)} USD/jam per MWe listrik', None)] if i == 1 else []),
          dict(DV='—', MV='setpoint kecepatan', CV='lihat kompresor'), '')
 comp_card('lr-k', 'S48', 'S39', 'LR', 'Kompresor LR: menaikkan uap LR dari tekanan shell lchx ke tekanan tinggi LR.',
           [(f'Volume suction {idn(vol("S48"),1)} m3/s; SATE 2007: 42 m3/s [SATE07]', abs(vol('S48') - 42) / 42 < 0.15),
            (f'Rasio tekanan {idn(R["S39"]["P"]/R["S48"]["P"],2)} dalam satu casing: tinggi; susunan tahap aktual belum diketahui', None)],
-          dict(DV='beban lchx, suhu air laut', MV='kecepatan lr-m (pada batas 32 MWe)', CV='daya motor LR = maksimum (aktif) atau suhu NG setelah lchx'))
+          dict(DV='beban lchx, suhu air laut', MV='kecepatan lr-m (pada batas 32 MW daya poros)', CV='daya motor LR = maksimum (aktif) atau suhu NG setelah lchx'))
 a, b = R['S39'], R['S40']
 card('lr-c', 'Seawater cooler LR: mendinginkan LR panas dari discharge kompresor ke 12 °C. LR tetap uap (mengembun baru di precooler).',
      [r'Q = F_{\mathrm{LR}}\,(h_{in}-h_{out})', r'T_{out} = 12\ ^\circ\mathrm{C}'], [P_PR, P_TSW, P_DPSW, P_SWOUT, P_CP],

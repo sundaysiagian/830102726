@@ -594,10 +594,40 @@ def opcheck(L='sr'):
     print(json.dumps(out['cases'], indent=1), out['valve_model'])
 
 
+def rebase(L=None):
+    """Corrected mode I base for the loop and composition studies, solved from the regime optimum (results/regime.json,
+    guards released by regime.derive rule 3, motor ratings at the shaft) and saved as results/mode_I_released.json."""
+    R = load('regime')
+    m, r = solve_at(R['point'], log=print)
+    assert r.get('ok') and good(r), r
+    save('mode_I_released', dict(p=reconstruction(m), extra={}, r=r, active=plant_active(m)))
+    print('rebase', r['J'], r['W_MW'], plant_active(m))
+
+
+def feedT(L=None):
+    """Downstream price of the gas temperature delivered by the feed seawater cooler (equipment 01): plant power and cost
+    at the corrected mode I point with the gas inlet temperature moved, every operating variable re-optimised, by
+    continuation from 12 C in both directions."""
+    p0, m0, r0 = start(L)
+    rows = [dict(dT=0., J=r0['J'], W_MW=r0['W_MW'], valid=True)]
+    for sgn in (1, -1):
+        p, ex = reconstruction(m0), dict(r0.get('extra', {}))
+        for dT in (2., 5., 9., 14.) if sgn > 0 else (2., 5.):
+            q = deepcopy(p); q['ng'] = dict(q['ng'], T=p0['ng']['T'] + sgn * dT)
+            m, r = solve_free(q, extra=ex, log=print)
+            ok = bool(r.get('ok')) and good(r)
+            rows.append(dict(dT=sgn * dT, J=r.get('J'), W_MW=r.get('W_MW'), valid=ok, active=plant_active(m) if r.get('ok') else None))
+            print('feedT', sgn * dT, ok, r.get('J'), r.get('W_MW'))
+            if not ok: break
+            p, ex = reconstruction(m), r.get('extra', {})
+    rows.sort(key=lambda t: t['dT'])
+    save('feed_temperature', dict(method=feedT.__doc__, T0_C=12.0, points=rows))
+
+
 if __name__ == '__main__':
     t0 = time.perf_counter()
     L, task = sys.argv[1], sys.argv[2]
     if task.startswith('repair'):
         repair(L, task.split('-')[1] if '-' in task else 'contour'); print('done', L, task, round(time.perf_counter() - t0, 1), 's'); sys.exit()
-    dict(base=base, contour=contour, sweep=sweep, coupling=coupling, multistart=multistart, soc=soc, sens=sens, opcheck=opcheck)[task](L)
+    dict(base=base, contour=contour, sweep=sweep, coupling=coupling, multistart=multistart, soc=soc, sens=sens, opcheck=opcheck, rebase=rebase, feedT=feedT)[task](L)
     print('done', L, task, round(time.perf_counter() - t0, 1), 's')

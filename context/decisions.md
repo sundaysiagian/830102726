@@ -340,3 +340,15 @@ document `equipment/06-ratio-control-composition/komposisi-refrigeran.pdf` (chec
   +40.0/-35.0). Open, for E: the 32 MW rating read as shaft power (IEC 60034-1, 5.5.3) instead of electrical power lowers J* by
   about 35 USD/h; changes the base point of every subsystem.
 
+## 16 Dec 2026 (late morning) — cluster E: plant-level redo at the corrected point
+- GOY (08:46): motor ratings read as shaft power (IEC 60034-1, 5.5.3). `plant.RATING_AT_SHAFT = True`: the motor
+  variable stays electrical power, its bound is rating / 0.97.
+- regime.derive rule 3 (release a binding guard to 2P from the guarded optimum; keep if converged, flash agrees,
+  J lower) and the regime-free cross-check started from the regime optimum. Pipeline (run_all) rerun:
+  mode I J* = 18,219.95 USD/h (was 18,254.66 with the electrical reading), W 139.519 MW, same 12 active
+  constraints, cross-check 18,219.94 (ok). RPC-LP.sr5 release worth 1.6 USD/h at this point.
+- Redone at the new point: validation (RGA, closed loop, multistart, borders), dynamics, robust SOC (benchmark,
+  instrument, design), regions, figures, status; composition study; PR/SR/LR loop documents; v10 update pages
+  for the unit studies 01, 02, 04, 05 (02/04/05: steps 4-12 live in the loop documents; 01: downstream price
+  recomputed with v10).
+

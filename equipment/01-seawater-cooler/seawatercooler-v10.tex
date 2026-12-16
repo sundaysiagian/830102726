@@ -1,0 +1,65 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tabularx,array,enumitem,float}
+\usepackage[margin=1.5cm,top=1.3cm,bottom=1.4cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{graphicx,xcolor,tcolorbox}
+\newtcolorbox{kutipan}[1]{colback=gray!4,colframe=black!60,boxrule=0.5pt,arc=0pt,left=4pt,right=4pt,top=2pt,bottom=2pt,fontupper=\itshape,after={\par\vspace{-2pt}{\small\hfill #1}\par}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\setlist{itemsep=1pt,topsep=2pt}
+\newcommand{\pt}[1]{\section*{#1}}
+\begin{document}
+{\Large\bfseries Cooler air laut gas umpan: pembaruan v10}\\[4pt]
+Model kilang: v10 (equation-oriented, CasADi + IPOPT, Peng--Robinson, basis data Statoil/Jensen 2003), titik mode~I terkoreksi, batas motor dibaca sebagai daya poros (IEC 60034-1). Dokumen 1--12 di folder ini dibuat dengan model kilang sebelumnya (optim/mfc); halaman ini memberi angka v10 untuk alat yang sama.
+
+\textbf{Harga suhu gas keluar cooler (langkah 7).} Dokumen 1--12 memakai harga hilir dari model kilang sebelumnya: 109\,kW per K pada 12\,°C. Dengan v10, suhu gas masuk kotak dingin digeser dan semua variabel operasi kilang dioptimasi ulang:
+
+{\small\begin{tabularx}{\textwidth}{@{}r r r@{}}
+\toprule
+$T$ gas (°C) & Daya kompresor (MW) & $J^*$ (USD/jam)\\
+\midrule
+7,0 & 138,779 & 18\,123,3\\
+10,0 & 139,210 & 18\,179,6\\
+12,0 & 139,519 & 18\,220,0\\
+14,0 & 139,839 & 18\,261,8\\
+17,0 & 140,336 & 18\,326,7\\
+21,0 & 141,019 & 18\,416,0\\
+26,0 & 141,895 & 18\,530,3\\
+\bottomrule
+\end{tabularx}}
+
+Polinom kuadrat lewat titik-titik itu: kemiringan di 12\,°C 156\,kW per K (20,4\,USD/jam per K), 43\,\% di atas harga lama.
+
+\textbf{Optimum cooler (langkah 10) dengan kedua harga}, model cooler dan constraint dokumen 1--12:
+
+{\small\begin{tabularx}{\textwidth}{@{}l r r r r L@{}}
+\toprule
+Harga & Air laut (kg/s) & $\beta$ bypass & $T_{so}$ (°C) & $T$ gas ke NGPC (°C) & Constraint aktif\\
+\midrule
+lama & 353 & 0,000 & 15,00 & 12,10 & C1 ($T_{so} \le 15$\,°C), bypass tertutup\\
+v10 & 392 & 0,000 & 14,17 & 11,90 & bypass tertutup\\
+\bottomrule
+\end{tabularx}}
+
+Active set berubah dengan harga v10: C1 tidak lagi aktif, jadi struktur kontrol cooler di langkah 12 dihitung ulang (tabel di bawah). Basis data cooler (Jensen 2003, laju 627\,101\,kg/jam, komposisi umpan) sama dengan basis v10, jadi langkah 1--6 dan 8 di dokumen 1--12 tetap.
+
+\textbf{Uji SOC (langkah 12) dengan harga v10}, 27 kasus disturbance dokumen 1--12 (air laut 4/6/8\,°C, gas 35/40/45\,°C, laju 90/100/110\,\%), loss dalam kW terhadap optimum tiap kasus:
+
+{\small\begin{tabularx}{\textwidth}{@{}L r r l@{}}
+\toprule
+Kebijakan & Loss rata-rata & Loss terburuk & Melanggar / bila galat sensor 0,5 K\\
+\midrule
+$T_{so}$ = 15,0\,°C lewat laju air laut, bypass tertutup & 10,45 & 42,61 & 0 / 27\\
+$T_{so}$ = 14,5\,°C lewat laju air laut, bypass tertutup & 9,12 & 31,05 & 0 / 0\\
+$T_{so}$ = 14,17\,°C lewat laju air laut (optimum nominal), bypass tertutup & 9,76 & 24,29 & 0 / 0\\
+suhu gas ke NGPC nominal lewat laju air laut, bypass tertutup & 31,16 & 109,11 & 20 / 4\\
+laju air laut tetap, bypass tertutup & 1,94 & 7,31 & 8 / 8\\
+laju air laut desain, suhu gas 12\,°C lewat bypass & 164,22 & 432,72 & 12 / 12\\
+\bottomrule
+\end{tabularx}}
+
+Kebijakan terbaik yang feasible di semua kasus: $T_{so}$ = 14,17\,°C lewat laju air laut (optimum nominal), bypass tertutup (loss terburuk 24,29\,kW, sekitar 3,17\,USD/jam).
+\end{document}

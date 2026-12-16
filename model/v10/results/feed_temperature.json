@@ -1,0 +1,132 @@
+{
+  "method": "Downstream price of the gas temperature delivered by the feed seawater cooler (equipment 01): plant power and cost\nat the corrected mode I point with the gas inlet temperature moved, every operating variable re-optimised, by\ncontinuation from 12 C in both directions.",
+  "T0_C": 12.0,
+  "points": [
+    {
+      "dT": -5.0,
+      "J": 18123.321523662842,
+      "W_MW": 138.77865388330738,
+      "valid": true,
+      "active": [
+        "Tng4+",
+        "sr.Ph+",
+        "pr1.superheat-",
+        "pr2.superheat-",
+        "lr.superheat-",
+        "sr.superheat-",
+        "NGPC-MP.UA+",
+        "NGPC-LP.UA+",
+        "LCHX.UA+",
+        "SCHX.UA+",
+        "lr.motor+",
+        "pr.cond-"
+      ]
+    },
+    {
+      "dT": -2.0,
+      "J": 18179.63615058895,
+      "W_MW": 139.2098810239031,
+      "valid": true,
+      "active": [
+        "Tng4+",
+        "sr.Ph+",
+        "pr1.superheat-",
+        "pr2.superheat-",
+        "lr.superheat-",
+        "sr.superheat-",
+        "NGPC-MP.UA+",
+        "NGPC-LP.UA+",
+        "LCHX.UA+",
+        "SCHX.UA+",
+        "lr.motor+",
+        "pr.cond-"
+      ]
+    },
+    {
+      "dT": 0.0,
+      "J": 18219.952113473624,
+      "W_MW": 139.51859899548683,
+      "valid": true
+    },
+    {
+      "dT": 2.0,
+      "J": 18261.814404848374,
+      "W_MW": 139.83915791940555,
+      "valid": true,
+      "active": [
+        "Tng4+",
+        "sr.Ph+",
+        "pr1.superheat-",
+        "pr2.superheat-",
+        "lr.superheat-",
+        "sr.superheat-",
+        "NGPC-MP.UA+",
+        "NGPC-LP.UA+",
+        "LCHX.UA+",
+        "SCHX.UA+",
+        "lr.motor+",
+        "pr.cond-"
+      ]
+    },
+    {
+      "dT": 5.0,
+      "J": 18326.71281744165,
+      "W_MW": 140.33611507635376,
+      "valid": true,
+      "active": [
+        "Tng4+",
+        "sr.Ph+",
+        "pr1.superheat-",
+        "pr2.superheat-",
+        "lr.superheat-",
+        "sr.superheat-",
+        "NGPC-MP.UA+",
+        "NGPC-LP.UA+",
+        "LCHX.UA+",
+        "SCHX.UA+",
+        "lr.motor+",
+        "pr.cond-"
+      ]
+    },
+    {
+      "dT": 9.0,
+      "J": 18415.955270423947,
+      "W_MW": 141.01948580825615,
+      "valid": true,
+      "active": [
+        "Tng4+",
+        "sr.Ph+",
+        "pr1.superheat-",
+        "pr2.superheat-",
+        "lr.superheat-",
+        "sr.superheat-",
+        "NGPC-MP.UA+",
+        "NGPC-LP.UA+",
+        "LCHX.UA+",
+        "SCHX.UA+",
+        "lr.motor+",
+        "pr.cond-"
+      ]
+    },
+    {
+      "dT": 14.0,
+      "J": 18530.304607194077,
+      "W_MW": 141.89511155978786,
+      "valid": true,
+      "active": [
+        "Tng4+",
+        "sr.Ph+",
+        "pr1.superheat-",
+        "pr2.superheat-",
+        "lr.superheat-",
+        "sr.superheat-",
+        "NGPC-MP.UA+",
+        "NGPC-LP.UA+",
+        "LCHX.UA+",
+        "SCHX.UA+",
+        "lr.motor+",
+        "pr.cond-"
+      ]
+    }
+  ]
+}

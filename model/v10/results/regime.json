@@ -1,24 +1,24 @@
 {
-  "method": "Phase regime of the operation model.\n\nEach state block of the equation-oriented model has a fixed phase kind (V, L, 2P), taken from the site\nflash at the start point. A two-phase block cannot leave the two-phase region: at vV = 0 it is held at\nits bubble point. In the first operation optimum the SR stream at the LCHX outlet (block sr.b3) sat at\nvV = 0 with a large multiplier, i.e. the optimum wanted subcooled liquid there and the regime forbade it.\nThe rules below are those of optim/mfc/mfc.py solve_stage, applied at the optimum until nothing changes:\n1. a two-phase block at vV = 0 (or 1) becomes guarded liquid L! (or vapour V!): single phase with an\n   explicit validity constraint T <= T_bubble (or T >= T_dew);\n2. a single-phase block that the site flash finds two-phase becomes guarded in its model phase.\nA guard that binds is kept (releasing it to 2P did not converge from this start). The regime found this\nway is checked against an independent, regime-free formulation: every SR hot-side block (RPC-LP, LCHX,\nseparator and LCHX outlet) is given the complementarity flash of optim/mfc/eo.py (kind 'any'), in which\nthe phase is a result of the optimisation (Gopal & Biegler 1999; Kamath, Biegler & Grossmann 2010).\n",
+  "method": "Phase regime of the operation model.\n\nEach state block of the equation-oriented model has a fixed phase kind (V, L, 2P), taken from the site\nflash at the start point. A two-phase block cannot leave the two-phase region: at vV = 0 it is held at\nits bubble point. In the first operation optimum the SR stream at the LCHX outlet (block sr.b3) sat at\nvV = 0 with a large multiplier, i.e. the optimum wanted subcooled liquid there and the regime forbade it.\nThe rules below are those of optim/mfc/mfc.py solve_stage, applied at the optimum until nothing changes:\n1. a two-phase block at vV = 0 (or 1) becomes guarded liquid L! (or vapour V!): single phase with an\n   explicit validity constraint T <= T_bubble (or T >= T_dew);\n2. a single-phase block that the site flash finds two-phase becomes guarded in its model phase.\n3. a guard whose validity constraint binds holds the optimum by an assumption of the model, not by the plant:\n   it is released to 2P, starting from the guarded optimum, and the release is kept when the plant converges,\n   the site flash agrees and J falls (16 Dec 2026: RPC-LP.sr5 = V! held mode I at the SR dew point, LESSONS 13).\nThe regime found this\nway is checked against an independent, regime-free formulation: every SR hot-side block (RPC-LP, LCHX,\nseparator and LCHX outlet) is given the complementarity flash of optim/mfc/eo.py (kind 'any'), in which\nthe phase is a result of the optimisation (Gopal & Biegler 1999; Kamath, Biegler & Grossmann 2010).\n",
   "kinds": {
     "sr.b3": "L!",
     "LCHX.sr1": "L!",
     "LCHX.sr2": "L!",
     "LCHX.sr3": "L!",
-    "RPC-LP.sr5": "V!",
     "LCHX.sr4": "L!",
-    "LCHX.sr5": "L!",
-    "RPC-LP.lr5": "L!"
+    "RPC-LP.sr5": "2P",
+    "LCHX.sr5": "L!"
   },
   "steps": [
     {
       "step": 0,
       "kinds": {},
-      "J": 18621.966985410676,
-      "W": 142.5970127782832,
+      "J": 18569.632757333675,
+      "W": 142.19626539237686,
       "ok": true,
       "active": [
         "Tng4",
+        "lr.Pl",
         "sr.b3.vV",
         "pr1.superheat",
         "pr2.superheat",
@@ -28,13 +28,12 @@
         "NGPC-LP.UA",
         "LCHX.UA",
         "SCHX.UA",
-        "pr.motor",
         "lr.motor",
         "pr.cond"
       ],
       "mismatch": [],
-      "minDT": 3.3472206966730482,
-      "dW_kW": 0.01572276022443475,
+      "minDT": 3.3675106981637697,
+      "dW_kW": -0.07263525947109883,
       "switch": {
         "sr.b3": "L!"
       }
@@ -44,8 +43,8 @@
       "kinds": {
         "sr.b3": "L!"
       },
-      "J": 18472.35266077207,
-      "W": 141.4513467066475,
+      "J": 18422.213856060218,
+      "W": 141.06741069270305,
       "ok": true,
       "active": [
         "Tng4",
@@ -62,8 +61,8 @@
         "pr.cond"
       ],
       "mismatch": [],
-      "minDT": 3.427248641573442,
-      "dW_kW": 0.09134104587360525,
+      "minDT": 3.3244978397662805,
+      "dW_kW": -0.0012541101455099124,
       "switch": {
         "LCHX.sr1": "L!"
       }
@@ -74,8 +73,8 @@
         "sr.b3": "L!",
         "LCHX.sr1": "L!"
       },
-      "J": 18376.424181664348,
-      "W": 140.71677798080654,
+      "J": 18330.118770827678,
+      "W": 140.36219603648493,
       "ok": true,
       "active": [
         "Tng4",
@@ -92,8 +91,8 @@
         "pr.cond"
       ],
       "mismatch": [],
-      "minDT": 3.2317403837023164,
-      "dW_kW": -0.07170085766006196,
+      "minDT": 3.1176662477378443,
+      "dW_kW": 0.10744364476522605,
       "switch": {
         "LCHX.sr2": "L!"
       }
@@ -105,12 +104,44 @@
         "LCHX.sr1": "L!",
         "LCHX.sr2": "L!"
       },
-      "J": 18324.55048437672,
-      "W": 140.31955709212298,
+      "J": 18281.89201290765,
+      "W": 139.9929014490353,
       "ok": true,
       "active": [
         "Tng4",
         "LCHX.sr3.vV",
+        "pr1.superheat",
+        "pr2.superheat",
+        "lr.superheat",
+        "sr.superheat",
+        "NGPC-MP.UA",
+        "NGPC-LP.UA",
+        "LCHX.UA",
+        "SCHX.UA",
+        "lr.motor",
+        "pr.cond"
+      ],
+      "mismatch": [],
+      "minDT": 3.017289288599244,
+      "dW_kW": -0.058190912682221096,
+      "switch": {
+        "LCHX.sr3": "L!"
+      }
+    },
+    {
+      "step": 4,
+      "kinds": {
+        "sr.b3": "L!",
+        "LCHX.sr1": "L!",
+        "LCHX.sr2": "L!",
+        "LCHX.sr3": "L!"
+      },
+      "J": 18252.492349708955,
+      "W": 139.76777463229752,
+      "ok": true,
+      "active": [
+        "Tng4",
+        "LCHX.sr4.vV",
         "pr1.superheat",
         "pr2.superheat",
         "lr.superheat",
@@ -127,48 +158,14 @@
           "RPC-LP.sr5",
           "V",
           "2P",
-          0.9882831311606108
+          0.9919481915258386
         ]
       ],
-      "minDT": 3.124087763778448,
-      "dW_kW": 0.11950014607009507,
+      "minDT": 2.9695184272316055,
+      "dW_kW": -0.13686784546962372,
       "switch": {
-        "LCHX.sr3": "L!",
+        "LCHX.sr4": "L!",
         "RPC-LP.sr5": "V!"
-      }
-    },
-    {
-      "step": 4,
-      "kinds": {
-        "sr.b3": "L!",
-        "LCHX.sr1": "L!",
-        "LCHX.sr2": "L!",
-        "LCHX.sr3": "L!",
-        "RPC-LP.sr5": "V!"
-      },
-      "J": 18294.13405190379,
-      "W": 140.0866444028561,
-      "ok": true,
-      "active": [
-        "Tng4",
-        "LCHX.sr4.vV",
-        "pr1.superheat",
-        "pr2.superheat",
-        "lr.superheat",
-        "sr.superheat",
-        "NGPC-MP.UA",
-        "NGPC-LP.UA",
-        "RPC-LP.sr5.valid",
-        "LCHX.UA",
-        "SCHX.UA",
-        "lr.motor",
-        "pr.cond"
-      ],
-      "mismatch": [],
-      "minDT": 3.130567892070758,
-      "dW_kW": 0.0304819548659907,
-      "switch": {
-        "LCHX.sr4": "L!"
       }
     },
     {
@@ -178,11 +175,11 @@
         "LCHX.sr1": "L!",
         "LCHX.sr2": "L!",
         "LCHX.sr3": "L!",
-        "RPC-LP.sr5": "V!",
-        "LCHX.sr4": "L!"
+        "LCHX.sr4": "L!",
+        "RPC-LP.sr5": "V!"
       },
-      "J": 18266.40386629371,
-      "W": 139.87430154805006,
+      "J": 18227.35532912101,
+      "W": 139.57528884125324,
       "ok": true,
       "active": [
         "Tng4",
@@ -199,19 +196,11 @@
         "lr.motor",
         "pr.cond"
       ],
-      "mismatch": [
-        [
-          "RPC-LP.lr5",
-          "L",
-          "2P",
-          0.001934847834748702
-        ]
-      ],
-      "minDT": 3.1167522941617563,
-      "dW_kW": 0.032875188168191016,
+      "mismatch": [],
+      "minDT": 2.974284458000284,
+      "dW_kW": -0.09673117514807927,
       "switch": {
-        "LCHX.sr5": "L!",
-        "RPC-LP.lr5": "L!"
+        "LCHX.sr5": "L!"
       }
     },
     {
@@ -221,13 +210,12 @@
         "LCHX.sr1": "L!",
         "LCHX.sr2": "L!",
         "LCHX.sr3": "L!",
-        "RPC-LP.sr5": "V!",
         "LCHX.sr4": "L!",
-        "LCHX.sr5": "L!",
-        "RPC-LP.lr5": "L!"
+        "RPC-LP.sr5": "V!",
+        "LCHX.sr5": "L!"
       },
-      "J": 18259.20546208399,
-      "W": 139.81918003817518,
+      "J": 18221.545623791164,
+      "W": 139.53080124089357,
       "ok": true,
       "active": [
         "Tng4",
@@ -238,7 +226,6 @@
         "sr.superheat",
         "NGPC-MP.UA",
         "NGPC-LP.UA",
-        "RPC-LP.lr5.valid",
         "RPC-LP.sr5.valid",
         "LCHX.UA",
         "SCHX.UA",
@@ -246,12 +233,21 @@
         "pr.cond"
       ],
       "mismatch": [],
-      "minDT": 3.008601442442682,
-      "dW_kW": -0.08694846295043135,
+      "minDT": 2.8676560281302557,
+      "dW_kW": -0.009878952113240302,
       "switch": {}
     }
   ],
+  "released": [
+    {
+      "block": "RPC-LP.sr5",
+      "was": "V!",
+      "J_before": 18221.545623791164,
+      "J_after": 18219.952146701115
+    }
+  ],
   "crosscheck": {
+    "start": "regime optimum",
     "blocks": [
       "sr.b2",
       "sr.b3",
@@ -270,36 +266,115 @@
       "LCHX.sr6",
       "LCHX.sr7"
     ],
-    "J": 18254.644732125813,
-    "W": 139.78425641981443,
+    "J": 18219.93953990893,
+    "W": 139.51850271388741,
     "ok": true,
-    "minDT": 2.8923492939993025,
-    "dW_kW": 0.24487834781439233,
+    "minDT": 2.8080984624458836,
+    "dW_kW": 0.04425259248819202,
     "mismatch": [
-      "RPC-LP.sr4",
       "RPC-LP.sr5"
     ],
     "vV": {
-      "sr.b2": 0.37710205861429297,
-      "sr.b3": 6.131111640844208e-10,
-      "RPC-LP.sr1": 0.5097343368625114,
-      "RPC-LP.sr2": 0.6312374966916741,
-      "RPC-LP.sr3": 0.7462890194781077,
-      "RPC-LP.sr4": 0.9999999914597484,
-      "RPC-LP.sr5": 0.999999991370122,
-      "RPC-LP.sr6": 0.9999997527856727,
-      "RPC-LP.sr7": 0.9999999911663217,
-      "LCHX.sr1": 6.349369251927436e-10,
-      "LCHX.sr2": 6.405933998860132e-10,
-      "LCHX.sr3": 6.601986272537043e-10,
-      "LCHX.sr4": 6.69280229742331e-10,
-      "LCHX.sr5": 6.730965581240278e-10,
-      "LCHX.sr6": 0.08505398913078482,
-      "LCHX.sr7": 0.23090709801941628
+      "sr.b2": 0.39371324370678884,
+      "sr.b3": -7.700305355423021e-11,
+      "RPC-LP.sr1": 0.5239922916341044,
+      "RPC-LP.sr2": 0.6437684342833153,
+      "RPC-LP.sr3": 0.7576666522799169,
+      "RPC-LP.sr4": 0.8700634592743768,
+      "RPC-LP.sr5": 0.9999993291514645,
+      "RPC-LP.sr6": 0.9999999912500933,
+      "RPC-LP.sr7": 0.9999999911480673,
+      "LCHX.sr1": -6.42534258991722e-11,
+      "LCHX.sr2": -5.920758887310795e-11,
+      "LCHX.sr3": -1.3277301501814756e-11,
+      "LCHX.sr4": 6.077267071514762e-11,
+      "LCHX.sr5": 1.2133018765529315e-10,
+      "LCHX.sr6": 0.09633023218148157,
+      "LCHX.sr7": 0.24540819825173935
     }
   },
-  "J_final": 18259.20546208399,
-  "W_final": 139.81918003817518,
-  "J_first": 18621.966985410676,
-  "W_first": 142.5970127782832
+  "point": {
+    "ng": {
+      "z": [
+        0.018063176247770128,
+        0.9462393999163806,
+        0.0280472126054122,
+        0.007650211230436956
+      ],
+      "F": 10327.52619554377,
+      "T": 12,
+      "P": 62
+    },
+    "Tsw": 12,
+    "Tng": [
+      -19.67204914433256,
+      -52.32988538020646,
+      -85.39896788611469,
+      -154.9999999997023
+    ],
+    "pr": {
+      "z": [
+        0.0,
+        0.0,
+        0.7314328557258163,
+        0.26856714427418366
+      ],
+      "Ph": 23.97867819866235,
+      "Pm": 8.56115871379823,
+      "Pl": 2.908523918685685
+    },
+    "lr": {
+      "z": [
+        0.0,
+        0.09117922718032957,
+        0.8756480729174446,
+        0.03317269990222588
+      ],
+      "Ph": 20.439438520838905,
+      "Pl": 2.0630153012874026
+    },
+    "sr": {
+      "z": [
+        0.07430866123096012,
+        0.6487764762159282,
+        0.27691486255311165,
+        0.0
+      ],
+      "Ph": 59.99999963861814,
+      "Pm": 30.818269869244364,
+      "Pl": 2.1261005172306326
+    },
+    "dTsup": {
+      "pr1": 10.000000391066976,
+      "pr2": 10.000000366181524,
+      "lr": 10.00000049639425,
+      "sr": 10.000000098783033
+    },
+    "eta": 0.82,
+    "dPhot": 0.5,
+    "dPcold": 0.2,
+    "dPsw": 0.5,
+    "condensePR": false,
+    "lngExpander": false,
+    "etaExp": 0.8,
+    "Pflash": 1.3,
+    "product": "schx",
+    "srExpander": false,
+    "makeup": {
+      "pr": 0,
+      "lr": 0,
+      "sr": 0
+    },
+    "zS27": [
+      0,
+      0.9636459057524289,
+      0.02856315388828854,
+      0.007790940359282543
+    ],
+    "split": true
+  },
+  "J_final": 18219.952146701115,
+  "W_final": 139.51859924992507,
+  "J_first": 18569.632757333675,
+  "W_first": 142.19626539237686
 }

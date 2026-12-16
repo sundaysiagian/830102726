@@ -17,14 +17,14 @@ Urutan bicara mengikuti dokumen langkah 1--12.
 
 \begin{enumerate}[leftmargin=*]
 \item \textbf{Batas.} Subsistem ini seluruh siklus PR: dua tahap kompresor, kondensor, dua katup ekspansi, empat seksi precooling, dan FF-3. Kami gabung karena biaya tiap seksi tidak bisa dipisah: semua memakai PR dari kondensor yang sama.
-\item \textbf{Angka utama.} Gas alam masuk 12\,°C, keluar NGPC-MP $-$20,25\,°C dan NGPC-LP $-$52,87\,°C. Daya PR 56,55\,MW, 40\,\% dari biaya kilang.
+\item \textbf{Angka utama.} Gas alam masuk 12\,°C, keluar NGPC-MP $-$19,67\,°C dan NGPC-LP $-$52,33\,°C. Daya PR 55,49\,MW, 40\,\% dari biaya kilang.
 \item \textbf{Model.} Tiap seksi delapan interval, neraca energi per interval, Peng--Robinson untuk fasa dan entalpi, UA dari LMTD. Kurva komposit menunjukkan pinch di ujung dingin. Tujuh variabel, lima constraint aktif, dua arah bebas.
 \item \textbf{Koreksi titik dasar.} Model lama memaksa SR tetap uap di node 5 RPC-LP. Itu asumsi model, bukan alat. Setelah dilepas, biaya turun 4,5\,USD/jam dan kilang punya empat arah bebas, bukan dua.
-\item \textbf{Objektif dan kopling.} $J = 130,59\,W$. Harga $T_{\mathrm{ng,2}}$ untuk loop lain 0,62\,MW per K. Harga linear hanya benar di satu titik, jadi PR dioptimasi di model kilang.
+\item \textbf{Objektif dan kopling.} $J = 130,59\,W$. Harga $T_{\mathrm{ng,2}}$ untuk loop lain 0,56\,MW per K. Harga linear hanya benar di satu titik, jadi PR dioptimasi di model kilang.
 \item \textbf{Constraint.} Dua superheat, dua UA, tekanan kondensasi. Sebut harga bayangan dari tabel langkah 8: itulah biaya bila batasnya kami salah.
 \item \textbf{Contour.} Bentuknya mangkuk dengan optimum di tengah. Ke arah $T_{\mathrm{ng,2}}$ lebih hangat, daya motor LR sudah di batas, jadi cepat tidak feasible. Ke arah lebih dingin, biaya naik dan constraint aktif berganti.
 \item \textbf{IPOPT dan verifikasi.} Optimum sama dengan titik termurah grid, multistart kembali ke titik yang sama, flash independen cocok.
-\item \textbf{SOC.} Pilihan: $T_{\mathrm{ng,2}}$, $F_{\mathrm{PR,LP}}$/$F_{\mathrm{ng}}$, $T_{\mathrm{ng,3}}$, $P_{\mathrm{SR,m}}$. Loss terbesar 22,3\,USD/jam pada perubahan laju umpan 5\,\%. Rasio laju terhadap umpan penting karena produksi berubah.
+\item \textbf{SOC.} Pilihan: $T_{\mathrm{ng,2}}$, $F_{\mathrm{PR,LP}}$/$F_{\mathrm{ng}}$, $T_{\mathrm{ng,3}}$, $P_{\mathrm{SR,m}}$. Loss terbesar 22,4\,USD/jam pada perubahan laju umpan 5\,\%. Rasio laju terhadap umpan penting karena produksi berubah.
 \item \textbf{Dinamik.} Loop superheat dan tekanan, orde satu dengan waktu mati; SIMC lebih tenang daripada ZN.
 \item \textbf{Sensitivitas.} Efisiensi 0,90 vs 0,82; beban jalur 24 sekitar 6\,MW; FF-3 dua bacaan, titik dasar sama.
 \item \textbf{Yang kami minta dikonfirmasi.} Isi aliran dari System~27 ke saluran uap LP: produk tanpa N$_2$ atau PR kembali dari System 26/27.

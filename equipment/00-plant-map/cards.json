@@ -132,15 +132,15 @@
     true
    ],
    [
-    "Approach minimum MP 6,88 K dan LP 5,18 K ≥ 2 K",
+    "Approach minimum MP 6,85 K dan LP 5,17 K ≥ 2 K",
     true
    ],
    [
-    "UA MP dan LP pada batasnya (aktif); harga bayangan 1.239,6 dan 581,1 USD/jam per MW/K: luas NG precooler adalah batas paling bernilai di kilang",
+    "UA MP dan LP pada batasnya (aktif); harga bayangan 1.239,9 dan 565,4 USD/jam per MW/K: luas NG precooler adalah batas paling bernilai di kilang",
     null
    ],
    [
-    "Suhu NG setelah precooling −52,4 °C; Statoil −50 °C [OGJ07]",
+    "Suhu NG setelah precooling −52,3 °C; Statoil −50 °C [OGJ07]",
     true
    ]
   ],
@@ -197,13 +197,13 @@
    ],
    [
     "UA RPC-MP (hasil / batas)",
-    "10,879 / 11,418 MW/K",
+    "10,830 / 11,418 MW/K",
     "hasil",
     "mode_I.json"
    ],
    [
     "UA RPC-LP (hasil / batas)",
-    "5,283 / 6,182 MW/K",
+    "5,156 / 6,182 MW/K",
     "hasil",
     "mode_I.json"
    ]
@@ -214,7 +214,7 @@
     true
    ],
    [
-    "Approach minimum MP 6,88 K, LP 5,18 K ≥ 2 K",
+    "Approach minimum MP 6,85 K, LP 5,17 K ≥ 2 K",
     true
    ],
    [
@@ -222,7 +222,7 @@
     null
    ],
    [
-    "SR masuk lchx dua fasa (39,2 % uap): butuh distributor dua fasa atau separator HP di kilang nyata",
+    "SR masuk lchx dua fasa (39,4 % uap): butuh distributor dua fasa atau separator HP di kilang nyata",
     null
    ]
   ],
@@ -263,11 +263,11 @@
   ],
   "cek": [
    [
-    "Masuk dua fasa β = 5,2 % pada −26,81 °C",
+    "Masuk dua fasa β = 5,2 % pada −26,52 °C",
     true
    ],
    [
-    "Uap keluar −1,61 °C, superheat 10,0 K (asumsi J&S); drum nyata memberi uap hampir jenuh (D3)",
+    "Uap keluar −1,33 °C, superheat 10,0 K (asumsi J&S); drum nyata memberi uap hampir jenuh (D3)",
     null
    ],
    [
@@ -308,11 +308,11 @@
   ],
   "cek": [
    [
-    "Masuk dua fasa β = 3,4 % pada −57,55 °C",
+    "Masuk dua fasa β = 3,4 % pada −57,50 °C",
     true
    ],
    [
-    "Uap keluar −31,27 °C, superheat 10,0 K (asumsi J&S); drum nyata memberi uap hampir jenuh (D3)",
+    "Uap keluar −31,22 °C, superheat 10,0 K (asumsi J&S); drum nyata memberi uap hampir jenuh (D3)",
     null
    ],
    [
@@ -353,11 +353,11 @@
   ],
   "cek": [
    [
-    "Masuk dua fasa β = 5,2 % pada −26,81 °C",
+    "Masuk dua fasa β = 5,2 % pada −26,52 °C",
     true
    ],
    [
-    "Uap keluar −1,61 °C, superheat 10,0 K (asumsi J&S); drum nyata memberi uap hampir jenuh (D3)",
+    "Uap keluar −1,33 °C, superheat 10,0 K (asumsi J&S); drum nyata memberi uap hampir jenuh (D3)",
     null
    ],
    [
@@ -398,11 +398,11 @@
   ],
   "cek": [
    [
-    "Masuk dua fasa β = 3,4 % pada −57,55 °C",
+    "Masuk dua fasa β = 3,4 % pada −57,50 °C",
     true
    ],
    [
-    "Uap keluar −31,27 °C, superheat 10,0 K (asumsi J&S); drum nyata memberi uap hampir jenuh (D3)",
+    "Uap keluar −31,22 °C, superheat 10,0 K (asumsi J&S); drum nyata memberi uap hampir jenuh (D3)",
     null
    ],
    [
@@ -436,11 +436,11 @@
   ],
   "cek": [
    [
-    "Masuk cair (S16 L, −19,93 °C)",
+    "Masuk cair (S16 L, −19,67 °C)",
     true
    ],
    [
-    "Keluar −26,81 °C, β = 5,2 %",
+    "Keluar −26,52 °C, β = 5,2 %",
     null
    ]
   ],
@@ -474,11 +474,11 @@
   ],
   "cek": [
    [
-    "Masuk cair (S20 L, −52,37 °C)",
+    "Masuk cair (S20 L, −52,33 °C)",
     true
    ],
    [
-    "Keluar −57,55 °C, β = 3,4 %",
+    "Keluar −57,50 °C, β = 3,4 %",
     null
    ]
   ],
@@ -512,11 +512,11 @@
   ],
   "cek": [
    [
-    "Masuk cair (S17 L, −19,93 °C)",
+    "Masuk cair (S17 L, −19,67 °C)",
     true
    ],
    [
-    "Keluar −26,81 °C, β = 5,2 %",
+    "Keluar −26,52 °C, β = 5,2 %",
     null
    ]
   ],
@@ -550,11 +550,11 @@
   ],
   "cek": [
    [
-    "Masuk cair (S21 L, −52,37 °C)",
+    "Masuk cair (S21 L, −52,33 °C)",
     true
    ],
    [
-    "Keluar −57,55 °C, β = 3,4 %",
+    "Keluar −57,50 °C, β = 3,4 %",
     null
    ]
   ],
@@ -585,7 +585,7 @@
     true
    ],
    [
-    "Harga bayangan pr.cond 219,4 USD/jam per bar: tekanan discharge PR ditentukan oleh syarat kondensasi pada 12 °C",
+    "Harga bayangan pr.cond 218,3 USD/jam per bar: tekanan discharge PR ditentukan oleh syarat kondensasi pada 12 °C",
     null
    ]
   ],
@@ -600,7 +600,7 @@
   "params": [],
   "cek": [
    [
-    "Aliran yang lewat di P&ID: 2345.0 mol/s PR cair (ke td1/td2)",
+    "Aliran yang lewat di P&ID: 2343.2 mol/s PR cair (ke td1/td2)",
     null
    ]
   ],
@@ -615,7 +615,7 @@
   "params": [],
   "cek": [
    [
-    "Aliran yang lewat di P&ID: 12685.8 mol/s PR cair (ke td3/td4)",
+    "Aliran yang lewat di P&ID: 12633.3 mol/s PR cair (ke td3/td4)",
     null
    ]
   ],
@@ -669,11 +669,11 @@
   ],
   "cek": [
    [
-    "68,59 → 24,85 °C, Q = 49,403 MW",
+    "68,20 → 24,85 °C, Q = 48,797 MW",
     null
    ],
    [
-    "Air laut minimum 1.374 kg/s",
+    "Air laut minimum 1.357 kg/s",
     null
    ]
   ],
@@ -731,11 +731,11 @@
   ],
   "cek": [
    [
-    "24,85 → 12,00 °C, Q = 162,660 MW",
+    "24,85 → 12,00 °C, Q = 162,071 MW",
     null
    ],
    [
-    "Air laut minimum 4.524 kg/s",
+    "Air laut minimum 4.508 kg/s",
     null
    ],
    [
@@ -817,7 +817,7 @@
   ],
   "cek": [
    [
-    "P2/P1 = 2,92; W = 14,959 MW; −31,27 → 24,43 °C",
+    "P2/P1 = 2,94; W = 14,632 MW; −31,22 → 24,85 °C",
     null
    ],
    [
@@ -825,7 +825,7 @@
     true
    ],
    [
-    "Volume suction 36,7 m3/s; SATE 2007: 36 m3/s untuk kompresor PR [SATE07]",
+    "Volume suction 35,6 m3/s; SATE 2007: 36 m3/s untuk kompresor PR [SATE07]",
     true
    ]
   ],
@@ -860,15 +860,15 @@
   ],
   "cek": [
    [
-    "P2/P1 = 2,83; W = 41,408 MW; 8,21 → 68,59 °C",
+    "P2/P1 = 2,80; W = 40,856 MW; 8,30 → 68,20 °C",
     null
    ],
    [
-    "Suction uap kering, superheat 19,8 K",
+    "Suction uap kering, superheat 19,6 K",
     true
    ],
    [
-    "Volume suction tahap HP 36,9 m3/s",
+    "Volume suction tahap HP 36,4 m3/s",
     null
    ]
   ],
@@ -882,7 +882,7 @@
  "pr-m": {
   "fungsi": "Motor listrik sinkron berkecepatan variabel yang memutar kompresor PR; dikendalikan kecepatan (SC) dan daya (JC). Listrik dari power island.",
   "model": [
-   "P_e = \\frac{W_{\\mathrm{poros}}}{\\eta_m} \\le P_{e,\\mathrm{rating}}"
+   "W_{\\mathrm{poros}} \\le P_{\\mathrm{rating}},\\qquad P_e = \\frac{W_{\\mathrm{poros}}}{\\eta_m}"
   ],
   "params": [
    [
@@ -892,19 +892,19 @@
     "Asumsi v10 [V10]."
    ],
    [
-    "Rating",
-    "65 MWe",
-    "Terkonfirmasi",
-    "[SATE07]; total 2 × 65 + 32 MW (Siemens 2020). Siklus mana yang 32 MW belum dipastikan."
+    "Rating (daya poros)",
+    "65 MW",
+    "Sebagian",
+    "Siemens (2020): motor \"with an output of 65 MW\", 2 × 65 + 32 MW; IEC 60034-1 (5.5.3): rated output motor = daya mekanis di poros. [SATE07] Tabel 1 menulis \"Driver rating (MWe)\": cara baca dikonfirmasi ke pembimbing."
    ]
   ],
   "cek": [
    [
-    "Poros 56,366 MW, listrik 58,110 MWe dari 65 MWe",
+    "Poros 55,488 MW dari 65 MW (listrik 57,204 MWe)",
     true
    ],
    [
-    "Statoil 2002: beban 57 MW [ST02]; model 56,4 MW",
+    "Statoil 2002: beban 57 MW [ST02]; model 55,5 MW",
     true
    ]
   ],
@@ -938,7 +938,7 @@
   ],
   "cek": [
    [
-    "P2/P1 = 9,45; W = 31,040 MW; −60,15 → 67,77 °C",
+    "P2/P1 = 9,91; W = 32,000 MW; −60,37 → 70,42 °C",
     null
    ],
    [
@@ -946,17 +946,17 @@
     true
    ],
    [
-    "Volume suction 45,3 m3/s; SATE 2007: 42 m3/s [SATE07]",
+    "Volume suction 46,1 m3/s; SATE 2007: 42 m3/s [SATE07]",
     true
    ],
    [
-    "Rasio tekanan 9,45 dalam satu casing: tinggi; susunan tahap aktual belum diketahui",
+    "Rasio tekanan 9,91 dalam satu casing: tinggi; susunan tahap aktual belum diketahui",
     null
    ]
   ],
   "var": {
    "DV": "beban lchx, suhu air laut",
-   "MV": "kecepatan lr-m (pada batas 32 MWe)",
+   "MV": "kecepatan lr-m (pada batas 32 MW daya poros)",
    "CV": "daya motor LR = maksimum (aktif) atau suhu NG setelah lchx"
   },
   "note": ""
@@ -964,7 +964,7 @@
  "lr-m": {
   "fungsi": "Motor listrik sinkron berkecepatan variabel yang memutar kompresor LR; dikendalikan kecepatan (SC) dan daya (JC). Listrik dari power island.",
   "model": [
-   "P_e = \\frac{W_{\\mathrm{poros}}}{\\eta_m} \\le P_{e,\\mathrm{rating}}"
+   "W_{\\mathrm{poros}} \\le P_{\\mathrm{rating}},\\qquad P_e = \\frac{W_{\\mathrm{poros}}}{\\eta_m}"
   ],
   "params": [
    [
@@ -974,23 +974,23 @@
     "Asumsi v10 [V10]."
    ],
    [
-    "Rating",
-    "32 MWe",
-    "Terkonfirmasi",
-    "[SATE07]; total 2 × 65 + 32 MW (Siemens 2020). Siklus mana yang 32 MW belum dipastikan."
+    "Rating (daya poros)",
+    "32 MW",
+    "Sebagian",
+    "Siemens (2020): motor \"with an output of 65 MW\", 2 × 65 + 32 MW; IEC 60034-1 (5.5.3): rated output motor = daya mekanis di poros. [SATE07] Tabel 1 menulis \"Driver rating (MWe)\": cara baca dikonfirmasi ke pembimbing."
    ]
   ],
   "cek": [
    [
-    "Poros 31,040 MW, listrik 32,000 MWe dari 32 MWe",
+    "Poros 32,000 MW dari 32 MW (listrik 32,990 MWe)",
     true
    ],
    [
-    "Statoil 2002: beban 32 MW [ST02]; model 31,0 MW",
+    "Statoil 2002: beban 32 MW [ST02]; model 32,0 MW",
     true
    ],
    [
-    "Batas motor LR aktif; harga bayangan 41,8 USD/jam per MWe",
+    "Batas motor LR aktif; harga bayangan 32,7 USD/jam per MWe listrik",
     null
    ]
   ],
@@ -1041,7 +1041,7 @@
   ],
   "cek": [
    [
-    "67,77 → 12,00 °C, Q = 18,592 MW, air laut minimum 517 kg/s",
+    "70,42 → 12,00 °C, Q = 19,766 MW, air laut minimum 550 kg/s",
     null
    ],
    [
@@ -1143,15 +1143,15 @@
     true
    ],
    [
-    "Approach minimum 3,75 K ≥ 2 K",
+    "Approach minimum 3,71 K ≥ 2 K",
     true
    ],
    [
-    "UA pada batas; harga bayangan 82,0 USD/jam per MW/K",
+    "UA pada batas; harga bayangan 79,4 USD/jam per MW/K",
     null
    ],
    [
-    "Suhu NG keluar −85,0 °C; Statoil −80 °C [OGJ07]",
+    "Suhu NG keluar −85,4 °C; Statoil −80 °C [OGJ07]",
     true
    ]
   ],
@@ -1180,7 +1180,7 @@
   ],
   "cek": [
    [
-    "F = V + L: 5568.6 = 368.6 + 5199.9 mol/s (β = 6.62 %)",
+    "F = V + L: 5605.2 = 369.1 + 5236.1 mol/s (β = 6.59 %)",
     null
    ],
    [
@@ -1214,7 +1214,7 @@
   ],
   "cek": [
    [
-    "17,705 → 2,286 bar, −85,02 → −93,18 °C, β = 6,6 %",
+    "18,439 → 2,263 bar, −85,40 → −93,48 °C, β = 6,6 %",
     null
    ],
    [
@@ -1252,7 +1252,7 @@
   ],
   "cek": [
    [
-    "P2/P1 = 14,38; W = 40,856 MW; −88,03 → 93,15 °C",
+    "P2/P1 = 14,50; W = 40,544 MW; −88,21 → 93,46 °C",
     null
    ],
    [
@@ -1264,11 +1264,11 @@
     true
    ],
    [
-    "Rasio tekanan 14,38 pada satu tingkat: sangat tinggi; susunan aktual belum diketahui (tekanan menengah adalah variabel optimasi)",
+    "Rasio tekanan 14,50 pada satu tingkat: sangat tinggi; susunan aktual belum diketahui (tekanan menengah adalah variabel optimasi)",
     null
    ],
    [
-    "Suhu discharge 93,1 °C",
+    "Suhu discharge 93,5 °C",
     null
    ]
   ],
@@ -1302,7 +1302,7 @@
   ],
   "cek": [
    [
-    "P2/P1 = 1,97; W = 11,557 MW; 12,00 → 67,14 °C",
+    "P2/P1 = 1,98; W = 11,487 MW; 12,00 → 67,38 °C",
     null
    ],
    [
@@ -1310,7 +1310,7 @@
     true
    ],
    [
-    "Tekanan tinggi SR = 60 bar (batas atas aktif; harga bayangan 8,5 USD/jam per bar). SWHE sekitar 60 bar [OGJ07]",
+    "Tekanan tinggi SR = 60 bar (batas atas aktif; harga bayangan 7,6 USD/jam per bar). SWHE sekitar 60 bar [OGJ07]",
     true
    ]
   ],
@@ -1324,7 +1324,7 @@
  "sr-m": {
   "fungsi": "Motor listrik sinkron berkecepatan variabel yang memutar kompresor SR; dikendalikan kecepatan (SC) dan daya (JC). Listrik dari power island.",
   "model": [
-   "P_e = \\frac{W_{\\mathrm{poros}}}{\\eta_m} \\le P_{e,\\mathrm{rating}}"
+   "W_{\\mathrm{poros}} \\le P_{\\mathrm{rating}},\\qquad P_e = \\frac{W_{\\mathrm{poros}}}{\\eta_m}"
   ],
   "params": [
    [
@@ -1334,19 +1334,19 @@
     "Asumsi v10 [V10]."
    ],
    [
-    "Rating",
-    "65 MWe",
-    "Terkonfirmasi",
-    "[SATE07]; total 2 × 65 + 32 MW (Siemens 2020). Siklus mana yang 32 MW belum dipastikan."
+    "Rating (daya poros)",
+    "65 MW",
+    "Sebagian",
+    "Siemens (2020): motor \"with an output of 65 MW\", 2 × 65 + 32 MW; IEC 60034-1 (5.5.3): rated output motor = daya mekanis di poros. [SATE07] Tabel 1 menulis \"Driver rating (MWe)\": cara baca dikonfirmasi ke pembimbing."
    ]
   ],
   "cek": [
    [
-    "Poros 52,413 MW, listrik 54,034 MWe dari 65 MWe",
+    "Poros 52,030 MW dari 65 MW (listrik 53,639 MWe)",
     true
    ],
    [
-    "Statoil 2002: beban 55 MW [ST02]; model 52,4 MW",
+    "Statoil 2002: beban 55 MW [ST02]; model 52,0 MW",
     true
    ]
   ],
@@ -1397,7 +1397,7 @@
   ],
   "cek": [
    [
-    "93,15 → 12,00 °C, Q = 22,783 MW, air laut minimum 634 kg/s",
+    "93,46 → 12,00 °C, Q = 22,619 MW, air laut minimum 629 kg/s",
     null
    ],
    [
@@ -1456,7 +1456,7 @@
   ],
   "cek": [
    [
-    "67,14 → 12,00 °C, Q = 17,327 MW, air laut minimum 482 kg/s",
+    "67,38 → 12,00 °C, Q = 17,211 MW, air laut minimum 479 kg/s",
     null
    ],
    [
@@ -1556,15 +1556,15 @@
     true
    ],
    [
-    "Approach minimum 3,01 K ≥ 2 K",
+    "Approach minimum 2,81 K ≥ 2 K",
     true
    ],
    [
-    "Batas suhu LNG aktif; harga bayangan 248,3 USD/jam per K: setiap 1 K lebih dingin dari perlu memakan biaya sebesar ini",
+    "Batas suhu LNG aktif; harga bayangan 242,1 USD/jam per K: setiap 1 K lebih dingin dari perlu memakan biaya sebesar ini",
     null
    ],
    [
-    "UA pada batas; harga bayangan 168,6 USD/jam per MW/K",
+    "UA pada batas; harga bayangan 163,2 USD/jam per MW/K",
     null
    ]
   ],
@@ -1592,7 +1592,7 @@
   ],
   "cek": [
    [
-    "F = V + L: 6177.5 = 399.7 + 5777.8 mol/s (β = 6.47 %)",
+    "F = V + L: 6110.3 = 399.7 + 5710.6 mol/s (β = 6.54 %)",
     null
    ],
    [
@@ -1659,7 +1659,7 @@
   ],
   "cek": [
    [
-    "57,500 → 2,349 bar, −155,00 → −158,89 °C, β = 6,5 %",
+    "57,500 → 2,326 bar, −155,00 → −158,97 °C, β = 6,5 %",
     null
    ],
    [
@@ -1698,7 +1698,7 @@
   ],
   "cek": [
    [
-    "Aliran wild 5.568,6 mol/s (S47)",
+    "Aliran wild 5.605,2 mol/s (S47)",
     null
    ],
    [
@@ -1706,7 +1706,7 @@
     null
    ],
    [
-    "Setelah katup: 18,205 bar, −92,22 °C, fasa 2P (β = 0,972)",
+    "Setelah katup: 18,939 bar, −91,33 °C, fasa 2P (β = 0,972)",
     null
    ]
   ],
@@ -1741,7 +1741,7 @@
   ],
   "cek": [
    [
-    "Aliran wild 6.177,5 mol/s (S62)",
+    "Aliran wild 6.110,3 mol/s (S62)",
     null
    ],
    [
@@ -1749,7 +1749,7 @@
     null
    ],
    [
-    "Setelah katup: 58,000 bar, −85,34 °C, fasa L",
+    "Setelah katup: 58,000 bar, −85,71 °C, fasa L",
     null
    ]
   ],
@@ -1784,7 +1784,7 @@
   ],
   "cek": [
    [
-    "Aliran wild 15.030,8 mol/s (S11)",
+    "Aliran wild 14.976,4 mol/s (S11)",
     null
    ],
    [

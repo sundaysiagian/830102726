@@ -124,19 +124,26 @@ w(rf'\item \textbf{{Arah turun: refrigeran lebih berat di ketiga loop}} — PR l
 w(rf'\item \textbf{{Optimum komposisi}} (tiga loop bebas, hanya komponen yang sudah ada di tiap loop): $J^*$ = {idn(best["all"]["J"])} USD/jam, '
   rf'yaitu {idn(dJ["all"], 1, True)} USD/jam ({idn(100 * dJ["all"] / J0, 2, True)} \%), $W$ = {idn(best["all"]["W_MW"], 3)} MW '
   rf'({idn(dW["all"], 3, True)} MW). Per loop: PR {idn(dJ["pr"], 1, True)}, LR {idn(dJ["lr"], 1, True)}, SR {idn(dJ["sr"], 1, True)} USD/jam; '
-  rf'jumlahnya {idn(dJ["pr"] + dJ["lr"] + dJ["sr"], 1, True)} USD/jam, dekat dengan optimum gabungan, jadi biaya ketiga loop hampir terpisah terhadap komposisi.')
+  rf'jumlahnya {idn(dJ["pr"] + dJ["lr"] + dJ["sr"], 1, True)} USD/jam. '
+  + (r'Jumlah itu dekat dengan optimum gabungan, jadi biaya ketiga loop hampir terpisah terhadap komposisi.'
+     if abs(dJ["pr"] + dJ["lr"] + dJ["sr"] - dJ["all"]) < 0.1 * abs(dJ["all"]) else
+     rf'Optimum gabungan lebih kecil daripada jumlah per loop (selisih {idn(abs(dJ["pr"] + dJ["lr"] + dJ["sr"] - dJ["all"]), 1)} USD/jam): '
+     r'komposisi ketiga loop saling memengaruhi, jadi komposisi dioptimasi bersama, bukan per loop.'))
 w(rf'\item \textbf{{Ketiga sumber make-up pada P\&ID kaya metana}}: NG untuk FF-1 dan FF-2, produk cair tanpa N2 dari System 27 untuk FF-3. '
   rf'Dengan outlet yang mengeluarkan refrigeran berkomposisi loop, setiap make-up menggeser loop ke arah metana dan menaikkan $J$: '
   rf'per 0,1 \% inventori yang diganti, FF-3 {idn(mk["FF-3"]["pts"][0.001]["J"] - J0, 2, True)}, FF-1 {idn(mk["FF-1"]["pts"][0.001]["J"] - J0, 2, True)}, '
   rf'FF-2 {idn(mk["FF-2"]["pts"][0.001]["J"] - J0, 2, True)} USD/jam (Gambar \ref{{f:mk}}).')
 w(r'\item \textbf{Konsekuensi untuk ratio control}: setpoint optimal ketiganya adalah make-up minimum, cukup untuk mengganti kehilangan '
-  r'refrigeran (batasan $\theta \ge 0$ aktif). Komposisi optimum yang lebih berat tidak dapat dicapai dengan sumber pada P\&ID; '
-  r'untuk mencapainya diperlukan sumber komponen berat (C2, C3) atau outlet yang memilih komponen ringan.')
+  r'refrigeran (batasan $\theta \ge 0$ aktif). Komposisi optimum yang lebih berat dicapai lewat jalur lain: etana dan propana '
+  r'diproduksi di lokasi (System 26; Bellona 2020, Offshore Magazine), nitrogen dari unit pemisah udara (OGJ 2007), dan loop '
+  r'refrigeran campuran lazim punya katup make-up komponen serta katup vent dan drain (paten US 10\,215\,487, US 12\,253\,306, '
+  r'US 12\,050\,057). Pemakaian C2/C3 System 26 untuk make-up refrigeran adalah inferensi {[ASUMSI]}.')
 vals = [v for r in rows for v in (r.get('dJdtheta_per_0p1pct') or {}).values()]
 nnone = sum(v is None for v in vals); allpos = all(v > 0 for v in vals if v is not None)
 assert allpos, 'a make-up direction lowers J under some disturbance: rewrite the summary'
 w(rf'\item \textbf{{Gangguan}} ({len(rows)} kasus, Tabel \ref{{t:dist}}): kenaikan $J$ akibat make-up positif di semua {len(vals) - nnone} titik yang konvergen '
-  + (rf'({nnone} titik tidak konvergen)' if nnone else '') + r', jadi make-up minimum tetap optimal. Lapisan SOC cepat v10, yang dirancang pada komposisi basis, tetap berlaku.')
+  + (rf'({nnone} titik tidak konvergen)' if nnone else '') + r', jadi make-up minimum tetap optimal. Lapisan SOC cepat v10 dirancang pada komposisi basis; '
+  r'bila komposisi digeser ke optimum, lapisan itu dihitung ulang pada komposisi baru.')
 w(r'\end{itemize}')
 
 # ---------------- section 2: model
@@ -253,11 +260,12 @@ w(r'\item Outlet berkomposisi loop (bocoran seal kompresor, bleed dari header): 
 w(r'\item Outlet selektif yang membuang uap dari separator (misalnya uap lr-drum pada basis: C1 0,667, C2 0,332, C3 0,001): '
   r'per mol yang ditukar, NG menambah C1 0,964 dan outlet membuang C1 0,667, jadi C1 di LR tetap naik. Outlet selektif mengubah '
   r'kecepatan dan titik akhir, tidak membalik arah, selama sumbernya NG.')
-w(r'\item Arah optimum (lebih berat) memerlukan sumber C2 dan C3, misalnya dari penyimpanan refrigeran atau fraksionasi. '
-  r'Sumber seperti ini tidak ada pada P\&ID yang sudah ditinjau.')
+w(r'\item Arah optimum (lebih berat) memerlukan sumber C2 dan C3. Keduanya diproduksi di lokasi (System 26) dan tidak tergambar pada '
+  r'P\&ID System 25 yang ditinjau; jalurnya ke loop refrigeran adalah make-up komponen, dengan vent atau drain sebagai outlet.')
 w(r'\end{itemize}')
 w(r'Dengan sumber pada P\&ID, $J^*$ minimum terhadap $\theta_1,\theta_2,\theta_3$ berada pada batas $\theta = 0$: batasan aktif. '
-  r'Ratio control menjadi pengganti kehilangan inventori, dengan setpoint serendah mungkin.')
+  r'Ratio control menjadi pengganti kehilangan inventori, dengan setpoint serendah mungkin. Komposisi optimum diatur lewat make-up '
+  r'komponen dan vent/drain, bukan lewat FF-1/FF-2/FF-3.')
 
 # ---------------- section 7: disturbances
 w(r'\section*{7. Gangguan dan uji SOC lapisan komposisi (langkah 12)}')
@@ -285,7 +293,7 @@ for r in rows:
     if cz and r['opt'].get('J') and r['tag'] != 'nominal': lz.append(min(cz) - r['opt']['J'])
 w(r'Kolom FF-1/FF-2/FF-3: kenaikan $J^*$ per 0,1 \% inventori yang diganti make-up (kemiringan dari $\theta = 0$ ke $0{,}25$ \%). '
   r'Semua positif berarti make-up minimum tetap optimal di bawah gangguan itu.')
-w(rf'Komposisi optimum bergeser dengan gangguan. Bila sumber C2/C3 tersedia dan komposisi ditahan pada $x^*(0)$, loss terhadap $x^*(d)$ '
+w(rf'Komposisi optimum bergeser dengan gangguan. Bila komposisi ditahan pada $x^*(0)$ lewat make-up komponen, loss terhadap $x^*(d)$ '
   rf'adalah {idn(min(lz), 1)}–{idn(max(lz), 1)} USD/jam; yang terbesar untuk laju umpan dan suhu air laut. Menahan komposisi basis kehilangan '
   rf'{idn(min(lb), 1)}–{idn(max(lb), 1)} USD/jam. Jadi bila komposisi dapat diatur, sebagian besar manfaatnya didapat dengan menahan '
   r'$x^*(0)$, dan sisanya memerlukan CV lambat yang mengikuti air laut dan laju umpan (belum dipilih).')
@@ -293,11 +301,12 @@ w(rf'Komposisi optimum bergeser dengan gangguan. Bila sumber C2/C3 tersedia dan 
 # ---------------- section 8: consequences + questions
 w(r'\section*{8. Konsekuensi untuk struktur kontrol}')
 w(r'\begin{itemize}')
-w(r'\item Lapisan komposisi dengan sumber pada P\&ID: ratio control FF-1/FF-2/FF-3 dijaga pada make-up minimum (batasan aktif). '
-  r'Komposisi tetap di basis, sehingga hasil SOC cepat v10 (CV, loss, back-off) yang dihitung pada komposisi basis tetap berlaku.')
-w(r'\item Bila sumber C2/C3 tersedia, komposisi menjadi MV lambat yang bernilai sekitar ' + idn(-dJ["all"], 0) +
-  r' USD/jam pada kondisi nominal. Kolom loss $x^*(0)$ di Tabel \ref{t:dist} menunjukkan berapa yang hilang bila komposisi ditahan konstan '
-  r'(misalnya dengan analyser) dan tidak diikutkan pada gangguan.')
+w(r'\item Ratio control FF-1/FF-2/FF-3 dijaga pada make-up minimum (batasan aktif): pengganti kehilangan inventori.')
+w(r'\item Komposisi adalah MV lambat lewat make-up komponen (C2/C3 dari System 26, N2 dari unit pemisah udara) dan vent/drain, bernilai '
+  r'sekitar ' + idn(-dJ["all"], 0) + r' USD/jam pada kondisi nominal. Usulan: tahan komposisi di $x^*(0)$ dengan analyser; kolom loss '
+  r'$x^*(0)$ di Tabel \ref{t:dist} menunjukkan berapa yang hilang karena komposisi tidak diikutkan pada gangguan.')
+w(r'\item Lapisan SOC cepat dirancang pada komposisi basis. Bila komposisi digeser ke $x^*(0)$, CV dan setpoint lapisan cepat dihitung '
+  r'ulang pada titik itu.')
 w(r'\item Hasil ini untuk model v10 dan asumsinya; ini bukan klaim tentang operasi pabrik Hammerfest.')
 w(r'\end{itemize}')
 
@@ -307,10 +316,10 @@ w(r'\item Komposisi aliran System 27 diambil sebagai umpan tanpa N2 (0/0,9636/0,
   r'0/0,913/0,059/0,028 (umpan Jensen \& Skogestad tanpa N2); peta aliran akan disamakan.')
 w(r'\item Outlet tiap loop: asumsi sekarang berkomposisi loop (bocoran/bleed). Apakah ada outlet yang diketahui, misalnya vent uap '
   r'dari drum, atau garis S32 (PR ke sistem 26/27) untuk loop PR?')
-w(r'\item Apakah ada make-up C2/C3 dari penyimpanan atau fraksionasi yang tidak tergambar di P\&ID System 25? Bila ada, '
-  r'optimum komposisi (Bagian 4) dapat dicapai dan komposisi menjadi MV lambat.')
-w(r'\item Untuk B200/B300: lapisan komposisi ditulis sebagai ratio control pada make-up minimum (batasan aktif), dengan nilai '
-  r'komposisi bila sumber berat tersedia sebagai hasil tambahan. Setuju?')
+w(r'\item C2 dan C3 diproduksi di lokasi (System 26) dan N2 dari unit pemisah udara. Apakah keduanya memang dipakai untuk make-up '
+  r'refrigeran di Hammerfest (sumber publik tidak menyebutnya langsung)?')
+w(r'\item Untuk B200/B300: ratio control pada make-up minimum (batasan aktif) dan komposisi sebagai MV lambat ke $x^*(0)$ lewat make-up '
+  r'komponen dan vent/drain. Setuju?')
 w(r'\end{enumerate}')
 
 w(r'\section*{10. Ringkasan angka dan asumsi}')

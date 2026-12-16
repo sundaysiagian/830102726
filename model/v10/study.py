@@ -106,6 +106,9 @@ def nominal():
     save('area',dict(seed=ref,limits=ua,N=N))
     from regime import derive
     derive(ua)
+    import json
+    rp=json.loads((ROOT/'results'/'regime.json').read_text()).get('point')
+    if rp:p=rp   # start the operation solves from the regime's optimum (released guards may not converge from the design start)
     for i in range(2):
         m=system(p,N=N,ua=ua)
         s=solve(m)
@@ -120,7 +123,7 @@ def nominal():
     for eta in [.75,.82,.90]:
         b=site.run(dict(p,eta=eta))
         w=trains(b)
-        r['sensitivity'][str(eta)]={'shaft':w,'total':sum(w),'motors':w/MOTOR,'headroom':RATED-w/MOTOR}
+        r['sensitivity'][str(eta)]={'shaft':w,'total':sum(w),'motors':w/MOTOR,'headroom':limit()-w/MOTOR}
     r['compare']={'OGJ_MW':127,'ST02_MWe':[57,32,55],'B07_MWe':RATED,
           'annual_Mt_8760h':627101*8760/1e9,'h_for_4.3Mt':4.3e9/627101,
           'kWh_t':r['W_MW']*1000/627.101,'OGJ_8760_kWh_t':127000*8760/4.3e6}

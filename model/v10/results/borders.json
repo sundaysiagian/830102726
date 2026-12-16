@@ -4,7 +4,7 @@
     "borders": [
       [
         {
-          "feed": 0.9432812500000001,
+          "feed": 0.9456249999999999,
           "active": [
             "Tng4",
             "sr.Ph",
@@ -12,9 +12,96 @@
             "pr2.superheat",
             "lr.superheat",
             "sr.superheat",
+            "NGPC-MP.UA",
+            "RPC-MP.ordh5",
             "RPC-MP.UA",
             "NGPC-LP.UA",
-            "RPC-LP.sr5.valid",
+            "LCHX.UA",
+            "SCHX.dTN",
+            "SCHX.UA",
+            "pr.cond"
+          ],
+          "status": "Solve_Succeeded"
+        },
+        {
+          "feed": 0.94609375,
+          "active": [
+            "Tng4",
+            "sr.Ph",
+            "pr1.superheat",
+            "pr2.superheat",
+            "lr.superheat",
+            "sr.superheat",
+            "NGPC-MP.UA",
+            "RPC-MP.ordh5",
+            "RPC-MP.UA",
+            "NGPC-LP.UA",
+            "LCHX.UA",
+            "SCHX.dTN",
+            "SCHX.UA",
+            "lr.motor",
+            "pr.cond"
+          ],
+          "status": "Solve_Succeeded"
+        }
+      ],
+      [
+        {
+          "feed": 0.94609375,
+          "active": [
+            "Tng4",
+            "sr.Ph",
+            "pr1.superheat",
+            "pr2.superheat",
+            "lr.superheat",
+            "sr.superheat",
+            "NGPC-MP.UA",
+            "RPC-MP.ordh5",
+            "RPC-MP.UA",
+            "NGPC-LP.UA",
+            "LCHX.UA",
+            "SCHX.dTN",
+            "SCHX.UA",
+            "lr.motor",
+            "pr.cond"
+          ],
+          "status": "Solve_Succeeded"
+        },
+        {
+          "feed": 0.9465625,
+          "active": [
+            "Tng4",
+            "sr.Ph",
+            "pr1.superheat",
+            "pr2.superheat",
+            "lr.superheat",
+            "sr.superheat",
+            "NGPC-MP.UA",
+            "RPC-MP.ordh5",
+            "RPC-MP.UA",
+            "NGPC-LP.UA",
+            "LCHX.UA",
+            "SCHX.UA",
+            "lr.motor",
+            "pr.cond"
+          ],
+          "status": "Solve_Succeeded"
+        }
+      ],
+      [
+        {
+          "feed": 0.95359375,
+          "active": [
+            "Tng4",
+            "sr.Ph",
+            "pr1.superheat",
+            "pr2.superheat",
+            "lr.superheat",
+            "sr.superheat",
+            "NGPC-MP.UA",
+            "RPC-MP.ordh5",
+            "RPC-MP.UA",
+            "NGPC-LP.UA",
             "LCHX.UA",
             "SCHX.UA",
             "lr.motor",
@@ -22,6 +109,623 @@
           ],
           "status": "Solve_Succeeded"
         },
+        {
+          "feed": 0.9540625,
+          "active": [
+            "Tng4",
+            "sr.Ph",
+            "pr1.superheat",
+            "pr2.superheat",
+            "lr.superheat",
+            "sr.superheat",
+            "NGPC-MP.UA",
+            "RPC-MP.UA",
+            "NGPC-LP.UA",
+            "LCHX.UA",
+            "SCHX.UA",
+            "lr.motor",
+            "pr.cond"
+          ],
+          "status": "Solve_Succeeded"
+        }
+      ],
+      [
+        {
+          "feed": 0.9629687499999999,
+          "active": [
+            "Tng4",
+            "sr.Ph",
+            "pr1.superheat",
+            "pr2.superheat",
+            "lr.superheat",
+            "sr.superheat",
+            "NGPC-MP.UA",
+            "RPC-MP.UA",
+            "NGPC-LP.UA",
+            "LCHX.UA",
+            "SCHX.UA",
+            "lr.motor",
+            "pr.cond"
+          ],
+          "status": "Solve_Succeeded"
+        },
+        {
+          "feed": 0.9634375,
+          "active": [
+            "Tng4",
+            "sr.Ph",
+            "pr1.superheat",
+            "pr2.superheat",
+            "lr.superheat",
+            "sr.superheat",
+            "NGPC-MP.UA",
+            "NGPC-LP.UA",
+            "LCHX.UA",
+            "SCHX.UA",
+            "lr.motor",
+            "pr.cond"
+          ],
+          "status": "Solve_Succeeded"
+        }
+      ],
+      [
+        {
+          "feed": 1.0696875000000001,
+          "active": [
+            "Tng4",
+            "sr.Ph",
+            "pr1.superheat",
+            "pr2.superheat",
+            "lr.superheat",
+            "sr.superheat",
+            "NGPC-MP.UA",
+            "NGPC-LP.UA",
+            "LCHX.UA",
+            "SCHX.UA",
+            "lr.motor",
+            "pr.cond"
+          ],
+          "status": "Solve_Succeeded"
+        },
+        {
+          "feed": 1.07,
+          "active": [
+            "Tng4",
+            "lr.Pl",
+            "sr.Ph",
+            "pr1.superheat",
+            "pr2.superheat",
+            "lr.superheat",
+            "sr.superheat",
+            "NGPC-MP.UA",
+            "NGPC-LP.UA",
+            "LCHX.UA",
+            "SCHX.UA",
+            "lr.motor",
+            "pr.cond"
+          ],
+          "status": "Solve_Succeeded"
+        }
+      ]
+    ],
+    "path": [
+      {
+        "feed": 0.94,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "RPC-MP.ordh5",
+          "RPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.dTN",
+          "SCHX.UA",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.94375,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "RPC-MP.ordh5",
+          "RPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.dTN",
+          "SCHX.UA",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.9456249999999999,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "RPC-MP.ordh5",
+          "RPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.dTN",
+          "SCHX.UA",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.94609375,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "RPC-MP.ordh5",
+          "RPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.dTN",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.9465625,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "RPC-MP.ordh5",
+          "RPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.9475,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "RPC-MP.ordh5",
+          "RPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.9512499999999999,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "RPC-MP.ordh5",
+          "RPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.953125,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "RPC-MP.ordh5",
+          "RPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.95359375,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "RPC-MP.ordh5",
+          "RPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.9540625,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "RPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.955,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "RPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.9624999999999999,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "RPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.9629687499999999,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "RPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.9634375,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.964375,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.9662499999999999,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.97,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.0,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.04,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.06,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.065,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.0675,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.06875,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.069375,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.0696875000000001,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.07,
+        "active": [
+          "Tng4",
+          "lr.Pl",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.08,
+        "active": [
+          "Tng4",
+          "lr.Pl",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      }
+    ]
+  },
+  {
+    "sw": 4.5,
+    "borders": [
+      [
         {
           "feed": 0.94375,
           "active": [
@@ -34,7 +738,26 @@
             "NGPC-MP.UA",
             "RPC-MP.UA",
             "NGPC-LP.UA",
-            "RPC-LP.sr5.valid",
+            "LCHX.UA",
+            "SCHX.UA",
+            "lr.motor",
+            "pr.cond"
+          ],
+          "status": "Solve_Succeeded"
+        },
+        {
+          "feed": 0.9442187499999999,
+          "active": [
+            "Tng4",
+            "sr.Ph",
+            "RPC-LP.sr5.vV",
+            "pr1.superheat",
+            "pr2.superheat",
+            "lr.superheat",
+            "sr.superheat",
+            "NGPC-MP.UA",
+            "RPC-MP.UA",
+            "NGPC-LP.UA",
             "LCHX.UA",
             "SCHX.UA",
             "lr.motor",
@@ -45,10 +768,11 @@
       ],
       [
         {
-          "feed": 0.94796875,
+          "feed": 0.9442187499999999,
           "active": [
             "Tng4",
             "sr.Ph",
+            "RPC-LP.sr5.vV",
             "pr1.superheat",
             "pr2.superheat",
             "lr.superheat",
@@ -56,7 +780,6 @@
             "NGPC-MP.UA",
             "RPC-MP.UA",
             "NGPC-LP.UA",
-            "RPC-LP.sr5.valid",
             "LCHX.UA",
             "SCHX.UA",
             "lr.motor",
@@ -65,7 +788,47 @@
           "status": "Solve_Succeeded"
         },
         {
-          "feed": 0.9484375,
+          "feed": 0.9446874999999999,
+          "active": [
+            "Tng4",
+            "sr.Ph",
+            "RPC-LP.sr5.vV",
+            "pr1.superheat",
+            "pr2.superheat",
+            "lr.superheat",
+            "sr.superheat",
+            "NGPC-MP.UA",
+            "NGPC-LP.UA",
+            "LCHX.UA",
+            "SCHX.UA",
+            "lr.motor",
+            "pr.cond"
+          ],
+          "status": "Solve_Succeeded"
+        }
+      ],
+      [
+        {
+          "feed": 0.9629687499999999,
+          "active": [
+            "Tng4",
+            "sr.Ph",
+            "RPC-LP.sr5.vV",
+            "pr1.superheat",
+            "pr2.superheat",
+            "lr.superheat",
+            "sr.superheat",
+            "NGPC-MP.UA",
+            "NGPC-LP.UA",
+            "LCHX.UA",
+            "SCHX.UA",
+            "lr.motor",
+            "pr.cond"
+          ],
+          "status": "Solve_Succeeded"
+        },
+        {
+          "feed": 0.9634375,
           "active": [
             "Tng4",
             "sr.Ph",
@@ -75,7 +838,750 @@
             "sr.superheat",
             "NGPC-MP.UA",
             "NGPC-LP.UA",
-            "RPC-LP.sr5.valid",
+            "LCHX.UA",
+            "SCHX.UA",
+            "lr.motor",
+            "pr.cond"
+          ],
+          "status": "Solve_Succeeded"
+        }
+      ]
+    ],
+    "path": [
+      {
+        "feed": 0.94,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "RPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.94375,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "RPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.9442187499999999,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "RPC-LP.sr5.vV",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "RPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.9446874999999999,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "RPC-LP.sr5.vV",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.9456249999999999,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "RPC-LP.sr5.vV",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.9475,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "RPC-LP.sr5.vV",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.955,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "RPC-LP.sr5.vV",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.9624999999999999,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "RPC-LP.sr5.vV",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.9629687499999999,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "RPC-LP.sr5.vV",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.9634375,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.964375,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.9662499999999999,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.97,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.0,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.08,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      }
+    ]
+  },
+  {
+    "sw": 6.0,
+    "borders": [
+      [
+        {
+          "feed": 0.9662499999999999,
+          "active": [
+            "Tng4",
+            "sr.Ph",
+            "RPC-LP.sr5.vV",
+            "pr1.superheat",
+            "pr2.superheat",
+            "lr.superheat",
+            "sr.superheat",
+            "NGPC-MP.UA",
+            "NGPC-LP.UA",
+            "LCHX.UA",
+            "SCHX.UA",
+            "lr.motor",
+            "pr.cond"
+          ],
+          "status": "Solve_Succeeded"
+        },
+        {
+          "feed": 0.9667187499999998,
+          "active": [
+            "Tng4",
+            "sr.Ph",
+            "pr1.superheat",
+            "pr2.superheat",
+            "lr.superheat",
+            "sr.superheat",
+            "NGPC-MP.UA",
+            "NGPC-LP.UA",
+            "LCHX.UA",
+            "SCHX.UA",
+            "lr.motor",
+            "pr.cond"
+          ],
+          "status": "Solve_Succeeded"
+        }
+      ],
+      [
+        {
+          "feed": 1.0759375000000002,
+          "active": [
+            "Tng4",
+            "sr.Ph",
+            "pr1.superheat",
+            "pr2.superheat",
+            "lr.superheat",
+            "sr.superheat",
+            "NGPC-MP.UA",
+            "NGPC-LP.UA",
+            "LCHX.UA",
+            "SCHX.UA",
+            "lr.motor",
+            "pr.cond"
+          ],
+          "status": "Solve_Succeeded"
+        },
+        {
+          "feed": 1.0762500000000002,
+          "active": [
+            "Tng4",
+            "sr.Ph",
+            "pr1.superheat",
+            "pr2.superheat",
+            "lr.superheat",
+            "sr.superheat",
+            "NGPC-MP.UA",
+            "NGPC-LP.UA",
+            "LCHX.UA",
+            "SCHX.UA",
+            "pr.motor",
+            "lr.motor",
+            "pr.cond"
+          ],
+          "status": "Solve_Succeeded"
+        }
+      ]
+    ],
+    "path": [
+      {
+        "feed": 0.94,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "RPC-LP.sr5.vV",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.955,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "RPC-LP.sr5.vV",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.9624999999999999,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "RPC-LP.sr5.vV",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.9662499999999999,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "RPC-LP.sr5.vV",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.9667187499999998,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.9671874999999999,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.9681249999999999,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.97,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.0,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.04,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.06,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.07,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.0750000000000002,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.075625,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.0759375000000002,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.0762500000000002,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "pr.motor",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.0775000000000001,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "pr.motor",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.08,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "pr.motor",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      }
+    ]
+  },
+  {
+    "sw": 7.5,
+    "borders": [
+      [
+        {
+          "feed": 0.9428125,
+          "active": [
+            "Tng4",
+            "sr.Ph",
+            "RPC-LP.sr5.vV",
+            "RPC-LP.lr6.vV",
+            "pr1.superheat",
+            "pr2.superheat",
+            "lr.superheat",
+            "sr.superheat",
+            "NGPC-MP.UA",
+            "NGPC-LP.UA",
+            "LCHX.UA",
+            "SCHX.UA",
+            "lr.motor",
+            "pr.cond"
+          ],
+          "status": "Solve_Succeeded"
+        },
+        {
+          "feed": 0.9432812500000001,
+          "active": [
+            "Tng4",
+            "sr.Ph",
+            "RPC-LP.sr5.vV",
+            "pr1.superheat",
+            "pr2.superheat",
+            "lr.superheat",
+            "sr.superheat",
+            "NGPC-MP.UA",
+            "NGPC-LP.UA",
             "LCHX.UA",
             "SCHX.UA",
             "lr.motor",
@@ -90,13 +1596,13 @@
           "active": [
             "Tng4",
             "sr.Ph",
+            "RPC-LP.sr5.vV",
             "pr1.superheat",
             "pr2.superheat",
             "lr.superheat",
             "sr.superheat",
             "NGPC-MP.UA",
             "NGPC-LP.UA",
-            "RPC-LP.sr5.valid",
             "LCHX.UA",
             "SCHX.UA",
             "lr.motor",
@@ -115,10 +1621,86 @@
             "sr.superheat",
             "NGPC-MP.UA",
             "NGPC-LP.UA",
-            "RPC-LP.lr5.valid",
-            "RPC-LP.sr5.valid",
             "LCHX.UA",
             "SCHX.UA",
+            "lr.motor",
+            "pr.cond"
+          ],
+          "status": "Solve_Succeeded"
+        }
+      ],
+      [
+        {
+          "feed": 1.058125,
+          "active": [
+            "Tng4",
+            "sr.Ph",
+            "pr1.superheat",
+            "pr2.superheat",
+            "lr.superheat",
+            "sr.superheat",
+            "NGPC-MP.UA",
+            "NGPC-LP.UA",
+            "LCHX.UA",
+            "SCHX.UA",
+            "lr.motor",
+            "pr.cond"
+          ],
+          "status": "Solve_Succeeded"
+        },
+        {
+          "feed": 1.0584375000000001,
+          "active": [
+            "Tng4",
+            "sr.Ph",
+            "pr1.superheat",
+            "pr2.superheat",
+            "lr.superheat",
+            "sr.superheat",
+            "NGPC-MP.UA",
+            "NGPC-LP.UA",
+            "LCHX.UA",
+            "SCHX.UA",
+            "pr.motor",
+            "lr.motor",
+            "pr.cond"
+          ],
+          "status": "Solve_Succeeded"
+        }
+      ],
+      [
+        {
+          "feed": 1.0784375000000002,
+          "active": [
+            "Tng4",
+            "sr.Ph",
+            "pr1.superheat",
+            "pr2.superheat",
+            "lr.superheat",
+            "sr.superheat",
+            "NGPC-MP.UA",
+            "NGPC-LP.UA",
+            "LCHX.UA",
+            "SCHX.UA",
+            "pr.motor",
+            "lr.motor",
+            "pr.cond"
+          ],
+          "status": "Solve_Succeeded"
+        },
+        {
+          "feed": 1.07875,
+          "active": [
+            "Tng4",
+            "sr.Ph",
+            "pr1.superheat",
+            "pr2.superheat",
+            "lr.superheat",
+            "NGPC-MP.UA",
+            "NGPC-LP.UA",
+            "LCHX.UA",
+            "SCHX.UA",
+            "pr.motor",
             "lr.motor",
             "pr.cond"
           ],
@@ -132,13 +1714,14 @@
         "active": [
           "Tng4",
           "sr.Ph",
+          "RPC-LP.sr5.vV",
+          "RPC-LP.lr6.vV",
           "pr1.superheat",
           "pr2.superheat",
           "lr.superheat",
           "sr.superheat",
-          "RPC-MP.UA",
+          "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
           "LCHX.UA",
           "SCHX.UA",
           "lr.motor",
@@ -151,13 +1734,14 @@
         "active": [
           "Tng4",
           "sr.Ph",
+          "RPC-LP.sr5.vV",
+          "RPC-LP.lr6.vV",
           "pr1.superheat",
           "pr2.superheat",
           "lr.superheat",
           "sr.superheat",
-          "RPC-MP.UA",
+          "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
           "LCHX.UA",
           "SCHX.UA",
           "lr.motor",
@@ -170,13 +1754,14 @@
         "active": [
           "Tng4",
           "sr.Ph",
+          "RPC-LP.sr5.vV",
+          "RPC-LP.lr6.vV",
           "pr1.superheat",
           "pr2.superheat",
           "lr.superheat",
           "sr.superheat",
-          "RPC-MP.UA",
+          "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
           "LCHX.UA",
           "SCHX.UA",
           "lr.motor",
@@ -189,13 +1774,13 @@
         "active": [
           "Tng4",
           "sr.Ph",
+          "RPC-LP.sr5.vV",
           "pr1.superheat",
           "pr2.superheat",
           "lr.superheat",
           "sr.superheat",
-          "RPC-MP.UA",
+          "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
           "LCHX.UA",
           "SCHX.UA",
           "lr.motor",
@@ -208,14 +1793,13 @@
         "active": [
           "Tng4",
           "sr.Ph",
+          "RPC-LP.sr5.vV",
           "pr1.superheat",
           "pr2.superheat",
           "lr.superheat",
           "sr.superheat",
           "NGPC-MP.UA",
-          "RPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
           "LCHX.UA",
           "SCHX.UA",
           "lr.motor",
@@ -228,91 +1812,13 @@
         "active": [
           "Tng4",
           "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "RPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.94796875,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "RPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.9484375,
-        "active": [
-          "Tng4",
-          "sr.Ph",
+          "RPC-LP.sr5.vV",
           "pr1.superheat",
           "pr2.superheat",
           "lr.superheat",
           "sr.superheat",
           "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.949375,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.9512499999999999,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
           "LCHX.UA",
           "SCHX.UA",
           "lr.motor",
@@ -325,13 +1831,13 @@
         "active": [
           "Tng4",
           "sr.Ph",
+          "RPC-LP.sr5.vV",
           "pr1.superheat",
           "pr2.superheat",
           "lr.superheat",
           "sr.superheat",
           "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
           "LCHX.UA",
           "SCHX.UA",
           "lr.motor",
@@ -344,13 +1850,13 @@
         "active": [
           "Tng4",
           "sr.Ph",
+          "RPC-LP.sr5.vV",
           "pr1.superheat",
           "pr2.superheat",
           "lr.superheat",
           "sr.superheat",
           "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
           "LCHX.UA",
           "SCHX.UA",
           "lr.motor",
@@ -369,8 +1875,6 @@
           "sr.superheat",
           "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
           "LCHX.UA",
           "SCHX.UA",
           "lr.motor",
@@ -389,8 +1893,6 @@
           "sr.superheat",
           "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
           "LCHX.UA",
           "SCHX.UA",
           "lr.motor",
@@ -409,8 +1911,6 @@
           "sr.superheat",
           "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
           "LCHX.UA",
           "SCHX.UA",
           "lr.motor",
@@ -429,8 +1929,6 @@
           "sr.superheat",
           "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
           "LCHX.UA",
           "SCHX.UA",
           "lr.motor",
@@ -449,8 +1947,6 @@
           "sr.superheat",
           "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
           "LCHX.UA",
           "SCHX.UA",
           "lr.motor",
@@ -469,8 +1965,6 @@
           "sr.superheat",
           "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
           "LCHX.UA",
           "SCHX.UA",
           "lr.motor",
@@ -489,878 +1983,6 @@
           "sr.superheat",
           "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.08,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      }
-    ]
-  },
-  {
-    "sw": 4.5,
-    "borders": [
-      [
-        {
-          "feed": 0.94140625,
-          "active": [
-            "Tng4",
-            "sr.Ph",
-            "pr1.superheat",
-            "pr2.superheat",
-            "lr.superheat",
-            "sr.superheat",
-            "NGPC-MP.UA",
-            "NGPC-LP.UA",
-            "LCHX.UA",
-            "SCHX.UA",
-            "lr.motor",
-            "pr.cond"
-          ],
-          "status": "Solve_Succeeded"
-        },
-        {
-          "feed": 0.941875,
-          "active": [
-            "Tng4",
-            "sr.Ph",
-            "pr1.superheat",
-            "pr2.superheat",
-            "lr.superheat",
-            "sr.superheat",
-            "NGPC-MP.UA",
-            "NGPC-LP.UA",
-            "RPC-LP.sr5.valid",
-            "LCHX.UA",
-            "SCHX.UA",
-            "lr.motor",
-            "pr.cond"
-          ],
-          "status": "Solve_Succeeded"
-        }
-      ],
-      [
-        {
-          "feed": 0.983125,
-          "active": [
-            "Tng4",
-            "sr.Ph",
-            "pr1.superheat",
-            "pr2.superheat",
-            "lr.superheat",
-            "sr.superheat",
-            "NGPC-MP.UA",
-            "NGPC-LP.UA",
-            "RPC-LP.sr5.valid",
-            "LCHX.UA",
-            "SCHX.UA",
-            "lr.motor",
-            "pr.cond"
-          ],
-          "status": "Solve_Succeeded"
-        },
-        {
-          "feed": 0.98359375,
-          "active": [
-            "Tng4",
-            "sr.Ph",
-            "pr1.superheat",
-            "pr2.superheat",
-            "lr.superheat",
-            "sr.superheat",
-            "NGPC-MP.UA",
-            "NGPC-LP.UA",
-            "RPC-LP.lr5.valid",
-            "RPC-LP.sr5.valid",
-            "LCHX.UA",
-            "SCHX.UA",
-            "lr.motor",
-            "pr.cond"
-          ],
-          "status": "Solve_Succeeded"
-        }
-      ]
-    ],
-    "path": [
-      {
-        "feed": 0.94,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.9409375,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.94140625,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.941875,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.94375,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.9475,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.955,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.97,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.9775,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.98125,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.983125,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.98359375,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.9840625000000001,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.985,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.08,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      }
-    ]
-  },
-  {
-    "sw": 6.0,
-    "borders": [
-      [
-        {
-          "feed": 0.9446874999999999,
-          "active": [
-            "Tng4",
-            "sr.Ph",
-            "pr1.superheat",
-            "pr2.superheat",
-            "lr.superheat",
-            "sr.superheat",
-            "NGPC-MP.UA",
-            "NGPC-LP.UA",
-            "LCHX.UA",
-            "SCHX.UA",
-            "lr.motor",
-            "pr.cond"
-          ],
-          "status": "Solve_Succeeded"
-        },
-        {
-          "feed": 0.9451562499999999,
-          "active": [
-            "Tng4",
-            "sr.Ph",
-            "pr1.superheat",
-            "pr2.superheat",
-            "lr.superheat",
-            "sr.superheat",
-            "NGPC-MP.UA",
-            "NGPC-LP.UA",
-            "RPC-LP.sr5.valid",
-            "LCHX.UA",
-            "SCHX.UA",
-            "lr.motor",
-            "pr.cond"
-          ],
-          "status": "Solve_Succeeded"
-        }
-      ],
-      [
-        {
-          "feed": 0.9976562499999999,
-          "active": [
-            "Tng4",
-            "sr.Ph",
-            "pr1.superheat",
-            "pr2.superheat",
-            "lr.superheat",
-            "sr.superheat",
-            "NGPC-MP.UA",
-            "NGPC-LP.UA",
-            "RPC-LP.sr5.valid",
-            "LCHX.UA",
-            "SCHX.UA",
-            "lr.motor",
-            "pr.cond"
-          ],
-          "status": "Solve_Succeeded"
-        },
-        {
-          "feed": 0.9981249999999999,
-          "active": [
-            "Tng4",
-            "sr.Ph",
-            "pr1.superheat",
-            "pr2.superheat",
-            "lr.superheat",
-            "sr.superheat",
-            "NGPC-MP.UA",
-            "NGPC-LP.UA",
-            "RPC-LP.lr5.valid",
-            "RPC-LP.sr5.valid",
-            "LCHX.UA",
-            "SCHX.UA",
-            "lr.motor",
-            "pr.cond"
-          ],
-          "status": "Solve_Succeeded"
-        }
-      ],
-      [
-        {
-          "feed": 1.0596875000000001,
-          "active": [
-            "Tng4",
-            "sr.Ph",
-            "pr1.superheat",
-            "pr2.superheat",
-            "lr.superheat",
-            "sr.superheat",
-            "NGPC-MP.UA",
-            "NGPC-LP.UA",
-            "RPC-LP.lr5.valid",
-            "RPC-LP.sr5.valid",
-            "LCHX.UA",
-            "SCHX.UA",
-            "lr.motor",
-            "pr.cond"
-          ],
-          "status": "Solve_Succeeded"
-        },
-        {
-          "feed": 1.06,
-          "active": [
-            "Tng4",
-            "sr.Ph",
-            "pr1.superheat",
-            "pr2.superheat",
-            "lr.superheat",
-            "sr.superheat",
-            "NGPC-MP.UA",
-            "NGPC-LP.UA",
-            "RPC-LP.lr5.valid",
-            "RPC-LP.sr5.valid",
-            "LCHX.UA",
-            "SCHX.UA",
-            "pr.motor",
-            "lr.motor",
-            "pr.cond"
-          ],
-          "status": "Solve_Succeeded"
-        }
-      ],
-      [
-        {
-          "feed": 1.0740625000000001,
-          "active": [
-            "Tng4",
-            "sr.Ph",
-            "pr1.superheat",
-            "pr2.superheat",
-            "lr.superheat",
-            "sr.superheat",
-            "NGPC-MP.UA",
-            "NGPC-LP.UA",
-            "RPC-LP.lr5.valid",
-            "RPC-LP.sr5.valid",
-            "LCHX.UA",
-            "SCHX.UA",
-            "pr.motor",
-            "lr.motor",
-            "pr.cond"
-          ],
-          "status": "Solve_Succeeded"
-        },
-        {
-          "feed": 1.0743750000000003,
-          "active": [
-            "Tng4",
-            "sr.Ph",
-            "pr1.superheat",
-            "pr2.superheat",
-            "lr.superheat",
-            "NGPC-MP.UA",
-            "NGPC-LP.UA",
-            "RPC-LP.lr5.valid",
-            "RPC-LP.sr5.valid",
-            "LCHX.UA",
-            "SCHX.UA",
-            "pr.motor",
-            "lr.motor",
-            "pr.cond"
-          ],
-          "status": "Solve_Succeeded"
-        }
-      ]
-    ],
-    "path": [
-      {
-        "feed": 0.94,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.94375,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.9446874999999999,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.9451562499999999,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.9456249999999999,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.9475,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.955,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.97,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.985,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.9924999999999999,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.99625,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.9971874999999999,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.9976562499999999,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.9981249999999999,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
           "LCHX.UA",
           "SCHX.UA",
           "lr.motor",
@@ -1379,8 +2001,6 @@
           "sr.superheat",
           "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
           "LCHX.UA",
           "SCHX.UA",
           "lr.motor",
@@ -1399,8 +2019,6 @@
           "sr.superheat",
           "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
           "LCHX.UA",
           "SCHX.UA",
           "lr.motor",
@@ -1419,8 +2037,6 @@
           "sr.superheat",
           "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
           "LCHX.UA",
           "SCHX.UA",
           "lr.motor",
@@ -1439,10 +2055,45 @@
           "sr.superheat",
           "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
           "LCHX.UA",
           "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.058125,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.0584375000000001,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "pr.motor",
           "lr.motor",
           "pr.cond"
         ],
@@ -1459,50 +2110,9 @@
           "sr.superheat",
           "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
           "LCHX.UA",
           "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0593750000000002,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0596875000000001,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
+          "pr.motor",
           "lr.motor",
           "pr.cond"
         ],
@@ -1519,8 +2129,6 @@
           "sr.superheat",
           "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
           "LCHX.UA",
           "SCHX.UA",
           "pr.motor",
@@ -1540,91 +2148,6 @@
           "sr.superheat",
           "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0725000000000002,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0737500000000002,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0740625000000001,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0743750000000003,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
           "LCHX.UA",
           "SCHX.UA",
           "pr.motor",
@@ -1641,10 +2164,84 @@
           "pr1.superheat",
           "pr2.superheat",
           "lr.superheat",
+          "sr.superheat",
           "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
+          "LCHX.UA",
+          "SCHX.UA",
+          "pr.motor",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.0775000000000001,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "pr.motor",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.078125,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "pr.motor",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.0784375000000002,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "pr.motor",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.07875,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
           "LCHX.UA",
           "SCHX.UA",
           "pr.motor",
@@ -1663,8 +2260,6 @@
           "lr.superheat",
           "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
           "LCHX.UA",
           "SCHX.UA",
           "pr.motor",
@@ -1676,14 +2271,16 @@
     ]
   },
   {
-    "sw": 7.5,
+    "sw": 9.0,
     "borders": [
       [
         {
-          "feed": 0.94796875,
+          "feed": 0.9540625,
           "active": [
             "Tng4",
             "sr.Ph",
+            "RPC-LP.sr5.vV",
+            "RPC-LP.lr6.vV",
             "pr1.superheat",
             "pr2.superheat",
             "lr.superheat",
@@ -1698,17 +2295,17 @@
           "status": "Solve_Succeeded"
         },
         {
-          "feed": 0.9484375,
+          "feed": 0.95453125,
           "active": [
             "Tng4",
             "sr.Ph",
+            "RPC-LP.sr5.vV",
             "pr1.superheat",
             "pr2.superheat",
             "lr.superheat",
             "sr.superheat",
             "NGPC-MP.UA",
             "NGPC-LP.UA",
-            "RPC-LP.sr5.valid",
             "LCHX.UA",
             "SCHX.UA",
             "lr.motor",
@@ -1719,17 +2316,17 @@
       ],
       [
         {
-          "feed": 1.013125,
+          "feed": 0.9742187499999999,
           "active": [
             "Tng4",
             "sr.Ph",
+            "RPC-LP.sr5.vV",
             "pr1.superheat",
             "pr2.superheat",
             "lr.superheat",
             "sr.superheat",
             "NGPC-MP.UA",
             "NGPC-LP.UA",
-            "RPC-LP.sr5.valid",
             "LCHX.UA",
             "SCHX.UA",
             "lr.motor",
@@ -1738,7 +2335,7 @@
           "status": "Solve_Succeeded"
         },
         {
-          "feed": 1.0134375000000002,
+          "feed": 0.9746874999999999,
           "active": [
             "Tng4",
             "sr.Ph",
@@ -1748,8 +2345,6 @@
             "sr.superheat",
             "NGPC-MP.UA",
             "NGPC-LP.UA",
-            "RPC-LP.lr5.valid",
-            "RPC-LP.sr5.valid",
             "LCHX.UA",
             "SCHX.UA",
             "lr.motor",
@@ -1760,7 +2355,7 @@
       ],
       [
         {
-          "feed": 1.03875,
+          "feed": 1.0403125,
           "active": [
             "Tng4",
             "sr.Ph",
@@ -1770,8 +2365,6 @@
             "sr.superheat",
             "NGPC-MP.UA",
             "NGPC-LP.UA",
-            "RPC-LP.lr5.valid",
-            "RPC-LP.sr5.valid",
             "LCHX.UA",
             "SCHX.UA",
             "lr.motor",
@@ -1780,7 +2373,7 @@
           "status": "Solve_Succeeded"
         },
         {
-          "feed": 1.0390625,
+          "feed": 1.040625,
           "active": [
             "Tng4",
             "sr.Ph",
@@ -1790,51 +2383,6 @@
             "sr.superheat",
             "NGPC-MP.UA",
             "NGPC-LP.UA",
-            "RPC-LP.lr5.valid",
-            "RPC-LP.sr5.valid",
-            "LCHX.UA",
-            "SCHX.UA",
-            "pr.motor",
-            "lr.motor",
-            "pr.cond"
-          ],
-          "status": "Solve_Succeeded"
-        }
-      ],
-      [
-        {
-          "feed": 1.0484375,
-          "active": [
-            "Tng4",
-            "sr.Ph",
-            "pr1.superheat",
-            "pr2.superheat",
-            "lr.superheat",
-            "sr.superheat",
-            "NGPC-MP.UA",
-            "NGPC-LP.UA",
-            "RPC-LP.lr5.valid",
-            "RPC-LP.sr5.valid",
-            "LCHX.UA",
-            "SCHX.UA",
-            "pr.motor",
-            "lr.motor",
-            "pr.cond"
-          ],
-          "status": "Solve_Succeeded"
-        },
-        {
-          "feed": 1.04875,
-          "active": [
-            "Tng4",
-            "sr.Ph",
-            "pr1.superheat",
-            "pr2.superheat",
-            "lr.superheat",
-            "sr.superheat",
-            "NGPC-MP.UA",
-            "NGPC-LP.UA",
-            "RPC-LP.sr5.valid",
             "LCHX.UA",
             "SCHX.UA",
             "pr.motor",
@@ -1846,7 +2394,7 @@
       ],
       [
         {
-          "feed": 1.0546875000000002,
+          "feed": 1.0596875000000001,
           "active": [
             "Tng4",
             "sr.Ph",
@@ -1856,7 +2404,6 @@
             "sr.superheat",
             "NGPC-MP.UA",
             "NGPC-LP.UA",
-            "RPC-LP.sr5.valid",
             "LCHX.UA",
             "SCHX.UA",
             "pr.motor",
@@ -1866,7 +2413,7 @@
           "status": "Solve_Succeeded"
         },
         {
-          "feed": 1.0550000000000002,
+          "feed": 1.06,
           "active": [
             "Tng4",
             "sr.Ph",
@@ -1875,7 +2422,6 @@
             "lr.superheat",
             "NGPC-MP.UA",
             "NGPC-LP.UA",
-            "RPC-LP.sr5.valid",
             "LCHX.UA",
             "SCHX.UA",
             "pr.motor",
@@ -1887,7 +2433,7 @@
       ],
       [
         {
-          "feed": 1.060625,
+          "feed": 1.0671875,
           "active": [
             "Tng4",
             "sr.Ph",
@@ -1896,7 +2442,6 @@
             "lr.superheat",
             "NGPC-MP.UA",
             "NGPC-LP.UA",
-            "RPC-LP.sr5.valid",
             "LCHX.UA",
             "SCHX.UA",
             "pr.motor",
@@ -1906,7 +2451,7 @@
           "status": "Solve_Succeeded"
         },
         {
-          "feed": 1.0609375,
+          "feed": 1.0675,
           "active": [
             "Tng4",
             "sr.Ph",
@@ -1915,7 +2460,6 @@
             "lr.superheat",
             "NGPC-MP.UA",
             "NGPC-LP.UA",
-            "RPC-LP.sr5.valid",
             "LCHX.sr5.valid",
             "LCHX.UA",
             "SCHX.UA",
@@ -1928,7 +2472,7 @@
       ],
       [
         {
-          "feed": 1.0690625,
+          "feed": 1.0715625000000002,
           "active": [
             "Tng4",
             "sr.Ph",
@@ -1937,7 +2481,6 @@
             "lr.superheat",
             "NGPC-MP.UA",
             "NGPC-LP.UA",
-            "RPC-LP.sr5.valid",
             "LCHX.sr5.valid",
             "LCHX.UA",
             "SCHX.UA",
@@ -1948,7 +2491,93 @@
           "status": "Solve_Succeeded"
         },
         {
-          "feed": 1.069375,
+          "feed": 1.0718750000000001,
+          "active": [
+            "Tng4",
+            "sr.Ph",
+            "RPC-LP.lr6.vV",
+            "pr1.superheat",
+            "pr2.superheat",
+            "lr.superheat",
+            "NGPC-MP.UA",
+            "NGPC-LP.UA",
+            "LCHX.sr5.valid",
+            "LCHX.UA",
+            "SCHX.UA",
+            "pr.motor",
+            "lr.motor",
+            "pr.cond"
+          ],
+          "status": "Solve_Succeeded"
+        }
+      ],
+      [
+        {
+          "feed": 1.0765625,
+          "active": [
+            "Tng4",
+            "sr.Ph",
+            "RPC-LP.lr6.vV",
+            "pr1.superheat",
+            "pr2.superheat",
+            "lr.superheat",
+            "NGPC-MP.UA",
+            "NGPC-LP.UA",
+            "LCHX.sr5.valid",
+            "LCHX.UA",
+            "SCHX.UA",
+            "pr.motor",
+            "lr.motor",
+            "pr.cond"
+          ],
+          "status": "Solve_Succeeded"
+        },
+        {
+          "feed": 1.0768750000000002,
+          "active": [
+            "Tng4",
+            "sr.Ph",
+            "RPC-LP.sr5.vV",
+            "RPC-LP.lr6.vV",
+            "pr1.superheat",
+            "pr2.superheat",
+            "lr.superheat",
+            "NGPC-MP.UA",
+            "NGPC-LP.UA",
+            "LCHX.sr5.valid",
+            "LCHX.UA",
+            "SCHX.UA",
+            "pr.motor",
+            "lr.motor",
+            "pr.cond"
+          ],
+          "status": "Solve_Succeeded"
+        }
+      ],
+      [
+        {
+          "feed": 1.0778125,
+          "active": [
+            "Tng4",
+            "sr.Ph",
+            "RPC-LP.sr5.vV",
+            "RPC-LP.lr6.vV",
+            "pr1.superheat",
+            "pr2.superheat",
+            "lr.superheat",
+            "NGPC-MP.UA",
+            "NGPC-LP.UA",
+            "LCHX.sr5.valid",
+            "LCHX.UA",
+            "SCHX.UA",
+            "pr.motor",
+            "lr.motor",
+            "pr.cond"
+          ],
+          "status": "Solve_Succeeded"
+        },
+        {
+          "feed": 1.078125,
           "active": [
             "no solution"
           ],
@@ -1962,6 +2591,8 @@
         "active": [
           "Tng4",
           "sr.Ph",
+          "RPC-LP.sr5.vV",
+          "RPC-LP.lr6.vV",
           "pr1.superheat",
           "pr2.superheat",
           "lr.superheat",
@@ -1980,68 +2611,14 @@
         "active": [
           "Tng4",
           "sr.Ph",
+          "RPC-LP.sr5.vV",
+          "RPC-LP.lr6.vV",
           "pr1.superheat",
           "pr2.superheat",
           "lr.superheat",
           "sr.superheat",
           "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.94796875,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.9484375,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.949375,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
           "LCHX.UA",
           "SCHX.UA",
           "lr.motor",
@@ -2054,13 +2631,73 @@
         "active": [
           "Tng4",
           "sr.Ph",
+          "RPC-LP.sr5.vV",
+          "RPC-LP.lr6.vV",
           "pr1.superheat",
           "pr2.superheat",
           "lr.superheat",
           "sr.superheat",
           "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.953125,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "RPC-LP.sr5.vV",
+          "RPC-LP.lr6.vV",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.9540625,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "RPC-LP.sr5.vV",
+          "RPC-LP.lr6.vV",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.95453125,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "RPC-LP.sr5.vV",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
           "LCHX.UA",
           "SCHX.UA",
           "lr.motor",
@@ -2073,13 +2710,13 @@
         "active": [
           "Tng4",
           "sr.Ph",
+          "RPC-LP.sr5.vV",
           "pr1.superheat",
           "pr2.superheat",
           "lr.superheat",
           "sr.superheat",
           "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
           "LCHX.UA",
           "SCHX.UA",
           "lr.motor",
@@ -2092,13 +2729,123 @@
         "active": [
           "Tng4",
           "sr.Ph",
+          "RPC-LP.sr5.vV",
           "pr1.superheat",
           "pr2.superheat",
           "lr.superheat",
           "sr.superheat",
           "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.97375,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "RPC-LP.sr5.vV",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.9742187499999999,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "RPC-LP.sr5.vV",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.9746874999999999,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.975625,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.9775,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 0.985,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
           "LCHX.UA",
           "SCHX.UA",
           "lr.motor",
@@ -2117,268 +2864,8 @@
           "sr.superheat",
           "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
           "LCHX.UA",
           "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.01,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0125000000000002,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.013125,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0134375000000002,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0137500000000002,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0150000000000001,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.02,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.03,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0350000000000001,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0375,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.03875,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0390625,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0393750000000002,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
           "lr.motor",
           "pr.cond"
         ],
@@ -2395,8 +2882,80 @@
           "sr.superheat",
           "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.0403125,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.040625,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "pr.motor",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.04125,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "pr.motor",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.0425,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
           "LCHX.UA",
           "SCHX.UA",
           "pr.motor",
@@ -2416,91 +2975,6 @@
           "sr.superheat",
           "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0474999999999999,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.048125,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0484375,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.lr5.valid",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.04875,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
           "LCHX.UA",
           "SCHX.UA",
           "pr.motor",
@@ -2520,87 +2994,6 @@
           "sr.superheat",
           "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0525000000000002,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0537500000000002,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0543750000000003,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0546875000000002,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
           "LCHX.UA",
           "SCHX.UA",
           "pr.motor",
@@ -2617,9 +3010,85 @@
           "pr1.superheat",
           "pr2.superheat",
           "lr.superheat",
+          "sr.superheat",
           "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
+          "LCHX.UA",
+          "SCHX.UA",
+          "pr.motor",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.0575,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "pr.motor",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.05875,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "pr.motor",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.0593750000000002,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "pr.motor",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.0596875000000001,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "sr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
           "LCHX.UA",
           "SCHX.UA",
           "pr.motor",
@@ -2638,86 +3107,6 @@
           "lr.superheat",
           "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.060625,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0609375,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.06125,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0625,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.sr5.valid",
           "LCHX.UA",
           "SCHX.UA",
           "pr.motor",
@@ -2736,8 +3125,60 @@
           "lr.superheat",
           "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.sr5.valid",
+          "LCHX.UA",
+          "SCHX.UA",
+          "pr.motor",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.06625,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "pr.motor",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.066875,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.UA",
+          "SCHX.UA",
+          "pr.motor",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.0671875,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
           "LCHX.UA",
           "SCHX.UA",
           "pr.motor",
@@ -2756,7 +3197,6 @@
           "lr.superheat",
           "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
           "LCHX.sr5.valid",
           "LCHX.UA",
           "SCHX.UA",
@@ -2765,781 +3205,10 @@
           "pr.cond"
         ],
         "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.06875,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0690625,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.069375,
-        "active": [
-          "no solution"
-        ],
-        "status": "Maximum_Iterations_Exceeded"
       },
       {
         "feed": 1.07,
         "active": [
-          "no solution"
-        ],
-        "status": "Maximum_Iterations_Exceeded"
-      },
-      {
-        "feed": 1.08,
-        "active": [
-          "no solution"
-        ],
-        "status": "Maximum_Iterations_Exceeded"
-      }
-    ]
-  },
-  {
-    "sw": 9.0,
-    "borders": [
-      [
-        {
-          "feed": 0.95171875,
-          "active": [
-            "Tng4",
-            "sr.Ph",
-            "pr1.superheat",
-            "pr2.superheat",
-            "lr.superheat",
-            "sr.superheat",
-            "NGPC-MP.UA",
-            "NGPC-LP.UA",
-            "LCHX.UA",
-            "SCHX.UA",
-            "lr.motor",
-            "pr.cond"
-          ],
-          "status": "Solve_Succeeded"
-        },
-        {
-          "feed": 0.9521875,
-          "active": [
-            "Tng4",
-            "sr.Ph",
-            "pr1.superheat",
-            "pr2.superheat",
-            "lr.superheat",
-            "sr.superheat",
-            "NGPC-MP.UA",
-            "NGPC-LP.UA",
-            "RPC-LP.sr5.valid",
-            "LCHX.UA",
-            "SCHX.UA",
-            "lr.motor",
-            "pr.cond"
-          ],
-          "status": "Solve_Succeeded"
-        }
-      ],
-      [
-        {
-          "feed": 1.0184375,
-          "active": [
-            "Tng4",
-            "sr.Ph",
-            "pr1.superheat",
-            "pr2.superheat",
-            "lr.superheat",
-            "sr.superheat",
-            "NGPC-MP.UA",
-            "NGPC-LP.UA",
-            "RPC-LP.sr5.valid",
-            "LCHX.UA",
-            "SCHX.UA",
-            "lr.motor",
-            "pr.cond"
-          ],
-          "status": "Solve_Succeeded"
-        },
-        {
-          "feed": 1.01875,
-          "active": [
-            "Tng4",
-            "sr.Ph",
-            "pr1.superheat",
-            "pr2.superheat",
-            "lr.superheat",
-            "sr.superheat",
-            "NGPC-MP.UA",
-            "NGPC-LP.UA",
-            "RPC-LP.sr5.valid",
-            "LCHX.UA",
-            "SCHX.UA",
-            "pr.motor",
-            "lr.motor",
-            "pr.cond"
-          ],
-          "status": "Solve_Succeeded"
-        }
-      ],
-      [
-        {
-          "feed": 1.0359375000000002,
-          "active": [
-            "Tng4",
-            "sr.Ph",
-            "pr1.superheat",
-            "pr2.superheat",
-            "lr.superheat",
-            "sr.superheat",
-            "NGPC-MP.UA",
-            "NGPC-LP.UA",
-            "RPC-LP.sr5.valid",
-            "LCHX.UA",
-            "SCHX.UA",
-            "pr.motor",
-            "lr.motor",
-            "pr.cond"
-          ],
-          "status": "Solve_Succeeded"
-        },
-        {
-          "feed": 1.0362500000000001,
-          "active": [
-            "Tng4",
-            "sr.Ph",
-            "pr1.superheat",
-            "pr2.superheat",
-            "lr.superheat",
-            "NGPC-MP.UA",
-            "NGPC-LP.UA",
-            "RPC-LP.sr5.valid",
-            "LCHX.UA",
-            "SCHX.UA",
-            "pr.motor",
-            "lr.motor",
-            "pr.cond"
-          ],
-          "status": "Solve_Succeeded"
-        }
-      ],
-      [
-        {
-          "feed": 1.040625,
-          "active": [
-            "Tng4",
-            "sr.Ph",
-            "pr1.superheat",
-            "pr2.superheat",
-            "lr.superheat",
-            "NGPC-MP.UA",
-            "NGPC-LP.UA",
-            "RPC-LP.sr5.valid",
-            "LCHX.UA",
-            "SCHX.UA",
-            "pr.motor",
-            "lr.motor",
-            "pr.cond"
-          ],
-          "status": "Solve_Succeeded"
-        },
-        {
-          "feed": 1.0409375,
-          "active": [
-            "Tng4",
-            "sr.Ph",
-            "pr1.superheat",
-            "pr2.superheat",
-            "lr.superheat",
-            "NGPC-MP.UA",
-            "NGPC-LP.UA",
-            "RPC-LP.sr5.valid",
-            "LCHX.sr5.valid",
-            "LCHX.UA",
-            "SCHX.UA",
-            "pr.motor",
-            "lr.motor",
-            "pr.cond"
-          ],
-          "status": "Solve_Succeeded"
-        }
-      ],
-      [
-        {
-          "feed": 1.0496875,
-          "active": [
-            "Tng4",
-            "sr.Ph",
-            "pr1.superheat",
-            "pr2.superheat",
-            "lr.superheat",
-            "NGPC-MP.UA",
-            "NGPC-LP.UA",
-            "RPC-LP.sr5.valid",
-            "LCHX.sr5.valid",
-            "LCHX.UA",
-            "SCHX.UA",
-            "pr.motor",
-            "lr.motor",
-            "pr.cond"
-          ],
-          "status": "Solve_Succeeded"
-        },
-        {
-          "feed": 1.05,
-          "active": [
-            "Tng4",
-            "sr.Ph",
-            "RPC-LP.lr6.vV",
-            "pr1.superheat",
-            "pr2.superheat",
-            "lr.superheat",
-            "NGPC-MP.UA",
-            "NGPC-LP.UA",
-            "RPC-LP.sr5.valid",
-            "LCHX.sr5.valid",
-            "LCHX.UA",
-            "SCHX.UA",
-            "pr.motor",
-            "lr.motor",
-            "pr.cond"
-          ],
-          "status": "Solve_Succeeded"
-        }
-      ],
-      [
-        {
-          "feed": 1.0521875,
-          "active": [
-            "Tng4",
-            "sr.Ph",
-            "RPC-LP.lr6.vV",
-            "pr1.superheat",
-            "pr2.superheat",
-            "lr.superheat",
-            "NGPC-MP.UA",
-            "NGPC-LP.UA",
-            "RPC-LP.sr5.valid",
-            "LCHX.sr5.valid",
-            "LCHX.UA",
-            "SCHX.UA",
-            "pr.motor",
-            "lr.motor",
-            "pr.cond"
-          ],
-          "status": "Solve_Succeeded"
-        },
-        {
-          "feed": 1.0525000000000002,
-          "active": [
-            "Tng4",
-            "sr.Ph",
-            "RPC-LP.lr6.vV",
-            "pr1.superheat",
-            "pr2.superheat",
-            "lr.superheat",
-            "NGPC-MP.UA",
-            "NGPC-LP.UA",
-            "LCHX.sr5.valid",
-            "LCHX.UA",
-            "SCHX.UA",
-            "pr.motor",
-            "lr.motor",
-            "pr.cond"
-          ],
-          "status": "Solve_Succeeded"
-        }
-      ],
-      [
-        {
-          "feed": 1.0528125000000002,
-          "active": [
-            "Tng4",
-            "sr.Ph",
-            "RPC-LP.lr6.vV",
-            "pr1.superheat",
-            "pr2.superheat",
-            "lr.superheat",
-            "NGPC-MP.UA",
-            "NGPC-LP.UA",
-            "LCHX.sr5.valid",
-            "LCHX.UA",
-            "SCHX.UA",
-            "pr.motor",
-            "lr.motor",
-            "pr.cond"
-          ],
-          "status": "Solve_Succeeded"
-        },
-        {
-          "feed": 1.053125,
-          "active": [
-            "Tng4",
-            "sr.Ph",
-            "RPC-LP.lr6.vV",
-            "pr1.superheat",
-            "pr2.superheat",
-            "lr.superheat",
-            "NGPC-MP.UA",
-            "NGPC-LP.UA",
-            "LCHX.sr5.valid",
-            "LCHX.UA",
-            "SCHX.dTN",
-            "SCHX.UA",
-            "pr.motor",
-            "lr.motor",
-            "pr.cond"
-          ],
-          "status": "Solve_Succeeded"
-        }
-      ],
-      [
-        {
-          "feed": 1.053125,
-          "active": [
-            "Tng4",
-            "sr.Ph",
-            "RPC-LP.lr6.vV",
-            "pr1.superheat",
-            "pr2.superheat",
-            "lr.superheat",
-            "NGPC-MP.UA",
-            "NGPC-LP.UA",
-            "LCHX.sr5.valid",
-            "LCHX.UA",
-            "SCHX.dTN",
-            "SCHX.UA",
-            "pr.motor",
-            "lr.motor",
-            "pr.cond"
-          ],
-          "status": "Solve_Succeeded"
-        },
-        {
-          "feed": 1.0534375000000002,
-          "active": [
-            "no solution"
-          ],
-          "status": "Maximum_Iterations_Exceeded"
-        }
-      ]
-    ],
-    "path": [
-      {
-        "feed": 0.94,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.9475,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.9512499999999999,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.95171875,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.9521875,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.953125,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.955,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 0.97,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.01,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0150000000000001,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0175,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.018125,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0184375,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.01875,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.02,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.03,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0350000000000001,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.035625,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0359375000000002,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "sr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0362500000000001,
-        "active": [
           "Tng4",
           "sr.Ph",
           "pr1.superheat",
@@ -3547,83 +3216,6 @@
           "lr.superheat",
           "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0375,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.04,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.040625,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0409375,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
           "LCHX.sr5.valid",
           "LCHX.UA",
           "SCHX.UA",
@@ -3634,7 +3226,7 @@
         "status": "Solve_Succeeded"
       },
       {
-        "feed": 1.04125,
+        "feed": 1.07125,
         "active": [
           "Tng4",
           "sr.Ph",
@@ -3643,7 +3235,6 @@
           "lr.superheat",
           "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
           "LCHX.sr5.valid",
           "LCHX.UA",
           "SCHX.UA",
@@ -3654,7 +3245,7 @@
         "status": "Solve_Succeeded"
       },
       {
-        "feed": 1.0425,
+        "feed": 1.0715625000000002,
         "active": [
           "Tng4",
           "sr.Ph",
@@ -3663,7 +3254,6 @@
           "lr.superheat",
           "NGPC-MP.UA",
           "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
           "LCHX.sr5.valid",
           "LCHX.UA",
           "SCHX.UA",
@@ -3674,191 +3264,7 @@
         "status": "Solve_Succeeded"
       },
       {
-        "feed": 1.045,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0474999999999999,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.04875,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.049375,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0496875,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.05,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "RPC-LP.lr6.vV",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.05125,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "RPC-LP.lr6.vV",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0518750000000001,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "RPC-LP.lr6.vV",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0521875,
-        "active": [
-          "Tng4",
-          "sr.Ph",
-          "RPC-LP.lr6.vV",
-          "pr1.superheat",
-          "pr2.superheat",
-          "lr.superheat",
-          "NGPC-MP.UA",
-          "NGPC-LP.UA",
-          "RPC-LP.sr5.valid",
-          "LCHX.sr5.valid",
-          "LCHX.UA",
-          "SCHX.UA",
-          "pr.motor",
-          "lr.motor",
-          "pr.cond"
-        ],
-        "status": "Solve_Succeeded"
-      },
-      {
-        "feed": 1.0525000000000002,
+        "feed": 1.0718750000000001,
         "active": [
           "Tng4",
           "sr.Ph",
@@ -3878,7 +3284,7 @@
         "status": "Solve_Succeeded"
       },
       {
-        "feed": 1.0528125000000002,
+        "feed": 1.0725000000000002,
         "active": [
           "Tng4",
           "sr.Ph",
@@ -3898,7 +3304,7 @@
         "status": "Solve_Succeeded"
       },
       {
-        "feed": 1.053125,
+        "feed": 1.0750000000000002,
         "active": [
           "Tng4",
           "sr.Ph",
@@ -3910,7 +3316,6 @@
           "NGPC-LP.UA",
           "LCHX.sr5.valid",
           "LCHX.UA",
-          "SCHX.dTN",
           "SCHX.UA",
           "pr.motor",
           "lr.motor",
@@ -3919,28 +3324,117 @@
         "status": "Solve_Succeeded"
       },
       {
-        "feed": 1.0534375000000002,
+        "feed": 1.0762500000000002,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "RPC-LP.lr6.vV",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.sr5.valid",
+          "LCHX.UA",
+          "SCHX.UA",
+          "pr.motor",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.0765625,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "RPC-LP.lr6.vV",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.sr5.valid",
+          "LCHX.UA",
+          "SCHX.UA",
+          "pr.motor",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.0768750000000002,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "RPC-LP.sr5.vV",
+          "RPC-LP.lr6.vV",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.sr5.valid",
+          "LCHX.UA",
+          "SCHX.UA",
+          "pr.motor",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.0775000000000001,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "RPC-LP.sr5.vV",
+          "RPC-LP.lr6.vV",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.sr5.valid",
+          "LCHX.UA",
+          "SCHX.UA",
+          "pr.motor",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.0778125,
+        "active": [
+          "Tng4",
+          "sr.Ph",
+          "RPC-LP.sr5.vV",
+          "RPC-LP.lr6.vV",
+          "pr1.superheat",
+          "pr2.superheat",
+          "lr.superheat",
+          "NGPC-MP.UA",
+          "NGPC-LP.UA",
+          "LCHX.sr5.valid",
+          "LCHX.UA",
+          "SCHX.UA",
+          "pr.motor",
+          "lr.motor",
+          "pr.cond"
+        ],
+        "status": "Solve_Succeeded"
+      },
+      {
+        "feed": 1.078125,
         "active": [
           "no solution"
         ],
         "status": "Maximum_Iterations_Exceeded"
       },
       {
-        "feed": 1.0537500000000002,
-        "active": [
-          "no solution"
-        ],
-        "status": "Maximum_Iterations_Exceeded"
-      },
-      {
-        "feed": 1.0550000000000002,
-        "active": [
-          "no solution"
-        ],
-        "status": "Maximum_Iterations_Exceeded"
-      },
-      {
-        "feed": 1.06,
+        "feed": 1.07875,
         "active": [
           "no solution"
         ],

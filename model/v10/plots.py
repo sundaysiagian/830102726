@@ -15,7 +15,8 @@ def finish(f,name):
     f.savefig(ROOT/'figures'/(name+'.png'),dpi=155,bbox_inches='tight',pad_inches=.2)
     plt.close(f)
 def slices():
-    names={'SR1.T2':'Suhu srDis1 (°C)','LR.T2':'Suhu lrDis (°C)','F.pr2':'Laju prLPv (mol/s)',
+    names={'SR1.T2':'Suhu srDis1 (°C)','LR.T2':'Suhu lrDis (°C)','F.pr2':'Laju prLPv (mol/s)','F.sr':'Laju srRet (mol/s)',
+           'F.pr1':'Laju prMPv (mol/s)','F.lr':'Laju lrRet (mol/s)','PR.Tmix':'Suhu campuran PR (°C)',
            'pr.cond':'Tekanan prDis (bar a)','pr.motor':'Motor PR (MWe)','lr.motor':'Motor LR (MWe)','sr.Ph':'Tekanan srDis (bar a)',
            'lr.superheat':'Superheat LR (K)','sr.superheat':'Superheat SR (K)','Tng4':'Suhu ng4 (°C)',
            'pr1.superheat':'Superheat PR MP (K)','pr2.superheat':'Superheat PR LP (K)'}

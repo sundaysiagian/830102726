@@ -9,6 +9,13 @@ print = functools.partial(print, flush=True)
 S27_SITE = [0.0, 0.9131, 0.0586, 0.0283]      # src/model.js zS27 (J&S feed without N2), superseded below
 
 
+def base_point():
+    """Start point of every study: the corrected mode I optimum (results/mode_I_released.json, made by loops.py rebase).
+    The released phase regime (regime.derive rule 3) does not always converge from the design start."""
+    f = ROOT / 'results' / 'mode_I_released.json'
+    return json.loads(f.read_text())['p'] if f.exists() else design()
+
+
 def s27(p):
     """System 27 stream = liquefaction product without nitrogen (Pak Risvan, 28 Nov). Inside the model
     boundary the product has the feed composition, so: v10 feed with N2 removed [ASUMSI: NRU removes
@@ -18,7 +25,7 @@ def s27(p):
 
 
 def grid():
-    p0 = design()
+    p0 = base_point()
     m0, r0 = solve_at(p0, log=print)
     print('nominal', r0['ok'], r0['valid'], round(r0['J'], 3), round(r0['W_MW'], 5))
     rows = dict(nominal=r0, swaps=[], makeup=[])
@@ -56,7 +63,7 @@ def makeup():
     """Make-up directions by continuation (each theta starts from the previous point) with guard release:
     FF-1 (NG, restricted to the LR support), FF-2 (NG, restricted to the SR support), FF-3 (System 27 =
     N2-free product, C1 enters the PR)."""
-    p0 = design()
+    p0 = base_point()
     z0 = {c: list(p0[c]['z']) for c in LOOPS}
     m0, r0 = solve_at(p0, log=print)
     out = dict(nominal=r0, directions=[])
@@ -77,7 +84,7 @@ def makeup():
 def cont(c, a_i, b_i, ref, A, B):
     """J* on a 2-D composition plane of loop c: x = x0 + a (e_ai - e_ref) + b (e_bi - e_ref).
     Continuation: the b = 0 line outward from the nominal, then every a-line outward in b."""
-    p0 = design()
+    p0 = base_point()
     z0 = {k: list(p0[k]['z']) for k in LOOPS}
     m0, r0 = solve_at(p0, log=print)
     pts = {(0.0, 0.0): (reconstruction(m0), {}, r0)}
@@ -113,7 +120,7 @@ def cont(c, a_i, b_i, ref, A, B):
 
 def curve():
     """PR: J* along the C3 fraction (C2 the remainder)."""
-    p0 = design()
+    p0 = base_point()
     z0 = {k: list(p0[k]['z']) for k in LOOPS}
     m0, r0 = solve_at(p0, log=print)
     rows = [dict(a=0.0, **r0)]
@@ -122,7 +129,10 @@ def curve():
         for a in [x * sgn for x in (0.01, 0.02, 0.04, 0.06, 0.08, 0.10, 0.12, 0.15, 0.18, 0.22, 0.26, 0.30)]:
             z = swap(z0['pr'], 3, 2, a)
             if z is None: break
-            m, o = solve_rel(with_z(p, {**z0, 'pr': z}), extra=ex, log=print)
+            try:
+                m, o = solve_rel(with_z(p, {**z0, 'pr': z}), extra=ex, log=print)
+            except Exception as e:                  # the site flash finds no state for the start point: end of the branch
+                rows.append(dict(a=a, ok=False, valid=False, err=str(e)[:120])); print('pr C3', a, 'failed', e); break
             rows.append(dict(a=a, **o))
             print('pr C3', a, o.get('ok'), o.get('valid'), round(o.get('J', float('nan')) - r0['J'], 3))
             if not o.get('ok'): break
@@ -131,10 +141,16 @@ def curve():
 
 
 def opt(which):
-    p0 = design()
+    p0 = base_point()
     loops = LOOPS if which == 'all' else (which,)
+    start = 'base'
+    if which == 'all' and all((ROOT / 'results' / f'composition_opt_{L}.json').exists() for L in LOOPS):
+        # Start from the per-loop optima combined: from the base the joint continuation stopped at a worse point
+        # (16 Dec 2026: -135.7 USD/h against -144.1 at the combined per-loop optima).
+        zc = {L: json.loads((ROOT / 'results' / f'composition_opt_{L}.json').read_text())['hist'][-1]['z'][L] for L in LOOPS}
+        p0 = with_z(p0, zc); start = 'per-loop optima combined'
     h = optimise(p0, loops=loops, log=print)
-    save(f'composition_opt_{which}', dict(method=optimise.__doc__, loops=list(loops), hist=h))
+    save(f'composition_opt_{which}', dict(method=optimise.__doc__, loops=list(loops), start=start, hist=h))
 
 
 DSET = [('Tsw-3', (0, -3, 0, 0)), ('Tsw+3', (0, 3, 0, 0)), ('feed-5', (-0.05, 0, 0, 0)), ('feed+5', (0.05, 0, 0, 0)),
@@ -144,7 +160,7 @@ DSET = [('Tsw-3', (0, -3, 0, 0)), ('Tsw+3', (0, 3, 0, 0)), ('feed-5', (-0.05, 0,
 def dist(part=None):
     """Slow layer under disturbances: composition optimum z*(d) (all loops), cost with z held at z*(0)
     and at the base composition, and the sign of dJ*/dtheta of each make-up direction at the base."""
-    p0 = design()
+    p0 = base_point()
     o0 = load('composition_opt_all')['hist'][-1]
     zopt0 = o0['z']
     z0 = {k: list(p0[k]['z']) for k in LOOPS}
@@ -174,7 +190,7 @@ def dist(part=None):
 def zfix():
     """J* with the compositions held at the nominal optimum x*(0) under each disturbance, reached by
     continuation (4 steps) from the base-composition optimum at that disturbance."""
-    p0 = design()
+    p0 = base_point()
     zopt0 = load('composition_opt_all')['hist'][-1]['z']
     rows = []
     for tag, d in [('nominal', (0, 0, 0, 0))] + DSET:

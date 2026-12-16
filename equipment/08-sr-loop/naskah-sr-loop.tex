@@ -17,13 +17,13 @@ Urutan bicara mengikuti dokumen langkah 1--12.
 
 \begin{enumerate}[leftmargin=*]
 \item \textbf{Batas.} Siklus SR lengkap: SR1, pendingin antara, SR2, pendingin akhir, katup ekspansi, SCHX, dan FF-2. SR didinginkan dulu oleh PR dan LR; bagi SR, $T_{\mathrm{ng,2}}$ dan $T_{\mathrm{ng,3}}$ adalah masukan.
-\item \textbf{Angka utama.} Gas alam masuk SCHX $-$85,24\,°C, keluar $-155$\,°C. Daya SR 52,19\,MW, 37\,\% dari biaya kilang. SR di 60\,bar, tekanan antara 30,9\,bar.
+\item \textbf{Angka utama.} Gas alam masuk SCHX $-$85,40\,°C, keluar $-155$\,°C. Daya SR 52,03\,MW, 37\,\% dari biaya kilang. SR di 60\,bar, tekanan antara 30,8\,bar.
 \item \textbf{Model.} SCHX delapan interval, Peng--Robinson, UA dari LMTD. Lima variabel, empat constraint aktif, satu arah bebas.
-\item \textbf{Constraint termahal.} Suhu LNG: 245\,USD/jam per kelvin. Galat ukur 0,4\,K sudah sekitar 100\,USD/jam. Ini alasan sensor suhu LNG harus teliti.
+\item \textbf{Constraint termahal.} Suhu LNG: 242\,USD/jam per kelvin. Galat ukur 0,4\,K sudah sekitar 100\,USD/jam. Ini alasan sensor suhu LNG harus teliti.
 \item \textbf{Kopling.} Harga linear pada laju SR tidak menggeser apa pun: laju SR terkunci neraca penukar panas loop lain. Bila batas loop lain dilepas, SR memilih tekanan tinggi lebih rendah (hemat 0,35\,MW bagi SR), padahal bagi kilang 60\,bar lebih murah sekitar 10\,USD/jam. Kopling lewat tekanan tinggi SR; SR dioptimasi di model kilang.
 \item \textbf{Contour dan sapuan.} Lihat bentuk $J$ terhadap $P_{\mathrm{SR,m}}$ dan $T_{\mathrm{ng,3}}$; sebut batas feasible.
 \item \textbf{IPOPT dan verifikasi.} Multistart dan grid sama dengan subsistem PR: optimum tunggal, flash cocok.
-\item \textbf{SOC.} CV SR: $P_{\mathrm{SR,m}}$. Loss terbesar 22,3\,USD/jam untuk set lengkap. $T_{\mathrm{SR1,2}}$ setara; tekanan dipilih karena diukur langsung.
+\item \textbf{SOC.} CV SR: $P_{\mathrm{SR,m}}$. Loss terbesar 22,4\,USD/jam untuk set lengkap. $T_{\mathrm{SR1,2}}$ setara; tekanan dipilih karena diukur langsung.
 \item \textbf{Dinamik.} Superheat SR, suhu LNG, tekanan hisap; SIMC dipakai.
 \item \textbf{Sensitivitas.} Komposisi SR saat operasi (Havtil), tekanan hisap 4,1\,bar, ekspander cair 1,0--1,5\,MW, cek data operasi (komposisi operasi cocok dengan $-157$\,°C di penerima), dan komposisi SR yang bisa dihemat sekitar 70\,USD/jam.
 \end{enumerate}

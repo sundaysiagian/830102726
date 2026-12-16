@@ -9,77 +9,75 @@ Each state block of the equation-oriented model has a fixed phase. In the first 
 
 | Step | J (USD/h) | W (MW) | Switched |
 |---|---|---|---|
-| 0 | 18,621.97 | 142.597 | sr.b3 → L! |
-| 1 | 18,472.35 | 141.451 | LCHX.sr1 → L! |
-| 2 | 18,376.42 | 140.717 | LCHX.sr2 → L! |
-| 3 | 18,324.55 | 140.320 | LCHX.sr3 → L!, RPC-LP.sr5 → V! |
-| 4 | 18,294.13 | 140.087 | LCHX.sr4 → L! |
-| 5 | 18,266.40 | 139.874 | LCHX.sr5 → L!, RPC-LP.lr5 → L! |
-| 6 | 18,259.21 | 139.819 | none (settled) |
+| 0 | 18,569.63 | 142.196 | sr.b3 → L! |
+| 1 | 18,422.21 | 141.067 | LCHX.sr1 → L! |
+| 2 | 18,330.12 | 140.362 | LCHX.sr2 → L! |
+| 3 | 18,281.89 | 139.993 | LCHX.sr3 → L! |
+| 4 | 18,252.49 | 139.768 | LCHX.sr4 → L!, RPC-LP.sr5 → V! |
+| 5 | 18,227.36 | 139.575 | LCHX.sr5 → L! |
+| 6 | 18,221.55 | 139.531 | none (settled) |
 
-Independent check: the complementarity flash (kind `any`, no fixed phase) on all 16 SR hot-side blocks gives J = 18,254.64 USD/h, W = 139.784 MW. The fixed regime with its two node guards is 4.56 USD/h (0.025 %) above it. In the check the SR condenses fully inside the LCHX (vV: LCHX.sr1 0.000, LCHX.sr2 0.000, LCHX.sr3 0.000, LCHX.sr4 0.000, LCHX.sr5 0.000, LCHX.sr6 0.085, LCHX.sr7 0.231).
+Independent check: the complementarity flash (kind `any`, no fixed phase) on all 16 SR hot-side blocks gives J = 18,219.94 USD/h, W = 139.519 MW. The fixed regime with its two node guards is 0.01 USD/h (0.000 %) above it. In the check the SR condenses fully inside the LCHX (vV: LCHX.sr1 -0.000, LCHX.sr2 -0.000, LCHX.sr3 -0.000, LCHX.sr4 0.000, LCHX.sr5 0.000, LCHX.sr6 0.096, LCHX.sr7 0.245).
 
 ## 2. Benchmarks
 
 - Verheyleweghen (2015) two-stage cycle, CasADi + IPOPT: COP 1.341870 (thesis 1.342). Second case in `vh2015.json`.
 - Jensen & Skogestad (2006), 10.896 MW. Strict replay of the published states: 10.551 MW (-3.17 %), infeasible (LCHX temperature cross -2.23 K). Site model on the J&S basis: 10.860 MW (-0.33 %). Re-optimised with area limits: 10.796 MW (-0.92 %). All twelve published active constraints forced: 11.161 MW (+2.44 %). The published data do not fix every exchanger interval; [1] §2 gives 55.1 bar product while the stated drops from 61.5 bar give 59.5 bar.
-- Hammerfest plausibility: shaft power 139.819 MW at ηs 0.82 [ASUMSI]; 153.2 MW at 0.75 and 127.1 MW at 0.90 (Oil & Gas Journal: 127 MW). NG temperatures 12.0 → -19.9 → -52.4 → -85.0 → -155.0 °C (Statoil: precooling to −50, liquefaction to −80, subcooling to −155 °C). Motor loads PR/LR/SR 58.11 / 32.00 / 54.03 MWe against B07 ratings 65/32/65 MWe.
+- Hammerfest plausibility: shaft power 139.519 MW at ηs 0.82 [ASUMSI]; 152.9 MW at 0.75 and 126.8 MW at 0.90 (Oil & Gas Journal: 127 MW). NG temperatures 12.0 → -19.7 → -52.3 → -85.4 → -155.0 °C (Statoil: precooling to −50, liquefaction to −80, subcooling to −155 °C). Motor loads PR/LR/SR 57.20 / 32.99 / 53.64 MWe against B07 ratings 65/32/65 MWe.
 
 ## 3. Mode I nominal optimum (fixed feed, J = fuel + CO2)
 
-W = 139.819 MW, replay 139.819 MW. J = 18,259.21 USD/h (fuel 11,688.18, carbon 6,571.03; 1,298.7 MMBtu/h, 68.91 t CO2/h).
-Pressures (bar a): PR Ph 23.98, Pm 8.49, Pl 2.90; LR Ph 19.70, Pl 2.09; SR Ph 60.00, Pm 30.91, Pl 2.15.
-Smallest exchanger approach in the replay (K): NGPC-MP 6.88, RPC-MP 6.88, NGPC-LP 5.18, RPC-LP 5.18, LCHX 3.55, SCHX 3.01.
+W = 139.519 MW, replay 139.518 MW. J = 18,219.95 USD/h (fuel 11,663.05, carbon 6,556.90; 1,295.9 MMBtu/h, 68.76 t CO2/h).
+Pressures (bar a): PR Ph 23.98, Pm 8.56, Pl 2.91; LR Ph 20.44, Pl 2.06; SR Ph 60.00, Pm 30.82, Pl 2.13.
+Smallest exchanger approach in the replay (K): NGPC-MP 6.85, RPC-MP 6.85, NGPC-LP 5.17, RPC-LP 5.17, LCHX 3.53, SCHX 2.81.
 
-Active constraints (14): Tng4+, sr.Ph+, pr1.superheat-, pr2.superheat-, lr.superheat-, sr.superheat-, NGPC-MP.UA+, NGPC-LP.UA+, RPC-LP.lr5.valid-, RPC-LP.sr5.valid-, LCHX.UA+, SCHX.UA+, lr.motor+, pr.cond-. Two of them (`*.valid`) are node guards of the phase regime, not plant limits. Free directions left: 2 (SR1.T2, F.pr2).
+Active constraints (12): Tng4+, sr.Ph+, pr1.superheat-, pr2.superheat-, lr.superheat-, sr.superheat-, NGPC-MP.UA+, NGPC-LP.UA+, LCHX.UA+, SCHX.UA+, lr.motor+, pr.cond-. Two of them (`*.valid`) are node guards of the phase regime, not plant limits. Free directions left: 4 (SR1.T2, F.pr2, F.sr, LR.T2).
 
-Mode II (feed free, LNG sold at 9 USD/MMBtu [ASUMSI]): W = 157.140 MW, feed 11,193.3 mol/s, motors 65.00 / 32.00 / 65.00 MWe, active: Tng4+, sr.Ph+, pr1.superheat-, pr2.superheat-, lr.superheat-, NGPC-MP.UA+, NGPC-LP.UA+, RPC-LP.sr5.valid-, LCHX.sr5.valid-, LCHX.UA+, SCHX.UA+, pr.motor+, lr.motor+, sr.motor+, pr.cond-.
+Mode II (feed free, LNG sold at 9 USD/MMBtu [ASUMSI]): W = 162.000 MW, feed 11,460.9 mol/s, motors 67.01 / 32.99 / 67.01 MWe, active: Tng4+, sr.Ph+, pr1.superheat-, pr2.superheat-, lr.superheat-, NGPC-MP.UA+, NGPC-LP.UA+, LCHX.UA+, SCHX.UA+, pr.motor+, lr.motor+, sr.motor+, pr.cond-.
 
 ## 4. Verification of the optimum (steps 9–11)
 
 - Multistart: 30/30 converged, spread 0.0000 USD/h.
-- Grid sections (21 × 21, Newton on the plant equations, no optimiser): SR1.T2 × F.pr2: 315 feasible, best 18,259.21; SR1.T2 × F.pr2: 147 feasible, best 18,259.21; pr.cond × pr1.superheat: 121 feasible, best 18,259.21; lr.motor × sr.Ph: 94 feasible, best 18,259.21; lr.superheat × sr.superheat: 121 feasible, best 18,259.21; Tng4 × sr.superheat: 121 feasible, best 18,259.21; pr1.superheat × pr2.superheat: 121 feasible, best 18,259.21.
-- Mass and energy audit: `verification.json` (references passed: 29).
+- Grid sections (21 × 21, Newton on the plant equations, no optimiser): SR1.T2 × F.sr: 441 feasible, best 18,219.95; SR1.T2 × F.pr2: 336 feasible, best 18,219.95; pr.cond × pr1.superheat: 121 feasible, best 18,219.95; lr.motor × sr.Ph: 121 feasible, best 18,219.95; lr.superheat × sr.superheat: 121 feasible, best 18,219.95; Tng4 × sr.superheat: 121 feasible, best 18,219.95; pr1.superheat × pr2.superheat: 121 feasible, best 18,219.95.
+- Mass and energy audit: `verification.json` (references passed: 23).
 
 ## 5. Self-optimising control (step 12)
 
-Fixed nominal structure, exact local H (Alstad et al. 2009), benchmark noise of Verheyleweghen & Jäschke: 25 of 33 cases feasible (cases [9, 10, 11, 12] have no valid reference optimum; cases [21, 22, 23, 24] cross pr.motor); mean loss 3.46, maximum 22.34 USD/h.
+Fixed nominal structure, exact local H (Alstad et al. 2009), benchmark noise of Verheyleweghen & Jäschke: 17 of 33 cases feasible (cases [5, 6, 9, 10, 11, 12, 17, 18, 19, 20] have no valid reference optimum; cases [13, 15, 26, 29] cross RPC-LP.sr5.vV; cases [14, 16] cross RPC-LP.lr6.vV); mean loss 1.60, maximum 4.08 USD/h.
 
-Region-based structure (Jacobsen & Skogestad 2011: selectors switch the active set, H designed per region, 3 regions):
+Region-based structure (Jacobsen & Skogestad 2011: selectors switch the active set, H designed per region, 2 regions):
 
 | Error level | H noise only: feasible, mean / max loss (USD/h) | Back-off on measured active constraints: feasible, mean loss | Both errors: feasible |
 |---|---|---|---|
-| benchmark | 29/29, 0.64 / 3.47 | 24/29, 545 | 12/29 |
-| instrument | 29/29, 0.08 / 0.40 | 29/29, 401 | 23/29 |
+| benchmark | 23/23, 1.78 / 4.76 | 18/23, 528 | 5/23 |
+| instrument | 23/23, 0.20 / 0.65 | 23/23, 397 | 21/23 |
 
 Shadow prices at the nominal optimum (USD/h per unit of the limit) and the back-off cost they predict:
 
 | Constraint | Price | Cost, benchmark error | Cost, instrument error |
 |---|---|---|---|
-| Tng4 | 248.3 | 248.3 | 317.8 |
-| sr.Ph | 8.5 | 8.5 | 0.2 |
-| pr1.superheat | 6.9 | 6.9 | 3.5 |
-| pr2.superheat | 7.9 | 7.9 | 4.0 |
-| lr.superheat | 6.2 | 6.2 | 3.1 |
-| sr.superheat | 24.7 | 24.7 | 12.3 |
-| NGPC-MP.UA | 1239.6 | — | — |
-| NGPC-LP.UA | 581.1 | — | — |
-| RPC-LP.lr5.valid | 0.4 | — | — |
-| RPC-LP.sr5.valid | 8.3 | — | — |
-| LCHX.UA | 82.0 | — | — |
-| SCHX.UA | 168.6 | — | — |
-| lr.motor | 41.8 | 13.4 | 6.7 |
-| pr.cond | 219.4 | 219.4 | 5.3 |
+| Tng4 | 242.1 | 242.1 | 309.9 |
+| sr.Ph | 7.6 | 7.6 | 0.2 |
+| pr1.superheat | 7.1 | 7.1 | 3.6 |
+| pr2.superheat | 7.6 | 7.6 | 3.8 |
+| lr.superheat | 5.6 | 5.6 | 2.8 |
+| sr.superheat | 27.9 | 27.9 | 14.0 |
+| NGPC-MP.UA | 1239.9 | — | — |
+| NGPC-LP.UA | 565.4 | — | — |
+| LCHX.UA | 79.4 | — | — |
+| SCHX.UA | 163.2 | — | — |
+| lr.motor | 32.7 | 10.8 | 5.4 |
+| pr.cond | 218.3 | 218.3 | 5.2 |
 
 Constraints that are not controlled but are crossed under the combined error, with the margin they would need:
 
-- benchmark, region of case 0: sr.Pl margin 0.149, crossed by 0.056, needs 0.205.
-- benchmark, region of case 0: SCHX.dTN margin 1.009, crossed by 0.333, needs 1.342.
-- benchmark, region of case 2: SCHX.dTN margin 1.125, crossed by 0.604, needs 1.729.
-- benchmark, region of case 2: sr.Pl margin 0.161, crossed by 0.050, needs 0.211.
-- benchmark, region of case 21: sr.motor margin 7.094, crossed by 6.883, needs 13.977.
-- instrument, region of case 0: sr.Pl margin 0.149, crossed by 0.013, needs 0.162.
-- instrument, region of case 21: sr.motor margin 7.094, crossed by 1.076, needs 8.170.
+- benchmark, region of case 0: sr.Pl margin 0.126, crossed by 0.088, needs 0.214.
+- benchmark, region of case 0: pr.motor margin 9.806, crossed by 2.830, needs 12.635.
+- benchmark, region of case 0: SCHX.dTN margin 0.808, crossed by 0.443, needs 1.251.
+- benchmark, region of case 13: sr.Pl margin 0.168, crossed by 0.002, needs 0.170.
+- benchmark, region of case 13: SCHX.dTN margin 0.622, crossed by 0.550, needs 1.172.
+- instrument, region of case 0: RPC-MP.UA margin 0.588, crossed by 0.034, needs 0.622.
+- instrument, region of case 0: sr.motor margin 13.371, crossed by 0.348, needs 13.719.
 
 ## 6. Open items
 

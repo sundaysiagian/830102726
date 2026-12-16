@@ -60,17 +60,17 @@ Model:
 | UA NGPC-LP (hasil / batas) | 1,784 / 1,784 MW/K | hasil | mode_I.json |
 
 Hasil:
-- Seksi MP: NG: S02 → S03, 10.327,5 mol/s × (−1,782 − (−3,283)) kJ/mol = 15,507 MW
--   sisi dingin PR MP: 1.097,7 mol/s × (−2,253 − (−16,379)) = 15,507 MW
-- Seksi LP: NG: S03 → S04, 10.327,5 mol/s × (−3,283 − (−5,198)) kJ/mol = 19,779 MW
--   sisi dingin PR LP: 1.247,3 mol/s × (−3,346 − (−19,203)) = 19,779 MW
-- UA v10: MP 1,137 MW/K, LP 1,784 MW/K (aktif pada batas UA). Approach minimum MP 6,88 K, LP 5,18 K
+- Seksi MP: NG: S02 → S03, 10.327,5 mol/s × (−1,782 − (−3,270)) kJ/mol = 15,371 MW
+-   sisi dingin PR MP: 1.089,3 mol/s × (−2,244 − (−16,355)) = 15,371 MW
+- Seksi LP: NG: S03 → S04, 10.327,5 mol/s × (−3,270 − (−5,195)) kJ/mol = 19,881 MW
+-   sisi dingin PR LP: 1.253,9 mol/s × (−3,343 − (−19,200)) = 19,881 MW
+- UA v10: MP 1,137 MW/K, LP 1,784 MW/K (aktif pada batas UA). Approach minimum MP 6,85 K, LP 5,17 K
 
 Cek:
 - ✓ Gas tetap uap di S03 dan S04
-- ✓ Approach minimum MP 6,88 K dan LP 5,18 K ≥ 2 K
-- • UA MP dan LP pada batasnya (aktif); harga bayangan 1,239,6 dan 581,1 USD/jam per MW/K: luas NG precooler adalah batas paling bernilai di kilang
-- ✓ Suhu NG setelah precooling −52,4 °C; Statoil −50 °C [OGJ07]
+- ✓ Approach minimum MP 6,85 K dan LP 5,17 K ≥ 2 K
+- • UA MP dan LP pada batasnya (aktif); harga bayangan 1,239,9 dan 565,4 USD/jam per MW/K: luas NG precooler adalah batas paling bernilai di kilang
+- ✓ Suhu NG setelah precooling −52,3 °C; Statoil −50 °C [OGJ07]
 
 Kandidat langkah 4–6: DV laju dan suhu gas, suhu air laut (lewat kondensor PR); MV tekanan PR MP dan LP (kecepatan pr-k1/pr-k2), katup lv1/lv2; CV suhu NG setelah MP dan LP (usulan J&S: T_NG1A, T_NG1B), superheat PR.
 
@@ -95,25 +95,25 @@ Model:
 | Approach minimum di setiap node | 2 K | Sebagian | 1–2 K untuk exchanger modern [DTU]; 2 K dipilih di v10. |
 | Jumlah interval duty sama | 8 | Belum | Pilihan numerik v10; pinch diperiksa di setiap node. |
 | Batas UA (ukuran alat tetap) | 1,08 × UA titik desain | Belum | Asumsi v10 (area.json): luas alat tidak diketahui. |
-| UA RPC-MP (hasil / batas) | 10,879 / 11,418 MW/K | hasil | mode_I.json |
-| UA RPC-LP (hasil / batas) | 5,283 / 6,182 MW/K | hasil | mode_I.json |
+| UA RPC-MP (hasil / batas) | 10,830 / 11,418 MW/K | hasil | mode_I.json |
+| UA RPC-LP (hasil / batas) | 5,156 / 6,182 MW/K | hasil | mode_I.json |
 
 Hasil:
-- Seksi MP, PR cair: S14 → S15, 15.030,8 mol/s × (−13,019 − (−16,379)) kJ/mol = 50,507 MW
-- Seksi MP, LR: S40 → S41, 5.568,6 mol/s × (−1,972 − (−11,926)) kJ/mol = 55,426 MW
-- Seksi MP, SR: S52 → S53, 6.177,5 mol/s × (−2,334 − (−4,229)) kJ/mol = 11,707 MW
--   total panas MP = 117,639 MW; sisi dingin PR MP: 8.327,8 × (−2,253 − (−16,379)) = 117,639 MW
-- Seksi LP, PR cair: S18 → S19, 5.605,3 mol/s × (−16,379 − (−19,203)) kJ/mol = 15,827 MW
-- Seksi LP, LR: S41 → S42, 5.568,6 mol/s × (−11,926 − (−16,684)) kJ/mol = 26,494 MW
-- Seksi LP, SR: S53 → S54, 6.177,5 mol/s × (−4,229 − (−8,565)) kJ/mol = 26,785 MW
--   total panas LP = 69,106 MW; sisi dingin PR LP: 4.358,0 × (−3,346 − (−19,203)) = 69,106 MW
-- UA v10: MP 10,879 MW/K, LP 5,283 MW/K. Approach minimum MP 6,88 K, LP 5,18 K
+- Seksi MP, PR cair: S14 → S15, 14.976,4 mol/s × (−13,019 − (−16,355)) kJ/mol = 49,958 MW
+- Seksi MP, LR: S40 → S41, 5.605,2 mol/s × (−2,033 − (−12,322)) kJ/mol = 57,669 MW
+- Seksi MP, SR: S52 → S53, 6.110,3 mol/s × (−2,334 − (−4,210)) kJ/mol = 11,467 MW
+-   total panas MP = 119,094 MW; sisi dingin PR MP: 8.440,1 × (−2,244 − (−16,355)) = 119,094 MW
+- Seksi LP, PR cair: S18 → S19, 5.447,0 mol/s × (−16,355 − (−19,200)) kJ/mol = 15,495 MW
+- Seksi LP, LR: S41 → S42, 5.605,2 mol/s × (−12,322 − (−16,680)) kJ/mol = 24,427 MW
+- Seksi LP, SR: S53 → S54, 6.110,3 mol/s × (−4,210 − (−8,558)) kJ/mol = 26,565 MW
+-   total panas LP = 66,488 MW; sisi dingin PR LP: 4.193,2 × (−3,343 − (−19,200)) = 66,488 MW
+- UA v10: MP 10,830 MW/K, LP 5,156 MW/K. Approach minimum MP 6,85 K, LP 5,17 K
 
 Cek:
 - ✓ LR keluar seksi LP sebagai cair (S42 L), tidak ada uap ke tube lchx
-- ✓ Approach minimum MP 6,88 K, LP 5,18 K ≥ 2 K
+- ✓ Approach minimum MP 6,85 K, LP 5,17 K ≥ 2 K
 - • UA MP dan LP di bawah batas (tidak aktif). Aktif: penjaga fasa LR dan SR di node 5 seksi LP (RPC-LP.lr5.valid, .sr5.valid): keadaan berada tepat di titik gelembung
-- • SR masuk lchx dua fasa (39,2 % uap): butuh distributor dua fasa atau separator HP di kilang nyata
+- • SR masuk lchx dua fasa (39,4 % uap): butuh distributor dua fasa atau separator HP di kilang nyata
 
 Kandidat langkah 4–6: DV suhu LR/SR keluar cooler, laju sirkulasi LR dan SR; MV tekanan PR (bersama pc-ng), katup lv3/lv4; CV sama dengan pc-ng (subsistem PR).
 
@@ -138,13 +138,13 @@ Model:
 | Superheat minimum di suction | 10 K | Sebagian | Kendala model [JS06]; nilai kilang tidak diketahui. |
 
 Hasil:
-- Massa: 1.097,7 mol/s masuk = 1.097,7 mol/s uap keluar (cairan bersirkulasi di loop thermosiphon, tidak keluar)
-- Masuk dua fasa: β = 5,2 % uap pada −26,81 °C, 8,687 bar
-- Panas penguapan diambil dari kanal pc-ng (MP): 1.097,7 × (−2,253 − (−16,379)) = 15,507 MW
+- Massa: 1.089,3 mol/s masuk = 1.089,3 mol/s uap keluar (cairan bersirkulasi di loop thermosiphon, tidak keluar)
+- Masuk dua fasa: β = 5,2 % uap pada −26,52 °C, 8,761 bar
+- Panas penguapan diambil dari kanal pc-ng (MP): 1.089,3 × (−2,244 − (−16,355)) = 15,371 MW
 
 Cek:
-- ✓ Masuk dua fasa β = 5,2 % pada −26,81 °C
-- • Uap keluar −1,61 °C, superheat 10,0 K (asumsi J&S); drum nyata memberi uap hampir jenuh (D3)
+- ✓ Masuk dua fasa β = 5,2 % pada −26,52 °C
+- • Uap keluar −1,33 °C, superheat 10,0 K (asumsi J&S); drum nyata memberi uap hampir jenuh (D3)
 - • Laju sirkulasi thermosiphon (cairan drum ke kanal) tidak dimodelkan
 
 *Lingkup langkah 1–3 dan cek: tidak ada biaya sendiri. Variabelnya (level) diatur oleh katup level.*
@@ -168,13 +168,13 @@ Model:
 | Superheat minimum di suction | 10 K | Sebagian | Kendala model [JS06]; nilai kilang tidak diketahui. |
 
 Hasil:
-- Massa: 1.247,3 mol/s masuk = 1.247,3 mol/s uap keluar (cairan bersirkulasi di loop thermosiphon, tidak keluar)
-- Masuk dua fasa: β = 3,4 % uap pada −57,55 °C, 3,102 bar
-- Panas penguapan diambil dari kanal pc-ng (LP): 1.247,3 × (−3,346 − (−19,203)) = 19,779 MW
+- Massa: 1.253,9 mol/s masuk = 1.253,9 mol/s uap keluar (cairan bersirkulasi di loop thermosiphon, tidak keluar)
+- Masuk dua fasa: β = 3,4 % uap pada −57,50 °C, 3,109 bar
+- Panas penguapan diambil dari kanal pc-ng (LP): 1.253,9 × (−3,343 − (−19,200)) = 19,881 MW
 
 Cek:
-- ✓ Masuk dua fasa β = 3,4 % pada −57,55 °C
-- • Uap keluar −31,27 °C, superheat 10,0 K (asumsi J&S); drum nyata memberi uap hampir jenuh (D3)
+- ✓ Masuk dua fasa β = 3,4 % pada −57,50 °C
+- • Uap keluar −31,22 °C, superheat 10,0 K (asumsi J&S); drum nyata memberi uap hampir jenuh (D3)
 - • Laju sirkulasi thermosiphon (cairan drum ke kanal) tidak dimodelkan
 
 *Lingkup langkah 1–3 dan cek: tidak ada biaya sendiri. Variabelnya (level) diatur oleh katup level.*
@@ -198,13 +198,13 @@ Model:
 | Superheat minimum di suction | 10 K | Sebagian | Kendala model [JS06]; nilai kilang tidak diketahui. |
 
 Hasil:
-- Massa: 8.327,8 mol/s masuk = 8.327,8 mol/s uap keluar (cairan bersirkulasi di loop thermosiphon, tidak keluar)
-- Masuk dua fasa: β = 5,2 % uap pada −26,81 °C, 8,687 bar
-- Panas penguapan diambil dari kanal pc-ref (MP): 8.327,8 × (−2,253 − (−16,379)) = 117,639 MW
+- Massa: 8.440,1 mol/s masuk = 8.440,1 mol/s uap keluar (cairan bersirkulasi di loop thermosiphon, tidak keluar)
+- Masuk dua fasa: β = 5,2 % uap pada −26,52 °C, 8,761 bar
+- Panas penguapan diambil dari kanal pc-ref (MP): 8.440,1 × (−2,244 − (−16,355)) = 119,094 MW
 
 Cek:
-- ✓ Masuk dua fasa β = 5,2 % pada −26,81 °C
-- • Uap keluar −1,61 °C, superheat 10,0 K (asumsi J&S); drum nyata memberi uap hampir jenuh (D3)
+- ✓ Masuk dua fasa β = 5,2 % pada −26,52 °C
+- • Uap keluar −1,33 °C, superheat 10,0 K (asumsi J&S); drum nyata memberi uap hampir jenuh (D3)
 - • Laju sirkulasi thermosiphon (cairan drum ke kanal) tidak dimodelkan
 
 *Lingkup langkah 1–3 dan cek: tidak ada biaya sendiri. Variabelnya (level) diatur oleh katup level.*
@@ -228,13 +228,13 @@ Model:
 | Superheat minimum di suction | 10 K | Sebagian | Kendala model [JS06]; nilai kilang tidak diketahui. |
 
 Hasil:
-- Massa: 4.358,0 mol/s masuk = 4.358,0 mol/s uap keluar (cairan bersirkulasi di loop thermosiphon, tidak keluar)
-- Masuk dua fasa: β = 3,4 % uap pada −57,55 °C, 3,102 bar
-- Panas penguapan diambil dari kanal pc-ref (LP): 4.358,0 × (−3,346 − (−19,203)) = 69,106 MW
+- Massa: 4.193,2 mol/s masuk = 4.193,2 mol/s uap keluar (cairan bersirkulasi di loop thermosiphon, tidak keluar)
+- Masuk dua fasa: β = 3,4 % uap pada −57,50 °C, 3,109 bar
+- Panas penguapan diambil dari kanal pc-ref (LP): 4.193,2 × (−3,343 − (−19,200)) = 66,488 MW
 
 Cek:
-- ✓ Masuk dua fasa β = 3,4 % pada −57,55 °C
-- • Uap keluar −31,27 °C, superheat 10,0 K (asumsi J&S); drum nyata memberi uap hampir jenuh (D3)
+- ✓ Masuk dua fasa β = 3,4 % pada −57,50 °C
+- • Uap keluar −31,22 °C, superheat 10,0 K (asumsi J&S); drum nyata memberi uap hampir jenuh (D3)
 - • Laju sirkulasi thermosiphon (cairan drum ke kanal) tidak dimodelkan
 
 *Lingkup langkah 1–3 dan cek: tidak ada biaya sendiri. Variabelnya (level) diatur oleh katup level.*
@@ -256,11 +256,11 @@ Model:
 | Pressure drop sisi dingin | 0,2 bar | Sebagian | [JS06] hlm. 1570. |
 
 Hasil:
-- Isentalpik: h = −16,379 kJ/mol; P 22,979 → 8,687 bar; T −19,93 → −26,81 °C; uap keluar 5,2 %
+- Isentalpik: h = −16,355 kJ/mol; P 22,979 → 8,761 bar; T −19,67 → −26,52 °C; uap keluar 5,2 %
 
 Cek:
-- ✓ Masuk cair (S16 L, −19,93 °C)
-- • Keluar −26,81 °C, β = 5,2 %
+- ✓ Masuk cair (S16 L, −19,67 °C)
+- • Keluar −26,52 °C, β = 5,2 %
 
 Kandidat langkah 4–6: DV tekanan hulu (kondensor), boil-off drum; MV bukaan katup; CV level drum td1 (regulatori); di struktur J&S: superheat uap PR MP = 10 K (aktif).
 
@@ -283,11 +283,11 @@ Model:
 | Pressure drop sisi dingin | 0,2 bar | Sebagian | [JS06] hlm. 1570. |
 
 Hasil:
-- Isentalpik: h = −19,203 kJ/mol; P 22,479 → 3,102 bar; T −52,37 → −57,55 °C; uap keluar 3,4 %
+- Isentalpik: h = −19,200 kJ/mol; P 22,479 → 3,109 bar; T −52,33 → −57,50 °C; uap keluar 3,4 %
 
 Cek:
-- ✓ Masuk cair (S20 L, −52,37 °C)
-- • Keluar −57,55 °C, β = 3,4 %
+- ✓ Masuk cair (S20 L, −52,33 °C)
+- • Keluar −57,50 °C, β = 3,4 %
 
 Kandidat langkah 4–6: DV tekanan hulu (kondensor), boil-off drum; MV bukaan katup; CV level drum td2 (regulatori); di struktur J&S: superheat uap PR LP = 10 K (aktif).
 
@@ -310,11 +310,11 @@ Model:
 | Pressure drop sisi dingin | 0,2 bar | Sebagian | [JS06] hlm. 1570. |
 
 Hasil:
-- Isentalpik: h = −16,379 kJ/mol; P 22,979 → 8,687 bar; T −19,93 → −26,81 °C; uap keluar 5,2 %
+- Isentalpik: h = −16,355 kJ/mol; P 22,979 → 8,761 bar; T −19,67 → −26,52 °C; uap keluar 5,2 %
 
 Cek:
-- ✓ Masuk cair (S17 L, −19,93 °C)
-- • Keluar −26,81 °C, β = 5,2 %
+- ✓ Masuk cair (S17 L, −19,67 °C)
+- • Keluar −26,52 °C, β = 5,2 %
 
 Kandidat langkah 4–6: DV tekanan hulu (kondensor), boil-off drum; MV bukaan katup; CV level drum td3 (regulatori); di struktur J&S: superheat uap PR MP = 10 K (aktif).
 
@@ -337,11 +337,11 @@ Model:
 | Pressure drop sisi dingin | 0,2 bar | Sebagian | [JS06] hlm. 1570. |
 
 Hasil:
-- Isentalpik: h = −19,203 kJ/mol; P 22,479 → 3,102 bar; T −52,37 → −57,55 °C; uap keluar 3,4 %
+- Isentalpik: h = −19,200 kJ/mol; P 22,479 → 3,109 bar; T −52,33 → −57,50 °C; uap keluar 3,4 %
 
 Cek:
-- ✓ Masuk cair (S21 L, −52,37 °C)
-- • Keluar −57,55 °C, β = 3,4 %
+- ✓ Masuk cair (S21 L, −52,33 °C)
+- • Keluar −57,50 °C, β = 3,4 %
 
 Kandidat langkah 4–6: DV tekanan hulu (kondensor), boil-off drum; MV bukaan katup; CV level drum td4 (regulatori); di struktur J&S: superheat uap PR LP = 10 K (aktif).
 
@@ -362,12 +362,12 @@ Model:
 | Persamaan keadaan | Peng–Robinson | Terkonfirmasi | Pilihan pembimbing [P27]; benchmark SRK hanya untuk [JS06]. |
 
 Hasil:
-- Massa: 508,6 kg/s masuk = keluar (level tetap, dM/dt = 0)
+- Massa: 506,7 kg/s masuk = keluar (level tetap, dM/dt = 0)
 - Cair jenuh pada 12,00 °C, 23,479 bar (batas kondensasi pr.cond aktif)
 
 Cek:
 - ✓ Keluar cair jenuh pada 12 °C (batas kondensasi pr.cond aktif)
-- • Harga bayangan pr.cond 219,4 USD/jam per bar: tekanan discharge PR ditentukan oleh syarat kondensasi pada 12 °C
+- • Harga bayangan pr.cond 218,3 USD/jam per bar: tekanan discharge PR ditentukan oleh syarat kondensasi pada 12 °C
 
 *Inventori dan komposisi loop PR berubah di sini bila ada make-up (FF-3) dan outlet.*
 
@@ -381,10 +381,10 @@ Model:
 - $\text{belum ada model}$
 
 Hasil:
-- Aliran yang lewat di P&ID: 2.345,0 mol/s PR cair (ke td1/td2)
+- Aliran yang lewat di P&ID: 2.343,2 mol/s PR cair (ke td1/td2)
 
 Cek:
-- • Aliran yang lewat di P&ID: 2.345,0 mol/s PR cair (ke td1/td2)
+- • Aliran yang lewat di P&ID: 2.343,2 mol/s PR cair (ke td1/td2)
 
 *Pertanyaan terbuka ke Pak Risvan.*
 
@@ -398,10 +398,10 @@ Model:
 - $\text{belum ada model}$
 
 Hasil:
-- Aliran yang lewat di P&ID: 12.685,8 mol/s PR cair (ke td3/td4)
+- Aliran yang lewat di P&ID: 12.633,3 mol/s PR cair (ke td3/td4)
 
 Cek:
-- • Aliran yang lewat di P&ID: 12.685,8 mol/s PR cair (ke td3/td4)
+- • Aliran yang lewat di P&ID: 12.633,3 mol/s PR cair (ke td3/td4)
 
 *Pertanyaan terbuka ke Pak Risvan.*
 
@@ -426,12 +426,12 @@ Model:
 | c_p air laut | 3995 J/(kg K) | Terkonfirmasi | [SH10] |
 
 Hasil:
-- Q = 15.030,8 × (1,089 − (−2,197)) / 1000 = 49,403 MW
-- Air laut minimum: 1374 kg/s = 4826 m3/jam
+- Q = 14.976,4 × (1,061 − (−2,197)) / 1000 = 48,797 MW
+- Air laut minimum: 1357 kg/s = 4767 m3/jam
 
 Cek:
-- • 68,59 → 24,85 °C, Q = 49,403 MW
-- • Air laut minimum 1,374 kg/s
+- • 68,20 → 24,85 °C, Q = 48,797 MW
+- • Air laut minimum 1,357 kg/s
 
 Kandidat langkah 4–6: DV suhu air laut; MV laju air laut; CV suhu PR keluar (sw1: pendinginan maksimum, aktif [JS06]).
 
@@ -458,13 +458,13 @@ Model:
 | c_p air laut | 3995 J/(kg K) | Terkonfirmasi | [SH10] |
 
 Hasil:
-- Q = 15.030,8 × (−2,197 − (−13,019)) / 1000 = 162,660 MW
-- Air laut minimum: 4524 kg/s = 15889 m3/jam
-- Total pr-c1 + pr-c2 = 212,063 MW (v10 swDuty.pr = 212,063 MW)
+- Q = 14.976,4 × (−2,197 − (−13,019)) / 1000 = 162,071 MW
+- Air laut minimum: 4508 kg/s = 15832 m3/jam
+- Total pr-c1 + pr-c2 = 210,869 MW (v10 swDuty.pr = 210,869 MW)
 
 Cek:
-- • 24,85 → 12,00 °C, Q = 162,660 MW
-- • Air laut minimum 4,524 kg/s
+- • 24,85 → 12,00 °C, Q = 162,071 MW
+- • Air laut minimum 4,508 kg/s
 - ✓ PR keluar cair (S13 L)
 
 Kandidat langkah 4–6: DV suhu air laut; MV laju air laut; CV suhu PR keluar (sw1: pendinginan maksimum, aktif [JS06]).
@@ -485,7 +485,7 @@ Model:
 | Superheat minimum di suction | 10 K | Sebagian | Kendala model [JS06]; nilai kilang tidak diketahui. |
 
 Hasil:
-- Uap kering 9.425,5 mol/s pada −1,61 °C, 8,487 bar; cairan dikeluarkan = 0
+- Uap kering 9.529,4 mol/s pada −1,33 °C, 8,561 bar; cairan dikeluarkan = 0
 
 Cek:
 - ✓ Uap kering, superheat 10,0 K ≥ 10 K
@@ -504,7 +504,7 @@ Model:
 | Superheat minimum di suction | 10 K | Sebagian | Kendala model [JS06]; nilai kilang tidak diketahui. |
 
 Hasil:
-- Uap kering 5.605,3 mol/s pada −31,27 °C, 2,902 bar; cairan dikeluarkan = 0
+- Uap kering 5.447,0 mol/s pada −31,22 °C, 2,909 bar; cairan dikeluarkan = 0
 
 Cek:
 - ✓ Uap kering, superheat 10,0 K ≥ 10 K
@@ -526,14 +526,14 @@ Model:
 | Efisiensi isentropik ηs | 0,82 | Belum | Asumsi v10. Jensen (2003) memakai 0,75 [J03], J&S memakai 0,90 [JS06]. Pada 0,90 kilang butuh 127,1 MW, sama dengan 127 MW [OGJ07]. |
 
 Hasil:
-- P2/P1 = 8,487 / 2,902 = 2,924
-- W = F (h2 − h1) = 5.605,3 × (−0,677 − (−3,346)) / 1000 = 14,958 MW (ηs = 0,82)
-- Suhu −31,27 → 24,43 °C
+- P2/P1 = 8,561 / 2,909 = 2,943
+- W = F (h2 − h1) = 5.447,0 × (−0,657 − (−3,343)) / 1000 = 14,632 MW (ηs = 0,82)
+- Suhu −31,22 → 24,85 °C
 
 Cek:
-- • P2/P1 = 2,92; W = 14,959 MW; −31,27 → 24,43 °C
+- • P2/P1 = 2,94; W = 14,632 MW; −31,22 → 24,85 °C
 - ✓ Suction uap kering, superheat 10,0 K
-- ✓ Volume suction 36,7 m3/s; SATE 2007: 36 m3/s untuk kompresor PR [SATE07]
+- ✓ Volume suction 35,6 m3/s; SATE 2007: 36 m3/s untuk kompresor PR [SATE07]
 
 Kandidat langkah 4–6: DV beban precooler, suhu air laut; MV kecepatan motor pr-m (bersama casing HP); CV tekanan PR LP atau suhu NG setelah LP (kandidat SOC).
 
@@ -555,15 +555,15 @@ Model:
 | Efisiensi isentropik ηs | 0,82 | Belum | Asumsi v10. Jensen (2003) memakai 0,75 [J03], J&S memakai 0,90 [JS06]. Pada 0,90 kilang butuh 127,1 MW, sama dengan 127 MW [OGJ07]. |
 
 Hasil:
-- Campur: (5.605,3 × −0,677 + 9.425,5 × −2,253) / 15.030,8 = −1,665 kJ/mol → 8,21 °C (S38)
-- P2/P1 = 23,979 / 8,487 = 2,825
-- W = F (h2 − h1) = 15.030,8 × (1,089 − (−1,665)) / 1000 = 41,408 MW (ηs = 0,82)
-- Suhu 8,21 → 68,59 °C
+- Campur: (5.447,0 × −0,657 + 9.529,4 × −2,244) / 14.976,4 = −1,667 kJ/mol → 8,30 °C (S38)
+- P2/P1 = 23,979 / 8,561 = 2,801
+- W = F (h2 − h1) = 14.976,4 × (1,061 − (−1,667)) / 1000 = 40,856 MW (ηs = 0,82)
+- Suhu 8,30 → 68,20 °C
 
 Cek:
-- • P2/P1 = 2,83; W = 41,408 MW; 8,21 → 68,59 °C
-- ✓ Suction uap kering, superheat 19,8 K
-- • Volume suction tahap HP 36,9 m3/s
+- • P2/P1 = 2,80; W = 40,856 MW; 8,30 → 68,20 °C
+- ✓ Suction uap kering, superheat 19,6 K
+- • Volume suction tahap HP 36,4 m3/s
 
 Kandidat langkah 4–6: DV sama dengan pr-k1; MV kecepatan motor pr-m; CV tekanan PR MP atau suhu NG setelah MP (kandidat SOC).
 
@@ -574,19 +574,19 @@ Kandidat langkah 4–6: DV sama dengan pr-k1; MV kecepatan motor pr-m; CV tekana
 Masuk: -. Keluar: -.
 
 Model:
-- $P_e = \frac{W_{\mathrm{poros}}}{\eta_m} \le P_{e,\mathrm{rating}}$
+- $W_{\mathrm{poros}} \le P_{\mathrm{rating}},\qquad P_e = \frac{W_{\mathrm{poros}}}{\eta_m}$
 
 | Parameter | Nilai | Status | Sumber |
 |---|---|---|---|
 | Efisiensi motor | 0,97 | Belum | Asumsi v10 [V10]. |
-| Rating | 65 MWe | Terkonfirmasi | [SATE07]; total 2 × 65 + 32 MW (Siemens 2020). Siklus mana yang 32 MW belum dipastikan. |
+| Rating (daya poros) | 65 MW | Sebagian | Siemens (2020): motor "with an output of 65 MW", 2 × 65 + 32 MW; IEC 60034-1 (5.5.3): rated output motor = daya mekanis di poros. [SATE07] Tabel 1 menulis "Driver rating (MWe)": cara baca dikonfirmasi ke pembimbing. |
 
 Hasil:
-- Daya poros = 14,958 + 41,408 = 56,366 MW; listrik = poros / 0,97 = 58,110 MWe; rating 65 MWe; sisa 6,890 MWe
+- Daya poros = 14,632 + 40,856 = 55,488 MW; listrik = poros / 0,97 = 57,204 MWe; rating 65 MWe; sisa 7,796 MWe
 
 Cek:
-- ✓ Poros 56,366 MW, listrik 58,110 MWe dari 65 MWe
-- ✓ Statoil 2002: beban 57 MW [ST02]; model 56,4 MW
+- ✓ Poros 55,488 MW dari 65 MW (listrik 57,204 MWe)
+- ✓ Statoil 2002: beban 57 MW [ST02]; model 55,5 MW
 
 Kandidat langkah 4–6: DV —; MV setpoint kecepatan; CV lihat kompresor.
 
@@ -607,17 +607,17 @@ Model:
 | Efisiensi isentropik ηs | 0,82 | Belum | Asumsi v10. Jensen (2003) memakai 0,75 [J03], J&S memakai 0,90 [JS06]. Pada 0,90 kilang butuh 127,1 MW, sama dengan 127 MW [OGJ07]. |
 
 Hasil:
-- P2/P1 = 19,705 / 2,086 = 9,448
-- W = F (h2 − h1) = 5.568,6 × (1,366 − (−4,208)) / 1000 = 31,040 MW (ηs = 0,82)
-- Suhu −60,15 → 67,77 °C
+- P2/P1 = 20,439 / 2,063 = 9,908
+- W = F (h2 − h1) = 5.605,2 × (1,493 − (−4,216)) / 1000 = 32,000 MW (ηs = 0,82)
+- Suhu −60,37 → 70,42 °C
 
 Cek:
-- • P2/P1 = 9,45; W = 31,040 MW; −60,15 → 67,77 °C
+- • P2/P1 = 9,91; W = 32,000 MW; −60,37 → 70,42 °C
 - ✓ Suction uap kering, superheat 10,0 K
-- ✓ Volume suction 45,3 m3/s; SATE 2007: 42 m3/s [SATE07]
-- • Rasio tekanan 9,45 dalam satu casing: tinggi; susunan tahap aktual belum diketahui
+- ✓ Volume suction 46,1 m3/s; SATE 2007: 42 m3/s [SATE07]
+- • Rasio tekanan 9,91 dalam satu casing: tinggi; susunan tahap aktual belum diketahui
 
-Kandidat langkah 4–6: DV beban lchx, suhu air laut; MV kecepatan lr-m (pada batas 32 MWe); CV daya motor LR = maksimum (aktif) atau suhu NG setelah lchx.
+Kandidat langkah 4–6: DV beban lchx, suhu air laut; MV kecepatan lr-m (pada batas 32 MW daya poros); CV daya motor LR = maksimum (aktif) atau suhu NG setelah lchx.
 
 ## lr-m · Motor listrik (SC, JC)
 
@@ -626,20 +626,20 @@ Kandidat langkah 4–6: DV beban lchx, suhu air laut; MV kecepatan lr-m (pada ba
 Masuk: -. Keluar: -.
 
 Model:
-- $P_e = \frac{W_{\mathrm{poros}}}{\eta_m} \le P_{e,\mathrm{rating}}$
+- $W_{\mathrm{poros}} \le P_{\mathrm{rating}},\qquad P_e = \frac{W_{\mathrm{poros}}}{\eta_m}$
 
 | Parameter | Nilai | Status | Sumber |
 |---|---|---|---|
 | Efisiensi motor | 0,97 | Belum | Asumsi v10 [V10]. |
-| Rating | 32 MWe | Terkonfirmasi | [SATE07]; total 2 × 65 + 32 MW (Siemens 2020). Siklus mana yang 32 MW belum dipastikan. |
+| Rating (daya poros) | 32 MW | Sebagian | Siemens (2020): motor "with an output of 65 MW", 2 × 65 + 32 MW; IEC 60034-1 (5.5.3): rated output motor = daya mekanis di poros. [SATE07] Tabel 1 menulis "Driver rating (MWe)": cara baca dikonfirmasi ke pembimbing. |
 
 Hasil:
-- Daya poros = 31,040 = 31,040 MW; listrik = poros / 0,97 = 32,000 MWe; rating 32 MWe; sisa 0,000 MWe
+- Daya poros = 32,000 = 32,000 MW; listrik = poros / 0,97 = 32,990 MWe; rating 32 MWe; sisa −0,990 MWe
 
 Cek:
-- ✓ Poros 31,040 MW, listrik 32,000 MWe dari 32 MWe
-- ✓ Statoil 2002: beban 32 MW [ST02]; model 31,0 MW
-- • Batas motor LR aktif; harga bayangan 41,8 USD/jam per MWe
+- ✓ Poros 32,000 MW dari 32 MW (listrik 32,990 MWe)
+- ✓ Statoil 2002: beban 32 MW [ST02]; model 32,0 MW
+- • Batas motor LR aktif; harga bayangan 32,7 USD/jam per MWe listrik
 
 Kandidat langkah 4–6: DV —; MV setpoint kecepatan; CV lihat kompresor.
 
@@ -662,11 +662,11 @@ Model:
 | c_p air laut | 3995 J/(kg K) | Terkonfirmasi | [SH10] |
 
 Hasil:
-- Q = 5.568,6 × (1,366 − (−1,972)) / 1000 = 18,592 MW
-- Air laut minimum: 517 kg/s = 1816 m3/jam
+- Q = 5.605,2 × (1,493 − (−2,033)) / 1000 = 19,766 MW
+- Air laut minimum: 550 kg/s = 1931 m3/jam
 
 Cek:
-- • 67,77 → 12,00 °C, Q = 18,592 MW, air laut minimum 517 kg/s
+- • 70,42 → 12,00 °C, Q = 19,766 MW, air laut minimum 550 kg/s
 - ✓ Keluar uap (S40 V)
 
 Kandidat langkah 4–6: DV suhu air laut; MV laju air laut; CV suhu LR keluar (sw2, aktif).
@@ -685,7 +685,7 @@ Model:
 | Superheat minimum di suction | 10 K | Sebagian | Kendala model [JS06]; nilai kilang tidak diketahui. |
 
 Hasil:
-- Uap kering 5.568,6 mol/s pada −60,15 °C, 2,086 bar; cairan = 0
+- Uap kering 5.605,2 mol/s pada −60,37 °C, 2,063 bar; cairan = 0
 
 Cek:
 - ✓ Uap kering, superheat 10,0 K
@@ -712,19 +712,19 @@ Model:
 | UA LCHX (hasil / batas) | 12,282 / 12,282 MW/K | hasil | mode_I.json |
 
 Hasil:
-- Tube NG: S04 → S07, 10.327,5 mol/s × (−5,198 − (−9,767)) kJ/mol = 47,180 MW
-- Tube LR: S42 → S43, 5.568,6 mol/s × (−16,684 − (−19,125)) kJ/mol = 13,596 MW
-- Tube SR: S54 → S55, 6.177,5 mol/s × (−8,565 − (−12,173)) kJ/mol = 22,292 MW
-- Total tube = 83,068 MW; shell: 5.568,6 × −4,208 − (368,6 × −4,660 + 5.199,9 × −20,151) = 83,068 MW
-- UA v10 12,282 MW/K (aktif), approach minimum 3,75 K
+- Tube NG: S04 → S07, 10.327,5 mol/s × (−5,195 − (−9,804)) kJ/mol = 47,600 MW
+- Tube LR: S42 → S43, 5.605,2 mol/s × (−16,680 − (−19,150)) kJ/mol = 13,846 MW
+- Tube SR: S54 → S55, 6.110,3 mol/s × (−8,558 − (−12,201)) kJ/mol = 22,262 MW
+- Total tube = 83,708 MW; shell: 5.605,2 × −4,216 − (369,1 × −4,666 + 5.236,1 × −20,171) = 83,708 MW
+- UA v10 12,282 MW/K (aktif), approach minimum 3,71 K
 
 Cek:
 - ✓ NG keluar cair (S07 L)
 - ✓ LR keluar tube cair (S43 L)
 - ✓ SR keluar tube cair (S55 L)
-- ✓ Approach minimum 3,75 K ≥ 2 K
-- • UA pada batas; harga bayangan 82,0 USD/jam per MW/K
-- ✓ Suhu NG keluar −85,0 °C; Statoil −80 °C [OGJ07]
+- ✓ Approach minimum 3,71 K ≥ 2 K
+- • UA pada batas; harga bayangan 79,4 USD/jam per MW/K
+- ✓ Suhu NG keluar −85,4 °C; Statoil −80 °C [OGJ07]
 
 Kandidat langkah 4–6: DV suhu NG masuk, laju gas; MV kecepatan lr-k, katup lr-jt, (FF-1); CV suhu NG setelah lchx (usulan J&S: T_NG2), superheat LR.
 
@@ -747,12 +747,12 @@ Model:
 | Persamaan keadaan | Peng–Robinson | Terkonfirmasi | Pilihan pembimbing [P27]; benchmark SRK hanya untuk [JS06]. |
 
 Hasil:
-- F = V + L: 5.568,6 = 368,6 + 5.199,9 mol/s (β = 6,62 %)
-- Uap y (N2/C1/C2/C3) = 0,0000 / 0,6669 / 0,3321 / 0,0009
-- Cair x = 0,0000 / 0,0504 / 0,9142 / 0,0355
+- F = V + L: 5.605,2 = 369,1 + 5.236,1 mol/s (β = 6,59 %)
+- Uap y (N2/C1/C2/C3) = 0,0000 / 0,6693 / 0,3298 / 0,0009
+- Cair x = 0,0000 / 0,0504 / 0,9141 / 0,0354
 
 Cek:
-- • F = V + L: 5.568,6 = 368,6 + 5.199,9 mol/s (β = 6,62 %)
+- • F = V + L: 5.605,2 = 369,1 + 5.236,1 mol/s (β = 6,59 %)
 - • Uap kaya C1, cairan kaya C2: pembagian komponen di drum ini relevan untuk outlet atau make-up selektif
 
 *D6.*
@@ -774,10 +774,10 @@ Model:
 | Pressure drop sisi dingin | 0,2 bar | Sebagian | [JS06] hlm. 1570. |
 
 Hasil:
-- Isentalpik: h = −19,125 kJ/mol; P 17,705 → 2,286 bar; T −85,02 → −93,18 °C; uap 6,6 %
+- Isentalpik: h = −19,150 kJ/mol; P 18,439 → 2,263 bar; T −85,40 → −93,48 °C; uap 6,6 %
 
 Cek:
-- • 17,705 → 2,286 bar, −85,02 → −93,18 °C, β = 6,6 %
+- • 18,439 → 2,263 bar, −85,40 → −93,48 °C, β = 6,6 %
 - ✓ Masuk cair (S43 L)
 
 Kandidat langkah 4–6: DV laju LR, suhu tube; MV bukaan katup; CV superheat LR keluar shell = 10 K (sh3, aktif).
@@ -801,16 +801,16 @@ Model:
 | Efisiensi isentropik ηs | 0,82 | Belum | Asumsi v10. Jensen (2003) memakai 0,75 [J03], J&S memakai 0,90 [JS06]. Pada 0,90 kilang butuh 127,1 MW, sama dengan 127 MW [OGJ07]. |
 
 Hasil:
-- P2/P1 = 30,905 / 2,149 = 14,382
-- W = F (h2 − h1) = 6.177,5 × (2,288 − (−4,325)) / 1000 = 40,856 MW (ηs = 0,82)
-- Suhu −88,03 → 93,15 °C
+- P2/P1 = 30,818 / 2,126 = 14,495
+- W = F (h2 − h1) = 6.110,3 × (2,305 − (−4,330)) / 1000 = 40,543 MW (ηs = 0,82)
+- Suhu −88,21 → 93,46 °C
 
 Cek:
-- • P2/P1 = 14,38; W = 40,856 MW; −88,03 → 93,15 °C
+- • P2/P1 = 14,50; W = 40,544 MW; −88,21 → 93,46 °C
 - ✓ Suction uap kering, superheat 10,0 K
 - ✓ Volume suction 43,0 m3/s; SATE 2007: 42 m3/s [SATE07]
-- • Rasio tekanan 14,38 pada satu tingkat: sangat tinggi; susunan aktual belum diketahui (tekanan menengah adalah variabel optimasi)
-- • Suhu discharge 93,1 °C
+- • Rasio tekanan 14,50 pada satu tingkat: sangat tinggi; susunan aktual belum diketahui (tekanan menengah adalah variabel optimasi)
+- • Suhu discharge 93,5 °C
 
 Kandidat langkah 4–6: DV beban schx, suhu air laut; MV kecepatan sr-m; CV suhu LNG = −155 °C (tc1, aktif).
 
@@ -831,14 +831,14 @@ Model:
 | Efisiensi isentropik ηs | 0,82 | Belum | Asumsi v10. Jensen (2003) memakai 0,75 [J03], J&S memakai 0,90 [JS06]. Pada 0,90 kilang butuh 127,1 MW, sama dengan 127 MW [OGJ07]. |
 
 Hasil:
-- P2/P1 = 60,000 / 30,405 = 1,973
-- W = F (h2 − h1) = 6.177,5 × (0,471 − (−1,400)) / 1000 = 11,557 MW (ηs = 0,82)
-- Suhu 12,00 → 67,14 °C
+- P2/P1 = 60,000 / 30,318 = 1,979
+- W = F (h2 − h1) = 6.110,3 × (0,483 − (−1,397)) / 1000 = 11,487 MW (ηs = 0,82)
+- Suhu 12,00 → 67,38 °C
 
 Cek:
-- • P2/P1 = 1,97; W = 11,557 MW; 12,00 → 67,14 °C
+- • P2/P1 = 1,98; W = 11,487 MW; 12,00 → 67,38 °C
 - ✓ Suction uap kering, superheat 54,8 K
-- ✓ Tekanan tinggi SR = 60 bar (batas atas aktif; harga bayangan 8,5 USD/jam per bar). SWHE sekitar 60 bar [OGJ07]
+- ✓ Tekanan tinggi SR = 60 bar (batas atas aktif; harga bayangan 7,6 USD/jam per bar). SWHE sekitar 60 bar [OGJ07]
 
 Kandidat langkah 4–6: DV —; MV kecepatan sr-m (satu poros dengan tingkat 1); CV tekanan menengah SR (usulan J&S: P_SUB,m; kandidat SOC).
 
@@ -849,19 +849,19 @@ Kandidat langkah 4–6: DV —; MV kecepatan sr-m (satu poros dengan tingkat 1);
 Masuk: -. Keluar: -.
 
 Model:
-- $P_e = \frac{W_{\mathrm{poros}}}{\eta_m} \le P_{e,\mathrm{rating}}$
+- $W_{\mathrm{poros}} \le P_{\mathrm{rating}},\qquad P_e = \frac{W_{\mathrm{poros}}}{\eta_m}$
 
 | Parameter | Nilai | Status | Sumber |
 |---|---|---|---|
 | Efisiensi motor | 0,97 | Belum | Asumsi v10 [V10]. |
-| Rating | 65 MWe | Terkonfirmasi | [SATE07]; total 2 × 65 + 32 MW (Siemens 2020). Siklus mana yang 32 MW belum dipastikan. |
+| Rating (daya poros) | 65 MW | Sebagian | Siemens (2020): motor "with an output of 65 MW", 2 × 65 + 32 MW; IEC 60034-1 (5.5.3): rated output motor = daya mekanis di poros. [SATE07] Tabel 1 menulis "Driver rating (MWe)": cara baca dikonfirmasi ke pembimbing. |
 
 Hasil:
-- Daya poros = 40,856 + 11,557 = 52,413 MW; listrik = poros / 0,97 = 54,034 MWe; rating 65 MWe; sisa 10,966 MWe
+- Daya poros = 40,543 + 11,487 = 52,030 MW; listrik = poros / 0,97 = 53,639 MWe; rating 65 MWe; sisa 11,361 MWe
 
 Cek:
-- ✓ Poros 52,413 MW, listrik 54,034 MWe dari 65 MWe
-- ✓ Statoil 2002: beban 55 MW [ST02]; model 52,4 MW
+- ✓ Poros 52,030 MW dari 65 MW (listrik 53,639 MWe)
+- ✓ Statoil 2002: beban 55 MW [ST02]; model 52,0 MW
 
 Kandidat langkah 4–6: DV —; MV setpoint kecepatan; CV lihat kompresor.
 
@@ -884,11 +884,11 @@ Model:
 | c_p air laut | 3995 J/(kg K) | Terkonfirmasi | [SH10] |
 
 Hasil:
-- Q = 6.177,5 × (2,288 − (−1,400)) / 1000 = 22,783 MW
-- Air laut minimum: 634 kg/s = 2226 m3/jam
+- Q = 6.110,3 × (2,305 − (−1,397)) / 1000 = 22,619 MW
+- Air laut minimum: 629 kg/s = 2210 m3/jam
 
 Cek:
-- • 93,15 → 12,00 °C, Q = 22,783 MW, air laut minimum 634 kg/s
+- • 93,46 → 12,00 °C, Q = 22,619 MW, air laut minimum 629 kg/s
 - ✓ Keluar uap
 - ✓ Kendala v10: intercooler tidak boleh memanaskan (T discharge tingkat 1 ≥ suhu air laut)
 
@@ -913,11 +913,11 @@ Model:
 | c_p air laut | 3995 J/(kg K) | Terkonfirmasi | [SH10] |
 
 Hasil:
-- Q = 6.177,5 × (0,471 − (−2,334)) / 1000 = 17,327 MW
-- Air laut minimum: 482 kg/s = 1693 m3/jam
+- Q = 6.110,3 × (0,483 − (−2,334)) / 1000 = 17,211 MW
+- Air laut minimum: 479 kg/s = 1681 m3/jam
 
 Cek:
-- • 67,14 → 12,00 °C, Q = 17,327 MW, air laut minimum 482 kg/s
+- • 67,38 → 12,00 °C, Q = 17,211 MW, air laut minimum 479 kg/s
 - ✓ Keluar uap
 
 Kandidat langkah 4–6: DV suhu air laut; MV laju air laut; CV suhu SR keluar (sw4, aktif).
@@ -936,7 +936,7 @@ Model:
 | Superheat minimum di suction | 10 K | Sebagian | Kendala model [JS06]; nilai kilang tidak diketahui. |
 
 Hasil:
-- Uap kering 6.177,5 mol/s pada −88,03 °C, 2,149 bar; cairan = 0
+- Uap kering 6.110,3 mol/s pada −88,21 °C, 2,126 bar; cairan = 0
 
 Cek:
 - ✓ Uap kering, superheat 10,0 K
@@ -964,16 +964,16 @@ Model:
 | Suhu LNG maksimum | −155 °C | Terkonfirmasi | [JS06], [OGJ07] |
 
 Hasil:
-- Tube NG: S07 → S10, 10.327,5 mol/s × (−9,767 − (−14,461)) kJ/mol = 48,481 MW
-- Tube SR: S55 → S56, 6.177,5 mol/s × (−12,173 − (−16,543)) kJ/mol = 26,992 MW
-- Total tube = 75,473 MW; shell: 75,473 MW
-- UA v10 9,614 MW/K (aktif), approach minimum 3,01 K
+- Tube NG: S07 → S10, 10.327,5 mol/s × (−9,804 − (−14,461)) kJ/mol = 48,094 MW
+- Tube SR: S55 → S56, 6.110,3 mol/s × (−12,201 − (−16,543)) kJ/mol = 26,527 MW
+- Total tube = 74,621 MW; shell: 74,621 MW
+- UA v10 9,614 MW/K (aktif), approach minimum 2,81 K
 
 Cek:
 - ✓ LNG cair −155 °C (S10 L)
-- ✓ Approach minimum 3,01 K ≥ 2 K
-- • Batas suhu LNG aktif; harga bayangan 248,3 USD/jam per K: setiap 1 K lebih dingin dari perlu memakan biaya sebesar ini
-- • UA pada batas; harga bayangan 168,6 USD/jam per MW/K
+- ✓ Approach minimum 2,81 K ≥ 2 K
+- • Batas suhu LNG aktif; harga bayangan 242,1 USD/jam per K: setiap 1 K lebih dingin dari perlu memakan biaya sebesar ini
+- • UA pada batas; harga bayangan 163,2 USD/jam per MW/K
 
 Kandidat langkah 4–6: DV laju gas, suhu NG masuk; MV kecepatan sr-m, katup sr-byp, (FF-2); CV suhu LNG (aktif), superheat SR.
 
@@ -995,12 +995,12 @@ Model:
 | Persamaan keadaan | Peng–Robinson | Terkonfirmasi | Pilihan pembimbing [P27]; benchmark SRK hanya untuk [JS06]. |
 
 Hasil:
-- F = V + L: 6.177,5 = 399,7 + 5.777,8 mol/s (β = 6,47 %)
-- Uap y = 0,6155 / 0,3842 / 0,0003 / 0,0000
-- Cair x = 0,0369 / 0,6671 / 0,2960 / 0,0000
+- F = V + L: 6.110,3 = 399,7 + 5.710,6 mol/s (β = 6,54 %)
+- Uap y = 0,6142 / 0,3855 / 0,0003 / 0,0000
+- Cair x = 0,0365 / 0,6672 / 0,2963 / 0,0000
 
 Cek:
-- • F = V + L: 6.177,5 = 399,7 + 5.777,8 mol/s (β = 6,47 %)
+- • F = V + L: 6.110,3 = 399,7 + 5.710,6 mol/s (β = 6,54 %)
 - • Uap kaya N2 (y_N2 = 0,6155): vent uap di sini akan membuang N2 lebih dulu (relevan untuk outlet SR)
 
 *D6.*
@@ -1047,10 +1047,10 @@ Model:
 | Pressure drop sisi dingin | 0,2 bar | Sebagian | [JS06] hlm. 1570. |
 
 Hasil:
-- Isentalpik: h = −16,543 kJ/mol; P 57,500 → 2,349 bar; T −155,00 → −158,89 °C; uap 6,5 %
+- Isentalpik: h = −16,543 kJ/mol; P 57,500 → 2,326 bar; T −155,00 → −158,97 °C; uap 6,5 %
 
 Cek:
-- • 57,500 → 2,349 bar, −155,00 → −158,89 °C, β = 6,5 %
+- • 57,500 → 2,326 bar, −155,00 → −158,97 °C, β = 6,5 %
 - ✓ Masuk cair (S56 L)
 
 Kandidat langkah 4–6: DV laju SR; MV bukaan katup; CV superheat SR keluar shell = 10 K (sh4, aktif).
@@ -1075,13 +1075,13 @@ Model:
 | Outlet loop | belum diketahui | Belum | "perlu identifikasi outletnya" [P27] |
 
 Hasil:
-- Aliran wild (sirkulasi) = 5.568,6 mol/s (S47); rasio make-up = 0 pada basis v10; aliran make-up = 0
+- Aliran wild (sirkulasi) = 5.605,2 mol/s (S47); rasio make-up = 0 pada basis v10; aliran make-up = 0
 - Komposisi sumber (N2/C1/C2/C3) = 0,0181 / 0,9462 / 0,0280 / 0,0077
 
 Cek:
-- • Aliran wild 5,568,6 mol/s (S47)
+- • Aliran wild 5,605,2 mol/s (S47)
 - • Aliran make-up 0 pada basis v10
-- • Setelah katup: 18,205 bar, −92,22 °C, fasa 2P (β = 0,972)
+- • Setelah katup: 18,939 bar, −91,33 °C, fasa 2P (β = 0,972)
 
 Kandidat langkah 4–6: DV aliran sirkulasi, kehilangan inventori, komposisi umpan; MV bukaan katup make-up; CV rasio make-up / sirkulasi (dasar), atau komposisi atau tekanan suction (lapis lambat; dipilih di fase 2d).
 
@@ -1103,13 +1103,13 @@ Model:
 | Outlet loop | belum diketahui | Belum | "perlu identifikasi outletnya" [P27] |
 
 Hasil:
-- Aliran wild (sirkulasi) = 6.177,5 mol/s (S62); rasio make-up = 0 pada basis v10; aliran make-up = 0
+- Aliran wild (sirkulasi) = 6.110,3 mol/s (S62); rasio make-up = 0 pada basis v10; aliran make-up = 0
 - Komposisi sumber (N2/C1/C2/C3) = 0,0181 / 0,9462 / 0,0280 / 0,0077
 
 Cek:
-- • Aliran wild 6,177,5 mol/s (S62)
+- • Aliran wild 6,110,3 mol/s (S62)
 - • Aliran make-up 0 pada basis v10
-- • Setelah katup: 58,000 bar, −85,34 °C, fasa L
+- • Setelah katup: 58,000 bar, −85,71 °C, fasa L
 
 Kandidat langkah 4–6: DV aliran sirkulasi, kehilangan inventori, komposisi umpan; MV bukaan katup make-up; CV rasio make-up / sirkulasi (dasar), atau komposisi atau tekanan suction (lapis lambat; dipilih di fase 2d).
 
@@ -1131,11 +1131,11 @@ Model:
 | Outlet loop | belum diketahui | Belum | "perlu identifikasi outletnya" [P27] |
 
 Hasil:
-- Aliran wild (sirkulasi) = 15.030,8 mol/s (S11); rasio make-up = 0 pada basis v10; aliran make-up = 0
+- Aliran wild (sirkulasi) = 14.976,4 mol/s (S11); rasio make-up = 0 pada basis v10; aliran make-up = 0
 - Komposisi sumber (N2/C1/C2/C3) = 0,0000 / 0,9636 / 0,0286 / 0,0078
 
 Cek:
-- • Aliran wild 15,030,8 mol/s (S11)
+- • Aliran wild 14,976,4 mol/s (S11)
 - • Aliran make-up 0 pada basis v10
 
 Kandidat langkah 4–6: DV aliran sirkulasi, kehilangan inventori, komposisi umpan; MV bukaan katup make-up; CV rasio make-up / sirkulasi (dasar), atau komposisi atau tekanan suction (lapis lambat; dipilih di fase 2d).
