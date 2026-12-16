@@ -333,4 +333,10 @@ document `equipment/06-ratio-control-composition/komposisi-refrigeran.pdf` (chec
 - Method and software papers downloaded as author copies (Alstad 2009, Halvorsen 2003, Alstad 2007, Jacobsen 2011,
   Skogestad 2003 SIMC and 2004, Jensen & Skogestad 2007 I/II, Dirza 2024 x2, IPOPT and CasADi preprints).
   Bauer (2012) stays out: ResearchGate refuses scripted downloads.
+- Cluster D (LR loop) on v10: `equipment/09-lr-loop/` (PDF, panduan, naskah). Prices on T_ng,3 and F_LR are zero at the plant
+  optimum (LR power fixed by its motor limit, the other loops' power stationary); with the other loops' limits released LR alone
+  lowers P_LR,h to 19.57 bar and F_LR to 5,478 mol/s and the plant cost rises 22.1 USD/h: LR stays in the plant model. CV for the
+  LR direction T_ng,3 (worst nonlinear loss 22.3 USD/h; P_LR,h 40.0). LR motor limit: 37.5 USD/h per MWe (31/33 MWe re-optimised:
+  +40.0/-35.0). Open, for E: the 32 MW rating read as shaft power (IEC 60034-1, 5.5.3) instead of electrical power lowers J* by
+  about 35 USD/h; changes the base point of every subsystem.
 

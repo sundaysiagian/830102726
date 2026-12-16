@@ -292,6 +292,8 @@ def coupling(L):
         for c, v in prices.items():
             obj = obj + f * v * F.P.x[F.P.n.xname.index(c)]
         z, rec = F.solve(fix, obj=obj, tag=f'own{f}', fallback=False)
+        if not rec.get('ok'):                                  # retry through the rebuild path
+            z, rec = F.solve(fix, obj=obj, tag=f'own{f}', fallback=True)
         rec.pop('z', None); own[str(f)] = rec
         print(L, 'own', f, rec.get('ok'), rec.get('valid'), rec.get('J'), {k: round(rec.get('x', {}).get(k, float('nan')), 3) for k in d['own']}, rec.get('active'))
     # (3) the same with the operating limits of the other loops released (their equations and every
@@ -533,7 +535,9 @@ def sens(L):
     p0, m0, r0 = start(L)
     cases = {'pr': [('eta0.90', 'eta', 0.90, 1)],
              'sr': [('sr_as_operated', 'zsr', [0.111, 0.535, 0.354, 0.0], 4), ('srPl4.1', 'srPl', 4.1, 4)],
-             'lr': []}[L]
+             'lr': [('lrmotor31', 'rated', 31.0, 2), ('lrmotor33', 'rated', 33.0, 2)]}[L]
+    import plant as _pl
+    rated0 = float(_pl.RATED[1])
     out = {}
     for tag, kind, val, steps in cases:
         p, ex = reconstruction(m0), dict(r0.get('extra', {}))
@@ -543,6 +547,8 @@ def sens(L):
             q = deepcopy(p); fix = None
             if kind == 'eta': q['eta'] = val
             if kind == 'zsr': q['sr'] = dict(q['sr'], z=(z0 + (np.asarray(val) - z0) * k / steps).tolist())
+            if kind == 'rated':
+                _pl.RATED[1] = rated0 + (val - rated0) * k / steps
             if kind == 'srPl':
                 fix = {'sr.Pl': pl0 + (val - pl0) * k / steps}; q = with_fix(q, fix)
             m, r = solve_free(q, extra=ex, fix=fix, log=print)
@@ -550,12 +556,14 @@ def sens(L):
             st = dict(step=k, ok=ok, valid=v, J=r.get('J'))
             if kind == 'zsr': st['z'] = q['sr']['z']
             if fix: st['fix'] = fix
+            if kind == 'rated': st['rated'] = float(_pl.RATED[1])
             if ok: st.update(x={kk: xval(m, kk) for kk in OPV}, W_MW=r.get('W_MW'), active=plant_active(m))
             trail.append(st)
             print(L, 'sens', tag, k, ok, v, r.get('J'))
             if not ok: break
             p, ex = reconstruction(m), r.get('extra', {})
         out[tag] = dict(steps=trail, target=val)
+        _pl.RATED[1] = rated0
     save(f'loop_{L}_sens', out)
 
 

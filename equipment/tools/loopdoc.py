@@ -43,8 +43,8 @@ VN = {'Tng1': '$T_{\\mathrm{ng,1}}$', 'Tng2': '$T_{\\mathrm{ng,2}}$', 'Tng3': '$
       'F.pr1': '$F_{\\mathrm{PR,MP}}$', 'F.pr2': '$F_{\\mathrm{PR,LP}}$', 'F.lr': '$F_{\\mathrm{LR}}$', 'F.sr': '$F_{\\mathrm{SR}}$',
       'PR.Tmix': '$T_{\\mathrm{PR,mix}}$', 'LR.T2': '$T_{\\mathrm{LR,2}}$', 'SR1.T2': '$T_{\\mathrm{SR1,2}}$'}
 VP = {k: v.replace('$', '') for k, v in VN.items()}          # for matplotlib mathtext
-VD = {'Tng1': 'suhu gas alam keluar NGPC-MP', 'Tng2': 'suhu gas alam keluar NGPC-LP (masuk LCHX)',
-      'Tng3': 'suhu gas alam keluar LCHX (masuk SCHX)', 'Tng4': 'suhu LNG keluar SCHX',
+VD = {'Tng1': 'suhu gas alam keluar NGPC-MP', 'Tng2': 'suhu gas alam keluar NGPC-LP, masuk LCHX',
+      'Tng3': 'suhu gas alam keluar LCHX, masuk SCHX', 'Tng4': 'suhu LNG keluar SCHX',
       'pr.Ph': 'tekanan tinggi PR (kondensor)', 'pr.Pm': 'tekanan tingkat MP PR', 'pr.Pl': 'tekanan tingkat LP PR',
       'lr.Ph': 'tekanan tinggi LR', 'lr.Pl': 'tekanan hisap LR', 'sr.Ph': 'tekanan tinggi SR',
       'sr.Pm': 'tekanan antara SR, keluar SR1', 'sr.Pl': 'tekanan hisap SR', 'F.pr1': 'laju PR ke tingkat MP',
@@ -170,7 +170,8 @@ def fig_contour(C, out, base_active):
     ax.set_xlabel(f'${VP[a]}$ ({"°C" if a.startswith("Tng") else unit(a)})')
     ax.set_ylabel(f'${VP[b]}$ ({"°C" if b.startswith("Tng") else unit(b)})')
     ax.set_title('Garis: kenaikan J terhadap optimum (USD/jam); warna: constraint aktif yang berubah')
-    ax.margins(0.06)
+    dx = 0.06 * (X.max() - X.min()); dy = 0.06 * (Y.max() - Y.min())     # contour sets sticky edges: pad by hand
+    ax.set_xlim(X.min() - dx, X.max() + dx); ax.set_ylim(Y.min() - dy, Y.max() + dy)
     fig.savefig(out); plt.close(fig)
     return labels
 
@@ -1137,6 +1138,254 @@ def naskah_sr(M, B, C, S, K, Q, MS, SE, DY, R, G):
 
 TEXT['sr'] = text_sr
 NASKAH['sr'] = naskah_sr
+
+
+# ------------------------------------------------------------------------------------------- LR loop
+def why_lr(K, B):
+    """Prices of both coupling variables and what the loop alone would choose (loop_lr_coupling.json)."""
+    pr = K.get('prices', {}); x0 = K['x0']
+    t = "\\textbf{Kenapa harga tidak menggeser LR.} "
+    if 'F.lr' in pr:
+        t += (f"Harga kedua, untuk $F_{{\\mathrm{{LR}}}}$ ($\\pm$1\\,\\%), juga hampir nol: {nf(pr['F.lr'] * 0.01 * x0['F.lr'], 3)}\\,MW per "
+              "1\\,\\% laju. ")
+    t += ("Di optimum kilang daya LR terkunci pada batas motor, dan daya loop lain stasioner terhadap $T_{\\mathrm{ng,3}}$ dan "
+          "$F_{\\mathrm{LR}}$, jadi harga linear di titik itu nol dan tidak bisa mengarahkan LR. ")
+    if not K.get('own', {}).get('0.0', {}).get('ok'):
+        t += ("Faktor 0 berhenti dengan galat numerik IPOPT; karena harganya hampir nol, soal itu praktis sama dengan faktor "
+              "0,7--1,3 yang konvergen ke optimum kilang. ")
+    orl = [r for r in K.get('own_released', {}).values() if r.get('x')]
+    if orl:
+        r = orl[0]; Wl = sum(r['W'][k] for k in ('LR',))
+        t += (f"Bila batas operasi loop lain dilepas, LR memilih $P_{{\\mathrm{{LR,h}}}}$ = {nf(r['x']['lr.Ph'], 2)}\\,bar (bukan "
+              f"{nf(x0['lr.Ph'], 2)}\\,bar) dan $F_{{\\mathrm{{LR}}}}$ = {nf(r['x']['F.lr'], 1)}\\,mol/s (bukan {nf(x0['F.lr'], 1)}); "
+              f"daya LR turun ke {nf(Wl, 2)}\\,MW dan motor LR tidak lagi pada batas. Biaya kilang pada titik itu "
+              f"{('+' if r['J'] >= K['own'].get('1.0', {}).get('J', r['J']) else '')}{nf(r['J'] - B['nominal']['J'], 1)}\\,USD/jam terhadap "
+              "$J^*$, dan batas operasi loop lain tidak dijaga. Seperti SR, kopling LR lewat tekanan dan profil suhu LR di RPC "
+              "(beban PR), bukan lewat satu variabel antarmuka.")
+    return t
+
+
+def text_lr(M, B, C, S, K, Q, MS, SE, DY, R, G):
+    nom, sm, x = B['nominal'], B['summary'], B['nominal']['x']
+    J0, W0 = nom['J'], nom['W_MW']
+    Wl = nom['W']['LR']
+    sec = B['sections']; sh = B.get('shadow', {})
+    fe = B['feed']; zlr = sm['z']['lr']
+    d = sec['LCHX']
+    T = f"{{\\Large\\bfseries {M['title']}}}\\\\[2pt]\n"
+    T += ("TA2627.01.038. Model steady state v10: equation-oriented (CasADi + IPOPT), persamaan keadaan Peng--Robinson, "
+          "basis data Statoil (Jensen 2003). Titik dasar: optimum mode~I kilang, "
+          f"$J^* = {nf(J0, 1)}$\\,USD/jam, daya kompresor total {nf(W0, 3)}\\,MW. Tanda \\textbf{{[asumsi]}} berarti belum ada sumbernya.\n\n")
+    T += "\\pt{Langkah 1--2. Masukan dan keluaran}\n"
+    T += ("\\textbf{Batas subsistem.} Subsistem liquefaction adalah siklus LR lengkap: kompresor LR (dari $P_{\\mathrm{LR,l}}$ ke "
+          "$P_{\\mathrm{LR,h}}$), pendingin akhir dengan air laut, katup ekspansi LR, dan penukar panas liquefaction LCHX (sisi dingin LR; "
+          "lintasan panas gas alam, LR, dan SR). Ratio control FF-1 (make-up dari gas alam sebelum LCHX) termasuk subsistem ini. LR "
+          "bertekanan tinggi didinginkan di RPC-MP dan RPC-LP (beban PR) sebelum masuk LCHX. Bagi LR, $T_{\\mathrm{ng,2}}$ (dari PR) dan "
+          "laju SR (beban SR di LCHX) adalah masukan dari loop lain; $T_{\\mathrm{ng,3}}$ yang dipilih LR adalah masukan bagi SR. Alat-alat "
+          "ini digabung karena biayanya tidak terpisah: LCHX memakai LR yang sama yang dikompresi kompresor LR.\n\n")
+    rows = [['NG masuk LCHX', tc(x['Tng2']), '', nf(fe['F'], 1), '$T_{\\mathrm{ng,2}}$ dari NGPC-LP (variabel PR)'],
+            ['NG keluar LCHX', tc(x['Tng3']), '', nf(fe['F'], 1), '$T_{\\mathrm{ng,3}}$, variabel LR, masuk SCHX'],
+            ['LR keluar pendingin akhir', nf(B['Tsw'], 1), nf(x['lr.Ph'], 3), nf(x['F.lr'], 1), 'ke RPC-MP, RPC-LP, LCHX'],
+            ['LR masuk LCHX (sisi panas)', tc(d['Thi']), '', nf(x['F.lr'], 1), 'setelah RPC-LP'],
+            ['LR setelah katup (masuk sisi dingin)', tc(B['cold_ends']['LCHX'][0]), nf(x['lr.Pl'], 3), nf(x['F.lr'], 1), 'dua fasa'],
+            ['LR uap kembali ke kompresor', tc(B['cold_ends']['LCHX'][1]), nf(x['lr.Pl'], 3), nf(x['F.lr'], 1), 'superheat 10\\,K'],
+            ['LR keluar kompresor', tc(B['y']['LR.T2'], 1) if 'y' in B else '$T_{\\mathrm{LR,2}}$', nf(x['lr.Ph'], 3), nf(x['F.lr'], 1), 'ke pendingin akhir (12\\,°C)'],
+            ['FF-1 (make-up gas alam)', '', '', '0', 'kasus dasar v10']]
+    T += tab('L l l l L', ['Aliran', '$T$ (°C)', '$P$ (bar)', 'Laju (mol/s)', 'Keterangan'], rows, small=True)
+    T += (f"\nKomposisi LR C$_1$/C$_2$/C$_3$ = {nf(100 * zlr[1], 2)} / {nf(100 * zlr[2], 2)} / {nf(100 * zlr[3], 2)}\\,\\%-mol (basis v10, "
+          "Jensen 2003): LR hampir seluruhnya etana. Komposisi LR saat operasi tidak dipublikasikan.\n\n")
+    hot = [d['Tlo']] + [a for a, b in d['nodes']] + [d['Thi']]
+    cold = [B['cold_ends']['LCHX'][0]] + [b for a, b in d['nodes']] + [B['cold_ends']['LCHX'][1]]
+    T += (f"LCHX: beban {nf(d['Q'], 2)}\\,MW, UA {nf(d['UA'], 3)}\\,MW/K ({'aktif' if 'LCHX.UA+' in sh else 'tidak aktif'} pada batas), "
+          f"$\\Delta T$ terkecil {nf(min(h - c for h, c in zip(hot, cold)), 2)}\\,K.\n\n"
+          f"Keluaran daya: kompresor LR {nf(Wl, 2)}\\,MW kerja poros; motor LR {nf(nom['motors'][1], 2)}\\,MWe, tepat pada batas 32\\,MWe "
+          f"(Siemens 2020). Biaya LR {nf(Wl * CPRICE, 0)}\\,USD/jam, {nf(100 * Wl / W0, 1)}\\,\\% dari $J^*$.\n")
+    T += "\\clearpage\n\\pt{Langkah 3. Model}\n"
+    T += ("LCHX dibagi $N = 8$ interval dengan beban sama \\textbf{[asumsi numerik]}; neraca energi per interval, kesetimbangan "
+          "fasa dan entalpi Peng--Robinson per blok (jenis fasa dicek dengan flash independen), $\\Delta T_{\\mathrm{min}} = 2$\\,K di tiap "
+          "node, dan UA dari LMTD dibatasi $1{,}08\\,\\mathrm{UA}_{\\mathrm{desain}}$:\n"
+          "\\[ \\textstyle\\sum_{s\\in\\{\\mathrm{NG,LR,SR}\\}} F_s\\big(h_s(T_{h,j}) - h_s(T_{\\mathrm{ng,3}})\\big) = Q\\,j/N,\\qquad "
+          "F_{\\mathrm{LR}}\\big(h_{\\mathrm{LR}}(T_{c,j}, P_{\\mathrm{LR,l}}) - h_{\\mathrm{LR}}(T_v, P_{\\mathrm{LR,l}})\\big) = Q\\,j/N. \\]\n"
+          "Kompresor satu tahap: $W = F\\,(h_{2s} - h_1)/\\eta_s$, $\\eta_s = 0{,}82$ \\textbf{[asumsi]}; pendingin akhir mendinginkan LR ke "
+          f"{nf(B['Tsw'], 0)}\\,°C. Katup ekspansi isentalpik dari $P_{{\\mathrm{{LR,h}}}}$ ke $P_{{\\mathrm{{LR,l}}}}$.\n\n"
+          "\\begin{center}\\includegraphics[width=0.5\\textwidth]{fig_composite.png}\\end{center}\n"
+          "\\textbf{Derajat kebebasan.} Subsistem LR punya 4 variabel operasi: $T_{\\mathrm{ng,3}}$, $P_{\\mathrm{LR,h}}$, $P_{\\mathrm{LR,l}}$, "
+          "$F_{\\mathrm{LR}}$. Di optimum tiga constraint aktif: superheat LR, UA LCHX, dan daya motor LR. Sisa 1 arah bebas. Kilang: "
+          "16 variabel, 12 constraint aktif, 4 arah bebas.\n")
+    T += "\\pt{Langkah 4. Disturbance}\n"
+    rows = [['$d_1$', 'laju umpan', '$\\pm 5$\\,\\%', 'perubahan produksi'],
+            ['$d_2$', 'suhu keluar pendingin air laut', '$\\pm 3$\\,K', 'air laut masuk 5\\,°C dari 80\\,m (OGJ 2007)'],
+            ['$d_3$', 'suhu umpan masuk', '$\\pm 5$\\,K', 'kondisi hulu'],
+            ['$d_4$', 'N$_2$ umpan', '$\\pm 0{,}5$\\,\\%-mol', 'variasi sumur'],
+            ['--', '$T_{\\mathrm{ng,2}}$ dari PR, laju SR dari SR', 'dari loop lain', 'variabel antarmuka'],
+            ['--', 'laju FF-1 (make-up)', '0 (dasar)', 'lapisan komposisi']]
+    T += tab('l L l L', ['', 'Disturbance', 'Rentang uji', 'Dasar'], rows, small=True)
+    T += "\\pt{Langkah 5. Manipulated variable}\n"
+    T += ("MV fisik: kecepatan atau daya kompresor LR (di optimum pada batas motor), katup ekspansi LR ($F_{\\mathrm{LR}}$), inventori "
+          "LR (tekanan tinggi), dan rasio FF-1 (lambat, komposisi). $T_{\\mathrm{ng,3}}$ mengikuti pendinginan yang diberikan LR.\n")
+    T += "\\pt{Langkah 6. Kandidat controlled variable}\n"
+    T += ("Kandidat untuk 1 arah bebas LR: " + '; '.join(f"{VN[c]} ({VD[c]})" for c in ('Tng3', 'lr.Ph', 'lr.Pl', 'F.lr', 'LR.T2'))
+          + "; serta rasio $F_{\\mathrm{LR}}/F_{\\mathrm{ng}}$.\n")
+    T += "\\pt{Langkah 7. Fungsi objektif}\n"
+    T += (f"Sama dengan subsistem PR: $J = {nf(CPRICE, 2)}\\,W$ (USD/jam, $W$ dalam MW kerja poros) dari biaya bahan bakar turbin gas "
+          "(9\\,USD/MMBtu) dan CO$_2$ (53,06\\,kg/MMBtu, 86,69\\,EUR/t), $\\eta_{\\mathrm{motor}} = 0{,}97$ \\textbf{[asumsi]}, "
+          "$\\eta_{\\mathrm{GT}} = 0{,}42$.\n\n")
+    T += coupling_text(M, K, LOOPDEF_OWN['lr'], why=why_lr(K, B))
+    T += "\\pt{Langkah 8. Constraint}\n"
+    rows = []
+    for nm, src, err, u in (('lr.motor+', 'Siemens (2020): motor LR 32\\,MW', 0.005 * 32., 'MWe'),
+                            ('lr.superheat-', 'Jensen \\& Skogestad (2006)', 0.5, 'K'),
+                            ('LCHX.UA+', '1,08 $\\times$ UA desain \\textbf{[asumsi]}', None, 'MW/K')):
+        dd = sh.get(nm)
+        if not dd: continue
+        if u == 'MW/K':
+            ua = d['UA']
+            rows.append([cname(nm), nf(ua, 3) + ' MW/K', nf(dd['dJ_dlimit'] * 0.01 * ua, 1) + ' per 1\\,\\% UA', '--', src]); continue
+        rows.append([cname(nm), nf(dd['limit'], 2) + ' ' + u, nf(dd['dJ_dlimit'], 1) + f' per {u}', nf(abs(dd['dJ_dlimit']) * err, 1), src])
+    rows.append(['tekanan hisap LR', '2 bar', f"tidak aktif ({nf(x['lr.Pl'], 3)} bar)", '--', 'Jensen \\& Skogestad (2006)'])
+    rows.append(['tekanan tinggi LR', '60 bar', f"tidak aktif ({nf(x['lr.Ph'], 2)} bar)", '--', 'Jensen \\& Skogestad (2006)'])
+    T += tab('L l l l L', ['Constraint', 'Batas', '$\\partial J/\\partial$batas (USD/jam)', 'Back-off (USD/jam)', 'Sumber'], rows, small=True)
+    T += ("\nBack-off: galat ukur daya motor 0,5\\,\\% \\textbf{[asumsi]} (0,16\\,MWe), superheat 0,5\\,K. Batas motor LR adalah satu-satunya "
+          "batas peralatan putar yang aktif di kilang: tiap MWe tambahan bernilai sekitar "
+          f"{nf(abs(sh.get('lr.motor+', {}).get('dJ_dlimit', 0)), 0)}\\,USD/jam.\n")
+    T += steps_9_12(M, B, C, S, K, Q, MS, SE, DY, R, G)
+    T += "\\clearpage\n\\pt{Implementasi: loop PID, model dinamik, dan tuning}\n"
+    rg = subrga(G, ['sh1', 'sh2', 'sh3', 'sh4', 'tc1'], ['pr1', 'pr2', 'lr', 'sr', 'SR1'])
+    T += ("\\textbf{Kontrol constraint aktif.} Daya motor LR dipegang pada batasnya oleh kecepatan kompresor (pengendali daya dengan "
+          f"override). Superheat LR dipasangkan dengan katup LR (elemen diagonal RGA {nf(rg[2], 3)}, dari RGA titik dasar lama). Tekanan "
+          "hisap LR dipegang inventori LR. UA LCHX tidak perlu loop.\n\n"
+          "\\textbf{Model dinamik.} Orde satu dengan waktu mati: kapasitas panas \\textbf{[asumsi]} dibagi laju perpindahan panas per "
+          "kelvin, waktu mati dari pipa 20\\,m \\textbf{[asumsi]}, gain dari linearisasi model. Tuning PI SIMC ($\\tau_c = \\theta$) dan "
+          "Ziegler--Nichols.\n\n")
+    T += dyn_table(DY, M['dyn'])
+    T += "\n\\begin{center}\\includegraphics[width=\\textwidth]{fig_dyn.png}\\end{center}\n"
+    best = min(('SIMC', 'ZN'), key=lambda mth: sum(DY[k]['curves'][mth]['IAE'][0] for k in M['dyn']))
+    T += (f"\\textbf{{Hasil.}} IAE total untuk gangguan umpan +1\\,\\% lebih kecil dengan {best}. ZN memakai gain lebih besar dan "
+          "menggerakkan MV lebih jauh; karena parameter dinamik masih [asumsi], SIMC dipakai. Parameter dinamik dihitung di titik dasar "
+          "lama.\n\n")
+    ff = DY.get('FF-1', {})
+    if ff:
+        T += (f"\\textbf{{Komposisi.}} FF-1 bekerja pada komposisi LR. Inventori LR {nf(ff['M'] / 1e6, 2)}\\,juta mol "
+              "(600\\,s laju sirkulasi \\textbf{[asumsi]}) dan laju make-up "
+              f"{nf(ff['m'], 1)}\\,mol/s (0,1\\,\\% laju sirkulasi \\textbf{{[asumsi]}}), di titik dasar lama, memberi konstanta waktu "
+              f"{nf(ff['tau'] / 86400, 1)} hari.\n")
+    T += sens_lr(M, B, SE)
+    T += summary_lr(M, B, sm)
+    return T
+
+
+def soc_lr(pick, Q):
+    t = (f"\\textbf{{Keputusan.}} Untuk arah bebas LR: {cvtex(pick['cv'][2])}, bersama {cvtex(pick['cv'][0])} dan {cvtex(pick['cv'][1])} "
+         f"untuk PR dan {cvtex(pick['cv'][3])} untuk SR. ")
+    alt = [r for r in Q['ranking'] if r['cv'][:2] == pick['cv'][:2] and r['cv'][3] == pick['cv'][3]]
+    nl = {r['cv'][2]: max(v for v in r['loss'].values() if v is not None) for r in Q['nonlinear']
+          if r['cv'] != 'H' and r['cv'][:2] == pick['cv'][:2] and r['cv'][3] == pick['cv'][3]}
+    if alt:
+        t += ('Dengan CV PR dan SR itu tetap, pilihan LR (loss rata-rata linear; nonlinear maksimum, USD/jam): '
+              + '; '.join(f"{cvtex(a['cv'][2])} {nf(a['avg'], 1)}" + (f"; {nf(nl[a['cv'][2]], 2)}" if a['cv'][2] in nl else '')
+                          for a in alt[:5]) + '. ')
+    t += ("$T_{\\mathrm{ng,3}}$ paling baik dengan kedua ukuran: suhu gas alam keluar LCHX langsung mengatur pembagian beban antara "
+          "LR dan SR.\n\n"
+          "\\textbf{Back-off.} Galat 0,4\\,K pada suhu LNG berharga sekitar 100\\,USD/jam dan galat 0,5\\,\\% pada daya motor LR sekitar "
+          "6\\,USD/jam (tabel langkah 8).\n")
+    return t
+
+
+LOOPSOC['LR'] = soc_lr
+
+
+def sens_lr(M, B, SE):
+    nom = B['nominal']; sh = B.get('shadow', {}); dd = sh.get('lr.motor+', {})
+    T = "\\pt{Sensitivitas terhadap asumsi terbuka}\n"
+    rows = []
+    for tag in ('lrmotor33', 'lrmotor31'):
+        for s_ in ((SE or {}).get(tag) or {}).get('steps', []):
+            rows.append([nf(s_['rated'], 1), 'ya' if s_.get('valid') else 'tidak', nf(s_['J'], 1) if s_.get('J') else '--',
+                         nf(s_['J'] - nom['J'], 1) if s_.get('J') else '--',
+                         nf(dd.get('dJ_dlimit', 0) * (s_['rated'] - 32.), 1)])
+    rows.sort(key=lambda r: float(r[0].replace(',', '.')))
+    if rows:
+        T += ("\\textbf{Batas motor LR.} v10 membaca rating 32\\,MW (Siemens 2020) sebagai daya listrik, sehingga batas daya poros "
+              "$32 \\times 0{,}97 = 31{,}04$\\,MW dengan efisiensi motor 0,97 \\textbf{[asumsi]}. Batas motor digeser ke 31 dan 33\\,MWe, "
+              "semua variabel operasi dioptimasi ulang:\n\n")
+        T += tab('l l r r r', ['Batas (MWe)', 'Valid', '$J^*$ (USD/jam)', 'Selisih', 'Linear (harga bayangan)'], rows, small=True)
+        T += ("\nHarga bayangan memperkirakan selisih dengan baik; manfaat tiap MWe tambahan sedikit menurun. Galat efisiensi motor "
+              f"$\\pm$0,01 setara $\\pm${nf(32. * 0.01 / 0.97, 2)}\\,MWe, sekitar $\\pm${nf(abs(dd.get('dJ_dlimit', 0)) * 32. * 0.01 / 0.97, 0)}\\,USD/jam. "
+              "Menurut IEC 60034-1 (klausul 5.5.3), rated output motor adalah daya mekanis yang tersedia di poros. Bila 32\\,MW dibaca "
+              "dengan cara itu, batas daya poros LR 32\\,MW, setara 33,0\\,MWe pada tabel: $J^*$ sekitar 35\\,USD/jam lebih rendah. "
+              "Cara baca ini diputuskan di tingkat kilang, karena mengubah titik dasar semua subsistem.\n\n")
+    ua = B['sections']['LCHX']['UA']; du = sh.get('LCHX.UA+', {})
+    if du:
+        T += (f"\\textbf{{UA LCHX.}} Batas UA 1,08 $\\times$ desain adalah \\textbf{{[asumsi]}}; tiap 1\\,\\% UA bernilai "
+              f"{nf(abs(du['dJ_dlimit']) * 0.01 * ua, 1)}\\,USD/jam (harga bayangan langkah 8).\n\n")
+    T += ("\\textbf{FF-1 dan komposisi LR.} Pada titik dasar lama, optimum komposisi LR menurunkan $J^*$ hanya 6,2\\,USD/jam, terkecil "
+          "di antara tiga loop; make-up FF-1 dengan gas alam menambah biaya 0,55\\,USD/jam per 0,1\\,\\% inventori. Komposisi LR bisa "
+          "digeser dengan make-up etana dan propana dari System~26. Dihitung ulang di titik terkoreksi bersama studi komposisi.\n")
+    return T
+
+
+def summary_lr(M, B, sm):
+    zlr = sm['z']['lr']; fe = B['feed']
+    rows = [('Komposisi umpan', ' / '.join(nf(100 * v, 2) for v in fe['z']) + '\\,\\%-mol', 'Terkonfirmasi', 'Jensen (2003, Tabel E.1)'),
+            ('Laju umpan', f"{nf(fe['F'], 1)} mol/s", 'Terkonfirmasi', 'Jensen (2003, Tabel E.5)'),
+            ('Komposisi LR C$_1$/C$_2$/C$_3$', ' / '.join(nf(100 * v, 2) for v in zlr[1:]) + '\\,\\%', 'Sebagian', 'Jensen (2003) desain; komposisi operasi tidak dipublikasikan'),
+            ('Batas motor LR', '32\\,MW', 'Sebagian', 'angka: Siemens (2020); v10 membacanya sebagai daya listrik, IEC 60034-1 (5.5.3): daya poros'),
+            ('Superheat minimum', '10\\,K', 'Sebagian', 'Jensen \\& Skogestad (2006)'),
+            ('Tekanan hisap LR minimum', '2\\,bar', 'Sebagian', 'Jensen \\& Skogestad (2006)'),
+            ('Tekanan tinggi maksimum', '60\\,bar', 'Sebagian', 'Jensen \\& Skogestad (2006)'),
+            ('Efisiensi isentropik kompresor', '0,82', 'Belum', '\\textbf{[asumsi]}, lihat subsistem PR'),
+            ('UA maksimum LCHX', '1,08 $\\times$ UA desain', 'Belum', 'margin v10 \\textbf{[asumsi]}'),
+            ('$\\Delta T_{\\mathrm{min}}$', '2\\,K', 'Belum', 'praktik industri 2--3\\,K'),
+            ('Suhu keluar pendingin akhir', f"{nf(B['Tsw'], 0)}\\,°C", 'Sebagian', 'Jensen (2003, §2.2)'),
+            ('Efisiensi motor / turbin gas', '0,97 / 0,42', 'Belum', '0,97 \\textbf{[asumsi]}; 0,42 NTNU TEP10'),
+            ('Galat ukur daya motor', '0,5\\,\\%', 'Belum', '\\textbf{[asumsi]}'),
+            ('Harga gas, faktor emisi, harga CO$_2$', '9 USD/MMBtu; 53,06 kg/MMBtu; 86,69 EUR/t', 'Terkonfirmasi', 'pembimbing; US EPA (2024); S\\&P Global (2026)'),
+            ('Kurs', '1,10\\,USD/EUR', 'Belum', '\\textbf{[asumsi]}'),
+            ('Laju FF-1 (dasar)', '0', 'Sebagian', 'v10'),
+            ('Kapasitas panas dan pipa (dinamik)', '--', 'Belum', '\\textbf{[asumsi]}'),
+            ('Persamaan keadaan', 'Peng--Robinson', 'Terkonfirmasi', 'metode standar; dipilih pembimbing'),
+            ('Jumlah interval per seksi', '8', 'Belum', 'pilihan numerik \\textbf{[asumsi]}')]
+    s, cnt = summary_table(rows)
+    T = "\\clearpage\n\\pt{Ringkasan angka dan asumsi}\n"
+    T += ("{\\small\\textbf{Terkonfirmasi}: ada sumber yang cocok dengan angka dan cara pakainya. \\textbf{Sebagian}: ada sumber, tetapi "
+          "untuk alat, kilang, atau kondisi lain. \\textbf{Belum}: belum ada sumber.}\n\n") + s
+    T += (f"\nJumlah: {cnt['Terkonfirmasi']} Terkonfirmasi, {cnt['Sebagian']} Sebagian, {cnt['Belum']} Belum (alat 1: 7/11/8). "
+          "Yang paling menentukan optimum LR: batas motor LR 32\\,MW (aktif) dan cara membacanya (daya listrik atau daya poros), UA LCHX, dan suhu "
+          "LNG $-155$\\,°C lewat pembagian beban LR--SR.\n")
+    return T
+
+
+def naskah_lr(M, B, C, S, K, Q, MS, SE, DY, R, G):
+    nom = B['nominal']; x = nom['x']; Wl = nom['W']['LR']; sh = B.get('shadow', {})
+    singles = [r for r in Q['nonlinear'] if r['cv'] != 'H' and all(v is not None for v in r['loss'].values())]
+    pick = min(singles, key=lambda r: max(r['loss'].values()))
+    orl = [r for r in K.get('own_released', {}).values() if r.get('x')]
+    T = f"{{\\large\\bfseries Naskah presentasi: subsistem {M['name']}}}\\\\[2pt]\nUrutan bicara mengikuti dokumen langkah 1--12.\n\n"
+    T += "\\begin{enumerate}[leftmargin=*]\n"
+    T += ("\\item \\textbf{Batas.} Siklus LR lengkap: kompresor LR, pendingin akhir, katup ekspansi, LCHX, dan FF-1. LR didinginkan "
+          "dulu oleh PR; $T_{\\mathrm{ng,2}}$ dan laju SR adalah masukan, $T_{\\mathrm{ng,3}}$ adalah keluaran bagi SR.\n")
+    T += (f"\\item \\textbf{{Angka utama.}} Gas alam masuk LCHX {tc(x['Tng2'])}\\,°C, keluar {tc(x['Tng3'])}\\,°C. Daya LR {nf(Wl, 2)}\\,MW, "
+          f"{nf(100 * Wl / nom['W_MW'], 0)}\\,\\% dari biaya kilang. Motor LR tepat pada batas 32\\,MWe.\n")
+    T += "\\item \\textbf{Model.} LCHX delapan interval, Peng--Robinson, UA dari LMTD. Empat variabel, tiga constraint aktif, satu arah bebas.\n"
+    T += (f"\\item \\textbf{{Constraint termahal di LR.}} Batas motor: {nf(abs(sh.get('lr.motor+', {}).get('dJ_dlimit', 0)), 1)}\\,USD/jam per MWe. "
+          "Ini satu-satunya batas mesin putar yang aktif di kilang.\n")
+    T += ("\\item \\textbf{Kopling.} Harga linear pada $T_{\\mathrm{ng,3}}$ dan laju LR hampir nol karena daya LR terkunci di batas motor. "
+          + (f"Bila batas loop lain dilepas, LR memilih tekanan tinggi lebih rendah dan biaya kilang naik {nf(orl[0]['J'] - nom['J'], 0)}\\,USD/jam. "
+             if orl else '') + "LR dioptimasi di model kilang.\n")
+    T += "\\item \\textbf{Contour dan sapuan.} Lihat bentuk $J$ terhadap $T_{\\mathrm{ng,2}}$ dan $T_{\\mathrm{ng,3}}$; sebut batas feasible.\n"
+    T += "\\item \\textbf{IPOPT dan verifikasi.} Multistart dan grid sama dengan subsistem PR: optimum tunggal, flash cocok.\n"
+    T += (f"\\item \\textbf{{SOC.}} CV LR: {cvtex(pick['cv'][2])}. Loss terbesar {nf(max(pick['loss'].values()), 1)}\\,USD/jam untuk set lengkap; "
+          "$P_{\\mathrm{LR,h}}$ sebagai CV LR memberi sekitar 40\\,USD/jam.\n")
+    T += "\\item \\textbf{Dinamik.} Superheat LR dan tekanan hisap LR; daya motor dipegang di batas; SIMC dipakai.\n"
+    T += ("\\item \\textbf{Sensitivitas.} Batas motor 31 dan 33\\,MWe: biaya naik dan turun sekitar 37\\,USD/jam per MWe. Rating 32\\,MW "
+          "dibaca v10 sebagai daya listrik; menurut IEC 60034-1 rating motor adalah daya poros, dan dengan bacaan itu $J^*$ sekitar "
+          "35\\,USD/jam lebih rendah.\n")
+    T += "\\end{enumerate}\n"
+    return T
+
+
+TEXT['lr'] = text_lr
+NASKAH['lr'] = naskah_lr
 
 if __name__ == '__main__':
     build(sys.argv[1])

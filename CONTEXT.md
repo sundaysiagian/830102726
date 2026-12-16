@@ -670,7 +670,9 @@ templates in `course/templates/`):
   SR alone would lower P_SR,h to 58.86 bar, the plant keeps 60 bar: SR optimised in the plant model. CV for the SR
   direction P_SR,m. Plant data check `results/loop_sr_opcheck.json`: as-operated SR composition reproduces the
   receiver temperature (-156.8 vs -157 C).
-- **Next after GOY's re-nudge:** D LR loop; E plant-level redo at the corrected point (SOC, robust back-off,
+- **D (done):** LR loop → `equipment/09-lr-loop/`. LR motor (32 MW) is the only active machine limit (37.5 USD/h per MWe);
+  LR optimised in the plant model; CV T_ng,3. Decide in E: motor ratings as shaft power (IEC 60034-1) or electrical (v10 now).
+- **Next after GOY's re-nudge:** E plant-level redo at the corrected point (SOC, robust back-off,
   RGA/dynamics, composition study) and the five old unit studies on v10; F B200/B300, website, study guide.
 
 ## 16. File map

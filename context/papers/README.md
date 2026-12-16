@@ -93,6 +93,11 @@ Downloaded from the authors' own pages; the link is the copy that was downloaded
 | waechter-biegler-2006-ipopt-preprint.pdf | Wächter & Biegler, On the implementation of an interior-point filter line-search algorithm for large-scale nonlinear programming (preprint, March 2004; published in Math. Program. 106, 25–57, 2006) | IPOPT: barrier method with filter line search, the NLP solver of model v10 | 1–9 | https://optimization-online.org/wp-content/uploads/2004/03/836.pdf |
 | andersson-2019-casadi-preprint.pdf | Andersson, Gillis, Horn, Rawlings & Diehl, CasADi – A software framework for nonlinear optimization and optimal control (preprint; published in Math. Program. Comput. 11, 1–36, 2019) | CasADi: symbolic modelling and the IPOPT interface used by model v10 | 19, 21–22 | https://optimization-online.org/wp-content/uploads/2018/01/6420.pdf |
 
+Standard (copy in W15\Sources, not in this public repo): IS/IEC 60034-1:2004 (identical to IEC 60034-1:2004), Rotating
+electrical machines, Part 1: Rating and performance, published by Public.Resource.Org,
+https://law.resource.org/pub/in/bis/S05/is.iec.60034.1.2004.pdf. Clause 5.5.3 (Motors), PDF page 27: "The rated output is the
+mechanical power available at the shaft". Used for the reading of the 32 MW LR motor rating (assumption A15).
+
 Not held (publisher copyright, no author copy found): Peng & Robinson (1976), Ind. Eng. Chem. Fundam. 15, 59–64
 (the equation of state is also given in every thermodynamics textbook indexed in `course/textbooks/`); Darby et al. (2011),
 J. Process Control 21 (RTO overview).
