@@ -129,14 +129,33 @@ class Fast:
 
     def solver(self, obj=None, tag=None):
         if tag not in self.solvers:
-            self.solvers[tag] = ca.nlpsol('s' + str(tag), 'ipopt', {'x': self.P.x, 'f': obj, 'g': self.P.g}, FAST_OPTS)
+            self.solvers[tag] = ca.nlpsol('s' + re.sub(r'\W', '_', str(tag)), 'ipopt', {'x': self.P.x, 'f': obj, 'g': self.P.g}, FAST_OPTS)
         return self.solvers[tag]
 
-    def solve(self, fix, x0=None, obj=None, tag=None, fallback=True, start_p=None, extra=None):
+    def shadow(self):
+        """Shadow prices at the base optimum: dJ/d(limit) = -lambda (IPOPT sign), in USD/h per unit of the
+        constraint (K, bar, MW, MW/K), for every active constraint kept by plant_active."""
+        P = self.P
+        l, h = P.bounds((0, 0, 0, 0)); a = P.nn
+        S = self.solver()
+        sol = S(x0=P.x0, lbx=l[:a], ubx=h[:a], lbg=l[a:], ubg=h[a:])
+        lam = np.r_[col(sol['lam_x']), col(sol['lam_g'])]
+        v = col(P.V(col(sol['x'])))
+        out = {}
+        for i in np.where((h > l) & (np.minimum(h - v, v - l) < 1e-5))[0]:
+            nm = P.names[i]
+            if _KEEP.search(nm) and not _DROP.search(nm):
+                out[nm + ('+' if h[i] - v[i] < v[i] - l[i] else '-')] = dict(dJ_dlimit=float(-lam[i] * 1000),
+                    limit=float(h[i] if h[i] - v[i] < v[i] - l[i] else l[i]), value=float(v[i]))
+        return out
+
+    def solve(self, fix, x0=None, obj=None, tag=None, fallback=True, start_p=None, extra=None, relax=()):
         P = self.P
         l, h = P.bounds((0, 0, 0, 0))
         for k, v in fix.items():
             i = P.n.xname.index(k); l[i] = h[i] = v
+        for k in relax:
+            i = P.names.index(k); l[i] = -np.inf; h[i] = np.inf
         a = P.nn
         S = self.solver(obj, tag)
         sol = S(x0=P.x0 if x0 is None else x0, lbx=l[:a], ubx=h[:a], lbg=l[a:], ubg=h[a:])
@@ -174,6 +193,12 @@ def base(L):
     d = LOOPDEF[L]
     out = dict(loop=L, nominal=record(m0, r0, L))
     out['sections'] = {s: ev(m0, m0.sec[s]) for s in d['sections'] if s in m0.sec}
+    out['cold_ends'] = {s: [float(m0.val(m0.cold[m0.sec[s]['cold']]['Tv'])), float(m0.val(m0.cold[m0.sec[s]['cold']]['Tout']))]
+                        for s in d['sections'] if s in m0.sec}
+    out['summary'] = {k: r0.get(k) for k in ('J', 'W_MW', 'z', 'P', 'Tng', 'F', 'motors', 'minDT', 'dW_kW', 'prLiq', 'extra')}
+    out['feed'] = p0['ng']; out['Tsw'] = p0['Tsw']; out['eta'] = p0['eta']
+    F = Fast(L)
+    out['shadow'] = F.shadow()
     out['site_sections'] = [list(s) for s in m0.sections]
     save(f'loop_{L}_base', out)
     print('base', L, out['nominal']['J'], out['nominal']['W_loop'], out['nominal']['active'])
@@ -266,69 +291,145 @@ def coupling(L):
         for c, v in prices.items():
             obj = obj + f * v * F.P.x[F.P.n.xname.index(c)]
         z, rec = F.solve(fix, obj=obj, tag=f'own{f}', fallback=False)
-        own[str(f)] = rec
+        rec.pop('z', None); own[str(f)] = rec
         print(L, 'own', f, rec.get('ok'), rec.get('valid'), rec.get('J'), {k: round(rec.get('x', {}).get(k, float('nan')), 3) for k in d['own']}, rec.get('active'))
+    # (3) the same with the operating limits of the other loops released (their equations and every
+    # temperature-approach limit kept): the loop then sees only its own constraints and the price.
+    OTHERS_LIM = {'pr': ['lr.superheat', 'sr.superheat', 'LCHX.UA', 'SCHX.UA', 'lr.motor', 'sr.motor'],
+                  'lr': ['pr1.superheat', 'pr2.superheat', 'sr.superheat', 'NGPC-MP.UA', 'NGPC-LP.UA', 'SCHX.UA', 'pr.motor', 'sr.motor', 'pr.cond'],
+                  'sr': ['pr1.superheat', 'pr2.superheat', 'lr.superheat', 'NGPC-MP.UA', 'NGPC-LP.UA', 'LCHX.UA', 'pr.motor', 'lr.motor', 'pr.cond']}[L]
+    rel = [k for k in OTHERS_LIM if k in F.P.names]
+    own_rel = {}
+    for f in (0.0, 0.7, 1.0, 1.3):
+        obj = Wown
+        for c, v in prices.items():
+            obj = obj + f * v * F.P.x[F.P.n.xname.index(c)]
+        z, rec = F.solve(fix, obj=obj, tag=f'own{f}', fallback=False, relax=rel)
+        rec.pop('z', None); own_rel[str(f)] = rec
+        print(L, 'own-released', f, rec.get('status'), rec.get('valid'), rec.get('J'), {k: round(rec.get('x', {}).get(k, float('nan')), 3) for k in d['own']}, rec.get('active'))
+    # (4) the loop's own power against each coupling variable with the other loops held (limits released)
+    slope = {}
+    for c in prices:
+        dc = 0.5 if c.startswith('Tng') else 0.005 * x0[c]
+        vals = {}
+        for s_ in (-2, -1, 1):
+            z, rec = F.solve(dict(fix, **{c: x0[c] + s_ * dc}), obj=Wown, tag='wown', fallback=False, relax=rel)
+            if rec.get('ok'): vals[s_] = sum(rec['W'][k] for k in d['W'])
+        if -1 in vals and -2 in vals:
+            slope[c] = dict(step=dc, values={str(k): v for k, v in vals.items()}, dWown_dc=(vals[-1] - vals[-2]) / dc)
+        print(L, 'own-slope', c, slope.get(c))
     save(f'loop_{L}_coupling', dict(loop=L, method=coupling.__doc__, x0=x0, W0=W0, Wown0=Wown0, prices=prices, fd=fd,
-                                    own=own, others_fixed=others))
+                                    own=own, own_released=own_rel, released=rel, others_fixed=others, own_slope=slope))
 
 
-def multistart(L, n=8, seed=7):
-    d = LOOPDEF[L]
-    p0, m0, r0 = start(L)
-    rng = np.random.default_rng(seed)
-    base_p = reconstruction(m0)
-    rows = []
-    for k in range(n):
-        q = deepcopy(base_p)
-        for i in range(4):                                   # every NG boundary temperature (Tng4 included)
-            if i < 3: q['Tng'][i] += rng.uniform(-5, 5)
-        for c in ('pr', 'lr', 'sr'):
-            for key in ('Pm', 'Pl'):
-                if key in q[c]: q[c][key] *= rng.uniform(0.9, 1.1)
-        m, r = solve_rel(q, log=print)
-        rec = record(m, r, L)
-        rec['start'] = dict(Tng=q['Tng'], P={c: {kk: q[c][kk] for kk in ('Ph', 'Pm', 'Pl') if kk in q[c]} for c in ('pr', 'lr', 'sr')})
-        rows.append(rec)
-        print(L, 'multistart', k, rec.get('ok'), good(rec), rec.get('J'))
-    save(f'loop_{L}_multistart', dict(loop=L, J0=r0['J'], points=rows))
+def multistart(L='pr'):
+    """Plant multistart at the corrected base, as control.Program.multistart (30 starts, the 12 temperatures
+    and pressures moved by up to 0.8 K / 0.1-1 bar times 1, 2, 3), solved with the 600-iteration NLP and
+    checked with the site flash. One run serves every loop document."""
+    F = Fast(L)
+    P = F.P
+    lab = ['Tng1', 'Tng2', 'Tng3', 'Tng4', 'pr.Ph', 'pr.Pm', 'pr.Pl', 'lr.Ph', 'lr.Pl', 'sr.Ph', 'sr.Pm', 'sr.Pl']
+    idx = [P.names.index(k) for k in lab]
+    rng = np.random.default_rng(2627)
+    runs = []
+    for i in range(30):
+        x = P.x0.copy()
+        fac = (i // 10 + 1)
+        x[idx] += rng.uniform(-1., 1., len(idx)) * fac * np.array([.8, .8, .8, .3, .6, .25, .12, .6, .10, 1., .8, .12])
+        x = np.clip(x, P.lo[:P.nn], P.hi[:P.nn])
+        z, rec = F.solve({}, x0=x, fallback=False)
+        rec.update(n=i + 1, start=dict(zip(lab, x[idx].tolist())))
+        runs.append(rec)
+        print('multistart', i + 1, rec.get('status'), rec.get('valid'), round(rec.get('J') or float('nan'), 3))
+    save('multistart_released', dict(labels=lab, J0=F.r0['J'], runs=runs))
 
 
-CAND = {'pr': ['Tng1', 'Tng2', 'pr.Pm', 'pr.Pl', 'F.pr1', 'F.pr2', 'PR.Tmix'],
-        'lr': ['Tng3', 'lr.Ph', 'lr.Pl', 'F.lr', 'LR.T2'],
-        'sr': ['sr.Pm', 'sr.Pl', 'F.sr', 'SR1.T2']}
+CAND = {'pr': ['Tng1', 'Tng2', 'pr.Pm', 'pr.Pl', 'F.pr1', 'F.pr2', 'PR.Tmix', 'F.pr1/F.ng', 'F.pr2/F.ng'],
+        'lr': ['Tng3', 'lr.Ph', 'lr.Pl', 'F.lr', 'LR.T2', 'F.lr/F.ng'],
+        'sr': ['sr.Pm', 'sr.Pl', 'F.sr', 'SR1.T2', 'F.sr/F.ng']}
 NFREE = {'pr': 2, 'lr': 1, 'sr': 1}
+
+
+class Ext:
+    """control.Local with the feed flow added to the measurements, so that a flow ratio F/F_ng (held by a
+    ratio controller) is a candidate CV: c = F - r0*F_ng, linear in the states, nominal value 0."""
+    def __init__(self, P):
+        self.P = P
+        self.Lc = Lc = Local(P)
+        self.ifeed = P.ids[0]
+        self.names = Lc.names + ['F.ng']
+        self.sel = Lc.sel + [self.ifeed]
+        self.S = np.eye(P.nn)[self.sel]
+        self.y0 = np.r_[Lc.y0, P.x0[self.ifeed]]
+        k = Lc.free
+        self.Gy = np.r_[Lc.Gy, np.zeros((1, k))]
+        self.F = np.r_[Lc.F, [[Lc.dscale[0], 0., 0., 0.]]]
+        self.sigma = np.r_[Lc.sigma, .01 * self.y0[-1]]
+        self.A = self.F @ self.F.T + np.diag(self.sigma ** 2)
+        self.Juu = Lc.Juu
+        self.R = np.linalg.cholesky(Lc.Juu)
+
+    def row(self, c):
+        e = np.zeros(len(self.names))
+        if '/' in c:
+            num = c.split('/')[0]
+            e[self.names.index(num)] = 1.; e[-1] = -self.y0[self.names.index(num)] / self.y0[-1]
+        else:
+            e[self.names.index(c)] = 1.
+        return e
+
+    def metric(self, cvs):
+        Hs = np.array([self.row(c) for c in cvs])
+        G = Hs @ self.Gy
+        if np.linalg.cond(G) > 1e7: return None
+        h = np.linalg.solve(G, Hs)
+        v = h @ self.A @ h.T
+        return float(np.trace(v @ self.Juu) / 2), float(np.linalg.eigvalsh(self.R.T @ v @ self.R)[-1] / 2)
+
+    def designH(self):
+        H = np.linalg.solve(self.A, self.Gy).T
+        H = np.linalg.solve(H @ self.Gy, H)
+        v = H @ self.A @ H.T
+        return H, (float(np.trace(v @ self.Juu) / 2), float(np.linalg.eigvalsh(self.R.T @ v @ self.R)[-1] / 2))
+
+    def simulate(self, H, d):
+        """As Local.simulate (active constraints at their limits, H y held at its nominal value, Newton)."""
+        P, Lc = self.P, self.Lc
+        l, h = P.bounds(d)
+        z = P.x0.copy()
+        t = Lc.t0.copy()
+        for i in P.ids + [P.ic]: t[list(Lc.idx).index(i)] = l[i]
+        target = H @ self.y0
+        J = csc_matrix(H @ self.S)
+        for _ in range(20):
+            err = np.r_[col(Lc.E(z)) - t, H @ z[self.sel] - target]
+            if max(abs(err)) < 1e-8: return z
+            if not np.isfinite(err).all(): return None
+            try: z -= splu(stack([Lc.a(z).sparse(), J], format='csc')).solve(err)
+            except RuntimeError: return None
+        return None
 
 
 def soc(L):
     """Exact local method (Alstad, Skogestad & Hori 2009) at the corrected base: 12 active constraints held,
-    4 unconstrained directions (PR 2, LR 1, SR 1). Every choice of 2 PR + 1 LR + 1 SR candidate CVs is
-    scored with the average and worst-case loss (disturbances scaled as control.Local, measurement noise as
-    the plant benchmark: 1 K, 0.2 bar on low pressures, 1 % on flows). The best sets are then checked
-    nonlinearly: CVs held at their nominal setpoints (Local.simulate) against the re-optimised plant for the
-    eight disturbances of DSET."""
+    4 unconstrained directions (PR 2, LR 1, SR 1). Candidates: the loop's measurements and the flow ratios
+    F/F_ng. Every choice of 2 PR + 1 LR + 1 SR candidates is scored with the average and worst-case loss
+    (disturbances scaled as control.Local; noise 1 K, 0.2 bar on low pressures, 1 % on flows). The best
+    sets and the combination H of all measurements are then checked nonlinearly: CVs held at their nominal
+    values against the re-optimised plant for the eight disturbances of DSET."""
     F = Fast(L)
     P = F.P
-    Lc = Local(P)
-    names = Lc.names
-    A = Lc.F @ Lc.F.T + np.diag(Lc.sigma ** 2)
-    R = np.linalg.cholesky(Lc.Juu)
-
-    def metric(sel):
-        G = Lc.Gy[sel]
-        if np.linalg.cond(G) > 1e7: return None
-        h = np.linalg.solve(G, np.eye(len(names))[sel])
-        v = h @ A @ h.T
-        return float(np.trace(v @ Lc.Juu) / 2), float(np.linalg.eigvalsh(R.T @ v @ R)[-1] / 2)
+    X = Ext(P)
     rows = []
     for pr2 in itertools.combinations(CAND['pr'], NFREE['pr']):
         for lr1 in CAND['lr']:
             for sr1 in CAND['sr']:
                 cv = list(pr2) + [lr1, sr1]
-                mt = metric([names.index(c) for c in cv])
+                mt = X.metric(cv)
                 if mt: rows.append(dict(cv=cv, avg=mt[0], worst=mt[1]))
     rows.sort(key=lambda t: t['avg'])
-    Hd = Lc.designH(Lc.sigma)
-    FN = float(F.m0.val(F.m0.feed))
+    H, Hm = X.designH()
+    FN = float(P.x0[X.ifeed])
     cases = [('nominal', (0, 0, 0, 0))] + DSET
     opt = {}
     for tag, dd in cases:
@@ -337,31 +438,124 @@ def soc(L):
         au = P.audit(z) if info['ok'] else {}
         opt[tag] = dict(J=info['J'], ok=info['ok'], d=dv, mismatch=[str(t) for t in au.get('mismatch', [])])
     checks = []
-    for t in rows[:6] + [dict(cv='H', avg=Hd['metrics'][0], worst=Hd['metrics'][1])]:
-        H = Hd['H'] if t['cv'] == 'H' else np.eye(len(names))[[names.index(c) for c in t['cv']]]
+    for t in rows[:8] + [dict(cv='H', avg=Hm[0], worst=Hm[1])]:
+        Hs = H if t['cv'] == 'H' else np.array([X.row(c) for c in t['cv']])
         loss = {}
         for tag, dd in cases:
-            z = Lc.simulate(H, opt[tag]['d'])
+            z = X.simulate(Hs, opt[tag]['d'])
             loss[tag] = None if z is None else float(P.J(z)) - opt[tag]['J']
         checks.append(dict(cv=t['cv'], avg=t['avg'], worst=t['worst'], loss=loss))
         print(L, 'soc', t['cv'], round(t['avg'], 2), {k: (round(v, 2) if v is not None else None) for k, v in loss.items()})
+    best = rows[0]['cv']
     loopbest = {}
-    for k in ('pr', 'lr', 'sr'):
-        best = rows[0]['cv']
-        idx = {'pr': [0, 1], 'lr': [2], 'sr': [3]}[k]
-        alt = []
-        for r_ in rows:
-            same = all(r_['cv'][j] == best[j] for j in range(4) if j not in idx)
-            if same: alt.append(dict(cv=[r_['cv'][j] for j in idx], avg=r_['avg'], worst=r_['worst']))
-        loopbest[k] = alt
-    save(f'loop_{L}_soc', dict(loop=L, method=soc.__doc__, names=names, free=Lc.free, eig=np.linalg.eigvalsh(Lc.Juu).tolist(),
-                               basis=Lc.data['independent'], noise=dict(zip(names, Lc.sigma.tolist())), ranking=rows[:40],
-                               n_sets=len(rows), H=dict(metrics=Hd['metrics'], H=Hd['H'].tolist()), optimum=opt,
-                               nonlinear=checks, per_loop=loopbest, active=Lc.data['active']))
+    for k, idx in (('pr', [0, 1]), ('lr', [2]), ('sr', [3])):
+        loopbest[k] = [dict(cv=[r_['cv'][j] for j in idx], avg=r_['avg'], worst=r_['worst']) for r_ in rows
+                       if all(r_['cv'][j] == best[j] for j in range(4) if j not in idx)]
+    save(f'loop_{L}_soc', dict(loop=L, method=soc.__doc__, names=X.names, free=X.Lc.free, eig=np.linalg.eigvalsh(X.Juu).tolist(),
+                               basis=X.Lc.data['independent'], noise=dict(zip(X.names, X.sigma.tolist())), ranking=rows[:60],
+                               n_sets=len(rows), H=dict(metrics=list(Hm), H=H.tolist()), optimum=opt,
+                               nonlinear=checks, per_loop=loopbest, active=X.Lc.data['active'],
+                               single_best={k: sorted(v, key=lambda t: t['avg'])[:6] for k, v in loopbest.items()}))
+
+
+def repair(L, which='contour'):
+    """Second pass over a map or sweep: (1) a point held by a phase guard (a '.valid' constraint active) is
+    solved again with the binding guards released (solve_free, LESSONS 13) and replaced if valid and cheaper;
+    (2) an isolated outlier (more than 3 times its worst valid neighbour and 50 USD/h above it) is solved
+    again from each valid neighbour's solution."""
+    F = Fast(L)
+    D = load(f'loop_{L}_{which}')
+    pts = D['points']
+    key = (lambda p: (p['i'], p['j'])) if which == 'contour' else (lambda p: round(p['v'], 6))
+    J0 = D['J0']
+    by = {key(p): p for p in pts}
+    axes = D['axes'] if which == 'contour' else [D['var']]
+    def fixof(p):
+        return {axes[0]: p['a'], axes[1]: p['b']} if which == 'contour' else {axes[0]: p['v']}
+    changed = 0
+    for p in pts:
+        if not p.get('valid') or p.get('src') == 'base': continue
+        guards = [c for c in p.get('active', []) if 'valid' in c]
+        if not guards: continue
+        fx = fixof(p)
+        m, r = solve_free(with_fix(reconstruction(F.m0), fx), extra=F.r0.get('extra', {}), fix=fx, log=print)
+        rec = record(m, r, L)
+        if rec.get('ok'): rec['valid'] = good(rec)
+        print(L, 'repair-guard', key(p), guards, round(p['J'] - J0, 2), '->', rec.get('valid'), round((rec.get('J') or float('nan')) - J0, 2))
+        if rec.get('valid') and rec['J'] < p['J'] - 1e-3:
+            rec.update({k: p[k] for k in ('i', 'j', 'a', 'b', 'v') if k in p}); rec['src'] = 'repair-release'; rec['was'] = p['J']
+            p.clear(); p.update(rec); changed += 1
+    if which == 'contour':
+        for p in pts:
+            if not p.get('valid'): continue
+            nb = [by.get((p['i'] + di, p['j'] + dj)) for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+            nb = [q for q in nb if q and q.get('valid')]
+            if not nb: continue
+            worst = max(q['J'] - J0 for q in nb)
+            dJ = p['J'] - J0
+            if dJ > 3 * max(worst, 1.) and dJ > worst + 50:
+                best = None
+                for q in nb:
+                    zq, rq = F.solve(fixof(q), fallback=False)
+                    if zq is None or not rq.get('valid'): continue
+                    z, rec = F.solve(fixof(p), x0=zq, fallback=False)
+                    if rec.get('valid') and (best is None or rec['J'] < best['J']): rec.pop('z', None); best = rec
+                print(L, 'repair-outlier', key(p), round(dJ, 2), '->', None if best is None else round(best['J'] - J0, 2))
+                if best and best['J'] < p['J'] - 1e-3 and best['J'] - J0 <= 3 * max(worst, 1.) + 50:
+                    best.update({k: p[k] for k in ('i', 'j', 'a', 'b')}); best['src'] = 'repair-neighbour'; best['was'] = p['J']
+                    p.clear(); p.update(best); changed += 1
+                else:
+                    p['valid'] = False; p['src'] = 'outlier'; changed += 1
+    else:
+        v0 = D['v0']
+        for side in (1, -1):
+            seq = sorted([p for p in pts if (p['v'] - v0) * side > 1e-9], key=lambda p: abs(p['v'] - v0))
+            prev, dead = 0.0, False
+            for p in seq:
+                if dead or not p.get('valid'):
+                    dead = True
+                    if p.get('valid'): p['valid'] = False; p['src'] = 'beyond'; changed += 1
+                    continue
+                dJ = p['J'] - J0
+                if dJ > max(3 * max(prev, 1.), prev + 50):
+                    p['valid'] = False; p['src'] = 'outlier'; dead = True; changed += 1
+                    continue
+                prev = dJ
+    D['repaired'] = changed
+    save(f'loop_{L}_{which}', D)
+    print('repaired', changed)
+
+
+def sens(L):
+    """Sensitivity cases of the open assumptions (context/research/2026-12-16-hammerfest-assumptions.md)."""
+    p0, m0, r0 = start(L)
+    cases = {'pr': [('eta0.90', 'eta', 0.90, {})],
+             'sr': [('sr_as_operated', 'zsr', [0.111, 0.535, 0.354, 0.0], {}), ('srPl4.1', None, None, {'sr.Pl': 4.1})],
+             'lr': []}[L]
+    out = {}
+    for tag, kind, val, fix in cases:
+        p, ex = reconstruction(m0), dict(r0.get('extra', {}))
+        steps = 4 if kind == 'zsr' else 1
+        z0 = np.asarray(p['sr']['z'], float)
+        for k in range(1, steps + 1):
+            q = deepcopy(p)
+            if kind == 'eta': q['eta'] = val
+            if kind == 'zsr': q['sr'] = dict(q['sr'], z=(z0 + (np.asarray(val) - z0) * k / steps).tolist())
+            if fix: q = with_fix(q, fix)
+            m, r = solve_free(q, extra=ex, fix=fix or None, log=print)
+            print(L, 'sens', tag, k, r.get('ok'), good(r) if r.get('ok') else False, r.get('J'))
+            if not r.get('ok'): break
+            p, ex = reconstruction(m), r.get('extra', {})
+        rec = record(m, r, L)
+        if r.get('ok'): rec.update(valid=good(r), z=r.get('z'), P=r.get('P'), Tng=r.get('Tng'), F=r.get('F'))
+        out[tag] = rec
+    save(f'loop_{L}_sens', out)
 
 
 if __name__ == '__main__':
     t0 = time.perf_counter()
     L, task = sys.argv[1], sys.argv[2]
-    dict(base=base, contour=contour, sweep=sweep, coupling=coupling, multistart=multistart, soc=soc)[task](L)
+    if task.startswith('repair'):
+        repair(L, task.split('-')[1] if '-' in task else 'contour'); print('done', L, task, round(time.perf_counter() - t0, 1), 's'); sys.exit()
+    dict(base=base, contour=contour, sweep=sweep, coupling=coupling, multistart=multistart, soc=soc, sens=sens)[task](L)
     print('done', L, task, round(time.perf_counter() - t0, 1), 's')
