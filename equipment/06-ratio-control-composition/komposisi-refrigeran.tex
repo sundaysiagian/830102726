@@ -20,7 +20,7 @@ Dokumen ini menjawab tiga pertanyaan. Pertama, ke arah mana komposisi tiap refri
 \begin{itemize}
 \item \textbf{Basis} (komposisi Jensen 2003, basis Statoil): $J^*$ = 18.219,95 USD/jam, $W$ = 139,519 MW.
 \item \textbf{Arah turun: refrigeran lebih berat di ketiga loop} — PR lebih banyak C3, LR lebih sedikit C1 dan lebih banyak C3, SR lebih sedikit N2 dan lebih banyak C2 (Tabel \ref{t:swap}, Gambar \ref{f:pr} dan \ref{f:cont}). Arah ini sama dengan optimum Jensen \& Skogestad (2006).
-\item \textbf{Optimum komposisi} (tiga loop bebas, hanya komponen yang sudah ada di tiap loop): $J^*$ = 18.084,26 USD/jam, yaitu −135,7 USD/jam (−0,74 \%), $W$ = 138,480 MW (−1,039 MW). Per loop: PR −30,4, LR −8,4, SR −114,3 USD/jam; jumlahnya −153,1 USD/jam. Optimum gabungan lebih kecil daripada jumlah per loop (selisih 17,4 USD/jam): komposisi ketiga loop saling memengaruhi, jadi komposisi dioptimasi bersama, bukan per loop.
+\item \textbf{Optimum komposisi} (tiga loop bebas, hanya komponen yang sudah ada di tiap loop): $J^*$ = 18.056,70 USD/jam, yaitu −163,3 USD/jam (−0,90 \%), $W$ = 138,268 MW (−1,250 MW). Per loop: PR −30,4, LR −8,4, SR −114,3 USD/jam; jumlahnya −153,1 USD/jam. Jumlah itu dekat dengan optimum gabungan, jadi biaya ketiga loop hampir terpisah terhadap komposisi.
 \item \textbf{Ketiga sumber make-up pada P\&ID kaya metana}: NG untuk FF-1 dan FF-2, produk cair tanpa N2 dari System 27 untuk FF-3. Dengan outlet yang mengeluarkan refrigeran berkomposisi loop, setiap make-up menggeser loop ke arah metana dan menaikkan $J$: per 0,1 \% inventori yang diganti, FF-3 +10,34, FF-1 +0,83, FF-2 +1,15 USD/jam (Gambar \ref{f:mk}).
 \item \textbf{Konsekuensi untuk ratio control}: setpoint optimal ketiganya adalah make-up minimum, cukup untuk mengganti kehilangan refrigeran (batasan $\theta \ge 0$ aktif). Komposisi optimum yang lebih berat dicapai lewat jalur lain: etana dan propana diproduksi di lokasi (System 26; Bellona 2020, Offshore Magazine), nitrogen dari unit pemisah udara (OGJ 2007), dan loop refrigeran campuran lazim punya katup make-up komponen serta katup vent dan drain (paten US 10\,215\,487, US 12\,253\,306, US 12\,050\,057). Pemakaian C2/C3 System 26 untuk make-up refrigeran adalah inferensi {[ASUMSI]}.
 \item \textbf{Gangguan} (9 kasus, Tabel \ref{t:dist}): kenaikan $J$ akibat make-up positif di semua 22 titik yang konvergen (5 titik tidak konvergen), jadi make-up minimum tetap optimal. Lapisan SOC cepat v10 dirancang pada komposisi basis; bila komposisi digeser ke optimum, lapisan itu dihitung ulang pada komposisi baru.
@@ -74,7 +74,7 @@ Kasus & Grid terbaik & $\Delta J$ grid & Komposisi optimum IPOPT & $\Delta J^*$ 
 PR saja & C3 +15 \%-poin & −30,5 & PR 0,5921/0,4079 & −30,4 & −0,233 \\
 LR saja & C1 −1, C3 0 & −8,1 & LR 0,0793/0,8889/0,0318 & −8,4 & −0,064 \\
 SR saja & N2 0, C2 +3 & −114,5 & SR 0,0736/0,6192/0,3072 & −114,3 & −0,876 \\
-Tiga loop & — & — & PR 0,6671/0,3329; LR 0,0770/0,8898/0,0332; SR 0,0712/0,6299/0,2989 & −135,7 & −1,039 \\
+Tiga loop & — & — & PR 0,6423/0,3577; LR 0,0667/0,8829/0,0504; SR 0,0747/0,6138/0,3116 & −163,3 & −1,250 \\
 \bottomrule\end{tabular}\end{table}
 Komposisi basis: PR C2/C3 0,7314/0,2686; LR C1/C2/C3 0,0912/0,8756/0,0332; SR N2/C1/C2 0,0743/0,6488/0,2769. Optimum Jensen \& Skogestad (2006) untuk model dan batasan mereka: PR 0,377/0,623; LR 0,0402/0,8296/0,1302; SR 0,0455/0,5299/0,4245 (nilai dari PDF yang kurang jelas; perlu dicek ke versi penerbit). Arahnya sama; besarnya lebih kecil di v10 karena UA tetap, batas motor LR 32 MWe yang aktif, dan batas kondensasi PR. Optimum IPOPT dan titik grid terbaik berada di sel grid yang sama untuk ketiga loop; optimum IPOPT sedikit lebih rendah karena tidak terikat jarak grid 1 \%-poin.
 \section*{5. Arah make-up FF-1, FF-2, FF-3}
@@ -111,22 +111,22 @@ Untuk setiap gangguan dihitung: $J^*$ pada komposisi basis; $J^*$ dengan komposi
 \caption{Lapisan komposisi di bawah gangguan (USD/jam). Loss = selisih terhadap $x^*(d)$.}\label{t:dist}
 \begin{tabular}{@{}l r r r r r r r r@{}}\toprule
 Gangguan & $J^*$ basis & $J^*(x^*(0))$ & $J^*(x^*(d))$ & loss basis & loss $x^*(0)$ & FF-3 & FF-1 & FF-2 \\ \midrule
-nominal & 18.220,0 & 18.056,7 & 18.056,7 & 163,3 & 0,0 & +10,70 & +0,83 & +1,16 \\
-air laut −3 K & 17.640,8 & 17.535,9 & 17.518,6 & 122,2 & 17,3 & +11,39 & — & — \\
-air laut +3 K & — & 18.656,4 & 18.599,7 & — & 56,7 & — & — & — \\
-umpan −5 \% & 17.035,1 & 16.910,8 & 16.868,8 & 166,4 & 42,0 & +9,20 & +0,64 & +1,03 \\
-umpan +5 \% & 19.461,7 & 19.325,5 & 19.305,3 & 156,4 & 20,2 & +12,32 & +1,05 & +1,30 \\
-suhu umpan −5 K & 18.123,3 & 18.005,9 & 17.990,8 & 132,5 & 15,2 & +11,67 & +0,71 & +1,09 \\
-suhu umpan +5 K & 18.326,7 & 18.172,5 & 18.136,5 & 190,2 & 36,0 & +10,08 & +0,93 & +1,21 \\
-N2 umpan +0,5 \%-poin & 18.221,9 & 18.084,1 & 18.062,8 & 159,1 & 21,2 & +10,57 & +0,86 & +1,15 \\
-N2 umpan −0,5 \%-poin & 18.218,3 & 18.078,6 & 18.050,9 & 167,4 & 27,8 & +10,83 & +0,81 & +1,16 \\
+nominal & 18.220,0 & 18.057,7 & 18.057,7 & 162,3 & 0,0 & +10,70 & +0,83 & +1,16 \\
+air laut −3 K & 17.640,8 & 17.530,0 & 17.518,6 & 122,2 & 11,4 & +11,39 & — & — \\
+air laut +3 K & — & 18.614,4 & 18.589,2 & — & 25,2 & — & — & — \\
+umpan −5 \% & 17.035,1 & 16.887,2 & 16.871,2 & 164,0 & 16,1 & +9,20 & +0,64 & +1,03 \\
+umpan +5 \% & 19.461,7 & 19.327,0 & 19.303,5 & 158,2 & 23,6 & +12,32 & +1,05 & +1,30 \\
+suhu umpan −5 K & 18.123,3 & 18.003,8 & 17.994,5 & 128,8 & 9,3 & +11,67 & +0,71 & +1,09 \\
+suhu umpan +5 K & 18.326,7 & 18.138,7 & 18.136,7 & 190,0 & 2,0 & +10,08 & +0,93 & +1,21 \\
+N2 umpan +0,5 \%-poin & 18.221,9 & 18.070,7 & 18.063,9 & 158,1 & 6,9 & +10,57 & +0,86 & +1,15 \\
+N2 umpan −0,5 \%-poin & 18.218,3 & 18.055,5 & 18.051,8 & 166,5 & 3,7 & +10,83 & +0,81 & +1,16 \\
 \bottomrule\end{tabular}\end{table}
 Kolom FF-1/FF-2/FF-3: kenaikan $J^*$ per 0,1 \% inventori yang diganti make-up (kemiringan dari $\theta = 0$ ke $0{,}25$ \%). Semua positif berarti make-up minimum tetap optimal di bawah gangguan itu.
-Komposisi optimum bergeser dengan gangguan. Bila komposisi ditahan pada $x^*(0)$ lewat make-up komponen, loss terhadap $x^*(d)$ adalah 15,2–56,7 USD/jam; yang terbesar untuk laju umpan dan suhu air laut. Menahan komposisi basis kehilangan 122,2–190,2 USD/jam. Jadi bila komposisi dapat diatur, sebagian besar manfaatnya didapat dengan menahan $x^*(0)$, dan sisanya memerlukan CV lambat yang mengikuti air laut dan laju umpan (belum dipilih).
+Komposisi optimum bergeser dengan gangguan. Bila komposisi ditahan pada $x^*(0)$ lewat make-up komponen, loss terhadap $x^*(d)$ adalah 2,0–25,2 USD/jam; yang terbesar untuk laju umpan dan suhu air laut. Menahan komposisi basis kehilangan 122,2–190,0 USD/jam. Jadi bila komposisi dapat diatur, sebagian besar manfaatnya didapat dengan menahan $x^*(0)$, dan sisanya memerlukan CV lambat yang mengikuti air laut dan laju umpan (belum dipilih).
 \section*{8. Konsekuensi untuk struktur kontrol}
 \begin{itemize}
 \item Ratio control FF-1/FF-2/FF-3 dijaga pada make-up minimum (batasan aktif): pengganti kehilangan inventori.
-\item Komposisi adalah MV lambat lewat make-up komponen (C2/C3 dari System 26, N2 dari unit pemisah udara) dan vent/drain, bernilai sekitar 136 USD/jam pada kondisi nominal. Usulan: tahan komposisi di $x^*(0)$ dengan analyser; kolom loss $x^*(0)$ di Tabel \ref{t:dist} menunjukkan berapa yang hilang karena komposisi tidak diikutkan pada gangguan.
+\item Komposisi adalah MV lambat lewat make-up komponen (C2/C3 dari System 26, N2 dari unit pemisah udara) dan vent/drain, bernilai sekitar 163 USD/jam pada kondisi nominal. Usulan: tahan komposisi di $x^*(0)$ dengan analyser; kolom loss $x^*(0)$ di Tabel \ref{t:dist} menunjukkan berapa yang hilang karena komposisi tidak diikutkan pada gangguan.
 \item Lapisan SOC cepat dirancang pada komposisi basis. Bila komposisi digeser ke $x^*(0)$, CV dan setpoint lapisan cepat dihitung ulang pada titik itu.
 \item Hasil ini untuk model v10 dan asumsinya; ini bukan klaim tentang operasi pabrik Hammerfest.
 \end{itemize}
@@ -142,7 +142,7 @@ Komposisi optimum bergeser dengan gangguan. Bila komposisi ditahan pada $x^*(0)$
 \begin{tabular}{@{}p{7.2cm} p{8.6cm}@{}}\toprule
 Model & v10, Peng–Robinson, mode I, N = 8 interval per seksi, UA $\le 1{,}08\times$ desain, $\Delta T_\text{min} \ge 2$ K \\
 Basis & $J^*$ = 18.219,95 USD/jam, $W$ = 139,519 MW \\
-Optimum tiga loop & −135,7 USD/jam (−0,74 \%), −1,039 MW \\
+Optimum tiga loop & −163,3 USD/jam (−0,90 \%), −1,250 MW \\
 Optimum per loop & PR −30,4, LR −8,4, SR −114,3 USD/jam \\
 Make-up per 0,1 \% inventori & FF-3 +10,34, FF-1 +0,83, FF-2 +1,15 USD/jam \\
 {[ASUMSI]} System 27 & produk tanpa N2 = umpan v10 tanpa N2 (NRU hanya memisahkan N2) \\
