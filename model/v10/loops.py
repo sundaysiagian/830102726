@@ -197,6 +197,7 @@ def base(L):
                         for s in d['sections'] if s in m0.sec}
     out['summary'] = {k: r0.get(k) for k in ('J', 'W_MW', 'z', 'P', 'Tng', 'F', 'motors', 'minDT', 'dW_kW', 'prLiq', 'extra')}
     out['feed'] = p0['ng']; out['Tsw'] = p0['Tsw']; out['eta'] = p0['eta']
+    out['y'] = {k: xval(m0, k) for k in ('PR.Tmix', 'LR.T2', 'SR1.T2')}   # temperature measurements (K)
     F = Fast(L)
     out['shadow'] = F.shadow()
     out['site_sections'] = [list(s) for s in m0.sections]
@@ -527,29 +528,62 @@ def repair(L, which='contour'):
 
 
 def sens(L):
-    """Sensitivity cases of the open assumptions (context/research/2026-12-16-hammerfest-assumptions.md)."""
+    """Sensitivity cases of the open assumptions (context/research/2026-12-16-hammerfest-assumptions.md), each by
+    continuation in equal steps from the corrected base; every step is kept."""
     p0, m0, r0 = start(L)
-    cases = {'pr': [('eta0.90', 'eta', 0.90, {})],
-             'sr': [('sr_as_operated', 'zsr', [0.111, 0.535, 0.354, 0.0], {}), ('srPl4.1', None, None, {'sr.Pl': 4.1})],
+    cases = {'pr': [('eta0.90', 'eta', 0.90, 1)],
+             'sr': [('sr_as_operated', 'zsr', [0.111, 0.535, 0.354, 0.0], 4), ('srPl4.1', 'srPl', 4.1, 4)],
              'lr': []}[L]
     out = {}
-    for tag, kind, val, fix in cases:
+    for tag, kind, val, steps in cases:
         p, ex = reconstruction(m0), dict(r0.get('extra', {}))
-        steps = 4 if kind == 'zsr' else 1
-        z0 = np.asarray(p['sr']['z'], float)
+        z0 = np.asarray(p['sr']['z'], float); pl0 = xval(m0, 'sr.Pl')
+        trail = []
         for k in range(1, steps + 1):
-            q = deepcopy(p)
+            q = deepcopy(p); fix = None
             if kind == 'eta': q['eta'] = val
             if kind == 'zsr': q['sr'] = dict(q['sr'], z=(z0 + (np.asarray(val) - z0) * k / steps).tolist())
-            if fix: q = with_fix(q, fix)
-            m, r = solve_free(q, extra=ex, fix=fix or None, log=print)
-            print(L, 'sens', tag, k, r.get('ok'), good(r) if r.get('ok') else False, r.get('J'))
-            if not r.get('ok'): break
+            if kind == 'srPl':
+                fix = {'sr.Pl': pl0 + (val - pl0) * k / steps}; q = with_fix(q, fix)
+            m, r = solve_free(q, extra=ex, fix=fix, log=print)
+            ok = bool(r.get('ok')); v = good(r) if ok else False
+            st = dict(step=k, ok=ok, valid=v, J=r.get('J'))
+            if kind == 'zsr': st['z'] = q['sr']['z']
+            if fix: st['fix'] = fix
+            if ok: st.update(x={kk: xval(m, kk) for kk in OPV}, W_MW=r.get('W_MW'), active=plant_active(m))
+            trail.append(st)
+            print(L, 'sens', tag, k, ok, v, r.get('J'))
+            if not ok: break
             p, ex = reconstruction(m), r.get('extra', {})
-        rec = record(m, r, L)
-        if r.get('ok'): rec.update(valid=good(r), z=r.get('z'), P=r.get('P'), Tng=r.get('Tng'), F=r.get('F'))
-        out[tag] = rec
+        out[tag] = dict(steps=trail, target=val)
     save(f'loop_{L}_sens', out)
+
+
+def opcheck(L='sr'):
+    """Plant data check (Havtil 2023): SR liquid at the leak point upstream of turbine 25-CT-101, about 43 barg and
+    -151 C (pp. 3, 11, 14); receiver 25-VD-114 about 3.1 barg and -157 C (p. 10). Expansion from the first state to
+    4.1 bar absolute by valve (isenthalpic) and by expander (eta 0.81-0.89), Peng-Robinson flash of the site model,
+    for the design and the as-operated SR composition. Also the SR temperature after the valve of model v10 (liquid at
+    T_ng,4 and P_SR,h) at the model suction pressure and at the first step of the suction-pressure case."""
+    from optim.mfc import site
+    B = load(f'loop_{L}_base')
+    x = B['nominal']['x']
+    zd = B['summary']['z']['sr']
+    zo = [0.11, 0.53, 0.35, 0.]; zo = [v / sum(zo) for v in zo]
+    out = dict(method=opcheck.__doc__, P1_bar=43. + 1.013, T1_C=-151., P2_bar=3.1 + 1.013, reported_C=-157., cases={})
+    for tag, z in (('design', zd), ('as_operated', zo)):
+        T1, P1, P2 = K0 - 151., out['P1_bar'] * 1e5, out['P2_bar'] * 1e5
+        c = site.compress([(z, T1, P1, P2, 0.85)])[0]; h1 = c['h1']; T2s = c['T2s']
+        h2s = site.flash([(z, T2s, P2)])[0]['H']
+        r = {'z': z, 'valve_C': site.ph([(z, P2, h1)])[0]['T'] - K0, 'isentropic_C': T2s - K0}
+        for e in (0.81, 0.85, 0.89):
+            r[f'expander_{e}_C'] = site.ph([(z, P2, h1 - e * (h1 - h2s))])[0]['T'] - K0
+        out['cases'][tag] = r
+    hl = site.flash([(zd, x['Tng4'], x['sr.Ph'] * 1e5)])[0]['H']
+    pl0 = x['sr.Pl']; pl1 = pl0 + (4.1 - pl0) / 4
+    out['valve_model'] = {f'{pl:.3f}': site.ph([(zd, pl * 1e5, hl)])[0]['T'] - K0 for pl in (pl0, pl1, 4.1)}
+    save(f'loop_{L}_opcheck', out)
+    print(json.dumps(out['cases'], indent=1), out['valve_model'])
 
 
 if __name__ == '__main__':
@@ -557,5 +591,5 @@ if __name__ == '__main__':
     L, task = sys.argv[1], sys.argv[2]
     if task.startswith('repair'):
         repair(L, task.split('-')[1] if '-' in task else 'contour'); print('done', L, task, round(time.perf_counter() - t0, 1), 's'); sys.exit()
-    dict(base=base, contour=contour, sweep=sweep, coupling=coupling, multistart=multistart, soc=soc, sens=sens)[task](L)
+    dict(base=base, contour=contour, sweep=sweep, coupling=coupling, multistart=multistart, soc=soc, sens=sens, opcheck=opcheck)[task](L)
     print('done', L, task, round(time.perf_counter() - t0, 1), 's')

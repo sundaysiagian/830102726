@@ -656,6 +656,23 @@ templates in `course/templates/`):
 - **Risk**: step 2(d) can slip. Fallback for Thursday: complete inputs and outputs for every unit
   and full 12 steps for the main subsystems, with the rest scheduled for the Friday submission.
 
+### 15b. 16 Dec morning: clusters A–F (GOY 05:45 WIB: modelling first, documents after)
+- **A (done):** open assumptions settled from public sources, `context/research/2026-12-16-hammerfest-assumptions.md`;
+  every source in `papers/` (public) or W15\Sources (magazines), pages in `context/papers/README.md`.
+- **Mode I corrected:** the stored guard RPC-LP.sr5 = V! held the optimum (LESSONS 13). New base
+  `model/v10/results/mode_I_released.json`: J* 18,254.657 USD/h, 12 active constraints, 4 free directions
+  (PR 2, LR 1, SR 1). Everything computed on the old point (soc.json, robust SOC, rga/dynamics, composition
+  study, B200/B300 numbers) is to be redone in E/F.
+- **B (done):** PR loop on v10, `model/v10/loops.py` + `equipment/tools/loopdoc.py` → `equipment/07-pr-loop/`
+  (PDF, panduan, naskah). Coupling test: PR is not separable (interface T_ng,2 works both ways); SOC with
+  flow ratios: T_ng,2 and F_PR,LP/F_ng.
+- **C (done):** SR loop, same tools → `equipment/08-sr-loop/`. Coupling: F_SR locked by the shared exchangers;
+  SR alone would lower P_SR,h to 58.86 bar, the plant keeps 60 bar: SR optimised in the plant model. CV for the SR
+  direction P_SR,m. Plant data check `results/loop_sr_opcheck.json`: as-operated SR composition reproduces the
+  receiver temperature (-156.8 vs -157 C).
+- **Next after GOY's re-nudge:** D LR loop; E plant-level redo at the corrected point (SOC, robust back-off,
+  RGA/dynamics, composition study) and the five old unit studies on v10; F B200/B300, website, study guide.
+
 ## 16. File map
 
 **Root**:

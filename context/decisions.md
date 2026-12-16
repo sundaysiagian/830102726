@@ -318,3 +318,19 @@ document `equipment/06-ratio-control-composition/komposisi-refrigeran.pdf` (chec
   12 active constraints (the two guards drop out), 4 unconstrained directions: PR 2, LR 1, SR 1.
   Stored in model/v10/results/mode_I_released.json; loops.py starts from it. soc.json, the robust SOC,
   B200/B300 numbers and the composition study were computed on the old point: redo in cluster E/F.
+- Cluster B (PR loop) and C (SR loop) on v10 at the corrected point: `model/v10/loops.py`,
+  `equipment/tools/loopdoc.py` → `equipment/07-pr-loop/`, `equipment/08-sr-loop/` (PDF, panduan, naskah).
+  Neither loop is separable with a linear interface price: PR through T_ng,2 (two-way interface); SR because
+  F_SR is locked by the shared exchangers' heat balances and, with the other loops' limits released, SR alone
+  picks P_SR,h = 58.86 bar while the plant keeps the 60 bar bound active (about 9.8 USD/h by its shadow price).
+  Both are optimised inside the plant model. SOC (plant-wide, 4 free directions): T_ng,2 and F_PR,LP/F_ng (PR),
+  T_ng,3 (LR), P_SR,m (SR; T_SR1,2 equal, pressure measured directly); worst nonlinear loss 22.3 USD/h.
+- Plant data check (results/loop_sr_opcheck.json): SR liquid at 43 barg, -151 C expanded to 4.1 bara gives
+  -156.7 to -156.8 C (expander, eta 0.81-0.89) with the as-operated SR composition, against -157 C reported for
+  receiver 25-VD-114 (Havtil 2023, p. 10); the design composition gives 3-5 K warmer. Peng-Robinson and the
+  reported composition agree with the plant data. With the design composition the suction pressure of the plant
+  (4.1 bara) is not reachable: SR after the valve is warmer than LNG at -155 C.
+- Method and software papers downloaded as author copies (Alstad 2009, Halvorsen 2003, Alstad 2007, Jacobsen 2011,
+  Skogestad 2003 SIMC and 2004, Jensen & Skogestad 2007 I/II, Dirza 2024 x2, IPOPT and CasADi preprints).
+  Bauer (2012) stays out: ResearchGate refuses scripted downloads.
+

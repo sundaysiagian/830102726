@@ -47,7 +47,7 @@ VD = {'Tng1': 'suhu gas alam keluar NGPC-MP', 'Tng2': 'suhu gas alam keluar NGPC
       'Tng3': 'suhu gas alam keluar LCHX (masuk SCHX)', 'Tng4': 'suhu LNG keluar SCHX',
       'pr.Ph': 'tekanan tinggi PR (kondensor)', 'pr.Pm': 'tekanan tingkat MP PR', 'pr.Pl': 'tekanan tingkat LP PR',
       'lr.Ph': 'tekanan tinggi LR', 'lr.Pl': 'tekanan hisap LR', 'sr.Ph': 'tekanan tinggi SR',
-      'sr.Pm': 'tekanan antara SR (keluar SR1)', 'sr.Pl': 'tekanan hisap SR', 'F.pr1': 'laju PR ke tingkat MP',
+      'sr.Pm': 'tekanan antara SR, keluar SR1', 'sr.Pl': 'tekanan hisap SR', 'F.pr1': 'laju PR ke tingkat MP',
       'F.pr2': 'laju PR ke tingkat LP', 'F.lr': 'laju LR', 'F.sr': 'laju SR',
       'PR.Tmix': 'suhu campuran uap MP dan keluaran PR1 (hisap PR2)', 'LR.T2': 'suhu keluar kompresor LR',
       'SR1.T2': 'suhu keluar kompresor SR1'}
@@ -299,7 +299,8 @@ def build(L):
 
 LABELS = ('Tujuan.', 'Cara.', 'Hasil.', 'Temuan.', 'Arti.', 'Cek.', 'Kenapa', 'Batas.', 'Catatan.', 'Keputusan.',
           'Batas subsistem.', 'Derajat kebebasan.', 'Kopling.', 'Kontrol constraint aktif.', 'Arah bebas.', 'Back-off.',
-          'Model dinamik.', 'Komposisi.', 'Formulasi.', 'Multistart.')
+          'Model dinamik.', 'Komposisi', 'Formulasi.', 'Multistart.', 'Cek data operasi.', 'Tekanan hisap', 'Ekspander',
+          'FF-', 'Efisiensi kompresor.', 'Beban layanan')
 
 
 def panduan(src, dst):
@@ -328,19 +329,21 @@ TEXT, NASKAH = {}, {}
 
 
 # ------------------------------------------------------------------------------------------- shared pieces
-def coupling_text(M, K, own_vars):
+def coupling_text(M, K, own_vars, pin='', why=''):
     """Kopling paragraph from loop_<L>_coupling.json (Pak Risvan, 4 Dec)."""
     s = M['short']
     if not K or not K.get('prices'):
         return 'Uji kopling belum tersedia.\n'
     (c, lam), = list(K['prices'].items())[:1]
-    lamU = lam * CPRICE
+    x0c = K['x0'][c]
+    if c.startswith('Tng'):
+        per, sc, dlt = 'K', 1.0, f"$\\pm${nf(K['fd'][c]['delta'], 2)}\\,K"
+    else:
+        per, sc, dlt = '1\\,\\% laju', 0.01 * x0c, f"$\\pm${nf(100 * K['fd'][c]['delta'] / x0c, 1)}\\,\\%"
     t = (f"\\textbf{{Kopling.}} Aturan 4 Desember: biaya unit digabung bila terpisah pada antarmukanya; bila tidak, unit "
-         f"dioptimasi di dalam model kilang. Antarmuka {s} dengan subsistem lain adalah {VN[c]}. "
-         f"Harga antarmuka dihitung dari model kilang: {VN[c]} ditahan $\\pm${nf(K['fd'][c]['delta'], 2)}\\,"
-         f"{'K' if c.startswith('Tng') else unit(c)}, variabel lain dioptimasi ulang. Daya subsistem lain berubah "
-         f"{nf(lam, 3)}\\,MW per {'K' if c.startswith('Tng') else unit(c)} "
-         f"({nf(lamU, 1)}\\,USD/jam per {'K' if c.startswith('Tng') else unit(c)}).\n\n")
+         f"dioptimasi di dalam model kilang. Antarmuka utama {s} adalah {VN[c]}. Harga antarmuka dihitung dari model kilang: "
+         f"{VN[c]} ditahan {dlt}, variabel lain dioptimasi ulang. Daya subsistem lain berubah {nf(lam * sc, 3)}\\,MW per {per} "
+         f"({nf(lam * sc * CPRICE, 1)}\\,USD/jam per {per}).\n\n")
     rows = []
     for tag, title in (('own', 'batas operasi loop lain tetap'), ('own_released', 'batas operasi loop lain dilepas')):
         for f, rec in K.get(tag, {}).items():
@@ -352,22 +355,33 @@ def coupling_text(M, K, own_vars):
           f'objektifnya daya {s} ditambah harga $\\times$ {VN[c]}, untuk 0; 0,7; 1,0 dan 1,3 kali harga.\n\n')
     t += tab('l l L l l', ['Kasus', 'Faktor harga', 'Status IPOPT', VN[c] + ' optimum', 'Daya ' + s + ' (MW)'], rows, small=True)
     o = K.get('own', {}); orl = K.get('own_released', {})
-    same = all(abs(o[f]['x'][c] - K['x0'][c]) < 1e-3 for f in o if o[f].get('x'))
-    sl = K.get('own_slope', {}).get(c)
     t += '\n'
-    if same:
-        t += (f"Dengan batas operasi loop lain tetap, optimum {s} sama dengan optimum kilang untuk semua faktor harga, juga tanpa "
-              f"harga: {VN[c]} dikunci constraint aktif loop lain (UA LCHX dan daya motor LR) selama variabel loop lain ditahan. ")
+    oko = [f for f in o if o[f].get('x')]
+    if oko:
+        v = sorted(set(round(o[f]['x'][c], 3) for f in oko))
+        if len(v) == 1 and abs(v[0] - x0c) < 1e-3 * max(1, abs(x0c)):
+            t += (f"Dengan batas operasi loop lain tetap, optimum {s} sama dengan optimum kilang untuk semua faktor harga, juga tanpa "
+                  f"harga: selama variabel loop lain ditahan, {VN[c]} tidak bisa bergerak tanpa melanggar neraca energi penukar panas yang "
+                  f"dipakai bersama{' (LCHX, dengan UA LCHX dan daya motor LR pada batas)' if s == 'PR' else ''}. ")
+        else:
+            t += f"Dengan batas operasi loop lain tetap, {VN[c]} pilihan {s} bergantung pada faktor harga. "
     okr = [f for f in orl if orl[f].get('x')]
     if okr:
         v = sorted(set(round(orl[f]['x'][c], 3) for f in okr))
-        t += (f"Bila batas operasi loop lain dilepas, {VN[c]} pilihan {s} sama untuk semua faktor harga: {xval(c, v[0])}, di batas "
-              "pendekatan suhu ujung hangat LCHX (2\\,K). ")
+        if len(v) == 1:
+            t += (f"Bila batas operasi loop lain dilepas, {VN[c]} pilihan {s} sama untuk semua faktor harga: {xval(c, v[0])}"
+                  + (f", {pin}" if pin else '') + '. ')
+        else:
+            t += f"Bila batas operasi loop lain dilepas, {VN[c]} pilihan {s} bergeser dengan harga ({', '.join(xval(c, q) for q in v)}). "
+    sl = K.get('own_slope', {}).get(c)
     if sl:
-        t += (f"Penyebabnya terlihat dari kemiringan: dengan loop lain ditahan, daya {s} berubah {nf(sl['dWown_dc'], 2)}\\,MW per K "
-              f"{VN[c]}, sedangkan harga dari model kilang hanya {nf(lam, 2)}\\,MW per K. Di model kilang laju dan tekanan LR dan SR ikut "
-              f"bergeser, sehingga beban {s} ikut berubah. Antarmuka berjalan dua arah: {VN[c]} menentukan beban LR, dan laju LR dan SR "
-              f"menentukan beban {s}. Harga linear pada {VN[c]} saja tidak menangkap arah kedua. ")
+        two = ('$T_{\\mathrm{ng,2}}$ menentukan beban LR, dan laju LR dan SR menentukan beban PR' if s == 'PR' else
+               f'{VN[c]} menentukan beban loop lain, dan laju loop lain menentukan beban {s}')
+        t += (f"Penyebabnya terlihat dari kemiringan: dengan loop lain ditahan, daya {s} berubah {nf(sl['dWown_dc'] * sc, 2)}\\,MW per {per} "
+              f"{VN[c]}, sedangkan harga dari model kilang hanya {nf(lam * sc, 2)}\\,MW per {per}. Di model kilang laju dan tekanan loop "
+              f"lain ikut bergeser, sehingga beban {s} ikut berubah. Antarmuka berjalan dua arah: {two}. Harga linear pada {VN[c]} saja "
+              "tidak menangkap arah kedua. ")
+    if why: t += '\n\n' + why
     t += ('\n\n\\textbf{Keputusan.} '
           f'{s} tidak dioptimasi terpisah: biaya {s} dihitung di model kilang dengan {VN[c]} sebagai variabel bersama. '
           'Peta di langkah 9 memakai cara ini.\n')
@@ -515,7 +529,7 @@ def text_pr(M, B, C, S, K, Q, MS, SE, DY, R, G):
           f"dengan $\\eta_{{\\mathrm{{motor}}}} = 0{{,}}97$ \\textbf{{[asumsi]}}, $\\eta_{{\\mathrm{{GT}}}} = 0{{,}}42$, harga gas 9\\,USD/MMBtu, faktor emisi 53,06\\,kg CO$_2$/MMBtu "
           f"(US EPA 2024), harga CO$_2$ 86,69\\,EUR/t (S\\&P Global 2026), 1,10\\,USD/EUR \\textbf{{[asumsi]}}, HHV/LHV 1,109. Hasilnya "
           f"$J = {nf(CPRICE, 2)}\\,W$ (USD/jam, $W$ dalam MW kerja poros).\n\n")
-    T += coupling_text(M, K, LOOPDEF_OWN['pr'])
+    T += coupling_text(M, K, LOOPDEF_OWN['pr'], pin='di batas pendekatan suhu ujung hangat LCHX (2\\,K)')
     T += "\\pt{Langkah 8. Constraint}\n"
     rows = []
     for nm, src, err in (('pr1.superheat-', 'Jensen \\& Skogestad (2006)', 0.5), ('pr2.superheat-', 'Jensen \\& Skogestad (2006)', 0.5),
@@ -541,7 +555,7 @@ def text_pr(M, B, C, S, K, Q, MS, SE, DY, R, G):
     T += "\\clearpage\n\\pt{Implementasi: loop PID, model dinamik, dan tuning}\n"
     rg = subrga(G, ['sh1', 'sh2', 'sh3', 'sh4', 'tc1'], ['pr1', 'pr2', 'lr', 'sr', 'SR1'])
     T += ("\\textbf{Kontrol constraint aktif.} Superheat MP dipasangkan dengan katup MP (elemen diagonal RGA "
-          f"{nf(rg[0], 3)}), superheat LP dengan katup LP ({nf(rg[1], 3)}), dari RGA $5\\times5$ loop superheat dan suhu LNG. "
+          f"{nf(rg[0], 3)}), superheat LP dengan katup LP ({nf(rg[1], 3)}), dari RGA $5\\times5$ loop superheat dan suhu LNG (dihitung di titik dasar lama). "
           "Tekanan kondensasi dipegang inventori PR. UA NGPC-MP dan NGPC-LP tidak perlu loop: luasnya tetap dan terpakai penuh.\n\n"
           "\\textbf{Model dinamik.} Orde satu dengan waktu mati: kapasitas panas seksi \\textbf{[asumsi]} dibagi laju perpindahan panas "
           "per kelvin, waktu mati dari waktu tempuh di pipa 20\\,m \\textbf{[asumsi]}, gain dari linearisasi model. Tuning PI dengan "
@@ -555,9 +569,10 @@ def text_pr(M, B, C, S, K, Q, MS, SE, DY, R, G):
           "terkoreksi di bawah 0,5\\,K dan 0,4\\,bar) dan dihitung ulang bersama studi kilang.\n\n")
     ff = DY.get('FF-3', {})
     if ff:
-        T += (f"\\textbf{{Komposisi.}} FF-3 bekerja pada komposisi PR. Inventori PR sekitar {nf(ff['M'] / 1e6, 2)}\\,juta mol dan laju "
-              f"make-up {nf(ff['m'], 1)}\\,mol/s memberi konstanta waktu {nf(ff['tau'] / 86400, 1)} hari: lapisan komposisi jauh "
-              "lebih lambat daripada loop di atas dan diatur terpisah.\n")
+        T += (f"\\textbf{{Komposisi.}} FF-3 bekerja pada komposisi PR. Inventori PR {nf(ff['M'] / 1e6, 2)}\\,juta mol "
+              "(600\\,s laju sirkulasi \\textbf{[asumsi]}) dan laju make-up "
+              f"{nf(ff['m'], 1)}\\,mol/s (0,1\\,\\% laju sirkulasi \\textbf{{[asumsi]}}), di titik dasar lama, memberi konstanta waktu "
+              f"{nf(ff['tau'] / 86400, 1)} hari: lapisan komposisi jauh lebih lambat daripada loop di atas dan diatur terpisah.\n")
     T += sens_pr(M, B, SE, DY, R)
     T += summary_pr(M, B, sm)
     return T
@@ -597,8 +612,9 @@ def steps_9_12(M, B, C, S, K, Q, MS, SE, DY, R, G):
           "dilepas. Titik di luar daerah feasible ditandai silang.\n\n"
           "\\begin{center}\\includegraphics[width=0.92\\textwidth]{fig_contour.png}\\end{center}\n")
     d = lambda i, j: by[(i, j)]['J'] - J0 if by.get((i, j), {}).get('valid') else None
-    nb = [(f"{VN[a]} {'+' if s > 0 else '$-$'}{nf(abs(step_a), 0)}\\,K", d(ia + s, ib)) for s in (1, -1)] + \
-         [(f"{VN[b]} {'+' if s > 0 else '$-$'}{nf(abs(step_b), 0)}\\,K", d(ia, ib + s)) for s in (1, -1)]
+    stp = lambda k, v: (nf(abs(v), 0) if abs(abs(v) - round(abs(v))) < 1e-6 else nf(abs(v), 2)) + '\\,' + ('K' if k.startswith('Tng') else unit(k))
+    nb = [(f"{VN[a]} {'+' if s > 0 else '$-$'}{stp(a, step_a)}", d(ia + s, ib)) for s in (1, -1)] + \
+         [(f"{VN[b]} {'+' if s > 0 else '$-$'}{stp(b, step_b)}", d(ia, ib + s)) for s in (1, -1)]
     T += (f"\\textbf{{Hasil.}} {len(val)} dari {n * n} titik feasible dan konsisten dengan flash independen. Kenaikan $J$ satu langkah "
           "grid dari optimum: " + '; '.join(f"{t}: {nf(v, 1)}\\,USD/jam" for t, v in nb if v is not None) + '. ')
     edges = []
@@ -679,7 +695,10 @@ def steps_9_12(M, B, C, S, K, Q, MS, SE, DY, R, G):
           "optimum kilang untuk delapan disturbance (umpan $\\pm$5\\,\\%, air laut $\\pm$3\\,K, suhu umpan $\\pm$5\\,K, N$_2$ $\\pm$0,5\\,\\%).\n\n")
     T += tab('L r r r r l', ['CV: PR, PR $|$ LR $|$ SR', 'Lin. rata2', 'Lin. terburuk', 'Nonlin. rata2', 'Nonlin. maks', 'Selesai'],
              soc_rows(Q), small=True)
-    T += '\n{\\small Loss dalam USD/jam. Lin.: metode exact local; Nonlin.: delapan disturbance plus nominal.}\n'
+    T += ('\n{\\small Loss dalam USD/jam. Lin. rata2: nilai harapan $\\tfrac12\\|M\\|_F^2$ bila disturbance dan noise terskala '
+          'berdistribusi normal; Lin. terburuk: $\\tfrac12\\bar\\sigma^2(M)$ untuk $\\|[d^{\\prime};\\,n^{\\prime}]\\|_2 \\le 1$ (Alstad, Skogestad \\& Hori '
+          '2009), karena itu rata-rata bisa lebih besar daripada terburuk. Noise ukur \\textbf{[asumsi]}: 1\\,K untuk suhu, 0,2\\,bar '
+          'untuk tekanan hisap, 1\\,bar untuk tekanan lain, 1\\,\\% untuk laju. Nonlin.: delapan disturbance plus nominal.}\n')
     T += "\n\\begin{center}\\includegraphics[width=0.8\\textwidth]{fig_soc.png}\\end{center}\n"
     singles = [r for r in Q['nonlinear'] if r['cv'] != 'H' and all(v is not None for v in r['loss'].values())]
     pick = min(singles, key=lambda r: max(r['loss'].values()))
@@ -711,13 +730,21 @@ def soc_pr(pick, Q):
 LOOPSOC = {'PR': soc_pr}
 
 
+def last_ok(SE, tag):
+    """Last valid step of a sensitivity case (new format with 'steps', or the old flat record)."""
+    d = (SE or {}).get(tag) or {}
+    if 'steps' not in d: return d
+    ok = [t for t in d['steps'] if t.get('ok') and t.get('valid')]
+    return dict(ok[-1], complete=len(ok) == len(d['steps']) and d['steps'][-1].get('valid') and len(d['steps']) >= 1) if ok else {}
+
+
 LNG_TH = 627.101          # t/h LNG at fixed production (Jensen 2003, Table E.5: feed 627 101 kg/h)
 
 
 def sens_pr(M, B, SE, DY, R):
     nom = B['nominal']; x = nom['x']; W0 = nom['W_MW']
     T = "\\pt{Sensitivitas terhadap asumsi terbuka}\n"
-    e = (SE or {}).get('eta0.90', {})
+    e = last_ok(SE, 'eta0.90')
     if e.get('valid'):
         T += (f"\\textbf{{Efisiensi kompresor.}} Dengan $\\eta_s = 0{{,}}90$ (Jensen \\& Skogestad 2006) daya turun dari {nf(W0, 2)} ke "
               f"{nf(e['W_MW'], 2)}\\,MW dan $J^*$ dari {nf(nom['J'], 1)} ke {nf(e['J'], 1)}\\,USD/jam. Energi spesifik "
@@ -817,6 +844,299 @@ def naskah_pr(M, B, C, S, K, Q, MS, SE, DY, R, G):
 
 TEXT['pr'] = text_pr
 NASKAH['pr'] = naskah_pr
+
+
+
+# ------------------------------------------------------------------------------------------- SR loop
+def text_sr(M, B, C, S, K, Q, MS, SE, DY, R, G):
+    nom, sm, x = B['nominal'], B['summary'], B['nominal']['x']
+    J0, W0 = nom['J'], nom['W_MW']
+    Wsr = nom['W']['SR1'] + nom['W']['SR2']
+    sec = B['sections']; sh = B.get('shadow', {})
+    fe = B['feed']; zsr = sm['z']['sr']
+    T = f"{{\\Large\\bfseries {M['title']}}}\\\\[2pt]\n"
+    T += ("TA2627.01.038. Model steady state v10: equation-oriented (CasADi + IPOPT), persamaan keadaan Peng--Robinson, "
+          "basis data Statoil (Jensen 2003). Titik dasar: optimum mode~I kilang, "
+          f"$J^* = {nf(J0, 1)}$\\,USD/jam, daya kompresor total {nf(W0, 3)}\\,MW. Tanda \\textbf{{[asumsi]}} berarti belum ada sumbernya.\n\n")
+    T += "\\pt{Langkah 1--2. Masukan dan keluaran}\n"
+    T += ("\\textbf{Batas subsistem.} Subsistem subcooling adalah siklus SR lengkap: kompresor SR1 (dari $P_{\\mathrm{SR,l}}$ ke "
+          "$P_{\\mathrm{SR,m}}$), pendingin antara dengan air laut, kompresor SR2 (ke $P_{\\mathrm{SR,h}}$), pendingin akhir, katup "
+          "ekspansi SR, dan penukar panas subcooling SCHX (sisi dingin SR dan lintasan panas SR serta gas alam). Ratio control "
+          "FF-2 (make-up dari gas alam sebelum SCHX) termasuk subsistem ini. SR bertekanan tinggi didinginkan berturut-turut di "
+          "RPC-MP dan RPC-LP (beban PR) dan di LCHX (beban LR) sebelum masuk SCHX; bagi SR, $T_{\\mathrm{ng,2}}$ dan $T_{\\mathrm{ng,3}}$ "
+          "adalah masukan dari loop lain. Alat-alat ini digabung karena biayanya tidak terpisah: SCHX memakai SR yang sama yang "
+          "dikompresi SR1 dan SR2, dan suhu SR masuk SCHX ditentukan oleh loop lain.\n\n")
+    rows = [['NG masuk SCHX', tc(x['Tng3']), '', nf(fe['F'], 1), '$T_{\\mathrm{ng,3}}$ dari LCHX (variabel LR)'],
+            ['LNG keluar SCHX', tc(x['Tng4']), '', nf(fe['F'], 1), 'batas suhu LNG $-155$\\,°C (aktif)'],
+            ['SR keluar pendingin akhir', nf(B['Tsw'], 1), nf(x['sr.Ph'], 2), nf(x['F.sr'], 1), 'ke RPC-MP, RPC-LP, LCHX, SCHX'],
+            ['SR masuk SCHX (sisi panas)', tc(x['Tng3']), '', nf(x['F.sr'], 1), 'cair, setelah LCHX'],
+            ['SR uap kembali ke SR1', 'superheat 10\\,K', nf(x['sr.Pl'], 3), nf(x['F.sr'], 1), 'dari sisi dingin SCHX'],
+            ['SR keluar SR1', tc(B['y']['SR1.T2'], 1) if 'y' in B else '$T_{\\mathrm{SR1,2}}$', nf(x['sr.Pm'], 3), nf(x['F.sr'], 1), 'ke pendingin antara (12\\,°C)'],
+            ['FF-2 (make-up gas alam)', '', '', '0', 'kasus dasar v10']]
+    T += tab('l l l l L', ['Aliran', '$T$ (°C)', '$P$ (bar)', 'Laju (mol/s)', 'Keterangan'], rows, small=True)
+    T += (f"\nKomposisi SR N$_2$/C$_1$/C$_2$ = {nf(100 * zsr[0], 2)} / {nf(100 * zsr[1], 2)} / {nf(100 * zsr[2], 2)}\\,\\%-mol (basis v10, "
+          "Jensen 2003). Komposisi SR saat operasi yang dilaporkan Havtil (2023) adalah sekitar 11 / 53 / 35\\,\\%: dipakai sebagai "
+          "kasus sensitivitas.\n\n")
+    d = sec['SCHX']
+    hot = [d['Tlo']] + [a for a, b in d['nodes']] + [d['Thi']]; cold = [B['cold_ends']['SCHX'][0]] + [b for a, b in d['nodes']] + [B['cold_ends']['SCHX'][1]]
+    T += (f"SCHX: beban {nf(d['Q'], 2)}\\,MW, UA {nf(d['UA'], 3)}\\,MW/K ({'aktif' if 'SCHX.UA+' in sh else 'tidak aktif'} pada batas), "
+          f"$\\Delta T$ terkecil {nf(min(h - c for h, c in zip(hot, cold)), 2)}\\,K.\n\n"
+          f"Keluaran daya: SR1 {nf(nom['W']['SR1'], 2)}\\,MW, SR2 {nf(nom['W']['SR2'], 2)}\\,MW, jumlah {nf(Wsr, 2)}\\,MW kerja poros; motor SR "
+          f"{nf(nom['motors'][2], 2)}\\,MWe dari batas 65\\,MWe (Siemens 2020). Biaya SR {nf(Wsr * CPRICE, 0)}\\,USD/jam, "
+          f"{nf(100 * Wsr / W0, 1)}\\,\\% dari $J^*$.\n")
+    T += "\\clearpage\n\\pt{Langkah 3. Model}\n"
+    T += ("SCHX dibagi $N = 8$ interval dengan beban sama \\textbf{[asumsi numerik]}; neraca energi per interval, kesetimbangan "
+          "fasa dan entalpi Peng--Robinson per blok (jenis fasa dicek dengan flash independen), $\\Delta T_{\\mathrm{min}} = 2$\\,K di tiap "
+          "node, dan UA dari LMTD dibatasi $1{,}08\\,\\mathrm{UA}_{\\mathrm{desain}}$:\n"
+          "\\[ \\textstyle\\sum_{s\\in\\{\\mathrm{NG,SR}\\}} F_s\\big(h_s(T_{h,j}) - h_s(T_{\\mathrm{ng,4}})\\big) = Q\\,j/N,\\qquad "
+          "F_{\\mathrm{SR}}\\big(h_{\\mathrm{SR}}(T_{c,j}, P_{\\mathrm{SR,l}}) - h_{\\mathrm{SR}}(T_v, P_{\\mathrm{SR,l}})\\big) = Q\\,j/N. \\]\n"
+          "Kompresor: $W = F\\,(h_{2s} - h_1)/\\eta_s$, $\\eta_s = 0{,}82$ \\textbf{[asumsi]}; pendingin antara mendinginkan uap ke "
+          f"{nf(B['Tsw'], 0)}\\,°C. Katup ekspansi isentalpik dari $P_{{\\mathrm{{SR,h}}}}$ ke $P_{{\\mathrm{{SR,l}}}}$.\n\n"
+          "\\begin{center}\\includegraphics[width=0.5\\textwidth]{fig_composite.png}\\end{center}\n"
+          "\\textbf{Derajat kebebasan.} Subsistem SR punya 5 variabel operasi: $T_{\\mathrm{ng,4}}$, $P_{\\mathrm{SR,h}}$, $P_{\\mathrm{SR,m}}$, "
+          "$P_{\\mathrm{SR,l}}$, $F_{\\mathrm{SR}}$. Di optimum empat constraint aktif: suhu LNG, tekanan tinggi SR (60\\,bar), superheat "
+          "SR, dan UA SCHX. Sisa 1 arah bebas. Kilang: 16 variabel, 12 constraint aktif, 4 arah bebas.\n\n"
+          "\\textbf{Catatan.} Batas fasa SR pada node 5 RPC-LP (SR dipaksa uap) semula ikut aktif dan menahan optimum. Dengan SR "
+          "boleh mulai mengembun di node itu (dicek dengan flash independen), $J^*$ turun 4,5\\,USD/jam. Bagi subsistem ini, artinya "
+          "SR sudah sebagian mengembun sebelum LCHX.\n")
+    T += "\\pt{Langkah 4. Disturbance}\n"
+    rows = [['$d_1$', 'laju umpan', '$\\pm 5$\\,\\%', 'perubahan produksi'],
+            ['$d_2$', 'suhu keluar pendingin air laut', '$\\pm 3$\\,K', 'air laut masuk 5\\,°C dari 80\\,m (OGJ 2007)'],
+            ['$d_3$', 'suhu umpan masuk', '$\\pm 5$\\,K', 'kondisi hulu'],
+            ['$d_4$', 'N$_2$ umpan', '$\\pm 0{,}5$\\,\\%-mol', 'variasi sumur'],
+            ['--', '$T_{\\mathrm{ng,2}}$, $T_{\\mathrm{ng,3}}$ dari PR dan LR', 'dari loop lain', 'variabel antarmuka'],
+            ['--', 'laju FF-2 (make-up)', '0 (dasar)', 'lapisan komposisi']]
+    T += tab('l L l L', ['', 'Disturbance', 'Rentang uji', 'Dasar'], rows, small=True)
+    T += "\\pt{Langkah 5. Manipulated variable}\n"
+    T += ("MV fisik: daya atau kecepatan SR1 dan SR2, katup ekspansi SR ($F_{\\mathrm{SR}}$), inventori SR (tekanan tinggi), dan rasio "
+          "FF-2 (lambat, komposisi). $T_{\\mathrm{ng,4}}$ mengikuti beban dan luas SCHX.\n")
+    T += "\\pt{Langkah 6. Kandidat controlled variable}\n"
+    T += ("Kandidat untuk 1 arah bebas SR: " + '; '.join(f"{VN[c]} ({VD[c]})" for c in ('sr.Pm', 'sr.Pl', 'F.sr', 'SR1.T2'))
+          + "; serta rasio $F_{\\mathrm{SR}}/F_{\\mathrm{ng}}$.\n")
+    T += "\\pt{Langkah 7. Fungsi objektif}\n"
+    T += (f"Sama dengan subsistem PR: $J = {nf(CPRICE, 2)}\\,W$ (USD/jam, $W$ dalam MW kerja poros) dari biaya bahan bakar turbin gas "
+          "(9\\,USD/MMBtu) dan CO$_2$ (53,06\\,kg/MMBtu, 86,69\\,EUR/t), $\\eta_{\\mathrm{motor}} = 0{,}97$ \\textbf{[asumsi]}, "
+          "$\\eta_{\\mathrm{GT}} = 0{,}42$.\n\n")
+    T += coupling_text(M, K, LOOPDEF_OWN['sr'], why=why_sr(K, B))
+    T += "\\pt{Langkah 8. Constraint}\n"
+    rows = []
+    for nm, src, err, u in (('Tng4+', 'Jensen \\& Skogestad (2006): produk $-155$\\,°C', 0.4, 'K'),
+                            ('sr.Ph+', 'Jensen \\& Skogestad (2006); paten US 6\\,253\\,574: 35--60\\,bar', 0.024, 'bar'),
+                            ('sr.superheat-', 'Jensen \\& Skogestad (2006)', 0.5, 'K'),
+                            ('SCHX.UA+', '1,08 $\\times$ UA desain \\textbf{[asumsi]}', None, 'MW/K')):
+        dd = sh.get(nm)
+        if not dd: continue
+        if u == 'MW/K':
+            ua = sec['SCHX']['UA']
+            rows.append([cname(nm), nf(ua, 3) + ' MW/K', nf(dd['dJ_dlimit'] * 0.01 * ua, 1) + ' per 1\\,\\% UA', '--', src]); continue
+        lim = dd['limit'] - K0 if nm.startswith('Tng') else dd['limit']
+        rows.append([cname(nm), nf(lim, 2) + (' °C' if nm.startswith('Tng') else ' ' + u), nf(dd['dJ_dlimit'], 1) + f' per {u}',
+                     nf(abs(dd['dJ_dlimit']) * err, 1), src])
+    rows.append(['daya motor SR', '65 MWe', f"tidak aktif ({nf(nom['motors'][2], 2)} MWe)", '--', 'Siemens (2020)'])
+    rows.append(['tekanan hisap SR', '2 bar', f"tidak aktif ({nf(x['sr.Pl'], 3)} bar)", '--', 'Jensen \\& Skogestad (2006)'])
+    T += tab('L l l l L', ['Constraint', 'Batas', '$\\partial J/\\partial$batas (USD/jam)', 'Back-off (USD/jam)', 'Sumber'], rows, small=True)
+    T += ("\nBack-off: galat ukur 0,4\\,K untuk suhu LNG, 0,5\\,K untuk superheat, 0,024\\,bar untuk tekanan tinggi. Suhu LNG adalah "
+          "constraint termahal di kilang: tiap kelvin bernilai lebih dari 200\\,USD/jam.\n")
+    T += steps_9_12(M, B, C, S, K, Q, MS, SE, DY, R, G)
+    T += "\\clearpage\n\\pt{Implementasi: loop PID, model dinamik, dan tuning}\n"
+    rg = subrga(G, ['sh1', 'sh2', 'sh3', 'sh4', 'tc1'], ['pr1', 'pr2', 'lr', 'sr', 'SR1'])
+    T += ("\\textbf{Kontrol constraint aktif.} Suhu LNG dipasangkan dengan daya SR1 (elemen diagonal RGA "
+          f"{nf(rg[4], 3)}), superheat SR dengan katup SR ({nf(rg[3], 3)}), dari RGA titik dasar lama; tekanan tinggi SR (60\\,bar) dipegang inventori SR. "
+          "UA SCHX tidak perlu loop.\n\n"
+          "\\textbf{Model dinamik.} Orde satu dengan waktu mati: kapasitas panas \\textbf{[asumsi]} dibagi laju perpindahan panas per "
+          "kelvin, waktu mati dari pipa 20\\,m \\textbf{[asumsi]}, gain dari linearisasi model. Tuning PI SIMC ($\\tau_c = \\theta$) dan "
+          "Ziegler--Nichols.\n\n")
+    T += dyn_table(DY, M['dyn'])
+    T += "\n\\begin{center}\\includegraphics[width=\\textwidth]{fig_dyn.png}\\end{center}\n"
+    best = min(('SIMC', 'ZN'), key=lambda mth: sum(DY[k]['curves'][mth]['IAE'][0] for k in M['dyn']))
+    T += (f"\\textbf{{Hasil.}} IAE total untuk gangguan umpan +1\\,\\% lebih kecil dengan {best}. ZN memakai gain lebih besar dan "
+          "menggerakkan MV lebih jauh; karena parameter dinamik masih [asumsi], SIMC dipakai. Loop suhu LNG adalah yang paling "
+          "lambat (konstanta waktu SCHX) dan paling mahal bila menyimpang. Parameter dinamik dihitung di titik dasar lama.\n\n")
+    ff = DY.get('FF-2', {})
+    if ff:
+        T += (f"\\textbf{{Komposisi.}} FF-2 bekerja pada komposisi SR. Inventori SR {nf(ff['M'] / 1e6, 2)}\\,juta mol "
+              "(600\\,s laju sirkulasi \\textbf{[asumsi]}) dan laju make-up "
+              f"{nf(ff['m'], 1)}\\,mol/s (0,1\\,\\% laju sirkulasi \\textbf{{[asumsi]}}), di titik dasar lama, memberi konstanta waktu "
+              f"{nf(ff['tau'] / 86400, 1)} hari.\n")
+    T += sens_sr(M, B, SE)
+    T += summary_sr(M, B, sm)
+    return T
+
+
+def why_sr(K, B):
+    """Why the price on F_SR moves nothing, and where the SR coupling runs instead (loop_sr_coupling.json)."""
+    orl = [r for r in K.get('own_released', {}).values() if r.get('x')]
+    if not orl: return ''
+    r = orl[0]; x0 = K['x0']; sh = B.get('shadow', {}).get('sr.Ph+', {})
+    dWo = sum(r['W'][k] for k in ('SR1', 'SR2')) - K['Wown0']
+    t = ("\\textbf{Kenapa harga tidak menggeser $F_{\\mathrm{SR}}$.} Dengan variabel loop lain ditahan, $F_{\\mathrm{SR}}$ terkunci "
+         "oleh neraca energi RPC-MP, RPC-LP dan LCHX: di sana SR adalah aliran panas, dan beban sisi dinginnya tetap. Bila batas "
+         f"operasi loop lain dilepas, SR memilih $P_{{\\mathrm{{SR,h}}}}$ = {nf(r['x']['sr.Ph'], 2)}\\,bar (bukan "
+         f"{nf(x0['sr.Ph'], 0)}\\,bar) dan $P_{{\\mathrm{{SR,m}}}}$ = {nf(r['x']['sr.Pm'], 2)}\\,bar; daya SR turun {nf(-dWo, 2)}\\,MW. ")
+    if sh.get('dJ_dlimit'):
+        dJ = abs(sh['dJ_dlimit']) * (x0['sr.Ph'] - r['x']['sr.Ph'])
+        t += (f"Di model kilang batas {nf(x0['sr.Ph'], 0)}\\,bar aktif dengan harga bayangan {nf(sh['dJ_dlimit'], 1)}\\,USD/jam per bar "
+              f"(langkah 8), jadi pilihan SR itu menaikkan biaya kilang sekitar {nf(dJ, 1)}\\,USD/jam (perkiraan linear). ")
+    t += ("Manfaat tekanan tinggi SR jatuh ke loop lain: SR mengembun pada suhu lebih tinggi di RPC dan LCHX. Kopling ini lewat "
+          "$P_{\\mathrm{SR,h}}$ dan profil suhu SR, bukan lewat $F_{\\mathrm{SR}}$, sehingga harga linear pada $F_{\\mathrm{SR}}$ saja "
+          "tidak menangkapnya.")
+    return t
+
+
+def soc_sr(pick, Q):
+    t = (f"\\textbf{{Keputusan.}} Untuk arah bebas SR: {cvtex(pick['cv'][3])}, bersama {cvtex(pick['cv'][0])} dan {cvtex(pick['cv'][1])} "
+         f"untuk PR dan {cvtex(pick['cv'][2])} untuk LR. ")
+    alt = [r for r in Q['ranking'] if r['cv'][:3] == pick['cv'][:3]]
+    nl = {r['cv'][3]: max(v for v in r['loss'].values() if v is not None) for r in Q['nonlinear']
+          if r['cv'] != 'H' and r['cv'][:3] == pick['cv'][:3]}
+    if alt:
+        t += ('Dengan tiga CV itu tetap, pilihan SR (loss rata-rata linear; nonlinear maksimum, USD/jam): '
+              + '; '.join(f"{cvtex(a['cv'][3])} {nf(a['avg'], 1)}" + (f"; {nf(nl[a['cv'][3]], 2)}" if a['cv'][3] in nl else '')
+                          for a in alt[:5]) + '. ')
+    t += ("$P_{\\mathrm{SR,m}}$ dan $T_{\\mathrm{SR1,2}}$ setara karena keduanya mengukur rasio tekan SR1. $P_{\\mathrm{SR,m}}$ dipilih "
+          "karena tekanan diukur langsung, sedangkan suhu keluar kompresor juga bergantung pada suhu hisap dan efisiensi kompresor.\n\n"
+          "\\textbf{Back-off.} Galat 0,4\\,K pada suhu LNG berharga sekitar 100\\,USD/jam (tabel langkah 8): lebih besar daripada "
+          "loss SOC. Ketelitian pengukuran suhu LNG lebih penting daripada pilihan CV bebas.\n")
+    return t
+
+
+LOOPSOC['SR'] = soc_sr
+
+
+def sens_sr(M, B, SE):
+    nom = B['nominal']; x = nom['x']
+    T = "\\pt{Sensitivitas terhadap asumsi terbuka}\n"
+    tr = ((SE or {}).get('sr_as_operated') or {}).get('steps', [])
+    if tr:
+        rows = [[str(t['step']), ' / '.join(nf(100 * v, 1) for v in t['z'][:3]), 'ya' if t.get('valid') else 'tidak',
+                 nf(t['J'], 1) if t.get('J') else '--', nf(t['J'] - nom['J'], 1) if t.get('J') else '--'] for t in tr]
+        T += ("\\textbf{Komposisi SR saat operasi.} Havtil (2023) melaporkan SR sekitar 11 / 53 / 35\\,\\% N$_2$/C$_1$/C$_2$. Komposisi "
+              "digeser dari basis desain ke nilai itu (dinormalkan 11,1 / 53,5 / 35,4) dalam empat langkah, semua variabel operasi "
+              "dioptimasi ulang:\n\n")
+        T += tab('l l l r r', ['Langkah', 'N$_2$/C$_1$/C$_2$ (\\%)', 'Valid', '$J^*$ (USD/jam)', 'Selisih'], rows, small=True)
+        okk = [t for t in tr if t.get('valid')]
+        if okk:
+            bst = min(okk, key=lambda t: t['J'])
+            T += (f"\nPergeseran ke arah komposisi operasi menurunkan biaya: paling murah {nf(bst['J'] - nom['J'], 1)}\\,USD/jam pada langkah "
+                  f"{bst['step']}. " + ('Komposisi operasi penuh juga konvergen. ' if tr[-1].get('valid') and len(tr) == 4 else
+                  'Mendekati komposisi operasi penuh, set constraint aktif berganti (biaya naik) lalu model tidak konvergen pada tekanan desain; titik itu belum dipakai. '))
+            zc = load('composition_opt_sr')['hist'][-1]['z']['sr']
+            T += (f"Optimum komposisi SR dari studi komposisi (titik dasar lama: {' / '.join(nf(100 * v, 1) for v in zc[:3])}\\,\\%) juga "
+                  "menaikkan C$_2$ dan menurunkan C$_1$, tetapi menurunkan N$_2$; komposisi operasi menaikkan N$_2$.\n\n")
+    oc = load('loop_sr_opcheck')
+    if oc:
+        cs = oc['cases']; f = lambda v: nf(v, 1)
+        rows = [[nm, f(cs[k]['valve_C']), ' / '.join(f(cs[k][f'expander_{e}_C']) for e in (0.81, 0.85, 0.89))]
+                for nm, k in (('desain (Jensen 2003)', 'design'), ('operasi 11 / 53 / 35 (Havtil 2023)', 'as_operated'))]
+        T += ("\\textbf{Cek data operasi.} Havtil (2023) memberi dua titik pada aliran SR: cairan di hulu turbin 25-CT-101 sekitar "
+              "43\\,barg dan $-151$\\,°C (hlm.~3, 11, 14), dan penerima 25-VD-114 sekitar 3,1\\,barg dan $-157$\\,°C (hlm.~10). Ekspansi "
+              "dari titik pertama ke 4,1\\,bar absolut, dihitung dengan flash Peng--Robinson:\n\n")
+        T += tab('L l l', ['Komposisi SR', 'Katup (°C)', 'Ekspander $\\eta$ 0,81 / 0,85 / 0,89 (°C)'], rows, small=True)
+        T += (f"\nDengan komposisi operasi hasilnya {f(cs['as_operated']['expander_0.89_C'])} sampai {f(cs['as_operated']['expander_0.81_C'])}\\,°C "
+              f"lewat ekspander dan {f(cs['as_operated']['valve_C'])}\\,°C lewat katup, dekat dengan $-157$\\,°C yang dilaporkan; dengan "
+              "komposisi desain 3 sampai 5\\,K lebih hangat. Data operasi itu cocok dengan komposisi operasi dan dengan persamaan keadaan "
+              "model. Halaman 10 menggambarkan operasi biasa; saat kejadian turbin tidak beroperasi.\n\n")
+    tr = ((SE or {}).get('srPl4.1') or {}).get('steps', [])
+    if tr:
+        okk = [t for t in tr if t.get('valid')]
+        vm = (oc or {}).get('valve_model', {})
+        T += (f"\\textbf{{Tekanan hisap SR.}} Penerima SR di kilang bekerja sekitar 3,1\\,barg, kira-kira 4,1\\,bar absolut (Havtil 2023); "
+              f"model memilih {nf(x['sr.Pl'], 2)}\\,bar. $P_{{\\mathrm{{SR,l}}}}$ dinaikkan bertahap ke 4,1\\,bar dengan komposisi desain. ")
+        if not okk:
+            T += f"Pada langkah pertama ({nf(tr[0]['fix']['sr.Pl'], 2)}\\,bar) solver tidak menemukan titik yang memenuhi semua constraint. "
+            if len(vm) == 3:
+                v = list(vm.values())
+                tv = B['cold_ends']['SCHX'][0] - K0
+                T += (f"Di titik dasar SR masuk sisi dingin SCHX pada {nf(tv, 1)}\\,°C, {nf(x['Tng4'] - K0 - tv, 1)}\\,K di bawah LNG. Flash "
+                      "Peng--Robinson cairan SR desain ($T_{\\mathrm{ng,4}}$, 60\\,bar) setelah katup: suhunya naik "
+                      f"{nf(v[1] - v[0], 1)}\\,K bila tekanan hisap naik ke {nf(tr[0]['fix']['sr.Pl'], 2)}\\,bar dan {nf(v[2] - v[0], 1)}\\,K bila "
+                      f"naik ke 4,1\\,bar, menjadi sekitar {nf(tv + v[2] - v[0], 1)}\\,°C. Sebab yang paling mungkin pada langkah pertama: beda "
+                      "suhu di ujung dingin SCHX mengecil sedangkan UA SCHX sudah pada batas. Pada 4,1\\,bar SR desain lebih hangat daripada LNG "
+                      "$-155$\\,°C, jadi dengan komposisi desain tekanan itu tidak mungkin. Dengan komposisi operasi SR mencapai sekitar $-156{,}8$\\,°C (cek di atas): kilang bisa bekerja di "
+                      "4,1\\,bar karena SR-nya lebih kaya N$_2$. Marginnya terhadap LNG $-155$\\,°C sekitar 1,7\\,K, lebih kecil daripada "
+                      "$\\Delta T_{\\mathrm{min}}$ model 2\\,K; jadi suhu LNG keluar SCHX di kilang kemungkinan sedikit lebih hangat, atau beda "
+                      "suhu minimumnya lebih kecil. Kombinasi komposisi operasi dan 4,1\\,bar belum dioptimasi di model.\n\n")
+        else:
+            T += '; '.join(f"{nf(t['fix']['sr.Pl'], 2)}\\,bar: " + ((('+' if t['J'] >= nom['J'] else '') + f"{nf(t['J'] - nom['J'], 1)}\\,USD/jam") if t.get('valid') else 'tidak valid') for t in tr) + '.\n\n'
+    vL = 20.82e-3 / 430.                       # m3/mol, SR liquid near -155 C [asumsi: 430 kg/m3]
+    dpm = x['sr.Ph'] - x['sr.Pl']              # v10 has no pressure drop
+    dpp = (43. + 1.013) - (3.1 + 1.013)        # plant: 43 barg upstream of the turbine, receiver 3.1 barg (Havtil 2023)
+    W = lambda dp: 0.85 * x['F.sr'] * vL * dp * 1e5 / 1e6
+    T += (f"\\textbf{{Ekspander cair SR.}} Kilang punya turbin ekspander dengan generator pada aliran SR (25-CT-101, Havtil 2023); v10 "
+          f"memakai katup. Perkiraan daya yang dipulihkan: $\\eta\\,F_{{\\mathrm{{SR}}}}\\,v_L\\,\\Delta P$ dengan $\\eta = 0{{,}}85$ dan $v_L$ "
+          f"dari massa jenis 430\\,kg/m$^3$ \\textbf{{[asumsi]}}. Dengan $\\Delta P$ model ({nf(dpm, 1)}\\,bar, tanpa penurunan tekanan) "
+          f"daya itu {nf(W(dpm), 2)}\\,MW; dengan $\\Delta P$ kilang (43\\,barg ke 3,1\\,barg, {nf(dpp, 1)}\\,bar) {nf(W(dpp), 2)}\\,MW. "
+          f"Rentangnya {nf(W(dpp) * CPRICE, 0)}--{nf(W(dpm) * CPRICE, 0)}\\,USD/jam, ditambah efek tidak langsung karena entalpi SR masuk "
+          "penguapan lebih rendah.\n\n"
+          "\\textbf{FF-2 dan komposisi SR.} Pada titik dasar lama, optimum komposisi SR menurunkan $J^*$ 70,3\\,USD/jam, terbesar di "
+          "antara tiga loop; make-up FF-2 dengan gas alam selalu menambah biaya (1,0\\,USD/jam per 0,1\\,\\% inventori). Komposisi bisa "
+          "digeser dengan make-up N$_2$ dari unit pemisah udara dan C$_2$ dari System~26. Dihitung ulang di titik terkoreksi bersama "
+          "studi komposisi.\n")
+    return T
+
+def summary_sr(M, B, sm):
+    zsr = sm['z']['sr']; fe = B['feed']
+    rows = [('Komposisi umpan', ' / '.join(nf(100 * v, 2) for v in fe['z']) + '\\,\\%-mol', 'Terkonfirmasi', 'Jensen (2003, Tabel E.1)'),
+            ('Laju umpan', f"{nf(fe['F'], 1)} mol/s", 'Terkonfirmasi', 'Jensen (2003, Tabel E.5)'),
+            ('Komposisi SR N$_2$/C$_1$/C$_2$', ' / '.join(nf(100 * v, 2) for v in zsr[:3]) + '\\,\\%', 'Sebagian', 'Jensen (2003) desain; operasi 11/53/35 (Havtil 2023)'),
+            ('Suhu LNG keluar SCHX', '$-155$\\,°C', 'Sebagian', 'Jensen \\& Skogestad (2006); kilang setelah NRU dan ekspansi'),
+            ('Tekanan tinggi SR maksimum', '60\\,bar', 'Sebagian', 'Jensen \\& Skogestad (2006); paten Linde/Statoil 35--60\\,bar'),
+            ('Tekanan hisap SR minimum', '2\\,bar', 'Sebagian', 'Jensen \\& Skogestad (2006); operasi 4,1\\,bar (Havtil 2023)'),
+            ('Superheat minimum', '10\\,K', 'Sebagian', 'Jensen \\& Skogestad (2006)'),
+            ('Efisiensi isentropik kompresor', '0,82', 'Belum', '\\textbf{[asumsi]}, lihat subsistem PR'),
+            ('UA maksimum SCHX', '1,08 $\\times$ UA desain', 'Belum', 'margin v10 \\textbf{[asumsi]}'),
+            ('$\\Delta T_{\\mathrm{min}}$', '2\\,K', 'Belum', 'praktik industri 2--3\\,K'),
+            ('Suhu keluar pendingin antara dan akhir', f"{nf(B['Tsw'], 0)}\\,°C", 'Sebagian', 'Jensen (2003, §2.2)'),
+            ('Batas motor SR', '65\\,MWe', 'Terkonfirmasi', 'Siemens (2020)'),
+            ('Efisiensi motor / turbin gas', '0,97 / 0,42', 'Belum', '0,97 \\textbf{[asumsi]}; 0,42 NTNU TEP10'),
+            ('Harga gas, faktor emisi, harga CO$_2$', '9 USD/MMBtu; 53,06 kg/MMBtu; 86,69 EUR/t', 'Terkonfirmasi', 'pembimbing; US EPA (2024); S\\&P Global (2026)'),
+            ('Kurs', '1,10\\,USD/EUR', 'Belum', '\\textbf{[asumsi]}'),
+            ('Laju FF-2 (dasar)', '0', 'Sebagian', 'v10'),
+            ('Kondisi SR hulu turbin; penerima', '43\\,barg, $-151$\\,°C; 3,1\\,barg, $-157$\\,°C', 'Terkonfirmasi', 'Havtil (2023, hlm.~3, 10, 11, 14); dipakai untuk cek'),
+            ('Ekspander SR: efisiensi, massa jenis cair', '0,85; 430\\,kg/m$^3$', 'Belum', 'rentang 0,81--0,89 industri; massa jenis \\textbf{[asumsi]}'),
+            ('Kapasitas panas dan pipa (dinamik)', '--', 'Belum', '\\textbf{[asumsi]}'),
+            ('Persamaan keadaan', 'Peng--Robinson', 'Terkonfirmasi', 'metode standar; dipilih pembimbing'),
+            ('Jumlah interval per seksi', '8', 'Belum', 'pilihan numerik \\textbf{[asumsi]}')]
+    s, cnt = summary_table(rows)
+    T = "\\clearpage\n\\pt{Ringkasan angka dan asumsi}\n"
+    T += ("{\\small\\textbf{Terkonfirmasi}: ada sumber yang cocok dengan angka dan cara pakainya. \\textbf{Sebagian}: ada sumber, tetapi "
+          "untuk alat, kilang, atau kondisi lain. \\textbf{Belum}: belum ada sumber.}\n\n") + s
+    T += (f"\nJumlah: {cnt['Terkonfirmasi']} Terkonfirmasi, {cnt['Sebagian']} Sebagian, {cnt['Belum']} Belum (alat 1: 7/11/8). "
+          "Yang paling menentukan optimum SR: suhu LNG $-155$\\,°C (harga bayangan terbesar di kilang), batas tekanan tinggi 60\\,bar, "
+          "UA SCHX, dan komposisi SR.\n")
+    return T
+
+
+def naskah_sr(M, B, C, S, K, Q, MS, SE, DY, R, G):
+    nom = B['nominal']; x = nom['x']
+    Wsr = nom['W']['SR1'] + nom['W']['SR2']
+    sh = B.get('shadow', {})
+    singles = [r for r in Q['nonlinear'] if r['cv'] != 'H' and all(v is not None for v in r['loss'].values())]
+    pick = min(singles, key=lambda r: max(r['loss'].values()))
+    T = f"{{\\large\\bfseries Naskah presentasi: subsistem {M['name']}}}\\\\[2pt]\nUrutan bicara mengikuti dokumen langkah 1--12.\n\n\\begin{{enumerate}}[leftmargin=*]\n"
+    T += ("\\item \\textbf{Batas.} Siklus SR lengkap: SR1, pendingin antara, SR2, pendingin akhir, katup ekspansi, SCHX, dan FF-2. "
+          "SR didinginkan dulu oleh PR dan LR; bagi SR, $T_{\\mathrm{ng,2}}$ dan $T_{\\mathrm{ng,3}}$ adalah masukan.\n")
+    T += (f"\\item \\textbf{{Angka utama.}} Gas alam masuk SCHX {tc(x['Tng3'])}\\,°C, keluar $-155$\\,°C. Daya SR {nf(Wsr, 2)}\\,MW, "
+          f"{nf(100 * Wsr / nom['W_MW'], 0)}\\,\\% dari biaya kilang. SR di 60\\,bar, tekanan antara {nf(x['sr.Pm'], 1)}\\,bar.\n")
+    T += "\\item \\textbf{Model.} SCHX delapan interval, Peng--Robinson, UA dari LMTD. Lima variabel, empat constraint aktif, satu arah bebas.\n"
+    if sh.get('Tng4+'):
+        T += (f"\\item \\textbf{{Constraint termahal.}} Suhu LNG: {nf(abs(sh['Tng4+']['dJ_dlimit']), 0)}\\,USD/jam per kelvin. Galat ukur 0,4\\,K "
+              "sudah sekitar 100\\,USD/jam. Ini alasan sensor suhu LNG harus teliti.\n")
+    T += ("\\item \\textbf{Kopling.} Harga linear pada laju SR tidak menggeser apa pun: laju SR terkunci neraca penukar panas loop lain. "
+          "Bila batas loop lain dilepas, SR memilih tekanan tinggi lebih rendah (hemat 0,35\\,MW bagi SR), padahal bagi kilang 60\\,bar lebih "
+          "murah sekitar 10\\,USD/jam. Kopling lewat tekanan tinggi SR; SR dioptimasi di model kilang.\n")
+    T += "\\item \\textbf{Contour dan sapuan.} Lihat bentuk $J$ terhadap $P_{\\mathrm{SR,m}}$ dan $T_{\\mathrm{ng,3}}$; sebut batas feasible.\n"
+    T += "\\item \\textbf{IPOPT dan verifikasi.} Multistart dan grid sama dengan subsistem PR: optimum tunggal, flash cocok.\n"
+    T += f"\\item \\textbf{{SOC.}} CV SR: {cvtex(pick['cv'][3])}. Loss terbesar {nf(max(pick['loss'].values()), 1)}\\,USD/jam untuk set lengkap. $T_{{\\mathrm{{SR1,2}}}}$ setara; tekanan dipilih karena diukur langsung.\n"
+    T += "\\item \\textbf{Dinamik.} Superheat SR, suhu LNG, tekanan hisap; SIMC dipakai.\n"
+    T += ("\\item \\textbf{Sensitivitas.} Komposisi SR saat operasi (Havtil), tekanan hisap 4,1\\,bar, ekspander cair 1,0--1,5\\,MW, cek data operasi (komposisi operasi cocok dengan $-157$\\,°C di penerima), "
+          "dan komposisi SR yang bisa dihemat sekitar 70\\,USD/jam.\n")
+    T += "\\end{enumerate}\n"
+    return T
+
+
+TEXT['sr'] = text_sr
+NASKAH['sr'] = naskah_sr
 
 if __name__ == '__main__':
     build(sys.argv[1])

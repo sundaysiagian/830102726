@@ -74,11 +74,27 @@ Not retrieved: Bauer (2012), "Mixed Fluid Cascade, Experience and Outlook", AICh
 (S12; ResearchGate refuses scripted downloads: https://www.researchgate.net/publication/277191472).
 The Air Products 2022 reprint link is dead; its claim (N2 below 1 mol % in LNG) is covered by S18.
 
-## Cited on the site, PDF not held
-Jensen & Skogestad 2007, 2009; Skogestad 2004 (plantwide control, CCE 28);
-Jacobsen & Skogestad 2011 (IECR, active-constraint regions); Dirza & Skogestad 2024
-(primal–dual feedback-optimizing control with override); Alstad (null space / exact
-local method); Halvorsen; Darby; IPOPT; CasADi. Full list in build.py `sources`.
-Worth getting as PDF: **Jacobsen & Skogestad 2011** and **Dirza & Skogestad 2024**
-(both drive the Method page), and **Alstad, Skogestad & Hori 2009** (exact local method).
+## Method and software papers (author copies from NTNU and Optimization Online, 16 Dec 2026)
+Downloaded from the authors' own pages; the link is the copy that was downloaded. Pages are PDF pages.
+
+| File (papers/) | Document | Supports | Page | Downloaded from |
+|---|---|---|---|---|
+| alstad-skogestad-hori-2009-measurement-combinations-jpc.pdf | Alstad, Skogestad & Hori (2009), Optimal measurement combinations as controlled variables, J. Process Control 19, 138–148 | Exact local method: loss variables and worst-case loss; optimal H (Theorem 1), extended nullspace (Theorem 2). Used for the SOC ranking in the loop studies | 4 (loss), 5 (Theorem 1), 6 (Theorem 2) | https://skoge.folk.ntnu.no/publications/2009/alstad_extended_nullspace_jpc/JJPC852.pdf |
+| halvorsen-skogestad-morud-alstad-2003-cv-selection-iecr.pdf | Halvorsen, Skogestad, Morud & Alstad (2003), Optimal selection of controlled variables, Ind. Eng. Chem. Res. 42, 3273–3284 | Origin of the exact local method; loss as a quadratic form in J_uu | 4–7 | https://skoge.folk.ntnu.no/publications/2003/self2/ie020833t.pdf |
+| alstad-skogestad-2007-null-space-iecr.pdf | Alstad & Skogestad (2007), Null space method for selecting optimal measurement combinations as controlled variables, IECR 46, 846–853 | Null space method (zero loss for disturbances when noise is zero) | 3 (Theorem 1) | https://skoge.folk.ntnu.no/publications/2007/alstad_iecr_nullspace/ |
+| jacobsen-skogestad-2011-active-constraint-regions-iecr.pdf | Jacobsen & Skogestad (2011), Active constraint regions for optimal operation of chemical processes, IECR 50 | Active-constraint regions; switching of the active set with disturbances | 1–3, 6–7 | https://skoge.folk.ntnu.no/publications/2011/jacobsen_active-constraints-part1/ie2012196.pdf |
+| skogestad-2004-control-structure-design-cce.pdf | Skogestad (2004), Control structure design for complete chemical plants, Comput. Chem. Eng. 28, 219–234 | Plantwide procedure (top-down steps, active constraints first, self-optimizing CVs) | 4–5 | https://skoge.folk.ntnu.no/publications/2004/control_structure_design_cce/cce04_skogestad.pdf |
+| skogestad-2003-simc-pid-tuning-jpc.pdf | Skogestad (2003), Simple analytic rules for model reduction and PID controller tuning, J. Process Control 13, 291–309 | SIMC rules used for the PI tuning (τc = θ); comparison with Ziegler–Nichols | 5–6 (Table 1), 11 | https://skoge.folk.ntnu.no/publications/2003/tuningPID/finalpaper.pdf |
+| skogestad-2003-simc-pid-tuning-correction.pdf | Erratum to the SIMC paper, J. Process Control 14 (2004) 465 | Correction to the paper above | 1 | https://skoge.folk.ntnu.no/publications/2003/tuningPID/correction.pdf |
+| jensen-skogestad-2007-refrigeration-part1-cce.pdf | Jensen & Skogestad (2007), Optimal operation of simple refrigeration cycles, Part I: Degrees of freedom and optimality of sub-cooling, CCE 31, 712–721 | Operational degrees of freedom of a refrigeration cycle; active charge | 1–3 | https://skoge.folk.ntnu.no/publications/2007/jensen_refrig-oper-part1_cce/jensen1-cce.pdf |
+| jensen-skogestad-2007-refrigeration-part2-cce.pdf | Jensen & Skogestad (2007), Part II: Selection of controlled variables, CCE 31, 1590–1601 | CV selection in refrigeration cycles; superheat control | 1–6 | https://skoge.folk.ntnu.no/publications/2007/jensen_refrig-oper-part2_cce/jensen_cycle2.pdf |
+| dirza-skogestad-2024-primal-dual-override-jpc.pdf | Dirza & Skogestad (2024), Primal–dual feedback-optimizing control with override for real-time optimization, J. Process Control 138, 103208 | Feedback-optimizing control with override for constraint switching (Method page) | 1–4 | https://skoge.folk.ntnu.no/publications/2024/dirza-primal-dual-with-override-JPC-2024/dirza-JPC-2024.pdf |
+| dirza-2024-soc-recirculated-gas-lift-adchem.pdf | Dirza, Altamiranda & Skogestad (2024), Self-optimizing control for recirculated gas lifted subsea oil well production, ADCHEM 2024 | SOC applied to an industrial production system | 1–6 | https://skoge.folk.ntnu.no/publications/2024/dirza-SOC_gaslift-adchem2024/ |
+| waechter-biegler-2006-ipopt-preprint.pdf | Wächter & Biegler, On the implementation of an interior-point filter line-search algorithm for large-scale nonlinear programming (preprint, March 2004; published in Math. Program. 106, 25–57, 2006) | IPOPT: barrier method with filter line search, the NLP solver of model v10 | 1–9 | https://optimization-online.org/wp-content/uploads/2004/03/836.pdf |
+| andersson-2019-casadi-preprint.pdf | Andersson, Gillis, Horn, Rawlings & Diehl, CasADi – A software framework for nonlinear optimization and optimal control (preprint; published in Math. Program. Comput. 11, 1–36, 2019) | CasADi: symbolic modelling and the IPOPT interface used by model v10 | 19, 21–22 | https://optimization-online.org/wp-content/uploads/2018/01/6420.pdf |
+
+Not held (publisher copyright, no author copy found): Peng & Robinson (1976), Ind. Eng. Chem. Fundam. 15, 59–64
+(the equation of state is also given in every thermodynamics textbook indexed in `course/textbooks/`); Darby et al. (2011),
+J. Process Control 21 (RTO overview).
+
 - jensen-2003-thesis.md — Jensen (2003) NTNU MSc with Statoil: Hammerfest precooling stream table, PR 65/35 wt%, 8.7/3.3 bar.

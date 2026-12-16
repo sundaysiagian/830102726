@@ -1,0 +1,40 @@
+{
+  "method": "Plant data check (Havtil 2023): SR liquid at the leak point upstream of turbine 25-CT-101, about 43 barg and\n-151 C (pp. 3, 11, 14); receiver 25-VD-114 about 3.1 barg and -157 C (p. 10). Expansion from the first state to\n4.1 bar absolute by valve (isenthalpic) and by expander (eta 0.81-0.89), Peng-Robinson flash of the site model,\nfor the design and the as-operated SR composition. Also the SR temperature after the valve of model v10 (liquid at\nT_ng,4 and P_SR,h) at the model suction pressure and at the first step of the suction-pressure case.",
+  "P1_bar": 44.013,
+  "T1_C": -151.0,
+  "P2_bar": 4.1129999999999995,
+  "reported_C": -157.0,
+  "cases": {
+    "design": {
+      "z": [
+        0.07430866123096012,
+        0.6487764762159282,
+        0.27691486255311165,
+        0.0
+      ],
+      "valve_C": -152.37945737838743,
+      "isentropic_C": -153.86743011474607,
+      "expander_0.81_C": -153.5804003715515,
+      "expander_0.85_C": -153.64066781997678,
+      "expander_0.89_C": -153.70104017257688
+    },
+    "as_operated": {
+      "z": [
+        0.11111111111111112,
+        0.5353535353535354,
+        0.35353535353535354,
+        0.0
+      ],
+      "valve_C": -155.26862325668333,
+      "isentropic_C": -157.00463714599607,
+      "expander_0.81_C": -156.67187395095823,
+      "expander_0.85_C": -156.74184503555296,
+      "expander_0.89_C": -156.81186857223508
+    }
+  },
+  "valve_model": {
+    "2.136": -159.59686460494993,
+    "2.627": -157.92957010269163,
+    "4.100": -154.2522591590881
+  }
+}
