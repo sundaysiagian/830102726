@@ -365,11 +365,13 @@ x = b.after(x, f'**Anggaran galat SP1b.** Biaya back-off kira-kira sama dengan �
             f'({pc(N["lin_sum"])}%). Simulasi pada {NV} kasus memberi maksimum {f(E2["back-off"]["max"], 1)} USD/jam '
             f'({pc(E2["back-off"]["max"])}%), atau {f(E2["both"]["max"], 1)} USD/jam ({pc(E2["both"]["max"])}%) bila tanda galat '
             f'diacak.', align='justify')
-x = b.after(x, f'Akurasi yang lebih longgar cepat menghabiskan anggaran. Pada galat T_{{LNG}} 0,6 K, maksimum dengan tanda acak '
-            f'menjadi {f(T6["both"]["max"], 1)} USD/jam ({pc(T6["both"]["max"])}%) dan sudah melampaui 2%. Elemen sensor suhu kelas B pada '
-            f'−196 °C (1,28 K) memberi {f(T13["back-off"]["max"], 1)} USD/jam ({pc(T13["back-off"]["max"])}%) bahkan tanpa tanda '
-            f'acak. Karena itu, penerapan memerlukan pengukuran T_{{LNG}} dengan galat ≤ 0,4 K, misalnya elemen yang dikalibrasi '
-            f'bersama transmitter-nya [ASUMSI, diperiksa pada B400] (Lampiran L4).', align='justify')
+x = b.after(x, f'Akurasi yang lebih longgar cepat menghabiskan anggaran. Target SP1b dan SP1c masih terpenuhi sampai galat '
+            f'T_{{LNG}} 0,8 K (L_{{BO}} maksimum {f(N["tlng0.8"]["back-off"]["max"], 1)} USD/jam, {pc(N["tlng0.8"]["back-off"]["max"])}%), '
+            f'tetapi pada 0,6 K maksimum dengan tanda acak sudah {f(T6["both"]["max"], 1)} USD/jam ({pc(T6["both"]["max"])}%), di atas 2%. '
+            f'Elemen sensor suhu kelas B pada −196 °C (1,28 K) melanggar SP1b: {f(T13["back-off"]["max"], 1)} USD/jam '
+            f'({pc(T13["back-off"]["max"])}%) bahkan tanpa tanda acak. Desain memakai galat T_{{LNG}} ≤ 0,4 K agar kasus terburuk '
+            f'dengan tanda acak juga tetap di bawah 2%, misalnya dengan elemen yang dikalibrasi bersama transmitter-nya '
+            f'[ASUMSI, diperiksa pada B400] (Lampiran L4).', align='justify')
 for q in [q for q in d.paragraphs if q.text.startswith('Batasan Maksimum')]:
     b.drop(q)
 

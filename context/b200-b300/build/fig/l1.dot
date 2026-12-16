@@ -32,7 +32,7 @@ digraph L1 {
   M1 -> M35 [label=" I4 USB: berkas parameter"];
   M31 -> M32 -> M33 -> M34;
   M23 -> M31 [label=" I1 UART 460,8 kbaud: y, z (28 nilai), 10 Hz"];
-  M34 -> M22 [label=" I2 UART: 16 setpoint, 1 Hz"];
+  M34 -> M22 [label=" I2 UART: 17 setpoint, 1 Hz"];
   M21 -> M23; M22 -> M21; M21 -> M24;
   M31 -> M35 [label=" status data"];
   M35 -> M33 [label=" mode"];

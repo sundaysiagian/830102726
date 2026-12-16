@@ -684,6 +684,11 @@ templates in `course/templates/`):
   and rewritten in plain Indonesian in the style of B100 (no calque; read through three times). Composition layer as in
   equipment/06: FF at minimum make-up; composition held at x*(0) by component make-up and vent/drain if the C2/C3/N2
   sources are confirmed. Talk script for 17 Dec updated. Website left alone (GOY: not used until next year).
+- **Slides (done, 17 Dec early morning):** 37-slide Slides artifact "B200–B300 TA2627.01.038: Spesifikasi dan Desain
+  Sistem" in the Monev draft-13 design; each slide labelled with its B200/B300 subsection, references [1]–[42] the same on
+  every slide; generator in `context/b200-b300/deck/`. Figure labels fixed to the text (17 setpoints, 3–4 values of c,
+  PR motor override, state machine = Gambar 3) and B300 rebuilt. SP1 wording made exact: SP1b/SP1c hold up to
+  T_LNG 0.8 K; the design keeps 0.4 K so that the random-sign worst case also stays under 2 %.
 - **Open for Pak Risvan:** FF-3 "from System 27" content (A1); motor ratings shaft or electrical (A15); C2/C3 from
   System 26 and N2 from the air separation unit as refrigerant make-up; the outlet of each loop.
 

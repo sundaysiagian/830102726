@@ -8,7 +8,7 @@ digraph L0 {
   in4 [label="Daya 5 V USB"];
   sys [shape=box, style="rounded", penwidth=1.4, fontsize=10,
        label="Pengendali lapisan setpoint MFC\n\nF1 penyesuaian operasi (SOC per daerah)\nF2 pembatasan (pemilih, pembatas, back-off)\nF3 perintah ≤ 100 ms setelah data valid\nF4 status, mode, cadangan\nF5 rekaman berstempel waktu"];
-  out1 [label="Setpoint lapisan dasar\n(16 nilai, 1 Hz, UART)"];
+  out1 [label="Setpoint lapisan dasar\n(17 nilai, 1 Hz, UART)"];
   out2 [label="Status (OLED, 4 LED)"];
   out3 [label="Rekaman kejadian dan data\n(USB ke laptop)"];
   {in1 in2 in3 in4} -> sys;

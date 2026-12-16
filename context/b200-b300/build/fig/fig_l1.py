@@ -9,7 +9,7 @@ box(ax, 2.7, 3.72, 3.45, 0.55, 'M1 Alat desain offline: model v10 (CasADi + IPOP
 cluster(ax, 0.05, 1.45, 4.85, 1.98, '', ls='-')
 ax.text(2.15, 3.39, 'M3 Pengendali: ESP32-DevKitC V4', ha='left', va='top', fontsize=7.5, color='0.25', style='italic')
 box(ax, 0.12, 2.62, 1.95, 0.52, 'M3.6 Perekam kejadian\n(data, mode, perintah)', fs=F)
-box(ax, 2.9, 2.62, 1.92, 0.52, 'M3.5 Manajer mode\n(mesin keadaan, Gambar 5)', fs=F)
+box(ax, 2.9, 2.62, 1.92, 0.52, 'M3.5 Manajer mode\n(mesin keadaan, Gambar 3)', fs=F)
 bw, bh, y1 = 1.1, 0.52, 1.55
 xs = [0.12, 1.32, 2.52, 3.72]
 names = ['M3.1 Tautan dan\nvalidasi data', 'M3.2 $c = H_r\\,y - c_{s,r}$\ndan nilai batas $z$', 'M3.3 PI SOC dan\nbatas, pemilih', 'M3.4 Pembatas\nmutlak, laju']
@@ -33,7 +33,7 @@ arrow(ax, (5.17, 0.46), (5.35, 0.46))
 arrow(ax, (0.6, 0.79), (0.6, y1))
 ax.text(0.66, 1.31, 'I1 UART 460,8 kbaud: $y$, $z$ (28 nilai), 10 Hz', fontsize=6.8, va='center')
 arrow(ax, (4.27, y1), (4.27, 0.79))
-ax.text(4.33, 1.31, 'I2 UART: 16 setpoint, 1 Hz', fontsize=6.8, va='center')
+ax.text(4.33, 1.31, 'I2 UART: 17 setpoint, 1 Hz', fontsize=6.8, va='center')
 arrow(ax, (4.2, 3.72), (4.2, 3.14))
 ax.text(4.26, 3.53, 'I4 USB: berkas parameter', fontsize=6.8, va='center')
 arrow(ax, (1.85, 3.14), (1.85, 3.72))

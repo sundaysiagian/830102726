@@ -365,3 +365,12 @@ document `equipment/06-ratio-control-composition/komposisi-refrigeran.pdf` (chec
   slow PI on the key fractions; I2 grows to 92 B with three component make-up rates.
 - Text: plain Indonesian in the B100 style, terms defined in words at first use, each spec split into lead/target/reason.
 
+## 17 Dec 2026 (early morning) — slides for the 17 Dec presentation
+- GOY (16 Dec 21:57): slides following the B200/B300 structure and the Monev draft-13 design; every sentence defensible
+  from what is on the slide; traceability back to the Monev P/O/N. Built as a Slides artifact (37 slides), generator in
+  `context/b200-b300/deck/`.
+- SP1 accuracy argument made exact (B300 3.2.4, talk script): by SP1 as defined, (b) L_BO ≤ 2 % and (c) the random-sign
+  mean ≤ 2 % hold up to T_LNG 0.8 K (1.48 %; mean 1.34 %); the class-B element at −196 °C (±1.28 K) fails (b) at 2.37 %.
+  The design keeps T_LNG ≤ 0.4 K so that the random-sign worst case also stays under 2 % (1.54 %; 2.29 % at 0.6 K).
+- Figure labels brought in line with the B300 text: level-0 and level-1 diagrams 17 setpoints (I2), flow chart 3–4
+  values of c and the PR motor override, level-1 diagram points to Gambar 3 for the state machine. B300-001 rebuilt (17 pages).

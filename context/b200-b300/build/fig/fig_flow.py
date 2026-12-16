@@ -29,11 +29,11 @@ arrow(ax, (c1 + 0.9, 2.8), (s - 0.675, 2.8)); lab(c1 + 0.92, 2.9, 'tidak')
 arrow(ax, (c1 + 0.9, 1.48), (s - 0.675, 1.48)); lab(c1 + 0.92, 1.58, 'tidak')
 c3 = 5.05; w3 = 2.3
 steps = [(3.45, 'tentukan daerah r: indikator batas,\nhisteresis 2e, tunda pindah ≥ 60 s'),
-         (2.85, '$c = H_r\\,y - c_{s,r}$ (2 atau 3 nilai)'),
+         (2.85, '$c = H_r\\,y - c_{s,r}$ (3 atau 4 nilai)'),
          (2.27, 'PI SOC menuju 0 dan PI batas aktif\nmenuju batas − back-off (anti-windup)'),
-         (1.67, 'pemilih min/maks override: P isap SR,\nΔT_min SCHX, daya motor'),
+         (1.67, 'pemilih min/maks override: P isap SR,\nΔT_min SCHX, daya motor PR'),
          (1.07, 'pembatas mutlak dan laju 1%/s\nper setpoint'),
-         (0.45, 'kirim bingkai I2 (16 setpoint);\nrekam di M3.6; selesai')]
+         (0.45, 'kirim bingkai I2 (17 setpoint);\nrekam di M3.6; selesai')]
 for y, t in steps:
     node(c3, y, w3, 0.42, t)
 for (ya, _), (yb, _) in zip(steps[:-1], steps[1:]):
