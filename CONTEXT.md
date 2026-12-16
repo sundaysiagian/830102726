@@ -679,8 +679,13 @@ templates in `course/templates/`):
   robust SOC benchmark/instrument/design, regions, figures, status), composition study (joint optimum -163.3 USD/h from the
   combined per-loop optima), PR/SR/LR loop documents, plant map and 41 unit cards, v10 update pages for equipment 01/02/04/05
   (01: v10 price 156 kW/K, C1 drops out, hold T_so at 14.2 C; 02/04/05: steps 4-12 in the loop documents).
-- **Next after GOY's re-nudge:** E plant-level redo at the corrected point (SOC, robust back-off,
-  RGA/dynamics, composition study) and the five old unit studies on v10; F B200/B300, website, study guide.
+- **F (done, 16 Dec evening):** B200-002 and B300-001 rebuilt at the new mode I (numbers read by
+  context/b200-b300/build/angka.py from model/v10/results; error-budget sweep tlng0.4/0.6/0.8/1.28 rerun at the new point)
+  and rewritten in plain Indonesian in the style of B100 (no calque; read through three times). Composition layer as in
+  equipment/06: FF at minimum make-up; composition held at x*(0) by component make-up and vent/drain if the C2/C3/N2
+  sources are confirmed. Talk script for 17 Dec updated. Website left alone (GOY: not used until next year).
+- **Open for Pak Risvan:** FF-3 "from System 27" content (A1); motor ratings shaft or electrical (A15); C2/C3 from
+  System 26 and N2 from the air separation unit as refrigerant make-up; the outlet of each loop.
 
 ## 16. File map
 

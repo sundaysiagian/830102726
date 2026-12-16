@@ -1,6 +1,21 @@
 # B100 → B200 → B300 traceability (basis for B200 revisi 002 and B300 revisi 001)
 
-**Update 16 Dec 2026 (rebuilt, `build/`; PDFs and DOCX in this folder):** the "Superseded in part" note below is resolved.
+**Update 16 Dec 2026, evening (cluster F, rebuilt at the new mode I; numbers read by `build/angka.py` from model/v10/results):**
+J_opt 18.219,95 USD/h (139,52 MW shaft), motor ratings read as shaft power (IEC 60034-1, Siemens 2020; SATE 2007 writes MWe,
+flagged). Valid cases 23 of 33 (10 without a valid reference optimum: all seawater 3 °C cases and feed −3 % alone). Two regions:
+R1 (20 cases, 12 active, 4 free) and R2 (3 cases, + SR stream leaving the LP refrigerant precooler at its dew point, 3 free).
+SP1a: L_SOC max 4,76 USD/h (0,026 %) at E1, 0,65 at E2. SP1b/c (E2, T_LNG 0,4 K): back-off max 147,9 USD/h (0,81 %), random
+sign mean 131,6 (0,72 %), max 281,4 (1,54 %); 0,6 K random max 417,2 (2,29 %); 1,28 K back-off 432,4 (2,37 %); E1 back-off
+537,2 (2,95 %) with 5 cases infeasible. SP1d/e (composition): FF-1/2/3 at minimum make-up (FF-3 +10,34, FF-1 +0,83, FF-2
++1,15 USD/h per 0,1 % inventory), composition held at x*(0) by component make-up and vent/drain if the C2/C3/N2 sources are
+confirmed [ASUMSI]: target ≤ 0,2 % J_opt above J*(x*(d)); model 2,0–25,2 USD/h (≤ 0,14 %); joint composition optimum
+−163,25 USD/h (−0,90 %). B300: E1 overrides on SR suction pressure (0,21 bar), SCHX approach (1,25 K), PR motor (12,6 MW);
+RGA pairing 0,94/0,85/0,90/0,64/0,69; SIMC vs ZN on T_LNG: IAE_d 1,89 vs 0,61 K·s, MV peak +66 %, Ms 1,67 vs 2,74;
+I2 80 B (92 B with three component make-up rates). Text rewritten in plain Indonesian (B100 style), read through three times.
+Build: `bash context/b200-b300/build/make.sh b200|b300` (outputs in build/out, not committed). The lines below are the
+15 Dec record and carry the numbers of that point; `angka.py` holds the current ones.
+
+**Earlier update, 16 Dec 2026 (morning point):** the "Superseded in part" note below is resolved.
 B200-002 and B300-001 now state Peng–Robinson; E2 uses T_LNG 0,4 K (back-off max 180,0 USD/h, 0,99 %; random sign max
 309,5 USD/h, 1,69 %); the composition layer is in: B200 SP1(d) J*(x) ≤ J*(x_cap) + 0,1 % J_opt with x_cap = base composition at
 minimum make-up (all P&ID make-ups raise J), T-SP1d; B300 M1 composition analysis, M2.1 inventory/composition balances, M2.2

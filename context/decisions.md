@@ -352,3 +352,16 @@ document `equipment/06-ratio-control-composition/komposisi-refrigeran.pdf` (chec
   for the unit studies 01, 02, 04, 05 (02/04/05: steps 4-12 live in the loop documents; 01: downstream price
   recomputed with v10).
 
+## 16 Dec 2026 (evening) — cluster F: B200/B300 at the new mode I
+- All model numbers in B200/B300 come from `context/b200-b300/build/angka.py`, which reads model/v10/results; the
+  composition disturbance ranges (2.0–25.2 and 122.2–190.0 USD/h) are copied from equipment/06 with the file named.
+- Error-budget sweep rerun at the new point: T_LNG 0.4 K (= design level) back-off max 147.9 USD/h (0.81 %), random sign
+  max 281.4 (1.54 %); 0.6 K random max 417.2 (2.29 %, over 2 %); 1.28 K back-off 432.4 (2.37 %). The 0.4 K requirement stands.
+- Robust SOC at the new point has 23 valid cases of 33 (10 without a valid reference optimum: seawater 3 °C and feed −3 %
+  alone) and two regions (R1 20 cases, 12 active, 4 free; R2 3 cases, SR stream leaving RPC-LP at its dew point, 3 free).
+  B300 names them R1/R2 (were R0/R2/R21 at the old point). The 10 cases are reported in B200 L4 and B300 L6.
+- SP1 gains (d) FF-1/2/3 at minimum make-up and (e) composition held within 0.2 % J_opt of J*(x*(d)) when the component
+  sources are confirmed [ASUMSI] (0.2 % = one tenth of the B100 budget; model at most 0.14 %). B300 M3.7 holds x*(0) with a
+  slow PI on the key fractions; I2 grows to 92 B with three component make-up rates.
+- Text: plain Indonesian in the B100 style, terms defined in words at first use, each spec split into lead/target/reason.
+
