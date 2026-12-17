@@ -34,7 +34,7 @@ Risvan's 12 steps, Peng-Robinson. This file holds the website rules.
   Planned redesign: compact three-column workbench for technical pages (SIMPUL-style),
   dense single-column reading pages for explanations.
 - The P&ID is redrawn from a restricted Statoil drawing. The repo was renamed to
-  sundaysiagian/830102726 and made public on 7 Dec 2026 with supervisor approval.
+  sundaysiagian/830102726 and made public on 7 Dec 2026 with supervisor approval, and made private again on 17 Dec 2026 (owner only).
   Site is `noindex`.
 - Presentation scripts for the team are written in Bahasa Indonesia.
 

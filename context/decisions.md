@@ -374,3 +374,21 @@ document `equipment/06-ratio-control-composition/komposisi-refrigeran.pdf` (chec
   The design keeps T_LNG ≤ 0.4 K so that the random-sign worst case also stays under 2 % (1.54 %; 2.29 % at 0.6 K).
 - Figure labels brought in line with the B300 text: level-0 and level-1 diagrams 17 setpoints (I2), flow chart 3–4
   values of c and the PR motor override, level-1 diagram points to Gambar 3 for the state machine. B300-001 rebuilt (17 pages).
+
+## 17 Dec 2026 — B200–B300 presentation feedback (academic supervisors)
+Notes verbatim in `context/feedback/2026-12-17-presentasi-b200-b300-catatan.md`; deck in `submissions/b200-b300-slides-17des.pptx`.
+- Specs must describe the device (the control system prototype): accuracy, sampling rate, error, overshoot and the other
+  control-performance variables, size, weight, power source, portable or not. Operating-cost specs are hard to verify and
+  company-dependent: move SP1 (economic loss) to the back as an estimated impact / discussion, not a spec.
+- Targets must be achievable by a TA prototype, not industrial/military grade; give ranges (e.g. seawater 8–10 °C, not 9 °C),
+  use loose limits where safe (e.g. SP7 mass balance ≤ 5 % rather than ≤ 0.1 %). Make two versions: ideal (for Pak Risvan)
+  and the TA version that will be assessed. Every number written must be exactly what is tested.
+- One spec per row, one number per row (split SP8b and SP8c; data loss separate). Quantitative wording only
+  ("harus mengurangi gas masuk" → by how many %). Clarify what "sanggup 107.8 %" means and who asks for 110 %.
+- The capstone needs real hardware: the plant is modelled, the hardware is the controller; an embedded device sends the plant
+  data or model (not an ordinary computer).
+- Title: "sistem kendali", not "variabel kendali". Focus on building the control system, not on SOC. Seawater temperature is a
+  disturbance, not a control variable. Simplify the plant model.
+- Separate Pak Risvan's research (simulation) from the team's prototype.
+- Slides: B100 recap at most 5 slides (problem formulation, needs, constraint analysis, solution alternatives).
+  Diagrams: data on the arrows, systems in the boxes.
