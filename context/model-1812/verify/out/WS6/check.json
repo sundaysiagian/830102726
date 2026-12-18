@@ -1,0 +1,59 @@
+{
+ "ws": "WS6",
+ "time": "2026-12-18 08:33:36",
+ "results_paths": [
+  "model/v10/results/ws6"
+ ],
+ "md_paths": [],
+ "tol": {
+  "loss": 0.001,
+  "J": 0.01,
+  "energy_MW": 0.001,
+  "rel": 1e-05,
+  "kW": 1.0,
+  "violation": 1e-06
+ },
+ "json": {
+  "files": 1,
+  "negative_loss": [],
+  "base_J_mismatch": [],
+  "J_below_Jstar": [
+   [
+    "model/v10/results/ws6/sens.json",
+    "/tsw9/J",
+    17640.77221939959,
+    -579.1798940740337
+   ],
+   [
+    "model/v10/results/ws6/sens.json",
+    "/tsw10/J",
+    17830.393773337142,
+    -389.558340136482
+   ],
+   [
+    "model/v10/results/ws6/sens.json",
+    "/mk_pr_c3/J",
+    18218.86339891712,
+    -1.0887145565029641
+   ],
+   [
+    "model/v10/results/ws6/sens.json",
+    "/mk_lr_c3/J",
+    18219.15260648239,
+    -0.7995069912358304
+   ],
+   [
+    "model/v10/results/ws6/sens.json",
+    "/mk_lr_c2/J",
+    18219.76180235159,
+    -0.19031112203447265
+   ]
+  ],
+  "closure_fields": [],
+  "closure_fail": [],
+  "unreadable": []
+ },
+ "markdown_unsourced": [],
+ "fail": [],
+ "verdict": "PASS"
+}

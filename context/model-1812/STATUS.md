@@ -36,7 +36,7 @@ not started
 
 ## WS5
 
-not started
+_18 Dec 08:35 UTC_ Started: emulator design (wall-cell exchangers on PR tables from the site flash, pressure buffers, compressor and valve maps, field pc loops, composition states). Next: property tables, skeleton step().
 
 ## WS6
 

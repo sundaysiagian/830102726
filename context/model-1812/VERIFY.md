@@ -1,0 +1,112 @@
+# model-1812: independent verification
+
+Round 1 (18 Dec 2026): baseline of the v10 mode I base point, its benchmarks and its sources. Every later check
+compares against the numbers in this file. Round 2 and 3 rows go under "Workstreams".
+
+## How to rerun the checks
+
+All commands from the repository root, one process at a time, `OMP_NUM_THREADS=1` (set by the scripts). They write
+only under `context/model-1812/verify/out/`; no file in `model/v10/results/` or in a workstream's paths is changed
+(`check_ws.py --rerun` copies a workstream's files first and puts the original bytes back).
+
+| Script | Items | Time | Output |
+|---|---|---|---|
+| `python3 -I context/model-1812/verify/baseline.py` | 1, 2 (rerun part), 4 | 12 s | `out/baseline_modeI.json` |
+| `python3 -I context/model-1812/verify/closure.py [stream_map.json]` | 2 | < 1 s | `out/closure_modeI.json` (needs `baseline_modeI.json` for the rerun comparison) |
+| `python3 -I context/model-1812/verify/bench.py run` then `... bench.py compare` | 3 | 50 s | `out/v10_*.json`, `out/vh2015_orig/`, `out/bench_compare.json` |
+| `python3 -I context/model-1812/verify/sources.py` | 5 | 1 s | `out/sources.json` |
+| `python3 -I context/model-1812/verify/status_md.py` | 7 | 1 s | `out/status_md.json`, `out/status_regen/STATUS.md` |
+| `python3 -I context/model-1812/verify/check_ws.py <WS> [--rerun] [--cmd "..." --out path ...]` | workstreams | per command | `out/<WS>/check.json` |
+
+`check_ws.py <WS>` (WS1, WS2a … WS2e, WS3 … WS6, or `baseline`) runs on the paths PLAN.md §2 gives that workstream
+(override with `--paths` and `--md`):
+
+- (a) `--rerun`: each command listed for the workstream in `verify/ws_commands.json`
+  (`{"WS1": [{"cmd": "...", "outputs": ["model/v10/results/ws1/x.json"], "timeout": 600, "rtol": 1e-6}]}`), or given
+  with `--cmd`/`--out`, runs in a fresh shell; each output JSON is compared with its copy taken before the run
+  (relative tolerance `--rtol` 1e-6, absolute `--atol` 1e-8; differences listed by JSON path).
+- (b) Markdown lines that hold a number and no source marker nearby ([ASUMSI], author-year, [n], p./hlm./Table,
+  a `results/*.json` link). Heuristic, report only; never a FAIL by itself.
+- (c) negative losses (key contains `loss`, value < −0.001 USD/h); base-optimum values (`J0`, `J_star`, `J_base`,
+  `J_nominal`, `J_ref`, `J_fixed`) that differ from 18,219.95 USD/h by more than 0.01; every `J` below J* − 0.01,
+  listed for review (legitimate only where the workstream adds degrees of freedom or moves a disturbance).
+- (d) closure fields (`residual*`, `*_residual*`, `closure*`, `*imbalance*`, `violation`, `dW`, `dW_kW`,
+  `W_diff_MW`, `mol_res*`, `energy_res*`) against energy 1e-3 MW, relative 1e-5, power 1 kW, violation 1e-6.
+  Findings already explained in the repository are listed in `KNOWN` and reported, not failed.
+
+Exit status 0 means no FAIL in (a), (c) or (d). `check_ws.py baseline` on `model/v10/results/*.json` passes
+(64 files, 0 negative losses, 0 base-J mismatches, 1 known violation: `volume_case.json` mode I with hard suction-volume
+limits at the iteration limit, stated in `model/v10/docs/plant.md`).
+
+## Round 1: baseline
+
+Tolerances: J 0.01 USD/h; W 1e-3 MW; bounds 1e-6 in model units (K, bar, MWe); molar and component closure 1e-6 of
+the unit throughput; energy closure 1e-3 MW per unit and plant-wide (3.7e-6 of the 270.5 MW seawater duty); stream
+states 1e-3 K and 1e-4 bar; flows 1e-5 relative; stored-ledger reruns 1e-6 relative.
+
+| Item | Check | Result | Evidence |
+|---|---|---|---|
+| 1a | Clean rerun of `loops.start()` reproduces J*, W, valid | PASS | `baseline.py`: J = 18,219.952113 USD/h (ΔJ = 0.0), W = 139.518599 MW (ΔW = 3e-14), valid True, IPOPT `Solve_Succeeded` on the first try, max violation 3.0e-9, site power − model power 0.13 kW, PR at the condenser `L`, no phase mismatch; 7 s for the build and solve. A second fresh process (`check_ws.py baseline --cmd ... baseline.py`) writes an identical `baseline_modeI.json`. |
+| 1b | Active set at the rerun = STATUS.md §3 = `mode_I_released.json` | PASS | 12 active, identical in all three: Tng4+, sr.Ph+, pr1.superheat−, pr2.superheat−, lr.superheat−, sr.superheat−, NGPC-MP.UA+, NGPC-LP.UA+, LCHX.UA+, SCHX.UA+, lr.motor+, pr.cond−. |
+| 1c | Free directions at the rerun = STATUS.md §3 = `soc.json` | PASS | `control.Local` on the rerun: 4 free, independent set SR1.T2, F.pr2, F.sr, LR.T2. Reduced Hessian eigenvalues 2.4e-4, 5.8e-4, 0.224, 1.65 (USD/h in the scaled local coordinates): two directions are nearly flat, which makes the CV choice sensitive to noise there. |
+| 2a | Molar and component closure per unit and junction, `stream_map.json` S01–S63 | PASS | `closure.py`: 36 units + 4 junctions + 2 zero-flow take-offs. Worst molar residual 1.3e-16, worst component residual 1.2e-9 (both relative to throughput, LR/SR separators). Make-up branches S05, S08 carry 0 mol/s; NG S02 → S10 closes exactly per component. pr-aux1/2 have no streams (not in v10, PLAN §1 rows 13–14). |
+| 2b | Energy closure per unit | PASS | Worst residual 1.4e-4 MW (valve lv4, isenthalpic re-flash). Compressors: F·Δh − W ≤ 2.4e-5 MW (pr-k2). Thermosiphon drums td1–td4 close only when the exchanger section duty is booked to them (stream_map D3: drum and channel are one cold side). The plate-fin and wound exchangers (pc-ng, pc-ref, lchx, schx) close to 1e-13 MW by construction: the site replay sets the refrigerant flows from those balances, so they are not an independent test. |
+| 2c | Plant-wide energy: ΣW + Q from NG = Q to seawater | PASS | Stored point: 139.5185 + 130.9467 − 270.4649 = +0.29 kW (1.1e-6 of Q_sw). Rerun (site replay of the rerun optimum, method of `audit.py`): residual 0.000291 MW, the same as `verification.json` mode_I `thermal_residual_MW` 0.000291. EO model W − site W = 0.13 kW; model vs site refrigerant flows within 2.7e-6 relative (F.pr2). Motor cards: shaft = ΣW exactly, MWe = shaft / 0.97 within 0.12 kW. The feed seawater cooler (12.74 MW) is upstream of the v10 boundary and outside this balance. |
+| 2d | Stream table = clean rerun | PASS | 57 stream states of `stream_map.json` match the rerun's site replay (T within 1e-3 K, P within 1e-4 bar); loop flows equal to the last digit. `mode_I.json` (source of the stream table and of STATUS.md §3) and `mode_I_released.json` are the same point (J 18,219.952 in both). |
+| 3a | Verheyleweghen (2015) COP 1.342, clean rerun | PASS | `bench.py`: economic case COP 1.341870 (thesis 1.342, Δ −1.3e-4), COP case 1.629043 (thesis 1.629); largest deviation of any reported quantity 0.050 (PTH2, COP case). The v10 copy (`model/v10/optim/vh2015`) and the original `optim/vh2015/run.py` give results identical to `results/vh2015.json` and `optim/vh2015/result.json`. The two copies differ only in the import line. |
+| 3b | Jensen & Skogestad (2006) ledgers reproduce from a clean process | PASS | `study.continuation()` with every save redirected (50 s): `continuation`, `site_base`, `js_restore`, `js_active_test`, `vh2015` all equal to the stored files within 1e-6 (0 differences). |
+| 3c | v10 holds the J&S 10.896 MW basis | FAIL | No replay of the published J&S point is both feasible and within 1 %. Strict replay of the published states (SRK, ηs 0.90): 10.551 MW (−3.17 %), LCHX temperature cross −2.23 K (site: SCHX −0.26 K too). Restoration with area limits: 10.796 MW (−0.92 %) but `accepted` False, site minimum approach −0.43 K. Published active set forced: 11.161 MW (+2.44 %), not accepted (second try 11.171 MW, phase check passes, > 1 %). The 10.860 MW (−0.33 %, minimum approach 0.93 K) is the site's own BASE point, which is not the published point: Tng3 −74.9 vs −77.05 °C, LR z (0.045/0.86/0.095 vs 0.0402/0.8296/0.1302), SR z (0.062/0.506/0.432 vs 0.0455/0.530/0.4245). STATUS.md §2 states these numbers correctly; PLAN's "benchmarks hold (J&S 10.896 MW basis)" holds only for the modified BASE point. |
+| 4a | No bound violated at mode I | PASS | `m.max_violation()` 3.0e-9; no variable or constraint outside its bounds by more than 1e-7 (1,354 constraints, 787 variables). |
+| 4b | Superheats ≥ 10 K | PASS | pr1 10.0000000004, pr2 10.0000000003, lr 10.0000000008, sr 9.99999999936 K (all active; sr 6.4e-10 K below, inside 1e-6). |
+| 4c | T_LNG ≤ −155 °C | PASS | Tng4 = −154.99999999 °C (1.2e-8 K above the bound, inside IPOPT's bound relaxation 1e-10 × 118 K; inside 1e-6). |
+| 4d | Motors within shaft rating / 0.97 | PASS | PR 57.204 ≤ 67.010 MWe (shaft 55.488 MW, margin 9.81 MWe); LR 32.98969072 vs 32.98969072 MWe (shaft 32.000000003 MW, active, 3e-9 over, inside 1e-6); SR 53.639 ≤ 67.010 MWe (margin 13.37 MWe). Ratings 65/32/65 MW at the shaft (`plant.RATING_AT_SHAFT`). |
+| 4e | SR discharge ≤ 60 bar | PASS | sr.Ph = 60.0000000047 bar (active, 4.7e-9 over, inside 1e-6). |
+| 4f | PR liquid at the condenser | PASS | pr.cond: Ph 23.978678 bar vs bubble limit 23.978678 bar (active, 2.4e-9 bar below, inside 1e-6); site flash of PR at 12 °C and Ph − 0.5 = 23.479 bar: phase L; replay `prLiq` = L. |
+| 4g | Other plant limits | PASS | Smallest nodal approach 2.81 K (SCHX cold end) ≥ 2 K; UA slack ≤ 0 everywhere (RPC-MP −0.59, RPC-LP −1.03 MW/K free, the other four active); the six SR phase guards (sr.b3, LCHX.sr1–sr5) positive, smallest 1.19 K (LCHX.sr5). |
+| 5a | v10 constants have a source or [ASUMSI] | FAIL | `sources.py`. The cost function that defines J* rests on four numbers whose only citation is another repository file and that carry no [ASUMSI]: fuel price 9 USD/MMBtu, EUA 86.69 EUR/t × 1.10 USD/EUR, HHV/LHV 1.109 (all `[35]` = `context/project.md`), and the component HHVs 890.6 / 1560.7 / 2219.2 kJ/mol (`[38]` = `src/thermo.js`, "inherited provenance is incomplete"). Their weight: +1 USD/MMBtu fuel = +1,296 USD/h; +1 EUR/t EUA = +75.6 USD/h; GT efficiency 0.40 (`context/project.md`) instead of 0.42 = +911 USD/h. Sourced: motor ratings (Siemens 2020, IEC 60034-1), CO2 factor 53.06 kg/MMBtu (EPA 2024 Table 1), GT 0.42 ([23], slide mirror), 2 K floor ([21] p.10), 10 K superheat and 0.5 bar drops (J&S 2006), feed and compositions (Jensen 2003 App. E). Marked [ASUMSI]: motor 0.97, ηs 0.82, UA ×1.08, product price 9, S27 = feed without N2, 6 K cooler approach. No constant in `plant.py` carries its citation in the code except the motor ratings; the citations live in `docs/plant.md` and `REPORT-handover.md`. Arithmetic: J* recomputed by hand from W with these constants = 18,219.9521 USD/h (matches). |
+| 5b | `equipment/01` 12-step table: source or [ASUMSI] per row | FAIL | 26 rows. Seven rows are the team's own choices or have no source and are marked only "Belum", not [ASUMSI]: no. 5 (gas inlet 40 °C, "Tidak ada sumber"), 13, 14 (no heat loss, constant UA), 15 (8.6 K seawater rise), 17 (disturbance ranges), 25 (2.5 m/s), 26 (±0.5 K). Seven cite author-year without a page: no. 6 (Statoil 2001), 7 (OGJ 2007), 8 (Rian et al. 2006), 9 (Sharqawy et al. 2010), 18 (Coyle & Patel 2005), 22 (J&S 2006), 24 (IOGP S-614); no. 19 cites "Data Hammerfest" with no document. The unit's seawater basis (inlet 5 °C, cold case 4 °C, range 4–8 °C) differs from PLAN §0 (3 / 6 / 9 °C). |
+| 6 | PLAN §0 seawater 3 / 6 / 9 °C: quoted source present in `context/papers/` or `context/research/` | FAIL | The quote "Seawater (3-9°C) is used for cooling of the process" (thinkstep, LNG study, p. 51) is in neither folder: no paper note, not in `context/papers/README.md`, no PDF in `papers/`. It appears only in secondary registers: `model/v10/REPORT-handover.md` [22] (URL to ceare.org, p. 51), `equipment/00-plant-map/cards.md` [TS20], `context/sources-gpt-v08/sources.md` (status "Partial"). The host is not reachable from this machine, so the quote was not checked against the document. `context/research/2026-12-16-hammerfest-assumptions.md` A9 gives intake 5 °C from 80 m (OGJ 2007) and no range; `equipment/01` uses 4–8 °C; B100 Tabel A4 uses 4 / 7 / 11 °C. The 6 K cooler approach that maps 3 / 6 / 9 °C to Tsw 9 / 12 / 15 °C is [ASUMSI] (`docs/plant.md`). |
+| 7a | STATUS.md §1–§6 = the JSONs it is generated from | PASS | `status_md.py` reruns `status.py` main() with its output redirected: the regenerated page is identical to the committed `model/v10/STATUS.md` (0 differing lines). 36 numbers of §3–§5 and 8 structural items (active set, free directions, ledgers, negative losses) checked against the JSONs directly, including `mode_I_released.json` (J, W, eight pressures), which `status.py` does not read: all numbers match. No loss below −0.001 USD/h in `soc*.json` (three values of −3e-5 and −2e-5 USD/h at the nominal case, solver noise). |
+| 7b | STATUS.md §3 sentences match the data | FAIL | §3 says "Two of them (`*.valid`) are node guards of the phase regime, not plant limits", but none of the 12 listed active constraints is a `*.valid` guard (rerun: all six guards slack, smallest 1.19 K). The sentence is fixed text in `status.py` l.66, written before the guard release (LESSONS 13) and not tied to the data. §2 also gives motor loads "against B07 ratings 65/32/65 MWe", while the bounds are 65/32/65 MW at the shaft (LESSONS 14). |
+
+Summary: the base point itself is sound (items 1, 2, 4 and 7a pass with margins of 1e-6 or better). The failures
+concern what the base is checked against and where its numbers come from: the J&S benchmark does not hold on the
+published point (3c), the cost constants that set J* have no external source or [ASUMSI] mark (5a), the equipment/01
+table and the seawater range are not sourced to the standard of LESSONS rule 6 (5b, 6), and two sentences of
+STATUS.md do not describe the current data (7b).
+
+## Workstreams
+
+| WS | Scope (PLAN §2) | Result | Evidence |
+|---|---|---|---|
+| WS1 | ratio controls, composition in the plant optimum | not yet verified | |
+| WS2a | FF-1/2/3 units | not yet verified | |
+| WS2b | compressors and motors | not yet verified | |
+| WS2c | seawater coolers | not yet verified | |
+| WS2d | expander, bypass, JT, level valves | not yet verified | |
+| WS2e | drums, separators, accumulator | not yet verified | |
+| WS3 | superposition of costs | not yet verified | |
+| WS4 | SOC with noise and back-off | not yet verified | |
+| WS5 | plant emulator | not yet verified | |
+| WS6 | open data items | not yet verified | |
+
+For each row a later round runs `check_ws.py <WS> --rerun` with the commands from the workstream's final answer in
+`verify/ws_commands.json`, compares its J* with 18,219.952113 USD/h wherever composition and disturbances are at the
+base, and checks its write-up against items 5 and 6.
+
+## Decisions
+
+- Tolerance of the bound checks · 1e-6 in model units · IPOPT's bound relaxation (1e-10 relative) leaves active
+  bounds 1e-8 to 1e-9 outside; 1e-6 is far below any instrument resolution · a tighter tolerance would flag every
+  active bound.
+- Model vs site flows · 1e-5 relative · the EO model and the site replay agree to 2.7e-6 (0.015 mol/s on 5,447 mol/s),
+  consistent with the 1 kW power criterion of `valid` · at 1e-6 item 2c would fail on solver precision, not physics.
+- Thermosiphon drums in the unit balance · booked with the exchanger section duty · stream_map D3 merges drum and
+  channel, so S22 → S26 etc. carry the evaporation heat · treated as plain drums they show −15 to −119 MW residuals
+  that are a bookkeeping artefact.
+- J&S benchmark verdict · FAIL on the published point, PASS on reproduction · the definition of "defensible"
+  (PLAN, top) asks that the benchmark holds; the only point within 1 % is not the published one.
+- Constants cited only to another repository file · counted as unsourced · LESSONS rule 6 asks for author, year, page
+  or [ASUMSI]; a repository file is neither.
+- Seawater source · FAIL although the quote is cited with URL and page in REPORT-handover · the task asks for the
+  source in `context/papers/` or `context/research/`, and the quote could not be checked against the document here.
