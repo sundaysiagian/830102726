@@ -1,0 +1,5 @@
+[  45 s]   struct rep 0 tight {} extra [] ok True J 18219.95
+[ 103 s] region 0 it 0 failed 23 of 30 {'sr.Pl': 0.1275, 'pr.motor': 2.8296, 'SCHX.dTN': 0.5204} mean 292.5 max 566.4
+[ 119 s]   struct rep 13 tight {} extra [] ok True J 18047.82
+[ 127 s] region 13 it 0 failed 3 of 3 {'sr.Pl': 0.0025, 'SCHX.dTN': 0.5502} mean [] max []
+[ 127 s] SUMMARY {"tested": 33, "feasible": 7, "failed": 26, "mean": 292.5074640333748, "worst": 566.4190704061548, "minimum": 20.814124305899895, "failed_cases": {"1": ["sr.Pl", "pr.motor"], "2": ["SCHX.dTN"], "3": ["sr.Pl"], "5": ["SCHX.dTN"], "6": ["sr.Pl"], "7": ["sr.Pl"], "8": ["SCHX.dTN"], "10": ["sr.Pl"], "11": ["sr.Pl"], "13": ["sr.Pl"], "15": ["SCHX.dTN"], "16": ["SCHX.dTN"], "17": ["sr.Pl"], "18": ["sr.Pl"], "19": ["sr.Pl"], "20": ["sr.Pl", "SCHX.dTN"], "21": ["sr.Pl"], "22": ["pr.motor"], "23": ["pr.motor"], "24": ["pr.motor"], "26": ["SCHX.dTN"], "27": ["sr.Pl"], "28": ["sr.Pl"], "29": ["SCHX.dTN"], "30": ["sr.Pl"], "32": ["sr.Pl"]}, "soc_json_23": {"tested": 23, "feasible": 5, "mean": 397.7375507234712, "worst": 566.4190704061548}}

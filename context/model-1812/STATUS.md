@@ -32,7 +32,7 @@ _18 Dec 13:41 UTC_ Steps 1-2 running. Loop decomposition on v10: removing the in
 
 ## WS4
 
-_18 Dec 10:10 UTC_ Step 1 done: soc_robust.py rerun from a clean process (ws4_repro.py, results/ws4/repro_*) reproduces the stored summaries exactly: both errors 5/23 benchmark (mean 397.7, max 566.4 USD/h), 21/23 instrument (mean 370.4, max 945.9); back-off only 18/23 and 23/23. Next: rebuild every case reference from the regime optimum (multistart, Tsw 9/15), then robust setpoints and selectors on the crossed constraints.
+_18 Dec 13:42 UTC_ References of all 33 SOC cases rebuilt from the regime optimum (results/ws4/references.json; multistart spread <= 0.19 USD/h; the 10 cases soc.json had dropped, seawater 3 C and feed -3 %, all have valid references and fall in region 0). ws4_soc.py base reproduces 5/23 at benchmark (mean 397.7) and gives 7/33 on the full set. Running: margins (robust setpoints) and selectors at benchmark and instrument.
 
 ## WS5
 

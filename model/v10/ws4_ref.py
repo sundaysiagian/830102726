@@ -1,6 +1,6 @@
 """WS4 step 4: the reference optimum of every SOC test case, rebuilt from the regime optimum.
 
-    cd model/v10 && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -I ws4_ref.py
+    cd model/v10 && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -I ws4_ref.py [resume]
 
 The 33 disturbance cases of results/soc.json (feed +-3 %, cooler outlet Tsw +-3 K = seawater 3 / 9 C,
 feed temperature +-2 K, N2 shift +-0.002, and their corners; then 2 % of each single step) are solved in three ways:
@@ -35,8 +35,10 @@ def main():
     idx = [P.names.index(k) for k in P.m.V]
     scale = np.array([.8, .8, .8, .3, .6, .25, .12, .6, .10, 1., .8, .12])
     rng = np.random.default_rng(4802)
-    out = []
+    out = W.load4('references')['cases'] if 'resume' in sys.argv and (W.OUT / 'references.json').exists() else []
     for n, c in enumerate(soc['cases']):
+        if n < len(out):   # resume: cases already solved are kept (the random starts below are drawn anew)
+            continue
         d = c['d']
         row = dict(case=n, d=d, d_fraction=[d[0] / F0, d[1], d[2], d[3]], stored_J=c['optimum']['J'], stored_ok=c['optimum']['ok'], starts=[])
         # (1) rebuild at the disturbed point
