@@ -1,0 +1,960 @@
+{
+ "modeI": {
+  "d": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "Tsw_C": 12,
+  "feed_mol_s": 10327.52619554377,
+  "J_central": 18219.952113473624,
+  "J_plant_check": 18219.952113473624,
+  "Jk": {
+   "PR": 7246.304878391537,
+   "LR": 4178.930062958222,
+   "SR": 6794.717172123869
+  },
+  "W_MW": {
+   "PR": 55.48830744619356,
+   "LR": 32.00000000290322,
+   "SR": 52.030291546390046
+  },
+  "sum_Jk": 18219.952113473628,
+  "active": [
+   "Tng4+",
+   "sr.Ph+",
+   "pr1.superheat-",
+   "pr2.superheat-",
+   "lr.superheat-",
+   "sr.superheat-",
+   "NGPC-MP.UA+",
+   "NGPC-LP.UA+",
+   "LCHX.UA+",
+   "SCHX.UA+",
+   "lr.motor+",
+   "pr.cond-"
+  ],
+  "valid": true,
+  "ybar_opt": {
+   "Tng2": 220.82011476957058,
+   "Tng3": 187.75103161891695,
+   "F.lr": 5605.1787527830675,
+   "F.sr": 6110.327398779665,
+   "lr.Ph": 20.439438091910134,
+   "sr.Ph": 60.00000000468038
+  },
+  "Yk": {
+   "PR": [
+    "Tng2",
+    "F.lr",
+    "F.sr",
+    "lr.Ph",
+    "sr.Ph"
+   ],
+   "LR": [
+    "Tng2",
+    "Tng3",
+    "F.lr",
+    "F.sr",
+    "lr.Ph",
+    "sr.Ph"
+   ],
+   "SR": [
+    "Tng3",
+    "F.sr",
+    "sr.Ph"
+   ]
+  },
+  "Dk": {
+   "PR": [
+    "lr.b2",
+    "ng.b2",
+    "sr.b2"
+   ],
+   "LR": [
+    "lr.b2",
+    "ng.b2",
+    "ng.b3",
+    "sr.b2",
+    "sr.b3"
+   ],
+   "SR": [
+    "ng.b3",
+    "sr.b3"
+   ]
+  },
+  "groups": [
+   "LR",
+   "PR",
+   "SR"
+  ],
+  "sizes": {
+   "LR": 169,
+   "PR": 465,
+   "SR": 124
+  },
+  "sum_minus_J": 3.637978807091713e-12,
+  "held_at_optimum": {
+   "sub": {
+    "PR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 4.680380527588568e-09,
+     "J": 7246.304878391544,
+     "y": {
+      "Tng2": 220.82011476957058,
+      "F.lr": 5605.1787527830675,
+      "F.sr": 6110.327398779665,
+      "lr.Ph": 20.439438091910134,
+      "sr.Ph": 60.00000000468038
+     },
+     "iters": 19,
+     "price": {
+      "Tng2": -260.2028858553467,
+      "F.lr": 0.6057096115779637,
+      "F.sr": 0.34050621287119515,
+      "lr.Ph": -131.54666502549006,
+      "sr.Ph": 21.657363579437526
+     },
+     "seconds": 2.9
+    },
+    "LR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 4.680380527588568e-09,
+     "J": 4178.930062957471,
+     "y": {
+      "Tng2": 220.82011476957058,
+      "Tng3": 187.75103161891695,
+      "F.lr": 5605.1787527830675,
+      "F.sr": 6110.327398779665,
+      "lr.Ph": 20.439438091910134,
+      "sr.Ph": 60.00000000468038
+     },
+     "iters": 35,
+     "price": {
+      "Tng2": 201.72758350741827,
+      "Tng3": -220.72979014585826,
+      "F.lr": -0.40997887871990013,
+      "F.sr": 0.38440668525261756,
+      "lr.Ph": 110.91358775173653,
+      "sr.Ph": -39.32077819646122
+     },
+     "seconds": 1.3
+    },
+    "SR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 1.1777288477787806e-08,
+     "J": 6794.71717212241,
+     "y": {
+      "Tng3": 187.75103161891695,
+      "F.sr": 6110.327398779665,
+      "sr.Ph": 60.00000000468038
+     },
+     "iters": 17,
+     "price": {
+      "Tng3": 189.28381729147395,
+      "F.sr": -0.33502078334352686,
+      "sr.Ph": 46.6920038910521
+     },
+     "seconds": 0.8
+    }
+   },
+   "ok": true,
+   "J_sep": 18219.952113471423,
+   "assembled": {
+    "J": 18219.952113471423,
+    "violation": 1.1777288477787806e-08,
+    "valid": true,
+    "Jk": {
+     "PR": 7246.304878391544,
+     "LR": 4178.930062957471,
+     "SR": 6794.71717212241
+    },
+    "active": [
+     "Tng4+",
+     "sr.Ph+",
+     "pr1.superheat-",
+     "pr2.superheat-",
+     "lr.superheat-",
+     "sr.superheat-",
+     "NGPC-MP.UA+",
+     "NGPC-LP.UA+",
+     "LCHX.UA+",
+     "SCHX.UA+",
+     "lr.motor+",
+     "pr.cond-"
+    ]
+   },
+   "boundary_copy_spread": 6.008304964666422e-12,
+   "gap": -2.2009771782904863e-09
+  },
+  "groupings": {
+   "PR | LR+SR": {
+    "components": [
+     "LR+SR",
+     "PR"
+    ],
+    "sizes": [
+     465,
+     302
+    ],
+    "interface": [
+     "Tng2",
+     "F.lr",
+     "F.sr",
+     "lr.Ph",
+     "sr.Ph"
+    ]
+   },
+   "PR+LR | SR": {
+    "components": [
+     "LR+PR",
+     "SR"
+    ],
+    "sizes": [
+     648,
+     124
+    ],
+    "interface": [
+     "Tng3",
+     "F.sr",
+     "sr.Ph"
+    ]
+   },
+   "PR | LR | SR": {
+    "components": [
+     "LR",
+     "PR",
+     "SR"
+    ],
+    "sizes": [
+     169,
+     465,
+     124
+    ],
+    "interface": [
+     "Tng2",
+     "Tng3",
+     "F.lr",
+     "F.sr",
+     "lr.Ph",
+     "sr.Ph"
+    ]
+   }
+  },
+  "seconds": 29.0,
+  "done": true
+ },
+ "_method": "WS3 driver: plant cost as a sum of loop-subsystem costs (steps 1-4). Uses ws3_core.Decomp.\n\n  python3 -I ws3_run.py cases            # steps 1-2: sum check, separate optima, groupings, all cases\n  python3 -I ws3_run.py admm <case>      # step 3: price-coordinated (ADMM) decomposition at one case\n  python3 -I ws3_run.py prices           # step 4: interface prices (multipliers and finite differences)\n\nCases: modeI, tsw9, tsw15 (cooler outlet Tsw 9 / 15 C = seawater 3 / 9 C), feed+5, feed-5.\nEvery case model is built from the mode I regime optimum (results/mode_I_released.json) at the disturbed point,\nwith the warm-case start rule (PR discharge raised to plant.pr_limit + 0.02 bar when below it, ws6_sens.case).\nOutput: results/ws3/<name>.json (never an existing v10 results file).\n",
+ "_command": "cd model/v10 && OMP_NUM_THREADS=1 python3 -I ws3_run.py cases",
+ "tsw9": {
+  "d": [
+   0,
+   -3.0,
+   0,
+   0
+  ],
+  "Tsw_C": 9.0,
+  "feed_mol_s": 10327.52619554377,
+  "J_central": 17640.77221939959,
+  "J_plant_check": 17640.77221939959,
+  "Jk": {
+   "PR": 6721.698007950732,
+   "LR": 4178.930062941501,
+   "SR": 6740.144148507359
+  },
+  "W_MW": {
+   "PR": 51.47115003922198,
+   "LR": 32.00000000277518,
+   "SR": 51.61240066772562
+  },
+  "sum_Jk": 17640.772219399594,
+  "active": [
+   "Tng4+",
+   "sr.Ph+",
+   "pr1.superheat-",
+   "pr2.superheat-",
+   "lr.superheat-",
+   "sr.superheat-",
+   "NGPC-MP.UA+",
+   "NGPC-LP.UA+",
+   "LCHX.UA+",
+   "SCHX.UA+",
+   "lr.motor+",
+   "pr.cond-"
+  ],
+  "valid": true,
+  "ybar_opt": {
+   "Tng2": 221.06837205489458,
+   "Tng3": 187.50243996701633,
+   "F.lr": 5667.415933974072,
+   "F.sr": 6066.639401805941,
+   "lr.Ph": 19.888242569705014,
+   "sr.Ph": 60.00000000418078
+  },
+  "Yk": {
+   "PR": [
+    "Tng2",
+    "F.lr",
+    "F.sr",
+    "lr.Ph",
+    "sr.Ph"
+   ],
+   "LR": [
+    "Tng2",
+    "Tng3",
+    "F.lr",
+    "F.sr",
+    "lr.Ph",
+    "sr.Ph"
+   ],
+   "SR": [
+    "Tng3",
+    "F.sr",
+    "sr.Ph"
+   ]
+  },
+  "Dk": {
+   "PR": [
+    "lr.b2",
+    "ng.b2",
+    "sr.b2"
+   ],
+   "LR": [
+    "lr.b2",
+    "ng.b2",
+    "ng.b3",
+    "sr.b2",
+    "sr.b3"
+   ],
+   "SR": [
+    "ng.b3",
+    "sr.b3"
+   ]
+  },
+  "groups": [
+   "LR",
+   "PR",
+   "SR"
+  ],
+  "sizes": {
+   "LR": 169,
+   "PR": 473,
+   "SR": 124
+  },
+  "sum_minus_J": 3.637978807091713e-12,
+  "held_at_optimum": {
+   "sub": {
+    "PR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 4.180776613793569e-09,
+     "J": 6721.698008007386,
+     "y": {
+      "Tng2": 221.06837205489458,
+      "F.lr": 5667.415933974072,
+      "F.sr": 6066.639401805941,
+      "lr.Ph": 19.888242569705014,
+      "sr.Ph": 60.00000000418078
+     },
+     "iters": 18,
+     "price": {
+      "Tng2": -245.0329706543501,
+      "F.lr": 0.5639197390755225,
+      "F.sr": 0.3111259445758278,
+      "lr.Ph": -131.11944698582846,
+      "sr.Ph": 18.178044750535193
+     },
+     "seconds": 5.1
+    },
+    "LR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 4.180776613793569e-09,
+     "J": 4178.930062936671,
+     "y": {
+      "Tng2": 221.06837205489458,
+      "Tng3": 187.50243996701633,
+      "F.lr": 5667.415933974072,
+      "F.sr": 6066.639401805941,
+      "lr.Ph": 19.888242569705014,
+      "sr.Ph": 60.00000000418078
+     },
+     "iters": 72,
+     "price": {
+      "Tng2": 231.76612102535762,
+      "Tng3": -253.6822840147342,
+      "F.lr": -0.4865612189584392,
+      "F.sr": 0.44990849115297055,
+      "lr.Ph": 131.37048897767525,
+      "sr.Ph": -46.14532593649292
+     },
+     "seconds": 2.6
+    },
+    "SR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 1.1776720043599198e-08,
+     "J": 6740.144148508157,
+     "y": {
+      "Tng3": 187.50243996701633,
+      "F.sr": 6066.639401805941,
+      "sr.Ph": 60.00000000418078
+     },
+     "iters": 18,
+     "price": {
+      "Tng3": 198.26408364274275,
+      "F.sr": -0.4121936023577061,
+      "sr.Ph": 43.96817390039942
+     },
+     "seconds": 1.3
+    }
+   },
+   "ok": true,
+   "J_sep": 17640.772219452214,
+   "assembled": {
+    "J": 17640.772219452214,
+    "violation": 1.1776720043599198e-08,
+    "valid": true,
+    "Jk": {
+     "PR": 6721.698008007386,
+     "LR": 4178.930062936671,
+     "SR": 6740.144148508157
+    },
+    "active": [
+     "Tng4+",
+     "sr.Ph+",
+     "pr1.superheat-",
+     "pr2.superheat-",
+     "lr.superheat-",
+     "sr.superheat-",
+     "NGPC-MP.UA+",
+     "NGPC-LP.UA+",
+     "LCHX.UA+",
+     "SCHX.UA+",
+     "lr.motor+",
+     "pr.cond-"
+    ]
+   },
+   "boundary_copy_spread": 1.4210854715202004e-13,
+   "gap": 5.262336344458163e-08
+  },
+  "held_at_nominal": {
+   "sub": {
+    "PR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 4.680380527588568e-09,
+     "J": 6692.272691028857,
+     "y": {
+      "Tng2": 220.82011476957058,
+      "F.lr": 5605.1787527830675,
+      "F.sr": 6110.327398779665,
+      "lr.Ph": 20.439438091910134,
+      "sr.Ph": 60.00000000468038
+     },
+     "iters": 10,
+     "price": {
+      "Tng2": -248.14074732761915,
+      "F.lr": 0.5547076590357148,
+      "F.sr": 0.31520997683299673,
+      "lr.Ph": -121.27457726325937,
+      "sr.Ph": 25.743834487233165
+     },
+     "seconds": 0.2
+    },
+    "LR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 4.680380527588568e-09,
+     "J": 4178.930062968723,
+     "y": {
+      "Tng2": 220.82011476957058,
+      "Tng3": 187.75103161891695,
+      "F.lr": 5605.1787527830675,
+      "F.sr": 6110.327398779665,
+      "lr.Ph": 20.439438091910134,
+      "sr.Ph": 60.00000000468038
+     },
+     "iters": 18,
+     "price": {
+      "Tng2": 716.617487157305,
+      "Tng3": -849.7916766497724,
+      "F.lr": -0.7947052159293002,
+      "F.sr": 1.4053050558247444,
+      "lr.Ph": 493.1308578038112,
+      "sr.Ph": -100.18164660931505
+     },
+     "seconds": 0.2
+    },
+    "SR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 1.1774147878895747e-08,
+     "J": 6771.947417900826,
+     "y": {
+      "Tng3": 187.75103161891695,
+      "F.sr": 6110.327398779665,
+      "sr.Ph": 60.00000000468038
+     },
+     "iters": 9,
+     "price": {
+      "Tng3": 182.39346246498326,
+      "F.sr": -0.29849012381360457,
+      "sr.Ph": 46.422021385552625
+     },
+     "seconds": 0.1
+    }
+   },
+   "ok": true,
+   "J_sep": 17643.150171898407,
+   "assembled": {
+    "J": 17643.150171898404,
+    "violation": 1.1774147878895747e-08,
+    "valid": true,
+    "Jk": {
+     "PR": 6692.272691028857,
+     "LR": 4178.930062968723,
+     "SR": 6771.947417900826
+    },
+    "active": [
+     "Tng4+",
+     "sr.Ph+",
+     "pr1.superheat-",
+     "pr2.superheat-",
+     "lr.superheat-",
+     "sr.superheat-",
+     "NGPC-MP.UA+",
+     "NGPC-LP.UA+",
+     "LCHX.UA+",
+     "SCHX.UA+",
+     "lr.motor+",
+     "pr.cond-"
+    ]
+   },
+   "boundary_copy_spread": 6.467049118441537e-13,
+   "ybar": {
+    "Tng2": 220.82011476957058,
+    "Tng3": 187.75103161891695,
+    "F.lr": 5605.1787527830675,
+    "F.sr": 6110.327398779665,
+    "lr.Ph": 20.439438091910134,
+    "sr.Ph": 60.00000000468038
+   },
+   "gap": 2.3779524988167395,
+   "plant_with_Y_held": {
+    "status": "Solve_Succeeded",
+    "ok": true,
+    "J": 17643.15017208691
+   }
+  },
+  "groupings_held_at_nominal": {
+   "PR | LR+SR": {
+    "components": [
+     "LR+SR",
+     "PR"
+    ],
+    "interface": [
+     "Tng2",
+     "F.lr",
+     "F.sr",
+     "lr.Ph",
+     "sr.Ph"
+    ],
+    "J": 17643.150172271744,
+    "status": "Solve_Succeeded",
+    "gap": 2.3779528721534007
+   },
+   "PR+LR | SR": {
+    "components": [
+     "LR+PR",
+     "SR"
+    ],
+    "interface": [
+     "Tng3",
+     "F.sr",
+     "sr.Ph"
+    ],
+    "J": 17641.320647758916,
+    "status": "Solve_Succeeded",
+    "gap": 0.5484283593250439
+   },
+   "PR | LR | SR": {
+    "components": [
+     "LR",
+     "PR",
+     "SR"
+    ],
+    "interface": [
+     "Tng2",
+     "Tng3",
+     "F.lr",
+     "F.sr",
+     "lr.Ph",
+     "sr.Ph"
+    ],
+    "J": 17643.150171838,
+    "status": "Solve_Succeeded",
+    "gap": 2.3779524384081014
+   }
+  },
+  "seconds": 62.8,
+  "done": true
+ },
+ "tsw15": {
+  "d": [
+   0,
+   3.0,
+   0,
+   0
+  ],
+  "Tsw_C": 15.0,
+  "feed_mol_s": 10327.52619554377,
+  "J_central": 18832.059459761243,
+  "J_plant_check": 18832.059459761243,
+  "Jk": {
+   "PR": 7802.711141095884,
+   "LR": 4178.930062957278,
+   "SR": 6850.418255708087
+  },
+  "W_MW": {
+   "PR": 59.74896750508684,
+   "LR": 32.000000002895995,
+   "SR": 52.45682050188898
+  },
+  "sum_Jk": 18832.05945976125,
+  "active": [
+   "Tng4+",
+   "sr.Ph+",
+   "pr1.superheat-",
+   "pr2.superheat-",
+   "lr.superheat-",
+   "sr.superheat-",
+   "NGPC-MP.UA+",
+   "NGPC-LP.UA+",
+   "LCHX.UA+",
+   "SCHX.UA+",
+   "lr.motor+",
+   "pr.cond-"
+  ],
+  "valid": true,
+  "ybar_opt": {
+   "Tng2": 220.56114013428342,
+   "Tng3": 188.00594599425085,
+   "F.lr": 5540.312855708389,
+   "F.sr": 6155.657195610017,
+   "lr.Ph": 21.036053876888538,
+   "sr.Ph": 60.00000000492669
+  },
+  "Yk": {
+   "PR": [
+    "Tng2",
+    "F.lr",
+    "F.sr",
+    "lr.Ph",
+    "sr.Ph"
+   ],
+   "LR": [
+    "Tng2",
+    "Tng3",
+    "F.lr",
+    "F.sr",
+    "lr.Ph",
+    "sr.Ph"
+   ],
+   "SR": [
+    "Tng3",
+    "F.sr",
+    "sr.Ph"
+   ]
+  },
+  "Dk": {
+   "PR": [
+    "lr.b2",
+    "ng.b2",
+    "sr.b2"
+   ],
+   "LR": [
+    "lr.b2",
+    "ng.b2",
+    "ng.b3",
+    "sr.b2",
+    "sr.b3"
+   ],
+   "SR": [
+    "ng.b3",
+    "sr.b3"
+   ]
+  },
+  "groups": [
+   "LR",
+   "PR",
+   "SR"
+  ],
+  "sizes": {
+   "LR": 169,
+   "PR": 465,
+   "SR": 124
+  },
+  "sum_minus_J": 7.275957614183426e-12,
+  "held_at_optimum": {
+   "sub": {
+    "PR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 4.926690166939807e-09,
+     "J": 7802.711141182533,
+     "y": {
+      "Tng2": 220.56114013428342,
+      "F.lr": 5540.312855708389,
+      "F.sr": 6155.657195610017,
+      "lr.Ph": 21.036053876888538,
+      "sr.Ph": 60.00000000492669
+     },
+     "iters": 18,
+     "price": {
+      "Tng2": -276.38312423183794,
+      "F.lr": 0.6496299983663536,
+      "F.sr": 0.37217829845738576,
+      "lr.Ph": -131.79378260744238,
+      "sr.Ph": 24.89681546412546
+     },
+     "seconds": 4.8
+    },
+    "LR": {
+     "status": "Error_In_Step_Computation",
+     "ok": false,
+     "violation": 4.926690166939807e-09,
+     "J": 4178.930062975015,
+     "y": {
+      "Tng2": 220.56114013428342,
+      "Tng3": 188.00594599425085,
+      "F.lr": 5540.312855708389,
+      "F.sr": 6155.657195610017,
+      "lr.Ph": 21.036053876888538,
+      "sr.Ph": 60.00000000492669
+     },
+     "iters": 8,
+     "price": {
+      "Tng2": 57644117294.99247,
+      "Tng3": -71468240059.03998,
+      "F.lr": -26265148.339277074,
+      "F.sr": 112778257.82432303,
+      "lr.Ph": 43063546893.64793,
+      "sr.Ph": -4110275928.7340603
+     },
+     "seconds": 1.6
+    },
+    "SR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 1.1785999731728225e-08,
+     "J": 6850.4182557069735,
+     "y": {
+      "Tng3": 188.00594599425085,
+      "F.sr": 6155.657195610017,
+      "sr.Ph": 60.00000000492669
+     },
+     "iters": 17,
+     "price": {
+      "Tng3": 181.8519044574565,
+      "F.sr": -0.26742233850245933,
+      "sr.Ph": 49.07958069211382
+     },
+     "seconds": 0.7
+    }
+   },
+   "ok": false,
+   "J_sep": null,
+   "assembled": {
+    "J": 18832.05945986452,
+    "violation": 1.1785999731728225e-08,
+    "valid": true,
+    "Jk": {
+     "PR": 7802.711141182533,
+     "LR": 4178.930062975015,
+     "SR": 6850.4182557069735
+    },
+    "active": [
+     "Tng4+",
+     "sr.Ph+",
+     "pr1.superheat-",
+     "pr2.superheat-",
+     "lr.superheat-",
+     "sr.superheat-",
+     "NGPC-MP.UA+",
+     "NGPC-LP.UA+",
+     "LCHX.UA+",
+     "SCHX.UA+",
+     "lr.motor+",
+     "pr.cond-"
+    ]
+   },
+   "boundary_copy_spread": 4.547473508864641e-13
+  },
+  "held_at_nominal": {
+   "sub": {
+    "PR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 4.680380527588568e-09,
+     "J": 7839.23194003283,
+     "y": {
+      "Tng2": 220.82011476957058,
+      "F.lr": 5605.1787527830675,
+      "F.sr": 6110.327398779665,
+      "lr.Ph": 20.439438091910134,
+      "sr.Ph": 60.00000000468038
+     },
+     "iters": 13,
+     "price": {
+      "Tng2": -272.8926578689977,
+      "F.lr": 0.6605156735945696,
+      "F.sr": 0.36766474633657253,
+      "lr.Ph": -143.01642414324388,
+      "sr.Ph": 22.90420481075343
+     },
+     "seconds": 0.1
+    },
+    "LR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 4.680380527588568e-09,
+     "J": 4178.93006296587,
+     "y": {
+      "Tng2": 220.82011476957058,
+      "Tng3": 187.75103161891695,
+      "F.lr": 5605.1787527830675,
+      "F.sr": 6110.327398779665,
+      "lr.Ph": 20.439438091910134,
+      "sr.Ph": 60.00000000468038
+     },
+     "iters": 131,
+     "price": {
+      "Tng2": 222.5115116728479,
+      "Tng3": -238.63790598001654,
+      "F.lr": -0.5009227406331668,
+      "F.sr": 0.4210871249064913,
+      "lr.Ph": 115.04529780044403,
+      "sr.Ph": -43.97101780581926
+     },
+     "seconds": 0.8
+    },
+    "SR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 1.177721742351423e-08,
+     "J": 6816.70826520728,
+     "y": {
+      "Tng3": 187.75103161891695,
+      "F.sr": 6110.327398779665,
+      "sr.Ph": 60.00000000468038
+     },
+     "iters": 19,
+     "price": {
+      "Tng3": 191.43751246577972,
+      "F.sr": -0.34488299478867995,
+      "sr.Ph": 46.98944115876458
+     },
+     "seconds": 0.1
+    }
+   },
+   "ok": true,
+   "J_sep": 18834.87026820598,
+   "assembled": {
+    "J": 18834.870268205977,
+    "violation": 1.177721742351423e-08,
+    "valid": true,
+    "Jk": {
+     "PR": 7839.23194003283,
+     "LR": 4178.93006296587,
+     "SR": 6816.70826520728
+    },
+    "active": [
+     "Tng4+",
+     "sr.Ph+",
+     "pr1.superheat-",
+     "pr2.superheat-",
+     "lr.superheat-",
+     "sr.superheat-",
+     "NGPC-MP.UA+",
+     "NGPC-LP.UA+",
+     "LCHX.UA+",
+     "SCHX.UA+",
+     "lr.motor+",
+     "pr.cond-"
+    ]
+   },
+   "boundary_copy_spread": 2.842170943040401e-14,
+   "ybar": {
+    "Tng2": 220.82011476957058,
+    "Tng3": 187.75103161891695,
+    "F.lr": 5605.1787527830675,
+    "F.sr": 6110.327398779665,
+    "lr.Ph": 20.439438091910134,
+    "sr.Ph": 60.00000000468038
+   },
+   "gap": 2.8108084447376314,
+   "plant_with_Y_held": {
+    "status": "Solve_Succeeded",
+    "ok": true,
+    "J": 18834.870268180537
+   }
+  },
+  "groupings_held_at_nominal": {
+   "PR | LR+SR": {
+    "components": [
+     "LR+SR",
+     "PR"
+    ],
+    "interface": [
+     "Tng2",
+     "F.lr",
+     "F.sr",
+     "lr.Ph",
+     "sr.Ph"
+    ],
+    "J": 18834.870268201437,
+    "status": "Solve_Succeeded",
+    "gap": 2.810808440193796
+   },
+   "PR+LR | SR": {
+    "components": [
+     "LR+PR",
+     "SR"
+    ],
+    "interface": [
+     "Tng3",
+     "F.sr",
+     "sr.Ph"
+    ],
+    "J": 18832.658194610347,
+    "status": "Solve_Succeeded",
+    "gap": 0.5987348491034936
+   },
+   "PR | LR | SR": {
+    "components": [
+     "LR",
+     "PR",
+     "SR"
+    ],
+    "interface": [
+     "Tng2",
+     "Tng3",
+     "F.lr",
+     "F.sr",
+     "lr.Ph",
+     "sr.Ph"
+    ],
+    "J": 18834.870268394232,
+    "status": "Solve_Succeeded",
+    "gap": 2.8108086329884827
+   }
+  },
+  "seconds": 69.8,
+  "done": true
+ }
+}

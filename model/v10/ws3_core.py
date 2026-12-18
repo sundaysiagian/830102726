@@ -225,7 +225,7 @@ class Decomp:
         z[S['idx_own']] = xs[:no]
         yk = xs[no:no + ny]
         dk = xs[no + ny:]
-        out = dict(status=stt, ok=bool(stt in ACCEPT and vio < 1e-6), violation=vio, J=float(self.c * float(ca.Function('w', [ca.vertcat(*S['own'], *S['ycp'], *S['dcp']), ], [S['W']])(xs))),
+        out = dict(status=stt, ok=bool(stt in ACCEPT and vio < 1e-6), violation=vio, J=float(self.c * float(self.wfun(s)(xs, par))),
                    y=dict(zip(self.Yk[s], yk.tolist())), iters=sol.stats().get('iter_count'))
         if kind == 'fixed':
             lg_ = col(r['lam_g'])[-ny:]
@@ -233,8 +233,11 @@ class Decomp:
         return z, yk, dk, out
 
     def wfun(self, s):
-        S = self.sym[s]
-        return ca.Function('w', [ca.vertcat(*S['own'], *S['ycp'], *S['dcp'])], [S['W']])
+        if not hasattr(self, '_wf'): self._wf = {}
+        if s not in self._wf:
+            S = self.sym[s]
+            self._wf[s] = ca.Function('w', [ca.vertcat(*S['own'], *S['ycp'], *S['dcp']), ca.vertcat(*self.par)], [S['W']])
+        return self._wf[s]
 
     # ------------------------------------------------------------------ plant-level helpers
     def assemble(self, parts, ybar, dk=None):

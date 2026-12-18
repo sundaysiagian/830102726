@@ -16,7 +16,7 @@ _18 Dec 09:53 UTC_ Done. Equipment 13-17 (PR1, PR2, LR, SR1, SR2 casings with mo
 
 ## WS2c
 
-not started
+_18 Dec 13:40 UTC_ Started. Per-cooler outlet offsets added to v10 by hooks (state blocks pr.b0, lr.b0, sr.b0, SR.ic; pr.cond shifted with the PR bubble line). Nominal multiplier prices dJ*/dT_out: pr-c2 169.8, lr-c 10.7, sr-ac 10.4, sr-ic 7.5 USD/h per K; sum 198.3 vs all-cooler Tsw slope ~198 (WS6). Next: disturbance-case prices, unit models (segmented counter-current, UA at mode I, pump).
 
 ## WS2d
 
@@ -28,7 +28,7 @@ not started
 
 ## WS3
 
-not started
+_18 Dec 13:41 UTC_ Steps 1-2 running. Loop decomposition on v10: removing the interface set Y={Tng2,Tng3,F.lr,F.sr,lr.Ph,sr.Ph} (+5 boundary state blocks) splits the incidence graph into exactly PR (465 vars), LR (169), SR (124). Sum J_k = J* to 1e-11 USD/h at mode I (7246.30+4178.93+6794.72=18219.95), J linear in W. Separate optima with interfaces held at the optimum reproduce each part. Coupling cost with interfaces held at mode I: Tsw 9 C +2.38 USD/h, Tsw 15 C +2.81 USD/h; feed cases running. ADMM price coordination at mode I running. Next: prices table, ADMM at disturbed cases, WS3.md.
 
 ## WS4
 
