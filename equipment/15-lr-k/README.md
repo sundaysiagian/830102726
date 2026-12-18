@@ -102,7 +102,7 @@ J_unit(P₂) = CE · W(P₂; inlet) + price(P₂). The price of an interface var
 |---|---|---|---|---|---|---|
 | outlet | lr.Ph | 0.2500 | 7/7 | -0.13 / 15.2 | -0.13 / 15.2 | 0.0000 |
 | inlet | lr.Pl | 0.1000 | 7/7 | 6.01 / 6,849.1 | 39.44 / 7,326.6 | -0.2560 |
-| flow | F.lr | 28.0259 | 7/7 | -0.00 / 0.0 | -0.00 / 0.0 | 0.0000 |
+| flow | F.lr | 28.0259 | 7/7 | 0.00 / 0.0 | 0.00 / 0.0 | 0.0000 |
 
 Units: USD/h per bar (per mol/s for flows) and per bar² (per (mol/s)²).
 
@@ -112,7 +112,7 @@ The LR motor limit is active at the plant optimum, so the casing's own optimum i
 
 | Constraint | Value | Limit | Margin | Active in the plant (shadow price) |
 |---|---|---|---|---|
-| Motor lr-m (shaft rating, IEC 60034-1 §5.5.3) | 32.000 MW | 32 MW | -0.000 MW | yes: 32.000 of 32 MW shaft (lr.motor, -32.68 USD/h per MWe electric) |
+| Motor lr-m (shaft rating, IEC 60034-1 §5.5.3) | 32.000 MW | 32 MW | 0.000 MW | yes: 32.000 of 32 MW shaft (lr.motor, -32.68 USD/h per MWe electric) |
 | Surge margin [ASUMSI] | 36.2 % | ≥ 10 % | 26.2 points | no |
 | Stonewall q ≤ 1.30 [ASUMSI] | 1.097 | 1.30 | 0.203 | no |
 | Speed (rpm) | 3,600 | 3,300–3,800 | — | no |
@@ -151,11 +151,12 @@ Each candidate CV of the casing is held at its nominal value, shifted by its mea
 
 | CV | Setpoint | Noise | Valid points | Worst loss, no noise (USD/h) | Worst loss with noise (USD/h) | Worst per case: nominal / sw 3 °C / sw 9 °C / feed −10 % / feed +10 % | Mean (USD/h) | Not valid |
 |---|---|---|---|---|---|---|---|---|
-| W:LR | 32.000 | 0.320 | 10/15 | 0.00 | 36.19 | extrapolated_2sigma / extrapolated_2sigma / extrapolated_2sigma / extrapolated_2sigma / extrapolated_2sigma | 7.26 | nominal +0.32, Tsw9 +0.32, Tsw15 +0.32, feed-10 +0.32 … |
-| lr.Ph | 20.439 | 1.000 | 7/15 | 3.23 | 36.77 | — / extrapolated_2sigma / extrapolated_2sigma / — / extrapolated_2sigma | 9.47 | nominal +1, nominal -1, Tsw9 -1, Tsw15 -1 … |
-| F.lr | 5,605.179 | 56.052 | 12/15 | 30.23 | 59.81 | 1.1 / 4.7 / 5.9 / — / 59.8 | 9.84 | feed-10 +0, feed-10 +56.1, feed-10 -56.1 |
-| LR.T2 | 343.572 | 1.000 | 14/15 | 70.43 | 70.43 | 0.8 / 4.9 / 6.2 / 70.4 / 22.5 | 11.65 | feed-10 -1 |
-| lr.Pl | 2.063 | 0.200 | 8/15 | 0.32 | 159.30 | 128.4 / 159.3 / 135.3 / — / — | 84.87 | nominal +0.2, feed-10 +0, feed-10 +0.2, feed-10 -0.2 … |
+| LR.T2 | 343.572 | 1.000 | 15/15 | 25.48 | 35.20 | 0.8 / 4.9 / 6.2 / 35.2 / 22.5 | 10.16 | — |
+| F.lr | 5,605.179 | 56.052 | 15/15 | 135.02 | 135.02 | 1.1 / 4.7 / 5.9 / 135.0 / 59.8 | 27.24 | — |
+| R:F.lr | 0.543 | 0.008 | 8/15 | 1.55 | 8.82 | 2.2 / 6.7 / 8.8 / — / — | 2.59 | nominal -0.00768, feed-10 +0, feed-10 +0.00768, feed-10 -0.00768 … |
+| W:LR | 32.000 | 0.320 | 10/15 | 0.00 | 36.19 | 11.0 / 9.0 / 13.2 / 3.2 / 36.2 | 7.26 | nominal +0.32, Tsw9 +0.32, Tsw15 +0.32, feed-10 +0.32 … |
+| lr.Ph | 20.439 | 1.000 | 11/15 | 3.23 | 36.77 | 8.2 / 16.7 / 2.7 / — / 36.8 | 7.58 | Tsw15 -1, feed-10 +0, feed-10 +1, feed-10 -1 |
+| lr.Pl | 2.063 | 0.200 | 9/15 | 77.42 | 159.30 | 131.7 / 159.3 / 132.5 / 82.1 / 115.2 | 77.65 | nominal -0.2, Tsw9 -0.2, Tsw15 -0.2, feed-10 -0.2 … |
 | lr.Ph/lr.Pl | 9.908 | 1.076 | 7/15 | 36.29 | 203.45 | 0.0 / 84.8 / 38.6 / 203.4 / 36.3 | 52.25 | nominal +1.08, nominal -1.08, Tsw9 -1.08, Tsw15 -1.08 … |
 
 CVs at a plant limit (one noise side infeasible in every case; the setpoint is backed off by one noise step, the loss with noise is extrapolated linearly to two steps from the limit):
@@ -163,9 +164,8 @@ CVs at a plant limit (one noise side infeasible in every case; the setpoint is b
 | CV | Limit side | Worst loss at the backed-off setpoint (USD/h) | Worst with noise, extrapolated (USD/h) |
 |---|---|---|---|
 | W:LR | upper | 36.19 | 72.37 |
-| lr.Ph | lower | 36.77 | 70.31 |
 
-No candidate is valid at every point. Candidates with points that are not valid (the hold is infeasible there, e.g. beyond a plant limit, or IPOPT found no verified optimum on the fast path or after a rebuild): W:LR (10/15), lr.Ph (7/15), F.lr (12/15), LR.T2 (14/15), lr.Pl (8/15), lr.Ph/lr.Pl (7/15). The suction pressure lr.Pl is pinned in the plant by the exchanger UA and superheat limits (its price curvature in step 7 is large), so holding it costs much more under noise than holding a free-direction variable. This is the casing's own SOC: one CV of the casing held, the rest of the plant optimal; the plant-level CV set for the four free directions is chosen together (model/v10/results/loop_*_soc.json, WS4).
+Ranked by worst loss over the points that are all valid: **LR.T2** 35.20 USD/h (no noise 25.48); **F.lr** 135.02 USD/h (no noise 135.02). Candidates with points that are not valid (the hold is infeasible there, e.g. beyond a plant limit, or IPOPT found no verified optimum on the fast path or after a rebuild): R:F.lr (8/15), W:LR (10/15), lr.Ph (11/15), lr.Pl (9/15), lr.Ph/lr.Pl (7/15). A casing flow held at its nominal value cannot follow a ±10 % feed change (F.lr: feed −10 % 135.0, feed +10 % 59.8 USD/h, blank = not valid); held as a ratio to the feed (ratio control, R:F.lr) the worst loss is 8.82 USD/h (8/15 valid). The suction pressure lr.Pl is pinned in the plant by the exchanger UA and superheat limits (its price curvature in step 7 is large), so holding it costs much more under noise than holding a free-direction variable. This is the casing's own SOC: one CV of the casing held, the rest of the plant optimal; the plant-level CV set for the four free directions is chosen together (model/v10/results/loop_*_soc.json, WS4). The LR casing's DOF is used by the active motor limit in every case: the CV is the LR shaft power at its limit, held by the power limiter. Backed off by the 1 % power error (0.32 MW) it costs 11.0 USD/h at the base (v10 shadow price 32.7 USD/h per MWe × 0.33 MWe) and at most 36.2 USD/h over the cases (feed +10 %). Every other casing candidate is held with the motor limit still active in the plant, so it uses one more plant DOF: LR.T2, the best of them, loses at most 35.2 USD/h (feed −10 %, where the held LR.T2 pulls the motor off its limit). The motor limit stays the casing's CV; LR.T2 is a candidate only for a remaining plant DOF (WS4).
 
 **Control loops and tuning** (FOPTD models, SIMC τ_c = θ against Ziegler–Nichols; `equipment/tools/tuning.py`):
 
@@ -221,4 +221,5 @@ Status: **Confirmed** = a source quote matches the number and its use; **Partial
 | 20 | Drive and transmitter delays; recycle valve; power dynamics | 1.0 + 0.5 s; τ 1.0 s, θ 0.3 s; τ 2.0 s, θ 0.5 s | Not yet | [ASUMSI] |
 | 21 | Interface price of P₂ (plant J*: slope, curvature) | -0.13 USD/h/bar, 15.2 USD/h/bar² | Partial | v10, 7 valid held-P₂ points (equipment/tools/ws2b/runs/prices.json) |
 | 22 | Unit optimum P₂ (inlet response) | 20.4654 bar a (plant 20.4394) | Partial | IPOPT on the unit problem, grid-checked |
+| 23 | Best single CV of the casing (step 12) | LR.T2 = 343.572, worst loss 35.20 USD/h | Partial | v10 plant runs, 5 cases × 3 noise levels |
 

@@ -3,7 +3,8 @@
 v10runs.py plant runs, steps.py the twelve steps, readme.py this folder's README).
 
     cd <repo> && python3 -I equipment/15-lr-k/code/run.py          # steps from the stored plant runs
-    plant runs first (all five casings, about 1.5 h on 4 shared cores): OMP_NUM_THREADS=1 python3 -I equipment/tools/ws2b/v10runs.py all
+    plant runs first (all five casings: base, prices, dist, eta, soc, socfix, recheck; about 2 h on 4 shared cores):
+        OMP_NUM_THREADS=1 python3 -I equipment/tools/ws2b/v10runs.py all
 """
 import sys, pathlib
 TOOLS = pathlib.Path(__file__).resolve().parents[2] / 'tools' / 'ws2b'
