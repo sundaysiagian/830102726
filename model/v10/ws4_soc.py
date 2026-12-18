@@ -41,6 +41,20 @@ import ws4_common as W
 from soc_robust import *          # Program, resume, load, col, np, LocalR, design_h, check, solve_full, measured, CERR, ...
 
 MAXIT = 8
+SAFETY = 1.05                     # margin = 1.05 x deviation of the operating point from the reference value
+import soc_region
+_measured0 = soc_region.measured
+
+
+def measured(name):
+    """soc_region.measured; with policy selectors_dT an exchanger end approach (dT0, dTN) is measured as the difference
+    of two temperature elements, with the superheat error (same construction as superheat in soc_region.py)."""
+    if POLICY == 'selectors_dT' and name.endswith(('.dTN', '.dT0')):
+        return CERR['T']
+    return _measured0(name)
+
+
+soc_region.measured = measured    # simulate_r backs off and adds the error on every measured held row
 T0 = time.time()
 
 
@@ -203,7 +217,7 @@ def main():
             L = [r['loss'] for r in res.values() if r['status'] == 'compared']
             hist.append(dict(iteration=it, margins={P0.names[i]: v for i, v in tight.items()}, selectors=[P0.names[i] for i in sel_rows],
                              failed=nfail, crossed={P0.names[i]: v for i, v in worst.items()},
-                             mean=float(np.mean(L)) if L else None, worst=float(max(L)) if L else None))
+                             mean=float(np.mean(L)) if L else None, worst=float(max(L)) if L else None, _tight=dict(tight)))
             log('region', rep, 'it', it, 'failed', nfail, 'of', len(members), {P0.names[i]: round(v, 4) for i, v in worst.items()},
                 'mean', L and round(np.mean(L), 1), 'max', L and round(max(L), 1))
             if not worst or POLICY == 'base':
@@ -215,18 +229,34 @@ def main():
                 nm = P0.names[i]
                 if not physical(nm):
                     continue
-                if POLICY == 'selectors' and measured(nm) is not None and i not in sel_rows:
+                if POLICY.startswith('selectors') and measured(nm) is not None and i not in sel_rows:
                     sel_rows.add(i)
                     grew = True
                     continue
-                if POLICY == 'selectors' and i in sel_rows:
+                if POLICY.startswith('selectors') and i in sel_rows:
                     continue                            # crossed after its selector: kept visible in the result
                 sg = base_side.setdefault(i, side(P0, i, val0[i], d))
                 margin_ref = (hi0[i] - vref[i]) if sg > 0 else (vref[i] - lo0[i])
-                amt = max(tight.get(i, 0.), 1.2 * (v + margin_ref) + 1e-4)
+                amt = max(tight.get(i, 0.), SAFETY * (v + margin_ref) + 1e-4)
                 if amt > tight.get(i, 0.) + 1e-9:
                     grew = True
                 tight[i] = amt
+            if grew and not struct(tight, ()).ok:       # no feasible reference with these margins: largest feasible step
+                prev = hist[-1]['_tight']
+                bad = {P0.names[i]: v for i, v in tight.items()}
+                a, b = 0., 1.
+                for _ in range(6):
+                    mid = (a + b) / 2
+                    if struct({i: prev.get(i, 0.) + mid * (v - prev.get(i, 0.)) for i, v in tight.items()}, ()).ok:
+                        a = mid
+                    else:
+                        b = mid
+                hist[-1]['note'] = 'margins %s give no feasible reference; largest feasible fraction of the step %.3f' % (bad, a)
+                log('  margins', bad, 'infeasible; feasible fraction', a)
+                if a < 1e-9:
+                    tight = dict(prev)
+                    break
+                tight = {i: prev.get(i, 0.) + a * (v - prev.get(i, 0.)) for i, v in tight.items()}
             if not grew:
                 break
         else:                                           # margins grew in the last pass: evaluate the final design
@@ -254,7 +284,7 @@ def main():
             margins=[dict(name=P0.names[i], margin=m, side='upper' if base_side[i] > 0 else 'lower',
                           true_limit=float(hi0[i] if base_side[i] > 0 else lo0[i]), margin_at_optimum=float(abs((hi0[i] if base_side[i] > 0 else lo0[i]) - val0[i])),
                           shadow_price=lam_of[P0.names[i]], predicted_cost=lam_of[P0.names[i]] * m) for i, m in tight.items()],
-            selectors=sel_info, H=Sb.H.tolist(), iterations=hist,
+            selectors=sel_info, H=Sb.H.tolist(), iterations=[{k: v for k, v in h.items() if not k.startswith('_')} for h in hist],
             backoff_prices=[dict(name=P0.names[i], price=float(abs(S0.lam[i])), error=err_of(P0.names[i], S0.L.t0[j]),
                                  predicted=None if err_of(P0.names[i], S0.L.t0[j]) is None else float(abs(S0.lam[i]) * err_of(P0.names[i], S0.L.t0[j])))
                             for j, i in enumerate(S0.L.idx) if S0.L.p.lo[i] < S0.L.p.hi[i]]))
