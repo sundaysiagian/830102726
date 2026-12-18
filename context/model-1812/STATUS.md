@@ -44,7 +44,7 @@ not started
 
 ## WS7
 
-not started
+_18 Dec 08:31 UTC_ Round 1 baseline in progress. Clean rerun of loops.start(): J* 18,219.95 USD/h, W 139.519 MW, valid, 12 active constraints and 4 free directions identical to mode_I_released.json and soc.json. Closure on stream_map.json passes per unit and plant-wide (residual 0.29 kW of 270.5 MW). Benchmarks rerun bit-identical (VH2015 COP 1.34187; J&S strict replay 10.551 MW, -3.17 %, infeasible). Next: sources, seawater basis, STATUS.md consistency, check_ws.py, VERIFY.md.
 
 ## WS0
 
