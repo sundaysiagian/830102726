@@ -48,7 +48,7 @@ def load(n):
     return json.loads(f.read_text()) if f.exists() else {}
 
 
-BASE = load('base'); DIST = load('dist'); PRICES = load('prices'); EXP = load('expander')
+BASE = load('base'); DIST = load('dist'); PRICES = load('prices'); EXP = load('expander'); WIDE = load('wide')
 SOC = load('soc'); SOCX = load('socexp')
 DYN = json.loads((ROOT / 'model/v10/results/dynamics.json').read_text())
 Z = {c: BASE['p'][c]['z'] for c in ('pr', 'lr', 'sr')}
@@ -186,6 +186,26 @@ def unit_opt(pc, lo, hi):
                 converged=sum(s['status'] in ('Solve_Succeeded', 'Solved_To_Acceptable_Level') for s in sols))
 
 
+def wide_rows(u, Kv):
+    W = WIDE.get(U[u]['flow'])
+    if not W: return None
+    act0 = set(json.loads((ROOT / 'model/v10/results/mode_I_released.json').read_text())['active'])
+    out = []
+    for p in W['points']:
+        r = dict(f=p['f'], v=p['v'], valid=bool(p.get('valid', True)), src=p.get('src'), status=p.get('status'))
+        if r['valid'] and 'x' in p:
+            r['dJ'] = p['J'] - J0
+            if Kv:
+                vs = p['valves'][U[u]['ck']]
+                r['x_pct'] = 100 * V.opening(p['v'], Kv, Z[U[u]['cyc']], vs['T1'], vs['P1'], vs['P2'])['x']
+            a = set(p.get('active') or [])
+            ch = sorted(a - act0) + ['−' + c for c in sorted(act0 - a)]
+            r['dact'] = ', '.join(ch) if ch else None
+            r['superheat'] = p['valves'][U[u]['ck']]['superheat']
+        out.append(r)
+    return out
+
+
 # ------------------------------------------------------------------ step 12
 def soc_table(u):
     src = SOCX if u == 'sr-exp' else SOC
@@ -271,6 +291,18 @@ def sh_loop(u):
 # ------------------------------------------------------------------ figure
 def figure(u, s, path):
     pc = s.get('price'); fig, ax = plt.subplots(1, 2, figsize=(11, 4.2))
+    if u == 'sr-exp':
+        a = ax[0]; ds = s.get('expander', {}).get('dist', {}); DJ = s.get('_distJ', {})
+        cs = [c for c in CASES if c in ds and ds[c].get('valid') and c in DJ]
+        if 'phi' in s.get('expander', {}) and s['expander']['phi'].get('1.00', {}).get('valid'):
+            cs = ['nominal'] + cs; ds = dict(ds, nominal=s['expander']['phi']['1.00']); DJ = dict(DJ, nominal=J0)
+        a.bar(range(len(cs)), [DJ[c] - ds[c]['J_net'] for c in cs], color='C0', label='η 0.80')
+        for k, mk in (('0.75', 'v'), ('0.85', '^')):
+            r = s.get('expander', {}).get('eta', {}).get(k)
+            if r and r.get('valid'): a.plot([0], [J0 - r['J_net']], mk, color='k', label=f'nominal, η {k}')
+        a.set_xticks(range(len(cs))); a.set_xticklabels([CASE_TXT[c] for c in cs], rotation=30, fontsize=7)
+        a.set_ylabel('benefit J*(bypass) − J_net (USD/h)'); a.legend(fontsize=7); a.grid(alpha=.3, axis='y')
+        a.set_title('Steps 4/9: expander benefit per case (φ = 1)', fontsize=9)
     if pc:
         x = np.array(pc['x']); y = np.array(pc['dJ']); x0 = pc['x0']
         a = ax[0]
@@ -315,7 +347,16 @@ def run(u):
     s = dict(unit=u, title=d['title'], J0=J0, CE=BASE['CE'], CE_e=BASE['CE_e'])
     s['s123'] = steps123(u)
     s['s48'] = steps48(u, s['s123'])
-    pc = price_curve(u)
+    pc = price_curve(u) if u != 'sr-exp' else None
+    if u == 'sr-exp':
+        s['_distJ'] = {c: DIST[c]['J'] for c in DIST if DIST[c].get('valid')}
+        ph = sorted((float(k), v['J_net'] - J0) for k, v in EXP.get('phi', {}).items() if v.get('valid'))
+        if len(ph) >= 2:
+            xs = np.array([0.0] + [p for p, _ in ph]); ys = np.array([0.0] + [y for _, y in ph])
+            c, *_ = np.linalg.lstsq(np.c_[xs ** 2, xs], ys, rcond=None)
+            q = dict(a=float(c[0]), b=float(c[1]), rms=float(np.sqrt(np.mean((np.c_[xs ** 2, xs] @ c - ys) ** 2))))
+            s['opt'] = unit_opt(dict(x0=0.0, fit=dict(left=q, right=q, both=q)), 0.0, 1.0)
+            s['opt']['fit'] = q; s['opt']['phi'] = xs.tolist(); s['opt']['dJnet'] = ys.tolist()
     if pc:
         s['price'] = pc
         lo, hi = min(pc['x']), max(pc['x'])
@@ -325,6 +366,7 @@ def run(u):
         if 'sizing' in s['s123']:
             o = s['s123']
             s['opt']['x_opt'] = V.opening(s['opt']['ipopt']['F'], o['sizing']['Kv'], Z[d['cyc']], o['T1'], o['P1'], o['P2'])['x']
+    s['wide'] = wide_rows(u, s['s123'].get('sizing', {}).get('Kv'))
     s['soc'] = soc_table(u)
     if u == 'sr-exp':
         s['expander'] = EXP

@@ -16,7 +16,7 @@ _18 Dec 09:53 UTC_ Done. Equipment 13-17 (PR1, PR2, LR, SR1, SR2 casings with mo
 
 ## WS2c
 
-_18 Dec 13:54 UTC_ lr-c done (equipment/22-lr-c): UA 874 kW/K at mode I (seawater 6->14 C, 618 kg/s); plant price of its outlet 10.7 USD/h/K (v10 per-cooler offset); unit optimum on the 15 C seawater limit (548 kg/s, T_out 12.17 C, 53.3 USD/h) in all six cases; IPOPT = grid within 1.2 kg/s. Case prices on v10 done (sw3/sw9/feed-10/feed+10 J* 17,640.8/18,832.1/15,907.6/20,833.4). Running sr-ac, sr-ic, pr-c2, pr-c1.
+_18 Dec 13:56 UTC_ lr-c, sr-ac, sr-ic done: each optimum sits on the 15 C seawater outlet limit in all six cases (price of outlet 10.7 / 10.4 / 7.5 USD/h/K is small against pump work); IPOPT = grid within 1.4 kg/s, 4/4 starts. SOC: T_so with 1 K back-off has the lowest mean loss, flow +50 % the lowest worst loss. Running pr-c1 (merged with pr-c2 re-optimised) and pr-c2.
 
 ## WS2d
 
