@@ -693,6 +693,7 @@ templates in `course/templates/`):
   System 26 and N2 from the air separation unit as refrigerant make-up; the outlet of each loop.
 - 17 Dec 2026: B200–B300 presented; supervisor feedback in context/feedback/2026-12-17-presentasi-b200-b300-catatan.md, summary in context/decisions.md (17 Dec)
 - 18 Dec 2026: product reframed as an SOC test bench (two boards, real signals); brief in context/decisions-2026-12-18-testbench.md; B200–B300 deck 18 Dec, submission 20 Dec
+- 19 Dec 2026: plant model finished on branch model-1812 (composition free through FF-1/2/3, 12 steps for every unit in equipment/10–52, cost superposition, SOC under noise and back-off, plant emulator for the Jetson in model/emulator/); report context/model-1812/MODEL-REPORT.md, decisions context/model-1812/DECISIONS-PENDING.md
 
 ## 16. File map
 
