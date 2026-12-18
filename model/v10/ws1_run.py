@@ -2,7 +2,8 @@
     python3 -I ws1_run.py opt A|B|Bhold    composition-free plant optimum: A (P&ID sources, hold), B (steady), Bhold
     python3 -I ws1_run.py sectionsA        case A: J* along each make-up direction and each light-end vent direction
     python3 -I ws1_run.py multistart B     >= 5 starts from random feasible compositions
-    python3 -I ws1_run.py grid B           grid sections through the case-B optimum in the composition directions
+    python3 -I ws1_run.py grid Bhold       grid sections through the case-B optimum in the composition directions
+    python3 -I ws1_run.py gridfine Bhold   the same with steps of 0.0025 and 0.005
     python3 -I ws1_run.py states           results/ws1/composition_states.json (inputs of the plant emulator)
     python3 -I ws1_run.py seawater Bhold   slow-layer loss of constant make-up ratios at seawater 3 / 9 C
 Results: results/ws1/<task>.json, each with a 'method' field and the command."""
@@ -161,7 +162,7 @@ def multistart(tag, n_rand=3):
     save1(f'multistart_{tag}', out)
 
 
-def grid(tag, steps=(-0.02, -0.01, 0.01, 0.02)):
+def grid(tag, steps=(-0.02, -0.01, 0.01, 0.02), name=None):
     """Sections of J* through the stored optimum along composition directions inside the balance set: each loop's
     weights moved in pairs (one source up, the largest other source down), the other loops held at their optimum
     weights, every operating DOF free. A section point below the optimum
@@ -188,14 +189,15 @@ def grid(tag, steps=(-0.02, -0.01, 0.01, 0.02)):
                     m, r = solve_rel1(pp, spec, ex, dz=0.1, w0=fw, log=print)
                 except Exception as e:
                     r = dict(ok=False, error=str(e)[:200]); m = None
-                row = dict(loop=c, up=up, down=ref, step=s_, ok=r.get('ok'), valid=r.get('valid'), J=r.get('J'),
+                row = dict(loop=c, up=up, down=ref, step=s_, ok=r.get('ok'), valid=r.get('valid'), J=r.get('J'), status=r.get('status'),
+                           mismatch=r.get('mismatch'), active=active_set(m) if r.get('ok') else None,
                            dJ=(r['J'] - o['J']) if r.get('ok') else None, z=r.get('z', {}).get(c), extra=r.get('extra'))
                 out['rows'].append(row)
                 if r.get('ok') and r.get('valid'): pp, ex = reconstruction(m), r['extra']
                 print('GRID', tag, c, up, ref, s_, row['ok'], row['valid'], row['dJ'])
-                save1(f'grid_{tag}', out)
+                save1(name or f'grid_{tag}', out)
     out['min_dJ_valid'] = min([r['dJ'] for r in out['rows'] if r['ok'] and r['valid']], default=None)
-    save1(f'grid_{tag}', out)
+    save1(name or f'grid_{tag}', out)
 
 
 def seawater(tag):
@@ -224,6 +226,28 @@ def seawater(tag):
         out['rows'].append(row)
         print('SW', tagd, rh.get('J'), rf.get('J'), rb.get('J'), row.get('loss_constant_R'), row.get('loss_base_composition'))
         save1(f'seawater_{tag}', out)
+
+
+def feed3(tag='Bhold'):
+    """Feed +3 % with the composition held at x*(0): continuation in 4 equal composition steps from the composition
+    re-optimised at feed +3 % (seawater_<tag>.json) to x*(0), every operating DOF free (composition.solve_rel, pr.cond
+    for the fixed composition)."""
+    o = json.loads((OUT / f'opt_{tag}.json').read_text())['optimum']
+    sw = json.loads((OUT / f'seawater_{tag}.json').read_text())
+    f = [r for r in sw['rows'] if r['case'] == 'feed+3'][0]['free']
+    p = deepcopy(P0)
+    for c in LOOPS: p[c] = dict(p[c], z=f['z'][c], **f['P'][c])
+    p['Tng'] = list(f['Tng'])
+    pd = at_d(p, (0.03, 0, 0, 0)); ex = dict(f['extra'])
+    out = dict(method=feed3.__doc__, command=f'cd model/v10 && python3 -I ws1_run.py feed3 {tag}', J_free=f['J'], steps=[])
+    for k in range(1, 5):
+        zk = {c: (np.asarray(f['z'][c]) + (np.asarray(o['z'][c]) - np.asarray(f['z'][c])) * k / 4).tolist() for c in LOOPS}
+        m, r = solve_rel(with_z(pd, zk), extra=ex, log=print)
+        out['steps'].append(dict(fraction=k / 4, ok=r.get('ok'), valid=r.get('valid'), J=r.get('J'), status=r.get('status'),
+                                 mismatch=r.get('mismatch'), loss=(r['J'] - f['J']) if r.get('ok') else None))
+        print('F3', k, r.get('ok'), r.get('valid'), r.get('J'))
+        save1(f'feed3_{tag}', out)
+        if r.get('ok'): pd, ex = reconstruction(m), r['extra']
 
 
 TAU_INV = 600.0       # inventory = 600 s of circulation (ratios.py, [ASUMSI], used only for time scales)
@@ -328,4 +352,6 @@ if __name__ == '__main__':
     elif a == 'states': states()
     elif a == 'multistart': multistart(sys.argv[2])
     elif a == 'grid': grid(sys.argv[2])
+    elif a == 'gridfine': grid(sys.argv[2], steps=(-0.005, -0.0025, 0.0025, 0.005), name=f'gridfine_{sys.argv[2]}')
     elif a == 'seawater': seawater(sys.argv[2])
+    elif a == 'feed3': feed3(sys.argv[2])

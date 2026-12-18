@@ -1,0 +1,904 @@
+{
+  "method": "Sections of J* through the stored optimum along composition directions inside the balance set: each loop's\nweights moved in pairs (one source up, the largest other source down), the other loops held at their optimum\nweights, every operating DOF free. A section point below the optimum\nwould disprove it.",
+  "command": "cd model/v10 && python3 -I ws1_run.py grid Bhold",
+  "J_opt": 18056.69888675035,
+  "rows": [
+    {
+      "loop": "pr",
+      "up": "FF-3",
+      "down": "C2",
+      "step": 0.0025,
+      "ok": true,
+      "valid": true,
+      "J": 18094.81878241574,
+      "status": "Solve_Succeeded",
+      "mismatch": [],
+      "active": [
+        "Tng4+",
+        "lr.Pl-",
+        "sr.Ph+",
+        "pr.b0.valid-",
+        "pr1.superheat-",
+        "pr2.superheat-",
+        "lr.superheat-",
+        "sr.superheat-",
+        "NGPC-MP.UA+",
+        "RPC-MP.UA+",
+        "NGPC-LP.UA+",
+        "LCHX.UA+",
+        "SCHX.UA+",
+        "lr.motor+",
+        "sr.C3=0"
+      ],
+      "dJ": 38.11989566538978,
+      "z": [
+        0.0,
+        0.0024091156650567925,
+        0.6398788050708558,
+        0.3577120792640875
+      ],
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "pr",
+      "up": "FF-3",
+      "down": "C2",
+      "step": 0.005,
+      "ok": true,
+      "valid": true,
+      "J": 18134.827375294924,
+      "status": "Solve_Succeeded",
+      "mismatch": [],
+      "active": [
+        "Tng4+",
+        "lr.Pl-",
+        "sr.Ph+",
+        "pr.b0.valid-",
+        "pr1.superheat-",
+        "pr2.superheat-",
+        "lr.superheat-",
+        "sr.superheat-",
+        "NGPC-MP.UA+",
+        "RPC-MP.UA+",
+        "NGPC-LP.UA+",
+        "LCHX.UA+",
+        "SCHX.UA+",
+        "lr.motor+",
+        "sr.C3=0"
+      ],
+      "dJ": 78.1284885445748,
+      "z": [
+        0.0,
+        0.004818230429437866,
+        0.6374502129555766,
+        0.3577315566149855
+      ],
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "pr",
+      "up": "C3",
+      "down": "C2",
+      "step": 0.0025,
+      "ok": true,
+      "valid": true,
+      "J": 18056.706003430067,
+      "status": "Solve_Succeeded",
+      "mismatch": [],
+      "active": [
+        "Tng4+",
+        "lr.Pl-",
+        "sr.Ph+",
+        "sr.Pl-",
+        "pr.b0.valid-",
+        "pr1.superheat-",
+        "pr2.superheat-",
+        "lr.superheat-",
+        "sr.superheat-",
+        "NGPC-MP.UA+",
+        "RPC-MP.UA+",
+        "NGPC-LP.UA+",
+        "LCHX.UA+",
+        "SCHX.UA+",
+        "lr.motor+",
+        "sr.C3=0"
+      ],
+      "dJ": 0.007116679717000807,
+      "z": [
+        0.0,
+        0.0,
+        0.6398073977574371,
+        0.36019260224256294
+      ],
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "pr",
+      "up": "C3",
+      "down": "C2",
+      "step": 0.005,
+      "ok": true,
+      "valid": true,
+      "J": 18056.726887258494,
+      "status": "Solve_Succeeded",
+      "mismatch": [],
+      "active": [
+        "Tng4+",
+        "lr.Pl-",
+        "sr.Ph+",
+        "sr.Pl-",
+        "pr.b0.valid-",
+        "pr1.superheat-",
+        "pr2.superheat-",
+        "lr.superheat-",
+        "sr.superheat-",
+        "NGPC-MP.UA+",
+        "RPC-MP.UA+",
+        "NGPC-LP.UA+",
+        "LCHX.UA+",
+        "SCHX.UA+",
+        "lr.motor+",
+        "sr.C3=0"
+      ],
+      "dJ": 0.02800050814403221,
+      "z": [
+        0.0,
+        0.0,
+        0.6373073977551006,
+        0.36269260224489935
+      ],
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "pr",
+      "up": "C3",
+      "down": "C2",
+      "step": -0.0025,
+      "ok": false,
+      "valid": false,
+      "J": null,
+      "status": "Maximum_Iterations_Exceeded",
+      "mismatch": null,
+      "active": null,
+      "dJ": null,
+      "z": null,
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "pr",
+      "up": "C3",
+      "down": "C2",
+      "step": -0.005,
+      "ok": true,
+      "valid": true,
+      "J": 18056.728716961938,
+      "status": "Solve_Succeeded",
+      "mismatch": [],
+      "active": [
+        "Tng4+",
+        "lr.Pl-",
+        "sr.Ph+",
+        "sr.Pl-",
+        "pr.b0.valid-",
+        "pr1.superheat-",
+        "pr2.superheat-",
+        "lr.superheat-",
+        "sr.superheat-",
+        "NGPC-MP.UA+",
+        "RPC-MP.UA+",
+        "NGPC-LP.UA+",
+        "LCHX.UA+",
+        "SCHX.UA+",
+        "lr.motor+",
+        "sr.C3=0"
+      ],
+      "dJ": 0.02983021158797783,
+      "z": [
+        0.0,
+        0.0,
+        0.6473073977644471,
+        0.3526926022355529
+      ],
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "lr",
+      "up": "FF-1",
+      "down": "inventory",
+      "step": 0.0025,
+      "ok": true,
+      "valid": true,
+      "J": 18059.311034764007,
+      "status": "Solve_Succeeded",
+      "mismatch": [],
+      "active": [
+        "Tng4+",
+        "sr.Ph+",
+        "sr.Pl-",
+        "pr.b0.valid-",
+        "pr1.superheat-",
+        "pr2.superheat-",
+        "lr.superheat-",
+        "sr.superheat-",
+        "NGPC-MP.UA+",
+        "RPC-MP.UA+",
+        "NGPC-LP.UA+",
+        "LCHX.UA+",
+        "SCHX.UA+",
+        "lr.motor+",
+        "sr.C3=0"
+      ],
+      "dJ": 2.6121480136571336,
+      "z": [
+        4.51588419957698e-05,
+        0.06884189612102085,
+        0.8807513460263027,
+        0.05036159901068076
+      ],
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "lr",
+      "up": "FF-1",
+      "down": "inventory",
+      "step": 0.005,
+      "ok": true,
+      "valid": true,
+      "J": 18062.059604430633,
+      "status": "Solve_Succeeded",
+      "mismatch": [],
+      "active": [
+        "Tng4+",
+        "sr.Ph+",
+        "sr.Pl-",
+        "pr.b0.valid-",
+        "pr1.superheat-",
+        "pr2.superheat-",
+        "lr.superheat-",
+        "sr.superheat-",
+        "NGPC-MP.UA+",
+        "NGPC-LP.UA+",
+        "LCHX.UA+",
+        "SCHX.UA+",
+        "lr.motor+",
+        "sr.C3=0"
+      ],
+      "dJ": 5.360717680283415,
+      "z": [
+        9.031678261517817e-05,
+        0.07097954655286096,
+        0.8786323438755227,
+        0.050297792789001226
+      ],
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "lr",
+      "up": "C2",
+      "down": "inventory",
+      "step": 0.0025,
+      "ok": true,
+      "valid": true,
+      "J": 18057.265635873442,
+      "status": "Solve_Succeeded",
+      "mismatch": [],
+      "active": [
+        "Tng4+",
+        "lr.Pl-",
+        "sr.Ph+",
+        "pr.b0.valid-",
+        "pr1.superheat-",
+        "pr2.superheat-",
+        "lr.superheat-",
+        "sr.superheat-",
+        "NGPC-MP.UA+",
+        "RPC-MP.UA+",
+        "NGPC-LP.UA+",
+        "LCHX.UA+",
+        "SCHX.UA+",
+        "lr.motor+",
+        "sr.C3=0"
+      ],
+      "dJ": 0.5667491230924497,
+      "z": [
+        0.0,
+        0.0664762537198873,
+        0.8831812706671077,
+        0.050342475613005026
+      ],
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "lr",
+      "up": "C2",
+      "down": "inventory",
+      "step": 0.005,
+      "ok": false,
+      "valid": false,
+      "J": null,
+      "status": "Maximum_Iterations_Exceeded",
+      "mismatch": null,
+      "active": null,
+      "dJ": null,
+      "z": null,
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "lr",
+      "up": "C2",
+      "down": "inventory",
+      "step": -0.0025,
+      "ok": true,
+      "valid": true,
+      "J": 18056.884303968793,
+      "status": "Solve_Succeeded",
+      "mismatch": [],
+      "active": [
+        "Tng4+",
+        "sr.Ph+",
+        "sr.Pl-",
+        "pr.b0.valid-",
+        "pr1.superheat-",
+        "pr2.superheat-",
+        "lr.superheat-",
+        "sr.superheat-",
+        "NGPC-MP.UA+",
+        "RPC-MP.UA+",
+        "NGPC-LP.UA+",
+        "LCHX.UA+",
+        "SCHX.UA+",
+        "lr.motor+",
+        "sr.C3=0"
+      ],
+      "dJ": 0.18541721844303538,
+      "z": [
+        0.0,
+        0.06693214987853877,
+        0.8825595110006684,
+        0.050508339120792854
+      ],
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "lr",
+      "up": "C2",
+      "down": "inventory",
+      "step": -0.005,
+      "ok": true,
+      "valid": true,
+      "J": 18057.08004812897,
+      "status": "Solve_Succeeded",
+      "mismatch": [],
+      "active": [
+        "Tng4+",
+        "sr.Ph+",
+        "sr.Pl-",
+        "pr.b0.valid-",
+        "pr1.superheat-",
+        "pr2.superheat-",
+        "lr.superheat-",
+        "sr.superheat-",
+        "NGPC-MP.UA+",
+        "RPC-MP.UA+",
+        "NGPC-LP.UA+",
+        "LCHX.UA+",
+        "SCHX.UA+",
+        "lr.motor+",
+        "sr.C3=0"
+      ],
+      "dJ": 0.3811613786201633,
+      "z": [
+        0.0,
+        0.0671600979578645,
+        0.8822486311674486,
+        0.050591270874687
+      ],
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "lr",
+      "up": "C3",
+      "down": "inventory",
+      "step": 0.0025,
+      "ok": true,
+      "valid": true,
+      "J": 18060.916113695253,
+      "status": "Solve_Succeeded",
+      "mismatch": [],
+      "active": [
+        "Tng4+",
+        "lr.Pl-",
+        "sr.Ph+",
+        "pr.b0.valid-",
+        "pr1.superheat-",
+        "pr2.superheat-",
+        "lr.superheat-",
+        "sr.superheat-",
+        "NGPC-MP.UA+",
+        "RPC-MP.UA+",
+        "NGPC-LP.UA+",
+        "LCHX.UA+",
+        "SCHX.UA+",
+        "lr.motor+",
+        "sr.C3=0"
+      ],
+      "dJ": 4.217226944903814,
+      "z": [
+        0.0,
+        0.0664762537198873,
+        0.8806812705423545,
+        0.052842475737758236
+      ],
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "lr",
+      "up": "C3",
+      "down": "inventory",
+      "step": 0.005,
+      "ok": true,
+      "valid": true,
+      "J": 18065.776310501282,
+      "status": "Solve_Succeeded",
+      "mismatch": [],
+      "active": [
+        "Tng4+",
+        "lr.Pl-",
+        "sr.Ph+",
+        "pr.b0.valid-",
+        "pr1.superheat-",
+        "pr2.superheat-",
+        "lr.superheat-",
+        "sr.superheat-",
+        "NGPC-MP.UA+",
+        "RPC-MP.UA+",
+        "NGPC-LP.UA+",
+        "LCHX.UA+",
+        "SCHX.UA+",
+        "lr.motor+",
+        "sr.C3=0"
+      ],
+      "dJ": 9.077423750932212,
+      "z": [
+        0.0,
+        0.06624830564056156,
+        0.8784921502508207,
+        0.055259544108617636
+      ],
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "lr",
+      "up": "C3",
+      "down": "inventory",
+      "step": -0.0025,
+      "ok": true,
+      "valid": true,
+      "J": 18057.95349570138,
+      "status": "Solve_Succeeded",
+      "mismatch": [],
+      "active": [
+        "Tng4+",
+        "sr.Ph+",
+        "sr.Pl-",
+        "pr.b0.valid-",
+        "pr1.superheat-",
+        "pr2.superheat-",
+        "lr.superheat-",
+        "sr.superheat-",
+        "NGPC-MP.UA+",
+        "RPC-MP.UA+",
+        "NGPC-LP.UA+",
+        "LCHX.UA+",
+        "SCHX.UA+",
+        "lr.motor+",
+        "sr.C3=0"
+      ],
+      "dJ": 1.2546089510287857,
+      "z": [
+        0.0,
+        0.06693214987853877,
+        0.8850595111254217,
+        0.04800833899603941
+      ],
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "lr",
+      "up": "C3",
+      "down": "inventory",
+      "step": -0.005,
+      "ok": true,
+      "valid": true,
+      "J": 18059.31083399792,
+      "status": "Solve_Succeeded",
+      "mismatch": [],
+      "active": [
+        "Tng4+",
+        "sr.Ph+",
+        "sr.Pl-",
+        "pr.b0.valid-",
+        "pr1.superheat-",
+        "pr2.superheat-",
+        "lr.superheat-",
+        "sr.superheat-",
+        "NGPC-MP.UA+",
+        "RPC-MP.UA+",
+        "NGPC-LP.UA+",
+        "LCHX.UA+",
+        "SCHX.UA+",
+        "lr.motor+",
+        "sr.C3=0"
+      ],
+      "dJ": 2.611947247569333,
+      "z": [
+        0.0,
+        0.0671600979578645,
+        0.8872486314169552,
+        0.045591270625180313
+      ],
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "sr",
+      "up": "FF-2",
+      "down": "inventory",
+      "step": 0.0025,
+      "ok": true,
+      "valid": true,
+      "J": 18058.974777316773,
+      "status": "Solve_Succeeded",
+      "mismatch": [],
+      "active": [
+        "Tng4+",
+        "lr.Pl-",
+        "sr.Ph+",
+        "pr.b0.valid-",
+        "pr1.superheat-",
+        "pr2.superheat-",
+        "lr.superheat-",
+        "sr.superheat-",
+        "NGPC-MP.UA+",
+        "RPC-MP.UA+",
+        "NGPC-LP.UA+",
+        "LCHX.UA+",
+        "SCHX.UA+",
+        "lr.motor+"
+      ],
+      "dJ": 2.275890566423186,
+      "z": [
+        0.07451980042945802,
+        0.6145211584565983,
+        0.3109399146855922,
+        1.912642835150062e-05
+      ],
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "sr",
+      "up": "FF-2",
+      "down": "inventory",
+      "step": 0.005,
+      "ok": true,
+      "valid": true,
+      "J": 18061.36661071657,
+      "status": "Solve_Succeeded",
+      "mismatch": [],
+      "active": [
+        "Tng4+",
+        "lr.Pl-",
+        "sr.Ph+",
+        "pr.b0.valid-",
+        "pr1.superheat-",
+        "pr2.superheat-",
+        "lr.superheat-",
+        "sr.superheat-",
+        "NGPC-MP.UA+",
+        "RPC-MP.UA+",
+        "NGPC-LP.UA+",
+        "LCHX.UA+",
+        "SCHX.UA+",
+        "lr.motor+"
+      ],
+      "dJ": 4.667723966220365,
+      "z": [
+        0.07437918671692015,
+        0.6152648157657696,
+        0.3103177455606432,
+        3.825195666710892e-05
+      ],
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "sr",
+      "up": "C2",
+      "down": "inventory",
+      "step": 0.0025,
+      "ok": true,
+      "valid": true,
+      "J": 18059.947109779525,
+      "status": "Solve_Succeeded",
+      "mismatch": [],
+      "active": [
+        "Tng4+",
+        "sr.Ph+",
+        "sr.Pl-",
+        "pr.b0.valid-",
+        "pr1.superheat-",
+        "pr2.superheat-",
+        "lr.superheat-",
+        "sr.superheat-",
+        "NGPC-MP.UA+",
+        "RPC-MP.UA+",
+        "NGPC-LP.UA+",
+        "LCHX.UA+",
+        "SCHX.UA+",
+        "lr.motor+",
+        "sr.C3=0"
+      ],
+      "dJ": 3.2482230291752785,
+      "z": [
+        0.07447464248974674,
+        0.6121555599577156,
+        0.31336979665498677,
+        9.000112200983966e-10
+      ],
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "sr",
+      "up": "C2",
+      "down": "inventory",
+      "step": 0.005,
+      "ok": true,
+      "valid": true,
+      "J": 18065.03704992825,
+      "status": "Solve_Succeeded",
+      "mismatch": [],
+      "active": [
+        "Tng4+",
+        "sr.Ph+",
+        "sr.Pl-",
+        "pr.b0.valid-",
+        "pr1.superheat-",
+        "pr2.superheat-",
+        "lr.superheat-",
+        "sr.superheat-",
+        "NGPC-MP.UA+",
+        "RPC-MP.UA+",
+        "NGPC-LP.UA+",
+        "LCHX.UA+",
+        "SCHX.UA+",
+        "lr.motor+",
+        "sr.C3=0"
+      ],
+      "dJ": 8.338163177901151,
+      "z": [
+        0.07428887083600028,
+        0.6105336187665067,
+        0.315177509497935,
+        9.00014745130239e-10
+      ],
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "sr",
+      "up": "C2",
+      "down": "inventory",
+      "step": -0.0025,
+      "ok": false,
+      "valid": false,
+      "J": null,
+      "status": "Maximum_Iterations_Exceeded",
+      "mismatch": null,
+      "active": null,
+      "dJ": null,
+      "z": null,
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "sr",
+      "up": "C2",
+      "down": "inventory",
+      "step": -0.005,
+      "ok": false,
+      "valid": false,
+      "J": null,
+      "status": "Maximum_Iterations_Exceeded",
+      "mismatch": null,
+      "active": null,
+      "dJ": null,
+      "z": null,
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "sr",
+      "up": "N2",
+      "down": "inventory",
+      "step": 0.0025,
+      "ok": false,
+      "valid": false,
+      "J": null,
+      "status": "Maximum_Iterations_Exceeded",
+      "mismatch": null,
+      "active": null,
+      "dJ": null,
+      "z": null,
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "sr",
+      "up": "N2",
+      "down": "inventory",
+      "step": 0.005,
+      "ok": true,
+      "valid": true,
+      "J": 18073.865961358322,
+      "status": "Solve_Succeeded",
+      "mismatch": [],
+      "active": [
+        "Tng4+",
+        "lr.Pl-",
+        "sr.Ph+",
+        "pr.b0.valid-",
+        "pr1.superheat-",
+        "pr2.superheat-",
+        "lr.superheat-",
+        "sr.superheat-",
+        "NGPC-MP.UA+",
+        "RPC-MP.UA+",
+        "NGPC-LP.UA+",
+        "LCHX.UA+",
+        "SCHX.UA+",
+        "lr.motor+",
+        "sr.C3=0"
+      ],
+      "dJ": 17.16707460797261,
+      "z": [
+        0.0792888710009965,
+        0.6105336189315029,
+        0.31017750966293123,
+        9.000003294492898e-10
+      ],
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!",
+        "LCHX.sr5": "2P"
+      }
+    },
+    {
+      "loop": "sr",
+      "up": "N2",
+      "down": "inventory",
+      "step": -0.0025,
+      "ok": true,
+      "valid": true,
+      "J": 18061.694647716773,
+      "status": "Solve_Succeeded",
+      "mismatch": [],
+      "active": [
+        "Tng4+",
+        "sr.Ph+",
+        "sr.Pl-",
+        "pr.b0.valid-",
+        "pr1.superheat-",
+        "pr2.superheat-",
+        "lr.superheat-",
+        "sr.superheat-",
+        "NGPC-MP.UA+",
+        "RPC-MP.UA+",
+        "NGPC-LP.UA+",
+        "LCHX.UA+",
+        "SCHX.UA+",
+        "lr.motor+",
+        "sr.C3=0"
+      ],
+      "dJ": 4.995760966423404,
+      "z": [
+        0.07234618604900918,
+        0.6153994425919027,
+        0.31225437122086,
+        9.000098308718639e-10
+      ],
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    }
+  ],
+  "min_dJ_valid": 0.007116679717000807
+}

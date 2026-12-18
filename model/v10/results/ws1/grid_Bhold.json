@@ -1,0 +1,437 @@
+{
+  "method": "Sections of J* through the stored optimum along composition directions inside the balance set: each loop's\nweights moved in pairs (one source up, the largest other source down), the other loops held at their optimum\nweights, every operating DOF free. A section point below the optimum\nwould disprove it.",
+  "command": "cd model/v10 && python3 -I ws1_run.py grid Bhold",
+  "J_opt": 18056.69888675035,
+  "rows": [
+    {
+      "loop": "pr",
+      "up": "FF-3",
+      "down": "C2",
+      "step": 0.01,
+      "ok": true,
+      "valid": true,
+      "J": 18218.777253842032,
+      "dJ": 162.0783670916826,
+      "z": [
+        0.0,
+        0.009636459958199997,
+        0.6325930287250181,
+        0.357770511316782
+      ],
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "pr",
+      "up": "FF-3",
+      "down": "C2",
+      "step": 0.02,
+      "ok": false,
+      "valid": false,
+      "J": null,
+      "dJ": null,
+      "z": null,
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "pr",
+      "up": "C3",
+      "down": "C2",
+      "step": 0.01,
+      "ok": true,
+      "valid": true,
+      "J": 18056.807621529966,
+      "dJ": 0.10873477961649769,
+      "z": [
+        0.0,
+        0.0,
+        0.6323073977504272,
+        0.36769260224957284
+      ],
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "pr",
+      "up": "C3",
+      "down": "C2",
+      "step": 0.02,
+      "ok": false,
+      "valid": false,
+      "J": null,
+      "dJ": null,
+      "z": null,
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "pr",
+      "up": "C3",
+      "down": "C2",
+      "step": -0.01,
+      "ok": true,
+      "valid": true,
+      "J": 18056.822190563547,
+      "dJ": 0.12330381319770822,
+      "z": [
+        0.0,
+        0.0,
+        0.6523073977691204,
+        0.3476926022308796
+      ],
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "pr",
+      "up": "C3",
+      "down": "C2",
+      "step": -0.02,
+      "ok": true,
+      "valid": true,
+      "J": 18057.223252696356,
+      "dJ": 0.5243659460065828,
+      "z": [
+        0.0,
+        0.0,
+        0.6623073977784669,
+        0.337692602221533
+      ],
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "lr",
+      "up": "FF-1",
+      "down": "inventory",
+      "step": 0.01,
+      "ok": false,
+      "valid": false,
+      "J": null,
+      "dJ": null,
+      "z": null,
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "lr",
+      "up": "FF-1",
+      "down": "inventory",
+      "step": 0.02,
+      "ok": false,
+      "valid": false,
+      "J": null,
+      "dJ": null,
+      "z": null,
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "lr",
+      "up": "C2",
+      "down": "inventory",
+      "step": 0.01,
+      "ok": false,
+      "valid": false,
+      "J": null,
+      "dJ": null,
+      "z": null,
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "lr",
+      "up": "C2",
+      "down": "inventory",
+      "step": 0.02,
+      "ok": false,
+      "valid": false,
+      "J": null,
+      "dJ": null,
+      "z": null,
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "lr",
+      "up": "C2",
+      "down": "inventory",
+      "step": -0.01,
+      "ok": true,
+      "valid": true,
+      "J": 18057.482601638312,
+      "dJ": 0.7837148879625602,
+      "z": [
+        0.0,
+        0.06761599411651598,
+        0.8816268715010092,
+        0.0507571343824749
+      ],
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "lr",
+      "up": "C2",
+      "down": "inventory",
+      "step": -0.02,
+      "ok": true,
+      "valid": true,
+      "J": 18058.33174240456,
+      "dJ": 1.6328556542102888,
+      "z": [
+        0.0,
+        0.0685277864338189,
+        0.8803833521681304,
+        0.05108886139805078
+      ],
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "lr",
+      "up": "C3",
+      "down": "inventory",
+      "step": 0.01,
+      "ok": false,
+      "valid": false,
+      "J": null,
+      "dJ": null,
+      "z": null,
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "lr",
+      "up": "C3",
+      "down": "inventory",
+      "step": 0.02,
+      "ok": false,
+      "valid": false,
+      "J": null,
+      "dJ": null,
+      "z": null,
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "lr",
+      "up": "C3",
+      "down": "inventory",
+      "step": -0.01,
+      "ok": true,
+      "valid": true,
+      "J": 18062.300967043095,
+      "dJ": 5.602080292745086,
+      "z": [
+        0.0,
+        0.06761599411651598,
+        0.8916268720000224,
+        0.04075713388346158
+      ],
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "lr",
+      "up": "C3",
+      "down": "inventory",
+      "step": -0.02,
+      "ok": false,
+      "valid": false,
+      "J": null,
+      "dJ": null,
+      "z": null,
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "sr",
+      "up": "FF-2",
+      "down": "inventory",
+      "step": 0.01,
+      "ok": true,
+      "valid": true,
+      "J": 18066.2860829512,
+      "dJ": 9.587196200849576,
+      "z": [
+        0.0740979592920042,
+        0.6167521303842719,
+        0.3090734073109046,
+        7.650301281933423e-05
+      ],
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "sr",
+      "up": "FF-2",
+      "down": "inventory",
+      "step": 0.02,
+      "ok": true,
+      "valid": true,
+      "J": 18076.674085438986,
+      "dJ": 19.975198688636738,
+      "z": [
+        0.07353550444218827,
+        0.6197267596212923,
+        0.3065847308114436,
+        0.00015300512507603856
+      ],
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "sr",
+      "up": "C2",
+      "down": "inventory",
+      "step": 0.01,
+      "ok": false,
+      "valid": false,
+      "J": null,
+      "dJ": null,
+      "z": null,
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "sr",
+      "up": "C2",
+      "down": "inventory",
+      "step": 0.02,
+      "ok": false,
+      "valid": false,
+      "J": null,
+      "dJ": null,
+      "z": null,
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "sr",
+      "up": "C2",
+      "down": "inventory",
+      "step": -0.01,
+      "ok": false,
+      "valid": false,
+      "J": null,
+      "dJ": null,
+      "z": null,
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "sr",
+      "up": "C2",
+      "down": "inventory",
+      "step": -0.02,
+      "ok": false,
+      "valid": false,
+      "J": null,
+      "dJ": null,
+      "z": null,
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "sr",
+      "up": "N2",
+      "down": "inventory",
+      "step": 0.01,
+      "ok": false,
+      "valid": false,
+      "J": null,
+      "dJ": null,
+      "z": null,
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    },
+    {
+      "loop": "sr",
+      "up": "N2",
+      "down": "inventory",
+      "step": 0.02,
+      "ok": false,
+      "valid": false,
+      "J": null,
+      "dJ": null,
+      "z": null,
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      }
+    }
+  ],
+  "min_dJ_valid": 0.10873477961649769
+}

@@ -36,7 +36,7 @@ not started
 
 ## WS5
 
-_18 Dec 09:20 UTC_ Emulator skeleton and calibration in model/emulator: PR tables from the site flash (fit error <= 0.06 K p99), 6 counter-current exchangers x 20 cells with wall capacities, 8 gas buffers, compressor/valve maps, field inventory loops, composition states. Calibrated to v10 mode I (UA within 0.98-1.06 of v10; T_LNG 0.001 K, superheats <= 0.30 K, pressures <= 0.005 bar). Step time 0.8 ms at dt 0.1 s (about 128x real time under load). Next: case set vs v10 with fixed geometry, step responses, benchmark, fallback, tests.
+_18 Dec 09:45 UTC_ Emulator calibrated and checked (model/emulator). Against 11 v10 optima with the same exchanger geometry: T_LNG <= 0.18 K, Tng <= 0.09 K, superheats <= 0.66 K, J at matched T_LNG within 0.28 % (45 USD/h; 9 of 11 within 0.1 %). Steady gains of the paired loops within -3/+22 % of rga.json (pc2 near zero in both). Responses much faster than the lumped dynamics.json tau (sh t63 1.5-10.5 s vs 19-134 s; tc1 25 s vs 134 s): distributed walls, explained in WS5.md. Speed 0.99 ms per 0.1 s step here under load 5 (RTF 101 median, 105 best). Writing WS5.md, Jetson/Pi margins next.
 
 ## WS6
 
