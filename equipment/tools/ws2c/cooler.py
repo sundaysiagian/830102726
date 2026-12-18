@@ -230,19 +230,30 @@ class Unit:
     def cost(self, c, m, hin=None):
         r = self.rate(c, m, hin)
         if self.u == 'pr-c1':
-            c2 = self.c2; sd2 = c2.side(c)
-            Tsi, _, fu = CASES[c]
-            m2 = flow_for(sd2, r['hout'], sd2.h_of(sd2.Tref), Tsi, c2.UA * fu, 0.0)
-            Q2 = sd2.F * (r['hout'] - sd2.h_of(sd2.Tref))
-            r.update(m2=m2, Tso2=Tsi + Q2 / (m2 * CP_SW) if np.isfinite(m2) else np.inf, Q2=Q2,
-                     J=C_PUMP * (m + m2), Tout2=sd2.Tref)
-            r['feasible'] = bool(np.isfinite(m2) and self.m_lo <= m <= self.m_hi and c2.m_lo <= m2 <= c2.m_hi
-                                 and r['Tso'] <= T_SO_MAX + 1e-9 and r['Tso2'] <= T_SO_MAX + 1e-9)
+            # pr-c2 behind it re-optimised on its own flow (the two coolers are not separable)
+            c2 = self.c2
+            o2 = c2.best_m2(c, r['hout'])
+            r.update(m2=o2['m'], Tso2=o2['Tso'], Q2=o2['Q'], Tout2=o2['Tout'], J2=o2['J'],
+                     J=C_PUMP * m + o2['J'])
+            r['feasible'] = bool(np.isfinite(o2['J']) and self.m_lo <= m <= self.m_hi and r['Tso'] <= T_SO_MAX + 1e-9)
         else:
             r['J'] = C_PUMP * m + price(self.u, c, r['Tout'])
             r['feasible'] = bool(self.m_lo <= m <= self.m_hi and r['Tso'] <= T_SO_MAX + 1e-9)
         r['pump_USDh'] = C_PUMP * m
         return r
+
+    def best_m2(self, c, hin):
+        """pr-c2 at its own optimum for inlet enthalpy hin (bounded scalar search on the feasible flows)."""
+        from scipy.optimize import minimize_scalar
+        g = lambda m: self.rate(c, m, hin)['Tso'] - T_SO_MAX
+        lo = self.m_lo
+        if g(self.m_hi) > 0: return dict(m=np.nan, Tso=np.inf, Q=np.nan, Tout=np.nan, J=np.inf)
+        if g(lo) > 0: lo = brentq(g, lo, self.m_hi, xtol=1e-6)
+        J = lambda m: self.cost(c, m, hin)['J']
+        o = minimize_scalar(J, bounds=(lo, self.m_hi), method='bounded', options={'xatol': 0.05})
+        mm = float(o.x) if J(o.x) <= J(lo) else lo
+        r = self.cost(c, mm, hin)
+        return dict(m=mm, Tso=r['Tso'], Q=r['Q'], Tout=r['Tout'], J=r['J'])
 
 
 # ------------------------------------------------------------------------------------------- IPOPT (step 10)
@@ -292,19 +303,22 @@ def ipopt_unit(U, c, m0, hin2=None):
         UA1c = U.UAc * fu; UA2c = c2.UAc * fu
         b1 = ex_block(opti, sd, sd.hin, h12, Tsi, m1, UA1c, 0.0,
                       x0=sd.T_of(sd.hin - np.arange(N_SEG + 1) / N_SEG * (sd.hin - r0['hout'])))
-        b2 = ex_block(opti, sd2, h12, hout2, Tsi, m2, UA2c, 0.0,
-                      x0=sd2.T_of(r0['hout'] - np.arange(N_SEG + 1) / N_SEG * (r0['hout'] - hout2)))
+        T2 = opti.variable(); opti.set_initial(T2, r0['Tout2'])
+        b2 = ex_block(opti, sd2, h12, hout2, Tsi, m2, UA2c, T2 - sd2.Tref,
+                      x0=sd2.T_of(r0['hout'] - np.arange(N_SEG + 1) / N_SEG * (r0['hout'] - hout2)) + r0['Tout2'] - sd2.Tref)
+        opti.subject_to(T2 >= Tsi + 0.01)
         opti.subject_to(opti.bounded(U.m_lo, m1, U.m_hi)); opti.subject_to(opti.bounded(c2.m_lo, m2, c2.m_hi))
         opti.subject_to(b1['Tso'] <= T_SO_MAX); opti.subject_to(b2['Tso'] <= T_SO_MAX)
         opti.subject_to(h12 <= sd.hin); opti.subject_to(h12 >= hout2)
-        opti.minimize(C_PUMP * (m1 + m2) / 100)
+        p2 = PRICES['pr-c2']; lam2 = p2['case_slope'].get(CASES[c][1], p2['slope_mult'])
+        opti.minimize((C_PUMP * (m1 + m2) + lam2 * (T2 - sd2.Tref) + 0.5 * p2['curv'] * (T2 - sd2.Tref) ** 2) / 100)
         try:
             sol = opti.solve(); st = sol.stats()['return_status']
         except RuntimeError:
             sol = opti.debug; st = opti.stats()['return_status']
         v = lambda e: float(sol.value(e))
-        return dict(m=v(m1), m2=v(m2), Tout=float(sd.T_of(v(h12))), Tso=v(b1['Tso']), Tso2=v(b2['Tso']),
-                    J=C_PUMP * (v(m1) + v(m2)), status=st, start=m0)
+        return dict(m=v(m1), m2=v(m2), Tout=float(sd.T_of(v(h12))), Tso=v(b1['Tso']), Tso2=v(b2['Tso']), Tout2=v(T2),
+                    J=C_PUMP * (v(m1) + v(m2)) + price('pr-c2', c, v(T2)), status=st, start=m0)
     m = opti.variable(); Tout = opti.variable()
     r0 = U.rate(c, m0, hin2)
     opti.set_initial(m, m0); opti.set_initial(Tout, r0['Tout'])

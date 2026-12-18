@@ -25,7 +25,8 @@ def stream_row(sid):
                 phase=s['phase'], vf=s['vf'], H_kJmol=s['H'], z=s['z'], MW=s['MW'])
 
 
-def grid_opt(U, c, n=600, hin=None):
+def grid_opt(U, c, n=None, hin=None):
+    n = n or (600 if U.u != 'pr-c1' else 150)
     ms = np.linspace(U.m_lo, U.m_hi, n)
     R = [U.cost(c, m, hin) if U.u == 'pr-c2' else U.cost(c, m) for m in ms]
     F = [r for r in R if r['feasible']]
@@ -115,7 +116,7 @@ def run(u):
         rec['grid'] = dict(m=g['m'], Tout=g['Tout'], J=g['J'], step=float(ms[1] - ms[0]),
                            dm=abs(g['m'] - best['m']), dJ=g['J'] - best['J'])
         r_opt = U.cost(c, best['m'], hin2) if u == 'pr-c2' else U.cost(c, best['m'])
-        rec['opt_rated'] = {k: r_opt.get(k) for k in ('m', 'Tout', 'Tso', 'J', 'pump_USDh', 'm2', 'Tso2', 'Q', 'vf')}
+        rec['opt_rated'] = {k: r_opt.get(k) for k in ('m', 'Tout', 'Tso', 'J', 'pump_USDh', 'm2', 'Tso2', 'Tout2', 'Q', 'vf')}
         rec['hin2'] = hin2
         cases[c] = rec
         print(u, c, 'opt m %.1f Tout %.3f Tso %.3f J %.3f' % (best['m'], best['Tout'], best['Tso'], best['J']),
@@ -222,7 +223,7 @@ def figure(U, cases):
     u = U.u
     fig, ax = plt.subplots(1, 2, figsize=(11, 4.2))
     c = 'nominal'; hin2 = cases[c]['hin2']
-    ms = np.linspace(U.m_lo, U.m_hi, 160)
+    ms = np.linspace(U.m_lo, U.m_hi, 160 if u != 'pr-c1' else 60)
     R = [U.cost(c, m, hin2) if u == 'pr-c2' else U.cost(c, m) for m in ms]
     J = np.array([r['J'] for r in R]); P = np.array([r['pump_USDh'] for r in R])
     a = ax[0]
@@ -241,8 +242,8 @@ def figure(U, cases):
     a.set_xlabel('seawater flow m (kg/s)'); a.set_ylabel('USD/h'); a.set_title(f'{u}: cost on its own DOF (seawater 6 C)')
     a.legend(fontsize=7); a.grid(alpha=.3)
     b = ax[1]
-    Ts = np.linspace(3, 9, 25)
-    ms2 = np.linspace(U.m_lo, U.m_hi, 60)
+    Ts = np.linspace(3, 9, 25 if u != 'pr-c1' else 9)
+    ms2 = np.linspace(U.m_lo, U.m_hi, 60 if u != 'pr-c1' else 24)
     Z = np.full((len(Ts), len(ms2)), np.nan); TSO = np.full_like(Z, np.nan)
     keep = dict(CASES)
     for i, t in enumerate(Ts):

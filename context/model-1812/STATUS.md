@@ -16,7 +16,7 @@ _18 Dec 09:53 UTC_ Done. Equipment 13-17 (PR1, PR2, LR, SR1, SR2 casings with mo
 
 ## WS2c
 
-_18 Dec 13:40 UTC_ Started. Per-cooler outlet offsets added to v10 by hooks (state blocks pr.b0, lr.b0, sr.b0, SR.ic; pr.cond shifted with the PR bubble line). Nominal multiplier prices dJ*/dT_out: pr-c2 169.8, lr-c 10.7, sr-ac 10.4, sr-ic 7.5 USD/h per K; sum 198.3 vs all-cooler Tsw slope ~198 (WS6). Next: disturbance-case prices, unit models (segmented counter-current, UA at mode I, pump).
+_18 Dec 13:54 UTC_ lr-c done (equipment/22-lr-c): UA 874 kW/K at mode I (seawater 6->14 C, 618 kg/s); plant price of its outlet 10.7 USD/h/K (v10 per-cooler offset); unit optimum on the 15 C seawater limit (548 kg/s, T_out 12.17 C, 53.3 USD/h) in all six cases; IPOPT = grid within 1.2 kg/s. Case prices on v10 done (sw3/sw9/feed-10/feed+10 J* 17,640.8/18,832.1/15,907.6/20,833.4). Running sr-ac, sr-ic, pr-c2, pr-c1.
 
 ## WS2d
 
@@ -24,7 +24,7 @@ _18 Dec 13:39 UTC_ Plant-run driver running (dist done: J* Tsw9/12/15 = 17640.8/
 
 ## WS2e
 
-_18 Dec 13:48 UTC_ Partial: plant states of 7 cases re-solved on v10 (J* matches stored ws6/ws2b case results, feed-10 within 0.15 USD/h); shared drum model equipment/tools/ws2e (flash, closures, holdup/vessel, feasibility, SIMC level/pressure loops); 13 folders generated. Next: review READMEs, WS2e.md.
+_18 Dec 13:54 UTC_ 13 drum folders 40-52 with 12-step READMEs (J_unit=0, 0 steady-state DOF, feasibility 5/5 cases each, SIMC level/pressure loops); td1-td4 thermosiphon reading breaks v10 cold-end approach at R/F 0.54-0.90 (once-through reading = v10); SR receiver bubble point at 4.11 bar a -156.6 C vs Havtil -157 C. WS2e.md written. Re-running cases.py clean for reproducibility, then final commit.
 
 ## WS3
 
