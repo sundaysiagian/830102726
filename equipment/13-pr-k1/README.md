@@ -46,7 +46,7 @@ Efficiency sensitivity at the base inlet and pressures (casing alone):
 | 0.82 | 14.632 | 15.085 | 24.85 | 1,910.9 |
 | 0.90 | 13.332 | 13.744 | 20.98 | 1,741.0 |
 
-Plant level (v10 re-optimised, every casing at the same ηₛ): ηₛ 0.82 gives 139.52 MW; ηₛ 0.90 gives 126.29 MW, this casing 13.080 MW, against Mosbergvik (2007), Oil & Gas Journal 105(14): 127,000 kW for 4.3 Mtpa; ηₛ 0.75: run not available. The 0.82 value [ASUMSI] stays the basis (v10); 0.90 matches the public 127 MW.
+Plant level (v10 re-optimised, every casing at the same ηₛ): ηₛ 0.82 gives 139.52 MW; ηₛ 0.90 gives 126.29 MW, this casing 13.080 MW, against Mosbergvik (2007), Oil & Gas Journal 105(14): 127,000 kW for 4.3 Mtpa; ηₛ 0.75 (Jensen 2003, pp. 17–18) gives 153.85 MW, this casing 16.175 MW. The 0.82 value [ASUMSI] stays the basis (v10); 0.90 matches the public 127 MW.
 
 Compressor map **[ASUMSI]** (no Snøhvit map is public): constant-speed curve H/(H_d n²) = 1 + 0.35(1 − q) − 0.55(1 − q)², q = (Q₁/Q_d)/n, n = N/N_d; surge at q = 0.70, stonewall at q = 1.30, surge control line at 10 % margin, speed 3,300–3,800 rpm (SATE 2007 normal operating speed). Anchors: Q_d = 36.00 m³/s (SATE 2007 Table 1, precooling inlet volume flow); the v10 point at 3,600 rpm gives H_d = 65.8 kJ/kg. On this map the v10 point sits at q = 0.990, surge margin 29.3 %, stonewall margin 31.4 %. The map sets speed, surge and stonewall; ηₛ stays at the v10 value along it.
 
@@ -56,7 +56,7 @@ Plant disturbances (seawater 3 / 9 °C = v10 Tsw 9 / 15 °C; feed flow ±5 / ±1
 
 | Case | J* (USD/h) | P₁ (bar) | P₂ (bar) | F (mol/s) | T₁ (°C) | W (MW) | N (rpm) | Surge margin (%) | Motor load (% of limit) | Machine limits active |
 |---|---|---|---|---|---|---|---|---|---|---|
-| nominal | 18,220.0 | 2.909 | 8.561 | 5,447 | -31.22 | 14.632 | 3,600 | 29.3 | 85.4 | — |
+| nominal | 18,220.0 | 2.909 | 8.561 | 5,447 | -31.22 | 14.632 | 3,600 | 29.3 | 85.4 | sr.Ph+, lr.motor+ |
 | Tsw9 | 17,640.8 | 2.942 | 8.310 | 5,310 | -30.94 | 13.691 | 3,519 | 28.3 | 79.2 | sr.Ph+, lr.motor+ |
 | Tsw15 | 18,832.1 | 2.873 | 8.832 | 5,595 | -31.52 | 15.669 | 3,686 | 30.3 | 91.9 | sr.Ph+, lr.motor+ |
 | feed-5 | 17,035.1 | 3.166 | 9.051 | 5,087 | -29.13 | 13.313 | 3,499 | 20.2 | 76.3 | sr.Ph+, lr.motor+ |
@@ -73,7 +73,7 @@ Suction-condition disturbances on the casing alone (flow and discharge pressure 
 | P1+0.2bar | -1,027.4 | 21.45 | 33.19 | 3,454 | 27.2 |
 | P1-0.2bar | 1,115.8 | 28.49 | 38.41 | 3,758 | 31.5 |
 
-Seawater 3 → 9 °C moves this casing from 13.691 to 15.669 MW and from 3,519 to 3,686 rpm on the map; surge margin 28.3 → 30.3 %.
+Seawater 3 → 9 °C moves this casing from 13.691 to 15.669 MW and from 3,519 to 3,686 rpm on the map; surge margin 28.3 → 30.3 %. On the assumed map the surge margin falls below the 10 % control line at feed-10 (8.2 %): the anti-surge recycle opens there unless the speed or the flow split moves; with a vendor map this check is the first to redo.
 
 ## 5. Manipulated variable
 
@@ -147,12 +147,18 @@ The fixed-inlet optimum sits on the upper end of the price range in every start:
 
 ## 12. Self-optimising control
 
-Each candidate CV of the casing is held at its nominal value, shifted by its measurement error (benchmark noise: flow 1 %, temperature 1 K, low-side pressure 0.2 bar, high-side pressure 1 bar, shaft power 1 % [ASUMSI]), while every other operating variable of the plant is re-optimised, for the nominal case and four disturbances (seawater 3 and 9 °C, feed ±10 %); loss = J − J*(d). Every point is checked with the site flash.
+Each candidate CV of the casing is held at its nominal value, shifted by its measurement error (benchmark noise: flow 1 %, temperature 1 K, low-side pressure 0.2 bar, high-side pressure 1 bar, shaft power 1 % [ASUMSI]), while every other operating variable of the plant is re-optimised, for the nominal case and four disturbances (seawater 3 and 9 °C, feed ±10 %); loss = J − J*(d). Every point is checked with the site flash; a point counts only if IPOPT converged to its full tolerance and the LNG is at −155 °C (a colder LNG is never optimal, so such a point is a poor local solution). Units of the CVs: temperatures in K, pressures bar a, flows mol/s, powers MW shaft; R:x = flow x divided by the feed flow.
 
-| CV | Setpoint | Noise | Valid points | Worst loss, no noise (USD/h) | Worst loss with noise (USD/h) | Mean (USD/h) | Not valid |
-|---|---|---|---|---|---|---|---|
+| CV | Setpoint | Noise | Valid points | Worst loss, no noise (USD/h) | Worst loss with noise (USD/h) | Worst per case: nominal / sw 3 °C / sw 9 °C / feed −10 % / feed +10 % | Mean (USD/h) | Not valid |
+|---|---|---|---|---|---|---|---|---|
+| pr.Pm | 8.561 | 0.200 | 15/15 | 143.21 | 222.50 | 2.5 / 12.4 / 14.1 / 222.5 / 45.3 | 36.72 | — |
+| PR1.T2 | 298.003 | 1.000 | 12/15 | 4.19 | 9.42 | 1.0 / 8.3 / 9.4 / — / 7.5 | 3.28 | feed-10 +0, feed-10 +1, feed-10 -1 |
+| R:F.pr2 | 0.527 | 0.007 | 12/15 | 7.84 | 14.94 | 0.7 / 5.2 / 6.3 / — / 14.9 | 3.73 | feed-10 +0, feed-10 +0.00746, feed-10 -0.00746 |
+| pr.Pm/pr.Pl | 2.943 | 0.214 | 8/15 | 3.06 | 23.35 | 0.0 / 18.7 / 23.3 / — / 7.6 | 7.11 | nominal +0.214, nominal -0.214, Tsw9 -0.214, feed-10 +0 … |
+| pr.Pl | 2.909 | 0.200 | 9/15 | 0.50 | 29.66 | 17.7 / 24.5 / 28.6 / 29.7 / 0.0 | 12.61 | nominal -0.2, Tsw9 +0.2, feed-10 +0, feed-10 -0.2 … |
+| F.pr2 | 5,447.049 | 54.470 | 12/15 | 96.75 | 111.63 | 0.4 / 4.2 / 5.1 / — / 111.6 | 25.68 | feed-10 +0, feed-10 +54.5, feed-10 -54.5 |
 
-No candidate is valid in every case; see the table.
+Ranked by worst loss over the points that are all valid: **pr.Pm** 222.50 USD/h (no noise 143.21). Candidates with points that are not valid (the hold is infeasible there, e.g. beyond a plant limit, or IPOPT found no verified optimum on the fast path or after a rebuild): PR1.T2 (12/15), R:F.pr2 (12/15), pr.Pm/pr.Pl (8/15), pr.Pl (9/15), F.pr2 (12/15). A casing flow held at its nominal value cannot follow a ±10 % feed change (F.pr2: feed −10 % —, feed +10 % 111.6 USD/h, blank = not valid); held as a ratio to the feed (ratio control, R:F.pr2) the worst loss is 14.94 USD/h (12/15 valid). The suction pressure pr.Pl is pinned in the plant by the exchanger UA and superheat limits (its price curvature in step 7 is large), so holding it costs much more under noise than holding a free-direction variable. This is the casing's own SOC: one CV of the casing held, the rest of the plant optimal; the plant-level CV set for the four free directions is chosen together (model/v10/results/loop_*_soc.json, WS4).
 
 **Control loops and tuning** (FOPTD models, SIMC τ_c = θ against Ziegler–Nichols; `equipment/tools/tuning.py`):
 
@@ -165,6 +171,20 @@ No candidate is valid in every case; see the table.
 Suction model: C dP₁/dt = F_in − F_c(N, P₁, P₂), C = V/(Z R T₁) = 7,886 mol/bar for V = 150 m³ [ASUMSI: suction drum, header and vapour space]; ∂F_c/∂P₁ = 8,027 mol/s per bar at fixed speed (map) gives τ = 0.98 s; F_in held (no evaporator self-regulation, the conservative case); delay 1.0 s drive speed loop + 0.5 s transmitter [ASUMSI]. Anti-surge: recycle valve gain 1, τ 1.0 s, θ 0.3 s [ASUMSI]. Power limiter: τ 2.0 s, θ 0.5 s [ASUMSI].
 
 Speed loop: the PR train speed controller holds the CV chosen in step 12 (PR1 and PR2 share it). Anti-surge: one recycle per section (LP discharge → LP suction drum and HP discharge → MP suction drum) with its own surge controller; the LP section's line is the one that moves with the LP flow. Power limiter: PI on the PR motor power (sum of both sections), low-selected with the speed controller output; not active at the base.
+
+## Motor pr-m
+
+Variable-speed electric motor, rating 65 MW at the shaft (Siemens Energy (2020), All-electric LNG maximizes process control in the Arctic, p. 1 (context/papers/README.md); SATE 2007 'Driver rating' 65 MWe, read as shaft power per IEC 60034-1:2004 clause 5.5.3: rated output = mechanical power at the shaft (context/papers/README.md)); efficiency 0.97 [ASUMSI], so the electric limit is 67.01 MWe. It drives PR1 + PR2; the limit is W_shaft of the whole train ≤ rating. Control: speed controller (SC) on the drive, power controller (JC) as the override (step 12). Electricity from the power island (5 × LM6000, η_GT 0.42), outside System 25: it enters only as the fuel and CO₂ cost in J. At feed +10 % the PR motor reaches its limit too (pr.motor active in v10).
+
+| Case | Shaft load (MW) | Electric (MWe) | % of limit |
+|---|---|---|---|
+| nominal | 55.488 | 57.204 | 85.4 |
+| Tsw9 | 51.471 | 53.063 | 79.2 |
+| Tsw15 | 59.749 | 61.597 | 91.9 |
+| feed-5 | 49.597 | 51.131 | 76.3 |
+| feed+5 | 61.672 | 63.580 | 94.9 |
+| feed-10 | 43.876 | 45.233 | 67.5 |
+| feed+10 | 65.000 | 67.010 | 100.0 |
 
 ## Summary of numbers and their status
 
@@ -193,4 +213,5 @@ Status: **Confirmed** = a source quote matches the number and its use; **Partial
 | 19 | Drive and transmitter delays; recycle valve; power dynamics | 1.0 + 0.5 s; τ 1.0 s, θ 0.3 s; τ 2.0 s, θ 0.5 s | Not yet | [ASUMSI] |
 | 20 | Interface price of P₂ (plant J*: slope, curvature) | -1.22 USD/h/bar, 124.5 USD/h/bar² | Partial | v10, 7 valid held-P₂ points (equipment/tools/ws2b/runs/prices.json) |
 | 21 | Unit optimum P₂ (inlet response) | 8.5711 bar a (plant 8.5612) | Partial | IPOPT on the unit problem, grid-checked |
+| 22 | Best single CV of the casing (step 12) | pr.Pm = 8.561, worst loss 222.50 USD/h | Partial | v10 plant runs, 5 cases × 3 noise levels |
 

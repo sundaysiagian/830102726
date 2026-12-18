@@ -121,7 +121,7 @@ def run(k):
     Pr = load('prices') or {}
     Dj = load('dist') or {}
     So = {}
-    for fsoc in sorted(RUNS.glob('soc*.json')):               # soc_<units>.json, one file per run
+    for fsoc in sorted(RUNS.glob('soc_*.json')) + sorted(RUNS.glob('socfix_*.json')):   # first pass, then the rebuilt points
         for kk, vv in json.loads(fsoc.read_text()).items():
             if kk == '_optimum': So.setdefault('_optimum', vv)
             else: So.setdefault(kk, {}).update(vv)
@@ -162,7 +162,8 @@ def run(k):
     for tag, rec in Dj.items():
         if not (rec.get('ok') or rec.get('valid')) or 'units' not in rec: dist[tag] = dict(valid=False, src=rec.get('src')); continue
         c = casing(k, rec['units'][k], mp)
-        dist[tag] = dict(valid=rec.get('valid'), src=rec.get('src'), J=rec.get('J'), active=rec.get('active'), motors_MWe=rec.get('motors_MWe'),
+        act = rec.get('active') if rec.get('active') is not None else (list(Bj['shadow']) if tag == 'nominal' else None)
+        dist[tag] = dict(valid=rec.get('valid'), src=rec.get('src'), J=rec.get('J'), active=act, motors_MWe=rec.get('motors_MWe'),
                          T1_C=c['T1'] - K0, P1=c['P1'], P2=c['P2'], F=c['F'], W_MW=c['W_MW'], T2_C=c['T2'] - K0, Q1=c['Q1_m3_s'],
                          Hp=c['Hp_kJ_kg'], N_rpm=c['N_rpm'], surge_margin=c['surge_margin'], superheat=c['superheat'],
                          motor_load=rec['motors_MWe'][U['mi']] / plant.limit()[U['mi']])
@@ -288,7 +289,11 @@ def run(k):
     opt = So.get('_optimum', {})
     soc = []
     for cv, d in S.items():
-        rows = d['rows']
+        rows = [dict(r) for r in d['rows']]
+        for r in rows:          # IPOPT stopped at its acceptable tolerance: not counted as an optimum
+            if r.get('status') == 'Solved_To_Acceptable_Level': r['loss'] = None; r['valid'] = False
+            # LNG colder than -155 C is never optimal: a point without Tng4 at its bound is a poor local solution
+            if r.get('loss') is not None and 'Tng4+' not in (r.get('active') or []): r['loss'] = None; r['valid'] = False
         L = [r['loss'] for r in rows if r.get('loss') is not None]
         inval = [r['case'] + ('' if r.get('noise') is None else f" {r['noise']:+.3g}") for r in rows if r.get('loss') is None]
         neg = [r['loss'] for r in rows if r.get('loss') is not None and r['loss'] < -1e-3]
@@ -296,10 +301,27 @@ def run(k):
         for r in rows:
             if r.get('loss') is None: continue
             per.setdefault(r['case'], []).append(r['loss'])
-        soc.append(dict(cv=cv, c0=d['c0'], sigma=d['sigma'], worst=max(L) if L else None, mean=float(np.mean(L)) if L else None,
+        # a CV whose one noise side is infeasible in every case sits at a plant limit: it needs a back-off of one sigma
+        side = {}
+        for sg in (1, -1):
+            rr = [r for r in rows if r.get('noise') is not None and np.sign(r['noise']) == sg]
+            side[sg] = (sum(1 for r in rr if r.get('loss') is None), len(rr))
+        bo = None
+        for sg in (1, -1):
+            if side[sg][1] and side[sg][0] == side[sg][1] and side[-sg][0] < side[-sg][1]:
+                cases = {}
+                for r in rows:
+                    if r.get('loss') is None: continue
+                    cases.setdefault(r['case'], {})[0 if r['noise'] == 0 else int(np.sign(r['noise']))] = r['loss']
+                per = {c: dict(at_backoff=v[-sg], extrapolated_2sigma=2 * v[-sg] - v[0]) for c, v in cases.items() if -sg in v and 0 in v}
+                if per:
+                    bo = dict(limit_side='upper' if sg > 0 else 'lower', per_case=per, worst_at_backoff=max(x['at_backoff'] for x in per.values()),
+                              worst_with_noise_extrapolated=max(x['extrapolated_2sigma'] for x in per.values()))
+        soc.append(dict(cv=cv, c0=d['c0'], sigma=d['sigma'], worst=max(L) if L else None, mean=float(np.mean(L)) if L else None, backoff=bo,
                         n_valid=len(L), n_total=len(rows), invalid=inval, negative=neg,
                         worst_noise_free=max([r['loss'] for r in rows if r.get('loss') is not None and r.get('noise') == 0] or [None]) if L else None,
-                        per_case_worst={c: max(v) for c, v in per.items()}))
+                        per_case_worst={c: max(v) for c, v in per.items()},
+                        worst_case=max(per, key=lambda c: max(per[c])) if per else None))
     full = [s for s in soc if s['n_valid'] == s['n_total'] and s['n_total'] > 0]
     best = min(full, key=lambda s: s['worst']) if full else None
     R['step12'] = dict(optimum=opt, candidates=sorted(soc, key=lambda s: (s['n_valid'] < s['n_total'], s['worst'] if s['worst'] is not None else 1e9)),
@@ -349,10 +371,12 @@ def figure(k, R, path):
     C = R['contour']; res = R['step9_11']['results']
     fig, ax = plt.subplots(1, 2, figsize=(11, 4.2))
     a = ax[0]
+    x0 = R['base']['v10']['P2']
     for nm, v in res.items():
         g = v['grid']
-        a.plot([q['P2'] for q in g], [q['J'] - g[len(g) // 2]['J'] for q in g], label=nm.replace('_', ' '))
-        if v['best']: a.plot(v['best']['P2'], v['best']['J'] - g[len(g) // 2]['J'], 'k*', ms=10)
+        ref = min(g, key=lambda q: abs(q['P2'] - x0))['J']          # every curve relative to its value at the v10 point
+        a.plot([q['P2'] for q in g], [q['J'] - ref for q in g], label=nm.replace('_', ' '))
+        if v['best']: a.plot(v['best']['P2'], v['best']['J'] - ref, 'k*', ms=10)
     pc = R['step7']['prices']['outlet']
     a.plot([p['x'] for p in pc['points']], [p['J'] - R['step7']['prices']['outlet']['points'][[q['k'] for q in pc['points']].index(0)]['J'] for p in pc['points']],
            'o', mfc='none', label='plant J*(P2), v10')
@@ -363,7 +387,7 @@ def figure(k, R, path):
         for i in cross: a.axvline(P2[i], ls='--', c='r' if key == 'W_train' else 'm', lw=0.8, label=lab)
     if C['Pmax']: a.axvline(C['Pmax'], ls='--', c='k', lw=0.8)
     a.axvline(R['base']['v10']['P2'], c='0.6', lw=0.6)
-    a.set_xlabel('discharge pressure P2 (bar a)'); a.set_ylabel('J - J(base grid mid) (USD/h)'); a.legend(fontsize=7); a.set_title(f'{k}: unit cost on its DOF')
+    a.set_xlabel('discharge pressure P2 (bar a)'); a.set_ylabel('J - J(v10 point) (USD/h)'); a.legend(fontsize=7); a.set_title(f'{k}: unit cost on its DOF')
     a = ax[1]
     P2, F = np.array(C['P2']), np.array(C['F'])
     J = np.array(C['J'])

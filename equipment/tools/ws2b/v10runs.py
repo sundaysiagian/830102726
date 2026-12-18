@@ -3,7 +3,8 @@
 efficiency sensitivity and the loss of each casing's candidate controlled variables.
 
     cd <repo> && OMP_NUM_THREADS=1 python3 -I equipment/tools/ws2b/v10runs.py <task> [...]
-    tasks: base | prices | dist | eta | soc | all
+    tasks: base | prices | dist | eta | soc [units] | socfix [units] | all
+    (as run for the results: base, prices, dist, eta; soc PR1 PR2 LR and soc SR1 SR2 in two processes; socfix)
 
 Every run starts from the corrected mode I optimum (model/v10/results/mode_I_released.json, loops.start(),
 Peng-Robinson via composition.choose('PR')). Each point is the plant NLP of that start point, warm-started and
@@ -73,6 +74,7 @@ class Ctx:
         """Candidate CV expression: a variable, 'a/b' (ratio of variables), 'W:PR1' (shaft power MW), 'a+b' (sum)."""
         x = self.P.x
         if name.startswith('W:'): return sum(self.m.W[k] for k in name[2:].split('+')) / 1e6
+        if name.startswith('R:'): return sum(x[self.xn.index(a)] for a in name[2:].split('+')) / x[self.xn.index('feed')]
         if '/' in name:
             a, b = name.split('/'); return x[self.xn.index(a)] / x[self.xn.index(b)]
         if '+' in name: return sum(x[self.xn.index(a)] for a in name.split('+'))
@@ -125,7 +127,10 @@ class Plant:
         dd = (0., 0., 0., 0.) if ctx else (d[0] * self.FN, d[1], d[2], d[3])
         l, h = P.bounds(dd)
         a = P.nn
-        names = list(hold)
+        for k_ in hold:                                   # plain variables: held through their bounds (no new solver)
+            if k_ in C.xn:
+                i = C.xn.index(k_); l[i] = h[i] = hold[k_]
+        names = [k_ for k_ in hold if k_ not in C.xn]     # expressions: extra equality rows
         S = C.solver(names)
         lg = np.r_[l[a:], [hold[k] for k in names]]; ug = np.r_[h[a:], [hold[k] for k in names]]
         sol = S(x0=P.x0 if x0 is None else x0, lbx=l[:a], ubx=h[:a], lbg=lg, ubg=ug)
@@ -133,6 +138,7 @@ class Plant:
         v = col(P.V(z)); vio = float(max(0., max(l - v), max(v - h)))
         hv = [C.value(k, z) for k in names]
         vio = max([vio] + [abs(x - hold[k]) for x, k in zip(hv, names)])
+        names = list(hold)
         rec = dict(src='fast' if ctx is None else 'fast-case', status=st, ok=bool(st in ACCEPT and vio < 1e-6), violation=vio, d=list(d), hold=hold)
         if rec['ok']:
             au = P.audit(z)
@@ -245,10 +251,10 @@ def task_eta(PL):
 # Candidate CVs per casing and their noise (benchmark level, CONTEXT section 5: flow 1 %, temperature 1 K,
 # low-side pressure 0.2 bar, high-side pressure 1 bar). Pressure ratio: both pressure errors combined.
 CVS = {
-    'PR1': [('pr.Pl', 0.2), ('pr.Pm', 0.2), ('F.pr2', 'flow'), ('pr.Pm/pr.Pl', 'ratio:pr.Pm:0.2:pr.Pl:0.2'), ('PR1.T2', 1.0), ('W:PR1', 'flow')],
-    'PR2': [('pr.Pm', 0.2), ('pr.Ph', 1.0), ('F.pr1+F.pr2', 'flow'), ('pr.Ph/pr.Pm', 'ratio:pr.Ph:1.0:pr.Pm:0.2'), ('PR2.T2', 1.0), ('PR.Tmix', 1.0), ('W:PR1+PR2', 'flow')],
-    'LR': [('lr.Pl', 0.2), ('lr.Ph', 1.0), ('F.lr', 'flow'), ('lr.Ph/lr.Pl', 'ratio:lr.Ph:1.0:lr.Pl:0.2'), ('LR.T2', 1.0), ('W:LR', 'flow')],
-    'SR1': [('sr.Pl', 0.2), ('sr.Pm', 1.0), ('F.sr', 'flow'), ('sr.Pm/sr.Pl', 'ratio:sr.Pm:1.0:sr.Pl:0.2'), ('SR1.T2', 1.0), ('W:SR1', 'flow')],
+    'PR1': [('pr.Pl', 0.2), ('pr.Pm', 0.2), ('F.pr2', 'flow'), ('pr.Pm/pr.Pl', 'ratio:pr.Pm:0.2:pr.Pl:0.2'), ('PR1.T2', 1.0), ('R:F.pr2', 'fratio')],
+    'PR2': [('pr.Pm', 0.2), ('pr.Ph', 1.0), ('F.pr1+F.pr2', 'flow'), ('pr.Ph/pr.Pm', 'ratio:pr.Ph:1.0:pr.Pm:0.2'), ('PR2.T2', 1.0), ('PR.Tmix', 1.0), ('W:PR1+PR2', 'flow'), ('R:F.pr1+F.pr2', 'fratio')],
+    'LR': [('lr.Pl', 0.2), ('lr.Ph', 1.0), ('F.lr', 'flow'), ('lr.Ph/lr.Pl', 'ratio:lr.Ph:1.0:lr.Pl:0.2'), ('LR.T2', 1.0), ('W:LR', 'flow'), ('R:F.lr', 'fratio')],
+    'SR1': [('sr.Pl', 0.2), ('sr.Pm', 1.0), ('F.sr', 'flow'), ('sr.Pm/sr.Pl', 'ratio:sr.Pm:1.0:sr.Pl:0.2'), ('SR1.T2', 1.0), ('R:F.sr', 'fratio')],
     'SR2': [('sr.Pm', 1.0), ('sr.Ph', 1.0), ('F.sr', 'flow'), ('sr.Ph/sr.Pm', 'ratio:sr.Ph:1.0:sr.Pm:1.0'), ('SR2.T2', 1.0), ('W:SR1+SR2', 'flow')],
 }
 SOCD = [('nominal', (0., 0., 0., 0.))] + [t for t in DIST if t[0] in ('Tsw9', 'Tsw15', 'feed-10', 'feed+10')]
@@ -257,6 +263,7 @@ SOCD = [('nominal', (0., 0., 0., 0.))] + [t for t in DIST if t[0] in ('Tsw9', 'T
 def sigma(PL, cv, n):
     c0 = PL.value(cv, PL.P.x0)
     if n == 'flow': return 0.01 * abs(c0)
+    if n == 'fratio': return 0.01 * np.sqrt(2) * abs(c0)      # both flows 1 %
     if isinstance(n, str) and n.startswith('ratio:'):
         _, a, sa, b, sb = n.split(':')
         va, vb = PL.value(a, PL.P.x0), PL.value(b, PL.P.x0)
@@ -265,7 +272,9 @@ def sigma(PL, cv, n):
 
 
 def task_soc(PL, only=None):
-    name = 'soc' + ('_' + '_'.join(only) if only else '')
+    flt = [a[3:] for a in (only or []) if a.startswith('cv=')]
+    only = [a for a in (only or []) if not a.startswith('cv=')] or None
+    name = 'soc' + ('_' + '_'.join(only) if only else '') + ('_cv' if flt else '')
     f = OUT / f'{name}.json'
     res = json.loads(f.read_text()) if f.exists() else {}
     opt, zopt, ctx = {}, {}, {}
@@ -289,7 +298,7 @@ def task_soc(PL, only=None):
         if only and unit not in only: continue
         out = res.get(unit, {})
         for cv, nz in cands:
-            if cv in out: continue
+            if cv in out or (flt and not any(cv.startswith(q) for q in flt)): continue
             c0 = PL.value(cv, PL.P.x0); s = sigma(PL, cv, nz)
             rows = []
             for tag, d in SOCD:
@@ -320,12 +329,44 @@ def task_soc(PL, only=None):
             dump(name, res)
 
 
+def task_socfix(PL, only=None):
+    """Second pass over the SOC points that are not valid on the fast path: a held plain variable is solved again by
+    rebuilding v10 at the disturbed, held operating point (loops.solve_free with the hold as a fix). Results replace the
+    row when valid; held expressions (ratios, sums, powers) stay as they are."""
+    D = dict(SOCD)
+    for fsoc in sorted(OUT.glob('soc_*.json')):
+        if fsoc.name.startswith('socfix'): continue
+        res = json.loads(fsoc.read_text())
+        opt = res['_optimum']
+        units = [u for u in res if u != '_optimum' and (not only or u in only)]
+        fixed = {}
+        for unit in units:
+            for cv, dcv in res[unit].items():
+                if cv not in PL.xn: continue
+                for i, r in enumerate(dcv['rows']):
+                    good_ = r.get('valid') and r.get('status') != 'Solved_To_Acceptable_Level' and 'Tng4+' in (r.get('active') or [])
+                    if good_ or 'noise' not in r or not opt[r['case']].get('valid'):
+                        continue
+                    if r.get('status') == 'Infeasible_Problem_Detected': continue      # the hold itself is infeasible
+                    z, rec = PL.solve(d=D[r['case']], hold={cv: dcv['c0'] + r['noise']}, rebuild=True)
+                    if rec.get('valid') and rec.get('status') != 'Solved_To_Acceptable_Level':
+                        L = rec['J'] - opt[r['case']]['J']
+                        dcv['rows'][i] = dict(case=r['case'], noise=r['noise'], valid=True, src=rec.get('src'), status=rec.get('status'),
+                                              J=rec['J'], loss=L, restart='rebuild', active=rec.get('active'), units=rec.get('units'),
+                                              motors_MWe=rec.get('motors_MWe'))
+                    print('socfix', unit, cv, r['case'], r['noise'], rec.get('valid'), rec.get('J'), flush=True)
+                    fixed[(unit, cv, i)] = rec.get('valid')
+                    dump('socfix_' + fsoc.stem[4:] + ('_' + '_'.join(only) if only else ''), {u: res[u] for u in units})
+
+
 if __name__ == '__main__':
     t0 = time.perf_counter()
     task = sys.argv[1]
     only = sys.argv[2:] or None
     PL = Plant()
     print('plant ready', round(time.perf_counter() - t0, 1), 's', PL.J0, flush=True)
-    for t in (['base', 'prices', 'dist', 'soc', 'eta'] if task == 'all' else [task]):
-        dict(base=task_base, prices=lambda P: task_prices(P, only), dist=task_dist, eta=task_eta, soc=lambda P: task_soc(P, only))[t](PL)
+    if task == 'all' and not only: only = list(CVS)
+    for t in (['base', 'prices', 'dist', 'eta', 'soc', 'socfix'] if task == 'all' else [task]):
+        dict(base=task_base, prices=lambda P: task_prices(P, only), dist=task_dist, eta=task_eta, soc=lambda P: task_soc(P, only),
+             socfix=lambda P: task_socfix(P, only))[t](PL)
         print('done', t, round(time.perf_counter() - t0, 1), 's', flush=True)

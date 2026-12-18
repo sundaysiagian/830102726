@@ -23,13 +23,14 @@ def price(R, role='outlet'):
     return p if p and 'rest_fit' in p else None
 
 
-def opt_text(R, plant_set):
+def opt_text(R, plant_set, k=None):
     T = R.get('step9_11')
     if not T: return 'The interface price of the discharge pressure has too few valid v10 points; the unit problem is not solved.'
     a, b = T['results']['fixed_inlet'], T['results']['inlet_response']
     x0 = R['base']['v10']['P2']
     bnd = {'P2_lb': 'the low end of the range where the price is known', 'P2_ub': 'the high end of the range where the price is known',
            'motor': 'the motor limit', 'Pmax': 'the 60 bar limit'}
+    if k == 'PR2': bnd['P2_lb'] = 'the condensation limit pr.cond, where the price range starts'
     act = ', '.join(bnd.get(q, q) for q in a['best']['active']) or 'no constraint'
     s = (f"With its inlet held at the v10 values and the quadratic interface price, the casing alone goes to "
          f"P₂ = {f(a['best']['P2'], 3)} bar a ({act}); the plant pays {f(a.get('plant_cost_of_unit_optimum_USD_h'), 2)} USD/h for that "
@@ -63,9 +64,34 @@ def notes(k, R):
     sw = 'This page'
 
     def soc_line(extra=''):
-        if not bs: return 'No candidate is valid in every case; see the table.' + extra
-        return (f"Best candidate valid in every case: **{bs['cv']}** held at {f(bs['c0'], 3)} (worst loss {f(bs['worst'], 2)} USD/h with noise, "
-                f"{f(bs['worst_noise_free'], 2)} USD/h without). " + extra)
+        C = R['step12']['candidates']
+        full = sorted([x for x in C if x['n_valid'] == x['n_total'] and x['n_total']], key=lambda x: x['worst'])
+        s_ = ''
+        if full:
+            s_ += ("Ranked by worst loss over the points that are all valid: " + '; '.join(
+                f"**{x['cv']}** {f(x['worst'], 2)} USD/h (no noise {f(x['worst_noise_free'], 2)})" for x in full[:4]) + '. ')
+        else:
+            s_ += 'No candidate is valid at every point. '
+        part = [x for x in C if x['n_valid'] < x['n_total']]
+        if part:
+            s_ += ("Candidates with points that are not valid (the hold is infeasible there, e.g. beyond a plant limit, or IPOPT found no "
+                   "verified optimum on the fast path or after a rebuild): " + ', '.join(f"{x['cv']} ({x['n_valid']}/{x['n_total']})" for x in part) + '. ')
+        fl = [x for x in C if x['cv'].startswith('F.') or '+F.' in x['cv']]
+        rt = [x for x in C if x['cv'].startswith('R:')]
+        if fl and rt:
+            a_, b_ = fl[0], rt[0]
+            s_ += (f"A casing flow held at its nominal value cannot follow a ±10 % feed change ({a_['cv']}: feed −10 % "
+                   f"{f(a_['per_case_worst'].get('feed-10'), 1)}, feed +10 % {f(a_['per_case_worst'].get('feed+10'), 1)} USD/h, blank = not valid); "
+                   f"held as a ratio to the feed (ratio control, {b_['cv']}) the worst loss is {f(b_['worst'], 2)} USD/h "
+                   f"({b_['n_valid']}/{b_['n_total']} valid). ")
+        lo = [x for x in C if x['cv'] in ('pr.Pl', 'lr.Pl', 'sr.Pl')]
+        if lo:
+            s_ += (f"The suction pressure {lo[0]['cv']} is pinned in the plant by the exchanger UA and superheat limits (its price curvature in "
+                   "step 7 is large), so holding it costs much more under noise than holding a free-direction variable. ")
+        s_ += ("This is the casing's own SOC: one CV of "
+               "the casing held, the rest of the plant optimal; the plant-level CV set for the four free directions is chosen together "
+               "(model/v10/results/loop_*_soc.json, WS4).")
+        return s_ + extra
 
     if k == 'PR1':
         N = dict(
@@ -134,7 +160,7 @@ def notes(k, R):
             mv="The LR speed is the only MV of this casing; the LR motor is at its limit at the base, so the power limiter holds the speed.",
             cv="Candidates: P_LR,l, P_LR,h, the LR flow, the pressure ratio, the discharge temperature, the shaft power (= the motor limit).",
             obj=("The LR motor limit is active at the plant optimum, so the casing's own optimum is set by the plant: the plant wants more LR "
-                 f"power than the motor gives ({f(-lm if lm is not None else None, 2)} USD/h per MWe of extra rating, v10 shadow price of lr.motor). "
+                 f"power than the motor gives (each extra MWe of rating would lower J by {f(-lm if lm is not None else None, 2)} USD/h, v10 shadow price of lr.motor). "
                  "P_LR,h is a free direction of the plant (flat price)."),
             motor_act=f"yes: 32.000 of 32 MW shaft (lr.motor, {f(lm, 2)} USD/h per MWe electric)",
             sh_act=f"yes (lr.superheat, {f(shadow.get('lr.superheat-', {}).get('dJ_dlimit'), 2)} USD/h per K)",
@@ -176,18 +202,33 @@ def notes(k, R):
             Qd_src='SATE 2007 subcooling flow 42 m³/s scaled by the v10 ratio of this suction to the SR1 suction',
             mv="Shares the SR train speed with sr-k1 (equipment 16).",
             cv="Candidates: P_SR,m (suction), P_SR,h (discharge, at 60 bar), the SR flow, the pressure ratio, the discharge temperature, the SR train power.",
-            obj=(f"P_SR,h sits at its 60 bar upper limit (active); only the side below is feasible. The price slope "
+            obj=(f"P_SR,h sits at its 60 bar upper limit (active). The held points above 60 bar (the limit replaced by the hold) give the "
+                 f"other side of the price curve; only P₂ ≤ 60 bar is feasible in the unit problem. The price slope "
                  f"{f(P['J_fit']['slope'] if P else None, 2)} USD/h per bar matches the v10 shadow price of sr.Ph, "
                  f"{f(shadow.get('sr.Ph+', {}).get('dJ_dlimit'), 2)} USD/h per bar."),
             motor_act=f"no (SR motor at {f(100 * R['step8']['motor']['value_MW'] / 65, 1)} % of 65 MW)",
             sh_act='— (seawater-cooled inlet, far from its dew point)',
             p60_act=f"yes ({f(shadow.get('sr.Ph+', {}).get('dJ_dlimit'), 2)} USD/h per bar)",
             cons="SR discharge ≤ 60 bar a is active (plant constraint). SR motor shared with sr-k1.",
-            verify="The 60 bar line bounds the unit problem; IPOPT and the grid agree.",
+            verify="The 60 bar line bounds the unit problem; IPOPT and the grid agree within one grid step.",
             loops=("Discharge pressure 60 bar: a pressure controller with the back-off of the 1-bar high-side error (cost "
                    f"≈ {f(-shadow.get('sr.Ph+', {}).get('dJ_dlimit', 0), 2)} USD/h per bar of back-off). Anti-surge: SR2 recycle from the "
                    "aftercooler outlet to the intercooler inlet. Power limiter on the SR motor as in 16."),
         )
+    lim = {'pr-m': (65, 'PR1 + PR2'), 'lr-m': (32, 'LR'), 'sr-m': (65, 'SR1 + SR2')}
+    mname = {'PR1': 'pr-m', 'PR2': 'pr-m', 'LR': 'lr-m', 'SR1': 'sr-m', 'SR2': 'sr-m'}[k]
+    rat, drv = lim[mname]
+    N['motor'] = (f"Variable-speed electric motor, rating {rat} MW at the shaft ({SIE}; SATE 2007 'Driver rating' {rat} MWe, read as "
+                  f"shaft power per {IEC}); efficiency 0.97 [ASUMSI], so the electric limit is {f(rat / 0.97, 2)} MWe. It drives {drv}; the "
+                  "limit is W_shaft of the whole train ≤ rating. Control: speed controller (SC) on the drive, power controller (JC) as the "
+                  "override (step 12). Electricity from the power island (5 × LM6000, η_GT 0.42), outside System 25: it enters only as the "
+                  "fuel and CO₂ cost in J.")
+    if mname == 'lr-m':
+        lm = shadow.get('lr.motor+', {}).get('dJ_dlimit')
+        N['motor'] += (f" The LR motor is at its limit at the base and in every disturbance case below: each extra MWe of "
+                       f"rating would lower J by {f(-lm, 2)} USD/h ({f(-lm / 0.97, 2)} USD/h per MW of shaft rating; v10 shadow price of lr.motor).")
+    elif mname == 'pr-m':
+        N['motor'] += " At feed +10 % the PR motor reaches its limit too (pr.motor active in v10)."
     N.update(common)
     # disturbance remark
     if 'Tsw15' in dist and dist['Tsw15'].get('P1') is not None and 'Tsw9' in dist and dist['Tsw9'].get('P1') is not None:
@@ -196,6 +237,11 @@ def notes(k, R):
                      f"{f(c['N_rpm'], 0)} rpm on the map; surge margin {f(100 * a['surge_margin'], 1)} → {f(100 * c['surge_margin'], 1)} %.")
     else:
         N['dist'] = 'Seawater cases: see the table.'
+    low = [t for t, x in dist.items() if x.get('surge_margin') is not None and x['surge_margin'] < 0.10]
+    if low:
+        N['dist'] += (" On the assumed map the surge margin falls below the 10 % control line at " + ', '.join(
+            f"{t} ({f(100 * dist[t]['surge_margin'], 1)} %)" for t in low) + ": the anti-surge recycle opens there unless the speed "
+            "or the flow split moves; with a vendor map this check is the first to redo.")
     if k in ('PR2', 'SR2'):
         other = 'PR1' if k == 'PR2' else 'SR1'
         sp = R.get('_shaft')
@@ -207,7 +253,7 @@ def notes(k, R):
                  'LR': "The casing's optimum is set by the plant: the LR motor is at its 32 MW shaft limit (the only active machine limit).",
                  'SR1': "P_SR,m is a free direction of the plant; the unit optimum (with the inlet response) is the plant optimum.",
                  'SR2': "P_SR,h is set by the plant: the 60 bar limit is active."}[k]
-    N['opt'] = opt_text(R, plant_set)
+    N['opt'] = opt_text(R, plant_set, k)
     N['soc'] = soc_line()
     N['rows'] = lambda R_: unit_rows(k, R_)
     return N

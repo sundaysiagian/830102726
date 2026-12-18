@@ -182,12 +182,23 @@ def write(k):
     s += ("Each candidate CV of the casing is held at its nominal value, shifted by its measurement error (benchmark noise: flow 1 %, "
           "temperature 1 K, low-side pressure 0.2 bar, high-side pressure 1 bar, shaft power 1 % [ASUMSI]), while every other operating "
           "variable of the plant is re-optimised, for the nominal case and four disturbances (seawater 3 and 9 °C, feed ±10 %); "
-          "loss = J − J*(d). Every point is checked with the site flash.\n\n")
+          "loss = J − J*(d). Every point is checked with the site flash; a point counts only if IPOPT converged to its full tolerance and "
+          "the LNG is at −155 °C (a colder LNG is never optimal, so such a point is a poor local solution). Units of the CVs: temperatures "
+          "in K, pressures bar a, flows mol/s, powers MW shaft; R:x = flow x divided by the feed flow.\n\n")
     rows = []
     for c_ in S12['candidates']:
-        rows.append([c_['cv'], f(c_['c0'], 3), f(c_['sigma'], 3), f"{c_['n_valid']}/{c_['n_total']}", f(c_['worst_noise_free'], 2), f(c_['worst'], 2), f(c_['mean'], 2),
+        pcw = c_.get('per_case_worst', {})
+        rows.append([c_['cv'], f(c_['c0'], 3), f(c_['sigma'], 3), f"{c_['n_valid']}/{c_['n_total']}", f(c_['worst_noise_free'], 2), f(c_['worst'], 2),
+                     ' / '.join(f(pcw.get(t), 1) for t in ('nominal', 'Tsw9', 'Tsw15', 'feed-10', 'feed+10')), f(c_['mean'], 2),
                      ', '.join(c_['invalid'][:4]) + (' …' if len(c_['invalid']) > 4 else '') if c_['invalid'] else '—'])
-    s += table(['CV', 'Setpoint', 'Noise', 'Valid points', 'Worst loss, no noise (USD/h)', 'Worst loss with noise (USD/h)', 'Mean (USD/h)', 'Not valid'], rows)
+    s += table(['CV', 'Setpoint', 'Noise', 'Valid points', 'Worst loss, no noise (USD/h)', 'Worst loss with noise (USD/h)',
+                'Worst per case: nominal / sw 3 °C / sw 9 °C / feed −10 % / feed +10 %', 'Mean (USD/h)', 'Not valid'], rows)
+    bos = [c_ for c_ in S12['candidates'] if c_.get('backoff')]
+    if bos:
+        s += ('CVs at a plant limit (one noise side infeasible in every case; the setpoint is backed off by one noise step, the loss '
+              'with noise is extrapolated linearly to two steps from the limit):\n\n')
+        s += table(['CV', 'Limit side', 'Worst loss at the backed-off setpoint (USD/h)', 'Worst with noise, extrapolated (USD/h)'],
+                   [[c_['cv'], c_['backoff']['limit_side'], f(c_['backoff']['worst_at_backoff'], 2), f(c_['backoff']['worst_with_noise_extrapolated'], 2)] for c_ in bos])
     s += N['soc'] + '\n\n'
     L = S12['loops']
     sp = L['speed_suction_pressure']
@@ -204,6 +215,17 @@ def write(k):
           f"τ = {f(sp['tau_s'], 2)} s; F_in held (no evaporator self-regulation, the conservative case); delay 1.0 s drive speed loop + 0.5 s "
           "transmitter [ASUMSI]. Anti-surge: recycle valve gain 1, τ 1.0 s, θ 0.3 s [ASUMSI]. Power limiter: τ 2.0 s, θ 0.5 s [ASUMSI].\n\n")
     s += N['loops'] + '\n\n'
+    # motor
+    mi = U['mi']
+    s += f"## Motor {U['motor']}\n\n"
+    s += N['motor'] + '\n\n'
+    rows = []
+    for tag in ('nominal', 'Tsw9', 'Tsw15', 'feed-5', 'feed+5', 'feed-10', 'feed+10'):
+        x = R['step4']['plant'].get(tag)
+        if not x or 'motors_MWe' not in x or x.get('motors_MWe') is None: continue
+        pe = x['motors_MWe'][mi]
+        rows.append([tag, f(pe * 0.97, 3), f(pe, 3), f(100 * x['motor_load'], 1)])
+    s += table(['Case', 'Shaft load (MW)', 'Electric (MWe)', '% of limit'], rows)
     # summary
     s += '## Summary of numbers and their status\n\n'
     s += 'Status: **Confirmed** = a source quote matches the number and its use; **Partial** = a source exists for another unit, plant or context, or the number is computed from an unconfirmed one; **Not yet** = no source, our choice ([ASUMSI]).\n\n'
