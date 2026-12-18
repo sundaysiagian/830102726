@@ -1,0 +1,12 @@
+[  40 s]   struct rep 0 tight {} extra [] ok True J 18219.95
+[ 104 s] region 0 it 0 failed 7 of 30 {'RPC-MP.UA': 0.5236, 'RPC-MP.ordh5': 0.4932, 'sr.Pl': 0.0056, 'sr.motor': 0.3484} mean 343.5 max 945.9
+[ 108 s]   struct rep 0 tight {'RPC-MP.UA': np.float64(1.3341), 'sr.Pl': np.float64(0.1582), 'sr.motor': np.float64(16.4631)} extra [] ok False J 18621.5
+[ 108 s] region 0 it 1 failed 30 of 30 {} mean [] max []
+Traceback (most recent call last):
+  File "/home/user/830102726/model/v10/ws4_soc.py", line 280, in <module>
+    W.save(f'soc_{POLICY}_{LEVEL}', dict(method=__doc__, command=f'cd model/v10 && python3 -I ws4_soc.py {LEVEL} {POLICY}', level=LEVEL,
+    ^^^^^^
+  File "/home/user/830102726/model/v10/ws4_soc.py", line 257, in main
+    out_regions.append(dict(
+    
+AttributeError: 'Struct' object has no attribute 'H'
