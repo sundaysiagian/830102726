@@ -78,7 +78,7 @@ is valid and cheaper (LESSONS 13). The optimiser stops at |ΔJ| < 0.02 USD/h wit
 | A | FF-1/2/3 only, hold (withdrawal at the loop composition) | 18,220.06 | +0.11 | 0.000 | `opt_A.json` |
 | A + vent | FF-k against a light-end vent | 18,186.39 | −33.56 | −33.67 | `sectionsA.json` `optimum_with_vent` |
 | B hold | + C2, C3, N2 [ASUMSI], hold | 18,056.70 | **−163.25** | −163.37 | `opt_Bhold.json` |
-| B steady | + C2, C3, N2 [ASUMSI], continuous make-up | 18,189.28 | −30.67 | −30.79 | `opt_B.json` |
+| B steady | + C2, C3, N2 [ASUMSI], continuous make-up | 18,188.69 | −31.26 | −31.37 | `multistart_B.json` best (`opt_B.json` from the base: 18,189.28) |
 
 **Case A.** Every P&ID make-up direction raises J (`sectionsA.json`, every point valid). Per 0.1 % of the inventory
 exchanged: FF-3 → PR +10.34 USD/h, FF-1 → LR +0.93, FF-2 → SR +1.29. J rises monotonically to θ = 0.04 (+557, +43.7,
@@ -102,8 +102,10 @@ is used (FF-1/2/3 weights at zero).
 **Case B steady** is the long-run state with continuous make-up. The loop composition must lie in the hull of the
 sources. Every methane source carries C3 (0.0077) and FF-1/FF-2 carry N2 (0.018), so LR must hold N2 = 0.019·x_C1
 (0.0011) and SR must hold C3 = 0.0081·x_C1 (0.0050). These traces raise the SR dew point and the LR bubble point.
-The steady optimum is −30.7 USD/h. The trace-free hold optimum is −163. Two guards bind at the steady optimum
-(RPC-LP.sr6 V!, RPC-LP.lr7 L!); the release to two-phase converged to a worse point (18,263.6). Multistart: §2.4.
+The steady optimum is −31.3 USD/h. The trace-free hold optimum is −163. So the long-run make-up through FF-1/FF-2
+gives up about 130 USD/h of the composition gain. From the base, the staged run stopped at 18,189.28 with two binding
+guards (RPC-LP.sr6 V!, RPC-LP.lr7 L!); their release converged to a worse point (18,263.6). The best multistart point
+(18,188.69) has no binding guard: PR 0/0/0.6639/0.3361, LR 0.0011/0.0584/0.8738/0.0667, SR 0.0779/0.6115/0.3057/0.0049.
 
 ### 2.2 Active sets
 
@@ -112,7 +114,7 @@ The steady optimum is −30.7 USD/h. The trace-free hold optimum is −163. Two 
 - Case B hold: the 12 plus lr.Pl (2 bar), sr.Pl (2 bar), RPC-MP.UA = 15 plant constraints. Plus FF-1/2/3 weights at zero
   (the trace floors of N2 in LR, C1 in PR, C3 in SR are the same constraints). Heavier refrigerants pull the suction
   pressures to the 2 bar floor.
-- Case B steady: the 15 plus the two binding guards; FF-3 at zero, FF-1 and FF-2 in use.
+- Case B steady (best point): the same 15; FF-3 at zero, FF-1 and FF-2 in use.
 - Case A + vent: the 12 plus sr.Pl.
 
 ### 2.3 What each ratio control holds (`composition_states.json`)
@@ -146,8 +148,16 @@ Energy and product effect of the make-up flows: the steady flows are 0.02–1 mo
 - Multistart, case B hold (`multistart_Bhold.json`): starts at the base, the equipment/06 joint and SR optima, the
   steady optimum and random compositions ±0.04 (seed 1812). 6 of 7 starts end valid at 18,056.6989 USD/h; they spread by
   less than 1e-6 USD/h, all at the same composition. One random start found no accepted first stage.
-- Grid sections through the B-hold optimum (`grid_Bhold.json`): RESULT_GRID
-- Multistart, case B steady (`multistart_B.json`): RESULT_MS_B
+- Grid sections through the B-hold optimum: the weights of each loop are moved in pairs (one source
+  up, the largest weight down), with the other loops held at their optimum weights and every operating DOF free.
+  Steps are ±0.01 and ±0.02 (`grid_Bhold.json`), and ±0.0025 and ±0.005 (`gridfine_Bhold.json`). 29 of 49 points
+  are valid.
+  Every one lies above the optimum: the smallest rise is +0.007 USD/h (PR C3 +0.0025; the PR C2/C3 direction is the
+  flattest, +0.12 at ±0.01). The steepest is PR toward FF-3 (+38 USD/h per 0.0025). 20 points ended at the IPOPT
+  iteration limit or found no accepted stage. Those failures sit mostly at the larger steps toward a heavier LR and in
+  the SR C2 and N2 directions; none of them is valid, so none is evidence against the optimum.
+- Multistart, case B steady (`multistart_B.json`, same starts): 6 of 7 valid. Two (e06 SR, random 3) end at 18,188.693,
+  four at 18,189.279 (the guarded point), and one random start found no accepted stage. Reported: 18,188.69.
 - No negative loss anywhere (§3).
 
 ### 2.5 Comparison with equipment/06 (−163.25 USD/h joint)
@@ -178,6 +188,9 @@ L_worst = ½σ_max(M)² (‖[d'; n']‖ ≤ 1), USD/h, as `control.Local.designH
   depend on others). 5 free composition directions (PR 1, LR 2, SR 2), 1 free fast DOF. With the composition fixed,
   v10 has 4 free fast DOF. Here three of them become the new active constraints (lr.Pl, sr.Pl, RPC-MP.UA).
 - Juu eigenvalues 1.68 … 26,869 (positive definite). Reduced gradient at the optimum 4e-6.
+- Case A: the make-up weights are all at zero, so there is no free composition direction. The SOC structure is v10's
+  fast layer at fixed composition (4 free DOF), with R_FF-k = 0. With the SR vent, one composition direction is free
+  (the SR vent exchange). Its CV is the SR N2 fraction or the vent ratio, and sr.Pl joins the active set.
 
 | Structure (slow layer + fast layer) | Slow-layer CVs | L_avg | L_worst | L_avg from d: feed / Tsw / Tin / N2 |
 |---|---|---|---|---|
@@ -208,7 +221,7 @@ re-optimised composition must be reachable from x*(0), i.e. from the inventory t
 | seawater 3 °C (Tsw 9) | 17,519.30 | 17,530.14 | 10.84 | 17,640.88 | 121.6 |
 | seawater 9 °C (Tsw 15) | 18,609.53 | 18,614.53 | 5.00 | 18,832.17 | 222.6 |
 | feed −3 % | 17,338.03 | 17,347.67 | 9.64 | 17,502.45 | 164.4 |
-| feed +3 % | 18,798.56 | no valid point (FEED3) | — | 18,958.18 | 159.6 |
+| feed +3 % | 18,798.56 | no valid point (`feed3_Bhold.json`) | ≥ 5 (see below) | 18,958.18 | 159.6 |
 
 All losses are ≥ 0. Re-optimised at d, the PR moves back toward C2 at 3 °C (C3 0.286) and further to C3 at 9 °C (C3
 0.369, on the +0.1 box). At feed +3 % the LR gets lighter through FF-1 (w 0.005, NG): the P&ID ratio control has an
@@ -216,11 +229,24 @@ economic role when the feed rises with the LR motor at its limit. The earlier se
 11.4 and 25.2 USD/h for seawater ±3 K with the composition held. It moved in both directions inside a box, whereas
 here the moves are reachable from x*(0).
 
+Feed +3 % with the composition held is reached by continuation from the re-optimised composition toward x*(0)
+(`ws1_run.py feed3`). At 25 % of the way J is +1.17 USD/h, at 50 % +2.90, both valid. At 75 % J is +5.10 with a phase
+mismatch, and at 100 % IPOPT finds no step. These continuation points use pr.cond for the fixed composition, so they
+can differ from the guard by about 0.1 USD/h. Holding the composition at x*(0) thus costs at least 5 USD/h at feed
++3 %, and may leave no valid operating point there.
+
 Reading:
 - Composition held constant (constant R, or the analysers held) is the textbook choice. Against seawater it costs
-  about 11 USD/h (nonlinear, 3 °C). Against feed changes the linear loss is large, because with lr.motor, lr.Pl, sr.Pl
-  and four UA limits active, only one fast DOF is left. A feed change is then absorbed by the composition or not at
-  all. The nonlinear feed cases decide whether this is an active-set change (region switch) or a real loss (RESULT_FEED).
+  about 11 USD/h (nonlinear, 3 °C) and 5 USD/h (9 °C), close to the linear 14.3. Against feed changes the linear loss
+  is large (326), because with lr.motor, lr.Pl, sr.Pl and five UA limits active, only one fast DOF is left. A feed
+  increase is then absorbed by the composition or not at all. Nonlinearly, feed −3 % costs only 9.6: the active set
+  changes, so the linear number does not apply on that side. Feed +3 % costs at least 5 and may have no valid point.
+  The re-optimised plant takes the extra feed by making the LR lighter with FF-1. The linear feed figure is therefore
+  a fixed-active-set bound. The feed direction needs region switching (as `soc_region.py`, WS4), not one H.
+- The best structure found, six single measurements [F.pr1, PR.Tmix, SR1.T2, lr.w.C2, lr.w.C3, sr.w.C2], holds the LR
+  make-up ratios and the SR C2 ratio constant. The PR composition and the SR N2 then follow from three fast
+  measurements (PR flow at MP, PR mixing temperature, SR LP-stage discharge temperature), with the make-up ratios as
+  slow MVs. L_avg 9.7 USD/h, L_worst 5.0 USD/h, against 0.87 for the full combination.
 - Composition moves are one-sided with the case-B sources. C2 and C3 make-up make a loop heavier. A lighter loop needs
   FF-k (NG, which brings N2 and C3) or a light-end vent, i.e. a change of active set (an FF weight leaving zero). The
   linear analysis treats the composition directions as two-sided. A disturbance that asks for a lighter refrigerant is
@@ -236,8 +262,8 @@ Reading:
 - Vent position and the outlet of the withdrawal (fuel gas or flare): CONTEXT §14.1, still open. The vent here is
   linearised at the base vapour composition.
 - Inventory M and loss rate L are [ASUMSI]; every flow and time in §2.3 scales with them.
-- The B steady optimum carries two binding guards whose release converged to a worse point; it is a valid local
-  optimum, multistart in §2.4.
+- B steady is multimodal in the stored phase regime (two local optima 0.59 USD/h apart). `composition_states.json`
+  carries the run from the base (18,189.28).
 - SOC across active-set regions with composition free (region switching as `soc_region.py`): not done here (WS4).
 
 ## Decisions
@@ -256,6 +282,10 @@ Reading:
 
 ## Commands (from a clean process, repo root)
 
+`opt_A`, `opt_B`, `opt_Bhold` and `sectionsA` were written by earlier revisions of `ws1_core.py`. Those revisions
+differ only in the guard release from the guarded solution and in the cleaning of held weights below 1e-7. A rerun of
+`opt B` can therefore end at either B-steady local optimum (18,188.69 or 18,189.28).
+
     cd model/v10
     export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
     python3 -I ws1_run.py opt A            # ~3 min
@@ -266,5 +296,7 @@ Reading:
     python3 -I ws1_soc.py Bhold            # ~3 min
     python3 -I ws1_run.py multistart Bhold # ~20 min
     python3 -I ws1_run.py grid Bhold       # ~25 min
-    python3 -I ws1_run.py seawater Bhold   # ~30 min
-    python3 -I ws1_run.py multistart B     # ~60 min
+    python3 -I ws1_run.py gridfine Bhold   # ~12 min
+    python3 -I ws1_run.py seawater Bhold   # ~30 min (writes seawater_Bhold.json, needed by feed3)
+    python3 -I ws1_run.py feed3 Bhold      # ~6 min
+    python3 -I ws1_run.py multistart B     # ~25 min
