@@ -1,6 +1,6 @@
 # Equipment 42 · td3 · PR thermosiphon drum, MP level of the refrigerant precooler (pc-ref)
 
-Thermosiphon drum of the PR at the MP level of the refrigerant precooler pc-ref. PR from the level valve lv3 enters the drum as a two-phase stream; drum liquid runs down to the MP boiling channel of the plate-fin core (v10 section RPC-MP), boils there and returns to the drum as a two-phase stream; vapour leaves the top to the MP vapour header. In v10 the drum and its channel are one cold side (stream map D3): the PR leaves 10 K superheated (Jensen & Skogestad 2006). A real flooded drum sends saturated vapour (Jensen & Skogestad 2007, Fig. 4), so both outlets are given below. The drum has no cost of its own; its level is held by lv3 (equipment 30).
+PR drum at the MP level of the refrigerant precooler pc-ref, after the level valve lv3 (equipment 30), which holds its level. Two readings of its function are carried. **(a) Separator, once-through boiling (base):** the drum splits the flashed PR into liquid and flash gas, both are fed to the boiling passages of the plate-fin core, which return superheated vapour to the header. This is the arrangement of the MFC patent (US 6,253,574 B1, quoted in context/model-1812/WS6.md §2: a separator/storage vessel downstream of each expansion valve, liquid and flash gas fed together to the exchanger, level control valves) and it is what v10 computes (drum and channel as one cold side from the valve outlet to 10 K superheat, stream map D3). **(b) Thermosiphon (unit card reading):** drum liquid circulates through the MP channel and returns two-phase; vapour leaves the drum saturated. §3 shows that (b) with appreciable recirculation does not reproduce the v10 temperature profile. The drum has no cost of its own.
 
 Files: `code/run.py` (runs the steps for this drum), shared code in `equipment/tools/ws2e/` (`cases.py` plant states of the base and the disturbance cases on v10; `drum.py` drum model, holdup, feasibility and control; `readme.py` this page), `results/steps.json` (every number below). Basis: v10 mode I, corrected base (model/v10/results/mode_I_released.json, J* = 18,219.95 USD/h), re-evaluated with the site Peng–Robinson package (equipment/tools/ws2e/runs/cases.json); stream ids from `equipment/00-plant-map/stream_map.json`. Neighbours: lv3 (equipment 30) upstream; pc-ref MP channel; MP vapour header → pr-sd-mp.
 
@@ -14,22 +14,48 @@ Entry state: two-phase, vapour fraction 5.19 % (flash after the level valve). Li
 
 ## 2. Outputs
 
+Reading (a), drum outlets to the core, and the core outlet of v10:
+
 | Stream | Name | From / to | T (°C) | P (bar a) | F (mol/s) | m (kg/s) | Phase | Vapour fraction (%) | z N2/C1/C2/C3 |
 |---|---|---|---|---|---|---|---|---|---|
-| S27 | Vapour of the real drum (saturated, y = z) | vapour header | -10.60 | 8.761 | 8,440.1 | 285.6 | V | 100.00 | 0.0000 / 0.0000 / 0.7314 / 0.2686 |
-| S27 | Vapour leaving drum + channel in v10 (10 K superheat, header pressure) | vapour header | -1.33 | 8.561 | 8,440.1 | 285.6 | V | 100.00 | 0.0000 / 0.0000 / 0.7314 / 0.2686 |
+| — | Flash gas to the core | RPC-MP boiling passages | -26.52 | 8.761 | 437.6 | 13.6 | V | 100.00 | 0.0000 / 0.0000 / 0.9231 / 0.0769 |
+| — | Liquid to the core | RPC-MP boiling passages | -26.52 | 8.761 | 8,002.5 | 271.9 | L | 0.00 | 0.0000 / 0.0000 / 0.7210 / 0.2790 |
+| S27 | Vapour from the core (v10: 10 K superheat, header pressure) | vapour header | -1.33 | 8.561 | 8,440.1 | 285.6 | V | 100.00 | 0.0000 / 0.0000 / 0.7314 / 0.2686 |
 
-Drum liquid (circulates to the channel and back, does not leave at steady state): dew-point liquid of z at 8.761 bar a, x = 0.0000 / 0.0000 / 0.4019 / 0.5981, -10.60 °C, ρ_L = 534.3 kg/m³.
+Reading (b), vapour from a thermosiphon drum:
 
-Closure (drum + channel as one control volume, the section duty booked to it; VERIFY.md item 2b): mass 0.0e+00 kg/s; components 0.0e+00 mol/s; energy F (h_out − h_in) − Q_section 0.0e+00 MW with Q_section = 119.094 MW (v10). Without the channel duty the drum alone does not close: its inlet is 95–97 % liquid and its outlet all vapour. Of the section duty, 114.268 MW brings the PR to saturated vapour and 4.826 MW is the 10 K superheat of the v10 outlet.
+| Stream | Name | From / to | T (°C) | P (bar a) | F (mol/s) | m (kg/s) | Phase | Vapour fraction (%) | z N2/C1/C2/C3 |
+|---|---|---|---|---|---|---|---|---|---|
+| S27 | Saturated vapour (y = z, T = T_dew) | vapour header | -10.60 | 8.761 | 8,440.1 | 285.6 | V | 100.00 | 0.0000 / 0.0000 / 0.7314 / 0.2686 |
+
+In reading (b) the drum liquid is the dew-point liquid of z at 8.761 bar a, x = 0.0000 / 0.0000 / 0.4019 / 0.5981, -10.60 °C, ρ_L = 534.3 kg/m³; it circulates and does not leave at steady state.
+
+Closure, reading (a) (adiabatic separator, each outlet phase re-evaluated on its own): mass -7.3e-07 kg/s, components 5.2e-05 mol/s, energy F h_F − V h_V − L h_L = -1.2e-10 MW. Closure of drum + channel (the section duty booked to it, VERIFY.md item 2b): mass 0.0e+00 kg/s, energy F (h_out − h_in) − Q_section = 0.0e+00 MW with Q_section = 119.094 MW (v10); the drum alone without that duty does not close in reading (b), since its inlet is 94–97 % liquid and its outlet all vapour. Of the section duty, 114.268 MW brings the PR to saturated vapour and 4.826 MW is the 10 K superheat of the v10 outlet.
 
 ## 3. Model
 
-- Drum + channel (v10): F (h_out − h_in) = Q_section; F_in = V_out at steady state (no liquid leaves).
-- Real drum: one equilibrium stage between the drum liquid and the vapour leaving; at steady state everything that enters leaves as vapour, so y = z and T_drum = T_dew(z, P) (Peng–Robinson); the drum liquid is the dew-point liquid x(z, P), here richer in propane (x_C3 0.5981 vs z_C3 0.2686).
-- Holdup: dV_L/dt = v_L (L_in − L_boil), L_in = (1 − β) F_valve, L_boil = net vaporisation set by the channel duty: an integrator in the level; the level valve upstream closes the balance.
-- Phase checks: vapour out must be free of liquid (Souders–Brown velocity), liquid to the downcomer must not flash at the channel inlet: a static head of 2.0 m [ASUMSI] subcools it by 0.40 K (0.105 bar).
-- Thermosiphon circulation rate (channel exit quality) is not modelled: it needs the core geometry, which is not public.
+Reading (a), base:
+
+- F = V + L; F z_i = V y_i + L x_i; y_i = K_i(T, P, x, y) x_i (Peng–Robinson); F h_F = V h_V + L h_L (adiabatic, at the valve-outlet state). Flash gas y = 0.0000 / 0.0000 / 0.9231 / 0.0769, liquid x = 0.0000 / 0.0000 / 0.7210 / 0.2790.
+- Core passages (exchanger, not the drum): F (h_out − h_in) = Q_section, outlet 10 K superheated (v10).
+- Holdup: dV_L/dt = v_L (L_in − L_out); L_in = (1 − β) F through the level valve, L_out = the liquid drawn by the core. At steady state L_out = L_in; the level is an integrator, closed by the level valve.
+- Phase checks: flash gas free of liquid (Souders–Brown); liquid to the core distributor subcooled by a 2.0 m static head [ASUMSI] (no flashing before the distributor).
+
+Reading (b), thermosiphon:
+
+- Drum + channel: F (h_out − h_in) = Q_section; one equilibrium stage between the drum liquid and the vapour leaving, so at steady state y = z and T_drum = T_dew(z, P); the drum liquid is the dew-point liquid, richer in propane (x_C3 0.5981 vs z_C3 0.2686).
+- Recirculation check: drum liquid R (at T_dew) mixed adiabatically with the valve outlet F at the channel inlet. The hot streams leave this section at -19.67 °C (v10), so the cold-end approach is that minus the channel inlet temperature:
+
+| R/F | Channel inlet T (°C) | Cold-end approach (K) |
+|---|---|---|
+| 0.00 | -26.52 | 6.85 |
+| 0.25 | -23.70 | 4.03 |
+| 0.50 | -21.73 | 2.06 |
+| 1.00 | -19.15 | -0.52 |
+| 2.00 | -16.45 | -3.22 |
+| 4.00 | -14.18 | -5.49 |
+
+R = 0 is the v10 profile. With recirculation the channel inlet warms towards the drum temperature and the cold-end approach shrinks; it reaches zero at R/F ≈ 0.90. Beyond that the v10 duties and outlet temperatures are not reachable: the v10 profile needs once-through boiling (reading a) or a small circulation. The circulation rate itself needs the core geometry, which is not public. The vessel below is sized for reading (b), where the whole flow leaves through the vapour space (conservative for reading a, where only the flash gas does).
 
 Holdup and vessel [ASUMSI]. Liquid volume of the level span V_N = t_hold × Q_L with t_hold = 5 min of liquid inflow (a common separator-design holdup of a few minutes; separator design guides such as Svrcek & Monnery 1993 tabulate holdup times by service, not checked at source here). Horizontal drum, L/D = 3, diameter the larger of the one that puts V_N below half height and the one that keeps the vapour at 80 % of the Souders–Brown velocity over the half cross-section at the base:
 
@@ -73,7 +99,7 @@ Level of the drum (% of span) for the holdup; drum pressure and temperature as m
 
 J_unit = 0: the drum has no cost of its own. Its steady state is set by its neighbours, and the holdup does not enter J (v10 has no holdup variable; Jensen & Skogestad 2009: a level with no steady-state effect is not a steady-state DOF). Check: the level model integrated to steady state at two level setpoints (40 % and 60 %) gives outlet flows that differ by 3.3e-10 mol/s and ΔJ = 0. Steady-state DOF count: valve MVs 1 − holdups without steady-state effect 1 = 0.
 
-One caveat for the composition layer: the drum liquid differs from the loop composition (x = 0.0000 / 0.0000 / 0.4019 / 0.5981 vs z = 0.0000 / 0.0000 / 0.7314 / 0.2686), so moving 1 % of the loop charge into this drum shifts the circulating composition by Δz = -0.0000 / -0.0000 / 0.0033 / -0.0033 (largest C2, +0.00333). This is the mechanism of Jensen & Skogestad (2007), Remark 3 (two tanks of different composition), and it is a slow composition handle, not a steady-state DOF of the plant at fixed composition. The loop charge itself is not public.
+One caveat for the composition layer: the drum liquid differs from the loop composition (x = 0.0000 / 0.0000 / 0.7210 / 0.2790 vs z = 0.0000 / 0.0000 / 0.7314 / 0.2686), so moving 1 % of the loop charge into this drum shifts the circulating composition by Δz = -0.0000 / -0.0000 / 0.0001 / -0.0001 (largest C3, -0.00011). This is the mechanism of Jensen & Skogestad (2007), Remark 3 (two tanks of different composition), and it is a slow composition handle, not a steady-state DOF of the plant at fixed composition. The loop charge itself is not public.
 
 ## 8. Constraints
 

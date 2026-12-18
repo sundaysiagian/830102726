@@ -10,7 +10,7 @@ Files: `code/run.py` (runs the steps for this drum), shared code in `equipment/t
 |---|---|---|---|---|---|---|---|---|---|
 | S58 (+ S59 = 0) | Two-phase refrigerant after the let-down | sr-byp / sr-exp | -158.97 | 2.326 | 6,110.3 | 127.2 | 2P | 6.54 | 0.0743 / 0.6488 / 0.2769 / 0.0000 |
 
-Entry state: two-phase, vapour fraction 6.54 % (isenthalpic let-down in v10).
+Entry state: two-phase, vapour fraction 6.54 % (isenthalpic let-down in v10). Check against the plant: Havtil (2024) p. 9 gives the receiver at about 3.1 barg (≈ 4.11 bar a) and −157 °C. The v10 SR composition boils at -156.63 °C at 4.11 bar a, 0.4 K from the plant value for a receiver holding saturated liquid. The same isenthalpic let-down to 4.11 bar a gives -154.29 °C with vapour fraction 1.84 %. v10 lets down to 2.326 bar a because its SR suction pressure is at the 2 bar bound of Jensen & Skogestad (2006) (open item in WS6.md §1).
 
 ## 2. Outputs
 

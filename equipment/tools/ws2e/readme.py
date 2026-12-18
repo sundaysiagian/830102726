@@ -65,13 +65,25 @@ def write(did, r):
     w('')
     w(STEP1[k](n) + '\n')
     w('## 2. Outputs\n')
-    if k in ('thermo', 'aux'):
-        w(HDR)
-        w(stream_row(d['vap'][1] or '—', 'Vapour of the real drum (saturated, y = z)', n['vap_sat'], 'vapour header'))
-        w(stream_row(d['vap'][1] or '—', 'Vapour leaving drum + channel in v10 (10 K superheat, header pressure)', n['vap_v10'], 'vapour header'))
+    if k == 'thermo':
+        sp = n['sep']; z = n['inlet']['z']; MWc = [28.0134, 16.0428, 30.069, 44.0956]
+        sv = dict(n['inlet'], F=sp['V'], z=sp['y'], phase='V', beta=1.0, m_kg_s=sp['V'] * sum(a * b for a, b in zip(sp['y'], MWc)) / 1000)
+        sl = dict(n['inlet'], F=sp['L'], z=sp['x'], phase='L', beta=0.0, m_kg_s=sp['L'] * sum(a * b for a, b in zip(sp['x'], MWc)) / 1000)
+        w('Reading (a), drum outlets to the core, and the core outlet of v10:\n'); w(HDR)
+        w(stream_row('—', 'Flash gas to the core', sv, d['section'] + ' boiling passages'))
+        w(stream_row('—', 'Liquid to the core', sl, d['section'] + ' boiling passages'))
+        w(stream_row(d['vap'][1], 'Vapour from the core (v10: 10 K superheat, header pressure)', n['vap_v10'], 'vapour header'))
         w('')
-        w(f"Drum liquid (circulates to the channel and back, does not leave at steady state): dew-point liquid of z at "
-          f"{f(n['P_drum_bar'], 3)} bar a, x = {zs(n['x_drum'])}, {f(n['T_drum_C'])} °C, ρ_L = {f(n['rhoL'], 1)} kg/m³.\n")
+        w('Reading (b), vapour from a thermosiphon drum:\n'); w(HDR)
+        w(stream_row(d['vap'][1], 'Saturated vapour (y = z, T = T_dew)', n['vap_sat'], 'vapour header')); w('')
+        w(f"In reading (b) the drum liquid is the dew-point liquid of z at {f(n['P_drum_bar'], 3)} bar a, x = {zs(n['x_drum'])}, "
+          f"{f(n['T_drum_C'])} °C, ρ_L = {f(n['rhoL'], 1)} kg/m³; it circulates and does not leave at steady state.\n")
+    elif k == 'aux':
+        w(HDR)
+        w(stream_row(d['vap'][1] or '—', 'Vapour of the drum (saturated, y = z)', n['vap_sat'], 'vapour header'))
+        w('')
+        w(f"Drum liquid (circulates through the side exchanger): dew-point liquid of z at {f(n['P_drum_bar'], 3)} bar a, "
+          f"x = {zs(n['x_drum'])}, {f(n['T_drum_C'])} °C, ρ_L = {f(n['rhoL'], 1)} kg/m³.\n")
     elif k == 'acc':
         w(HDR); w(stream_row(d['sout'], 'PR liquid from the accumulator', n['outlet'], 'PR liquid line')); w('')
     elif k == 'suction':
@@ -113,13 +125,16 @@ def write(did, r):
 def _intro_thermo(did, d, n):
     lvl = 'MP' if d['inlet'][0] == 'prJT1' else 'LP'
     core = 'NG precooler pc-ng' if d['section'].startswith('NG') else 'refrigerant precooler pc-ref'
-    return (f"Thermosiphon drum of the PR at the {lvl} level of the {core}. PR from the level valve {d['valve']} enters the drum as a "
-            f"two-phase stream; drum liquid runs down to the {lvl} boiling channel of the plate-fin core (v10 section {d['section']}), "
-            f"boils there and returns to the drum as a two-phase stream; vapour leaves the top to the {lvl} vapour header. "
-            "In v10 the drum and its channel are one cold side (stream map D3): the PR leaves 10 K superheated "
-            "(Jensen & Skogestad 2006). A real flooded drum sends saturated vapour (Jensen & Skogestad 2007, Fig. 4), so both "
-            "outlets are given below. The drum has no cost of its own; its level is held by " + d['valve'] + " (equipment "
-            + {'lv1': '28', 'lv2': '29', 'lv3': '30', 'lv4': '31'}[d['valve']] + ').')
+    return (f"PR drum at the {lvl} level of the {core}, after the level valve {d['valve']} (equipment "
+            + {'lv1': '28', 'lv2': '29', 'lv3': '30', 'lv4': '31'}[d['valve']] + "), which holds its level. "
+            "Two readings of its function are carried. **(a) Separator, once-through boiling (base):** the drum splits the "
+            "flashed PR into liquid and flash gas, both are fed to the boiling passages of the plate-fin core, which return "
+            "superheated vapour to the header. This is the arrangement of the MFC patent (US 6,253,574 B1, quoted in "
+            "context/model-1812/WS6.md §2: a separator/storage vessel downstream of each expansion valve, liquid and flash gas "
+            "fed together to the exchanger, level control valves) and it is what v10 computes (drum and channel as one cold "
+            f"side from the valve outlet to 10 K superheat, stream map D3). **(b) Thermosiphon (unit card reading):** drum liquid "
+            f"circulates through the {lvl} channel and returns two-phase; vapour leaves the drum saturated. §3 shows that (b) "
+            "with appreciable recirculation does not reproduce the v10 temperature profile. The drum has no cost of its own.")
 
 
 def _intro_acc(did, d, n):
@@ -186,20 +201,37 @@ def _s1_suction(n):
 
 
 def _s1_sep(n):
-    return (f"Entry state: two-phase, vapour fraction {f(100 * n['inlet']['beta'], 2)} % (isenthalpic let-down in v10).")
+    t = f"Entry state: two-phase, vapour fraction {f(100 * n['inlet']['beta'], 2)} % (isenthalpic let-down in v10)."
+    rc = n.get('receiver_check')
+    if rc:
+        t += (f" Check against the plant: Havtil (2024) p. 9 gives the receiver at about 3.1 barg (≈ {f(rc['P_bar'], 2)} bar a) and "
+              f"−157 °C. The v10 SR composition boils at {f(rc['T_bub_C'])} °C at {f(rc['P_bar'], 2)} bar a, "
+              f"{f(abs(rc['T_bub_C'] + 157.0), 1)} K from the plant value for a receiver holding saturated liquid. The same "
+              f"isenthalpic let-down to {f(rc['P_bar'], 2)} bar a gives {f(rc['T_C'])} °C with vapour fraction {f(100 * rc['beta'], 2)} %. "
+              f"v10 lets down to {f(n['P_drum_bar'], 3)} bar a because its SR suction pressure is at the 2 bar bound of "
+              "Jensen & Skogestad (2006) (open item in WS6.md §1).")
+    return t
 
 
 STEP1 = dict(thermo=_s1_thermo, aux=_s1_aux, acc=_s1_acc, suction=_s1_suction, sep=_s1_sep)
 
 
-def _cl_thermo(r):
+def _cl_aux(r):
     n = r['cases']['nominal']
-    return (f"Closure (drum + channel as one control volume, the section duty booked to it; VERIFY.md item 2b): mass "
-            f"{n['res_mass_kg_s']:.1e} kg/s; components {n['res_comp_mol_s']:.1e} mol/s; energy F (h_out − h_in) − Q_section "
-            f"{n['res_energy_MW']:.1e} MW with Q_section = {f(n['Q_v10_MW'], 3)} MW (v10). Without the channel duty the drum alone "
-            "does not close: its inlet is 95–97 % liquid and its outlet all vapour. Of the section duty, "
-            f"{f(n['Q_sat_MW'], 3)} MW brings the PR to saturated vapour and {f(n['Q_superheat_MW'], 3)} MW is the 10 K superheat "
-            "of the v10 outlet.")
+    return (f"Closure (drum + side exchanger as one control volume, the side duty booked to it): mass "
+            f"{n['res_mass_kg_s']:.1e} kg/s; components {n['res_comp_mol_s']:.1e} mol/s; side duty to saturated vapour "
+            f"{f(n['Q_sat_MW'], 3)} MW (reading R2).")
+
+
+def _cl_thermo(r):
+    n = r['cases']['nominal']; sp = n['sep']
+    return (f"Closure, reading (a) (adiabatic separator, each outlet phase re-evaluated on its own): mass {sp['res_mass_kg_s']:.1e} kg/s, "
+            f"components {sp['res_comp_mol_s']:.1e} mol/s, energy F h_F − V h_V − L h_L = {sp['res_energy_MW']:.1e} MW. "
+            f"Closure of drum + channel (the section duty booked to it, VERIFY.md item 2b): mass {n['res_mass_kg_s']:.1e} kg/s, "
+            f"energy F (h_out − h_in) − Q_section = {n['res_energy_MW']:.1e} MW with Q_section = {f(n['Q_v10_MW'], 3)} MW (v10); "
+            "the drum alone without that duty does not close in reading (b), since its inlet is 94–97 % liquid and its outlet "
+            f"all vapour. Of the section duty, {f(n['Q_sat_MW'], 3)} MW brings the PR to saturated vapour and "
+            f"{f(n['Q_superheat_MW'], 3)} MW is the 10 K superheat of the v10 outlet.")
 
 
 def _cl_acc(r):
@@ -218,22 +250,53 @@ def _cl_sep(r):
             "(adiabatic drum). Stream map check: F = V + L as on the unit card.")
 
 
-CLOSURE = dict(thermo=_cl_thermo, aux=lambda r: _cl_thermo(r).replace('(VERIFY.md item 2b)', '(side exchanger duty booked to it)').replace(' (v10)', ' (side duty, reading R2)'),
+CLOSURE = dict(thermo=_cl_thermo, aux=_cl_aux,
                acc=_cl_acc, suction=_cl_suction, sep=_cl_sep)
 
 
-def _m_thermo(r):
+def _m_aux(r):
     n = r['cases']['nominal']
-    return ("- Drum + channel (v10): F (h_out − h_in) = Q_section; F_in = V_out at steady state (no liquid leaves).\n"
-            "- Real drum: one equilibrium stage between the drum liquid and the vapour leaving; at steady state everything that enters "
-            "leaves as vapour, so y = z and T_drum = T_dew(z, P) (Peng–Robinson); the drum liquid is the dew-point liquid x(z, P), "
-            f"here richer in propane (x_C3 {f(n['x_drum'][3], 4)} vs z_C3 {f(n['inlet']['z'][3], 4)}).\n"
-            "- Holdup: dV_L/dt = v_L (L_in − L_boil), L_in = (1 − β) F_valve, L_boil = net vaporisation set by the channel duty: an "
-            "integrator in the level; the level valve upstream closes the balance.\n"
-            "- Phase checks: vapour out must be free of liquid (Souders–Brown velocity), liquid to the downcomer must not flash at "
-            f"the channel inlet: a static head of {r['assumptions']['head_m']} m [ASUMSI] subcools it by "
-            f"{f(n['head_subcooling_K'], 2)} K ({f(n['head_dP_bar'], 3)} bar).\n"
-            "- Thermosiphon circulation rate (channel exit quality) is not modelled: it needs the core geometry, which is not public.")
+    return ("- Drum + side exchanger: F (h_out − h_in) = Q_side; F_in = V_out at steady state (no liquid leaves).\n"
+            "- One equilibrium stage between the drum liquid and the vapour leaving; at steady state everything that enters "
+            "leaves as vapour, so y = z and T_drum = T_dew(z, P) (Peng–Robinson); the drum liquid is the dew-point liquid x(z, P) "
+            f"(x_C3 {f(n['x_drum'][3], 4)} vs z_C3 {f(n['inlet']['z'][3], 4)}).\n"
+            "- Holdup: dV_L/dt = v_L (L_in − L_boil): an integrator in the level; the drum valve upstream closes the balance.\n"
+            f"- Phase checks: vapour free of liquid (Souders–Brown); liquid to the side exchanger subcooled by a {r['assumptions']['head_m']} m "
+            f"head [ASUMSI]: {f(n['head_subcooling_K'], 2)} K ({f(n['head_dP_bar'], 3)} bar).")
+
+
+def _cross(rows):
+    for a, b in zip(rows, rows[1:]):
+        if a['cold_end_approach_K'] > 0 >= b['cold_end_approach_K']:
+            t = a['cold_end_approach_K'] / (a['cold_end_approach_K'] - b['cold_end_approach_K'])
+            return a['R_over_F'] + t * (b['R_over_F'] - a['R_over_F'])
+    return None
+
+
+def _m_thermo(r):
+    n = r['cases']['nominal']; sp = n['sep']; rc = n['recirculation']
+    rows = '\n'.join(f"| {f(x['R_over_F'], 2)} | {f(x['T_channel_in_C'])} | {f(x['cold_end_approach_K'], 2)} |" for x in rc['rows'])
+    return ("Reading (a), base:\n\n"
+            "- F = V + L; F z_i = V y_i + L x_i; y_i = K_i(T, P, x, y) x_i (Peng–Robinson); F h_F = V h_V + L h_L (adiabatic, at the "
+            f"valve-outlet state). Flash gas y = {zs(sp['y'])}, liquid x = {zs(sp['x'])}.\n"
+            "- Core passages (exchanger, not the drum): F (h_out − h_in) = Q_section, outlet 10 K superheated (v10).\n"
+            "- Holdup: dV_L/dt = v_L (L_in − L_out); L_in = (1 − β) F through the level valve, L_out = the liquid drawn by the core. "
+            "At steady state L_out = L_in; the level is an integrator, closed by the level valve.\n"
+            f"- Phase checks: flash gas free of liquid (Souders–Brown); liquid to the core distributor subcooled by a "
+            f"{r['assumptions']['head_m']} m static head [ASUMSI] (no flashing before the distributor).\n\n"
+            "Reading (b), thermosiphon:\n\n"
+            "- Drum + channel: F (h_out − h_in) = Q_section; one equilibrium stage between the drum liquid and the vapour leaving, so "
+            "at steady state y = z and T_drum = T_dew(z, P); the drum liquid is the dew-point liquid, richer in propane "
+            f"(x_C3 {f(n['x_drum'][3], 4)} vs z_C3 {f(n['inlet']['z'][3], 4)}).\n"
+            "- Recirculation check: drum liquid R (at T_dew) mixed adiabatically with the valve outlet F at the channel inlet. The "
+            f"hot streams leave this section at {f(rc['T_hot_out_C'])} °C (v10), so the cold-end approach is that minus the channel "
+            "inlet temperature:\n\n"
+            "| R/F | Channel inlet T (°C) | Cold-end approach (K) |\n|---|---|---|\n" + rows + "\n\n"
+            "R = 0 is the v10 profile. With recirculation the channel inlet warms towards the drum temperature and the cold-end "
+            f"approach shrinks; it reaches zero at R/F ≈ {f(_cross(rc['rows']), 2)}. Beyond that the v10 duties and outlet "
+            "temperatures are not reachable: the v10 profile needs once-through boiling (reading a) or a small circulation. "
+            "The circulation rate itself needs the core geometry, which is not public. The vessel below is sized for reading (b), "
+            "where the whole flow leaves through the vapour space (conservative for reading a, where only the flash gas does).")
 
 
 def _m_acc(r):
@@ -269,7 +332,7 @@ def _m_sep(r):
             f"head [ASUMSI] subcools the drum liquid by {f(n['head_subcooling_K'], 2)} K at the distributor inlet.")
 
 
-MODEL = dict(thermo=_m_thermo, aux=_m_thermo, acc=_m_acc, suction=_m_suction, sep=_m_sep)
+MODEL = dict(thermo=_m_thermo, aux=_m_aux, acc=_m_acc, suction=_m_suction, sep=_m_sep)
 
 
 def _ves_liquid(r):
@@ -523,17 +586,24 @@ def _ctl_sep(r):
 
 def _ctl_suction(r):
     c = r['control']; t, s = c['tight'], c['smooth']
-    return ("Pressure loop (shared with the compressor, WS2b). Process: an integrator, P' = k' (F_in − F_comp)(t − θ), "
-            f"k' = Z R T / V_gas = {c['kp_bar_s_per_mol_s']:.3e} bar/s per mol/s (V_gas {r['assumptions']['V_gas']} m³, emulator buffer), "
-            f"θ = {t['theta']} s [ASUMSI] (drive 1.0 s + transmitter 0.5 s). SIMC (Skogestad 2003): Kc = 1/(k'(τc + θ)), τI = 4(τc + θ). "
-            f"Tight: τc = θ. Smooth: Kc,min = |Δu0|/|Δymax| with Δu0 = 10 % of the flow ({f(c['du0_mol_s'], 1)} mol/s) and "
-            f"Δymax = {c['ymax']} bar [ASUMSI].\n\n"
+    return ("Pressure loop (shared with the compressor, WS2b). Process: P' = k' (F_in − F_comp(t − θ)), k' = Z R T / V_gas = "
+            f"{c['kp_bar_s_per_mol_s']:.3e} bar/s per mol/s (V_gas {r['assumptions']['V_gas']} m³, the emulator's buffer of this "
+            "level). At a fixed speed the compressor draws a fixed suction volume [ASUMSI], so its molar flow rises with P: the "
+            f"pressure is self-regulating, first order with τ = V_gas/Q_V = {f(c['tau_s'], 2)} s and gain K = P0/F0 = "
+            f"{c['K_bar_per_mol_s']:.3e} bar per mol/s; a 10 % flow step ({f(c['du0_mol_s'], 1)} mol/s) moves P by "
+            f"{f(c['open_loop_dP_bar'], 3)} bar without control. With the drum's own vapour volume added (vessel of §3) τ is "
+            f"{f(c['tau_with_drum_s'], 1)} s. θ = {t['theta']} s [ASUMSI] (drive 1.0 s + transmitter 0.5 s). SIMC (Skogestad 2003): "
+            "Kc = τ/(K(τc + θ)), τI = min(τ, 4(τc + θ)); tight τc = θ, smooth τc = 5θ [ASUMSI]. Simulated for the 10 % flow step:\n\n"
             "| Tuning | τc (s) | Kc (mol/s per bar) | τI (s) | Peak pressure deviation (bar) | Time to peak (s) | Peak MV move / Δu0 |\n|---|---|---|---|---|---|---|\n"
-            f"| Tight | {f(t['tauc'], 1)} | {f(t['Kc'], 1)} | {f(t['tauI'], 1)} | {f(t['sim']['y_peak'], 4)} | {f(t['sim']['t_peak_s'], 1)} | {f(t['sim']['u_peak_over_du'], 2)} |\n"
-            f"| Smooth | {f(s['tauc'], 1)} | {f(s['Kc'], 1)} | {f(s['tauI'], 1)} | {f(s['sim']['y_peak'], 4)} | {f(s['sim']['t_peak_s'], 1)} | {f(s['sim']['u_peak_over_du'], 2)} |\n\n"
-            "The suction pressure is itself a candidate SOC variable of the compressor (equipment 13–17), where its setpoint is chosen; "
-            "this drum only adds the vapour volume and the liquid trip. The level has no loop: a high level alarm and a high-high "
-            "trip of the compressor, with a manual drain.")
+            f"| Tight | {f(t['tauc'], 1)} | {f(t['Kc'], 1)} | {f(t['tauI'], 2)} | {f(t['sim']['y_peak'], 4)} | {f(t['sim']['t_peak_s'], 1)} | {f(t['sim']['u_peak_over_du'], 2)} |\n"
+            f"| Smooth | {f(s['tauc'], 1)} | {f(s['Kc'], 1)} | {f(s['tauI'], 2)} | {f(s['sim']['y_peak'], 4)} | {f(s['sim']['t_peak_s'], 1)} | {f(s['sim']['u_peak_over_du'], 2)} |\n"
+            f"| Tight, drum volume added | {f(c['tight_with_drum']['tauc'], 1)} | {f(c['tight_with_drum']['Kc'], 1)} | {f(c['tight_with_drum']['tauI'], 2)} | {f(c['tight_with_drum']['sim']['y_peak'], 4)} | {f(c['tight_with_drum']['sim']['t_peak_s'], 1)} | {f(c['tight_with_drum']['sim']['u_peak_over_du'], 2)} |\n\n"
+            "With the emulator's volume alone the suction volume is small against the flow (τ of a few seconds): the drive delay "
+            "limits the loop and a flow upset shows in the pressure within seconds, with peaks above the 0.2 bar low-side noise of "
+            "the SOC study. A knock-out drum of the size in §3 adds most of the vapour volume of the level and cuts the peak by an "
+            "order of magnitude; the emulator's 42.4 m³ is therefore a fast (conservative) reading of the suction dynamics. The setpoint of the suction pressure is chosen in the compressor work (equipment 13–17); this "
+            "drum adds the vapour volume and the liquid trip. The level has no loop: a high level alarm and a high-high trip of "
+            "the compressor, with a manual drain.")
 
 
 CTL = dict(thermo=_ctl_thermo, aux=_ctl_aux, acc=_ctl_acc, sep=_ctl_sep, suction=_ctl_suction)
@@ -605,7 +675,8 @@ def _s_suction(r):
              ['Vessel diameter', f"{f(v['D_m'], 2)} m (80 % of the Souders–Brown limit at the base)", 'Not yet', f"[ASUMSI] K = {A['K_sb']} m/s"],
              ['Vapour volume of the level', f"{A['V_gas']} m³", 'Not yet', SRC['WS5']],
              ['Pressure-loop delay θ', f"{A['theta_press']} s", 'Not yet', '[ASUMSI] as equipment 13, no. 19'],
-             ['SIMC tight tuning', f"Kc {f(c['tight']['Kc'], 1)} mol/s per bar, τI {f(c['tight']['tauI'], 1)} s", 'Partial', SRC['SIMC']],
+             ['Pressure dynamics', f"first order, τ {f(c['tau_s'], 2)} s, K {c['K_bar_per_mol_s']:.3e} bar per mol/s", 'Not yet', '[ASUMSI] fixed suction volume flow at fixed speed; V_gas from WS5'],
+             ['SIMC tight tuning', f"Kc {f(c['tight']['Kc'], 1)} mol/s per bar, τI {f(c['tight']['tauI'], 2)} s", 'Partial', SRC['SIMC']],
              ['Feasibility over the disturbance set', f"{sum(x['ok'] for x in r['feasibility'])}/{len(r['feasibility'])} cases dry with superheat ≥ 10 K", 'Partial', 'v10 cases']]
             + _sum_common(r))
 

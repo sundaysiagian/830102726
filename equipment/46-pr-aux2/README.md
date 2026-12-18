@@ -17,20 +17,18 @@ The liquid arrives subcooled (-52.33 °C at 22.479 bar a, phase L); after the dr
 
 | Stream | Name | From / to | T (°C) | P (bar a) | F (mol/s) | m (kg/s) | Phase | Vapour fraction (%) | z N2/C1/C2/C3 |
 |---|---|---|---|---|---|---|---|---|---|
-| — | Vapour of the real drum (saturated, y = z) | vapour header | -39.59 | 3.109 | 375.5 | 12.7 | V | 100.00 | 0.0000 / 0.0000 / 0.7314 / 0.2686 |
-| — | Vapour leaving drum + channel in v10 (10 K superheat, header pressure) | vapour header | -31.22 | 2.909 | 375.5 | 12.7 | V | 100.00 | 0.0000 / 0.0000 / 0.7314 / 0.2686 |
+| — | Vapour of the drum (saturated, y = z) | vapour header | -39.59 | 3.109 | 375.5 | 12.7 | V | 100.00 | 0.0000 / 0.0000 / 0.7314 / 0.2686 |
 
-Drum liquid (circulates to the channel and back, does not leave at steady state): dew-point liquid of z at 3.109 bar a, x = 0.0000 / 0.0000 / 0.3140 / 0.6860, -39.59 °C, ρ_L = 591.7 kg/m³.
+Drum liquid (circulates through the side exchanger): dew-point liquid of z at 3.109 bar a, x = 0.0000 / 0.0000 / 0.3140 / 0.6860, -39.59 °C, ρ_L = 591.7 kg/m³.
 
-Closure (drum + channel as one control volume, the section duty booked to it; VERIFY.md item 2b): mass 0.0e+00 kg/s; components 0.0e+00 mol/s; energy F (h_out − h_in) − Q_section 0.0e+00 MW with Q_section = 5.954 MW (side duty, reading R2). Without the channel duty the drum alone does not close: its inlet is 95–97 % liquid and its outlet all vapour. Of the section duty, 5.781 MW brings the PR to saturated vapour and 0.172 MW is the 10 K superheat of the v10 outlet.
+Closure (drum + side exchanger as one control volume, the side duty booked to it): mass 0.0e+00 kg/s; components 0.0e+00 mol/s; side duty to saturated vapour 5.781 MW (reading R2).
 
 ## 3. Model
 
-- Drum + channel (v10): F (h_out − h_in) = Q_section; F_in = V_out at steady state (no liquid leaves).
-- Real drum: one equilibrium stage between the drum liquid and the vapour leaving; at steady state everything that enters leaves as vapour, so y = z and T_drum = T_dew(z, P) (Peng–Robinson); the drum liquid is the dew-point liquid x(z, P), here richer in propane (x_C3 0.6860 vs z_C3 0.2686).
-- Holdup: dV_L/dt = v_L (L_in − L_boil), L_in = (1 − β) F_valve, L_boil = net vaporisation set by the channel duty: an integrator in the level; the level valve upstream closes the balance.
-- Phase checks: vapour out must be free of liquid (Souders–Brown velocity), liquid to the downcomer must not flash at the channel inlet: a static head of 2.0 m [ASUMSI] subcools it by 1.02 K (0.116 bar).
-- Thermosiphon circulation rate (channel exit quality) is not modelled: it needs the core geometry, which is not public.
+- Drum + side exchanger: F (h_out − h_in) = Q_side; F_in = V_out at steady state (no liquid leaves).
+- One equilibrium stage between the drum liquid and the vapour leaving; at steady state everything that enters leaves as vapour, so y = z and T_drum = T_dew(z, P) (Peng–Robinson); the drum liquid is the dew-point liquid x(z, P) (x_C3 0.6860 vs z_C3 0.2686).
+- Holdup: dV_L/dt = v_L (L_in − L_boil): an integrator in the level; the drum valve upstream closes the balance.
+- Phase checks: vapour free of liquid (Souders–Brown); liquid to the side exchanger subcooled by a 2.0 m head [ASUMSI]: 1.02 K (0.116 bar).
 
 Holdup and vessel [ASUMSI]. Liquid volume of the level span V_N = t_hold × Q_L with t_hold = 5 min of liquid inflow (a common separator-design holdup of a few minutes; separator design guides such as Svrcek & Monnery 1993 tabulate holdup times by service, not checked at source here). Horizontal drum, L/D = 3, diameter the larger of the one that puts V_N below half height and the one that keeps the vapour at 80 % of the Souders–Brown velocity over the half cross-section at the base:
 

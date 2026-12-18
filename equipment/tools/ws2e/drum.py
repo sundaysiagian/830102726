@@ -27,6 +27,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 V10 = ROOT / 'model' / 'v10'
 sys.path.insert(0, str(V10))
+sys.path.insert(0, str(HERE))
 from basis import choose, site, MW  # noqa: E402
 choose('PR')
 
@@ -49,9 +50,9 @@ A = dict(
     V_gas=42.4,         # [ASUMSI, WS5] vapour volume of one pressure level, m3 (emulator buffer)
     theta_level=1.5,    # [ASUMSI] valve actuator 1.0 s + level transmitter 0.5 s
     theta_press=1.5,    # [ASUMSI] drive 1.0 s + pressure transmitter 0.5 s (as equipment 13, no. 19)
+    # smooth pressure tuning: tc = 5 theta [ASUMSI]
     du0=0.10,           # flow step for the averaging design: 10 % of the nominal MV flow (the feed +-10 % set)
     ymax_level=25.0,    # [ASUMSI] allowed level deviation, % of span
-    ymax_press=0.10,    # [ASUMSI] allowed suction-pressure deviation, bar
     head_m=2.0,         # [ASUMSI] static liquid head from drum level to the liquid outlet nozzle / downcomer
     V_N_dyn=10.0,       # liquid volume behind model/v10/results/dynamics.json drums (tau = 2*10/q0), m3
 )
@@ -217,6 +218,20 @@ def case_calc(did, case):
                    superheat_v10_K=To - dew(z, Po))
         if kind == 'aux':
             out['Q_side_MW'] = Q_sat
+        else:
+            # reading (a): once-through separator after the level valve (US 6,253,574; equals v10): adiabatic flash
+            out['sep'] = sep_flash(z, T, P, F)
+            # reading (b): thermosiphon recirculation R of drum liquid (x_dew, T_dew) mixed into the channel inlet
+            Th = state_of(case, 'prSub1' if d['inlet'][0] == 'prJT1' else 'prSub2')[0]   # hot streams leave the section here
+            hxd = flash(xinc, Td, P)['H']
+            rec = []
+            for rr in (0.0, 0.25, 0.5, 1.0, 2.0, 4.0):
+                Fm = F * (1 + rr)
+                zm = (np.array(z) * F + xinc * rr * F) / Fm
+                hm = (F * inl['H'] + rr * F * hxd) / Fm
+                fm = ph(zm, P, hm)
+                rec.append(dict(R_over_F=rr, T_channel_in_C=fm['T'] - K0, cold_end_approach_K=Th - fm['T']))
+            out['recirculation'] = dict(T_hot_out_C=Th - K0, rows=rec)
     elif kind == 'acc':
         inl = stream(z, T, P, F)
         Tb = bub(z, P)
@@ -241,6 +256,11 @@ def case_calc(did, case):
         sub, dPh = head_subcooling(s['x'], T, P, s['rhoL'])
         out.update(inlet=inl, T_drum_C=T - K0, P_drum_bar=P / 1e5, L_in=s['L'], QL_in=s['QL'], QV_out=s['QV'],
                    head_subcooling_K=sub, head_dP_bar=dPh, **s)
+        if did == 'sr-drum':                                         # Havtil (2024) p. 9: about 3.1 barg, -157 C
+            Pp = (3.1 + 1.01325) * 1e5
+            fp = ph(z, Pp, inl['H'])
+            out['receiver_check'] = dict(P_bar=Pp / 1e5, T_C=fp['T'] - K0, beta=fp['beta'], T_plant_C=-157.0,
+                                         T_bub_C=bub(z, Pp) - K0)
     return out
 
 
@@ -254,6 +274,7 @@ def vessel(did, nom):
         Amin = nom['QV'] / umax
         D = math.sqrt(4 * Amin / math.pi / 0.8)                   # 80 % of the Souders-Brown velocity at nominal
         return dict(type='vertical', D_m=D, H_m=max(3 * D, 4.0), A_m2=math.pi * D * D / 4, umax_m_s=umax,
+                    vapour_m3=math.pi * D * D / 4 * max(3 * D, 4.0),
                     u_nom_m_s=nom['QV'] / (math.pi * D * D / 4))
     QL = nom['QL_in']
     VN = A['t_hold_min'] * 60 * QL                               # liquid volume of the level span (normal level)
@@ -304,7 +325,7 @@ def simc(kp, theta, tc):
     return dict(Kc=1 / (kp * tcl), tauI=4 * tcl, tauc=tc, theta=theta)
 
 
-def sim_int(kp, theta, Kc, tauI, du, t_end, dt=0.05):
+def sim_int(kp, theta, Kc, tauI, du, t_end, dt=0.05, tau=None):
     """Integrating process y' = kp (u(t - theta) + d) under PI control (u = Kc (e + int e dt / tauI), e = -y),
     step disturbance d = du at t = 0 (a flow step entering like the MV). Returns the peak |y|, its time, the
     peak |u| relative to du and the settling time to 5 % of the peak."""
@@ -316,7 +337,7 @@ def sim_int(kp, theta, Kc, tauI, du, t_end, dt=0.05):
         I += e * dt / tauI
         u = Kc * (e + I)
         ubuf.append(u); ud = ubuf.pop(0)
-        y += kp * (ud + du) * dt
+        y += (kp * (ud + du) - (y / tau if tau else 0.0)) * dt
         ys[k] = y; us[k] = u
     ipk = int(np.argmax(np.abs(ys)))
     pk = float(abs(ys[ipk]))
@@ -329,19 +350,25 @@ def control(did, nom, ves):
     d = DRUMS[did]
     out = {}
     if d['kind'] == 'suction':
+        # P' = k'(F_in - F_out), k' = Z R T / V_gas; at fixed speed the compressor draws a fixed volume flow, so
+        # F_out = F0 P / P0 [ASUMSI]: first order, tau = P0 / (k' F0) = V_gas / Q_V, gain K = P0 / F0.
         T = nom['inlet']['T_C'] + K0
         kp = nom['Z'] * R * T / A['V_gas'] / 1e5                    # bar/s per mol/s
-        F0 = nom['inlet']['F']
+        F0, P0 = nom['inlet']['F'], nom['inlet']['P_bar']
+        tau = P0 / (kp * F0); K = P0 / F0
+        tau_drum = (A['V_gas'] + ves['vapour_m3']) / nom['QV']
         du = A['du0'] * F0
-        Kmin = du / A['ymax_press']                                 # mol/s per bar
-        tc_av = 1 / (kp * Kmin) - A['theta_press']
-        tight = simc(kp, A['theta_press'], A['theta_press'])
-        smooth = simc(kp, A['theta_press'], max(tc_av, A['theta_press']))
-        tight['sim'] = sim_int(kp, A['theta_press'], tight['Kc'], tight['tauI'], du, 40 * tight['tauI'])
-        smooth['sim'] = sim_int(kp, A['theta_press'], smooth['Kc'], smooth['tauI'], du, 40 * smooth['tauI'])
+        th = A['theta_press']
         out = dict(cv='suction pressure P (bar a)', mv='compressor flow through speed (mol/s)', kp_bar_s_per_mol_s=kp,
-                   integrating_time_s=1 / (kp * F0 / max(nom['inlet']['P_bar'], 1e-9)),
-                   du0_mol_s=du, ymax=A['ymax_press'], Kc_min=Kmin, tight=tight, smooth=smooth)
+                   tau_s=tau, K_bar_per_mol_s=K, tau_with_drum_s=tau_drum, du0_mol_s=du, open_loop_dP_bar=K * du)
+        for name, tc in (('tight', th), ('smooth', 5 * th)):
+            t = dict(Kc=tau / (K * (tc + th)), tauI=min(tau, 4 * (tc + th)), tauc=tc, theta=th)
+            t['sim'] = sim_int(kp, th, t['Kc'], t['tauI'], du, 200 * t['tauI'], dt=0.01, tau=tau)
+            out[name] = t
+        kpd = nom['Z'] * R * T / (A['V_gas'] + ves['vapour_m3']) / 1e5
+        t = dict(Kc=tau_drum / (K * (2 * th)), tauI=min(tau_drum, 4 * (2 * th)), tauc=th, theta=th)
+        t['sim'] = sim_int(kpd, th, t['Kc'], t['tauI'], du, 200 * t['tauI'], dt=0.01, tau=tau_drum)
+        out['tight_with_drum'] = t
         return out
     vL = nom.get('vL')
     VN = ves['V_N_m3']
@@ -393,7 +420,7 @@ def composition_shift(did, nom):
     loop charge moved into the drum: dz_circ = -0.01 (x_drum - z) / 0.99."""
     d = DRUMS[did]
     z = np.array(zloop('nominal', loop_of(d)))
-    x = np.array(nom.get('x_drum') or nom.get('x') or z)
+    x = np.array((nom.get('sep') or {}).get('x') or nom.get('x_drum') or nom.get('x') or z)
     return dict(x_drum=x.tolist(), z_loop=z.tolist(), dz_per_pct_charge=(-(x - z) * 0.01 / 0.99).tolist())
 
 

@@ -26,7 +26,6 @@
   "theta_press": 1.5,
   "du0": 0.1,
   "ymax_level": 25.0,
-  "ymax_press": 0.1,
   "head_m": 2.0,
   "V_N_dyn": 10.0
  },

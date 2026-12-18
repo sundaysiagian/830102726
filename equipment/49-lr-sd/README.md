@@ -104,14 +104,15 @@ Inlet against the stream map (S47): T -60.375 vs -60.375 °C, P 2.0630 vs 2.0630
 
 ## 12. Control loop
 
-Pressure loop (shared with the compressor, WS2b). Process: an integrator, P' = k' (F_in − F_comp)(t − θ), k' = Z R T / V_gas = 4.000e-04 bar/s per mol/s (V_gas 42.4 m³, emulator buffer), θ = 1.5 s [ASUMSI] (drive 1.0 s + transmitter 0.5 s). SIMC (Skogestad 2003): Kc = 1/(k'(τc + θ)), τI = 4(τc + θ). Tight: τc = θ. Smooth: Kc,min = |Δu0|/|Δymax| with Δu0 = 10 % of the flow (560.5 mol/s) and Δymax = 0.1 bar [ASUMSI].
+Pressure loop (shared with the compressor, WS2b). Process: P' = k' (F_in − F_comp(t − θ)), k' = Z R T / V_gas = 4.000e-04 bar/s per mol/s (V_gas 42.4 m³, the emulator's buffer of this level). At a fixed speed the compressor draws a fixed suction volume [ASUMSI], so its molar flow rises with P: the pressure is self-regulating, first order with τ = V_gas/Q_V = 0.92 s and gain K = P0/F0 = 3.681e-04 bar per mol/s; a 10 % flow step (560.5 mol/s) moves P by 0.206 bar without control. With the drum's own vapour volume added (vessel of §3) τ is 38.5 s. θ = 1.5 s [ASUMSI] (drive 1.0 s + transmitter 0.5 s). SIMC (Skogestad 2003): Kc = τ/(K(τc + θ)), τI = min(τ, 4(τc + θ)); tight τc = θ, smooth τc = 5θ [ASUMSI]. Simulated for the 10 % flow step:
 
 | Tuning | τc (s) | Kc (mol/s per bar) | τI (s) | Peak pressure deviation (bar) | Time to peak (s) | Peak MV move / Δu0 |
 |---|---|---|---|---|---|---|
-| Tight | 1.5 | 833.3 | 12.0 | 0.6638 | 4.5 | 1.28 |
-| Smooth | 1.5 | 833.3 | 12.0 | 0.6638 | 4.5 | 1.28 |
+| Tight | 1.5 | 833.3 | 0.92 | 0.1754 | 1.9 | 1.04 |
+| Smooth | 7.5 | 277.8 | 0.92 | 0.1839 | 2.5 | 1.00 |
+| Tight, drum volume added | 1.5 | 34,855.5 | 12.00 | 0.0149 | 4.4 | 1.20 |
 
-The suction pressure is itself a candidate SOC variable of the compressor (equipment 13–17), where its setpoint is chosen; this drum only adds the vapour volume and the liquid trip. The level has no loop: a high level alarm and a high-high trip of the compressor, with a manual drain.
+With the emulator's volume alone the suction volume is small against the flow (τ of a few seconds): the drive delay limits the loop and a flow upset shows in the pressure within seconds, with peaks above the 0.2 bar low-side noise of the SOC study. A knock-out drum of the size in §3 adds most of the vapour volume of the level and cuts the peak by an order of magnitude; the emulator's 42.4 m³ is therefore a fast (conservative) reading of the suction dynamics. The setpoint of the suction pressure is chosen in the compressor work (equipment 13–17); this drum adds the vapour volume and the liquid trip. The level has no loop: a high level alarm and a high-high trip of the compressor, with a manual drain.
 
 ## Summary of numbers and their status
 
@@ -125,9 +126,10 @@ Status: **Confirmed** = a source quote matches the number and its use; **Partial
 | 4 | Vessel diameter | 9.02 m (80 % of the Souders–Brown limit at the base) | Not yet | [ASUMSI] K = 0.07 m/s |
 | 5 | Vapour volume of the level | 42.4 m³ | Not yet | context/model-1812/WS5.md: emulator vapour buffer 42.4 m³ per pressure level (3 m × 6 m) [ASUMSI]; liquid holdups are not emulator states |
 | 6 | Pressure-loop delay θ | 1.5 s | Not yet | [ASUMSI] as equipment 13, no. 19 |
-| 7 | SIMC tight tuning | Kc 833.3 mol/s per bar, τI 12.0 s | Partial | Skogestad (2003), Simple analytic rules for model reduction and PID controller tuning, J. Process Control 13, 291–309, §3, eqs. (19)–(23) |
-| 8 | Feasibility over the disturbance set | 5/5 cases dry with superheat ≥ 10 K | Partial | v10 cases |
-| 9 | Equation of state | Peng–Robinson | Confirmed | Pak Risvan 28 Nov (CONTEXT §8); v10 choose("PR") |
-| 10 | Seawater range | 3 / 6 / 9 °C (v10 Tsw 9 / 12 / 15 °C) | Partial | thinkstep (2020) p. 51; 6 K cooler approach [ASUMSI] (PLAN §0) |
-| 11 | Feed disturbance | ±5 / ±10 % | Not yet | [ASUMSI] disturbance set of the project (PLAN §0, equipment 13) |
-| 12 | Steady-state DOF of the drum | 0 (J_unit = 0) | Partial | Jensen & Skogestad (2009), Steady-state operational degrees of freedom with application to refrigeration cycles, Ind. Eng. Chem. Res. 48, 6652–6659 (holdups with no steady-state effect are not steady-state DOF); check in §7 |
+| 7 | Pressure dynamics | first order, τ 0.92 s, K 3.681e-04 bar per mol/s | Not yet | [ASUMSI] fixed suction volume flow at fixed speed; V_gas from WS5 |
+| 8 | SIMC tight tuning | Kc 833.3 mol/s per bar, τI 0.92 s | Partial | Skogestad (2003), Simple analytic rules for model reduction and PID controller tuning, J. Process Control 13, 291–309, §3, eqs. (19)–(23) |
+| 9 | Feasibility over the disturbance set | 5/5 cases dry with superheat ≥ 10 K | Partial | v10 cases |
+| 10 | Equation of state | Peng–Robinson | Confirmed | Pak Risvan 28 Nov (CONTEXT §8); v10 choose("PR") |
+| 11 | Seawater range | 3 / 6 / 9 °C (v10 Tsw 9 / 12 / 15 °C) | Partial | thinkstep (2020) p. 51; 6 K cooler approach [ASUMSI] (PLAN §0) |
+| 12 | Feed disturbance | ±5 / ±10 % | Not yet | [ASUMSI] disturbance set of the project (PLAN §0, equipment 13) |
+| 13 | Steady-state DOF of the drum | 0 (J_unit = 0) | Partial | Jensen & Skogestad (2009), Steady-state operational degrees of freedom with application to refrigeration cycles, Ind. Eng. Chem. Res. 48, 6652–6659 (holdups with no steady-state effect are not steady-state DOF); check in §7 |
