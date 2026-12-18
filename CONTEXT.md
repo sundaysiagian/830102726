@@ -691,6 +691,7 @@ templates in `course/templates/`):
   T_LNG 0.8 K; the design keeps 0.4 K so that the random-sign worst case also stays under 2 %.
 - **Open for Pak Risvan:** FF-3 "from System 27" content (A1); motor ratings shaft or electrical (A15); C2/C3 from
   System 26 and N2 from the air separation unit as refrigerant make-up; the outlet of each loop.
+- 17 Dec 2026: B200–B300 presented; supervisor feedback in context/feedback/2026-12-17-presentasi-b200-b300-catatan.md, summary in context/decisions.md (17 Dec)
 
 ## 16. File map
 
