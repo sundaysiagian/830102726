@@ -152,7 +152,7 @@ Kotak 250 × 190 × 80 mm [ASUMSI]: memenuhi S37 TA dan Ideal. Massa ≈ 0,9 kg:
 |---|---|---|---|---|
 | ESP32-DevKitC V4 WROOM-32D (pengendali) | 1 | Rp0 | Rp0 | milik tim |
 | Raspberry Pi 3 Model B (papan kilang) | 1 | Rp0 | Rp0 | milik tim |
-| Jetson Orin Nano (pemeriksa silang v10, di luar bangku) | 1 | Rp0 | Rp0 | milik tim |
+| Jetson Orin Nano (pemeriksa silang v10, di luar alat uji) | 1 | Rp0 | Rp0 | milik tim |
 | Papan Raspberry Pi kecil (cadangan) | 1 | Rp0 | Rp0 | milik tim |
 | Modul ADC 16 bit 4 kanal (ADS1115) | 2 | Rp35.000 | Rp70.000 | [ASUMSI] |
 | Modul DAC 12 bit 4 kanal (MCP4728) | 2 | Rp65.000 | Rp130.000 | [ASUMSI] |

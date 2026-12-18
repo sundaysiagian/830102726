@@ -12,7 +12,7 @@ Spesifikasi di bawah menggambarkan perangkat itu (ketelitian, waktu, kinerja ken
 
 Aturan penulisan:
 - satu baris, satu besaran, satu angka;
-- kolom **TA** adalah angka yang diuji di bangku pada B500; kolom **Ideal** adalah sasaran bila sumber daya
+- kolom **TA** adalah angka yang diuji di alat uji pada B500; kolom **Ideal** adalah sasaran bila sumber daya
   tidak dibatasi (acuan untuk pengembangan lanjut bersama pembimbing industri);
 - setiap angka bersumber atau diberi tanda [ASUMSI];
 - tidak ada nama komponen (spesifikasi abstrak, Pedoman 3.3.5 [4]).
@@ -62,7 +62,7 @@ Istilah:
 | ID | Besaran | TA | Ideal | Cara uji (prosedur; alat; lulus) | Sumber | Asal B100 |
 |---|---|---|---|---|---|---|
 | S15 | Lewatan (overshoot) CV pada perubahan setpoint, tiap loop | ≤ 10 % | ≤ 5 % | langkah setpoint 5 % rentang pada tiap loop; log CV; lulus bila semua loop di bawah batas | Ideal: [3] §11; TA [ASUMSI] | N2/F2 |
-| S16 | Waktu tunak 2 % di bangku dibagi waktu tunak simulasi acuan | ≤ 1,2 | ≤ 1,05 | langkah yang sama di bangku dan di simulasi ideal dengan PI yang sama; log CV; lulus bila semua loop di bawah batas | [ASUMSI] | N1/F1 |
+| S16 | Waktu tunak 2 % di alat uji per waktu tunak simulasi acuan | ≤ 1,2 | ≤ 1,05 | langkah yang sama di alat uji dan di simulasi ideal dengan PI yang sama; log CV; lulus bila semua loop di bawah batas | [ASUMSI] | N1/F1 |
 | S17 | Galat tunak CV, nilai sebenarnya di model papan | ≤ 0,5 % rentang | ≤ 0,1 % rentang | rerata 60 s setelah tunak, tiap loop; log nilai sebenarnya; lulus bila semua loop di bawah batas | = S09 (galat ukur menjadi galat tunak) [12] | N1/F1 |
 | S18 | Pelanggaran batas proses sebenarnya selama skenario uji | 0 | 0 | periksa tiap sampel nilai sebenarnya terhadap batas; log model papan; lulus bila nol sampel melewati batas | B100 SP2, syarat gugur [1] | N2/F2 (SP2) |
 | S19 | Waktu pindah daerah operasi setelah syaratnya terpenuhi | ≤ 3 pindai SOC (3 s) | ≤ 1 pindai SOC (1 s) | skenario yang melintasi batas daerah R1–R2, 10 kali; log mode dan daerah; lulus bila 10 dari 10 di bawah batas | TA: [3] §11; daerah R1/R2 [9] | N2/F2 |
@@ -85,7 +85,7 @@ Istilah:
 | S26 | Rentang suhu air laut | 6–9 °C | 3–9 °C | skenario pada ujung dan tengah rentang; log model papan; lulus bila kerugian terhitung pada semua titik | Hammerfest 3–9 °C [21]; 3 °C tanpa optimum acuan sah di v10 [9] | N1/F1 |
 | S27 | Rentang laju gas masuk (terhadap nominal) | 100–103 % | 90–110 % | skenario pada ujung rentang; log; lulus bila kerugian terhitung pada semua titik | D ±3 % [9]; −3 % tanpa acuan sah [9]; Ideal B100 A4 [1] | N1/F1 |
 | S28 | Rentang fraksi nitrogen gas masuk | ±0,002 | ±0,005 | skenario pada ujung rentang; log; lulus bila kerugian terhitung | TA: himpunan D [9]; Ideal [ASUMSI] | N1/F1 |
-| S29 | Laju gas yang tercapai saat permintaan melebihi kapasitas, terhadap kapasitas | ≥ 95 % | ≥ 99 % | permintaan 110 % pada air laut 9 °C; kapasitas model 107,8 %; log; lulus bila laju tercapai ≥ batas dan S18 = 0 | kapasitas 107,8 % dan batas motor PR 104,0 % di 9 °C [9 borders.json]; batas [ASUMSI] | N2/F2 (SP8) |
+| S29 | Laju gas tercapai saat permintaan melebihi kapasitas, per kapasitas | ≥ 95 % | ≥ 99 % | permintaan 110 % pada air laut 9 °C; kapasitas model 107,8 %; log; lulus bila laju tercapai ≥ batas dan S18 = 0 | kapasitas 107,8 % dan batas motor PR 104,0 % di 9 °C [9 borders.json]; batas [ASUMSI] | N2/F2 (SP8) |
 
 ### G. Konfigurasi, pengoperasian, pengukuran
 
@@ -96,7 +96,7 @@ Istilah:
 | S32 | Waktu pembaruan tampilan status | ≤ 1 s | ≤ 0,2 s | ubah mode; ukur jeda ke tampilan, 30 kali; penganalisis logika; lulus bila semua di bawah batas | B100 SP4 [1] | N4/F4 (SP4) |
 | S33 | Kelengkapan rekaman tiap uji | 100 % | 100 % | audit isi log terhadap daftar butir rekaman; daftar periksa; lulus bila semua butir ada | B100 SP6 [1] | N5/F5 (SP6) |
 | S34 | Keterulangan kerugian terukur (3 ulangan, kondisi sama) | ±5 USD/jam | ±0,5 USD/jam | ulangi 3 skenario 3 kali; log; lulus bila sebaran di bawah batas | Ideal: B100 SP6 [1]; TA [ASUMSI] | N5/F5 (SP6) |
-| S35 | Galat hitung kerugian di bangku terhadap hitung ulang dari log | ≤ 1 USD/jam | ≤ 0,1 USD/jam | hitung ulang J dari log dengan skrip terpisah; log + skrip; lulus bila semua uji di bawah batas | [ASUMSI] | N1/F1 |
+| S35 | Galat hitung kerugian di alat uji terhadap hitung ulang dari log | ≤ 1 USD/jam | ≤ 0,1 USD/jam | hitung ulang J dari log dengan skrip terpisah; log + skrip; lulus bila semua uji di bawah batas | [ASUMSI] | N1/F1 |
 
 ### H. Fisik dan keselamatan
 
@@ -123,7 +123,7 @@ dan tidak diuji sebagai spesifikasi.
 | Rugi total, tanda galat acak, T_LNG 0,6 K | maksimum 417,2 USD/jam (2,29 %) | [9], decisions 16 Des. |
 | Selisih komposisi refrigeran optimum bersama | 163,25 USD/jam (0,90 %) | [9], equipment/06 |
 
-Cara membacanya: bila bangku menunjukkan bahwa rantai sinyal nyata berperilaku seperti galat T_LNG 0,6 K, bukan 0,4 K,
+Cara membacanya: bila alat uji menunjukkan bahwa rantai sinyal nyata berperilaku seperti galat T_LNG 0,6 K, bukan 0,4 K,
 selisih kerugian terburuk sekitar 136 USD/jam. Pada 8.000 jam operasi per tahun [ASUMSI] itu setara ≈ 1,09 juta USD per
 tahun. Angka ini ilustrasi skala, bukan klaim penghematan kilang.
 

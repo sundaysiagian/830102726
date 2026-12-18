@@ -13,6 +13,6 @@ dan tidak diuji sebagai spesifikasi.
 | Rugi total, tanda galat acak, T_LNG 0,6 K | maksimum 417,2 USD/jam (2,29 %) | [9], decisions 16 Des. |
 | Selisih komposisi refrigeran optimum bersama | 163,25 USD/jam (0,90 %) | [9], equipment/06 |
 
-Cara membacanya: bila bangku menunjukkan bahwa rantai sinyal nyata berperilaku seperti galat T_LNG 0,6 K, bukan 0,4 K,
+Cara membacanya: bila alat uji menunjukkan bahwa rantai sinyal nyata berperilaku seperti galat T_LNG 0,6 K, bukan 0,4 K,
 selisih kerugian terburuk sekitar 136 USD/jam. Pada 8.000 jam operasi per tahun [ASUMSI] itu setara ≈ 1,09 juta USD per
 tahun. Angka ini ilustrasi skala, bukan klaim penghematan kilang.

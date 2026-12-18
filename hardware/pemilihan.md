@@ -54,7 +54,7 @@ Kriteria: B1 Waktu langkah/pindai (S04, S05, S06); B2 Daya (S36); B3 Waktu nyala
 
 **Hasil: Raspberry Pi 3 Model B sebagai papan kilang.** Model di papan berupa tabel dari v10 ditambah dinamika orde-1,
 sehingga daya komputasi Jetson tidak diperlukan, sedangkan dayanya (7–25 W [20]) memakan sebagian besar batas S36.
-Jetson dipakai di luar bangku untuk menjalankan v10 sebagai pemeriksa silang (sasaran tambahan). Papan Raspberry Pi kecil
+Jetson dipakai di luar alat uji untuk menjalankan v10 sebagai pemeriksa silang (sasaran tambahan). Papan Raspberry Pi kecil
 dapat menggantikan Pi 3B bila modelnya punya Wi-Fi dan ≥ 512 MB RAM: model papan itu perlu dipastikan GOY.
 
 ## 4. Papan pengendali
@@ -79,7 +79,7 @@ inti lain menangani tampilan dan tautan.
 
 Karena galat penguatan DAC melebihi S09, setiap saluran dikalibrasi 2 titik saat nyala: papan kilang mengirim 10 % dan 90 %
 rentang, pengendali membaca dengan ADC 16 bit, dan koefisien koreksi disimpan bersama konfigurasi. Inilah salah satu
-efek perangkat keras yang diukur bangku: galat sisa setelah kalibrasi.
+efek perangkat keras yang diukur alat uji: galat sisa setelah kalibrasi.
 
 ## 6. Jenis sinyal
 

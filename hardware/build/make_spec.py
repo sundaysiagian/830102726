@@ -2,7 +2,7 @@ import csv, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from data import SPECS, GROUPS, REFS
 root = os.path.join(os.path.dirname(__file__), '..')
-H = ["ID","Kelompok","Besaran","TA","Ideal","Prosedur uji","Alat uji","Syarat lulus","Sumber atau [ASUMSI]","Asal di B100"]
+H = ["ID","Kelompok","Besaran","TA","Ideal","Prosedur uji","Instrumen uji","Syarat lulus","Sumber atau [ASUMSI]","Asal di B100"]
 with open(os.path.join(root,'spesifikasi.csv'),'w',newline='',encoding='utf-8') as f:
     w = csv.writer(f); w.writerow(H)
     for s in SPECS: w.writerow([s[0], GROUPS[s[1]]] + list(s[2:]))

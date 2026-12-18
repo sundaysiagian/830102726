@@ -9,12 +9,12 @@ menurunkan spesifikasi fisik S36–S41.
 | P1 | O1 | N1 Kinerja ekonomi | F1 Penyesuaian operasi | S02 Galat kerugian (J − J*) model papan terhadap v10 | M2.1 model tabel + dinamika | T-S02 |
 | P1 | O1 | N1 Kinerja ekonomi | F1 Penyesuaian operasi | S07 Periode lapisan SOC dan kendali rasio | M3 siklus 100 ms/1 s, M2 langkah 10 ms | T-S07 |
 | P1 | O1 | N1 Kinerja ekonomi | F1 Penyesuaian operasi | S13 Jumlah sinyal ukur yang sampai ke pengendali (analog + digital) | M4 rantai sinyal, M3.1 kalibrasi | T-S13 |
-| P1 | O1 | N1 Kinerja ekonomi | F1 Penyesuaian operasi | S16 Waktu tunak 2 % di bangku dibagi waktu tunak simulasi acuan | M3.2–M3.5 | T-S16 |
+| P1 | O1 | N1 Kinerja ekonomi | F1 Penyesuaian operasi | S16 Waktu tunak 2 % di alat uji per waktu tunak simulasi acuan | M3.2–M3.5 | T-S16 |
 | P1 | O1 | N1 Kinerja ekonomi | F1 Penyesuaian operasi | S17 Galat tunak CV, nilai sebenarnya di model papan | M3.2–M3.5 | T-S17 |
 | P1 | O1 | N1 Kinerja ekonomi | F1 Penyesuaian operasi | S26 Rentang suhu air laut | M2 skenario | T-S26 |
 | P1 | O1 | N1 Kinerja ekonomi | F1 Penyesuaian operasi | S27 Rentang laju gas masuk (terhadap nominal) | M2 skenario | T-S27 |
 | P1 | O1 | N1 Kinerja ekonomi | F1 Penyesuaian operasi | S28 Rentang fraksi nitrogen gas masuk | M2 skenario | T-S28 |
-| P1 | O1 | N1 Kinerja ekonomi | F1 Penyesuaian operasi | S35 Galat hitung kerugian di bangku terhadap hitung ulang dari log | M2 hitung kerugian | T-S35 |
+| P1 | O1 | N1 Kinerja ekonomi | F1 Penyesuaian operasi | S35 Galat hitung kerugian di alat uji terhadap hitung ulang dari log | M2 hitung kerugian | T-S35 |
 | P2 | O2 | N2 Pemenuhan batas proses (gugur) | F2 Pembatasan operasi | S09 Galat total saluran analog ukur, setelah kalibrasi | M4 rantai sinyal, M3.1 kalibrasi | T-S09 |
 | P2 | O2 | N2 Pemenuhan batas proses (gugur) | F2 Pembatasan operasi | S10 Resolusi saluran analog ukur | M4 rantai sinyal, M3.1 kalibrasi | T-S10 |
 | P2 | O2 | N2 Pemenuhan batas proses (gugur) | F2 Pembatasan operasi | S11 Jumlah saluran analog ukur (kabel nyata) | M4 rantai sinyal, M3.1 kalibrasi | T-S11 |
@@ -25,7 +25,7 @@ menurunkan spesifikasi fisik S36–S41.
 | P2 | O2 | N2 Pemenuhan batas proses (gugur) | F2 Pembatasan operasi | S23 Jenis gangguan sinyal yang dapat disuntikkan saat uji berjalan | M5 panel gangguan, M2 injeksi | T-S23 |
 | P2 | O2 | N2 Pemenuhan batas proses (gugur) | F2 Pembatasan operasi | S24 Ketepatan bias yang disuntikkan | M5 panel gangguan, M2 injeksi | T-S24 |
 | P2 | O2 | N2 Pemenuhan batas proses (gugur) | F2 Pembatasan operasi | S25 Rentang bias yang dapat disuntikkan | M5 panel gangguan, M2 injeksi | T-S25 |
-| P2 | O2 | N2 Pemenuhan batas proses (gugur) | F2 Pembatasan operasi | S29 Laju gas yang tercapai saat permintaan melebihi kapasitas, terhadap kapasitas | M3.3 selektor kapasitas, M2 skenario | T-S29 |
+| P2 | O2 | N2 Pemenuhan batas proses (gugur) | F2 Pembatasan operasi | S29 Laju gas tercapai saat permintaan melebihi kapasitas, per kapasitas | M3.3 selektor kapasitas, M2 skenario | T-S29 |
 | P3 | O3 | N3 Perintah tepat waktu (gugur) | F3 Pembaruan perintah | S04 Periode langkah model papan | M2.1 model tabel + dinamika | T-S04 |
 | P3 | O3 | N3 Perintah tepat waktu (gugur) | F3 Pembaruan perintah | S05 Periode pindai loop cepat pengendali | M3 siklus 100 ms/1 s, M2 langkah 10 ms | T-S05 |
 | P3 | O3 | N3 Perintah tepat waktu (gugur) | F3 Pembaruan perintah | S06 Jitter periode pindai (persentil 99 |Ts − nominal|) | M3 siklus 100 ms/1 s, M2 langkah 10 ms | T-S06 |

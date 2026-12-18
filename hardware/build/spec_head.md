@@ -12,7 +12,7 @@ Spesifikasi di bawah menggambarkan perangkat itu (ketelitian, waktu, kinerja ken
 
 Aturan penulisan:
 - satu baris, satu besaran, satu angka;
-- kolom **TA** adalah angka yang diuji di bangku pada B500; kolom **Ideal** adalah sasaran bila sumber daya
+- kolom **TA** adalah angka yang diuji di alat uji pada B500; kolom **Ideal** adalah sasaran bila sumber daya
   tidak dibatasi (acuan untuk pengembangan lanjut bersama pembimbing industri);
 - setiap angka bersumber atau diberi tanda [ASUMSI];
 - tidak ada nama komponen (spesifikasi abstrak, Pedoman 3.3.5 [4]).

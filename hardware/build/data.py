@@ -45,8 +45,8 @@ SPECS = [
  # D. Kinerja kendali
  ("S15","D","Lewatan (overshoot) CV pada perubahan setpoint, tiap loop","≤ 10 %","≤ 5 %",
   "langkah setpoint 5 % rentang pada tiap loop","log CV","semua loop di bawah batas","Ideal: [3] §11; TA [ASUMSI]","N2/F2"),
- ("S16","D","Waktu tunak 2 % di bangku dibagi waktu tunak simulasi acuan","≤ 1,2","≤ 1,05",
-  "langkah yang sama di bangku dan di simulasi ideal dengan PI yang sama","log CV","semua loop di bawah batas","[ASUMSI]","N1/F1"),
+ ("S16","D","Waktu tunak 2 % di alat uji per waktu tunak simulasi acuan","≤ 1,2","≤ 1,05",
+  "langkah yang sama di alat uji dan di simulasi ideal dengan PI yang sama","log CV","semua loop di bawah batas","[ASUMSI]","N1/F1"),
  ("S17","D","Galat tunak CV, nilai sebenarnya di model papan","≤ 0,5 % rentang","≤ 0,1 % rentang",
   "rerata 60 s setelah tunak, tiap loop","log nilai sebenarnya","semua loop di bawah batas","= S09 (galat ukur menjadi galat tunak) [12]","N1/F1"),
  ("S18","D","Pelanggaran batas proses sebenarnya selama skenario uji","0","0",
@@ -75,7 +75,7 @@ SPECS = [
   "skenario pada ujung rentang","log","kerugian terhitung pada semua titik","D ±3 % [9]; −3 % tanpa acuan sah [9]; Ideal B100 A4 [1]","N1/F1"),
  ("S28","F","Rentang fraksi nitrogen gas masuk","±0,002","±0,005",
   "skenario pada ujung rentang","log","kerugian terhitung","TA: himpunan D [9]; Ideal [ASUMSI]","N1/F1"),
- ("S29","F","Laju gas yang tercapai saat permintaan melebihi kapasitas, terhadap kapasitas","≥ 95 %","≥ 99 %",
+ ("S29","F","Laju gas tercapai saat permintaan melebihi kapasitas, per kapasitas","≥ 95 %","≥ 99 %",
   "permintaan 110 % pada air laut 9 °C; kapasitas model 107,8 %","log","laju tercapai ≥ batas dan S18 = 0",
   "kapasitas 107,8 % dan batas motor PR 104,0 % di 9 °C [9 borders.json]; batas [ASUMSI]","N2/F2 (SP8)"),
  # G. Konfigurasi, pengoperasian, pengukuran
@@ -89,7 +89,7 @@ SPECS = [
   "audit isi log terhadap daftar butir rekaman","daftar periksa","semua butir ada","B100 SP6 [1]","N5/F5 (SP6)"),
  ("S34","G","Keterulangan kerugian terukur (3 ulangan, kondisi sama)","±5 USD/jam","±0,5 USD/jam",
   "ulangi 3 skenario 3 kali","log","sebaran di bawah batas","Ideal: B100 SP6 [1]; TA [ASUMSI]","N5/F5 (SP6)"),
- ("S35","G","Galat hitung kerugian di bangku terhadap hitung ulang dari log","≤ 1 USD/jam","≤ 0,1 USD/jam",
+ ("S35","G","Galat hitung kerugian di alat uji terhadap hitung ulang dari log","≤ 1 USD/jam","≤ 0,1 USD/jam",
   "hitung ulang J dari log dengan skrip terpisah","log + skrip","semua uji di bawah batas","[ASUMSI]","N1/F1"),
  # H. Fisik
  ("S36","H","Daya listrik total","≤ 15 W","≤ 10 W",
@@ -220,7 +220,7 @@ MASS = [("Raspberry Pi 3 Model B",45),("ESP32-DevKitC",10),("2 PCB rantai sinyal
 BOM = [  # (butir, jml, harga satuan Rp, sumber)
  ("ESP32-DevKitC V4 WROOM-32D (pengendali)",1,0,"milik tim"),
  ("Raspberry Pi 3 Model B (papan kilang)",1,0,"milik tim"),
- ("Jetson Orin Nano (pemeriksa silang v10, di luar bangku)",1,0,"milik tim"),
+ ("Jetson Orin Nano (pemeriksa silang v10, di luar alat uji)",1,0,"milik tim"),
  ("Papan Raspberry Pi kecil (cadangan)",1,0,"milik tim"),
  ("Modul ADC 16 bit 4 kanal (ADS1115)",2,35000,"[ASUMSI]"),
  ("Modul DAC 12 bit 4 kanal (MCP4728)",2,65000,"[ASUMSI]"),

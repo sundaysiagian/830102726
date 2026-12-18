@@ -28,7 +28,7 @@ for p in PLANT: o.append(f"| {p[0]} | " + " | ".join(str(s) for s in p[1]) + f" 
 o += ["", "Kriteria: " + "; ".join(f"{b[0]} {b[1]}" for b in BCRIT) + ".", "",
       "**Hasil: Raspberry Pi 3 Model B sebagai papan kilang.** Model di papan berupa tabel dari v10 ditambah dinamika orde-1,",
       "sehingga daya komputasi Jetson tidak diperlukan, sedangkan dayanya (7–25 W [20]) memakan sebagian besar batas S36.",
-      "Jetson dipakai di luar bangku untuk menjalankan v10 sebagai pemeriksa silang (sasaran tambahan). Papan Raspberry Pi kecil",
+      "Jetson dipakai di luar alat uji untuk menjalankan v10 sebagai pemeriksa silang (sasaran tambahan). Papan Raspberry Pi kecil",
       "dapat menggantikan Pi 3B bila modelnya punya Wi-Fi dan ≥ 512 MB RAM: model papan itu perlu dipastikan GOY.", "",
       "## 4. Papan pengendali", "", "| Papan | " + " | ".join(b[0] for b in BCRIT) + " | Skor | Catatan |",
       "|---|" + "---|" * len(BCRIT) + "---|---|"]
@@ -43,7 +43,7 @@ o += ["", "**Hasil: ESP32-DevKitC V4 WROOM-32D sebagai pengendali**, sama dengan
       "| DAC internal ESP32, 8 bit, 2 keluaran | resolusi 1/256 = 0,39 % [17] | resolusi saja hampir menghabiskan S09 |", "",
       "Karena galat penguatan DAC melebihi S09, setiap saluran dikalibrasi 2 titik saat nyala: papan kilang mengirim 10 % dan 90 %",
       "rentang, pengendali membaca dengan ADC 16 bit, dan koefisien koreksi disimpan bersama konfigurasi. Inilah salah satu",
-      "efek perangkat keras yang diukur bangku: galat sisa setelah kalibrasi.", "",
+      "efek perangkat keras yang diukur alat uji: galat sisa setelah kalibrasi.", "",
       "## 6. Jenis sinyal", "", "Dasar: 0–3,0 V di dalam sistem 3,3 V. Batas atas 3,0 V memberi ruang +10 % untuk bias yang",
       "disuntikkan (S25) tanpa melewati batas masukan ADC (VDD + 0,3 V [15]). Sasaran tambahan: 4–20 mA, seperti pemancar lapangan.",
       "Keputusan ini perlu dikonfirmasi GOY.", "", "## Referensi", "Lihat `hardware/spesifikasi.md`."]
