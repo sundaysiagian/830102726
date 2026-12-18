@@ -112,7 +112,9 @@ well but lose validity at one feed extreme, where the hold is infeasible.
 - Step 12 open: SOC with the expander in line (25-sr-exp, `v10runs.py socexp` did not finish; partial log only);
   candidates sr.Ph (26), F.NGPC-LP and SH:pr2 (29), F.pr1 (30) not run; the not-valid points of the ratio and
   difference CVs are not re-solved.
-- Expander at feed −5 % (lower bound 188.0 USD/h) and feed −10 % (no run reaches it).
+- Expander at feed −5 % (lower bound 188.0 USD/h) and feed −10 % (152.0 USD/h in `runs/socexp.json`, another local optimum, so also a lower bound).
+- The model's SR low side is 2.33 bar a at the expander/JT outlet against the site receiver's 3.1 barg (25-VD-114, Havtil 2024); the receiver pressure is not imposed in v10.
+- 25-sr-exp closing table row 1 prints the inlet flow as 0.0 mol/s; the v10 inlet flow is 6,110.3 mol/s (generator to correct). Page for the Verheyleweghen & Jäschke noise values to confirm.
 
 ## Decisions
 

@@ -15,21 +15,23 @@ limit by that error), and what does that cost?
   replay agrees (no phase mismatch, approaches ≥ 2 K, power within 1 kW). Reference J = lowest accepted J; spread
   between accepted starts ≤ 0.19 USD/h on all 33. All 33 fall in two regions: R0 (30 cases, 12 active, 4 free) and
   R13 (3 cases, SR leaving RPC-LP at its dew point, 3 free).
-- **Controller** (`ws4_soc.py`, on `soc_robust.py`): per region the exact local H of Alstad et al. (2009) on 17
-  measurements (Tng1–3, six pressures, four refrigerant flows, three temperatures), measured active constraints
+- **Controller** (`ws4_soc.py`, on `soc_robust.py`): per region the exact local H of Alstad et al. (2009, J. Process Control 19,
+  138–148) on 17 measurements (Tng1–3, six pressures, four refrigerant flows, three temperatures), measured active constraints
   (Tng4, superheats, sr.Ph, pr.cond, lr.motor) held at limit ∓ error. Errors: every H measurement with the case's sign
   pattern, every held constraint with a random sign (seed 4801 + case).
-- **Error levels.** benchmark = Verheyleweghen & Jäschke (T 1 K, Pl 0.2 bar, Ph 1 bar, motor 1 %); instrument = vendor
+- **Error levels.** benchmark = Verheyleweghen & Jäschke (undated author preprint, 37 pp.; year and page to confirm) (T 1 K, Pl 0.2 bar, Ph 1 bar, motor 1 %); instrument = vendor
   specifications (`model/v10/REPORT-handover.md` WP0d [26–29]: T 0.5 K, Pl 0.004 bar, Ph 0.024 bar, motor 0.5 %,
-  T_LNG 1.28 K = class-B element at −196 °C, Rosemount 214C Table 6); design = instrument with T_LNG 0.4 K (the
+  T_LNG 1.28 K = class-B element at −196 °C, Rosemount 214C Table 6); design = instrument with T_LNG 0.4 K (derived requirement, element not yet sourced [ASUMSI]: the
   error-budget requirement of `context/decisions.md`, 16 Dec 2026).
 - **Feasible** = no true operating limit crossed (validity rows of the phase regime excepted; those points must pass
-  the site replay). **Loss** = J(operating point) − J(reference, true limits, no error); it contains every back-off
+  the site replay). 14 of the 33 accepted reference points pass by this exception: 13 with RPC-MP.lr5 modelled
+  vapour but two-phase at the site (β 0.76–0.99) and 1 with the RPC-LP.lr6.vV row crossed by 0.006; all 14 meet the
+  replay test (|dW| ≤ 0.25 kW < 1 kW, minimum approach 2.09 K ≥ 2 K). **Loss** = J(operating point) − J(reference, true limits, no error); it contains every back-off
   and margin.
 - **Structures compared.**
   - *base*: region structure above, no margins.
-  - *margins* (robust setpoints, Govatsmark & Skogestad 2005): each crossed limit r is moved by
-    m_r = 1.05 × (largest crossing in the region + slack of the reference), the region reference is re-optimised with
+  - *margins* (robust setpoints, Govatsmark & Skogestad 2005; journal and page to confirm): each crossed limit r is moved by
+    m_r = 1.05 [ASUMSI] × (largest crossing in the region + slack of the reference), the region reference is re-optimised with
     the moved limit (not held), H is redesigned there; repeated until no case crosses; when a margin set has no
     feasible reference the largest feasible fraction of the step is taken (bisection).
   - *selectors*: a measured crossed limit (pressure, motor) takes over one degree of freedom when its measurement
@@ -102,9 +104,9 @@ cases 4, 5, 10, 12, 20, 31 (to 0.1 USD/h), which confirms the references; case 9
 
 ## Recommended structure
 
-Region structure (Jacobsen & Skogestad 2011 regions R0 / R13, exact local H of Alstad et al. 2009 on the 17
+Region structure (Jacobsen & Skogestad 2011, IECR 50, regions R0 / R13, exact local H of Alstad et al. 2009 on the 17
 measurements, measured active constraints held at limit ∓ error) with:
-1. the LNG temperature (Tng4) measured to ≤ 0.4 K, all other elements at instrument level [26–29];
+1. the LNG temperature (Tng4) measured to ≤ 0.4 K (derived requirement, element not yet sourced [ASUMSI]), all other elements at instrument level [26–29];
 2. robust setpoints in R0, sized over 5 error patterns per case: RPC-MP.UA 0.088, SCHX.dTN 0.025 K, lr.Pl
    0.0024 bar into the optimum (cost 0.76 USD/h); none in R13;
 3. no selectors or overrides.
@@ -151,3 +153,6 @@ python3 -I ws4_repro.py <benchmark|instrument>               # reproduces soc_ro
 ```
 Each run writes `results/ws4/soc_<policy>_<level>[...].json` (overwrites only its own WS4 file) and needs
 `results/ws4/references.json`.
+The `method` text stored in the result files is the script docstring at run time; in `soc_base_design.json` its
+policy list reads `base | margins | selectors` (the docstring also lists `override`). A rerun of `design base`
+reproduces every number of that file within 1e-6.

@@ -30,18 +30,23 @@ SR at the SCHX inlet), `equipment/12-ff3/` (FF-3 + rv-27, "from System 27" -> PR
 - Steps 9-11: J_unit over (R, L) with every constraint line; IPOPT (CasADi) on min_R J_unit with five starts;
   4,001 + 2,001-point grid check.
 - Step 12: four CV candidates (constant R, constant m, GC key composition, inventory level with the ratio station
-  as inner loop) under every disturbance x loss case x measurement error (-1/0/+1: flow 1 %, GC 0.001, level 1 % of
-  span); loss against the unit optimum for the feasible cases; control loops tuned by SIMC vs ZN
+  as inner loop) under every disturbance x loss case x measurement error (-1/0/+1: flow 1 % (Verheyleweghen & Jäschke benchmark level), GC 0.001 [ASUMSI], level 1 % of
+  span [ASUMSI]); loss against the unit optimum for the feasible cases; control loops tuned by SIMC vs ZN
   (equipment/tools/tuning.py): make-up flow loop, composition loop from tau = M/m, inventory loop (integrating);
   dynamic leak test with and without the composition rate limiter.
 
 ## Results
 
-| Unit | dJ* per 0.1 % theta (USD/h) | eq. 06 | Seawater 3 / 9 degC (USD/h per 0.1 %) | R* at L0 | J_unit* L0 / 10 L0 / leak (USD/h) | Kv_max (m3/h) | Inventory CV feasible, worst loss | Constant R / m / GC feasible |
+| Unit | dJ* per 0.1 % theta, Step-7 fit slope (USD/h) | v10 point at theta = 0.001 (eq. 06) | Seawater 3 / 9 degC (USD/h per 0.1 %) | R* at L0 | J_unit* L0 / 10 L0 / leak (USD/h) | Kv_max (m3/h) | Inventory CV feasible, worst loss | Constant R / m / GC feasible |
 |---|---|---|---|---|---|---|---|---|
 | FF-1 | 0.821 | 0.825 | 0.626 / 1.036 | 2.49e-06 | 1.04 / 34.6 / 49.8 | 3.238 | 84/84, 0.15 USD/h | 32 / 35 / 35 of 84 |
 | FF-2 | 1.153 | 1.153 | 1.043 / 1.271 | 2.49e-06 | 1.45 / 42.6 / 75.2 | 4.157 | 84/84, 0.14 USD/h | 32 / 35 / 28 of 84 |
 | FF-3 | 10.443 (+4.50 per 0.001 R, superheat) | 10.343 | 11.065 / 9.911 | 2.49e-06 | 13.26 / 478.9 / 210.3 | 1.981 | 84/84, 1.66 USD/h | 32 / 35 / 35 of 84 |
+
+The fit slope is the derivative of the Step-7 polynomial at theta = 0; the v10 value is the solved point at
+theta = 0.001 (FF-3: 10.443 fit, 10.343 v10). WS1's case-A slopes (full feed components in the make-up
+direction: FF-1 0.93, FF-2 1.29 USD/h per 0.1 %) are about 12 % higher than the v10 points here (0.825 / 1.153);
+the units here restrict the make-up direction to the loop's support (N2 dropped for FF-1, C3 for FF-2; Decisions).
 
 In every case (7 disturbances x 4 loss cases per unit) IPOPT finds R* on the inventory bound (or R = 0 without a
 loss), the grid check agrees within 1e-11 USD/h, and no negative loss occurs. Every source on the P&ID is

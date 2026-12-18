@@ -13,7 +13,7 @@ Plan and inventory: `PLAN.md`. Checks: `VERIFY.md`. Decisions for GOY: `DECISION
 | WS2a | FF-1/2/3 units, 12 steps | Cost per 0.1 % inventory 0.82 / 1.15 / 10.44 USD/h; optimum = replace the loss only; inventory-level CV 84/84 feasible | `equipment/10–12` | PASS with notes |
 | WS2b | Compressors PR1, PR2, LR, SR1, SR2 + motors | Casing model = v10 within 0.03 kW; motors 57.2 / 33.0 / 53.6 MWe (Statoil 2002: 57/32/55); LR motor active (32.7 USD/h per MWe); best casing CVs SR1.T2, SR2.T2 (≤ 0.65 USD/h) | `equipment/13–17` | PASS with notes |
 | WS2c | Seawater coolers pr-c1, pr-c2, lr-c, sr-ic, sr-ac | Optimum on the 15 °C seawater-outlet limit except pr-c2 (interior, 5,362 kg/s); pr.cond 218.3 USD/h per bar = 112.0 USD/h per K of pr-c2 outlet | `equipment/20–24` | PASS with notes |
-| WS2d | SR expander, SR bypass, LR JT, lv1–lv4 | Valve flow prices smooth, no negative loss; expander in line −511.7 USD/h (design change); best CVs: superheat for SR bypass, LR JT, lv1; lv2/lv3 no valid single CV; expander SOC open | `equipment/25–31` | not yet verified |
+| WS2d | SR expander, SR bypass, LR JT, lv1–lv4 | Valve flow prices smooth, no negative loss; expander in line −511.7 USD/h (design change); best CVs: superheat for SR bypass, LR JT, lv1; lv2/lv3 no valid single CV; expander SOC open | `equipment/25–31` | PASS with notes |
 | WS2e | 13 drums, separators, accumulator | 0 steady-state DOF each (J_unit = 0), feasible 5/5 cases, level/pressure loops with SIMC; SR receiver bubble point −156.6 °C vs Havtil −157 °C | `equipment/40–52` | PASS with notes (fix applied) |
 | WS3 | Plant cost as a sum | Σ J_k = J* to 1e-11 USD/h (5 cases); coupling cost of separate loop optima +2.4 / +2.8 USD/h (seawater 3 / 9 °C), +112 (feed −5 %), separately infeasible at feed +5 %; price coordination converges to J* within 6e-4 USD/h; PR–LR and LR–SR not separable, PR–SR one-way | `WS3.md`, `results/ws3/` | PASS with notes |
 | WS4 | SOC under noise and back-off together | Base structure 7/33 (benchmark), 26/33 (instrument). Recommended: T_LNG ≤ 0.4 K + margins on RPC-MP.UA, SCHX.dTN, lr.Pl (0.76 USD/h): **33/33 feasible, mean 140.1, worst 283.5 USD/h (1.56 % of J*)**; loss is almost all back-off (T_LNG 242 USD/h per K) | `WS4.md`, `results/ws4/` | PASS with notes |
@@ -41,11 +41,11 @@ Plan and inventory: `PLAN.md`. Checks: `VERIFY.md`. Decisions for GOY: `DECISION
 
 ## Open
 
-- Warm-seawater references (Tsw 12.5 and 15 °C) to add to the emulator case set; the four v10 references flagged
-  not valid to be marked (WS7 fixes for WS5).
-- WS2d not yet verified; the expander SOC and SOC candidates for lv2/lv3 are open.
-- Minor source fixes listed per workstream in `VERIFY.md` (pages for Jensen 2003, IOGP S-614, Coyle & Patel 2005,
-  Verheyleweghen & Jäschke; pump efficiency as [ASUMSI]).
+- The emulator's warm-seawater references (Tsw 12.5 and 15 °C) are listed in WS5.md; the emulator comparison at
+  those points is still to run.
+- The expander SOC and SOC candidates for lv2/lv3 are open (WS2d).
+- Pages still to confirm: IOGP S-614, Coyle & Patel 2005, Govatsmark & Skogestad 2005, Verheyleweghen & Jäschke;
+  the thinkstep 2017 quote (host blocked here).
 - Plant data still [ASUMSI]: compressor maps and ηs 0.82, exchanger UA, holdups, loop outlets and loss rate,
   pr-aux1/2 function, the 0.4 K T_LNG sensor.
 - J&S published point: no feasible replay within 1 % (known since 15 Dec).

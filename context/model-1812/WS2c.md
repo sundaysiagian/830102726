@@ -13,9 +13,10 @@ USD/h), Peng-Robinson. Write-ups: `equipment/2x-*/README.md`; numbers in `equipm
    WS6 warm-case start rule), feed ±10 %, fouling (UA -10 %).
 2. **Unit model** (`cooler.py`). Counter-current exchanger on a Peng-Robinson enthalpy profile of the refrigerant
    (N = 40 segments, checked against N = 200), UA from the stream-map duty and an 8 K seawater rise at mode I
-   [ASUMSI], constant in operation. Cost J_u = c_pump m + price(T_out), pump 55 m head, efficiency 0.75, electricity
-   130.59 USD/h per MW shaft. Constraints: seawater outlet <= 15 C (SFT 2004, condition 3.4, applied per cooler
-   [ASUMSI]), tube velocity 1.5-4.9 m/s (IOGP S-614), for pr-c2 the PR fully liquid at its outlet (pr.cond).
+   [ASUMSI], constant in operation. Cost J_u = c_pump m + price(T_out), pump 55 m head, efficiency 0.75 [ASUMSI] (no pump
+   curve; the cited Hammerfest flow and installed pump power give 0.49 at 55 m), electricity 130.59 USD/h per MW shaft
+   (v10 `plant.costs`; motor efficiency 0.97 [ASUMSI]). Constraints: seawater outlet <= 15 C (SFT 2004, condition 3.4, applied per cooler
+   [ASUMSI]), tube velocity 1.5-4.9 m/s (IOGP S-614, clause/table to confirm), for pr-c2 the PR fully liquid at its outlet (pr.cond).
 3. **Steps 9-12** (`steps.py`): grid over the seawater flow, IPOPT on the equation model (Chen mean), four starts;
    SOC with candidates T_out, T_so, m held at their nominal optimum or backed off from the 15 C limit, noise T 1 K,
    flow 1 %; FOPTD loop with SIMC and Ziegler-Nichols tuning (`equipment/tools/tuning.py`). README generator
@@ -55,8 +56,8 @@ USD/h), Peng-Robinson. Write-ups: `equipment/2x-*/README.md`; numbers in `equipm
 ## Sources
 SFT (2004) Snøhvit permit condition 3.4 (15 C); Ministry of Petroleum and Energy impact assessment p. 31 (8 K rise);
 thinkstep (2017) p. 51 and Jensen (2003) Table E.5 (seawater 3-9 C, 6 C design, SW1/SW2 data); Sharqawy et al. (2010)
-via CoolProp (cp 3,995 J/kg K); IOGP S-614 (velocity); Coyle & Patel (2005) (pump head); Verheyleweghen & Jäschke
-(noise); v10 plant.costs. Each README closes with a No | Quantity | Value | Status | Source table.
+via CoolProp (cp 3,995 J/kg K); IOGP S-614 (velocity; clause/table to confirm); Coyle & Patel (2005) (pump head; page to confirm); Verheyleweghen &
+Jäschke (noise; undated author preprint, year and page to confirm); v10 plant.costs. Each README closes with a No | Quantity | Value | Status | Source table.
 
 ## Open
 - Loop dynamics τ = 90 s, θ = 6 s are [ASUMSI]; to be replaced by the emulator (WS5) step responses.

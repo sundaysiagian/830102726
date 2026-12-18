@@ -17,9 +17,9 @@ enters through one valve per source j, flow m_kj ≥ 0, ratio R_kj = m_kj / F_k:
 
 | Ratio control | Source (take-off) | Source state (stream map) | Enters | Composition N2/C1/C2/C3 |
 |---|---|---|---|---|
-| FF-1 | precooled NG at the LCHX inlet (S04 → S05) | −52.33 °C, 61.0 bar, V | LR before the LCHX (S42) | 0.0181/0.9462/0.0280/0.0077 (v10 feed, Jensen 2003) |
+| FF-1 | precooled NG at the LCHX inlet (S04 → S05) | −52.33 °C, 61.0 bar, V | LR before the LCHX (S42) | 0.0181/0.9462/0.0280/0.0077 (v10 feed `basis.JZ`, 3/90/5/2 wt %, attributed to Jensen 2003; table/page to confirm) |
 | FF-2 | liquefied NG at the SCHX inlet (S07 → S08) | −85.40 °C, 60.5 bar, L | SR before the SCHX (S55) | as FF-1 |
-| FF-3 | System 27 stream (S33) | not known (stream map D7) | PR LP vapour header (S31) | 0/0.9636/0.0286/0.0078 (`basis.S27`) |
+| FF-3 | System 27 stream (S33) | not known (stream map D7) | PR LP vapour header (S31) | 0/0.9636/0.0286/0.0078 (`basis.S27`: v10 feed without N2 [ASUMSI: N2 removal takes N2 only]; no published composition) |
 | case B | pure C2, C3 (fractionation, System 26) to PR and LR; pure C2 and N2 to SR | — | — | **[ASUMSI]** (source and purity open, WS6) |
 
 Outflows: an equal withdrawal b_k at the loop composition (vapour from a compressor discharge to the fuel-gas header,
@@ -102,7 +102,7 @@ is used (FF-1/2/3 weights at zero).
 **Case B steady** is the long-run state with continuous make-up. The loop composition must lie in the hull of the
 sources. Every methane source carries C3 (0.0077) and FF-1/FF-2 carry N2 (0.018), so LR must hold N2 = 0.019·x_C1
 (0.0011) and SR must hold C3 = 0.0081·x_C1 (0.0050). These traces raise the SR dew point and the LR bubble point.
-The steady optimum is −31.3 USD/h. The trace-free hold optimum is −163. So the long-run make-up through FF-1/FF-2
+The steady optimum is −31.26 USD/h (best multistart point; −30.67 from the base). The trace-free hold optimum is −163. So the long-run make-up through FF-1/FF-2
 gives up about 130 USD/h of the composition gain. From the base, the staged run stopped at 18,189.28 with two binding
 guards (RPC-LP.sr6 V!, RPC-LP.lr7 L!); their release converged to a worse point (18,263.6). The best multistart point
 (18,188.69) has no binding guard: PR 0/0/0.6639/0.3361, LR 0.0011/0.0584/0.8738/0.0667, SR 0.0779/0.6115/0.3057/0.0049.
@@ -172,14 +172,14 @@ Energy and product effect of the make-up flows: the steady flows are 0.02–1 mo
   `RPC-LP.lr6 = L!`, and `RPC-MP.lr5` released to 2P. J is the same to 0.01 USD/h, and no guard binds except the PR
   condenser one. The regime is therefore not what sets the optimum.
 - What equipment/06 could not show: which sources reach the optimum (C2, C3, N2; no NG), how much must be exchanged
-  (§2.3), and the long-run steady state (−30.7 with NG make-up traces).
+  (§2.3), and the long-run steady state (−31.26 with NG make-up traces).
 
 ## 3. Self-optimising control with composition free (`soc_Bhold.json`)
 
 Exact local method (Alstad, Skogestad & Hori 2009, J. Process Control 19(1), 138–148) at the case-B hold optimum, on
 the composition-free NLP (`ws1_soc.LocalW`, the `control.Local` machinery extended to measurement expressions,
-dependent-row removal and trace-component handling). Disturbances as `control.Local`: feed ±3 %, TswOut ±3 K (the
-seawater range 3/6/9 °C), feed temperature ±2 K, feed N2 ±0.002. Noise at benchmark level (Verheyleweghen & Jäschke, as
+dependent-row removal and trace-component handling). Disturbances as `control.Local`: feed ±3 % [ASUMSI], TswOut ±3 K (the
+seawater range 3/6/9 °C, PLAN §0), feed temperature ±2 K [ASUMSI], feed N2 ±0.002 [ASUMSI]. Noise at benchmark level (Verheyleweghen & Jäschke, undated author preprint, 37 pp.; year and page to confirm; as
 `soc_region.py`): 1 K, 0.2 bar low side, 1 bar high side, 1 % flow; warm-end ΔT √2 K. Composition analyser 0.002 mole
 fraction and make-up flow ratio 1 % of each make-up flow **[ASUMSI]**. L_avg = ½‖M‖²_F (unit normal d', n'),
 L_worst = ½σ_max(M)² (‖[d'; n']‖ ≤ 1), USD/h, as `control.Local.designH`.
@@ -272,7 +272,7 @@ Reading:
 |---|---|---|---|---|
 | D1 | Parametrisation | allcomp z variables + make-up weights with the balance as equality constraints | weights are what the ratio controls set; z carries the thermodynamics; neither alone covers reachability and new components | z alone: compositions no source can reach (equipment/06 style); weights alone: fixed support |
 | D2 | Withdrawal composition | at the loop composition (compressor discharge vapour) [ASUMSI]; vent case separately at the two-phase valve outlets | the only outlet that keeps the reachable set a convex hull; the vent is the light-end option asked for case A | a phase-selective outlet gives the vent results of §2.1 (SR −33.7) |
-| D3 | Two holding modes | hold (move, then R = 0) and steady (continuous make-up against loss) | case A has no steady state with R > 0; the hold mode is the reachable set, the steady mode the long run | reporting only steady would show case A infeasible and case B −30.7 |
+| D3 | Two holding modes | hold (move, then R = 0) and steady (continuous make-up against loss) | case A has no steady state with R > 0; the hold mode is the reachable set, the steady mode the long run | reporting only steady would show case A infeasible and case B −31.26 |
 | D4 | Make-up flows not in the energy balance | flows < 1e-4 of the circulations | below the closure tolerance of v10 (1 kW) | an explicit stream would add < 0.01 USD/h |
 | D5 | pr.cond in the composition-free model | in-model guard pr.b0 = L!, 0.001 K | pr.cond is computed for one composition | 0.11 USD/h offset, stated in every ΔJ |
 | D6 | Composition floor | 1e-9 for components a source can bring | x ln x and IPOPT bound relaxation give NaN at 0 | none measurable (< 1e-4 USD/h) |

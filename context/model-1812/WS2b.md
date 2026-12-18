@@ -16,7 +16,7 @@ each as its own unit with its motor, on the v10 basis (composition fixed at the 
 Each folder: `README.md` (12 steps, closing table No | Quantity | Value | Status | Source), `code/run.py`,
 `results/steps.json`, `results/fig_step9.png`. Shared code `equipment/tools/ws2b/`:
 
-- `comp.py`: casing model (the v10 equations: PR state blocks, isentropic outlet, ηₛ, W = F Δh, P_e = W/0.97), polytropic
+- `comp.py`: casing model (the v10 equations: PR state blocks, isentropic outlet, ηₛ, W = F Δh, P_e = W/0.97, η_motor 0.97 [ASUMSI]), polytropic
   head (Schultz, f = 1), dimensionless map [ASUMSI], the unit NLP (IPOPT), quadratic price fit;
 - `v10runs.py`: plant runs on v10 from the corrected base (`loops.Fast`, Peng–Robinson, site-flash check on every point):
   `base`, `prices` (12 interface variables held at x* + kδ, rest re-optimised), `dist` (seawater 3/9 °C, feed ±5/±10 %),
@@ -37,7 +37,7 @@ Outputs of the plant runs: `equipment/tools/ws2b/runs/{base,prices,dist,eta,soc_
   (OGJ 2007: 127 MW). Map [ASUMSI]: H/(H_d n²) = 1 + 0.35(1 − q) − 0.55(1 − q)², surge q = 0.70, stonewall 1.30, 10 % surge
   control margin, Q_d from SATE, v10 point at 3,600 rpm (SATE 3,300–3,800 rpm).
 - Steps 4–8: disturbances as above plus suction T ±5 K and P ±0.2 bar on the casing alone; MV = train speed; CVs = suction
-  and discharge pressure, flow, surge margin; objective J_unit = 130.59 USD/h per MW shaft × W + price of the outlet pressure;
+  and discharge pressure, flow, surge margin; objective J_unit = 130.59 USD/h per MW shaft (v10 `plant.costs`: fuel 9 USD/MMBtu [ASUMSI], CO₂ 86.69 EUR/t × 1.10, η_GT 0.42 NTNU TEP10 slides, η_motor 0.97 [ASUMSI]) × W + price of the outlet pressure;
   constraints: motor at shaft rating (shared within a train), surge margin, stonewall, speed range, T₂ ≤ 150 °C [ASUMSI],
   suction superheat ≥ 10 K, SR discharge ≤ 60 bar.
 - Interface price: J_rest(x) = J*(x) − CE·W_casing(x) along the held-x v10 points, quadratic through the 5 points with |k| ≤ 2;
@@ -140,6 +140,12 @@ Schultz (1962) polytropic head; Skogestad (2003) SIMC. All in `context/papers/ha
     is not at its bound (Tng4 at −155 °C is active at every plant optimum, so a point without it is a poor local solution) ·
     a held value beyond a limit gives a negative "loss" that is a broken constraint, not a gain · counting them would
     report losses of −8 to −34 USD/h for SR discharge holds above 60 bar and 1,000–3,600 USD/h for poor local points.
+    Points not counted by this rule, per CV (of 15 rows each; held outside 2–60 bar / IPOPT acceptable / Tng4 off its
+    bound): PR1 pr.Pm/pr.Pl 0/2/0; PR2 pr.Ph/pr.Pm 0/1/0, PR2.T2 0/1/0, R:F.pr1+F.pr2 0/0/2; LR lr.Pl 5/0/0 (held at
+    1.863 bar); SR1 R:F.sr 0/1/0, sr.Pl 5/0/0 (1.926 bar), sr.Pm/sr.Pl 0/2/1; SR2 sr.Ph 5/0/0 (61.0 bar),
+    W:SR1+SR2 0/1/0; every other CV 0/0/0 (26 rows in all). The raw run files carry `valid: false` and
+    `outside_bounds` on the 15 held rows outside the bounds. Rows without a converged point (no optimum at the held
+    value) are not counted either; `steps.json` `step12.candidates[].invalid` lists every row not counted.
 13. **Rebuilt second and third passes** · `socfix` rebuilds held plain-variable points that are not valid on the fast path;
     `recheck` rebuilds valid points whose loss exceeds 3× the mirror point (same case, opposite noise) + 5 USD/h and keeps
     the lower objective · the fast path starts from the case optimum and can stop in a poorer local optimum · without them

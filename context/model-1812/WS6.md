@@ -247,7 +247,8 @@ Rian et al. 2006 p. 4 (0.64 mol % N2 in LNG). The 16 Dec public reading (ii), "P
 PR composition", is **overturned** by the 27 Nov remark that the stream has a composition different from PR.
 
 **Decision for the model.** Content = v10 feed without N2 (`basis.S27` / `zS27` = 0 / 0.9636 / 0.0286 / 0.0078),
-liquid (N2-free LNG product), cold (about −160 °C, near storage pressure) [ASUMSI for the state]. Entry point as drawn:
+liquid (N2-free LNG product) at −155 °C and 10 bar [ASUMSI for the state; the same state as the FF-3 unit,
+`equipment/tools/ws2a/ff.py` `S27_state`, `equipment/12-ff3`]. The composition sensitivity below does not depend on it. Entry point as drawn:
 into the PR LP vapour header just upstream of the LP suction drum pr-sd-lp (`src/pid.js` l. 66–67, point (905, 545) on
 the header (900, 560)). At steady state the entry point does not change the loop composition; a small cold liquid flow
 into the LP header only lowers the LP suction superheat locally (the drum separates any liquid).

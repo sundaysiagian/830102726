@@ -17,9 +17,9 @@ SRC = dict(
     oed='Ministry of Petroleum and Energy, impact assessment Barents Sea south-east, p. 31 (papers/oed-barentshavet-so-andre-miljokonsekvenser.pdf): cooling water heated by about 8 C before discharge',
     sw='thinkstep (2017) p. 51 "Seawater (3-9°C)"; Jensen (2003) Table E.5 design seawater 6 C (WS6.md section 4)',
     cp='Sharqawy et al. (2010) via CoolProp MITSW, 3,995 J/kg K (equipment 01, no. 9)',
-    pump='Coyle & Patel (2005) 50-60 m head for LNG plants; efficiency 0.75 from Hammerfest 43,000 m3/h with five 2.7 MW pumps (equipment 01, nos. 18-19)',
-    iogp='IOGP S-614, 1.5-4.9 m/s for titanium tubes (equipment 01, no. 24); design velocity 2.5 m/s [ASUMSI]',
-    noise='Verheyleweghen & Jäschke benchmark levels: T 1 K, flow 1 % (CONTEXT section 5)',
+    pump='Coyle & Patel (2005, page to confirm) 50-60 m head for LNG plants; efficiency 0.75 [ASUMSI] (no pump curve; the Hammerfest 43,000 m3/h with five 2.7 MW pumps of equipment 01, nos. 18-19, gives 0.49 at 55 m)',
+    iogp='IOGP S-614 (clause/table to confirm), 1.5-4.9 m/s for titanium tubes (equipment 01, no. 24); design velocity 2.5 m/s [ASUMSI]',
+    noise='Verheyleweghen & Jäschke (undated author preprint; year and page to confirm) benchmark levels: T 1 K, flow 1 % (CONTEXT section 5)',
     ce='v10 plant.costs: fuel 9 USD/MMBtu [ASUMSI], CO2 86.69 EUR/t, eta_GT 0.42, motor 0.97',
 )
 INTRO = {
@@ -95,7 +95,7 @@ def build(u):
           '(condensation and the phase boundaries on the table, pressure linear between inlet and outlet);',
           '- seawater: T_w,j = T_si + ((N - j)/N) Q / (m c_p), entering at the refrigerant outlet end;',
           '- UA = Σ (Q/N) / LMTD_j (exact log mean in the rating model; Chen (1987) mean in the IPOPT model, each calibrated at the same design point);',
-          '- pump: W = g H m / η, H = 55 m, η = 0.75; cost c_pump = W · CE, CE = 130.59 USD/h per MW shaft (v10).', '',
+          '- pump: W = g H m / η, H = 55 m, η = 0.75 [ASUMSI]; cost c_pump = W · CE, CE = 130.59 USD/h per MW shaft (v10).', '',
           '| Quantity | Value |', '|---|---|',
           f"| UA at mode I (N = {M['N']}) | {f(M['UA_kW_K'],1)} kW/K (N = 200: {f(M['UA_N200_kW_K'],1)}) |",
           f"| Mean temperature difference Q/UA | {f(M['lmtd_K'],2)} K |",
@@ -216,7 +216,7 @@ def build(u):
         ('UA at mode I', f"{f(M['UA_kW_K'],1)} kW/K", 'Partial', 'computed from nos. 1-3 and 6; constant in operation [ASUMSI]'),
         ('Seawater outlet limit', '15 C', 'Confirmed', SRC['sft'] + '; applied per cooler [ASUMSI] (the permit is on the discharge)'),
         ('Tube velocity range', f"1.5-4.9 m/s -> {f(M['m_lo'],0)}-{f(M['m_hi'],0)} kg/s", 'Partial', SRC['iogp']),
-        ('Pump head, efficiency', '55 m, 0.75', 'Partial', SRC['pump']),
+        ('Pump head, efficiency', '55 m, 0.75 [ASUMSI]', 'Partial', SRC['pump']),
         ('Cost of electricity', '130.59 USD/h per MW shaft', 'Partial', SRC['ce']),
     ]
     if u != 'pr-c1':

@@ -18,6 +18,7 @@ only under `context/model-1812/verify/out/`; no file in `model/v10/results/` or 
 | `python3 -I context/model-1812/verify/status_md.py` | 7 | 1 s | `out/status_md.json`, `out/status_regen/STATUS.md` |
 | `python3 -I context/model-1812/verify/check_ws.py <WS> [--rerun] [--cmd "..." --out path ...]` | workstreams | per command | `out/<WS>/check.json` |
 | `python3 -I context/model-1812/verify/ws3_resolve.py [case]` | WS3 re-solve (round 4) | 13 s | `out/WS3/resolve_<case>.json` |
+| `python3 -I context/model-1812/verify/ws2d_resolve.py [var]` | WS2d price re-solve (round 5) | 13 s | `out/WS2d_r5/resolve.json` |
 
 `check_ws.py <WS>` (WS1, WS2a … WS2e, WS3 … WS6, or `baseline`) runs on the paths PLAN.md §2 gives that workstream
 (override with `--paths` and `--md`):
@@ -300,6 +301,31 @@ sourced; LR bound 32.99 = 32 MW / 0.97 stated.
 that 14 of the 33 accepted points pass by the site-replay exception (RPC-MP.lr5 two-phase, β ≥ 0.76; one RPC-LP.lr6
 row 0.006); (iii) rerun `design base` (or update the `method` strings) so the stored text matches the script;
 (iv) journal/page for the cited papers, year for Verheyleweghen & Jäschke, [ASUMSI] on the 1.05 factor.
+
+### Round 5 (18 Dec 2026)
+
+#### WS2d · let-down devices (`equipment/25-sr-exp` … `31-lv4`, `equipment/tools/ws2d/`, `WS2d.md`)
+
+Reruns from a clean process, the seven unit folders copied first (`git status` of `equipment/25-*` … `31-*` clean
+afterwards, copy deleted). Re-solve: `verify/ws2d_resolve.py F.lr` (13 s, `loops.Fast('pr')` directly, not the WS2d
+`Plant` class; writes only `out/WS2d_r5/`).
+
+| Item | Check | Result | Evidence |
+|---|---|---|---|
+| 1a | `steps.py` (all seven units) from the repo root, usage line of its docstring | PASS | 37 s, exit 0; every `results/steps.json` and `fig_step9.png` byte-identical to git HEAD (`out/WS2d_r5/steps.log`). |
+| 1b | `readme.py`, both usage forms (repo root as in the docstring; `cd equipment/tools/ws2d` as in WS2d.md) | PASS | 0.04 s each; the seven READMEs byte-identical. `v10runs.py` usage line (`cd <repo> && ... v10runs.py <task>`) matches WS2d.md; not rerun (plant runs, minutes each). |
+| 2 | Re-solve one price point: F.lr held at x* ± δ (δ = 0.5 % = 28.026 mol/s), everything else re-optimised from the mode I optimum | PASS | x* 5,605.1788 mol/s = stored; J(+δ) 18,220.225833, J(−δ) 18,220.227632, both equal to `runs/prices.json` to 0.0 USD/h, valid, same 12-row active set; ½·second difference 3.4963e-4 USD/h per (mol/s)² = table 3.496e-4 (`out/WS2d_r5/resolve.json`). |
+| 3 | Expander −511.7 USD/h as a design change | PASS | `runs/expander.json` φ = 1: J* − J = 384.836 = compressor shaft saved 2.9469 MW (PR1 0.467, PR2 1.867, SR1 0.363, SR2 0.250, LR 0 at its 32 MW limit) × 130.59; generator credit 126.824 = F.sr 6,217.42 × w 169.50 J/mol = 1.0539 MW × 0.95 = 1.0012 MWe × 126.674 (= 130.59 × η_motor 0.97); 384.836 + 126.824 = 511.659 = J* − J_net. All four φ rows and η 0.75 / 0.85 (480.4 / 542.8) recompute. Active set equal to mode I. The write-up and README call it a design benefit and measure expander SOC against J_net*(d), never a negative loss. Disturbed cases: 496.6 / 527.0 / 674.9 = `socexp.json` `_optimum` against `soc_a.json` case optima. |
+| 4 | No negative loss on the valve units | PASS | `check_ws.py WS2d`: 16 JSON, 0 negative losses, 0 base-J mismatches, 206 closure fields 0 failing. 81 J < J*: 18 expander rows, 63 disturbed cases (seawater 3 °C, feed −5/−10 %), none at nominal on a valve. Recomputed every SOC row of `soc_a/b.json`: loss = J − J*(case) equal to the stored loss (0 mismatches), min −2.1e-8; case optima equal WS3 (Tsw 9 °C 17,640.772219). Worst losses and valid counts of all 15 CV rows match the WS2d.md Step 12 table. |
+| 5 | 12 steps and closing table in each README | PASS | All seven: §1–§12, Open, "Summary of numbers and their status" (22–26 rows, status Confirmed / Partial / Not yet). |
+| 6 | Sources, 15 numbers | PASS with notes | Checked: 0.2 bar cold-side drop, superheat ≥ 10 K, P ≤ 60 bar (Jensen & Skogestad 2006, note pp. 1569–1574); N2/C1/C2 0.0743 / 0.6488 / 0.2769 = 10/50/40 wt % (Jensen 2003 §3.1 p. 10, recomputed); 25-CT-101 / 25-PV-1282B / 3.1 barg (Havtil 2024 p. 10); turbine-and-valve quote (Jensen 2003 p. 10); 43 barg / −151 °C (Havtil p. 11); 3–9 °C (thinkstep 2020 p. 51 = PLAN §0); CE 130.59 and 126.67 (`runs/base.json`); η_motor 0.97 (`plant.py`); noise flow 1 % / 1 K / 0.2 bar / 1 bar (CONTEXT l. 301); SIMC (Skogestad 2003, JPC 13, 291–309); 25-CT-102 1.43 MW slide 25 (TEP10 note); FL 0.90, η 0.80, η_gen 0.95, feed ±5/±10 % all [ASUMSI]. Notes: 25-sr-exp summary row 1 gives inlet F "0.0 mol/s" (mode I φ = 0) while the README text uses 6,110.3 mol/s; noise values cite CONTEXT, not the paper page; v10 SR low side 2.33 bar a against the site's 3.1 barg is not discussed. |
+| 7 | Open items stated honestly | PASS with note | Valve data, lv3/lv4 rebuild gap, sr-exp SOC open (README §12 says so; `socexp.json` holds only case optima), untested candidates: as stated. One mismatch: WS2d.md "expander at feed −10 % … no run reaches it", but `runs/socexp.json` `_optimum.feed-10` is a valid rebuild, J_net 15,755.38 (benefit 152.0 USD/h) on the same other local optimum as feed −5 % (no sr.Ph, no LR motor in the active set). |
+| 8 | Decisions | PASS | Nine, each with the alternative. |
+
+**WS2d verdict: PASS with notes.** Fix: (i) feed −10 % expander: state the `socexp.json` rebuild (152.0 USD/h, other
+local optimum, lower bound) instead of "no run reaches it"; (ii) 25-sr-exp summary row 1: give the inlet flow as
+"0 at φ = 0 (mode I), 6,110.3 mol/s SR"; (iii) page of Verheyleweghen & Jäschke for the noise values; (iv) one line
+on the v10 SR low side (2.33 bar a) against the site's 3.1 barg.
 
 ## Decisions
 
