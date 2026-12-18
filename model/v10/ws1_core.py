@@ -84,23 +84,24 @@ def sources(case, p=P0):
     raise ValueError(case)
 
 
-def columns(case, mode, loop, cols=None):
+def columns(case, mode, loop, cols=None, inv=None):
     """Names and compositions of the balance columns of one loop (mode 'hold' adds the base inventory; cols adds
     exchange columns x0 + (z - y_vent): make-up z against a vapour vent y_vent, linearised at the base)."""
     S = sources(case)[loop]
     names, vecs = list(S), [S[k] for k in S]
     if mode == 'hold':
-        A = np.vstack([np.array(vecs, float).T, 10 * np.ones(len(vecs))]); b = np.r_[np.asarray(X0[loop]), 10.]
-        if nnls(A, b)[1] > 1e-9:     # base inventory outside the hull of the sources: one more column (else redundant)
-            names = ['inventory'] + names; vecs = [X0[loop]] + vecs
+        x_inv = X0[loop] if inv is None or loop not in inv else inv[loop]
+        A = np.vstack([np.array(vecs, float).T, 10 * np.ones(len(vecs))]); b = np.r_[np.asarray(x_inv), 10.]
+        if nnls(A, b)[1] > 1e-9:     # inventory outside the hull of the sources: one more column (else redundant)
+            names = ['inventory'] + names; vecs = [list(x_inv)] + vecs
     for k, v in (cols or {}).get(loop, {}).items():
         names.append(k); vecs.append(list(v))
     return names, np.array(vecs, float)
 
 
-def weights(case, mode, loop, z, cols=None):
+def weights(case, mode, loop, z, cols=None, inv=None):
     """Nonnegative weights closest to composition z (start values of w)."""
-    names, V = columns(case, mode, loop, cols)
+    names, V = columns(case, mode, loop, cols, inv)
     A = np.vstack([V.T, 10 * np.ones(len(names))]); b = np.r_[np.asarray(z, float), 10.]
     w, _ = nnls(A, b)
     return dict(zip(names, (w / w.sum()).tolist()))
@@ -108,8 +109,9 @@ def weights(case, mode, loop, z, cols=None):
 
 class Spec:
     """Composition specification of one optimisation: case, mode, which loops are free, trust region."""
-    def __init__(self, case='B', mode='steady', loops=LOOPS, fixw=None, prguard=None, cols=None):
+    def __init__(self, case='B', mode='steady', loops=LOOPS, fixw=None, prguard=None, cols=None, inv=None):
         self.case, self.mode, self.loops = case, mode, tuple(loops)
+        self.inv = inv                    # {loop: composition} of the inventory in mode 'hold' (default: the base X0)
         self.cols = cols or {}            # {loop: {name: vector}} extra balance columns (light-end vent exchange)
         # PR condenser: in-model liquid guard instead of pr.cond (default when the PR composition is free)
         self.prguard = ('pr' in self.loops) if prguard is None else prguard
@@ -117,7 +119,7 @@ class Spec:
         self.fixw = {}
         for c, ws in (fixw or {}).items():
             ws = {k: (v if v > 1e-7 else 0.0) for k, v in ws.items()}
-            tot = sum(ws.values()) if len(ws) == len(columns(case, mode, c, cols)[0]) else 1.0
+            tot = sum(ws.values()) if len(ws) == len(columns(case, mode, c, cols, inv)[0]) else 1.0
             self.fixw[c] = {k: v / tot for k, v in ws.items()}
 
 
@@ -135,7 +137,7 @@ def build(p, spec, extra, dz, w0=None):
     m.wvar = {}
     for c in spec.loops:
         cur = np.asarray(p[c]['z'], float)
-        names, V = columns(spec.case, spec.mode, c, spec.cols)
+        names, V = columns(spec.case, spec.mode, c, spec.cols, spec.inv)
         live = [j for j, nm in enumerate(names) if not (nm in spec.fixw.get(c, {}) and spec.fixw[c][nm] <= 1e-12)]
         can = [i for i in range(4) if V[live, i].max() > 1e-15]   # components some column (not held at zero) brings
         for i in range(4):
@@ -146,7 +148,7 @@ def build(p, spec, extra, dz, w0=None):
             n.x0[k] = float(max(cur[i], ZMIN))
             n.lbx[k] = max(ZMIN, X0[c][i] - BOX, cur[i] - dz)
             n.ubx[k] = min(1.0, X0[c][i] + BOX, cur[i] + dz)
-        ws = (w0 or {}).get(c) or weights(spec.case, spec.mode, c, cur, spec.cols)
+        ws = (w0 or {}).get(c) or weights(spec.case, spec.mode, c, cur, spec.cols, spec.inv)
         w = {}
         for j, nm in enumerate(names):
             lo, hi = 0.0, 1.0

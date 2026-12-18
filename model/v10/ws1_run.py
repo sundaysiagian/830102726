@@ -199,26 +199,30 @@ def grid(tag, steps=(-0.02, -0.01, 0.01, 0.02)):
 
 
 def seawater(tag):
-    """Slow-layer check at the seawater extremes (3 and 9 C = v10 Tsw 9 and 15 C, PLAN 0): J* with the composition
+    """Slow-layer check at the seawater extremes (3 and 9 C = v10 Tsw 9 and 15 C, PLAN 0) and at feed -+3 %: J* with the composition
     re-optimised at d against J with the composition held at the nominal optimum x*(0) (constant make-up ratios),
-    every operating DOF free in both. loss_constant_R = J(x*(0), d) - J*(d) >= 0."""
+    every operating DOF free in both. In mode hold the re-optimised composition is reachable from x*(0) (the
+    inventory is x*(0); moves only toward the sources). loss_constant_R = J(x*(0), d) - J*(d) >= 0."""
     case = tag[0]; mode = 'hold' if tag.endswith('hold') or tag == 'A' else 'steady'
     o = json.loads((OUT / f'opt_{tag}.json').read_text())['optimum']
     p = deepcopy(P0)
     for c in LOOPS: p[c] = dict(p[c], z=o['z'][c], **o['P'][c])
     p['Tng'] = list(o['Tng'])
     out = dict(method=seawater.__doc__, command=f'cd model/v10 && python3 -I ws1_run.py seawater {tag}', J_opt=o['J'], rows=[])
-    for dT in (-3.0, 3.0):
-        pd = at_d(p, (0, dT, 0, 0))
+    inv = {c: list(o['z'][c]) for c in LOOPS}        # the loop inventory is now x*(0): moves start from there
+    for tagd, dv in (('Tsw-3', (0, -3.0, 0, 0)), ('Tsw+3', (0, 3.0, 0, 0)), ('feed-3', (-0.03, 0, 0, 0)), ('feed+3', (0.03, 0, 0, 0))):
+        pd = at_d(p, dv)
         mh, rh = solve_rel1(pd, Spec(case, mode, fixw={c: dict(o['w'][c]) for c in LOOPS}, prguard=True), dict(o['extra']), dz=0.1, w0=o['w'], log=print)
-        mf, hf = optimise(Spec(case, mode), p0=reconstruction(mh) if rh.get('ok') else pd, extra=rh.get('extra', o['extra']), w0=o['w'], log=print)
+        sp = Spec(case, mode, inv=inv if mode == 'hold' else None)
+        w0 = {c: weights(case, mode, c, inv[c], None, sp.inv) for c in LOOPS}
+        mf, hf = optimise(sp, p0=reconstruction(mh) if rh.get('ok') else pd, extra=rh.get('extra', o['extra']), w0=w0, log=print)
         rf = hf[-1] if hf else dict(ok=False)
-        mb, rb = solve_rel1(at_d(P0, (0, dT, 0, 0)), Spec('A', 'hold', loops=(), prguard=True), dict(BASE['extra']), dz=0.0, log=print)
-        row = dict(dTsw=dT, Tsw_model=P0['Tsw'] + dT, hold=rec(mh, rh), free=rec(mf, rf) if hf else rf, base_composition=rec(mb, rb))
+        mb, rb = solve_rel1(at_d(P0, dv), Spec('A', 'hold', loops=(), prguard=True), dict(BASE['extra']), dz=0.0, log=print)
+        row = dict(case=tagd, d=dv, hold=rec(mh, rh), free=rec(mf, rf) if hf else rf, base_composition=rec(mb, rb))
         if rh.get('ok') and rf.get('ok'): row['loss_constant_R'] = rh['J'] - rf['J']
         if rb.get('ok') and rf.get('ok'): row['loss_base_composition'] = rb['J'] - rf['J']
         out['rows'].append(row)
-        print('SW', dT, rh.get('J'), rf.get('J'), rb.get('J'), row.get('loss_constant_R'), row.get('loss_base_composition'))
+        print('SW', tagd, rh.get('J'), rf.get('J'), rb.get('J'), row.get('loss_constant_R'), row.get('loss_base_composition'))
         save1(f'seawater_{tag}', out)
 
 

@@ -16,7 +16,7 @@ analysers 0.002 mole fraction and make-up flow ratios 1 % of each make-up flow [
 Every CV set is evaluated on the same linear model; losses are >= 0 by construction (Juu positive definite checked).
     python3 -I ws1_soc.py Bhold|B         -> results/ws1/soc_<tag>.json
 """
-import sys, pathlib, functools, itertools
+import sys, pathlib, functools, itertools, re
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from ws1_core import *
 from scipy.linalg import qr, sqrtm
@@ -63,13 +63,43 @@ class LocalW:
         lo = np.r_[n.lbx, n.lbg]; hi = np.r_[n.ubx, n.ubg]
         x0 = np.asarray(n.sol, float)
         val = col(ca.Function('v', [x], [v])(x0))
-        idx = np.where(np.minimum(hi - val, val - lo) < 1e-5)[0]
-        self.idx = idx
-        nn = len(n.x)
+        # active: equalities, fixed variables and every inequality or bound within 1e-5 of its limit, except the phase
+        # compositions x_i, y_i of a trace component inside a two-phase block (near zero, set by the equalities)
+        S = ca.nlpsol('sl', 'ipopt', {'x': x, 'f': n.f, 'g': g},
+                      {'ipopt.print_level': 0, 'print_time': False, 'ipopt.tol': 1e-10, 'ipopt.sb': 'yes', 'ipopt.max_iter': 300,
+                       'ipopt.bound_relax_factor': 1e-10, 'ipopt.mu_strategy': 'adaptive', 'ipopt.bound_push': 1e-9,
+                       'ipopt.bound_frac': 1e-9, 'ipopt.warm_start_init_point': 'yes'})
+        sol = S(x0=x0, lbx=n.lbx, ubx=n.ubx, lbg=n.lbg, ubg=n.ubg)
+        self.resolve_status = S.stats()['return_status']
+        lam = np.abs(np.r_[col(sol['lam_x']), col(sol['lam_g'])])
         self.names = n.xname + n.gname
+        near = np.minimum(hi - val, val - lo) < 1e-5
+        trace = np.array([bool(re.search(r'\.(x|y)\d$', nm)) for nm in self.names])
+        idx = np.where((hi == lo) | (near & ~trace))[0]
+        self.weak = list(np.where(near & trace & (hi > lo))[0])
+        nn = len(n.x)
+        # drop linearly dependent active rows (a weight at zero and the composition floor it implies, ...):
+        # rank-revealing QR on the scaled Jacobian, equalities and fixed variables first
+        e = v[idx.tolist()]
+        A = ca.Function('a', [x], [ca.jacobian(e, x)])(x0).sparse().toarray()
+        sc0 = np.maximum(abs(x0), 1.)
+        As = A * sc0; As /= np.maximum(np.linalg.norm(As, axis=1), 1e-300)[:, None]
+        order = np.argsort([0 if hi[i] == lo[i] else 1 for i in idx], kind='stable')
+        keep = []
+        Q = np.zeros((nn, 0))
+        for j in order:
+            r = As[j] - Q @ (Q.T @ As[j])
+            nr = np.linalg.norm(r)
+            if nr > 1e-8:
+                keep.append(j); Q = np.c_[Q, r / nr]
+        keep = sorted(keep)
+        self.dropped = [self.names[idx[j]] for j in range(len(idx)) if j not in keep]
+        self.weak = [self.names[i] for i in self.weak]
+        idx = idx[keep]
+        self.idx = idx
         self.active = [self.names[i] for i in idx if hi[i] > lo[i]]
         e = v[idx.tolist()]
-        A = ca.Function('a', [x], [ca.jacobian(e, x)])(x0).sparse()
+        A = csc_matrix(A[keep])
         k = self.k = nn - len(idx)
         sc = np.maximum(abs(x0), 1.)
         C = A.toarray() * sc
@@ -78,6 +108,9 @@ class LocalW:
         Z = Q[:, -k:] * sc[:, None]
         pos = qr(Z.T / sc[None, :], pivoting=True)[2][:k]     # independent variables (scaled)
         self.u = [n.xname[i] for i in pos]
+        zr = [i for i, nm in enumerate(n.xname) if re.match(r'(pr|lr|sr)\.z\d$', nm)]
+        sv = np.linalg.svd(Z[zr], compute_uv=False)
+        self.ncomp = int((sv > 1e-6 * sv.max()).sum()) if len(sv) else 0     # free composition directions
         E = np.zeros((k, nn)); E[range(k), pos] = 1
         B = stack([A, csc_matrix(E)], format='csc')
         lu = splu(B)
@@ -132,26 +165,28 @@ class LocalW:
         return H
 
     def structured(self, fixed, cols):
-        """H = [rows selecting the measurements in fixed; k - len(fixed) combinations of the measurements cols],
-        the combinations found by minimising L_avg (BFGS from the unconstrained optimum)."""
+        """H = [selection of the measurements in fixed (slow layer); combination of the measurements cols for the
+        remaining k - len(fixed) DOF (fast layer)], the fast rows by the exact local method on the reduced problem with
+        the slow CVs closed: u = A delta + N v (delta = [d', n'] scaled), v* = K delta, the fast-layer measurements
+        y_f = G_v v + G_delta delta, Y~ = G_v K + G_delta, H_f' = (Y~ Y~')^-1 G_v (Alstad et al. 2009 eq. for H)."""
         S = self.sel(fixed)
         nf = self.k - len(fixed)
         if nf == 0: return S
+        nd = self.F.shape[1]; ny = len(self.ynames)
+        Wn = np.diag(self.noise)
+        SG = S @ self.Gy
+        Pp = np.linalg.pinv(SG)
+        N = np.linalg.svd(SG)[2][len(fixed):].T if len(fixed) else np.eye(self.k)
+        Ad = -Pp @ np.hstack([S @ self.Gyd, S @ Wn])                     # u response to delta with the slow CVs closed
+        Ud = np.hstack([-np.linalg.solve(self.Juu, self.Jud), np.zeros((self.k, ny))])
+        K = -np.linalg.solve(N.T @ self.Juu @ N, N.T @ self.Juu @ (Ad - Ud))
         ids = [self.ynames.index(c) for c in cols]
-        H0 = self.optimal(cols)[:, ids]
-        # start: rows of the full optimum, projected away from the fixed rows' contribution
-        q = np.linalg.qr(H0.T)[0][:, :nf].T
-
-        def build(v): Hf = np.zeros((nf, len(self.ynames))); Hf[:, ids] = v.reshape(nf, len(ids)); return np.vstack([S, Hf])
-
-        def obj(v):
-            L = self.loss(build(v))['avg']
-            return L if np.isfinite(L) else 1e12
-        best = None
-        for st in (q, H0[:nf], np.random.default_rng(7).normal(size=(nf, len(ids)))):
-            r = minimize(obj, st.ravel(), method='BFGS', options=dict(maxiter=4000, gtol=1e-10))
-            if best is None or r.fun < best.fun: best = r
-        return build(best.x)
+        Gv = self.Gy[ids] @ N
+        Gdel = self.Gy[ids] @ Ad + np.hstack([self.Gyd[ids], Wn[ids]])
+        Yt = Gv @ K + Gdel
+        Hf = np.linalg.solve(Yt @ Yt.T + 1e-12 * np.eye(len(ids)), Gv).T
+        Hfull = np.zeros((nf, ny)); Hfull[:, ids] = Hf
+        return np.vstack([S, Hfull])
 
 
 def best_individual(L, cand, k, keep=()):
@@ -208,37 +243,62 @@ def run(tag='Bhold'):
     ymap = measurements(m)
     L = LocalW(m, ymap)
     print('k', L.k, 'u', L.u, 'eig Juu', L.eig, 'stationarity', np.abs(L.stationarity).max())
-    print('active', L.active)
+    print('active', L.active, 'dropped as dependent', L.dropped, 'resolve', L.resolve_status, 'weakly active (no multiplier)', len(L.weak))
     fast = [y for y, g in zip(L.ynames, L.group) if g in ('fast', 'warm-end dT')]
     ana = [y for y, g in zip(L.ynames, L.group) if g == 'analyser']
     wr = [y for y, g in zip(L.ynames, L.group) if g == 'make-up ratio']
-    ncomp = L.k - 4 if L.k > 4 else 0
+    nc = L.ncomp
+    print('free composition directions', nc, 'fast', L.k - nc)
     rows = []
 
     def add(tag, H, note):
         l_ = L.loss(H)
-        rows.append(dict(structure=tag, note=note, L_avg=l_['avg'], L_worst=l_['worst'], L_avg_d_only=l_['avg_d'],
+        G = H @ L.Gy
+        per = {d_: float(np.sum((L.Js @ np.linalg.solve(G, H @ L.F[:, [j]])) ** 2) / 2) for j, d_ in enumerate(DVS)}
+        rows.append(dict(structure=tag, note=note, L_avg=l_['avg'], L_worst=l_['worst'], L_avg_d_only=l_['avg_d'], L_per_disturbance=per,
                          H=H, nonzero=[L.ynames[j] for j in np.where(np.abs(H).sum(0) > 1e-12)[0]]))
-        print(f'{tag:55s} avg {l_["avg"]:9.3f} worst {l_["worst"]:9.3f} d-only {l_["avg_d"]:9.3f}')
-    add('H over all measurements', L.optimal(), 'exact local method, every candidate')
-    add('H over fast + warm-end dT (no composition measurement)', L.optimal(fast), 'composition moved through fast measurements only')
-    # slow layer: the make-up ratios held (constant R) -> loop composition held; fast layer: optimal combination
-    keepw = best_individual(L, wr, min(ncomp, len(wr)))[0][1] if wr and ncomp else []
-    if keepw: add('constant make-up ratios ' + ','.join(keepw) + ' + H(fast)', L.structured(keepw, fast), 'constant R_kj (composition held)')
-    keepa = best_individual(L, ana, min(ncomp, len(ana)))[0][1] if ana and ncomp else []
-    if keepa: add('analysers ' + ','.join(keepa) + ' + H(fast)', L.structured(keepa, fast), 'GC compositions held')
-    sp = [y for y in ('pr.Pl', 'lr.Pl', 'sr.Pl', 'pr.Pm', 'sr.Pm') if y in L.ynames]
-    for keep in itertools.combinations(sp, min(3, ncomp)):
-        if len(keep) < 1: break
-        rest = best_individual(L, ana, min(ncomp, len(ana) + len(keep)), keep=list(keep))[0][1] if ncomp > len(keep) else list(keep)
-        add('suction/inter-stage pressures ' + ','.join(rest) + ' + H(fast)', L.structured(rest, fast), 'pressures as composition CVs')
-    warm = [y for y in L.ynames if y.endswith('dTwarm')]
-    rest = best_individual(L, warm + ana, ncomp)[0][1] if ncomp else []
-    if rest: add('warm-end dT / analysers ' + ','.join(rest) + ' + H(fast)', L.structured(rest, fast), 'warm-end dT as composition CVs')
-    bi = best_individual(L, L.ynames, L.k)
-    for b in bi[:3]:
-        add('best individual set ' + ','.join(b[1]), L.sel(b[1]), 'single measurements, best found')
-    out = dict(method=__doc__, command=f'cd model/v10 && python3 -I ws1_soc.py {tag}', tag=tag, J=r['J'], k=L.k, u=L.u, active=L.active,
+        print(f'{tag:70s} avg {l_["avg"]:10.3f} worst {l_["worst"]:10.3f} d-only {l_["avg_d"]:9.3f}', {k: round(v, 2) for k, v in per.items()})
+
+    def best_slow(cands, tag, note, extra=()):
+        """Slow layer: nc individual composition CVs from cands (exhaustive), fast layer: optimal combination of the
+        fast measurements for the remaining DOF."""
+        best = None
+        for s_ in itertools.combinations(cands, nc - len(extra)):
+            S = list(extra) + list(s_)
+            G = L.sel(S) @ L.Gy
+            if np.linalg.matrix_rank(G, tol=1e-9 * max(1, np.abs(G).max())) < len(S): continue
+            H = L.structured(S, fast)
+            l_ = L.loss(H)['avg']
+            if best is None or l_ < best[0]: best = (l_, S, H)
+        if best: add(tag + ' [' + ', '.join(best[1]) + '] + H(fast)', best[2], note)
+    add('H over all measurements (exact local method)', L.optimal(), 'every candidate measurement combined')
+    add('H over fast + warm-end dT only', L.optimal(fast), 'no composition measurement')
+    if nc:
+        best_slow(wr, 'constant make-up ratios', 'ratio setpoints R_kj held: loop composition held at x*(0)')
+        best_slow(ana, 'analyser compositions', 'GC mole fractions held')
+        prs = [y for y in ('pr.Pl', 'pr.Pm', 'lr.Ph', 'sr.Pm') if y in L.ynames]
+        best_slow(prs + ana, 'pressures and analysers', 'pressures as composition CVs where they qualify')
+        warm = [y for y in L.ynames if y.endswith('dTwarm')]
+        best_slow(warm + ana, 'warm-end dT and analysers', 'warm-end dT as composition CVs where they qualify')
+    # best set of k single measurements (exhaustive over candidates with a nonzero gain row)
+    cand = [y for y in L.ynames if np.abs(L.Gy[L.ynames.index(y)]).max() > 1e-12]
+    from math import comb
+    print('individual sets', comb(len(cand), L.k))
+    best = []
+    Yt = np.hstack([L.F, np.diag(L.noise)])
+    for s_ in itertools.combinations(range(len(L.ynames)), L.k):
+        if any(L.ynames[j] not in cand for j in s_): continue
+        G = L.Gy[list(s_)]
+        try: M = L.Js @ np.linalg.solve(G, Yt[list(s_)])
+        except np.linalg.LinAlgError: continue
+        v = float((M ** 2).sum() / 2)
+        if np.isfinite(v):
+            best.append((v, s_)); best.sort(key=lambda t: t[0]); best = best[:5]
+    for v, s_ in best[:3]:
+        add('best individual set [' + ', '.join(L.ynames[j] for j in s_) + ']', L.sel([L.ynames[j] for j in s_]), 'single measurements')
+    out = dict(method=__doc__, command=f'cd model/v10 && python3 -I ws1_soc.py {tag}', tag=tag, J=r['J'], k=L.k, u=L.u,
+               free_composition_directions=nc, free_fast=L.k - nc, active=L.active,
+               dependent_dropped=L.dropped, weakly_active_without_multiplier=L.weak,
                eig_Juu=L.eig, stationarity_max=float(np.abs(L.stationarity).max()), measurements=L.ynames,
                noise=L.noise, groups=L.group, y0=L.y0, Gy=L.Gy, F=L.F, Juu=L.Juu, rows=rows)
     save1(f'soc_{tag}', out)
