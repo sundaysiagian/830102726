@@ -32,7 +32,7 @@ not started
 
 ## WS4
 
-not started
+_18 Dec 10:10 UTC_ Step 1 done: soc_robust.py rerun from a clean process (ws4_repro.py, results/ws4/repro_*) reproduces the stored summaries exactly: both errors 5/23 benchmark (mean 397.7, max 566.4 USD/h), 21/23 instrument (mean 370.4, max 945.9); back-off only 18/23 and 23/23. Next: rebuild every case reference from the regime optimum (multistart, Tsw 9/15), then robust setpoints and selectors on the crossed constraints.
 
 ## WS5
 

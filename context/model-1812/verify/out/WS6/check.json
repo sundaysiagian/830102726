@@ -1,10 +1,13 @@
 {
  "ws": "WS6",
- "time": "2026-12-18 08:33:36",
+ "time": "2026-12-18 10:07:09",
  "results_paths": [
   "model/v10/results/ws6"
  ],
- "md_paths": [],
+ "md_paths": [
+  "context/model-1812/WS6.md",
+  "context/model-1812/SEARCH-PROMPTS.md"
+ ],
  "tol": {
   "loss": 0.001,
   "J": 0.01,
@@ -13,8 +16,55 @@
   "kW": 1.0,
   "violation": 1e-06
  },
+ "rerun": [
+  {
+   "cmd": "cd model/v10 && python3 -I ws6_sens.py",
+   "rc": 0,
+   "seconds": 165.6,
+   "outputs": [
+    {
+     "file": "model/v10/results/ws6/sens.json",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    }
+   ],
+   "ok": true,
+   "tail": "ve_added': [], 'active_dropped': [], 'seconds': 7.573096513748169}\nmk_lr_c2 {'ok': True, 'valid': True, 'accepted': True, 'J': 18219.76180235159, 'dJ': -0.19031112203447265, 'active_added': [], 'active_dropped': [], 'seconds': 7.3325910568237305}\nmk_sr_n2 {'ok': True, 'valid': True, 'accepted': True, 'J': 18230.42376661761, 'dJ': 10.47165314398444, 'active_added': [], 'active_dropped': [], 'seconds': 7.635648488998413}\nmk_sr_c1 {'ok': True, 'valid': True, 'accepted': True, 'J': 18223.090058755093, 'dJ': 3.137945281469001, 'active_added': [], 'active_dropped': [], 'seconds': 7.864471435546875}\n"
+  },
+  {
+   "cmd": "cd model/v10 && python3 -I ws6_srscan.py",
+   "rc": 0,
+   "seconds": 177.9,
+   "outputs": [
+    {
+     "file": "model/v10/results/ws6/srscan.json",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    }
+   ],
+   "ok": true,
+   "tail": "95 271.2695304893241 ['RPC-MP.UA+'] [] 45.66502878064023\n    guards {'RPC-LP.lr6': 'L!'}\nSR 560.0 True True 18616.55918384591 396.6070703722871 ['RPC-MP.UA+'] [] 46.75372970042593\n    release(stored) ['LCHX.sr4']: ok True valid True J 18791.728 vs 18759.654\nSR 580.0 True True 18759.654317071327 539.7022035977025 ['LCHX.sr4.valid-'] [] 47.944410536461646\n    release(stored) ['LCHX.sr4']: ok True valid True J 18918.808 vs 18951.080\nSR 600.0 True True 18918.807587933934 698.8554744603098 ['LCHX.sr3.valid-', 'RPC-LP.UA+'] ['sr.Ph+'] 49.11968640175767\nSR 632.176 False None None None None None None\n"
+  },
+  {
+   "cmd": "cd model/v10 && python3 -I ws6_praux.py",
+   "rc": 0,
+   "seconds": 7.9,
+   "outputs": [
+    {
+     "file": "model/v10/results/ws6/praux.json",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    }
+   ],
+   "ok": true,
+   "tail": "1.486784928178219}, 'F_mol_s': {'pr1': 9529.40390065035, 'pr2': 5447.048766121507, 'lr': 5605.1787527830675, 'sr': 6110.327398779665}, 'M_pr': 33.836083905876265, 'kg_h': {'MP': 86144, 'LP': 45736}, 'mol_s': {'MP': 707.2003059057669, 'LP': 375.470296142577}, 'w_hp_MJ_per_mol': 0.002728012143118936, 'w_lp_MJ_per_mol': 0.0026862918506258817, 'dW_MW': 3.9621613460656624, 'J_per_MW': 130.5915644555964, 'dJ': 517.4248488082065, 'fraction_of_PR_liquid': 0.08207014919242923, 'pr_motor_MWe_base': 57.204440666178925, 'pr_motor_MWe_with_load': 61.28914308480333, 'pr_motor_limit_MWe': 67.01030927835052}\n"
+  }
+ ],
  "json": {
-  "files": 1,
+  "files": 3,
   "negative_loss": [],
   "base_J_mismatch": [],
   "J_below_Jstar": [
@@ -53,7 +103,858 @@
   "closure_fail": [],
   "unreadable": []
  },
- "markdown_unsourced": [],
+ "markdown_unsourced": [
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 4,
+   "numbers": [
+    "27"
+   ],
+   "text": "are reachable (make-up sources, System 27), which limits bind (motor basis, seawater range, PR service load), and one"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 9,
+   "numbers": [
+    "18,219.95 USD",
+    "12"
+   ],
+   "text": "(`loops.start()`, J* 18,219.95 USD/h, 12 active constraints), Peng-Robinson (`choose('PR')`). Runs:"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 17,
+   "numbers": [
+    "16"
+   ],
+   "text": "Every case is a full plant re-optimisation (all 16 operating variables free except the one held). \"Accepted\" ="
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 26,
+   "numbers": [
+    "457.90 t/h",
+    "6,110.3 mol",
+    "20.82",
+    "1.2 %"
+   ],
+   "text": "**457.90 t/h** (6,110.3 mol/s \u00d7 20.82 g/mol), 1.2 % below it, and the stream map (`equipment/00-plant-map/stream_map.md`"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 30,
+   "numbers": [
+    "1.4",
+    "2.13 bar",
+    "1.38"
+   ],
+   "text": "suction gas is about 1.4 times denser than at v10's 2.13 bar, so the same volume carries 1.38 times the mass."
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 36,
+   "numbers": [
+    "35.62 m3",
+    "\u22121.1 %",
+    "46.08 m3",
+    "9.7 %"
+   ],
+   "text": "35.62 m3/s (\u22121.1 %); LR 46.08 m3/s (+9.7 %). So the v10 SR state satisfies both Statoil numbers at once (mass flow from"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 39,
+   "numbers": [
+    "2.2",
+    "2.3 bar",
+    "\u221288 \u00b0C"
+   ],
+   "text": "about 2.2\u20132.3 bar a at \u221288 \u00b0C, which is where v10 sits."
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 45,
+   "numbers": [
+    "457.90",
+    "18,219.95",
+    "2.126",
+    "53.64"
+   ],
+   "text": "| 457.90 (free, optimum) | 18,219.95 | 0 | 2.126 | 53.64 | \u2014 |"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 47,
+   "numbers": [
+    "480",
+    "18,243.37",
+    "23.42",
+    "2.218",
+    "55.43"
+   ],
+   "text": "| 480 | 18,243.37 | +23.42 | 2.218 | 55.43 | none |"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 48,
+   "numbers": [
+    "500",
+    "18,300.51",
+    "80.56",
+    "2.283",
+    "57.17"
+   ],
+   "text": "| 500 | 18,300.51 | +80.56 | 2.283 | 57.17 | none |"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 49,
+   "numbers": [
+    "540",
+    "18,491.22",
+    "271.27",
+    "2.377",
+    "60.89"
+   ],
+   "text": "| 540 | 18,491.22 | +271.27 | 2.377 | 60.89 | + RPC-MP.UA |"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 50,
+   "numbers": [
+    "580",
+    "18,759.65",
+    "539.70",
+    "2.435",
+    "64.85"
+   ],
+   "text": "| 580 | 18,759.65 | +539.70 | 2.435 | 64.85 | + LCHX.sr4 guard |"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 51,
+   "numbers": [
+    "600",
+    "18,918.81",
+    "698.86",
+    "2.461",
+    "65.84",
+    "57.57 bar"
+   ],
+   "text": "| 600 | 18,918.81 | +698.86 | 2.461 | 65.84 | \u2212 sr.Ph (57.57 bar), + RPC-MP.UA, RPC-LP.UA, LCHX.sr3 guard |"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 52,
+   "numbers": [
+    "632.176",
+    "600",
+    "632",
+    "67.01 MW",
+    "0.85 MW",
+    "600 t/h"
+   ],
+   "text": "| 632.176 (equipment 5) | \u2014 | not solved | \u2014 | \u2014 | continuation stops between 600 and 632; the SR motor (limit 67.01 MWe) is 0.85 MWe from its limit at 600 t/h "
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 59,
+   "numbers": [
+    "632 t/h",
+    "3.08 bar"
+   ],
+   "text": "equipment 5 (632 t/h at 3.08 bar a) is superseded by v10, as `model/v10/docs/benchmark.md` already tabulates"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 60,
+   "numbers": [
+    "632",
+    "491,581",
+    "457.9"
+   ],
+   "text": "(\"Ganti SR sekitar 632 t/jam menjadi 491,581 t/jam\" there refers to the pre-regime point; the current value is 457.9)."
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 70,
+   "numbers": [
+    "31",
+    "32, 36",
+    "41, 65"
+   ],
+   "text": "**What the redrawn P&ID shows** (`src/pid.js` l. 31\u201332, 36\u201341, 65). Two drums with a side exchanger between the PR"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 73,
+   "numbers": [
+    "26"
+   ],
+   "text": "26-/27-)\" leaves the LP side."
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 85,
+   "numbers": [
+    "31",
+    "35"
+   ],
+   "text": "- Same patent, col. 3 l. 31\u201335: the PR \"is subsequently fed via line P10 to the heat exchanger E1 and subcooled in this"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 86,
+   "numbers": [
+    "\u221235",
+    "\u221250"
+   ],
+   "text": "against itself to a temperature between \u221235 and \u221250\u00b0 C.\" The PR liquid is subcooled inside the precooler (v10's D1)."
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 88,
+   "numbers": [
+    "969,466",
+    "505,572",
+    "131,880 kg",
+    "8.2 %"
+   ],
+   "text": "969,466 (MP) + 505,572 (LP) evaporate in the precoolers. **131,880 kg/h (8.2 %) leave the precoolers elsewhere:"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 89,
+   "numbers": [
+    "86,144 kg",
+    "45,736 kg"
+   ],
+   "text": "86,144 kg/h at the MP temperature level and 45,736 kg/h at the LP level.** Two draws at two levels, as two drums."
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 92,
+   "numbers": [
+    "26",
+    "26"
+   ],
+   "text": "\"Ethane column boiler (26-HA-102)\", \"Propane column boiler (26-HA-104)\": a fractionation train whose overhead"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 100,
+   "numbers": [
+    "26"
+   ],
+   "text": "\"refrigeran ke heat exchanger 26-/27-\"): each takes subcooled PR liquid, flashes it in a drum and boils it in a side"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 102,
+   "numbers": [
+    "25"
+   ],
+   "text": "of the PR liquid inside System 25) is the alternative; v10 already represents the subcooling of the PR liquid in pc-ref"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 105,
+   "numbers": [
+    "131.9 t/h",
+    "707.2 mol",
+    "375.5 mol"
+   ],
+   "text": "**Sensitivity (R2, `ws6_praux.py`, first order).** The 131.9 t/h boiled at MP (707.2 mol/s) and LP (375.5 mol/s) and"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 106,
+   "numbers": [
+    "2.728",
+    "2.686"
+   ],
+   "text": "returned as suction vapour costs the v10 specific work of its level (w_HP 2.728 kJ/mol, w_LP 2.686 kJ/mol):"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 107,
+   "numbers": [
+    "3.96 MW",
+    "517 USD",
+    "130.6 USD",
+    "57.20"
+   ],
+   "text": "**\u0394W \u2248 +3.96 MW shaft, \u0394J \u2248 +517 USD/h** (130.6 USD/h per MW at fixed production). The PR motor goes from 57.20 to"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 114,
+   "numbers": [
+    "45"
+   ],
+   "text": "should become a fixed duty in v10 at both levels (WS2e owns the drum cards 45/46)."
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 118,
+   "numbers": [
+    "32 MW"
+   ],
+   "text": "**Allocation (settled).** Liquefaction has the 32 MW motor:"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 120,
+   "numbers": [
+    "32 MW",
+    "65 MW"
+   ],
+   "text": "compressor train\"; \"Liquefaction cycle, a 32 MW inline compressor train.\"; \"Subcooling cycle, a 65 MW tandem casings"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 123,
+   "numbers": [
+    "65MW",
+    "32MW"
+   ],
+   "text": "\"The first 65MW compressor will pre-cool the gas before it is liquefied by a 32MW compressor\"; \"The liquefied gas will"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 124,
+   "numbers": [
+    "65MW"
+   ],
+   "text": "then pass through the second 65MW \"sub-cooling\" system\" (https://cdn765.pressflex.net/news/archivestory.php/aid/999/.html,"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 125,
+   "numbers": [
+    "18"
+   ],
+   "text": "read 18 Dec)."
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 126,
+   "numbers": [
+    "65 MW"
+   ],
+   "text": "- Mechademy plant page (secondary, undated): string 1 precooling \"Siemens 65 MW Synchronous Motor\", string 2"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 127,
+   "numbers": [
+    "32 MW",
+    "65 MW"
+   ],
+   "text": "liquefaction \"Siemens 32 MW\", string 3 subcooling \"Siemens 65 MW\"."
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 134,
+   "numbers": [
+    "18"
+   ],
+   "text": "available at the shaft and shall be expressed in watts (W).\" (law.resource.org copy, read 18 Dec)."
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 136,
+   "numbers": [
+    "180 MW",
+    "65 MW",
+    "32 MW",
+    "16 MW"
+   ],
+   "text": "installed power of approximately 180 MW\"; \"2 \u00d7 65 MW + 32 MW for refrigeration\"; \"one drive of 16 MW for N2 removal\"."
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 143,
+   "numbers": [
+    "32.00 MW",
+    "32.99 MW"
+   ],
+   "text": "USD/h**, the LR motor stays the only active machine limit (32.00 MWe instead of 32.99 MWe), active set unchanged. The PR"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 144,
+   "numbers": [
+    "12 \u00b0C",
+    "57.2",
+    "53.6 MW"
+   ],
+   "text": "and SR motors are not active at Tsw 12 \u00b0C in either reading (57.2 and 53.6 MWe)."
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 158,
+   "numbers": [
+    "4 \u00b0C",
+    "50",
+    "100"
+   ],
+   "text": "water is assumed to be available at 4 \u00b0C, which is a typical and close to constant year-round temperature at 50\u2013100 m"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 161,
+   "numbers": [
+    "80"
+   ],
+   "text": "(`papers/oed-barentshavet-so-andre-miljokonsekvenser.pdf`): seawater \"tas \u2026 inn p\u00e5 ca. 80 meter under havoverflaten, og"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 162,
+   "numbers": [
+    "8\u00b0C"
+   ],
+   "text": "oppvarmes i anlegget til en overtemperatur p\u00e5 ca. 8\u00b0C grader f\u00f8r utslipp til sj\u00f8, dvs. at utsluppet kj\u00f8levann er konstant"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 163,
+   "numbers": [
+    "8\u00b0C",
+    "80",
+    "8 \u00b0C"
+   ],
+   "text": "8\u00b0C varmere enn inntatt vann.\" (taken in at about 80 m below the surface and heated by about 8 \u00b0C before discharge)."
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 166,
+   "numbers": [
+    "62 bar",
+    "12 \u00b0C",
+    "6 \u00b0C",
+    "10",
+    "12 \u00b0C"
+   ],
+   "text": "omlag 62 bar og 12 \u00b0C\" after seawater cooling. **Design seawater 6 \u00b0C; process side 10\u201312 \u00b0C.**"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 169,
+   "numbers": [
+    "6 \u00b0C"
+   ],
+   "text": "**Finding.** The 3/6/9 \u00b0C range is confirmed as the only sourced Hammerfest range; its nominal 6 \u00b0C equals Statoil's"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 180,
+   "numbers": [
+    "6 K",
+    "17,640.77",
+    "\u2212579.18",
+    "22.47",
+    "53.06",
+    "32.99"
+   ],
+   "text": "| 3 (6 K) | 9 | 17,640.77 | \u2212579.18 | 22.47 | 53.06 / 32.99 / 53.21 | unchanged |"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 182,
+   "numbers": [
+    "6 K",
+    "12",
+    "18,219.95",
+    "23.98",
+    "57.20",
+    "32.99"
+   ],
+   "text": "| 6 (6 K) nominal | 12 | 18,219.95 | 0 | 23.98 | 57.20 / 32.99 / 53.64 | 12 constraints |"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 183,
+   "numbers": [
+    "6 K",
+    "13",
+    "18,420.14",
+    "200.19",
+    "24.50",
+    "58.64"
+   ],
+   "text": "| 7 (6 K), B100 mid | 13 | 18,420.14 | +200.19 | 24.50 | 58.64 / 32.99 / 53.78 | unchanged |"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 184,
+   "numbers": [
+    "6 K",
+    "15",
+    "18,832.06",
+    "612.11",
+    "25.55",
+    "61.60"
+   ],
+   "text": "| 9 (6 K) | 15 | 18,832.06 | +612.11 | 25.55 | 61.60 / 32.99 / 54.08 | unchanged |"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 185,
+   "numbers": [
+    "11",
+    "6 K",
+    "17",
+    "19,260.40",
+    "1,040.45",
+    "26.64"
+   ],
+   "text": "| 11 (6 K), B100 hot | 17 | 19,260.40 | +1,040.45 | 26.64 | 64.68 / 32.99 / 54.38 | unchanged |"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 187,
+   "numbers": [
+    "200 USD",
+    "1.1 %"
+   ],
+   "text": "About 200 USD/h per K (1.1 % of J* per K). pr.cond stays active (PR discharge follows the condensing limit,"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 188,
+   "numbers": [
+    "22.5",
+    "26.6 bar",
+    "9.8",
+    "2.3 MW",
+    "17 \u00b0C"
+   ],
+   "text": "22.5 \u2192 26.6 bar); the PR motor margin shrinks from 9.8 to 2.3 MWe but does not bind up to Tsw 17 \u00b0C (it would bind with"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 189,
+   "numbers": [
+    "9, 10",
+    "17"
+   ],
+   "text": "the PR service load of item 2). At Tsw 9, 10 and 17 the PR condenser outlet sits exactly at its bubble point (site"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 190,
+   "numbers": [
+    "4 K",
+    "10"
+   ],
+   "text": "flash \"2P\" at the pr.cond limit; accepted). Treating the PR condenser approach as 4 K (Tsw 10 for PR only) would lower"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 191,
+   "numbers": [
+    "390 USD"
+   ],
+   "text": "J* by up to 390 USD/h; not modelled separately since v10 has one Tsw for all coolers."
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 203,
+   "numbers": [
+    "26",
+    "7 500 kW",
+    "26",
+    "8 900 kW",
+    "26"
+   ],
+   "text": "\"Ethane column boiler (26-HA-102) 7 500 kW\", \"Propane column boiler (26-HA-104) 8 900 kW\". System 26 is a"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 211,
+   "numbers": [
+    "25"
+   ],
+   "text": "- Not public: the make-up tie-ins of System 25. They are not on the redrawn P&ID, which shows only FF-1/2/3."
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 213,
+   "numbers": [
+    "26"
+   ],
+   "text": "**Finding.** C2 and C3 are produced on site by System 26 (K, two documents); N2 is produced by the air separation unit"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 220,
+   "numbers": [
+    "26",
+    "\u22121.09",
+    "\u22120.44"
+   ],
+   "text": "| PR \u2190 C3 (System 26) | \u22121.09 | \u22120.44 | unchanged |"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 221,
+   "numbers": [
+    "26",
+    "0.41",
+    "0.16"
+   ],
+   "text": "| PR \u2190 C2 (System 26) | +0.41 | +0.16 | unchanged |"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 222,
+   "numbers": [
+    "26",
+    "\u22120.80",
+    "\u22120.32"
+   ],
+   "text": "| LR \u2190 C3 (System 26) | \u22120.80 | \u22120.32 | unchanged |"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 223,
+   "numbers": [
+    "26",
+    "\u22120.19",
+    "\u22120.08"
+   ],
+   "text": "| LR \u2190 C2 (System 26) | \u22120.19 | \u22120.08 | unchanged |"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 224,
+   "numbers": [
+    "10.47",
+    "4.19"
+   ],
+   "text": "| SR \u2190 N2 (air separation) | +10.47 | +4.19 | unchanged |"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 225,
+   "numbers": [
+    "3.14",
+    "1.26"
+   ],
+   "text": "| SR \u2190 C1 | +3.14 | +1.26 | unchanged |"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 226,
+   "numbers": [
+    "27",
+    "26.63",
+    "10.65"
+   ],
+   "text": "| PR \u2190 System 27 stream (item 6) | +26.63 | +10.65 | unchanged |"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 227,
+   "numbers": [
+    "27.68",
+    "11.07"
+   ],
+   "text": "| PR \u2190 C1 | +27.68 | +11.07 | unchanged |"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 230,
+   "numbers": [
+    "\u2212163.3 USD",
+    "26"
+   ],
+   "text": "composition optimum (equipment/06, \u2212163.3 USD/h jointly), so **a System 26 propane (or C2/C3 mix) make-up is what makes"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 232,
+   "numbers": [
+    "2 bar"
+   ],
+   "text": "satisfy the minimum pressure of 2 bar\"); N2 make-up serves to replace SR losses, not to optimise. All methane-rich"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 239,
+   "numbers": [
+    "28",
+    "27"
+   ],
+   "text": "**Content.** Pak Risvan, 28 Nov (`context/feedback/2026-11-28-risvan-answers.md` l. 7): \"System 27 adalah Nitrogen"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 240,
+   "numbers": [
+    "27",
+    "27"
+   ],
+   "text": "Removal. Artinya, flow dari system 27 adalah product liquifikasi tanpa nitrogen.\" and 27 Nov"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 241,
+   "numbers": [
+    "27",
+    "27"
+   ],
+   "text": "(`2026-11-27-risvan-progress-report.md` l. 21\u201323): \"bukan 'PR from system 27', tp 'from system 27'\"; \"komposisi yg"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 243,
+   "numbers": [
+    "21"
+   ],
+   "text": "as System 21); nitrogen rejection is a gas-treatment step, so the label does not contradict him. Public NRU facts:"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 247,
+   "numbers": [
+    "27"
+   ],
+   "text": "PR composition\", is **overturned** by the 27 Nov remark that the stream has a composition different from PR."
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 251,
+   "numbers": [
+    "66",
+    "67",
+    "905, 545"
+   ],
+   "text": "into the PR LP vapour header just upstream of the LP suction drum pr-sd-lp (`src/pid.js` l. 66\u201367, point (905, 545) on"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 252,
+   "numbers": [
+    "900, 560"
+   ],
+   "text": "the header (900, 560)). At steady state the entry point does not change the loop composition; a small cold liquid flow"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 256,
+   "numbers": [
+    "23.98",
+    "24.29 bar",
+    "27.68"
+   ],
+   "text": "the PR condensing pressure (PR Ph 23.98 \u2192 24.29 bar a, pr.cond active). Pure methane instead gives +27.68: the C2/C3"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 257,
+   "numbers": [
+    "4 %",
+    "0.64 %"
+   ],
+   "text": "traces of the stream matter by 4 %, and 0.64 % N2 instead of 0 would change it by well under that (A13). FF-3 is"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 278,
+   "numbers": [
+    "632 t/h"
+   ],
+   "text": "machine inlet volume) are met together only by the v10 state; 632 t/h is a stand-alone closure and is not reachable"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 281,
+   "numbers": [
+    "26"
+   ],
+   "text": "- **pr-aux1/2 reading** \u00b7 R2 (PR chillers for Systems 26/27) as the working reading, R1 (internal economiser) as the"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 282,
+   "numbers": [
+    "26",
+    "131.9 t/h"
+   ],
+   "text": "alternative; neither added to v10 \u00b7 the line \"refrigeran ke heat exchanger 26-/27-\" and the 131.9 t/h imbalance of"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 284,
+   "numbers": [
+    "4 MW"
+   ],
+   "text": "duty (about 4 MW of compression) and recheck the PR motor at warm seawater."
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 286,
+   "numbers": [
+    "60034",
+    "34.70 USD"
+   ],
+   "text": "supplier and IEC 60034-1 \u00b7 electrical reading +34.70 USD/h, same active set."
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 293,
+   "numbers": [
+    "27"
+   ],
+   "text": "- **System 27 stream** \u00b7 N2-free liquefied product with v10's feed composition without N2, entering the PR LP header"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 294,
+   "numbers": [
+    "27",
+    "28"
+   ],
+   "text": "upstream of pr-sd-lp; public reading (ii) dropped \u00b7 supervisor's 27\u201328 Nov words, not contradicted by the public system"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 297,
+   "numbers": [
+    "0.02 bar"
+   ],
+   "text": "PR discharge pressure, the start is raised to the limit + 0.02 bar before solving \u00b7 without it v10 stops at the"
+  },
+  {
+   "file": "context/model-1812/WS6.md",
+   "line": 298,
+   "numbers": [
+    "12.5 \u00b0C"
+   ],
+   "text": "iteration limit (Tsw \u2265 12.5 \u00b0C, PR + C2 make-up); this explains the earlier failed Tsw + 3 case in"
+  },
+  {
+   "file": "context/model-1812/SEARCH-PROMPTS.md",
+   "line": 12,
+   "numbers": [
+    "200 USD"
+   ],
+   "text": "| P1 | Seawater intake temperature range at Melk\u00f8ya (seasonal) | Sets the disturbance range 3/6/9 \u00b0C (DECISIONS-PENDING D1); J* moves about 200 USD/h per K |"
+  },
+  {
+   "file": "context/model-1812/SEARCH-PROMPTS.md",
+   "line": 16,
+   "numbers": [
+    "65",
+    "32 MW",
+    "34.7 USD"
+   ],
+   "text": "| P5 | Whether the 2 \u00d7 65 + 32 MW motor ratings are shaft output or electrical input | Electrical reading raises J* by 34.7 USD/h (LR motor is an active constra"
+  }
+ ],
  "fail": [],
  "verdict": "PASS"
 }
