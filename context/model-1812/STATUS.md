@@ -8,7 +8,7 @@ _18 Dec 08:30 UTC_ Started 18 Dec: reading v10 composition code, equipment/06 an
 
 ## WS2a
 
-not started
+_18 Dec 08:39 UTC_ Shared unit model (equipment/tools/ws2a/ff.py: IEC 60534 valve, PR mixing at the stream-map injection point, inventory/composition dynamics; steps.py: steps 1-12, IPOPT unit problem, grid check, SOC candidates, SIMC/ZN, leak test) runs for FF-1. FF-1 nominal: R* = 2.5e-6 (inventory band active), J_unit 1.06 USD/h over a 7-day cycle at the emissions-based loss; the inventory CV is the only candidate feasible in 54/60 cases (worst loss 0.20 USD/h). v10 seawater points (Tsw 9/15) running. Next: README generator, FF-2, FF-3.
 
 ## WS2b
 
