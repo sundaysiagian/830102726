@@ -41,6 +41,7 @@ import ws4_common as W
 from soc_robust import *          # Program, resume, load, col, np, LocalR, design_h, check, solve_full, measured, CERR, ...
 
 MAXIT = 8
+DRAWS = int(os.environ.get('WS4_DRAWS', '0'))   # extra random error patterns per case for the final design
 SAFETY = 1.05                     # margin = 1.05 x deviation of the operating point from the reference value
 import soc_region
 _measured0 = soc_region.measured
@@ -49,7 +50,7 @@ _measured0 = soc_region.measured
 def measured(name):
     """soc_region.measured; with policy selectors_dT an exchanger end approach (dT0, dTN) is measured as the difference
     of two temperature elements, with the superheat error (same construction as superheat in soc_region.py)."""
-    if POLICY == 'selectors_dT' and name.endswith(('.dTN', '.dT0')):
+    if POLICY.endswith('_dT') and name.endswith(('.dTN', '.dT0')):
         return CERR['T']
     return _measured0(name)
 
@@ -123,9 +124,81 @@ class Struct:
     def run(self, P0, d, noise_sign, sign, n):
         L = self.L
         cn = np.array([sign(n, int(i)) for i in L.idx])
-        out = {}
         z, ctrl = L.simulate_r(self.H, d, noise=np.asarray(noise_sign) * L.noise_used, cnoise=cn, backoff=True)
         return z, ctrl
+
+    def _holdfun(self, idx):
+        key = tuple(int(i) for i in idx)
+        hf = self.__dict__.setdefault('_hf', {})
+        if key not in hf:
+            P = self.L.p
+            e = P.v[list(key)]
+            hf[key] = (ca.Function('e', [P.x], [e]), ca.Function('a', [P.x], [ca.jacobian(e, P.x)]))
+        return hf[key]
+
+    def pair(self, i):
+        """Rows of H ordered by the closed-loop gain from their setpoint to constraint row i at the reference: the
+        selector of i overrides the combination with the largest gain (the one whose input moves i most)."""
+        pp = self.__dict__.setdefault('_pair', {})
+        if i not in pp:
+            L, x, k = self.L, self.x, self.H.shape[0]
+            B = stack([L.a(x).sparse(), csc_matrix(self.H @ L.S)], format='csc')
+            rhs = np.zeros((B.shape[0], k))
+            rhs[-k:, :] = np.eye(k)
+            dz = splu(B).solve(rhs)
+            g = np.asarray(self._holdfun([i])[1](x).sparse().toarray()).ravel()
+            gain = g @ dz
+            pp[i] = (np.argsort(-abs(gain)).tolist(), gain.tolist())
+        return pp[i]
+
+    def run_override(self, P0, d, noise_sign, sign, n, extras, base_side):
+        """Base structure; every selector row i in extras is held at limit -+ error (with its error) and drops the
+        combination row extras[i] of H; the other combinations keep their setpoints."""
+        L, P = self.L, self.L.p
+        l, h = P.bounds(d)
+        il = [int(i) for i in L.idx]
+        t = L.t0.copy()
+        for i in P.ids + [P.ic]:
+            if i in il:
+                t[il.index(i)] = l[i]
+        for j, i in enumerate(il):
+            if P.lo[i] == P.hi[i]:
+                continue
+            e = measured(P.names[i])
+            if e is None:
+                continue
+            at_low = abs(t[j] - l[i]) <= abs(t[j] - h[i])
+            limit = l[i] if at_low else h[i]
+            err = CERR['motor'] * abs(limit) if e == 'motor' else e
+            t[j] = limit + (1. if at_low else -1.) * err - sign(n, i) * err
+        idx2 = sorted(il + list(extras))
+        tt = []
+        for i in idx2:
+            if i in extras:
+                sg = base_side[i]
+                lim = h[i] if sg > 0 else l[i]
+                err = err_of(P0.names[i], lim)
+                tt.append(lim - sg * err - sign(n, i) * err)
+            else:
+                tt.append(t[il.index(i)])
+        tt = np.array(tt)
+        keep = [q for q in range(self.H.shape[0]) if q not in extras.values()]
+        Hm = self.H[keep]
+        target = Hm @ L.y0 - Hm @ (np.asarray(noise_sign) * L.noise_used)
+        E, A = self._holdfun(idx2)
+        Jc = csc_matrix(Hm @ L.S)
+        z = self.x.copy()
+        for _ in range(25):
+            r = np.r_[col(E(z)) - tt, Hm @ z[L.sel] - target]
+            if max(abs(r)) < 1e-8:
+                return z, []
+            if not np.isfinite(r).all():
+                return None, []
+            try:
+                z = z - splu(stack([A(z).sparse(), Jc], format='csc')).solve(r)
+            except RuntimeError:
+                return None, []
+        return None, []
 
 
 def main():
@@ -146,7 +219,7 @@ def main():
         base_signs[(n, i)] = float(rng.choice([-1., 1.]))
         return base_signs[(n, i)]
 
-    out_regions, rows = [], {}
+    out_regions, rows, draws = [], {}, []
     for key, members in regions.items():
         rep = members[0]
         d = cases[rep]['d']
@@ -173,15 +246,23 @@ def main():
                     'extra', [P0.names[i] for i in extra], 'ok', s.ok, 'J', round(s.J, 2))
             return cache[k]
 
-        def evaluate(n, tight, sel_rows):
+        def evaluate(n, tight, sel_rows, ns=None, sgn=None):
             c = cases[n]
+            ns = c['noise_sign'] if ns is None else ns
+            sign_ = sign if sgn is None else sgn
             extra = set()
             path = []
+            over = {}
             for _ in range(4):
-                S = struct(tight, extra)
+                S = struct(tight, extra if not POLICY.startswith('override') else ())
                 if not S.ok:
                     return dict(status='reference infeasible', extra=[P0.names[i] for i in extra])
-                z, ctrl = S.run(P0, c['d'], c['noise_sign'], sign, n)
+                if POLICY.startswith('override'):
+                    for i in extra - set(over):
+                        over[i] = [q for q in S.pair(i)[0] if q not in over.values()][0]
+                    z, ctrl = S.run_override(P0, c['d'], ns, sign_, n, over, base_side)
+                else:
+                    z, ctrl = S.run(P0, c['d'], ns, sign_, n)
                 if z is None:
                     return dict(status='Newton failed', extra=[P0.names[i] for i in extra])
                 v = col(P0.V(z))
@@ -190,7 +271,7 @@ def main():
                 for i in sel_rows - extra:
                     sg = base_side.setdefault(i, side(P0, i, val0[i], d))
                     lim = hi[i] if sg > 0 else lo[i]
-                    meas = v[i] + sign(n, i) * err_of(P0.names[i], lim)
+                    meas = v[i] + sign_(n, i) * err_of(P0.names[i], lim)
                     exc = sg * (meas - (lim - sg * err_of(P0.names[i], lim)))
                     if exc > 1e-9:
                         trig[i] = exc
@@ -229,11 +310,11 @@ def main():
                 nm = P0.names[i]
                 if not physical(nm):
                     continue
-                if POLICY.startswith('selectors') and measured(nm) is not None and i not in sel_rows:
+                if POLICY.startswith(('selectors', 'override')) and measured(nm) is not None and i not in sel_rows:
                     sel_rows.add(i)
                     grew = True
                     continue
-                if POLICY.startswith('selectors') and i in sel_rows:
+                if POLICY.startswith(('selectors', 'override')) and i in sel_rows:
                     continue                            # crossed after its selector: kept visible in the result
                 sg = base_side.setdefault(i, side(P0, i, val0[i], d))
                 margin_ref = (hi0[i] - vref[i]) if sg > 0 else (vref[i] - lo0[i])
@@ -265,6 +346,15 @@ def main():
             hist.append(dict(iteration=MAXIT, margins={P0.names[i]: v for i, v in tight.items()}, selectors=[P0.names[i] for i in sel_rows],
                              failed=sum(r['status'] != 'compared' for r in res.values()), mean=float(np.mean(L)) if L else None,
                              worst=float(max(L)) if L else None, note='iteration limit'))
+        # final design under further random error patterns (both signs drawn anew for every case and draw)
+        for k in range(DRAWS):
+            def sgn_k(n, i, k=k):
+                return float(np.random.default_rng(np.random.SeedSequence([SIGNS_SEED, 99, k, n, i])).choice([-1., 1.]))
+            for n in members:
+                ns = np.random.default_rng(np.random.SeedSequence([SIGNS_SEED, 98, k, n])).choice([-1., 1.], len(S0.L.names))
+                r = evaluate(n, tight, sel_rows, ns=ns, sgn=sgn_k)
+                draws.append(dict(case=n, draw=k, status=r['status'], loss=r.get('loss'), crossed=r.get('crossed'), selectors=r.get('selectors')))
+            log('  draw', k, 'region', rep, 'failed', sum(x['status'] != 'compared' for x in draws if x['draw'] == k and x['case'] in members))
         # reference check: a negative loss means the reference optimiser missed a better point
         for n, r in res.items():
             if r.get('loss') is not None and r['loss'] < -1e-3:
@@ -275,6 +365,10 @@ def main():
         lam_of = {P0.names[i]: float(abs(Sb.lam[i])) for i in tight}
         sel_info = []
         for i in sel_rows:
+            if POLICY.startswith('override'):
+                order, gain = Sb.pair(i)
+                sel_info.append(dict(name=P0.names[i], overrides_H_row=order[0], gains=gain, H_row_order=order))
+                continue
             Ss = struct(tight, {i})
             sel_info.append(dict(name=P0.names[i], setpoint=Ss.s.get(i), J_region_with_selector=Ss.J, J_cost_at_rep=Ss.J - S0.J,
                                  error=err_of(P0.names[i], Ss.s.get(i))))
@@ -301,7 +395,12 @@ def main():
     old = [n for n, c in enumerate(cases) if c['optimum']['ok']]
     v23 = [rows[n]['both']['loss'] for n in old if rows[n]['both']['status'] == 'compared']
     summ['soc_json_23'] = dict(tested=len(old), feasible=len(v23), mean=float(np.mean(v23)) if v23 else None, worst=float(max(v23)) if v23 else None)
-    W.save(f'soc_{POLICY}_{LEVEL}', dict(method=__doc__, command=f'cd model/v10 && python3 -I ws4_soc.py {LEVEL} {POLICY}', level=LEVEL,
+    if DRAWS:
+        dv = [x['loss'] for x in draws if x['status'] == 'compared']
+        summ['draws'] = dict(draws=DRAWS, tested=len(draws), feasible=len(dv), mean=float(np.mean(dv)) if dv else None,
+                             worst=float(max(dv)) if dv else None,
+                             crossed=sorted({k for x in draws if x['status'] != 'compared' for k in (x.get('crossed') or {'status: ' + x['status']: 0})}))
+    W.save(f'soc_{POLICY}_{LEVEL}' + (f'_draws{DRAWS}' if DRAWS else ''), dict(draws=draws, method=__doc__, command='cd model/v10 && ' + (f'WS4_DRAWS={DRAWS} ' if DRAWS else '') + f'python3 -I ws4_soc.py {LEVEL} {POLICY}', level=LEVEL,
                                          policy=POLICY, constraint_errors=CERR, summary=summ, regions=out_regions, cases=rr))
     log('SUMMARY', json.dumps({k: v for k, v in summ.items()}, default=W._scalar))
 

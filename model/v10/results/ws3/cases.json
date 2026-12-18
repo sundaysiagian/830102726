@@ -678,6 +678,32 @@
     "reached": null,
     "gap": null
    }
+  },
+  "held_at_nominal_rebuilt": {
+   "PR | LR+SR": {
+    "ok": true,
+    "valid": true,
+    "status": "Solve_Succeeded",
+    "J": 17643.15017231641,
+    "gap": 2.3779529168205045,
+    "active": null
+   },
+   "PR+LR | SR": {
+    "ok": true,
+    "valid": false,
+    "status": "Solve_Succeeded",
+    "J": 17641.320647758483,
+    "gap": 0.5484283588921244,
+    "active": null
+   },
+   "PR | LR | SR": {
+    "ok": true,
+    "valid": true,
+    "status": "Solve_Succeeded",
+    "J": 17643.150204768295,
+    "gap": 2.3779853687046852,
+    "active": null
+   }
   }
  },
  "tsw15": {
@@ -1031,7 +1057,109 @@
    }
   },
   "seconds": 69.8,
-  "done": true
+  "done": true,
+  "held_at_nominal_path": {
+   "sub": {
+    "PR": {
+     "reached": 1.0,
+     "result": {
+      "status": "Solve_Succeeded",
+      "ok": true,
+      "violation": 4.680380527588568e-09,
+      "J": 7839.23194003425,
+      "y": {
+       "Tng2": 220.82011476957058,
+       "F.lr": 5605.1787527830675,
+       "F.sr": 6110.327398779665,
+       "lr.Ph": 20.439438091910134,
+       "sr.Ph": 60.00000000468038
+      },
+      "iters": 11,
+      "price": {
+       "Tng2": -272.8926578667803,
+       "F.lr": 0.6605156735971844,
+       "F.sr": 0.36766474633566976,
+       "lr.Ph": -143.01642414401587,
+       "sr.Ph": 23.119736429026023
+      }
+     }
+    },
+    "LR": {
+     "reached": null,
+     "failed_at": 0.1,
+     "status": "Infeasible_Problem_Detected",
+     "result": null
+    },
+    "SR": {
+     "reached": 1.0,
+     "result": {
+      "status": "Solve_Succeeded",
+      "ok": true,
+      "violation": 1.1777501640608534e-08,
+      "J": 6816.70826520716,
+      "y": {
+       "Tng3": 187.75103161891695,
+       "F.sr": 6110.327398779665,
+       "sr.Ph": 60.00000000468038
+      },
+      "iters": 11,
+      "price": {
+       "Tng3": 192.54578628143204,
+       "F.sr": -0.35115283549530774,
+       "sr.Ph": 46.982309909135545
+      }
+     }
+    }
+   },
+   "ok": false,
+   "J_sep": null
+  },
+  "groupings_held_at_nominal_path": {
+   "PR | LR+SR": {
+    "J": 19574.298097515726,
+    "status": "Infeasible_Problem_Detected",
+    "reached": null,
+    "gap": null
+   },
+   "PR+LR | SR": {
+    "J": 18832.65819461037,
+    "status": "Solve_Succeeded",
+    "reached": 1.0,
+    "gap": 0.5987348491253215
+   },
+   "PR | LR | SR": {
+    "J": 19482.64487590787,
+    "status": "Infeasible_Problem_Detected",
+    "reached": null,
+    "gap": null
+   }
+  },
+  "held_at_nominal_rebuilt": {
+   "PR | LR+SR": {
+    "ok": true,
+    "valid": true,
+    "status": "Solve_Succeeded",
+    "J": 18834.870268693085,
+    "gap": 2.8108089318411658,
+    "active": null
+   },
+   "PR+LR | SR": {
+    "ok": true,
+    "valid": true,
+    "status": "Solve_Succeeded",
+    "J": 18832.65819461037,
+    "gap": 0.5987348491253215,
+    "active": null
+   },
+   "PR | LR | SR": {
+    "ok": true,
+    "valid": true,
+    "status": "Solve_Succeeded",
+    "J": 18834.87026819233,
+    "gap": 2.810808431087935,
+    "active": null
+   }
+  }
  },
  "feed+5": {
   "d": [
@@ -1383,7 +1511,109 @@
    }
   },
   "seconds": 160.5,
-  "done": true
+  "done": true,
+  "held_at_nominal_path": {
+   "sub": {
+    "PR": {
+     "reached": 1.0,
+     "result": {
+      "status": "Solve_Succeeded",
+      "ok": true,
+      "violation": 4.680380527588568e-09,
+      "J": 7736.933663626223,
+      "y": {
+       "Tng2": 220.82011476957058,
+       "F.lr": 5885.437690422221,
+       "F.sr": 6415.843768718648,
+       "lr.Ph": 20.439438091910134,
+       "sr.Ph": 60.00000000468038
+      },
+      "iters": 12,
+      "price": {
+       "Tng2": -279.06030327940886,
+       "F.lr": 0.6168126983626772,
+       "F.sr": 0.34568924374625143,
+       "lr.Ph": -140.97200783372008,
+       "sr.Ph": 22.61114438387679
+      }
+     }
+    },
+    "LR": {
+     "reached": null,
+     "failed_at": 0.1,
+     "status": "Infeasible_Problem_Detected",
+     "result": null
+    },
+    "SR": {
+     "reached": 1.0,
+     "result": {
+      "status": "Solve_Succeeded",
+      "ok": true,
+      "violation": 1.1788586107286392e-08,
+      "J": 7230.98314992244,
+      "y": {
+       "Tng3": 187.75103161891695,
+       "F.sr": 6415.843768718648,
+       "sr.Ph": 60.00000000468038
+      },
+      "iters": 9,
+      "price": {
+       "Tng3": 546.6635017935407,
+       "F.sr": -2.190825620734728,
+       "sr.Ph": 46.52317261358367
+      }
+     }
+    }
+   },
+   "ok": false,
+   "J_sep": null
+  },
+  "groupings_held_at_nominal_path": {
+   "PR | LR+SR": {
+    "J": 19747.870664841554,
+    "status": "Infeasible_Problem_Detected",
+    "reached": null,
+    "gap": null
+   },
+   "PR+LR | SR": {
+    "J": 19474.347144113057,
+    "status": "Solve_Succeeded",
+    "reached": 1.0,
+    "gap": 12.649299612083269
+   },
+   "PR | LR | SR": {
+    "J": 19716.243544759407,
+    "status": "Infeasible_Problem_Detected",
+    "reached": null,
+    "gap": null
+   }
+  },
+  "held_at_nominal_rebuilt": {
+   "PR | LR+SR": {
+    "ok": false,
+    "valid": false,
+    "status": "Maximum_Iterations_Exceeded",
+    "J": null,
+    "gap": null,
+    "active": null
+   },
+   "PR+LR | SR": {
+    "ok": true,
+    "valid": true,
+    "status": "Solve_Succeeded",
+    "J": 19474.347144113,
+    "gap": 12.649299612025061,
+    "active": null
+   },
+   "PR | LR | SR": {
+    "ok": false,
+    "valid": false,
+    "status": "Infeasible_Problem_Detected",
+    "J": null,
+    "gap": null,
+    "active": null
+   }
+  }
  },
  "feed-5": {
   "d": [
@@ -1731,6 +1961,130 @@
    }
   },
   "seconds": 216.3,
-  "done": true
+  "done": true,
+  "held_at_nominal_path": {
+   "sub": {
+    "PR": {
+     "reached": 0.6,
+     "failed_at": 0.7,
+     "status": "Infeasible_Problem_Detected",
+     "result": {
+      "status": "Solve_Succeeded",
+      "ok": true,
+      "violation": 4.195563008124736e-09,
+      "J": 7266.911004679761,
+      "y": {
+       "Tng2": 221.3631335106499,
+       "F.lr": 5415.058909096936,
+       "F.sr": 5795.429349419416,
+       "lr.Ph": 20.758711680916175,
+       "sr.Ph": 60.00000000419556
+      },
+      "iters": 16,
+      "price": {
+       "Tng2": -2409.9289640771226,
+       "F.lr": -5.991718039116966,
+       "F.sr": 5.069354571338573,
+       "lr.Ph": -9923.457204393959,
+       "sr.Ph": 489.00994922038035
+      }
+     }
+    },
+    "LR": {
+     "reached": 1.0,
+     "result": {
+      "status": "Solve_Succeeded",
+      "ok": true,
+      "violation": 4.680380527588568e-09,
+      "J": 3969.9835595797076,
+      "y": {
+       "Tng2": 220.82011476957058,
+       "Tng3": 187.75103161891695,
+       "F.lr": 5324.919815143914,
+       "F.sr": 5804.8110288406815,
+       "lr.Ph": 20.439438091910134,
+       "sr.Ph": 60.00000000468038
+      },
+      "iters": 11,
+      "price": {
+       "Tng2": -1020.41055002923,
+       "Tng3": 681.2878624311602,
+       "F.lr": 6.799335533388167,
+       "F.sr": -1.7695765472479659,
+       "lr.Ph": 95.90013390980843,
+       "sr.Ph": 228.44546537010845
+      }
+     }
+    },
+    "SR": {
+     "reached": 1.0,
+     "result": {
+      "status": "Solve_Succeeded",
+      "ok": true,
+      "violation": 4.680380527588568e-09,
+      "J": 6407.2206705004,
+      "y": {
+       "Tng3": 187.75103161891695,
+       "F.sr": 5804.8110288406815,
+       "sr.Ph": 60.00000000468038
+      },
+      "iters": 12,
+      "price": {
+       "Tng3": -212.12219529480168,
+       "F.sr": 1.9795750364460432,
+       "sr.Ph": 47.17256206864961
+      }
+     }
+    }
+   },
+   "ok": false,
+   "J_sep": null
+  },
+  "groupings_held_at_nominal_path": {
+   "PR | LR+SR": {
+    "J": 19065.788460908137,
+    "status": "Infeasible_Problem_Detected",
+    "reached": 0.6,
+    "gap": null
+   },
+   "PR+LR | SR": {
+    "J": 17060.31112252877,
+    "status": "Solve_Succeeded",
+    "reached": 1.0,
+    "gap": 25.16185010794652
+   },
+   "PR | LR | SR": {
+    "J": 18950.51306018566,
+    "status": "Maximum_Iterations_Exceeded",
+    "reached": 0.6,
+    "gap": null
+   }
+  },
+  "held_at_nominal_rebuilt": {
+   "PR | LR+SR": {
+    "ok": true,
+    "valid": true,
+    "status": "Solve_Succeeded",
+    "J": 17128.36236690788,
+    "gap": 93.2130944870587,
+    "active": null
+   },
+   "PR+LR | SR": {
+    "ok": true,
+    "valid": true,
+    "status": "Solve_Succeeded",
+    "J": 17060.311122515348,
+    "gap": 25.161850094526017,
+    "active": null
+   },
+   "PR | LR | SR": {
+    "ok": true,
+    "valid": true,
+    "status": "Solve_Succeeded",
+    "J": 17147.582420560495,
+    "gap": 112.433148139673,
+    "active": null
+   }
+  }
  }
 }

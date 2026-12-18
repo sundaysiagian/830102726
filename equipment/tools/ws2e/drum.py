@@ -409,7 +409,8 @@ def dof_check(did, nom, ves):
             y += 100 * nom['vL'] / ves['V_N_m3'] * (u - L0) * dt
         res[sp] = dict(level=y, liquid_flow=u)
     dflow = abs(res[60.0]['liquid_flow'] - res[40.0]['liquid_flow'])
-    return dict(mv=1, holdup_without_ss_effect=1, ss_dof=0, setpoints=res, d_flow_mol_s=dflow,
+    nv = 1 if d['kind'] in ('thermo', 'aux') else 0                # acc / sep: no valve of their own, level floats
+    return dict(mv=nv, holdup_without_ss_effect=nv, ss_dof=0, setpoints=res, d_flow_mol_s=dflow,
                 d_J_USD_h=0.0, note='J of v10 has no holdup term; outlet flows at the two setpoints differ by '
                 f'{dflow:.2e} mol/s')
 
@@ -421,7 +422,11 @@ def composition_shift(did, nom):
     d = DRUMS[did]
     z = np.array(zloop('nominal', loop_of(d)))
     x = np.array((nom.get('sep') or {}).get('x') or nom.get('x_drum') or nom.get('x') or z)
-    return dict(x_drum=x.tolist(), z_loop=z.tolist(), dz_per_pct_charge=(-(x - z) * 0.01 / 0.99).tolist())
+    out = dict(x_drum=x.tolist(), z_loop=z.tolist(), dz_per_pct_charge=(-(x - z) * 0.01 / 0.99).tolist())
+    if nom.get('sep') and nom.get('x_drum'):                      # thermosiphon reading (b): dew-point liquid
+        xb = np.array(nom['x_drum'])
+        out.update(x_drum_b=xb.tolist(), dz_per_pct_charge_b=(-(xb - z) * 0.01 / 0.99).tolist())
+    return out
 
 
 # ------------------------------------------------------------------ run one drum

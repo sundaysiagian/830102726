@@ -315,8 +315,9 @@ def _m_suction(r):
     n = r['cases']['nominal']
     return ("- In = out; liquid drain L = 0 when the inlet is superheated (checked in every case).\n"
             f"- Pressure dynamics of the vapour volume of this level: dP/dt = Z R T / V_gas (F_in − F_out), V_gas = {r['assumptions']['V_gas']} m³ "
-            "(the emulator's buffer per pressure level, WS5) [ASUMSI]: an integrator from the flow difference, gain "
-            f"{r['control']['kp_bar_s_per_mol_s']:.3e} bar/s per mol/s at the base.\n"
+            "(the emulator's buffer per pressure level, WS5) [ASUMSI], gain "
+            f"{r['control']['kp_bar_s_per_mol_s']:.3e} bar/s per mol/s at the base; the compressor flow rises with P at a fixed speed, "
+            "so the pressure is self-regulating (first order, §12).\n"
             "- Carry-over: vapour velocity below the Souders–Brown limit u_max = K √((ρ_L − ρ_V)/ρ_V), ρ_L of the dew-point liquid "
             f"({f(n['rhoL_drop'], 1)} kg/m³).")
 
@@ -362,8 +363,8 @@ def _ves_suction(r):
     v = r['vessel']; A = r['assumptions']
     return ("Vessel [ASUMSI]: vertical knock-out drum sized so that the base vapour velocity is 80 % of the Souders–Brown limit "
             f"(K = {A['K_sb']} m/s): D = {f(v['D_m'], 2)} m, cross-section {f(v['A_m2'], 2)} m², u = {f(v['u_nom_m_s'], 3)} m/s vs "
-            f"u_max = {f(v['umax_m_s'], 3)} m/s. The pressure dynamics use the vapour volume of the whole level "
-            f"({A['V_gas']} m³, emulator buffer), not the drum alone.")
+            f"u_max = {f(v['umax_m_s'], 3)} m/s, height 3D [ASUMSI]. The pressure dynamics use the emulator's {A['V_gas']} m³ for the "
+            "level; §12 also gives them with this drum's vapour volume added.")
 
 
 VESSEL = dict(thermo=_ves_liquid, aux=_ves_liquid, acc=_ves_liquid, sep=_ves_liquid, suction=_ves_suction)
@@ -459,7 +460,11 @@ def OBJ(r):
             "(v10 has no holdup variable; Jensen & Skogestad 2009: a level with no steady-state effect is not a steady-state DOF). "
             "Check: the level model integrated to steady state at two level setpoints (40 % and 60 %) gives outlet flows that differ "
             f"by {d.get('d_flow_mol_s', 0.0):.1e} mol/s and ΔJ = 0. Steady-state DOF count: valve MVs {d['mv']} − holdups without "
-            f"steady-state effect {d['holdup_without_ss_effect']} = {d['ss_dof']}.\n\n" + COMPTEXT(r))
+            f"steady-state effect {d['holdup_without_ss_effect']} = {d['ss_dof']}"
+            + (". Without a valve of its own the level is not even an independent variable: it follows the loop charge, which "
+               "is fixed in a closed loop (Jensen & Skogestad 2007, Rules 1–2); the 40/60 % check stands for filling or draining "
+               "this drum at constant active charge, which does not change operation (same paper, §2.2)." if d['mv'] == 0 and r['definition']['kind'] != 'suction' else '.')
+            + "\n\n" + COMPTEXT(r))
 
 
 def COMPTEXT(r):
@@ -471,7 +476,9 @@ def COMPTEXT(r):
             " vs z = " + zs(cs['z_loop']) + "), so moving 1 % of the loop charge into this drum shifts the circulating composition "
             f"by Δz = {zs(dz)} (largest {['N2', 'C1', 'C2', 'C3'][big]}, {dz[big]:+.5f}). This is the mechanism of Jensen & Skogestad "
             "(2007), Remark 3 (two tanks of different composition), and it is a slow composition handle, not a steady-state DOF of "
-            "the plant at fixed composition. The loop charge itself is not public.")
+            "the plant at fixed composition. The loop charge itself is not public." +
+            (f" In reading (b) the drum holds the dew-point liquid ({zs(cs['x_drum_b'])}) and the shift is larger: "
+             f"Δz = {zs(cs['dz_per_pct_charge_b'])} per 1 % of the charge." if cs.get('x_drum_b') else ''))
 
 
 def _con_liq(r):

@@ -220,10 +220,40 @@ def nominal_path(names=None):
         save3('cases', res)
 
 
+def held_rebuild(names=None):
+    """Plant optimum with interface sets held at the mode I nominal, the model rebuilt at the held point with the
+    phase regime updated (loops.solve_free with fix): given the held interfaces the groups separate, so this is the
+    sum of the groups' separate optima, free of the fixed-regime limitation of the subsystem solves."""
+    res = load3('cases')
+    y0 = res['modeI']['ybar_opt']
+    B = loops.load('mode_I_released')
+    for name in names or [c for c in CASES if c != 'modeI']:
+        yn = nominal(y0, name)
+        out = {}
+        for gname, (Ys, Ds) in GROUPINGS.items():
+            p = at_d(B['p'], CASES[name])
+            fix = {y: yn[y] for y in Ys}
+            p = loops.with_fix(p, fix)
+            lim = plant.pr_limit(p)
+            if p['pr']['Ph'] < lim - 1e-3: p['pr'] = dict(p['pr'], Ph=lim + 0.02)
+            try:
+                m, r = loops.solve_free(p, extra=B['extra'], fix=fix, log=lambda *a: None)
+                ok = bool(r.get('ok')); J = r.get('J') if ok else None
+                out[gname] = dict(ok=ok, valid=r.get('valid'), status=r.get('status'), J=J,
+                                  gap=J - res[name]['J_central'] if ok else None, active=r.get('active'))
+            except Exception as e:
+                out[gname] = dict(ok=False, error=str(e)[:200])
+            print(name, gname, {k: out[gname].get(k) for k in ('ok', 'valid', 'status', 'J', 'gap')})
+        res = load3('cases')
+        res[name]['held_at_nominal_rebuilt'] = out
+        save3('cases', res)
+
+
 if __name__ == '__main__':
     what = sys.argv[1] if len(sys.argv) > 1 else 'cases'
     if what == 'cases': cases()
     elif what == 'path': nominal_path(sys.argv[2:] or None)
+    elif what == 'rebuilt': held_rebuild(sys.argv[2:] or None)
     elif what == 'admm':
         import ws3_admm; ws3_admm.run(sys.argv[2] if len(sys.argv) > 2 else 'modeI')
     elif what == 'prices':
