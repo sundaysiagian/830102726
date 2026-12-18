@@ -52,7 +52,7 @@ F0 = REL['r']['F']
 # value, status (Confirmed / Partial / Not yet), source
 A = {
     'M_over_F_s': (600.0, 'Not yet', '[ASUMSI] loop inventory = 600 s of circulation (model/v10/ratios.py); no public inventory for Hammerfest (context/research/2026-12-16-hammerfest-assumptions.md, notes)'),
-    'emis_kg_h': ((164.64 + 22.92) * 1000 / 8760, 'Partial', 'Equinor (2025), Arsrapport 2024 Hammerfest LNG, ch. 7 p. 7: cold vent + diffuse 164.64 t/y CH4 and 22.92 t/y nmVOC for the whole plant; used as an upper bound of the refrigerant losses'),
+    'emis_kg_h': ((164.64 + 22.92) * 1000 / 8760, 'Partial', 'Equinor, Årsrapport 2024 til Miljødirektoratet, Hammerfest LNG, ch. 7, p. 7 (papers/equinor-2024-arsrapport-hammerfest-lng.pdf): cold vent + diffuse 164.64 t/y CH4 and 22.92 t/y nmVOC for the whole plant; used as an upper bound of the refrigerant losses'),
     'loss_share': ('by inventory mass', 'Not yet', '[ASUMSI] whole-plant cold vent and diffuse emissions split over the three loops in proportion to their inventory mass'),
     'leak_kg': (9278.0, 'Confirmed', 'Havtil (2024), report 2023/809, p. 27: "Estimert total lekkasjemengde: 9278 kg" (SR circuit, 31 May 2023)'),
     'leak_rate_kg_s': (0.88, 'Confirmed', 'Havtil (2024), report 2023/809, p. 27: initial rate 0.77 kg/s, maximum 0.88 kg/s'),
@@ -240,17 +240,33 @@ def makeup_dir(u):
     return [r for r in MAKEUP['directions'] if r['tag'] == u][0]
 
 
+EXF = HERE / 'results' / 'v10_extend.json'
+EXT = json.loads(EXF.read_text()) if EXF.exists() else None
+
+
+def extend_points(u):
+    if not EXT: return []
+    q = [r for r in EXT['directions'] if r['tag'] == u]
+    return [(p['theta'], p['J'] - EXT['nominal']['J']) for p in (q[0]['points'] if q else []) if good(p)]
+
+
 def nominal_points(u):
+    """v10 points of the make-up direction: equipment/06 (theta <= 0.04) and v10_extend.json beyond 0.04."""
     r = makeup_dir(u)
-    return [(0.0, 0.0)] + [(p['theta'], p['J'] - MAKEUP['nominal']['J']) for p in r['points'] if good(p)]
+    pts = [(0.0, 0.0)] + [(p['theta'], p['J'] - MAKEUP['nominal']['J']) for p in r['points'] if good(p)]
+    tmax = max(p[0] for p in pts)
+    return pts + [p for p in extend_points(u) if p[0] > tmax + 1e-12]
 
 
 def fit(pts, deg=2):
-    """Least-squares polynomial through the origin: dJ = sum_k c_k theta^k, k = 1..deg."""
-    th = np.array([p[0] for p in pts]); y = np.array([p[1] for p in pts])
+    """Polynomial through the origin, dJ = sum_k c_k theta^k (k = 1..deg), least squares on the relative error
+    (weights 1/|dJ|) so that the small-theta points, where the optimum lies, are kept. Returns c and the largest
+    relative residual."""
+    th = np.array([p[0] for p in pts if p[0] > 0]); y = np.array([p[1] for p in pts if p[0] > 0])
+    w = 1 / np.maximum(np.abs(y), 1e-3)
     X = np.vstack([th ** k for k in range(1, deg + 1)]).T
-    c, *_ = np.linalg.lstsq(X, y, rcond=None)
-    res = y - X @ c
+    c, *_ = np.linalg.lstsq(X * w[:, None], y * w, rcond=None)
+    res = (y - X @ c) * w
     return c.tolist(), float(np.max(np.abs(res)))
 
 
@@ -262,9 +278,10 @@ def dist_row(tag):
 def disturbances(u):
     """Disturbance set of the unit: (tag, label, F_wild, cost coefficients, source composition shift, loss factor)."""
     U = UNITS[u]; c = U['loop']
-    cn, resn = fit(nominal_points(u))
+    cn, resn = fit(nominal_points(u), 3)
     s0 = dist_row('nominal')['dJdtheta_per_0p1pct'][u]
-    out = [dict(tag='nominal', label='nominal (seawater 6 degC, Tsw 12)', F=Floop(c, F0), c=cn, fit_res=resn, src='makeup runs (equipment/06)')]
+    thf = max(p[0] for p in nominal_points(u))
+    out = [dict(tag='nominal', label='nominal (seawater 6 degC, Tsw 12)', F=Floop(c, F0), c=cn, fit_res=resn, src='make-up runs (equipment/06) and v10_extend.json')]
     if SW:
         for case in SW['cases']:
             b = case['base']
@@ -285,22 +302,35 @@ def disturbances(u):
             if len(pts) < 2:
                 out.append(dict(tag=f'Tsw{case["Tsw"]}', label=lab, F=Floop(c, b['F']), c=None, src='theta points not solved'))
                 continue
-            cc = fit(pts)[0] if len(pts) >= 3 else None
-            if cc is None:      # one point: keep the nominal curvature ratio
-                th, y = pts[1]; k = cn[1] / cn[0]
-                a = y / (th + k * th ** 2); cc = [a, a * k]
-            out.append(dict(tag=f'Tsw{case["Tsw"]}', label=lab, F=Floop(c, b['F']), c=cc, pts=pts, src=src))
+            ratios = [y / dJ(cn, th) for th, y in pts[1:]]
+            sc = float(np.mean(ratios)); cc = [v * sc for v in cn]
+            src += f'; nominal curve scaled by {sc:.3f} (ratios ' + ', '.join(f'{r_:.3f}' for r_ in ratios) + ')'
+            out.append(dict(tag=f'Tsw{case["Tsw"]}', label=lab, F=Floop(c, b['F']), c=cc, pts=pts, scale=sc, src=src))
     for tag, label in (('feed-5', 'feed flow -5 %'), ('feed+5', 'feed flow +5 %'), ('N2-0.5', 'feed N2 -0.5 %-point'), ('N2+0.5', 'feed N2 +0.5 %-point')):
         r = dist_row(tag)
         s = r['dJdtheta_per_0p1pct'][u] if r else None
         if s is None: continue
         out.append(dict(tag=tag, label=label, F=Floop(c, r['base']['F']), c=[v * s / s0 for v in cn], scale=s / s0,
                         src='composition_dist (equipment/06): slope at theta 0.25 %, curve scaled'))
+    for d in out: d['thf'] = thf
     return out
 
 
-def dJ(c, theta):
-    return sum(ck * theta ** (k + 1) for k, ck in enumerate(c))
+def dJ(c, theta, thf=None):
+    """Fitted cost curve; beyond thf (largest v10 point) continued along its tangent (no v10 point there)."""
+    def poly(t): return sum(ck * t ** (k + 1) for k, ck in enumerate(c))
+    if thf is None: return poly(theta)
+    slope = sum((k + 1) * ck * thf ** k for k, ck in enumerate(c))
+    th = np.asarray(theta, float)
+    out = np.where(th <= thf, poly(np.minimum(th, thf)), poly(thf) + slope * (th - thf))
+    return float(out) if out.ndim == 0 else out
+
+
+def dJ_ca(c, theta, thf):
+    import casadi as ca
+    poly = lambda t: sum(ck * t ** (k + 1) for k, ck in enumerate(c))
+    slope = sum((k + 1) * ck * thf ** k for k, ck in enumerate(c))
+    return ca.if_else(theta <= thf, poly(theta), poly(thf) + slope * (theta - thf))
 
 
 # ------------------------------------------------------------------ inventory and cycle average (steps 3c, 7)
@@ -330,11 +360,11 @@ def theta_t(R, F, M, t):
     return 1 - np.exp(-R * F * t / M)
 
 
-def Jbar(c, R, F, M, T, direct=0.0):
+def Jbar(c, R, F, M, T, direct=0.0, thf=None):
     """Cycle-average cost: (1/T) int_0^T dJ*(theta(t)) dt + direct cost per unit R (USD/h per unit R) * R."""
     t = 0.5 * T * (GL_X + 1)
     th = theta_t(R, F, M, t)
-    return float(0.5 * np.sum(GL_W * dJ(c, th))) + direct * R
+    return float(0.5 * np.sum(GL_W * dJ(c, th, thf))) + direct * R
 
 
 def dzmax(u, zsrc=None):

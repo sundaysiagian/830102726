@@ -146,14 +146,14 @@ def problem(u, S):
 
 def unit_opt(u, d, L, P, inv, multistart=True):
     """Step 10: IPOPT on min_R J_unit(R) s.t. the step-8 constraints; R scaled by R_max."""
-    F = d['F']; M = AV['M_over_F_s'] * F
+    F = d['F']; M = inv['M']             # the loop inventory is a holdup: fixed under every disturbance
     lim = ff.limits(u, F, M, L, P['T'], Rphase=P['Rphase'], mmax=P['mmax'], msrc=P['msrc'])
     Rs = P['mmax'] / F
     r = ca.SX.sym('r')
     R = r * Rs
     t = 0.5 * P['T'] * (ff.GL_X + 1)
     th = [1 - ca.exp(-R * F * ti / M) for ti in t]
-    J = sum(0.5 * w * sum(ck * thi ** (k + 1) for k, ck in enumerate(d['c'])) for w, thi in zip(ff.GL_W, th)) + P['direct'] * R
+    J = sum(0.5 * w * ff.dJ_ca(d['c'], thi, d['thf']) for w, thi in zip(ff.GL_W, th)) + P['direct'] * R
     g, lbg, ubg, names = [], [], [], []
     for k, v in lim.items():
         if v is None: continue
@@ -179,18 +179,19 @@ def unit_opt(u, d, L, P, inv, multistart=True):
 
 
 def grid_check(u, d, L, P, best, n=4001):
-    F = d['F']; M = AV['M_over_F_s'] * F
+    inv = ff.inventory(u)
+    F = d['F']; M = inv['M']             # the loop inventory is a holdup: fixed under every disturbance
     lim = ff.limits(u, F, M, L, P['T'], Rphase=P['Rphase'], mmax=P['mmax'], msrc=P['msrc'])
     up = min(v for k, v in lim.items() if v is not None and k != 'inv_low')
     lo = max(0.0, lim['inv_low'])
     Rg = np.linspace(0, P['mmax'] / F, n)
-    Jg = np.array([ff.Jbar(d['c'], R, F, M, P['T'], P['direct']) for R in Rg])
+    Jg = np.array([ff.Jbar(d['c'], R, F, M, P['T'], P['direct'], d['thf']) for R in Rg])
     ok = (Rg >= lo - 1e-15) & (Rg <= up + 1e-15)
     if not ok.any(): return dict(feasible_points=0)
     i = np.argmin(np.where(ok, Jg, np.inf))
     # refine near the lower feasible bound
     Rf = np.linspace(lo, min(up, lo + 5 * (Rg[1] - Rg[0])), 2001)
-    Jf = np.array([ff.Jbar(d['c'], R, F, M, P['T'], P['direct']) for R in Rf])
+    Jf = np.array([ff.Jbar(d['c'], R, F, M, P['T'], P['direct'], d['thf']) for R in Rf])
     j = np.argmin(Jf)
     return dict(feasible_points=int(ok.sum()), R_grid=float(Rg[i]), J_grid=float(Jg[i]), R_fine=float(Rf[j]), J_fine=float(Jf[j]),
                 dR_ipopt_fine=(best['R'] - float(Rf[j])) if best else None, dJ_ipopt_fine=(best['J'] - float(Jf[j])) if best else None,
@@ -205,13 +206,14 @@ def steps_9_11(u, S, P):
     Rmax = P['mmax'] / F
     Rs = np.concatenate([[0.0], np.logspace(-7, math.log10(Rmax), 120)])
     Ls = np.concatenate([[0.0], np.logspace(-3, math.log10(max(P['losses']['leak'] * 3, 1.0)), 80)])
-    Z = np.array([[ff.Jbar(d0['c'], R, F, M, P['T'], P['direct']) for R in Rs] for _ in Ls[:1]])
+    Z = np.array([[ff.Jbar(d0['c'], R, F, M, P['T'], P['direct'], d0['thf']) for R in Rs] for _ in Ls[:1]])
     Z = np.repeat(Z, len(Ls), axis=0)        # J_unit does not depend on L; the constraints do
     lines = {k: [ff.limits(u, F, M, L, P['T'], Rphase=P['Rphase'], mmax=P['mmax'], msrc=P['msrc'])[k] for L in Ls]
              for k in ('inv_low', 'inv_high', 'valve', 'source', 'comp', 'rate', 'phase')}
-    th_fit = max(p[0] for p in ff.nominal_points(u))
+    th_fit = d0['thf']
     th_end = 1 - np.exp(-Rs * F * P['T'] / M)
-    Z[:, th_end > th_fit] = np.nan                      # outside the v10 points of the cost curve: not shown
+    th_show = max(th_fit, AV['dz_max'] / ff.dzmax(u))
+    Z[:, th_end > th_show] = np.nan                     # beyond the composition bound and the v10 points: not shown
     curve = [dict(R=float(R), J=float(z), theta_end=float(t_)) for R, z, t_ in zip(Rs, Z[0], th_end)]
     # steps 10-11 for every loss case and every disturbance
     opt = []
@@ -223,7 +225,7 @@ def steps_9_11(u, S, P):
             opt.append(dict(tag=d['tag'], loss_case=lt, L=L, **o, grid=g))
     return dict(step9=dict(R=Rs.tolist(), L=Ls.tolist(), J=Z[0].tolist(), lines=lines, curve=curve,
                            theta_fit_max=th_fit,
-                           note='J_unit depends on R only (loss at the loop composition does not move x); L moves the inventory lines; J not shown where theta at the end of the cycle exceeds the largest v10 point'),
+                           note='J_unit depends on R only (loss at the loop composition does not move x); L moves the inventory lines; J not shown where theta at the end of the cycle exceeds both the composition bound and the largest v10 point; between the largest v10 point and the bound the cost curve is continued along its tangent'),
                 step10_11=opt)
 
 
@@ -246,7 +248,7 @@ def policies(u, S, P):
     rows = []
     cases = [(d, lt, L) for d in P['D'] if d['c'] is not None and d['F'] is not None for lt, L in P['losses'].items()]
     for d, lt, L in cases:
-        F = d['F']; M = AV['M_over_F_s'] * F
+        F = d['F']; M = inv['M']             # the loop inventory is a holdup: fixed under every disturbance
         ref = unit_opt(u, d, L, P, inv, multistart=False)
         Jref = ref['best']['J'] if ref['best'] else None
         lim = ref['limits']
@@ -261,7 +263,7 @@ def policies(u, S, P):
             }
             for name, m in pol.items():
                 R = m / F
-                J = ff.Jbar(d['c'], R, F, M, T, P['direct'])
+                J = ff.Jbar(d['c'], R, F, M, T, P['direct'], d['thf'])
                 dM_end = (m - L) * T / M
                 viol = []
                 if R < lim['inv_low'] - 1e-15: viol.append(f'inventory end {100 * dM_end:.2f} % < -{100 * AV["dM_tol"]:.1f} %')
@@ -382,6 +384,32 @@ def figure(u, S, R9, P, R12):
     return str(f.relative_to(ff.ROOT))
 
 
+def sensitivity(u, S, P):
+    """R* and J_unit* at L0 (nominal disturbance) when one assumption is changed at a time."""
+    inv = S['step3']['inventory']; d0 = P['D'][0]; L0 = P['losses']['L0']
+    out = []
+    def one(name, val, **chg):
+        keep = {k: AV[k] for k in chg}
+        P2 = dict(P)
+        try:
+            for k, v in chg.items(): AV[k] = v
+            P2['T'] = AV['T_c_h'] * H_S
+            inv2 = dict(inv, M=AV['M_over_F_s'] * inv['F'])
+            L = L0        # the loss is the emissions-based mass rate: unchanged when every inventory scales together
+            F = d0['F']; M = inv2['M']
+            lim = ff.limits(u, F, M, L, P2['T'], Rphase=P['Rphase'], mmax=P['mmax'], msrc=P['msrc'])
+            R = max(0.0, lim['inv_low'])
+            J = ff.Jbar(d0['c'], R, F, M, P2['T'], P['direct'], d0['thf'])
+            out.append(dict(case=name, value=val, R=R, J=J, note='all three inventories scaled together; L0 unchanged' if 'M_over_F_s' in chg else ''))
+        finally:
+            for k, v in keep.items(): AV[k] = v
+    one('base', None)
+    for v in (24.0, 720.0): one('T_c_h', v, T_c_h=v)
+    for v in (300.0, 1200.0): one('M_over_F_s', v, M_over_F_s=v)
+    for v in (0.002, 0.02): one('dM_tol', v, dM_tol=v)
+    return out
+
+
 def run(u):
     t0 = time.perf_counter()
     S = steps_1_3(u)
@@ -394,6 +422,7 @@ def run(u):
     ctrl = control_loops(u, S, P)
     leak = leak_sim(u, S, P, ctrl)
     S['step12'] = dict(soc=pol, control=ctrl, leak=leak)
+    S['sensitivity'] = sensitivity(u, S, P)
     S['figure'] = figure(u, S, R9, P, dict(leak=leak))
     S['assumptions'] = {k: dict(value=v[0], status=v[1], source=v[2]) for k, v in ff.A.items()}
     S['seconds'] = time.perf_counter() - t0
