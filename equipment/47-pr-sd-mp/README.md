@@ -25,10 +25,10 @@ Closure: in = out, no drain, no heat exchange: mass, components and energy close
 ## 3. Model
 
 - In = out; liquid drain L = 0 when the inlet is superheated (checked in every case).
-- Pressure dynamics of the vapour volume of this level: dP/dt = Z R T / V_gas (F_in − F_out), V_gas = 42.4 m³ (the emulator's buffer per pressure level, WS5) [ASUMSI]: an integrator from the flow difference, gain 4.676e-04 bar/s per mol/s at the base.
+- Pressure dynamics of the vapour volume of this level: dP/dt = Z R T / V_gas (F_in − F_out), V_gas = 42.4 m³ (the emulator's buffer per pressure level, WS5) [ASUMSI], gain 4.676e-04 bar/s per mol/s at the base; the compressor flow rises with P at a fixed speed, so the pressure is self-regulating (first order, §12).
 - Carry-over: vapour velocity below the Souders–Brown limit u_max = K √((ρ_L − ρ_V)/ρ_V), ρ_L of the dew-point liquid (535.9 kg/m³).
 
-Vessel [ASUMSI]: vertical knock-out drum sized so that the base vapour velocity is 80 % of the Souders–Brown limit (K = 0.07 m/s): D = 9.17 m, cross-section 65.97 m², u = 0.335 m/s vs u_max = 0.418 m/s. The pressure dynamics use the vapour volume of the whole level (42.4 m³, emulator buffer), not the drum alone.
+Vessel [ASUMSI]: vertical knock-out drum sized so that the base vapour velocity is 80 % of the Souders–Brown limit (K = 0.07 m/s): D = 9.17 m, cross-section 65.97 m², u = 0.335 m/s vs u_max = 0.418 m/s, height 3D [ASUMSI]. The pressure dynamics use the emulator's 42.4 m³ for the level; §12 also gives them with this drum's vapour volume added.
 
 ## 4. Disturbances
 
