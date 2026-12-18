@@ -32,7 +32,7 @@ _18 Dec 18:49 UTC_ Done. Sum J_k = J* to 1e-11 at 5 cases. Coupling cost with in
 
 ## WS4
 
-_18 Dec 18:36 UTC_ Resumed after restart. Logs read: base 7/33 benchmark (mean 292.5, worst 566.4; 5/23 on the soc.json set, mean 397.7) and 26/33 instrument (mean 340.3, worst 945.9; 21/23); override selectors 4/33 at both levels (rejected); negative losses appear only on rejected points that cross limits, and the re-solve from them returns the stored reference J (references confirmed). Running: margins (robust setpoints) at benchmark and instrument; next selectors at instrument, then WS4.md.
+_18 Dec 18:56 UTC_ All variants run at benchmark and instrument: margins 5/33 and 10/33, selectors 4/33 and 4/33, override 4/33 and 4/33 (all worse than base 7/33 and 26/33; margins on inactive limits change the active set and diverge, selectors give non-physical closed-loop points). Loss is the back-off (predicted 527/345 USD/h, Tng4 dominant). Design level (T_LNG 0.4 K) + one robust setpoint on RPC-MP.UA (cost 0.45 USD/h): 33/33 feasible, mean 138.5, worst 280.2 USD/h; 125/132 on fresh error patterns (crossings <= 0.07). Running: margins sized on 4 extra patterns. WS4.md written.
 
 ## WS5
 

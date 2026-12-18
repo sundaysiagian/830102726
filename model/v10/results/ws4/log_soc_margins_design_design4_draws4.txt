@@ -1,0 +1,21 @@
+[  14 s]   struct rep 0 tight {} extra [] ok True J 18219.95
+[ 101 s]   design patterns 4 failed 2
+[ 101 s] region 0 it 0 failed 1 of 30 {'RPC-MP.UA': 0.0559} mean 138.9 max 281.4
+[ 103 s]   struct rep 0 tight {'RPC-MP.UA': np.float64(0.6763)} extra [] ok True J 18220.48
+[ 186 s]   design patterns 4 failed 2
+[ 186 s] region 0 it 1 failed 0 of 30 {'SCHX.dTN': 0.0295, 'lr.Pl': 0.0063} mean 140.3 max 280.1
+[ 188 s]   struct rep 0 tight {'RPC-MP.UA': np.float64(0.6763), 'SCHX.dTN': np.float64(0.8326), 'lr.Pl': np.float64(0.0654)} extra [] ok True J 18220.71
+[ 282 s]   design patterns 4 failed 0
+[ 282 s] region 0 it 2 failed 0 of 30 {} mean 142.1 max 283.5
+[ 301 s]   draw 0 region 0 failed 1
+[ 323 s]   draw 1 region 0 failed 0
+[ 345 s]   draw 2 region 0 failed 1
+[ 363 s]   draw 3 region 0 failed 3
+[ 367 s]   struct rep 13 tight {} extra [] ok True J 18047.82
+[ 376 s]   design patterns 4 failed 0
+[ 376 s] region 13 it 0 failed 0 of 3 {} mean 120.5 max 235.8
+[ 378 s]   draw 0 region 13 failed 0
+[ 379 s]   draw 1 region 13 failed 0
+[ 381 s]   draw 2 region 13 failed 0
+[ 383 s]   draw 3 region 13 failed 0
+[ 383 s] SUMMARY {"tested": 33, "feasible": 33, "failed": 0, "mean": 140.14411348052045, "worst": 283.496120325246, "minimum": 8.567080444991007, "failed_cases": {}, "soc_json_23": {"tested": 23, "feasible": 23, "mean": 132.83055937423453, "worst": 283.496120325246}, "draws": {"draws": 4, "tested": 132, "feasible": 127, "mean": 141.63834998158316, "worst": 303.51202898280826, "crossed": ["RPC-MP.UA", "RPC-MP.ordh5", "SCHX.dTN"]}}
