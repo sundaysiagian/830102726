@@ -121,11 +121,16 @@ Unit problem: min over the unit's flow of the interface price (step 7), bounded 
 
 ## 12. Self-optimising control
 
-Each candidate CV is held at its setpoint (a superheat at the limit + 1 K back-off), shifted by its measurement error (benchmark noise as in Verheyleweghen & Jäschke: flow 1 %, temperature 1 K, high-side pressure 1 bar; a flow ratio carries √2 % (two flow transmitters)), while every other operating variable of the plant is re-optimised, for the nominal case and four disturbances (seawater 3 and 9 °C, feed ±10 %); loss = J − J*(d). Every point is checked with the site flash.
+Each candidate CV is held at its setpoint (a superheat at the limit + 1 K back-off), shifted by its measurement error (benchmark noise as in Verheyleweghen & Jäschke: flow 1 %, temperature 1 K, low-side pressure 0.2 bar, high-side pressure 1 bar; a flow ratio carries √2 % (two flow transmitters); no candidate here is a low-side pressure), while every other operating variable of the plant is re-optimised, for the nominal case and four disturbances (seawater 3 and 9 °C, feed ±10 %); loss = J − J*(d). Every point is checked with the site flash.
 
-_SOC runs not available._
+| CV | Setpoint | Noise | Valid points | Worst loss, no noise (USD/h) | Worst loss with noise (USD/h) | Worst per case: nominal / sw 3 °C / sw 9 °C / feed −10 % / feed +10 % | Mean (USD/h) | Not valid |
+|---|---|---|---|---|---|---|---|---|
+| R:F.pr1 | 0.923 | 0.013 | 13/15 | 31.24 | 54.65 | 1.8 / 38.2 / 54.7 / 2.9 / 6.3 | 14.52 | feed-10 +0, feed-10 +0.01305 |
+| D:F.pr1|F.NGPC-MP | 8,440.107 | 84.401 | 9/15 | 99.72 | 124.56 | 1.0 / — / 67.3 / — / 124.6 | 50.38 | Tsw9 +0, Tsw9 +84.4, Tsw9 -84.4, feed-10 +0 … |
 
-SOC runs are not available for this unit. The superheat at the limit is the active constraint of this pressure level: held at 11 K (back-off for 1 K noise) it costs about 7.11 USD/h per K, the shadow price. The plant-level CV set for the four free directions is chosen together (WS4).
+Candidates of this unit not yet run in the plant (SOC test open for them): F.pr1.
+
+Candidates with points that are not valid (the hold is infeasible there, or IPOPT found no verified optimum): D:F.pr1|F.NGPC-MP (9/15), R:F.pr1 (13/15). The superheat at the limit is the active constraint of this pressure level: held at 11 K (back-off for 1 K noise) it costs about 7.11 USD/h per K, the shadow price. The plant-level CV set for the four free directions is chosen together (WS4).
 
 **Control loops and tuning** (SIMC τ_c = θ against Ziegler–Nichols; `equipment/tools/tuning.py` for the FOPTD loops):
 

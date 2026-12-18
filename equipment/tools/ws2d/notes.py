@@ -26,7 +26,7 @@ def soc_best(s):
 
 def soc_sentence(s, flow_cv, ratio_cv):
     full, rows = soc_best(s)
-    if not rows: return 'SOC runs are not available for this unit.'
+    if not rows: return 'The ranking of CVs for this unit waits for the SOC test.'
     by = {r['cv']: r for r in rows}
     out = []
     if full:

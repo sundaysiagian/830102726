@@ -6,7 +6,7 @@ Files: `code/run.py` (runs the steps for this unit), shared code in `equipment/t
 
 ## Results in one paragraph
 
-5,605.2 mol/s of LR liquid, subcooled by 55.1 K, let down from 18.439 to 2.263 bar a: -93.48 °C, vapour fraction 0.0659, choked (flashing) flow. Sized at 60 % opening (Kv 1,085 m³/h), the valve stays at 57.5–61.8 % over seawater 3–9 °C and feed ±10 %. Its flow off the plant optimum costs ΔJ ≈ 3.50e-04·ΔF² USD/h (+2.45 USD/h at +1.5 %); IPOPT on the unit DOF returns 5,605.0 mol/s against x* = 5,605.2 mol/s (grid and four starts agree). Loop: superheat of the LR return → lr-jt flow (SIMC).
+5,605.2 mol/s of LR liquid, subcooled by 55.1 K, let down from 18.439 to 2.263 bar a: -93.48 °C, vapour fraction 0.0659, choked (flashing) flow. Sized at 60 % opening (Kv 1,085 m³/h), the valve stays at 57.5–61.8 % over seawater 3–9 °C and feed ±10 %. Its flow off the plant optimum costs ΔJ ≈ 3.50e-04·ΔF² USD/h (+2.45 USD/h at +1.5 %); IPOPT on the unit DOF returns 5,605.0 mol/s against x* = 5,605.2 mol/s (grid and four starts agree). Best single CV: SH:lr (worst loss 26.65 USD/h with noise). Loop: superheat of the LR return → lr-jt flow (SIMC).
 
 ## 1. Inputs
 
@@ -87,6 +87,19 @@ Price of the unit's flow `F.lr` (x* = 5,605.2 mol/s, step δ = 28.03 mol/s, poin
 | 2 | 5,661.2 | 18,221.043 | 1.091 | fast |
 | 3 | 5,689.3 | 18,222.399 | 2.447 | fast |
 
+Wide sweep (the flow held at x*(1 ± 2 … 35 %), outward from the optimum with warm starts): valid from -35 % to 5 %.
+
+| Flow / x* − 1 | F (mol/s) | Valid | J − J* (USD/h) | Opening (%) | Limits that change |
+|---|---|---|---|---|---|
+| -35 % | 3,643.4 | yes | — | — | — |
+| -20 % | 4,484.1 | yes | 437.64 | 55.1 | pr.motor+, −lr.motor+, −sr.Ph+ |
+| -10 % | 5,044.7 | yes | 137.62 | 57.0 | lr.Pl-, −lr.motor+, −lr.superheat- |
+| -5 % | 5,324.9 | yes | 28.28 | 57.1 | — |
+| -2 % | 5,493.1 | yes | 4.45 | 58.9 | — |
+| 0 % | 5,605.2 | yes | 0.00 | 60.0 | −LCHX.UA+, −NGPC-LP.UA+, −NGPC-MP.UA+, −SCHX.UA+, −Tng4+, −lr.motor+, −lr.superheat-, −pr.cond-, −pr1.superheat-, −pr2.superheat-, −sr.Ph+, −sr.superheat- |
+| 2 % | 5,717.3 | yes | 4.37 | 61.1 | — |
+| 5 % | 5,885.4 | yes | — | — | — |
+
 ## 8. Constraints
 
 Opening 10–90 % [ASUMSI] (flow 793–18,125 mol/s at the mode I inlet state); liquid at the inlet (55.1 K subcooled); two-phase outlet; superheat ≥ 10 K at the shell exit (active, held in every v10 point); LR motor 32 MW shaft (active in v10).
@@ -109,11 +122,15 @@ Unit problem: min over the unit's flow of the interface price (step 7), bounded 
 
 ## 12. Self-optimising control
 
-Each candidate CV is held at its setpoint (an active limit with a back-off equal to its noise), shifted by its measurement error (benchmark noise as in Verheyleweghen & Jäschke: flow 1 %, temperature 1 K, high-side pressure 1 bar; a flow ratio carries √2 % (two flow transmitters)), every other operating variable of the plant re-optimised, for the nominal case and four disturbances; loss = J − J*(d), every point checked with the site flash.
+Each candidate CV is held at its setpoint (an active limit with a back-off equal to its noise), shifted by its measurement error (benchmark noise as in Verheyleweghen & Jäschke: flow 1 %, temperature 1 K, low-side pressure 0.2 bar, high-side pressure 1 bar; a flow ratio carries √2 % (two flow transmitters); no candidate here is a low-side pressure), every other operating variable of the plant re-optimised, for the nominal case and four disturbances; loss = J − J*(d), every point checked with the site flash.
 
-_SOC runs not available._
+| CV | Setpoint | Noise | Valid points | Worst loss, no noise (USD/h) | Worst loss with noise (USD/h) | Worst per case: nominal / sw 3 °C / sw 9 °C / feed −10 % / feed +10 % | Mean (USD/h) | Not valid |
+|---|---|---|---|---|---|---|---|---|
+| SH:lr | 11.000 | 1.000 | 15/15 | 12.27 | 26.65 | 12.3 / 11.8 / 12.9 / 6.4 / 26.6 | 7.05 | — |
+| F.lr | 5,605.179 | 56.052 | 15/15 | 135.02 | 135.02 | 1.1 / 4.7 / 5.9 / 135.0 / 59.8 | 27.24 | — |
+| R:F.lr | 0.543 | 0.008 | 12/15 | 271.37 | 706.02 | 2.2 / 6.7 / 8.8 / 706.0 / — | 88.40 | feed+10 +0, feed+10 +0.007676, feed+10 -0.007676 |
 
-SOC runs are not available for this unit.
+Ranked by worst loss over candidates that are valid in every point: **SH:lr** 26.65 USD/h (no noise 12.27); **F.lr** 135.02 USD/h (no noise 135.02). Candidates with points that are not valid (the hold is infeasible there, or IPOPT found no verified optimum): R:F.lr (12/15). Held as a flow the unit cannot follow a ±10 % feed change (feed −10 % 135.0, feed +10 % 59.8 USD/h); held as a ratio to the feed the worst loss is 706.02 USD/h.
 
 **Control loops and tuning** (SIMC τ_c = θ against Ziegler–Nichols; `equipment/tools/tuning.py` for the FOPTD loops):
 
@@ -152,3 +169,4 @@ Status: **Confirmed** = a source quote matches the number and its use; **Partial
 | 17 | Opening limits | 10–90 % | Not yet | [ASUMSI] usual control range |
 | 18 | Price curvature of the unit flow | 3.496e-04 USD/h per (mol/s)² | Partial | this unit, step 7 (v10 re-optimised) |
 | 19 | Unit optimum F* (IPOPT) vs plant x* | 5,604.99 vs 5,605.18 mol/s | Partial | this unit, steps 10–11 |
+| 20 | Best single CV of the unit (worst loss with noise) | SH:lr: 26.65 USD/h | Partial | this unit, step 12 (v10 re-optimised, 5 cases × 3 noise points) |

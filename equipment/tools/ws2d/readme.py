@@ -38,7 +38,8 @@ def stream_table(rows):
 
 
 def soc_md(soc, exp=False):
-    if not soc['rows']: return '_SOC runs not available._'
+    if not soc['rows']: return ('**The SOC test of this unit is open.** No candidate has a complete set of plant runs '
+                                 '(5 cases × 3 noise points); the partial log `equipment/tools/ws2d/runs/socexp.log` is not evaluated.')
     t = ['| CV | Setpoint | Noise | Valid points | Worst loss, no noise (USD/h) | Worst loss with noise (USD/h) | '
          'Worst per case: nominal / sw 3 °C / sw 9 °C / feed −10 % / feed +10 % | Mean (USD/h) | Not valid |',
          '|---|---|---|---|---|---|---|---|---|']
@@ -48,7 +49,7 @@ def soc_md(soc, exp=False):
         t.append(f"| {r['cv']} | {f(r['setpoint'], 3)} | {f(r['sigma'], 3)} | {r['n_valid']}/{r['n']} | {f(r['worst_nonoise'])} | "
                  f"{f(r['worst'])} | {pc} | {f(r['mean'])} | {inv} |")
     if soc.get('not_run'):
-        t.append(f"\nCandidates of this unit not yet run in the plant: {', '.join(soc['not_run'])}.")
+        t.append(f"\nCandidates of this unit not yet run in the plant (SOC test open for them): {', '.join(soc['not_run'])}.")
     return '\n'.join(t)
 
 

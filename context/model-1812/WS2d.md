@@ -66,7 +66,8 @@ Expander 25-CT-101 vs JT bypass 25-PV-1282B (share φ of the SR through the expa
 | 1.00 | 17,835.1 | 17,708.3 | 1.054 | 511.7 |
 
 η 0.75 / 0.85 at φ = 1: benefit 480.4 / 542.8 USD/h. J_net lies below J* because the expander is a design change: a
-new machine with its own DOF φ and a generator credit, not an operating point of the v10 plant. It is not a loss;
+different let-down device (a new machine with its own DOF φ and a generator credit), not an operating point of the v10
+plant. J_net < J* is therefore not a negative loss and not a gain of the optimiser over J*;
 every SOC loss with the expander in line is measured against J_net*(d) of the plant with the expander. The optimum
 is the bound φ = 1: the expander takes the whole SR, the bypass trims and covers trips. With the expander F.sr rises
 6,110.3 → 6,217.4 mol/s and T_ng1–3 rise by 0.9–1.4 K while F.pr1 / F.pr2 fall: the cheaper SR refrigeration takes
@@ -74,11 +75,33 @@ duty from the warmer cycles.
 
 Expander under disturbances (φ = 1, η 0.80), benefit against the bypass optimum of the same case:
 seawater 3 °C 496.6, seawater 9 °C 527.0, feed +5 % 556.5 USD/h (active set of the bypass case in all three).
-EXPDIST
+Feed +10 %: 674.9 USD/h (by feed continuation, `runs/expcont.json`). Feed −5 %: the direct rebuild lands on another
+local optimum (benefit 188.0 USD/h, active set without sr.Ph and the LR motor); the continuation from the nominal
+expander optimum does not reach feed −5 % or −10 % (`reached` false in `runs/expcont.json`), so 188.0 USD/h is a lower
+bound and the expander at feed −10 % is open.
 
 ## Step 12 (SOC)
 
-SOCTEXT
+Method: each candidate CV is held at its setpoint (active limits with a back-off equal to the noise), shifted by
++0 / +n / −n of its measurement noise (Verheyleweghen & Jäschke benchmark: flow 1 %, temperature 1 K, low-side
+pressure 0.2 bar, high-side pressure 1 bar, flow ratio √2 %), in 5 cases (nominal, seawater 3 / 9 °C, feed ±10 %
+[ASUMSI]), every other operating variable re-optimised in v10; loss = J(held) − J*(d) of the same case. A point counts
+only with an audited optimum. Runs: `runs/soc_a.json` (lv1, lv3, lv2), `runs/soc_b.json` (lv4, lr-jt, sr-byp);
+per-unit tables in each README §12.
+
+| Unit | Best CV valid in all 15 points: worst loss with noise (USD/h) | Other candidates (worst loss, valid points) | SOC test open for |
+|---|---|---|---|
+| 25-sr-exp | — | — | all candidates (only 9 points of F.sr in `runs/socexp.log`, not evaluated) |
+| 26-sr-byp | SH:sr 179.29 (no noise 79.26) | R:F.sr 33.58 (12/15), F.sr 213.61 (12/15); both not valid at feed +10 % | sr.Ph |
+| 27-lr-jt | SH:lr 26.65 (no noise 12.27) | F.lr 135.02 (15/15), R:F.lr 706.02 (12/15) | — |
+| 28-lv1 | SH:pr1 23.01 (no noise 11.15) | R:F.NGPC-MP 41.49 (15/15), F.NGPC-MP 158.85 (15/15) | — |
+| 29-lv2 | — | R:F.NGPC-LP 6.17 (12/15, not valid at feed −10 %) | F.NGPC-LP, SH:pr2 |
+| 30-lv3 | — | R:F.pr1 54.65 (13/15), D:F.pr1−F.NGPC-MP 124.56 (9/15) | F.pr1 |
+| 31-lv4 | F.pr2 111.63 (no noise 96.75) | R:F.pr2 14.94 (12/15), D:F.pr2−F.NGPC-LP 103.58 (9/15) | — |
+
+Reading: where the superheat candidate was run it is the best self-optimising CV (the superheat at its limit is the
+active constraint of each evaporator level); held flows lose most at feed −10 %; flow ratios to the feed follow the feed
+well but lose validity at one feed extreme, where the hold is infeasible.
 
 ## Open
 
@@ -86,6 +109,10 @@ SOCTEXT
 - The difference CVs of lv3 / lv4 (F.pr − F.NGPC) cannot be rebuilt when the fast point fails the audit (Tsw 9 °C and
   feed −10 % cases); their SOC rows there are marked not valid rather than solved another way.
 - Feed ±10 % is an [ASUMSI] operating range.
+- Step 12 open: SOC with the expander in line (25-sr-exp, `v10runs.py socexp` did not finish; partial log only);
+  candidates sr.Ph (26), F.NGPC-LP and SH:pr2 (29), F.pr1 (30) not run; the not-valid points of the ratio and
+  difference CVs are not re-solved.
+- Expander at feed −5 % (lower bound 188.0 USD/h) and feed −10 % (no run reaches it).
 
 ## Decisions
 
@@ -100,3 +127,4 @@ SOCTEXT
 | SOC holds of the lv3 / lv4 differences | extra equality row, fast path only (no rebuild) | the rebuild path fixes plain variables only | the points where the fast path fails the audit stay not valid |
 | SOC runs split over two processes | `WS2D_SOC_UNITS` / `WS2D_SOC_NAME`, files `runs/soc_a.json`, `runs/soc_b.json`, merged in `steps.py` | time limit; each unit's rows are independent | none on the numbers |
 
+| Step 12 where runs are incomplete | the README states the SOC test as open for the unit or candidate; no partial set is ranked | a worst-case loss over an incomplete case set understates the loss | the ranking would rest on fewer cases than the other units |

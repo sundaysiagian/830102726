@@ -62,6 +62,7 @@ Under the plant disturbances (φ = 1, η 0.80), against the bypass optimum of th
 | Tsw15 | 18,832.1 | 18,305.0 | 527.0 | 1.059 | 1.006 | yes |
 | feed-5 | 17,035.1 | 16,847.2 | 188.0 | 0.991 | 0.942 | yes |
 | feed+5 | 19,461.7 | 18,905.2 | 556.5 | 1.117 | 1.061 | yes |
+| feed+10 | 20,833.4 | 20,158.5 | 674.9 | 1.192 | 1.132 | yes |
 
 ## 5. Manipulated variable
 
@@ -100,7 +101,7 @@ Left: plant cost of holding F.sr (as the bypass, unit 26). Right: J_net − J* a
 
 ## 10. Optimum (IPOPT)
 
-Unit problem: min over φ ∈ [0, 1] of J_net(φ) − J*, quadratic fit through the v10 points φ = 0.00, 0.25, 0.50, 0.75, 1.00 (12.16·φ² + -523.81·φ USD/h, rms 0.02). IPOPT: φ* = **1.000**, J_net − J* = -511.7 USD/h: the plant with the expander is a different design from the v10 basis, so this difference is the design benefit of the expander (511.7 USD/h), not a loss.
+Unit problem: min over φ ∈ [0, 1] of J_net(φ) − J*, quadratic fit through the v10 points φ = 0.00, 0.25, 0.50, 0.75, 1.00 (12.16·φ² − 523.81·φ USD/h, rms 0.02). IPOPT: φ* = **1.000**, J_net − J* = -511.7 USD/h: the plant with the expander is a different design from the v10 basis, so this difference is the design benefit of the expander (511.7 USD/h), not a loss.
 
 On its own DOF φ the plant cost falls monotonically from the bypass (φ = 0) to the full expander (φ = 1): the optimum is the upper bound φ = 1 (an active bound, no interior optimum), benefit 511.7 USD/h at η 0.80. F.sr at the optimum rises from 6,110.3 to 6,217.4 mol/s and the NG temperatures between the cycles rise (T_ng1 / T_ng2 / T_ng3 0.95 / 1.15 / 1.43 K) while F.pr1 / F.pr2 fall and the PR and LR suction pressures rise: the cheaper SR refrigeration takes duty from the warmer cycles. J_net lies below J* because the expander is a design change (a new machine with its own DOF φ and a generator credit), not an operating point of the v10 plant; it is not a loss, and every SOC loss with the expander is measured against J_net*(d) of the plant with the expander in line.
 
@@ -114,9 +115,9 @@ On its own DOF φ the plant cost falls monotonically from the bypass (φ = 0) to
 
 SOC with the expander in line (φ = 1, η 0.80): each candidate held at its setpoint ± noise (benchmark noise as in Verheyleweghen & Jäschke: flow 1 %, temperature 1 K, low-side pressure 0.2 bar, high-side pressure 1 bar; a flow ratio carries √2 % (two flow transmitters); no candidate here is a low-side pressure), every other operating variable re-optimised in the plant with the expander row; loss = J_net − J_net*(d).
 
-_SOC runs not available._
+**The SOC test of this unit is open.** No candidate has a complete set of plant runs (5 cases × 3 noise points); the partial log `equipment/tools/ws2d/runs/socexp.log` is not evaluated.
 
-SOC runs are not available for this unit.
+The ranking of CVs for this unit waits for the SOC test.
 
 **Control loops and tuning** (SIMC τ_c = θ against Ziegler–Nichols; `equipment/tools/tuning.py` for the FOPTD loops):
 

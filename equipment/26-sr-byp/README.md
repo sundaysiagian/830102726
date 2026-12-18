@@ -6,7 +6,7 @@ Files: `code/run.py` (runs the steps for this unit), shared code in `equipment/t
 
 ## Results in one paragraph
 
-6,110.3 mol/s of SR liquid, subcooled by 90.1 K, let down from 57.500 to 2.326 bar a: -158.97 °C, vapour fraction 0.0654, choked (flashing) flow. Sized at 60 % opening (Kv 440 m³/h), the valve stays at 57.3–64.7 % over seawater 3–9 °C and feed ±10 %. Its flow off the plant optimum costs ΔJ ≈ 2.89e-04·ΔF² USD/h (+2.38 USD/h at +1.5 %); IPOPT on the unit DOF returns 6,109.8 mol/s against x* = 6,110.3 mol/s (grid and four starts agree). Loop: superheat of the SR return or the SR high pressure → valve (SIMC); see step 12.
+6,110.3 mol/s of SR liquid, subcooled by 90.1 K, let down from 57.500 to 2.326 bar a: -158.97 °C, vapour fraction 0.0654, choked (flashing) flow. Sized at 60 % opening (Kv 440 m³/h), the valve stays at 57.3–64.7 % over seawater 3–9 °C and feed ±10 %. Its flow off the plant optimum costs ΔJ ≈ 2.89e-04·ΔF² USD/h (+2.38 USD/h at +1.5 %); IPOPT on the unit DOF returns 6,109.8 mol/s against x* = 6,110.3 mol/s (grid and four starts agree). Best single CV: SH:sr (worst loss 179.29 USD/h with noise). Loop: superheat of the SR return or the SR high pressure → valve (SIMC); see step 12.
 
 ## 1. Inputs
 
@@ -87,6 +87,19 @@ Price of the unit's flow `F.sr` (x* = 6,110.3 mol/s, step δ = 30.55 mol/s, poin
 | 2 | 6,171.4 | 18,221.016 | 1.064 | fast |
 | 3 | 6,202.0 | 18,222.329 | 2.377 | fast |
 
+Wide sweep (the flow held at x*(1 ± 2 … 35 %), outward from the optimum with warm starts): valid from -5 % to 35 %.
+
+| Flow / x* − 1 | F (mol/s) | Valid | J − J* (USD/h) | Opening (%) | Limits that change |
+|---|---|---|---|---|---|
+| -5 % | 5,804.8 | yes | — | — | — |
+| -2 % | 5,988.1 | yes | 4.45 | 59.5 | — |
+| 0 % | 6,110.3 | yes | 0.00 | 60.0 | −LCHX.UA+, −NGPC-LP.UA+, −NGPC-MP.UA+, −SCHX.UA+, −Tng4+, −lr.motor+, −lr.superheat-, −pr.cond-, −pr1.superheat-, −pr2.superheat-, −sr.Ph+, −sr.superheat- |
+| 2 % | 6,232.5 | yes | 4.19 | 60.5 | — |
+| 5 % | 6,415.8 | yes | 25.08 | 61.2 | — |
+| 10 % | 6,721.4 | yes | 94.82 | 62.4 | RPC-LP.lr6.valid- |
+| 20 % | 7,332.4 | yes | 542.52 | 64.7 | LCHX.sr5.valid-, −lr.motor+ |
+| 35 % | 8,248.9 | yes | — | — | — |
+
 ## 8. Constraints
 
 Opening 10–90 % [ASUMSI] (flow 864–19,759 mol/s at the mode I inlet state); liquid at the inlet (90.1 K subcooled); two-phase outlet; superheat ≥ 10 K at the shell exit (active, held in every v10 point); SR high pressure ≤ 60 bar (active).
@@ -109,11 +122,17 @@ Unit problem: min over the unit's flow of the interface price (step 7), bounded 
 
 ## 12. Self-optimising control
 
-Each candidate CV is held at its setpoint (an active limit with a back-off equal to its noise), shifted by its measurement error (benchmark noise as in Verheyleweghen & Jäschke: flow 1 %, temperature 1 K, high-side pressure 1 bar; a flow ratio carries √2 % (two flow transmitters)), every other operating variable of the plant re-optimised, for the nominal case and four disturbances; loss = J − J*(d), every point checked with the site flash.
+Each candidate CV is held at its setpoint (an active limit with a back-off equal to its noise), shifted by its measurement error (benchmark noise as in Verheyleweghen & Jäschke: flow 1 %, temperature 1 K, low-side pressure 0.2 bar, high-side pressure 1 bar; a flow ratio carries √2 % (two flow transmitters); no candidate here is a low-side pressure), every other operating variable of the plant re-optimised, for the nominal case and four disturbances; loss = J − J*(d), every point checked with the site flash.
 
-_SOC runs not available._
+| CV | Setpoint | Noise | Valid points | Worst loss, no noise (USD/h) | Worst loss with noise (USD/h) | Worst per case: nominal / sw 3 °C / sw 9 °C / feed −10 % / feed +10 % | Mean (USD/h) | Not valid |
+|---|---|---|---|---|---|---|---|---|
+| SH:sr | 11.000 | 1.000 | 15/15 | 79.26 | 179.29 | 71.9 / 78.7 / 65.8 / 179.3 / 12.4 | 38.98 | — |
+| R:F.sr | 0.592 | 0.008 | 12/15 | 0.60 | 33.58 | 2.2 / 4.8 / 5.2 / 33.6 / — | 4.58 | feed+10 +0, feed+10 +0.008367, feed+10 -0.008367 |
+| F.sr | 6,110.327 | 61.103 | 12/15 | 213.61 | 213.61 | 1.1 / 3.1 / 3.4 / 213.6 / — | 46.01 | feed+10 +0, feed+10 +61.1, feed+10 -61.1 |
 
-SOC runs are not available for this unit.
+Candidates of this unit not yet run in the plant (SOC test open for them): sr.Ph.
+
+Ranked by worst loss over candidates that are valid in every point: **SH:sr** 179.29 USD/h (no noise 79.26). Candidates with points that are not valid (the hold is infeasible there, or IPOPT found no verified optimum): F.sr (12/15), R:F.sr (12/15). Held as a flow the unit cannot follow a ±10 % feed change (feed −10 % 213.6, feed +10 % — USD/h); held as a ratio to the feed the worst loss is 33.58 USD/h.
 
 **Control loops and tuning** (SIMC τ_c = θ against Ziegler–Nichols; `equipment/tools/tuning.py` for the FOPTD loops):
 
@@ -152,5 +171,6 @@ Status: **Confirmed** = a source quote matches the number and its use; **Partial
 | 17 | Opening limits | 10–90 % | Not yet | [ASUMSI] usual control range |
 | 18 | Price curvature of the unit flow | 2.894e-04 USD/h per (mol/s)² | Partial | this unit, step 7 (v10 re-optimised) |
 | 19 | Unit optimum F* (IPOPT) vs plant x* | 6,109.84 vs 6,110.33 mol/s | Partial | this unit, steps 10–11 |
-| 20 | Tag and function | 25-PV-1282B, let-down to 3.1 barg, parallel to 25-CT-101 | Confirmed | Havtil (2024), investigation report 2023/809, §4.1 p. 10 (context/papers/hammerfest-plant-sources.md) |
-| 21 | SR high pressure | 60 bar a (limit, active) | Partial | v10 sr.Ph upper bound; Havtil (2024) p. 11: about 43 barg upstream of 25-CT-101 in a May 2023 snapshot |
+| 20 | Best single CV of the unit (worst loss with noise) | SH:sr: 179.29 USD/h | Partial | this unit, step 12 (v10 re-optimised, 5 cases × 3 noise points) |
+| 21 | Tag and function | 25-PV-1282B, let-down to 3.1 barg, parallel to 25-CT-101 | Confirmed | Havtil (2024), investigation report 2023/809, §4.1 p. 10 (context/papers/hammerfest-plant-sources.md) |
+| 22 | SR high pressure | 60 bar a (limit, active) | Partial | v10 sr.Ph upper bound; Havtil (2024) p. 11: about 43 barg upstream of 25-CT-101 in a May 2023 snapshot |

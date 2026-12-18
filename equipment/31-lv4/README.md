@@ -6,7 +6,7 @@ Files: `code/run.py` (runs the steps for this unit), shared code in `equipment/t
 
 ## Results in one paragraph
 
-4,193.2 mol/s of PR liquid, subcooled by 62.4 K, let down from 22.479 to 3.109 bar a: -57.50 °C, vapour fraction 0.0339, choked (flashing) flow. Sized at 60 % opening (Kv 821 m³/h), the valve stays at 56.4–63.5 % over seawater 3–9 °C and feed ±10 %. Its own DOF (the flow) costs ΔJ ≈ 1.54e-04·ΔF² USD/h when held off the plant optimum (v10 re-optimised; +0.60 USD/h at +1.5 %); the unit optimum by IPOPT is 4,193.0 mol/s against x* = 4,193.2 mol/s, confirmed by a grid and four starts. Regulatory loop: opening → level of td4 (SIMC).
+4,193.2 mol/s of PR liquid, subcooled by 62.4 K, let down from 22.479 to 3.109 bar a: -57.50 °C, vapour fraction 0.0339, choked (flashing) flow. Sized at 60 % opening (Kv 821 m³/h), the valve stays at 56.4–63.5 % over seawater 3–9 °C and feed ±10 %. Its own DOF (the flow) costs ΔJ ≈ 1.54e-04·ΔF² USD/h when held off the plant optimum (v10 re-optimised; +0.60 USD/h at +1.5 %); the unit optimum by IPOPT is 4,193.0 mol/s against x* = 4,193.2 mol/s, confirmed by a grid and four starts. Best single CV of this valve: F.pr2 (worst loss 111.63 USD/h with noise). Regulatory loop: opening → level of td4 (SIMC).
 
 ## 1. Inputs
 
@@ -121,11 +121,15 @@ Unit problem: min over the unit's flow of the interface price (step 7), bounded 
 
 ## 12. Self-optimising control
 
-Each candidate CV is held at its setpoint (a superheat at the limit + 1 K back-off), shifted by its measurement error (benchmark noise as in Verheyleweghen & Jäschke: flow 1 %, temperature 1 K, high-side pressure 1 bar; a flow ratio carries √2 % (two flow transmitters)), while every other operating variable of the plant is re-optimised, for the nominal case and four disturbances (seawater 3 and 9 °C, feed ±10 %); loss = J − J*(d). Every point is checked with the site flash.
+Each candidate CV is held at its setpoint (a superheat at the limit + 1 K back-off), shifted by its measurement error (benchmark noise as in Verheyleweghen & Jäschke: flow 1 %, temperature 1 K, low-side pressure 0.2 bar, high-side pressure 1 bar; a flow ratio carries √2 % (two flow transmitters); no candidate here is a low-side pressure), while every other operating variable of the plant is re-optimised, for the nominal case and four disturbances (seawater 3 and 9 °C, feed ±10 %); loss = J − J*(d). Every point is checked with the site flash.
 
-_SOC runs not available._
+| CV | Setpoint | Noise | Valid points | Worst loss, no noise (USD/h) | Worst loss with noise (USD/h) | Worst per case: nominal / sw 3 °C / sw 9 °C / feed −10 % / feed +10 % | Mean (USD/h) | Not valid |
+|---|---|---|---|---|---|---|---|---|
+| F.pr2 | 5,447.049 | 54.470 | 15/15 | 96.75 | 111.63 | 0.4 / 4.2 / 5.1 / 102.4 / 111.6 | 38.57 | — |
+| R:F.pr2 | 0.527 | 0.007 | 12/15 | 7.84 | 14.94 | 0.7 / 5.2 / 6.3 / — / 14.9 | 3.73 | feed-10 +0, feed-10 +0.007459, feed-10 -0.007459 |
+| D:F.pr2|F.NGPC-LP | 4,193.187 | 41.932 | 9/15 | 89.93 | 103.58 | 0.3 / — / 3.5 / — / 103.6 | 30.83 | Tsw9 +0, Tsw9 +41.93, Tsw9 -41.93, feed-10 +0 … |
 
-SOC runs are not available for this unit. The superheat at the limit is the active constraint of this pressure level: held at 11 K (back-off for 1 K noise) it costs about 7.59 USD/h per K, the shadow price. The plant-level CV set for the four free directions is chosen together (WS4).
+Ranked by worst loss over candidates that are valid in every point: **F.pr2** 111.63 USD/h (no noise 96.75). Candidates with points that are not valid (the hold is infeasible there, or IPOPT found no verified optimum): D:F.pr2|F.NGPC-LP (9/15), R:F.pr2 (12/15). The superheat at the limit is the active constraint of this pressure level: held at 11 K (back-off for 1 K noise) it costs about 7.59 USD/h per K, the shadow price. The plant-level CV set for the four free directions is chosen together (WS4).
 
 **Control loops and tuning** (SIMC τ_c = θ against Ziegler–Nichols; `equipment/tools/tuning.py` for the FOPTD loops):
 
@@ -172,3 +176,4 @@ Status: **Confirmed** = a source quote matches the number and its use; **Partial
 | 21 | Drum liquid surface A | 8.0 m² | Not yet | [ASUMSI] no public drum data |
 | 22 | Level loop delay | 3 s | Not yet | [ASUMSI] actuator 2 s + transmitter 1 s |
 | 23 | Level loop SIMC K_c / τ_I | 142.9 %/m / 24.0 s | Partial | Skogestad (2003), J. Process Control 13, 291–309, with the two [ASUMSI] above |
+| 24 | Best single CV of the unit (worst loss with noise) | F.pr2: 111.63 USD/h | Partial | this unit, step 12 (v10 re-optimised, 5 cases × 3 noise points) |

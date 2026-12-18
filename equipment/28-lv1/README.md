@@ -6,7 +6,7 @@ Files: `code/run.py` (runs the steps for this unit), shared code in `equipment/t
 
 ## Results in one paragraph
 
-1,089.3 mol/s of PR liquid, subcooled by 30.7 K, let down from 22.979 to 8.761 bar a: -26.52 °C, vapour fraction 0.0519, choked (flashing) flow. Sized at 60 % opening (Kv 263 m³/h), the valve stays at 56.0–62.8 % over seawater 3–9 °C and feed ±10 %. Its own DOF (the flow) costs ΔJ ≈ 4.87e-03·ΔF² USD/h when held off the plant optimum (v10 re-optimised; +1.30 USD/h at +1.5 %); the unit optimum by IPOPT is 1,089.3 mol/s against x* = 1,089.3 mol/s, confirmed by a grid and four starts. Best single CV of this valve: R:F.NGPC-MP (worst loss 41.49 USD/h with noise). Regulatory loop: opening → level of td1 (SIMC).
+1,089.3 mol/s of PR liquid, subcooled by 30.7 K, let down from 22.979 to 8.761 bar a: -26.52 °C, vapour fraction 0.0519, choked (flashing) flow. Sized at 60 % opening (Kv 263 m³/h), the valve stays at 56.0–62.8 % over seawater 3–9 °C and feed ±10 %. Its own DOF (the flow) costs ΔJ ≈ 4.87e-03·ΔF² USD/h when held off the plant optimum (v10 re-optimised; +1.30 USD/h at +1.5 %); the unit optimum by IPOPT is 1,089.3 mol/s against x* = 1,089.3 mol/s, confirmed by a grid and four starts. Best single CV of this valve: SH:pr1 (worst loss 23.01 USD/h with noise). Regulatory loop: opening → level of td1 (SIMC).
 
 ## 1. Inputs
 
@@ -128,12 +128,11 @@ Each candidate CV is held at its setpoint (a superheat at the limit + 1 K back-o
 
 | CV | Setpoint | Noise | Valid points | Worst loss, no noise (USD/h) | Worst loss with noise (USD/h) | Worst per case: nominal / sw 3 °C / sw 9 °C / feed −10 % / feed +10 % | Mean (USD/h) | Not valid |
 |---|---|---|---|---|---|---|---|---|
+| SH:pr1 | 11.000 | 1.000 | 15/15 | 11.15 | 23.01 | 15.1 / 14.5 / 15.9 / 18.7 / 23.0 | 8.72 | — |
 | R:F.NGPC-MP | 0.105 | 0.001 | 15/15 | 25.31 | 41.49 | 1.2 / 9.2 / 10.4 / 41.5 / 10.1 | 9.10 | — |
 | F.NGPC-MP | 1,089.297 | 10.893 | 15/15 | 143.33 | 158.85 | 0.6 / 7.4 / 8.5 / 158.9 / 122.9 | 51.87 | — |
 
-Candidates of this unit not yet run in the plant: SH:pr1.
-
-Ranked by worst loss over candidates that are valid in every point: **R:F.NGPC-MP** 41.49 USD/h (no noise 25.31); **F.NGPC-MP** 158.85 USD/h (no noise 143.33). Held as a flow the unit cannot follow a ±10 % feed change (feed −10 % 158.9, feed +10 % 122.9 USD/h); held as a ratio to the feed the worst loss is 41.49 USD/h. The superheat at the limit is the active constraint of this pressure level: held at 11 K (back-off for 1 K noise) it costs about 7.11 USD/h per K, the shadow price. The plant-level CV set for the four free directions is chosen together (WS4).
+Ranked by worst loss over candidates that are valid in every point: **SH:pr1** 23.01 USD/h (no noise 11.15); **R:F.NGPC-MP** 41.49 USD/h (no noise 25.31); **F.NGPC-MP** 158.85 USD/h (no noise 143.33). Held as a flow the unit cannot follow a ±10 % feed change (feed −10 % 158.9, feed +10 % 122.9 USD/h); held as a ratio to the feed the worst loss is 41.49 USD/h. The superheat at the limit is the active constraint of this pressure level: held at 11 K (back-off for 1 K noise) it costs about 7.11 USD/h per K, the shadow price. The plant-level CV set for the four free directions is chosen together (WS4).
 
 **Control loops and tuning** (SIMC τ_c = θ against Ziegler–Nichols; `equipment/tools/tuning.py` for the FOPTD loops):
 
@@ -180,4 +179,4 @@ Status: **Confirmed** = a source quote matches the number and its use; **Partial
 | 21 | Drum liquid surface A | 8.0 m² | Not yet | [ASUMSI] no public drum data |
 | 22 | Level loop delay | 3 s | Not yet | [ASUMSI] actuator 2 s + transmitter 1 s |
 | 23 | Level loop SIMC K_c / τ_I | 507.8 %/m / 24.0 s | Partial | Skogestad (2003), J. Process Control 13, 291–309, with the two [ASUMSI] above |
-| 24 | Best single CV of the unit (worst loss with noise) | R:F.NGPC-MP: 41.49 USD/h | Partial | this unit, step 12 (v10 re-optimised, 5 cases × 3 noise points) |
+| 24 | Best single CV of the unit (worst loss with noise) | SH:pr1: 23.01 USD/h | Partial | this unit, step 12 (v10 re-optimised, 5 cases × 3 noise points) |
