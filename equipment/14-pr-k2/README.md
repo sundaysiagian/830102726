@@ -134,10 +134,10 @@ Left: unit cost on the casing's own DOF (P₂, equivalently speed) over 23.979�
 
 | Unit problem | P₂* (bar a) | W (MW) | N (rpm) | Surge margin (%) | Active | Plant cost of this P₂ (USD/h, v10 fit) |
 |---|---|---|---|---|---|---|
-| fixed inlet | 23.9787 | 40.856 | 3,600 | 29.3 | P2_lb | -0.00 |
-| inlet response | 23.9787 | 40.856 | 3,600 | 29.3 | P2_lb | -0.00 |
+| fixed inlet | 23.9787 | 40.856 | 3,600 | 29.3 | P2_lb | 0.00 |
+| inlet response | 23.9787 | 40.856 | 3,600 | 29.3 | P2_lb | 0.00 |
 
-With its inlet held at the v10 values and the quadratic interface price, the casing alone goes to P₂ = 23.979 bar a (the condensation limit pr.cond, where the price range starts); the plant pays -0.00 USD/h for that pressure (v10 fit). The fixed-inlet cost misses that the casing's own flow and suction state move with P₂ (dF/dP₂ = -17.6 mol/s per bar, dP₁/dP₂ = 0.0068, dT₁/dP₂ = 0.035 K per bar along the v10 points), and those moves are set by the rest of the plant: the casing and the rest are not separable on P₂ (4 Dec rule), as the loop studies found for the loops (model/v10/results/loop_*_coupling.json). With the inlet following P₂ as in v10, the unit optimum is P₂ = 23.9787 bar a against the plant value 23.9787 bar a (plant cost -0.000 USD/h; rms of the price fit 0.00 USD/h). P_PR,h is set by the plant: the condensation limit pr.cond holds it.
+With its inlet held at the v10 values and the quadratic interface price, the casing alone goes to P₂ = 23.979 bar a (the condensation limit pr.cond, where the price range starts); the plant pays 0.00 USD/h for that pressure (v10 fit). The fixed-inlet cost misses that the casing's own flow and suction state move with P₂ (dF/dP₂ = -17.6 mol/s per bar, dP₁/dP₂ = 0.0068, dT₁/dP₂ = 0.035 K per bar along the v10 points), and those moves are set by the rest of the plant: the casing and the rest are not separable on P₂ (4 Dec rule), as the loop studies found for the loops (model/v10/results/loop_*_coupling.json). With the inlet following P₂ as in v10, the unit optimum is P₂ = 23.9787 bar a against the plant value 23.9787 bar a (plant cost 0.000 USD/h; rms of the price fit 0.00 USD/h). P_PR,h is set by the plant: the condensation limit pr.cond holds it.
 
 ## 11. Verification
 
@@ -154,8 +154,8 @@ Each candidate CV of the casing is held at its nominal value, shifted by its mea
 
 | CV | Setpoint | Noise | Valid points | Worst loss, no noise (USD/h) | Worst loss with noise (USD/h) | Worst per case: nominal / sw 3 °C / sw 9 °C / feed −10 % / feed +10 % | Mean (USD/h) | Not valid |
 |---|---|---|---|---|---|---|---|---|
-| pr.Pm | 8.561 | 0.200 | 15/15 | 143.21 | 222.50 | 2.5 / 12.4 / 14.1 / 222.5 / 45.3 | 36.72 | — |
-| PR.Tmix | 281.449 | 1.000 | 12/15 | 4.03 | 12.21 | 1.6 / 7.0 / 8.3 / — / 12.2 | 3.29 | feed-10 +0, feed-10 +1, feed-10 -1 |
+| PR.Tmix | 281.449 | 1.000 | 15/15 | 24.29 | 36.57 | 1.6 / 7.0 / 8.3 / 36.6 / 12.2 | 7.69 | — |
+| pr.Pm | 8.561 | 0.200 | 15/15 | 55.64 | 75.13 | 2.5 / 12.4 / 14.1 / 75.1 / 45.3 | 21.06 | — |
 | PR2.T2 | 341.354 | 1.000 | 7/15 | 39.29 | 54.02 | 9.6 / 53.6 / — / 54.0 / — | 31.63 | nominal -1, Tsw15 +0, Tsw15 +1, Tsw15 -1 … |
 | F.pr1+F.pr2 | 14,976.453 | 149.765 | 4/15 | 153.80 | 217.54 | 0.0 / — / 217.5 / — / — | 118.97 | nominal +150, nominal -150, Tsw9 +0, Tsw9 +150 … |
 | R:F.pr1+F.pr2 | 1.450 | 0.021 | 7/15 | 153.80 | 250.72 | 0.0 / — / 250.7 / 0.9 / 85.4 | 86.20 | nominal +0.0205, nominal -0.0205, Tsw9 +0, Tsw9 +0.0205 … |
@@ -163,7 +163,13 @@ Each candidate CV of the casing is held at its nominal value, shifted by its mea
 | W:PR1+PR2 | 55.488 | 0.555 | 8/15 | 523.07 | 523.07 | 2.9 / 124.7 / — / 523.1 / — | 164.78 | Tsw15 +0, Tsw15 +0.555, Tsw15 -0.555, feed-10 +0.555 … |
 | pr.Ph | 23.979 | 1.000 | 8/15 | 326.68 | 532.69 | 213.8 / 532.7 / — / 186.8 / 0.0 | 171.48 | nominal -1, Tsw15 +0, Tsw15 +1, Tsw15 -1 … |
 
-Ranked by worst loss over the points that are all valid: **pr.Pm** 222.50 USD/h (no noise 143.21). Candidates with points that are not valid (the hold is infeasible there, e.g. beyond a plant limit, or IPOPT found no verified optimum on the fast path or after a rebuild): PR.Tmix (12/15), PR2.T2 (7/15), F.pr1+F.pr2 (4/15), R:F.pr1+F.pr2 (7/15), pr.Ph/pr.Pm (12/15), W:PR1+PR2 (8/15), pr.Ph (8/15). A casing flow held at its nominal value cannot follow a ±10 % feed change (F.pr1+F.pr2: feed −10 % —, feed +10 % — USD/h, blank = not valid); held as a ratio to the feed (ratio control, R:F.pr1+F.pr2) the worst loss is 250.72 USD/h (7/15 valid). This is the casing's own SOC: one CV of the casing held, the rest of the plant optimal; the plant-level CV set for the four free directions is chosen together (model/v10/results/loop_*_soc.json, WS4).
+CVs at a plant limit (one noise side infeasible in every case; the setpoint is backed off by one noise step, the loss with noise is extrapolated linearly to two steps from the limit):
+
+| CV | Limit side | Worst loss at the backed-off setpoint (USD/h) | Worst with noise, extrapolated (USD/h) |
+|---|---|---|---|
+| pr.Ph | lower | 532.69 | 738.69 |
+
+Ranked by worst loss over the points that are all valid: **PR.Tmix** 36.57 USD/h (no noise 24.29); **pr.Pm** 75.13 USD/h (no noise 55.64). Candidates with points that are not valid (the hold is infeasible there, e.g. beyond a plant limit, or IPOPT found no verified optimum on the fast path or after a rebuild): PR2.T2 (7/15), F.pr1+F.pr2 (4/15), R:F.pr1+F.pr2 (7/15), pr.Ph/pr.Pm (12/15), W:PR1+PR2 (8/15), pr.Ph (8/15). A casing flow held at its nominal value cannot follow a ±10 % feed change (F.pr1+F.pr2: feed −10 % —, feed +10 % — USD/h, blank = not valid); held as a ratio to the feed (ratio control, R:F.pr1+F.pr2) the worst loss is 250.72 USD/h (7/15 valid). This is the casing's own SOC: one CV of the casing held, the rest of the plant optimal; the plant-level CV set for the four free directions is chosen together (model/v10/results/loop_*_soc.json, WS4). P_PR,h is at the condensation limit pr.cond, and that limit moves with the seawater temperature (warmer seawater needs a higher condensing pressure): P_PR,h held at its nominal value is infeasible at seawater 9 °C and loses 533 USD/h at 3 °C. The active constraint itself is the CV: keep the PR just fully condensed at the condenser outlet (subcooling or bubble-point margin at the accumulator, with the back-off of its measurement error priced by pr.cond, 218 USD/h per bar), not a fixed pressure.
 
 **Control loops and tuning** (FOPTD models, SIMC τ_c = θ against Ziegler–Nichols; `equipment/tools/tuning.py`):
 
@@ -219,5 +225,5 @@ Status: **Confirmed** = a source quote matches the number and its use; **Partial
 | 20 | Drive and transmitter delays; recycle valve; power dynamics | 1.0 + 0.5 s; τ 1.0 s, θ 0.3 s; τ 2.0 s, θ 0.5 s | Not yet | [ASUMSI] |
 | 21 | Interface price of P₂ (plant J*: slope, curvature) | 218.26 USD/h/bar, -9.0 USD/h/bar² | Partial | v10, 5 valid held-P₂ points (equipment/tools/ws2b/runs/prices.json) |
 | 22 | Unit optimum P₂ (inlet response) | 23.9787 bar a (plant 23.9787) | Partial | IPOPT on the unit problem, grid-checked |
-| 23 | Best single CV of the casing (step 12) | pr.Pm = 8.561, worst loss 222.50 USD/h | Partial | v10 plant runs, 5 cases × 3 noise levels |
+| 23 | Best single CV of the casing (step 12) | PR.Tmix = 281.449, worst loss 36.57 USD/h | Partial | v10 plant runs, 5 cases × 3 noise levels |
 
