@@ -143,7 +143,7 @@ Schultz (1962) polytropic head; Skogestad (2003) SIMC. All in `context/papers/ha
     Points not counted by this rule, per CV (of 15 rows each; held outside 2–60 bar / IPOPT acceptable / Tng4 off its
     bound): PR1 pr.Pm/pr.Pl 0/2/0; PR2 pr.Ph/pr.Pm 0/1/0, PR2.T2 0/1/0, R:F.pr1+F.pr2 0/0/2; LR lr.Pl 5/0/0 (held at
     1.863 bar); SR1 R:F.sr 0/1/0, sr.Pl 5/0/0 (1.926 bar), sr.Pm/sr.Pl 0/2/1; SR2 sr.Ph 5/0/0 (61.0 bar),
-    W:SR1+SR2 0/1/0; every other CV 0/0/0 (27 rows in all). The raw run files carry `valid: false` and
+    W:SR1+SR2 0/1/0; every other CV 0/0/0 (26 rows in all). The raw run files carry `valid: false` and
     `outside_bounds` on the 15 held rows outside the bounds. Rows without a converged point (no optimum at the held
     value) are not counted either; `steps.json` `step12.candidates[].invalid` lists every row not counted.
 13. **Rebuilt second and third passes** · `socfix` rebuilds held plain-variable points that are not valid on the fast path;
