@@ -1,0 +1,1 @@
+_18 Dec 13:39 UTC_ Plant-run driver running (dist done: J* Tsw9/12/15 = 17640.8/18219.95/18832.1, feed -10/+10 = 15907.4/20833.4; prices, wide sweep, expander, SOC queued). Valve model (equal-% R=50, IEC 60534 choked flashing, Kv at 60 %) and steps tool written. Next: expander benefit, SOC, READMEs.
