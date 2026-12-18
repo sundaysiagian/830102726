@@ -75,7 +75,8 @@ like-for-like reference is therefore the v10 optimum with RPC-MP and RPC-LP held
 
 T_LNG +0.000 K, Tng1–3 ≤ 0.001 K, sh1 +0.08, sh2 +0.26, sh3 +0.05, sh4 +0.01 K, pr.Pm +0.005, pr.Pl +0.006,
 lr.Pl +0.001, sr.Pm −0.001, sr.Pl 0.000 bar, Ph exact, PR.Tmix +0.16, PR1.T2 +0.26, LR.T2 +0.04, SR1.T2 +0.01 K,
-valve flows within 1.7 mol/s, J identical (same W). Cooler duties 211.0/19.8/22.6/17.2 MW (v10 210.9/19.8/22.6/17.2).
+valve flows within 1.7 mol/s, J identical (same W). Per signal group: T_LNG and Tng1–3 ≤ 0.0011 K, pressures
+≤ 0.006 bar, superheats ≤ 0.26 K, compressor discharge and mix temperatures ≤ 0.26 K. Cooler duties 211.0/19.8/22.6/17.2 MW (v10 210.9/19.8/22.6/17.2).
 At constant inputs over 300 s: T_LNG within 0.001 K, superheats within 0.03 K. sh2 +0.26 K comes from a 0.08 MW
 (0.1 %) larger LP duty on the PR hot side (table pressure profile), worth 2 USD/h at the sh2 price 7.59 USD/h/K.
 
@@ -96,10 +97,27 @@ Fixed geometry per case (ΔJ USD/h, %): seawater 4.5 °C −8.3 (0.05), 3 °C �
 (the two reduced-feed cases, with sh4 −0.55/−0.65 K and T_LNG +0.17 K, miss it). With free UA the spread is the
 v10 area slack, not an emulator error.
 
-Not in the set: seawater above 6 °C. v10 returns `Infeasible_Problem_Detected` at Tsw +0.5 K with every MV free,
-by continuation from mode I with the emulator geometry (`data/v10_hot.json`) and at Tsw +3 K with feed −5 %; mode
-I has 12 active constraints for 12 MVs, so warmer cooling water leaves no feasible point at mode I feed. The
-emulator runs there (2.5).
+Four references of the set are `v10_valid: false` (`results/compare.json`): seawater 4.5 °C, seawater 3 °C,
+3 °C & feed −10 %, 3 °C & feed +10 % (Tsw 10.5 / 9 °C). At these points the PR condenser outlet sits exactly at its
+bubble point (site flash `2P`), which `loops.good` accepts (WS6.md §4); they are kept in the set and read with that
+flag.
+
+Warm seawater (above 6 °C, Tsw > 12 °C): v10 solves these cases with the WS6 start rule (PR discharge pressure of
+the start raised to `plant.pr_limit` + 0.02 bar, `model/v10/ws6_sens.py`); started from the mode-I seed without the
+rule it stops (`Infeasible_Problem_Detected` / iteration limit, `data/v10_hot.json`). Stored v10 references
+(`context/model-1812/verify/out/warm.json`, `verify/warm.py`; all valid, 12 active constraints, site power within
+0.2 kW):
+
+| Case | Geometry | J v10 (USD/h) | W (MW) |
+|---|---|---|---|
+| Tsw 12.5 °C (seawater 6.5 °C) | free | 18,319.58 | 140.28 |
+| Tsw 12.5 °C | fixed (RPC-MP, RPC-LP at mode-I UA) | 18,319.59 | 140.28 |
+| Tsw 15 °C (seawater 9 °C) | free | 18,832.06 | 144.21 |
+| Tsw 15 °C | fixed | 18,832.73 | 144.21 |
+| Tsw 15 °C, feed −5 % | fixed | 17,620.85 | 134.93 |
+
+The emulator comparison of §2.2 (ΔJ at matched T_LNG) does not yet cover these five references; the emulator runs
+there open loop (2.5).
 
 ### 2.3 Gains and step responses (acceptance 2; S03) — `results/steps.json`
 
@@ -203,8 +221,8 @@ emulator with substep 0.1 s at 11–14x, TA only).
 
 ## 3. Open items
 
-- Seawater above 6 °C has no v10 reference point (mode I is a fully constrained vertex). A v10 point at reduced
-  feed and warm seawater needs a v10-side study (owner of v10 / WS1).
+- Emulator against the warm-seawater v10 references of §2.2 (Tsw 12.5 and 15 °C, feed −5 % at Tsw 15 °C): the
+  matched-T_LNG comparison of `compare.py` is still to be run on them.
 - S03 against `dynamics.json` fails by construction (2.3); the reference τ for the bench needs a decision.
 - `hardware/desain.md` §2 still lists M2 on a Raspberry Pi 3B with "table model + first-order dynamics"; with the
   emulator on the Jetson the M2 row, the power budget (5 V ≤ 6.2 W; the Jetson takes 7–25 W, `pemilihan.md`) and
