@@ -102,7 +102,7 @@ J_unit(P₂) = CE · W(P₂; inlet) + price(P₂). The price of an interface var
 |---|---|---|---|---|---|---|
 | outlet | sr.Ph | 0.5000 | 7/7 | -7.58 / 0.0 | -22.81 / 0.6 | 0.1166 |
 | inlet | sr.Pm | 0.5000 | 7/7 | -0.02 / 1.5 | 83.00 / -2.0 | -0.6357 |
-| flow | F.sr | 30.5516 | 7/7 | -0.00 / 0.0 | -0.13 / 0.0 | 0.0010 |
+| flow | F.sr | 30.5516 | 7/7 | 0.00 / 0.0 | -0.13 / 0.0 | 0.0010 |
 
 Units: USD/h per bar (per mol/s for flows) and per bar² (per (mol/s)²).
 
@@ -133,9 +133,9 @@ Left: unit cost on the casing's own DOF (P₂, equivalently speed) over 58.000�
 | Unit problem | P₂* (bar a) | W (MW) | N (rpm) | Surge margin (%) | Active | Plant cost of this P₂ (USD/h, v10 fit) |
 |---|---|---|---|---|---|---|
 | fixed inlet | 58.0000 | 10.875 | 3,518 | 33.1 | P2_lb | 15.17 |
-| inlet response | 60.0000 | 11.487 | 3,600 | 31.6 | Pmax | -0.00 |
+| inlet response | 60.0000 | 11.487 | 3,600 | 31.6 | Pmax | 0.00 |
 
-With its inlet held at the v10 values and the quadratic interface price, the casing alone goes to P₂ = 58.000 bar a (the low end of the range where the price is known); the plant pays 15.17 USD/h for that pressure (v10 fit). The fixed-inlet cost misses that the casing's own flow and suction state move with P₂ (dF/dP₂ = -9.7 mol/s per bar, dP₁/dP₂ = 0.2602, dT₁/dP₂ = -0.000 K per bar along the v10 points), and those moves are set by the rest of the plant: the casing and the rest are not separable on P₂ (4 Dec rule), as the loop studies found for the loops (model/v10/results/loop_*_coupling.json). With the inlet following P₂ as in v10, the unit optimum is P₂ = 60.0000 bar a against the plant value 60.0000 bar a (plant cost -0.000 USD/h; rms of the price fit 0.00 USD/h). P_SR,h is set by the plant: the 60 bar limit is active.
+With its inlet held at the v10 values and the quadratic interface price, the casing alone goes to P₂ = 58.000 bar a (the low end of the range where the price is known); the plant pays 15.17 USD/h for that pressure (v10 fit). The fixed-inlet cost misses that the casing's own flow and suction state move with P₂ (dF/dP₂ = -9.7 mol/s per bar, dP₁/dP₂ = 0.2602, dT₁/dP₂ = 0.000 K per bar along the v10 points), and those moves are set by the rest of the plant: the casing and the rest are not separable on P₂ (4 Dec rule), as the loop studies found for the loops (model/v10/results/loop_*_coupling.json). With the inlet following P₂ as in v10, the unit optimum is P₂ = 60.0000 bar a against the plant value 60.0000 bar a (plant cost 0.000 USD/h; rms of the price fit 0.00 USD/h). P_SR,h is set by the plant: the 60 bar limit is active.
 
 ## 11. Verification
 
@@ -155,11 +155,17 @@ Each candidate CV of the casing is held at its nominal value, shifted by its mea
 | SR2.T2 | 340.528 | 1.000 | 15/15 | 0.21 | 0.60 | 0.1 / 0.6 / 0.6 / 0.4 / 0.1 | 0.18 | — |
 | sr.Pm | 30.818 | 1.000 | 15/15 | 0.36 | 2.21 | 0.8 / 2.1 / 2.2 / 1.4 / 0.9 | 0.68 | — |
 | sr.Ph/sr.Pm | 1.947 | 0.071 | 15/15 | 0.36 | 2.55 | 1.0 / 2.5 / 2.4 / 1.6 / 1.2 | 0.82 | — |
-| F.sr | 6,110.327 | 61.103 | 9/15 | 0.60 | 3.35 | 1.1 / 3.1 / 3.4 / — / — | 1.10 | feed-10 +0, feed-10 +61.1, feed-10 -61.1, feed+10 +0 … |
 | W:SR1+SR2 | 52.030 | 0.520 | 9/15 | 1.66 | 8.66 | 2.6 / 7.6 / 8.7 / — / — | 2.74 | feed-10 +0, feed-10 +0.52, feed-10 -0.52, feed+10 +0 … |
-| sr.Ph | 60.000 | 1.000 | 14/15 | 0.00 | 143.01 | 7.6 / 5.8 / 9.6 / 0.8 / 143.0 | 7.87 | feed-10 +1 |
+| sr.Ph | 60.000 | 1.000 | 10/15 | 0.00 | 143.01 | 7.6 / 5.8 / 9.6 / 0.8 / 143.0 | 16.68 | nominal +1, Tsw9 +1, Tsw15 +1, feed-10 +1 … |
+| F.sr | 6,110.327 | 61.103 | 12/15 | 213.61 | 213.61 | 1.1 / 3.1 / 3.4 / 213.6 / — | 46.01 | feed+10 +0, feed+10 +61.1, feed+10 -61.1 |
 
-Ranked by worst loss over the points that are all valid: **SR2.T2** 0.60 USD/h (no noise 0.21); **sr.Pm** 2.21 USD/h (no noise 0.36); **sr.Ph/sr.Pm** 2.55 USD/h (no noise 0.36). Candidates with points that are not valid (the hold is infeasible there, e.g. beyond a plant limit, or IPOPT found no verified optimum on the fast path or after a rebuild): F.sr (9/15), W:SR1+SR2 (9/15), sr.Ph (14/15). This is the casing's own SOC: one CV of the casing held, the rest of the plant optimal; the plant-level CV set for the four free directions is chosen together (model/v10/results/loop_*_soc.json, WS4).
+CVs at a plant limit (one noise side infeasible in every case; the setpoint is backed off by one noise step, the loss with noise is extrapolated linearly to two steps from the limit):
+
+| CV | Limit side | Worst loss at the backed-off setpoint (USD/h) | Worst with noise, extrapolated (USD/h) |
+|---|---|---|---|
+| sr.Ph | upper | 143.01 | 286.02 |
+
+Ranked by worst loss over the points that are all valid: **SR2.T2** 0.60 USD/h (no noise 0.21); **sr.Pm** 2.21 USD/h (no noise 0.36); **sr.Ph/sr.Pm** 2.55 USD/h (no noise 0.36). Candidates with points that are not valid (the hold is infeasible there, e.g. beyond a plant limit, or IPOPT found no verified optimum on the fast path or after a rebuild): W:SR1+SR2 (9/15), sr.Ph (10/15), F.sr (12/15). This is the casing's own SOC: one CV of the casing held, the rest of the plant optimal; the plant-level CV set for the four free directions is chosen together (model/v10/results/loop_*_soc.json, WS4). P_SR,h is at its 60 bar limit in every case: the active constraint is the CV (discharge pressure controller), with the back-off of the 1 bar high-side error costing about 7.6 USD/h (v10 shadow price of sr.Ph); at the backed-off setpoint the worst loss over the cases is 143.0 USD/h at feed +10 %, where the PR and LR motors are both at their limits and the SR cycle carries the extra duty, so each bar of SR discharge pressure is worth far more than at the base (a rebuilt solve gives the same point). The SR flow ratio to the feed is evaluated on equipment 16 (same train flow).
 
 **Control loops and tuning** (FOPTD models, SIMC τ_c = θ against Ziegler–Nichols; `equipment/tools/tuning.py`):
 

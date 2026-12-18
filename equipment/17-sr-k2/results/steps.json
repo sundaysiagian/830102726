@@ -9802,32 +9802,6 @@
     "worst_case": "Tsw9"
    },
    {
-    "cv": "F.sr",
-    "c0": 6110.327398779665,
-    "sigma": 61.10327398779665,
-    "worst": 3.350607400854642,
-    "mean": 1.1030769992458873,
-    "backoff": null,
-    "n_valid": 9,
-    "n_total": 15,
-    "invalid": [
-     "feed-10 +0",
-     "feed-10 +61.1",
-     "feed-10 -61.1",
-     "feed+10 +0",
-     "feed+10 +61.1",
-     "feed+10 -61.1"
-    ],
-    "negative": [],
-    "worst_noise_free": 0.5987347592053993,
-    "per_case_worst": {
-     "nominal": 1.09623930356247,
-     "Tsw9": 3.1095588098978624,
-     "Tsw15": 3.350607400854642
-    },
-    "worst_case": "Tsw15"
-   },
-   {
     "cv": "W:SR1+SR2",
     "c0": 52.030291546390046,
     "sigma": 0.5203029154639005,
@@ -9858,19 +9832,44 @@
     "c0": 60.00000000468038,
     "sigma": 1.0,
     "worst": 143.00901585010433,
-    "mean": 7.873929675492296,
-    "backoff": null,
-    "n_valid": 14,
+    "mean": 16.67517064745989,
+    "backoff": {
+     "limit_side": "upper",
+     "per_case": {
+      "nominal": {
+       "at_backoff": 7.5805833167505625,
+       "extrapolated_2sigma": 15.161135265054327
+      },
+      "Tsw9": {
+       "at_backoff": 5.81337018839622,
+       "extrapolated_2sigma": 11.626740336774674
+      },
+      "Tsw15": {
+       "at_backoff": 9.56743535586429,
+       "extrapolated_2sigma": 19.134870709112874
+      },
+      "feed-10": {
+       "at_backoff": 0.7812703257150133,
+       "extrapolated_2sigma": 1.562540660284867
+      },
+      "feed+10": {
+       "at_backoff": 143.00901585010433,
+       "extrapolated_2sigma": 286.0180316646656
+      }
+     },
+     "worst_at_backoff": 143.00901585010433,
+     "worst_with_noise_extrapolated": 286.0180316646656
+    },
+    "n_valid": 10,
     "n_total": 15,
     "invalid": [
-     "feed-10 +1"
+     "nominal +1",
+     "Tsw9 +1",
+     "Tsw15 +1",
+     "feed-10 +1",
+     "feed+10 +1"
     ],
-    "negative": [
-     -7.57136796706618,
-     -5.7874597527807055,
-     -9.510536738540395,
-     -33.64732655931948
-    ],
+    "negative": [],
     "worst_noise_free": 3.1368446798296645e-05,
     "per_case_worst": {
      "nominal": 7.5805833167505625,
@@ -9880,6 +9879,30 @@
      "feed+10": 143.00901585010433
     },
     "worst_case": "feed+10"
+   },
+   {
+    "cv": "F.sr",
+    "c0": 6110.327398779665,
+    "sigma": 61.10327398779665,
+    "worst": 213.61323330034793,
+    "mean": 46.01270568182508,
+    "backoff": null,
+    "n_valid": 12,
+    "n_total": 15,
+    "invalid": [
+     "feed+10 +0",
+     "feed+10 +61.1",
+     "feed+10 -61.1"
+    ],
+    "negative": [],
+    "worst_noise_free": 213.61323330034793,
+    "per_case_worst": {
+     "nominal": 1.09623930356247,
+     "Tsw9": 3.1095588098978624,
+     "Tsw15": 3.350607400854642,
+     "feed-10": 213.61323330034793
+    },
+    "worst_case": "feed-10"
    }
   ],
   "best": "SR2.T2",
