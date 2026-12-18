@@ -1,0 +1,36 @@
+WS2a: 4 result paths, 7 JSON files, 4 Markdown paths
+  rerun ok   rc=0 9.3 s  python3 -I equipment/10-ff1/code/run.py
+      equipment/10-ff1/results/steps.json: same
+      equipment/10-ff1/README.md: same
+      equipment/10-ff1/results/fig_steps.png: same
+  rerun ok   rc=0 8.7 s  python3 -I equipment/11-ff2/code/run.py
+      equipment/11-ff2/results/steps.json: same
+      equipment/11-ff2/README.md: same
+      equipment/11-ff2/results/fig_steps.png: same
+  rerun ok   rc=0 10.5 s  python3 -I equipment/12-ff3/code/run.py
+      equipment/12-ff3/results/steps.json: same
+      equipment/12-ff3/README.md: same
+      equipment/12-ff3/results/fig_steps.png: same
+  negative losses: 0   base-J mismatches: 0   J below J*: 9 (review)   closure fields: 47, failing 0
+    J_below_Jstar: ['equipment/tools/ws2a/results/v10_seawater.json', '/cases[0]/base/J', 17640.77221944066, -579.1798940329645]
+    J_below_Jstar: ['equipment/tools/ws2a/results/v10_seawater.json', '/cases[0]/points[0]/J', 17669.144228159133, -550.8078853144907]
+    J_below_Jstar: ['equipment/tools/ws2a/results/v10_seawater.json', '/cases[0]/points[1]/J', 17764.985453388817, -454.9666600848068]
+    J_below_Jstar: ['equipment/tools/ws2a/results/v10_seawater.json', '/cases[0]/points[4]/J', 17643.38614618488, -576.565967288745]
+    J_below_Jstar: ['equipment/tools/ws2a/results/v10_seawater.json', '/cases[0]/points[5]/J', 17651.404306083634, -568.5478073899903]
+    J_below_Jstar: ['equipment/tools/ws2a/results/v10_seawater_fill.json', '/cases[0]/base/J', 17640.77221944066, -579.1798940329645]
+    J_below_Jstar: ['equipment/tools/ws2a/results/v10_seawater_fill.json', '/cases[0]/base_walk/J', 17640.772219440667, -579.1798940329572]
+    J_below_Jstar: ['equipment/tools/ws2a/results/v10_seawater_fill.json', '/cases[0]/points[0]/J', 17642.352438713522, -577.5996747601021]
+  Markdown lines with numbers and no source marker (heuristic): 258
+    context/model-1812/WS2a.md:5  ['27']  | SR at the SCHX inlet), `equipment/12-ff3/` (FF-3 + rv-27, "from System 27" -> PR LP vapour
+    context/model-1812/WS2a.md:16  ['60534']  | - Step 3: valve by the IEC 60534-2-1 sizing equations (gas: Y, xT; liquid: FL, FF, pv), eq
+    context/model-1812/WS2a.md:22  ['0.04', '0.1']  | theta 0.04, `v10_extend.py` beyond, up to the ±0.1 composition bound); FF-3 adds the price
+    context/model-1812/WS2a.md:23  ['7.59 USD']  | taken by the injected liquid (pr2 superheat shadow price 7.59 USD/h per K).
+    context/model-1812/WS2a.md:26  ['15', '5 %']  | - Disturbances: seawater 3 / 9 degC (Tsw 9 / 15, own v10 runs by continuation), feed flow 
+    context/model-1812/WS2a.md:27  ['0.5 %']  | ±0.5 %-point (equipment/06 composition_dist slopes, curve scaled), inventory loss (0; L0 f
+    context/model-1812/WS2a.md:31  ['4,001', '2,001']  | 4,001 + 2,001-point grid check.
+    context/model-1812/WS2a.md:32  ['12']  | - Step 12: four CV candidates (constant R, constant m, GC key composition, inventory level
+    context/model-1812/WS2a.md:33  ['1 %', '0.001', '1 %']  | as inner loop) under every disturbance x loss case x measurement error (-1/0/+1: flow 1 %,
+    context/model-1812/WS2a.md:40  ['0.1 %', '06', '0.1 %', '10']  | | Unit | dJ* per 0.1 % theta (USD/h) | eq. 06 | Seawater 3 / 9 degC (USD/h per 0.1 %) | R*
+    context/model-1812/WS2a.md:42  ['0.821', '0.825', '0.626', '1.036', '2.49', '1.04']  | | FF-1 | 0.821 | 0.825 | 0.626 / 1.036 | 2.49e-06 | 1.04 / 34.6 / 49.8 | 3.238 | 84/84, 0.
+    context/model-1812/WS2a.md:43  ['1.153', '1.153', '1.043', '1.271', '2.49', '1.45']  | | FF-2 | 1.153 | 1.153 | 1.043 / 1.271 | 2.49e-06 | 1.45 / 42.6 / 75.2 | 4.157 | 84/84, 0.
+PASS -> context/model-1812/verify/out/WS2a/check.json

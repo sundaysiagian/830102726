@@ -89,8 +89,9 @@ def rerun(ws, cmds, rtol, atol, keep):
             if o not in saved:
                 cmp.append(dict(file=str(o.relative_to(REPO)), ok=False, note='no stored reference before the run')); continue
             try:
+                if o.suffix != '.json': raise ValueError('not JSON')
                 d = compare(load(o), load(saved[o]), rtol=c.get('rtol', rtol), atol=c.get('atol', atol))
-            except json.JSONDecodeError:
+            except (ValueError, UnicodeDecodeError):     # JSONDecodeError is a ValueError; md/png compared as bytes
                 d = [] if o.read_bytes() == saved[o].read_bytes() else [['bytes', 'differ', '']]
             cmp.append(dict(file=str(o.relative_to(REPO)), ndiff=len(d), first=d[:20], ok=not d))
             if not keep: shutil.copy2(saved[o], o)          # leave the workstream's file as it was

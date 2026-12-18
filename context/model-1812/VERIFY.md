@@ -81,7 +81,7 @@ STATUS.md do not describe the current data (7b).
 | WS | Scope (PLAN §2) | Result | Evidence |
 |---|---|---|---|
 | WS1 | ratio controls, composition in the plant optimum | not yet verified | |
-| WS2a | FF-1/2/3 units | not yet verified | |
+| WS2a | FF-1/2/3 units | PASS with notes (round 2) | below |
 | WS2b | compressors and motors | not yet verified | |
 | WS2c | seawater coolers | not yet verified | |
 | WS2d | expander, bypass, JT, level valves | not yet verified | |
@@ -94,6 +94,30 @@ STATUS.md do not describe the current data (7b).
 For each row a later round runs `check_ws.py <WS> --rerun` with the commands from the workstream's final answer in
 `verify/ws_commands.json`, compares its J* with 18,219.952113 USD/h wherever composition and disturbances are at the
 base, and checks its write-up against items 5 and 6.
+
+### Round 2 (18 Dec 2026)
+
+Reruns through `check_ws.py <WS> --rerun` with `verify/ws_commands.json` (outputs compared with the bytes stored before
+the run and put back afterwards); logs `verify/out/rerun_<WS>.txt`, `verify/out/<WS>/check.json`. Number sample (item 5):
+at least 20 numbers per workstream read in context in the write-up and the unit READMEs; "computed" means the number is
+a model result in a named results file.
+
+#### WS2a · FF-1/2/3 units (`equipment/10-ff1`, `11-ff2`, `12-ff3`, `equipment/tools/ws2a/`)
+
+| Item | Check | Result | Evidence |
+|---|---|---|---|
+| 1 | Three `code/run.py` from a clean process reproduce the stored results | PASS | 9.3 / 8.7 / 10.5 s; `steps.json`, `README.md` and `fig_steps.png` byte-identical for all three units (`out/rerun_WS2a.txt`). |
+| 2 | Closure fields in the unit results | PASS | 47 closure fields in 7 JSON files, 0 outside tolerance (`out/WS2a/check.json`). WS2a writes no plant state of its own; its v10 points are `good` by the site-flash check. |
+| 3 | Base unchanged | PASS | 0 base-J mismatches. The 9 J below J* are seawater 3 °C points (Tsw 9): `v10_seawater_fill.json` base 17,640.772219 USD/h = WS6 `sens.json` tsw9 17,640.772219 (ΔJ 5e-9). |
+| 4 | No negative loss, no broken constraint | PASS | 0 negative losses. R* on the inventory bound (or 0) in all 84 cases per unit, grid agrees. The rate-limited leak test leaves the ±0.5 % band (dip 1.3–7.5 %); it is stated as a finding (selector priority), not hidden. |
+| 5a | Claim: cost per 0.1 % 0.82 / 1.15 / 10.44 vs equipment/06 0.83 / 1.15 / 10.34 | PASS with note | The quoted 0.821 / 10.443 are the quadratic fit at θ = 0.001, not the v10 point: the v10 point at θ = 0.001 is 10.343 (= equipment/06 exactly; `12-ff3/README.md` Step 7 table, fit error +0.100 USD/h, +1 %). The WS2a.md table labels the fit value "dJ*". |
+| 5b | Claim: optimum on the inventory bound | PASS | `steps.json` all three units; IPOPT 5 starts and 4,001 + 2,001-point grids agree within 1e-11 USD/h. |
+| 5c | Numbers have a source or [ASUMSI] (22 sampled) | PASS with note | 20 of 22 sourced, [ASUMSI] or computed (Equinor Årsrapport 2024 p. 7 21.4 kg/h; Havtil 2024 p. 27 9,278 kg; IEC 60534-2-1; T_c 7 d, ±0.5 % band, 1 % availability, 0.005 /h, 1 kg/s valve, rangeability 50, FF-3 −155 °C / 10 bar all [ASUMSI]). Unsourced: measurement errors flow 1 %, GC 0.001 mol/mol, level 1 % of span (WS2a.md l. 33, README Step 12), no [ASUMSI]. |
+| 6 | Decisions | PASS with note | All stated with the alternative. "Make-up direction restricted to the loop support" (N2 of FF-1, C3 of FF-2 dropped) lowers the cost per 0.1 % by 12 % against WS1 (0.82 / 1.15 vs 0.93 / 1.29 with the components entering); the qualitative result (R* = loss make-up) holds either way, but the J_unit values are optimistic and the WS1 figure is the physical one. The FF-2 tangent continuation beyond θ 0.03 (up to 24 % low) is disclosed. |
+
+**WS2a verdict: PASS with notes.** Fix: (i) in WS2a.md and the three READMEs label 0.821 / 1.153 / 10.443 as the fit slope
+and give the v10 value (10.343 for FF-3) next to it; (ii) mark the Step-12 measurement errors [ASUMSI] or source them;
+(iii) state next to the J_unit table that WS1's full-component slopes (0.93 / 1.29) are 12 % higher.
 
 ## Decisions
 
