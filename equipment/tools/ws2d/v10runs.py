@@ -3,7 +3,7 @@
 JT bypass 25-PV-1282B, the LR JT valve, and the four PR level valves lv1-lv4.
 
     cd <repo> && OMP_NUM_THREADS=1 python3 -I equipment/tools/ws2d/v10runs.py <task>
-    tasks: base | prices | dist | expander | soc | socexp     (results: equipment/tools/ws2d/runs/<task>.json)
+    tasks: base | prices | dist | expander | soc | socexp | wide     (results: equipment/tools/ws2d/runs/<task>.json)
 
 Every run starts from the corrected mode I optimum (model/v10/results/mode_I_released.json through loops.start(),
 Peng-Robinson: composition.choose('PR')). Each point is the plant NLP of that start, warm-started, checked with the
@@ -416,6 +416,32 @@ def task_soc(PL, exp=False):
             dump(name, res)
 
 
+WIDE = ('F.NGPC-MP', 'D:F.pr1|F.NGPC-MP', 'F.NGPC-LP', 'D:F.pr2|F.NGPC-LP', 'F.lr', 'F.sr')
+WFR = (0.02, 0.05, 0.10, 0.20, 0.35)
+
+
+def task_wide(PL):
+    """The unit flows held over a wide range (fractions of x*), outward from the optimum with warm starts, to find
+    where the plant can no longer hold its limits (the ends of the unit's feasible range)."""
+    res = load('wide')
+    for var in WIDE:
+        if var in res: continue
+        x0 = PL.value(var, PL.P.x0)
+        rows = [dict(f=0.0, v=x0, **PL.base)]
+        for sgn in (1, -1):
+            zf = PL.P.x0
+            for f in WFR:
+                z, rec = PL.solve(hold={var: x0 * (1 + sgn * f)}, x0=zf)
+                rec.update(f=sgn * f, v=x0 * (1 + sgn * f))
+                rows.append(rec)
+                print('wide', var, sgn * f, rec.get('src'), rec.get('valid'), round(rec.get('J', float('nan')), 2), flush=True)
+                if not rec.get('valid'): break
+                if z is not None: zf = z
+        rows.sort(key=lambda r: r['f'])
+        res[var] = dict(var=var, x0=x0, points=rows)
+        dump('wide', res)
+
+
 if __name__ == '__main__':
     t0 = time.perf_counter()
     tasks = sys.argv[1:] or ['base', 'prices', 'dist', 'expander', 'soc', 'socexp']
@@ -423,5 +449,5 @@ if __name__ == '__main__':
     print('plant ready', round(time.perf_counter() - t0, 1), 's', PL.J0, flush=True)
     for t in tasks:
         dict(base=task_base, prices=task_prices, dist=task_dist, expander=task_expander, soc=task_soc,
-             socexp=lambda P: task_soc(P, exp=True))[t](PL)
+             socexp=lambda P: task_soc(P, exp=True), wide=task_wide)[t](PL)
         print('done', t, round(time.perf_counter() - t0, 1), 's', flush=True)
