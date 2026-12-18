@@ -174,7 +174,7 @@ class Emulator:
         self.cal = calib if calib is not None else json.loads((DATA / 'calibration.json').read_text())
         self.cfg = dict(valve_mode='opening', actuator_tau={'valve': 0.0, 'motor': 0.0, 'ff': 0.0},
                         valve_rate=None, motor_rate=None, sensor_tau={}, noise={}, seed=1, comp_speedup=1.0,
-                        tau_cool=20.0, pc_tauc=2.0, delays=True, fallback=True, max_halvings=3, fail_limit=5)
+                        tau_cool=20.0, pc_tauc=2.0, pc_cv='Pl', delays=True, fallback=True, max_halvings=3, fail_limit=5)
         self.cfg.update(config or {})
         self.dt = float(dt)
         self.nsub = max(1, int(round(self.dt / h)))
@@ -275,7 +275,8 @@ class Emulator:
                        'pr.cond_margin', 'SCHX.dTN', 'minDT', 'F.ng', 'T.sea', 'T.feed', 'Tsw',
                        'F.FF-1', 'F.FF-2', 'F.FF-3', 'x.pr.C1', 'x.lr.C1', 'x.sr.C1', 'x.sr.N2',
                        'Q.pr.cond', 'Q.lr.cool', 'Q.sr.ic', 'Q.sr.ac', 'Tv.pr1', 'Tv.pr2', 'Tv.lr', 'Tv.sr',
-                       'F.PR1', 'F.PR2', 'F.LR', 'F.SR1', 'F.SR2', 'm_inv.pr', 'm_inv.lr', 'm_inv.sr']
+                       'F.PR1', 'F.PR2', 'F.LR', 'F.SR1', 'F.SR2', 'm_inv.pr', 'm_inv.lr', 'm_inv.sr',
+                       'pc1.out', 'pc2.out', 'pc3.out']
 
     # -------------------------------------------------------------- state
     def reset(self, state=None, u=None, d=None):
@@ -285,12 +286,15 @@ class Emulator:
         self.x = {k: (np.array(v, float) if isinstance(v, list) else v) for k, v in state.items()}
         self.u = dict(self.u0 if u is None else u)
         self.d = dict(self.d0 if d is None else d)
+        if 'pcO' not in self.x:
+            self.x['pcO'] = np.array([self.u['Ph.' + l] for l in LOOPS], float)
         self.act = {k: float(v) for k, v in self.x.get('act', {}).items()} if 'act' in self.x else None
         if self.act is None:
             self.act = {k: float(self.u[k]) for k in self._act_keys()}
         self.x['act'] = dict(self.act)
         self.t = 0.0
         self.good = copy.deepcopy(self.x)
+        self._good_info = None
         self.fail = 0
         self.flags = dict(nan_restores=0, halvings=0, input_clipped=0, state_clipped=0, fallback_steps=0,
                           window_clipped=0, adaptive_splits=0)
@@ -304,6 +308,8 @@ class Emulator:
         self.stuck = {}
         self._set_tables()
         self.y_true = self.outputs(self.x, self.u, self.d)
+        for k in self.buf:                       # delay lines start full with the initial value
+            self.buf[k] = [self.y_true[k]] * len(self.buf[k])
         return self.y_true
 
     def _act_keys(self):
@@ -336,7 +342,7 @@ class Emulator:
             if v is None or not np.isfinite(v):
                 clipped += 1; continue                       # hold the last valid command
             lo, hi = r['u'][k]
-            vv = min(max(float(v), lo), hi); clipped += vv != v; uu[k] = vv
+            vv = min(max(float(v), lo), hi); clipped += abs(vv - v) > 1e-9 * max(1.0, abs(v)); uu[k] = vv
         for k, v in (d or {}).items():
             if k not in r['d']:
                 continue
@@ -347,9 +353,9 @@ class Emulator:
         # train limits on shaft power: scale the casings of a train down together
         for (a, b), lim in ((('W.PR1', 'W.PR2'), RATED[0]), (('W.SR1', 'W.SR2'), RATED[2])):
             s = uu[a] + uu[b]
-            if s > lim:
+            if s > lim * (1 + 1e-9):
                 uu[a] *= lim / s; uu[b] *= lim / s; clipped += 1
-        if uu['W.LR'] > RATED[1]:
+        if uu['W.LR'] > RATED[1] * (1 + 1e-9):
             uu['W.LR'] = RATED[1]; clipped += 1
         self.flags['input_clipped'] += int(clipped > 0)
         return uu, dd
@@ -429,10 +435,20 @@ class Emulator:
         cs = self._compressors(x, a, (prL, prM, prH, lrL, lrH, srL, srM, srH), hMPv, hLPv, hLR, hSR, Fpr1, Tcool)
         Fc = cs['F']
         # ---------------- field pressure loops pc1-pc3 (PI on Ph through inventory to / from storage)
-        mi = np.zeros(3); dI = np.zeros(3)
-        for i, (l, Ph) in enumerate(((('pr', prH)), ('lr', lrH), ('sr', srH))):
+        mi = np.zeros(3); dI = np.zeros(3); dO = np.zeros(3); Phsp = np.zeros(3)
+        rPl = self.ranges['u']
+        for i, (l, Ph, Pl) in enumerate((('pr', prH, prL), ('lr', lrH, lrL), ('sr', srH, srL))):
             pc = self.pc[l]
-            e = u['Ph.' + l] - Ph
+            if self.cfg['pc_cv'] == 'Pl':
+                # field loop pc1-pc3 (v10 pairing Pl <- Ph): PI on the suction pressure writes the Ph set point
+                eo = u['sp.pc%d' % (i + 1)] - Pl
+                lo, hi = rPl['Ph.' + l]
+                rawo = pc['Kco'] * eo + x['pcO'][i]
+                Phsp[i] = min(max(rawo, lo), hi)
+                dO[i] = (pc['Kco'] / pc['Tio'] * eo) if (lo < rawo < hi or (rawo - Phsp[i]) * eo < 0) else 0.0
+            else:
+                Phsp[i] = u['Ph.' + l]
+            e = Phsp[i] - Ph
             raw = pc['Kc'] * e + x['pcI'][i]
             mi[i] = min(max(raw, -pc['max']), pc['max'])
             dI[i] = (pc['Kc'] / pc['Ti'] * e) if (abs(raw) < pc['max'] or raw * e < 0) else 0.0
@@ -443,12 +459,12 @@ class Emulator:
         dth = np.array([m3 * (ts['pr'] - th[0]) / M['pr'], m1 * (ts['lr'] - th[1]) / M['lr'],
                         m2 * (ts['sr'] - th[2]) / M['sr']]) * self.cfg['comp_speedup']
         dTcool = (d['Tsea'] + 6.0 + 273.15 - Tcool) / max(self.cfg['tau_cool'], 1e-6)
-        der = dict(Tw=dTw, n=dn, pcI=dI, theta=dth, Tcool=dTcool)
+        der = dict(Tw=dTw, n=dn, pcI=dI, pcO=dO, theta=dth, Tcool=dTcool)
         alg = dict(Th=Th_new, Tc=Tc_new, comp=cs['T'])
         if out:
             Fv = {'pr1': Fpr1, 'pr2': Fpr2, 'lr': Flr, 'sr': Fsr}
             info = dict(P=P, Fv=Fv, Fc=dict(zip(COMPS, Fc)), Qh=Qh, Qc=Qc, HH=HH, HC=HC, cs=cs,
-                        mi=dict(zip(LOOPS, mi)), mff={'FF-1': m1, 'FF-2': m2, 'FF-3': m3}, Fng=Fng, hval=hval,
+                        mi=dict(zip(LOOPS, mi)), mff={'FF-1': m1, 'FF-2': m2, 'FF-3': m3}, Fng=Fng, hval=hval, Phsp=Phsp,
                         rTh=HH - Hnh, rTc=HC - Hnc, sTh=sh_, sTc=sc_)
             return der, alg, info
         return der, alg
@@ -513,6 +529,7 @@ class Emulator:
         y['Tw'] = x['Tw'] + h * der['Tw']
         y['n'] = x['n'] + h * der['n']
         y['pcI'] = x['pcI'] + h * der['pcI']
+        y['pcO'] = x['pcO'] + h * der['pcO']
         y['theta'] = x['theta'] + h * der['theta']
         y['Tcool'] = x['Tcool'] + h * der['Tcool']
         y['Th'] = alg['Th']; y['Tc'] = alg['Tc']; y['comp'] = alg['comp']; y['dh'] = info['cs']['dh']
@@ -553,7 +570,7 @@ class Emulator:
     @staticmethod
     def _finite(x):
         s = float(x['Tw'].sum() + x['Th'].sum() + x['Tc'].sum() + x['n'].sum() + x['comp'].sum() + x['dh'].sum()
-                  + x['pcI'].sum() + x['theta'].sum()) + float(x['Tcool'])
+                  + x['pcI'].sum() + x['pcO'].sum() + x['theta'].sum()) + float(x['Tcool'])
         return math.isfinite(s)
 
     def _integrate(self, x, u, d, h, depth=0):
@@ -596,17 +613,24 @@ class Emulator:
                 self.use_fallback = True
         else:
             self.fail = 0
-            self.good = x
+            self.good = {k: (v.copy() if isinstance(v, np.ndarray) else v) for k, v in x.items()}
+            self._good_info = self._info
         self.x = x
         self.t += self.dt
-        self.y_true = self.outputs(x, uu, dd, self._info if ok else None)
+        if ok:
+            self.y_true = self.outputs(x, uu, dd, self._info)
+        else:                                   # restored state: outputs of the last good step
+            try:
+                self.y_true = self.outputs(x, uu, dd, self._good_info)
+            except (FloatingPointError, ValueError, ZeroDivisionError, OverflowError, AttributeError):
+                pass
         return self.measure(self.y_true, faults)
 
     def _fallback_step(self, u, d, faults):
         from fallback import Fallback  # noqa: local import keeps the emulator numpy-only when not needed
         if self.fb is None:
-            self.fb = Fallback(dt=self.dt)
-            self.fb.reset_from(self.y_true, u, d)
+            self.fb = Fallback(dt=self.dt, calib=self.cal)
+            self.fb.reset_from(self.y_true, u, d, pc_cv=self.cfg['pc_cv'])
         self.flags['fallback_steps'] += 1
         self.t += self.dt
         self.y_true = self.fb.step(u, d)
@@ -663,6 +687,8 @@ class Emulator:
         y['Tv.pr1'] = Tc[0, n] - 273.15; y['Tv.pr2'] = Tc[2, n] - 273.15; y['Tv.lr'] = Tc[4, n] - 273.15; y['Tv.sr'] = Tc[5, n] - 273.15
         for l in LOOPS:
             y['m_inv.' + l] = info['mi'][l]
+        for i in range(3):
+            y['pc%d.out' % (i + 1)] = info['Phsp'][i]
         return {k: float(v) for k, v in y.items()}
 
     def measure(self, y, faults):
@@ -717,7 +743,7 @@ def steady_state(em, u=None, d=None, x0=None, tol=1e-7, maxit=40, verbose=False)
     x = copy.deepcopy(x0 if x0 is not None else em.x)
     x['act'] = dict(em.act)
     em._set_tables(x)
-    keys = ['Tw', 'n', 'pcI', 'Tcool', 'Th', 'Tc', 'comp', 'dh']
+    keys = ['Tw', 'n', 'pcI', 'pcO', 'Tcool', 'Th', 'Tc', 'comp', 'dh']
     shapes = {k: np.shape(x[k]) for k in keys}
     sizes = {k: int(np.prod(shapes[k])) for k in keys}
 
@@ -731,7 +757,7 @@ def steady_state(em, u=None, d=None, x0=None, tol=1e-7, maxit=40, verbose=False)
             z[k] = v[o:o + s].reshape(shapes[k]) if shapes[k] else float(v[o]); o += s
         return z
     # scaled residual: rates for dynamic states, (new - old) for algebraic memory
-    scale = {'Tw': 1.0, 'n': 1e-2, 'pcI': 1e-2, 'Tcool': 1.0, 'Th': 1.0, 'Tc': 1.0, 'comp': 1.0, 'dh': 1e-3}
+    scale = {'Tw': 1.0, 'n': 1e-2, 'pcI': 1e-2, 'pcO': 1.0, 'Tcool': 1.0, 'Th': 1.0, 'Tc': 1.0, 'comp': 1.0, 'dh': 1e-3}
 
     # node residual: enthalpy mismatch (W) over a slope frozen at the start, so the residual is continuous in T
     # across phase kinks of the tables (the dynamic node update is a safeguarded Newton step, see rates())
@@ -782,6 +808,6 @@ def steady_state(em, u=None, d=None, x0=None, tol=1e-7, maxit=40, verbose=False)
             lam *= 0.5
         v, r = vn, rn
     z = unpack(v)
-    for k in ('Tw', 'Th', 'Tc', 'comp', 'n', 'pcI', 'theta'):
+    for k in ('Tw', 'Th', 'Tc', 'comp', 'n', 'pcI', 'pcO', 'theta'):
         if isinstance(z[k], np.ndarray): z[k] = z[k].copy()
     return z, dict(residual=float(np.max(np.abs(r))), iterations=len(hist), history=hist)

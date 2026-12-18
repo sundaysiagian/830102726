@@ -86,11 +86,13 @@ def run():
     sim = json.loads((E.DATA / 'v10_cases.json').read_text())
     opt = json.loads((E.DATA / 'v10_opt.json').read_text())
     zb = sim['base']['z_ng']
-    em = E.Emulator(dt=1.0, h=0.05, calib=cal, config={'valve_mode': 'flow', 'delays': False})
+    em = E.Emulator(dt=1.0, h=0.05, calib=cal, config={'valve_mode': 'flow', 'pc_cv': 'Ph', 'delays': False})
     x0 = cal['x0']
     cases = [('base', 'mode I', sim['base'])]
     cases += [(c['tag'], 'fixed MV', c) for c in sim['cases'] if c['ok']]
     cases += [(c['tag'], 'optimum', c) for c in opt['cases'] if c['ok']]
+    geo = json.loads((E.DATA / 'v10_geo.json').read_text())
+    cases += [(c['tag'], 'optimum, fixed geometry', c) for c in geo['cases'] if c['ok'] and c['kind'] == 'optimum']
     out = []
     for tag, kind, c in cases:
         t0 = time.time()
@@ -110,15 +112,21 @@ def run():
         print(tag, kind, 'res %.1e' % info['residual'], ' '.join('%s %+.3f' % (k, err[k]) for k in KEYS[:13]),
               ('dJ %+.2f' % rec['dJ']) if 'dJ' in rec else '', '%.0fs' % rec['s'], flush=True)
     # summary: max abs error per signal over the case set
-    summ = {k: max(abs(r['err'][k]) for r in out) for k in KEYS}
-    dj = [abs(r['dJ']) for r in out if 'dJ' in r]
-    res = dict(method=__doc__.strip().splitlines()[0], cases=out, max_abs_err=summ,
-               max_abs_dJ=max(dj) if dj else None, max_rel_dJ=max(abs(r['dJ_rel']) for r in out if 'dJ' in r),
-               run_s=time.time() - t_start, ncell=em.n)
+    summ = {}
+    for kind in ('mode I', 'fixed MV', 'optimum', 'optimum, fixed geometry'):
+        rs = [r for r in out if r['kind'] == kind]
+        if not rs:
+            continue
+        s = dict(n=len(rs), max_abs_err={k: max(abs(r['err'][k]) for r in rs) for k in KEYS})
+        if 'dJ' in rs[0]:
+            s.update(max_abs_dJ=max(abs(r['dJ']) for r in rs), max_rel_dJ=max(abs(r['dJ_rel']) for r in rs),
+                     rms_dJ=float(np.sqrt(np.mean([r['dJ'] ** 2 for r in rs]))))
+        summ[kind] = s
+    res = dict(method=__doc__.strip().splitlines()[0], cases=out, summary=summ, run_s=time.time() - t_start, ncell=em.n)
     (HERE / 'results').mkdir(exist_ok=True)
     (HERE / 'results' / 'compare.json').write_text(json.dumps(res, indent=1))
-    print('max abs err', {k: round(v, 3) for k, v in summ.items()})
-    print('max |dJ|', res['max_abs_dJ'], 'rel', res['max_rel_dJ'])
+    for kind, s in summ.items():
+        print(kind, s['n'], {k: round(v, 3) for k, v in s['max_abs_err'].items()}, s.get('max_abs_dJ'), s.get('max_rel_dJ'))
 
 
 if __name__ == '__main__':
