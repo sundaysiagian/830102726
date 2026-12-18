@@ -37,7 +37,21 @@ SR at the SCHX inlet), `equipment/12-ff3/` (FF-3 + rv-27, "from System 27" -> PR
 
 ## Results
 
-RESULTS_TABLE
+| Unit | dJ* per 0.1 % theta (USD/h) | eq. 06 | Seawater 3 / 9 degC (USD/h per 0.1 %) | R* at L0 | J_unit* L0 / 10 L0 / leak (USD/h) | Kv_max (m3/h) | Inventory CV feasible, worst loss | Constant R / m / GC feasible |
+|---|---|---|---|---|---|---|---|---|
+| FF-1 | 0.821 | 0.825 | 0.626 / 1.036 | 2.49e-06 | 1.04 / 34.6 / 49.8 | 3.238 | 84/84, 0.15 USD/h | 32 / 35 / 35 of 84 |
+| FF-2 | 1.153 | 1.153 | 1.043 / 1.271 | 2.49e-06 | 1.45 / 42.6 / 75.2 | 4.157 | 84/84, 0.14 USD/h | 32 / 35 / 28 of 84 |
+| FF-3 | 10.443 (+4.50 per 0.001 R, superheat) | 10.343 | 11.065 / 9.911 | 2.49e-06 | 13.26 / 478.9 / 210.3 | 1.981 | 84/84, 1.66 USD/h | 32 / 35 / 35 of 84 |
+
+In every case (7 disturbances x 4 loss cases per unit) IPOPT finds R* on the inventory bound (or R = 0 without a
+loss), the grid check agrees within 1e-11 USD/h, and no negative loss occurs. Every source on the P&ID is
+methane-rich, so J_unit rises monotonically with R: the economic optimum of each ratio control is "replace the loss,
+no more". The make-up for the loss is below the valve's controllable range (Kv_max/50), so the valve works
+intermittently, which the level-based inventory CV does by itself. Leak test (0.77 kg/s for 3.35 h, Havtil 2024):
+the 1 kg/s valve holds the inventory within 0.12-0.46 %; with the composition rate limiter the inventory dips by
+1.3-7.5 % (PR, SR, LR), so the selector must give the inventory priority during a leak. Cross-check with WS1's
+`composition_states.json` (case A, P&ID sources only): plant optimum weight on FF-1/2/3 of 5e-8 / 1e-7 / 9e-10,
+the same result; WS1's assumed loss (1 % of M per day) is close to the 10 L0 case here.
 
 ## Open
 
@@ -45,14 +59,19 @@ RESULTS_TABLE
 - Loop outlets unknown (CONTEXT 14.1); the upper inventory line assumes none.
 - System 27 stream state (S33) unknown; FF-3 uses -155 degC, 10 bar [ASUMSI] (WS6 item). Under the second reading
   of "from System 27" (PR returning from System 26/27, research note A1) FF-3 moves no composition.
-- WS1's `model/v10/results/ws1/composition_states.json` was not available while this ran; no cross-check yet.
+- FF-2: v10 points beyond theta 0.03 fail the site-flash check (RPC-LP.sr5 labelled 2P in the model, V by the site);
+  J_unit continues the fit along its tangent there, which lies up to 24 % below those points at theta <= 0.16, so the
+  SR leak case (theta about 0.12) is an underestimate. A guard rule for "model 2P, site V" in composition.solve_at
+  would fix it (v10 code, not owned here).
+- Seawater curves come from two v10 points each (theta 0.0025, 0.01), the nominal shape scaled.
 
 ## Decisions
 
 - **Unit objective as a cycle average.** · J_unit = time average of dJ*(theta(t)) over a 7-day composition cycle. ·
   With a methane-rich source and a loss at the loop composition, any sustained R > 0 drives x towards z; there is no
   steady state with make-up, so a horizon is needed; one week matches a periodic correction by component make-up
-  and vent/drain (research note A4). · A 1-day cycle lowers J_unit about sevenfold; R* stays the inventory bound.
+  and vent/drain (research note A4). · A 1-day cycle gives R* = 0 (the band carries a day of loss); a 30-day cycle gives J_unit 12.3 / 16.1 / 169 USD/h
+  (FF-1 / FF-2 / FF-3) instead of 1.04 / 1.45 / 13.3.
 - **Inventory as the binding constraint.** · Inventory at the end of the cycle within ±0.5 % of M (both sides,
   since no outlet is known). · Without it R* = 0 always (the loop would run down); with it the economic optimum is
   "make up the loss, no more". · A wider band moves R* down proportionally.
@@ -79,3 +98,21 @@ RESULTS_TABLE
   disturbance; only F changes. · Physical. · None.
 - **FF-3 source state.** · -155 degC, 10 bar liquid (ratios.py's hypothetical state). · S33 has no state on the
   map. · A vapour source would remove the superheat term; a lower pressure would choke the valve harder.
+- **Validated points only.** · The cost curve uses only v10 points that pass the site-flash check (as equipment/06's
+  `good`); beyond the last one the fit continues along its tangent. · The brief asks for defensible numbers. · Using
+  the FF-2 points with a phase-label mismatch would raise the SR leak case by up to about 24 %.
+- **FF-1 at seawater 3 degC by a second path.** · The theta points at Tsw 9 were reached by continuation in Tsw at
+  fixed composition from Tsw 12 (`v10_seawater_fill.py`); the base on that path equals the stored base
+  (17,640.77 USD/h). · The direct path failed in IPOPT. · None if the stored base is the same, which it is.
+
+## Reproduce (from the repository root, clean process)
+
+    export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+    python3 -I equipment/10-ff1/code/run.py      # about 6 s each; read the committed v10 points
+    python3 -I equipment/11-ff2/code/run.py
+    python3 -I equipment/12-ff3/code/run.py
+    # v10 points (only to recompute them; about 40 min in total on this machine):
+    python3 -I equipment/tools/ws2a/v10_seawater.py
+    python3 -I equipment/tools/ws2a/v10_seawater_fill.py
+    python3 -I equipment/tools/ws2a/v10_extend.py
+    python3 -I equipment/tools/ws2a/v10_extend.py fine FF-3

@@ -193,6 +193,8 @@ SIMC gives Ms 1.59 and 1.15 against ZN 2.30 and 2.82 (flow, composition loop): Z
 
 A cycle shorter than the time the band takes to fill (or a wider band) gives R* = 0: the loss is carried by the inventory until the next correction.
 
+**Cross-check with the plant-level composition states** (`model/v10/results/ws1/composition_states.json`, same inventory basis M = 600 s x F, same entry point S55 (SR before the SCHX)): with the P&ID sources only (case A) the plant optimum puts a weight of 1.18e-07 on FF-2, i.e. no composition move, which is this unit's result (make-up only for the inventory). The plant-level study assumes a loss of 1 % of M per day (0.424 mol/s), close to this unit's 10 L0 case (0.455 mol/s). With C2/C3 (and N2) component sources (case B, steady) FF-2 carries a share 0.648 of the blended make-up (R_hold = 4.50e-05); that blend is outside this single-source unit and belongs to the loop subsystem.
+
 ## Interface to the SR subsystem
 
 The ratio controls belong to the subsystem of the loop they feed (8 Dec). FF-2 passes upward one number: the cost of the composition it moves, 1.15 USD/h per 0.1 % of inventory replaced (nominal; Step 4 for the disturbed values). The number is a slope at the base; the full curve is the Step-7 fit (v10 points to theta = 0.03). Because every source on the P&ID is methane-rich, the unit never lowers the plant cost: its economic optimum is the inventory constraint, and the composition optimum of equipment/06 (heavier refrigerants) is reached only through a C2/C3 source or a light-end outlet (CONTEXT 14.1).

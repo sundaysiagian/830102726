@@ -258,6 +258,17 @@ def write(u):
         w(f'| {lab[r["case"]]} | {f(r["value"], 3) if r["value"] is not None else "-"} | {f(r["R"]) if r["R"] > 0 else "0"} | {f(r["J"], 3) if r["J"] > 0 else "0"} | {r["note"]} |')
     w('')
     w('A cycle shorter than the time the band takes to fill (or a wider band) gives R* = 0: the loss is carried by the inventory until the next correction.\n')
+    ws1f = ff.V10 / 'results' / 'ws1' / 'composition_states.json'
+    if ws1f.exists():
+        W1 = json.loads(ws1f.read_text()); LL = W1['loops'][U['loop']]; A_ = LL['cases']['A']; B_ = LL['cases'].get('B', {})
+        wA = A_['w'].get(u, 0.0); wB = B_.get('w', {}).get(u)
+        rB = B_.get('ratios', {}).get('rows', {}).get(u, {})
+        w(f'**Cross-check with the plant-level composition states** (`model/v10/results/ws1/composition_states.json`, same inventory basis M = 600 s x F, '
+          f'same entry point {W1["entry"][u]}): with the P&ID sources only (case A) the plant optimum puts a weight of {f(wA)} on {u}, i.e. no composition move, '
+          f'which is this unit\'s result (make-up only for the inventory). The plant-level study assumes a loss of {100 * W1["loss_per_day"]:.0f} % of M per day '
+          f'({f(A_["ratios"]["loss_mol_s"], 3)} mol/s), close to this unit\'s 10 L0 case ({f(s4["losses_mol_s"]["ten"], 3)} mol/s). '
+          + (f'With C2/C3 (and N2) component sources (case B, steady) {u} carries a share {f(wB, 3)} of the blended make-up (R_hold = {f(rB.get("R_hold"))}); '
+             f'that blend is outside this single-source unit and belongs to the loop subsystem.' if wB is not None else '') + '\n')
     # ---------------------------------------------------------------- interface
     w(f'## Interface to the {loopname} subsystem\n')
     w(f'The ratio controls belong to the subsystem of the loop they feed (8 Dec). {u} passes upward one number: the cost of the composition it moves, '
