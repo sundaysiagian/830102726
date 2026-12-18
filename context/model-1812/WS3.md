@@ -62,7 +62,7 @@ J_LR is the same in every case: the LR motor (32 MW) is at its limit in all five
   constraint would need 34.97 against its bound 32.99 (v10's 32 MW rating), found by releasing the binding
   limits one at a time. Only the grouping that lets PR and LR set Tng2, F.lr, lr.Ph together is feasible.
 - **feed −5 %**: the PR subsystem solved alone from the mode I phase regime stops infeasible (also on a
-  continuation path, at 60 % of the way, `path.log`); rebuilding the model at the held point with the phase
+  continuation path, at 60 % of the way, `cases.json` `held_at_nominal_path`); rebuilding the model at the held point with the phase
   regime updated (`ws3_run.py rebuilt`, `loops.solve_free` with Y fixed) solves all three groupings, the values
   in the table. The large cost comes from holding Tng2 at 220.82 K and lr.Ph at 20.44 bar while the case's
   optimum has 222.18 K and 21.24 bar.
@@ -77,14 +77,16 @@ J_LR is the same in every case: the LR motor (32 MW) is at its limit in all five
 | mode I | residual balancing, then doubling after it. 150 | 250 | 2.4e-6 | −0.001 | 18,219.951 | tolerance not met |
 | Tsw 9 °C (start: mode I Y and prices) | residual balancing, then doubling | 250 | 7e-9 | +0.78 | 17,641.549 | stalled: ρ = 1024 freezes ȳ |
 | Tsw 15 °C (same start) | residual balancing, then doubling | 250 | 7e-9 | +0.79 | 18,832.848 | stalled, as Tsw 9 |
-| Tsw 9 °C | residual balancing, ρ ≤ 64 | ADMM_T9 | | | | |
-| Tsw 15 °C | residual balancing, ρ ≤ 64 | ADMM_T15 | | | | |
+| Tsw 9 °C (same start) | residual balancing, ρ ≤ 64 (ρ settles at 0.125) | 1086 | 1.0e-6 | +0.0002 | 17,640.772 | converged |
+| Tsw 15 °C (same start) | residual balancing, ρ ≤ 64 (ρ settles at 0.125) | 1050 | 1.0e-6 | +0.0003 | 18,832.060 | converged |
 | feed −5 % | residual balancing | 48 (run interrupted) | 8.3e-4 | +20.8 | 17,055.92 | not finished |
 
 The assembled plant point (subsystem parts put together at ȳ) has a constraint violation that falls with the
 consensus residual (1e-8 at 7e-9), so every stalled run still ends at a feasible plant point; its cost is above
 J*, never below. With a large ρ the coordinator moves ȳ by about λ/ρ per iteration, which is why the disturbed
-runs stop 0.78 USD/h short; keeping ρ small lets ȳ keep moving towards the optimum (ADMM_NOTE).
+runs stop 0.78 USD/h short; keeping ρ small lets ȳ keep moving towards the optimum: both disturbed cases then converge to J* (≈ 650 s each).
+At the converged point ȳ is within 0.005 K and 0.004 bar of the optimum interfaces; F.sr is within 1 mol/s
+(of 6,100), where the cost is flat (price ≤ 0.9 USD/h per mol/s).
 
 ### Step 4 · interface prices (`prices.json`)
 
@@ -127,11 +129,11 @@ re-optimised. Multiplier and finite difference agree to ≤ 0.002 USD/h per unit
   optimising the loops separately with fixed interfaces gives J*: the gap is +0.55 to +2.81 USD/h for ±3 °C
   seawater, +12.65 USD/h or infeasible for feed +5 % and +25 to +112 USD/h for feed −5 %. PR+LR | SR is the
   cheapest split in every case, consistent with the two-way PR–LR coupling through Tng2 / F.lr / lr.Ph.
-- With the interface prices the loops' separate problems reproduce J* (mode I to 6e-4 USD/h).
+- With the interface prices the loops' separate problems reproduce J*: mode I to 6e-4 USD/h, Tsw 9 and 15 °C to
+  3e-4 USD/h, never below J*.
 
 ## Open
 
-- ADMM for the disturbed cases to the 0.01 USD/h tolerance (ADMM_OPEN).
 - ADMM for feed +5 % / −5 % not run to the end.
 - Tsw 15 °C: the LR subsystem solver started at the case optimum stops with "Error_In_Step_Computation"
   (the assembled point is the optimum, 18,832.06); not investigated further.
@@ -155,6 +157,7 @@ python3 -I ws3_run.py rebuilt feed-5              # feed -5 % held-interface opt
 python3 -I ws3_diag.py feed+5 feed-5              # results/ws3/diag.json
 python3 -I ws3_run.py admm modeI monotone 10000 250   # results/ws3/admm_modeI_monotone.json (~2.5 min)
 python3 -I ws3_run.py admm tsw9                   # original schedule, results/ws3/admm_tsw9.json (~5 min)
-python3 -I ws3_run.py admm tsw9 cap 64 1500       # results/ws3/admm_tsw9_cap64.json
+python3 -I ws3_run.py admm tsw9 cap 64 1500       # results/ws3/admm_tsw9_cap64.json (~11 min, 1086 it.)
+python3 -I ws3_run.py admm tsw15 cap 64 1500      # results/ws3/admm_tsw15_cap64.json (~11 min, 1050 it.)
 python3 -I ws3_run.py prices modeI tsw9 tsw15 feed+5 feed-5   # results/ws3/prices.json (~3 min); skips cases already in the file
 ```
