@@ -1,19 +1,20 @@
 # Rencana uji B500 dan pemisahan verifikasi–validasi
 
-Verifikasi menjawab "apakah alat uji memenuhi spesifikasinya?" dan dilakukan tim terhadap S01–S41.
+Verifikasi menjawab "apakah alat uji memenuhi spesifikasinya?" dan dilakukan tim terhadap S01–S42.
 Validasi menjawab "apakah alat uji memenuhi kebutuhan pengguna?" dan dilakukan bersama pengguna. Keduanya dipisah [4, 7].
 
 ## 1. Verifikasi (tim, di alat uji)
 
-Urutan: uji unit (modul) → uji integrasi (antarmuka AI/AO/D1–D4) → uji sistem (S01–S41) → uji ketahanan 8 jam [ASUMSI].
+Urutan: uji unit (modul) → uji integrasi (antarmuka AI/AO/D1–D4) → uji sistem (S01–S42) → uji ketahanan 8 jam [ASUMSI].
 Instrumen: penganalisis logika 24 MHz [24], multimeter 4½ digit (lab, [ASUMSI]), meter daya USB, timbangan, stopwatch, skrip hitung ulang.
 
 | ID | Besaran | Lulus bila (TA) | Prosedur | Alat | Jumlah ulangan |
 |---|---|---|---|---|---|
-| S01 | Selisih biaya tunak J model papan terhadap v10, gangguan sama | ≤ 1 % J; semua titik di bawah batas | 10 titik gangguan sah dari himpunan D; bandingkan J papan dengan J v10 | log papan + berkas v10 | 10 |
-| S02 | Galat kerugian (J − J*) model papan terhadap v10 | ≤ 20 USD/jam; semua titik di bawah batas | titik yang sama dengan S01; hitung J − J* di papan dan di v10 | log papan + berkas v10 | 10 |
-| S03 | Konstanta waktu tiap loop model papan terhadap model dinamik | ±20 %; 8 dari 8 loop di dalam batas | uji langkah terbuka pada 8 loop; cocokkan orde-1 + tunda | log papan | 8 |
-| S04 | Periode langkah model papan | ≤ 10 ms; persentil 99 di bawah batas | catat waktu tiap langkah selama 1 jam | pin uji + penganalisis logika | 1 |
+| S01 | Selisih biaya tunak J model dinamik mendekati ideal di papan kilang terhadap v10, gangguan sama | ≤ 1 % J; semua titik di bawah batas | 10 titik gangguan sah dari himpunan D; bandingkan J papan dengan J v10 | log papan + berkas v10 | 10 |
+| S02 | Galat kerugian (J − J*) model dinamik terhadap v10 | ≤ 20 USD/jam; semua titik di bawah batas | titik yang sama dengan S01; hitung J − J* di papan dan di v10 | log papan + berkas v10 | 10 |
+| S03 | Konstanta waktu tiap loop model dinamik terhadap model loop acuan | ±20 %; 8 dari 8 loop di dalam batas | uji langkah terbuka pada 8 loop; cocokkan orde-1 + tunda | log papan | 8 |
+| S04 | Periode langkah model dinamik | ≤ 10 ms; persentil 99 di bawah batas | catat waktu tiap langkah selama 1 jam | pin uji + penganalisis logika | 1 |
+| S42 | Kecepatan model dinamik terhadap waktu nyata, pada langkah S04 | ≥ 10×; persentil 99 waktu hitung ≤ 1/10 langkah (TA) | jalankan 1 jam waktu kilang; ukur waktu hitung tiap langkah | pin uji + penganalisis logika | 1 |
 | S05 | Periode pindai loop cepat pengendali | 100 ms; rerata dalam ±1 % | ukur selang antarpindai selama 1 jam | pin uji + penganalisis logika | 1 |
 | S06 | Jitter periode pindai (persentil 99 |Ts − nominal|) | ≤ 5 ms; persentil 99 di bawah batas | data S05 | penganalisis logika 24 MHz [24] | 1 |
 | S07 | Periode lapisan SOC dan kendali rasio | 1 s; rerata dalam ±1 % | ukur selang pembaruan setpoint selama 1 jam | penganalisis logika | 1 |
@@ -45,12 +46,12 @@ Instrumen: penganalisis logika 24 MHz [24], multimeter 4½ digit (lab, [ASUMSI])
 | S33 | Kelengkapan rekaman tiap uji | 100 %; semua butir ada | audit isi log terhadap daftar butir rekaman | daftar periksa | semua uji |
 | S34 | Keterulangan kerugian terukur (3 ulangan, kondisi sama) | ±5 USD/jam; sebaran di bawah batas | ulangi 3 skenario 3 kali | log | 3 skenario × 3 |
 | S35 | Galat hitung kerugian di alat uji terhadap hitung ulang dari log | ≤ 1 USD/jam; semua uji di bawah batas | hitung ulang J dari log dengan skrip terpisah | log + skrip | semua uji |
-| S36 | Daya listrik total | ≤ 15 W; maksimum di bawah batas | ukur arus dan tegangan masukan 5 V selama uji 1 jam | meter daya USB | 1 |
+| S36 | Daya listrik total | ≤ 30 W; maksimum di bawah batas | ukur arus dan tegangan tiap masukan DC selama uji 1 jam | meter daya DC | 1 |
 | S37 | Ukuran luar (p × l × t) | ≤ 350 × 250 × 120 mm; ketiga sisi di bawah batas | ukur kotak tertutup | penggaris/jangka sorong | 1 |
 | S38 | Massa (tanpa adaptor) | ≤ 2,5 kg; di bawah batas | timbang | timbangan digital | 1 |
-| S39 | Sumber daya | satu masukan 5 V DC; berjalan tanpa sumber lain | jalankan uji 1 jam dari satu masukan | meter daya USB | 1 |
+| S39 | Sumber daya | adaptor DC bawaan papan kilang + 5 V DC untuk pengendali; berjalan tanpa sumber lain | jalankan uji 1 jam dari masukan yang disebut | meter daya DC | 1 |
 | S40 | Waktu pasang, dari kotak tertutup sampai uji berjalan | ≤ 10 menit; 3 dari 3 di bawah batas | orang di luar tim mengikuti kartu petunjuk, 3 orang | stopwatch | 3 |
-| S41 | Tegangan tertinggi yang dapat tersentuh | ≤ 5 V DC; semua ≤ 5 V | ukur semua titik yang terbuka | multimeter | 1 |
+| S41 | Tegangan tertinggi di dalam kotak | ≤ 20 V DC; semua ≤ 20 V | ukur semua titik di dalam kotak | multimeter | 1 |
 
 ## 2. Validasi (pengguna)
 

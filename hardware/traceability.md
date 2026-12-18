@@ -6,7 +6,7 @@ menurunkan spesifikasi fisik S36–S41.
 
 | P | O | N | F | Spesifikasi | Elemen desain | Uji B500 |
 |---|---|---|---|---|---|---|
-| P1 | O1 | N1 Kinerja ekonomi | F1 Penyesuaian operasi | S02 Galat kerugian (J − J*) model papan terhadap v10 | M2.1 model tabel + dinamika | T-S02 |
+| P1 | O1 | N1 Kinerja ekonomi | F1 Penyesuaian operasi | S02 Galat kerugian (J − J*) model dinamik terhadap v10 | M2.1 model dinamik mendekati ideal | T-S02 |
 | P1 | O1 | N1 Kinerja ekonomi | F1 Penyesuaian operasi | S07 Periode lapisan SOC dan kendali rasio | M3 siklus 100 ms/1 s, M2 langkah 10 ms | T-S07 |
 | P1 | O1 | N1 Kinerja ekonomi | F1 Penyesuaian operasi | S13 Jumlah sinyal ukur yang sampai ke pengendali (analog + digital) | M4 rantai sinyal, M3.1 kalibrasi | T-S13 |
 | P1 | O1 | N1 Kinerja ekonomi | F1 Penyesuaian operasi | S16 Waktu tunak 2 % di alat uji per waktu tunak simulasi acuan | M3.2–M3.5 | T-S16 |
@@ -26,7 +26,8 @@ menurunkan spesifikasi fisik S36–S41.
 | P2 | O2 | N2 Pemenuhan batas proses (gugur) | F2 Pembatasan operasi | S24 Ketepatan bias yang disuntikkan | M5 panel gangguan, M2 injeksi | T-S24 |
 | P2 | O2 | N2 Pemenuhan batas proses (gugur) | F2 Pembatasan operasi | S25 Rentang bias yang dapat disuntikkan | M5 panel gangguan, M2 injeksi | T-S25 |
 | P2 | O2 | N2 Pemenuhan batas proses (gugur) | F2 Pembatasan operasi | S29 Laju gas tercapai saat permintaan melebihi kapasitas, per kapasitas | M3.3 selektor kapasitas, M2 skenario | T-S29 |
-| P3 | O3 | N3 Perintah tepat waktu (gugur) | F3 Pembaruan perintah | S04 Periode langkah model papan | M2.1 model tabel + dinamika | T-S04 |
+| P3 | O3 | N3 Perintah tepat waktu (gugur) | F3 Pembaruan perintah | S04 Periode langkah model dinamik | M2.1 model dinamik mendekati ideal | T-S04 |
+| P3 | O3 | N3 Perintah tepat waktu (gugur) | F3 Pembaruan perintah | S42 Kecepatan model dinamik terhadap waktu nyata, pada langkah S04 | M2.1 model dinamik mendekati ideal | T-S42 |
 | P3 | O3 | N3 Perintah tepat waktu (gugur) | F3 Pembaruan perintah | S05 Periode pindai loop cepat pengendali | M3 siklus 100 ms/1 s, M2 langkah 10 ms | T-S05 |
 | P3 | O3 | N3 Perintah tepat waktu (gugur) | F3 Pembaruan perintah | S06 Jitter periode pindai (persentil 99 |Ts − nominal|) | M3 siklus 100 ms/1 s, M2 langkah 10 ms | T-S06 |
 | P3 | O3 | N3 Perintah tepat waktu (gugur) | F3 Pembaruan perintah | S08 Latensi dari data ukur valid ke perintah keluar | M3 siklus 100 ms/1 s, M2 langkah 10 ms | T-S08 |
@@ -37,8 +38,8 @@ menurunkan spesifikasi fisik S36–S41.
 | P4 | O4 | N4 Kemudahan penggunaan | F4 Status dan mode | S31 Waktu nyala sampai siap uji, tanpa komputer luar | M2 berkas/halaman ponsel, M3.6 log | T-S31 |
 | P4 | O4 | N4 Kemudahan penggunaan | F4 Status dan mode | S32 Waktu pembaruan tampilan status | M3 OLED dan LED | T-S32 |
 | P4 | O4 | N4 Kemudahan penggunaan | F4 Status dan mode | S40 Waktu pasang, dari kotak tertutup sampai uji berjalan | kotak, kartu petunjuk | T-S40 |
-| P5 | O5 | N5 Bukti kinerja | F5 Perekaman hasil | S01 Selisih biaya tunak J model papan terhadap v10, gangguan sama | M2.1 model tabel + dinamika | T-S01 |
-| P5 | O5 | N5 Bukti kinerja | F5 Perekaman hasil | S03 Konstanta waktu tiap loop model papan terhadap model dinamik | M2.1 model tabel + dinamika | T-S03 |
+| P5 | O5 | N5 Bukti kinerja | F5 Perekaman hasil | S01 Selisih biaya tunak J model dinamik mendekati ideal di papan kilang terhadap v10, gangguan sama | M2.1 model dinamik mendekati ideal | T-S01 |
+| P5 | O5 | N5 Bukti kinerja | F5 Perekaman hasil | S03 Konstanta waktu tiap loop model dinamik terhadap model loop acuan | M2.1 model dinamik mendekati ideal | T-S03 |
 | P5 | O5 | N5 Bukti kinerja | F5 Perekaman hasil | S30 Waktu memuat konfigurasi baru, tanpa memprogram ulang | M2 berkas/halaman ponsel, M3.6 log | T-S30 |
 | P5 | O5 | N5 Bukti kinerja | F5 Perekaman hasil | S33 Kelengkapan rekaman tiap uji | M2 berkas/halaman ponsel, M3.6 log | T-S33 |
 | P5 | O5 | N5 Bukti kinerja | F5 Perekaman hasil | S34 Keterulangan kerugian terukur (3 ulangan, kondisi sama) | M2 berkas/halaman ponsel, M3.6 log | T-S34 |
@@ -46,6 +47,6 @@ menurunkan spesifikasi fisik S36–S41.
 | batasan B100 | | | | S37 Ukuran luar (p × l × t) | M6 daya, kotak | T-S37 |
 | batasan B100 | | | | S38 Massa (tanpa adaptor) | M6 daya, kotak | T-S38 |
 | batasan B100 | | | | S39 Sumber daya | M6 daya, kotak | T-S39 |
-| batasan B100 | | | | S41 Tegangan tertinggi yang dapat tersentuh | M6 daya, kotak | T-S41 |
+| batasan B100 | | | | S41 Tegangan tertinggi di dalam kotak | M6 daya, kotak | T-S41 |
 
-Cek celah: N1 → 9 spesifikasi, N2 → 11 spesifikasi, N3 → 6 spesifikasi, N4 → 5 spesifikasi, N5 → 5 spesifikasi; batasan → 5. Tidak ada kebutuhan tanpa spesifikasi, tidak ada spesifikasi tanpa asal.
+Cek celah: N1 → 9 spesifikasi, N2 → 11 spesifikasi, N3 → 7 spesifikasi, N4 → 5 spesifikasi, N5 → 5 spesifikasi; batasan → 5. Tidak ada kebutuhan tanpa spesifikasi, tidak ada spesifikasi tanpa asal.

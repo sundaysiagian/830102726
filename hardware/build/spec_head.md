@@ -5,7 +5,7 @@ Dasar keputusan: `context/decisions-2026-12-18-testbench.md` [3] dan catatan 17 
 
 ## Apa yang dispesifikasikan
 
-Produk TA adalah **test bench sistem kendali**: perangkat yang menjalankan model kilang yang disederhanakan di satu
+Produk TA adalah **test bench sistem kendali**: perangkat yang menjalankan model kilang dinamik mendekati ideal di satu
 papan dan struktur kendali self-optimizing control (SOC) di papan lain, keduanya dihubungkan kabel sinyal nyata.
 Spesifikasi di bawah menggambarkan perangkat itu (ketelitian, waktu, kinerja kendali, ukuran, daya). Kerugian ekonomi
 (SP1 lama) adalah keluaran yang diukur perangkat, bukan spesifikasi; perkiraannya ada di bagian akhir.

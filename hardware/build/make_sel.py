@@ -17,19 +17,20 @@ o += ["", "## 2. Alternatif arsitektur", "", "Skor 1 (buruk) sampai 5 (baik), da
 for a in ARCH:
     o.append(f"| {a[0]} | {a[1]} | " + " | ".join('lulus' if g else 'gagal' for g in a[2]) + " | " +
              " | ".join(str(s) for s in a[3]) + f" | {f(wsum(w, a[3]))} | {a[4]} |")
-o += ["", "**Hasil: A3, dua papan dengan tautan analog nyata ditambah tautan digital (skor 4,22).** A4 (PLC) mendekati",
+o += ["", "**Hasil: A3, dua papan dengan tautan analog nyata ditambah tautan digital (skor 4,21).** A4 (PLC) mendekati",
       "(4,00) tetapi gagal batas kas. A5 kehilangan satu-satunya hal yang tidak dapat ditiru perangkat lunak: galat konversi",
       "dan gangguan pada kabel analog. Kepekaan: bila bobot K1 dipotong setengah lalu dinormalkan ulang, A3 tetap teratas",
-      "(A3 4,12; A4 3,88; A5 3,75).", "",
-      "## 3. Papan kilang", "", "Bobot B1–B6 [ASUMSI] diurutkan dari bobot kelompok spesifikasi di atas.", "",
-      "| Papan | " + " | ".join(b[0] for b in BCRIT) + " | Skor | Catatan |", "|---|" + "---|" * len(BCRIT) + "---|---|",
-      "| Bobot | " + " | ".join(f(x) for x in BW) + " | | |"]
-for p in PLANT: o.append(f"| {p[0]} | " + " | ".join(str(s) for s in p[1]) + f" | {f(wsum(BW, p[1]))} | {p[2]} |")
-o += ["", "Kriteria: " + "; ".join(f"{b[0]} {b[1]}" for b in BCRIT) + ".", "",
-      "**Hasil: Raspberry Pi 3 Model B sebagai papan kilang.** Model di papan berupa tabel dari v10 ditambah dinamika orde-1,",
-      "sehingga daya komputasi Jetson tidak diperlukan, sedangkan dayanya (7–25 W [20]) memakan sebagian besar batas S36.",
-      "Jetson dipakai di luar alat uji untuk menjalankan v10 sebagai pemeriksa silang (sasaran tambahan). Papan Raspberry Pi kecil",
-      "dapat menggantikan Pi 3B bila modelnya punya Wi-Fi dan ≥ 512 MB RAM: model papan itu perlu dipastikan GOY.", "",
+      "(A3 4,12; A4 3,88; A5 3,76).", "",
+      "## 3. Papan kilang", "", "Syarat gugur: S42, model dinamik ≥ 10× waktu nyata pada langkah S04. Bobot B0–B6 [ASUMSI].", "",
+      "| Papan | S42 | " + " | ".join(b[0] for b in PCRIT) + " | Skor | Catatan |", "|---|---|" + "---|" * len(PCRIT) + "---|---|",
+      "| Bobot | | " + " | ".join(f(x) for x in PW) + " | | |"]
+for p in PLANT: o.append(f"| {p[0]} | {p[1]} | " + " | ".join(str(s) for s in p[2]) + f" | {f(wsum(PW, p[2]))} | {p[3]} |")
+o += ["", "Kriteria: " + "; ".join(f"{b[0]} {b[1]}" for b in PCRIT) + ".", "",
+      "**Hasil: Jetson Orin Nano Super Developer Kit sebagai papan kilang (M2).** Papan kilang menjalankan model dinamik",
+      "mendekati ideal (bukan tabel), sehingga kesetiaan model menjadi kriteria terberat dan S42 (≥ 10× waktu nyata) menjadi",
+      "syarat gugur. Hanya Jetson yang diperkirakan lulus; angka ini dipastikan dengan mengukur model dinamik di papan.",
+      "Raspberry Pi 3B menjadi alternatif hanya bila model dinamik memenuhi S42 di papan itu. Daya Jetson (7–25 W [20])",
+      "masuk dalam S36 TA ≤ 30 W; S36 Ideal ≤ 20 W terpenuhi pada mode 15 W. Model papan Raspberry Pi kecil perlu dipastikan GOY.", "",
       "## 4. Papan pengendali", "", "| Papan | " + " | ".join(b[0] for b in BCRIT) + " | Skor | Catatan |",
       "|---|" + "---|" * len(BCRIT) + "---|---|"]
 for p in CTRL: o.append(f"| {p[0]} | " + " | ".join(str(s) for s in p[1]) + f" | {f(wsum(BW, p[1]))} | {p[2]} |")

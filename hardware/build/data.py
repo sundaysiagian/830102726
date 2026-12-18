@@ -4,18 +4,21 @@ Every number: a repo file, a cited source [n] (list in REFS), or [ASUMSI]."""
 # (id, kelompok, besaran, TA, Ideal, prosedur, alat, lulus, sumber, asal B100)
 SPECS = [
  # A. Kesetiaan model kilang di papan
- ("S01","A","Selisih biaya tunak J model papan terhadap v10, gangguan sama","≤ 1 % J","≤ 0,1 % J",
+ ("S01","A","Selisih biaya tunak J model dinamik mendekati ideal di papan kilang terhadap v10, gangguan sama","≤ 1 % J","≤ 0,1 % J",
   "10 titik gangguan sah dari himpunan D; bandingkan J papan dengan J v10","log papan + berkas v10","semua titik di bawah batas",
   "TA: [3] §11; Ideal [ASUMSI]","N5/F5 (SP7)"),
- ("S02","A","Galat kerugian (J − J*) model papan terhadap v10","≤ 20 USD/jam","≤ 5 USD/jam",
+ ("S02","A","Galat kerugian (J − J*) model dinamik terhadap v10","≤ 20 USD/jam","≤ 5 USD/jam",
   "titik yang sama dengan S01; hitung J − J* di papan dan di v10","log papan + berkas v10","semua titik di bawah batas",
   "Ideal: di bawah rugi SOC maksimum 4,76 USD/jam pada galat E1 [9]; TA: ≈ 1/7 rugi jarak aman 147,9 USD/jam [9] [ASUMSI]","N1/F1"),
- ("S03","A","Konstanta waktu tiap loop model papan terhadap model dinamik","±20 %","±5 %",
+ ("S03","A","Konstanta waktu tiap loop model dinamik terhadap model loop acuan","±20 %","±5 %",
   "uji langkah terbuka pada 8 loop; cocokkan orde-1 + tunda","log papan","8 dari 8 loop di dalam batas",
   "acuan τ 0,92–133,9 s [9 dynamics.json]; batas [ASUMSI]","N5/F5"),
- ("S04","A","Periode langkah model papan","≤ 10 ms","≤ 1 ms",
+ ("S04","A","Periode langkah model dinamik","≤ 10 ms","≤ 1 ms",
   "catat waktu tiap langkah selama 1 jam","pin uji + penganalisis logika","persentil 99 di bawah batas",
   "= 1/10 periode pindai S05 [ASUMSI]","N3/F3"),
+ ("S42","A","Kecepatan model dinamik terhadap waktu nyata, pada langkah S04","≥ 10×","≥ 20×",
+  "jalankan 1 jam waktu kilang; ukur waktu hitung tiap langkah","pin uji + penganalisis logika","persentil 99 waktu hitung ≤ 1/10 langkah (TA)",
+  "keputusan tim 18 Des. [3]; syarat gugur papan kilang","N3/F3"),
  # B. Waktu pengendali
  ("S05","B","Periode pindai loop cepat pengendali","100 ms","50 ms",
   "ukur selang antarpindai selama 1 jam","pin uji + penganalisis logika","rerata dalam ±1 %",
@@ -92,17 +95,17 @@ SPECS = [
  ("S35","G","Galat hitung kerugian di alat uji terhadap hitung ulang dari log","≤ 1 USD/jam","≤ 0,1 USD/jam",
   "hitung ulang J dari log dengan skrip terpisah","log + skrip","semua uji di bawah batas","[ASUMSI]","N1/F1"),
  # H. Fisik
- ("S36","H","Daya listrik total","≤ 15 W","≤ 10 W",
-  "ukur arus dan tegangan masukan 5 V selama uji 1 jam","meter daya USB","maksimum di bawah batas","[3] §11","Batasan B100"),
+ ("S36","H","Daya listrik total","≤ 30 W","≤ 20 W",
+  "ukur arus dan tegangan tiap masukan DC selama uji 1 jam","meter daya DC","maksimum di bawah batas","keputusan tim 18 Des. [3]; papan kilang 7–25 W [20]","Batasan B100"),
  ("S37","H","Ukuran luar (p × l × t)","≤ 350 × 250 × 120 mm","≤ 300 × 200 × 80 mm",
   "ukur kotak tertutup","penggaris/jangka sorong","ketiga sisi di bawah batas","kotak sepatu [3] §11 [ASUMSI]","Batasan B100"),
  ("S38","H","Massa (tanpa adaptor)","≤ 2,5 kg","≤ 1,5 kg","timbang","timbangan digital","di bawah batas","[ASUMSI]","Batasan B100"),
- ("S39","H","Sumber daya","satu masukan 5 V DC","satu masukan 5 V DC atau baterai ≥ 2 jam",
-  "jalankan uji 1 jam dari satu masukan","meter daya USB","berjalan tanpa sumber lain","[ASUMSI]","Batasan B100"),
+ ("S39","H","Sumber daya","adaptor DC bawaan papan kilang + 5 V DC untuk pengendali","satu masukan DC",
+  "jalankan uji 1 jam dari masukan yang disebut","meter daya DC","berjalan tanpa sumber lain","catu 19 V, 45 W [29]; keputusan tim 18 Des. [3]","Batasan B100"),
  ("S40","H","Waktu pasang, dari kotak tertutup sampai uji berjalan","≤ 10 menit","≤ 5 menit",
   "orang di luar tim mengikuti kartu petunjuk, 3 orang","stopwatch","3 dari 3 di bawah batas","[ASUMSI]","N4/F4"),
- ("S41","H","Tegangan tertinggi yang dapat tersentuh","≤ 5 V DC","≤ 5 V DC",
-  "ukur semua titik yang terbuka","multimeter","semua ≤ 5 V","tegangan ekstra-rendah (SELV) [27]; B100 tegangan rendah [1]","Batasan B100"),
+ ("S41","H","Tegangan tertinggi di dalam kotak","≤ 20 V DC","≤ 20 V DC",
+  "ukur semua titik di dalam kotak","multimeter","semua ≤ 20 V","masukan 19 V [29]; tegangan ekstra-rendah (SELV) [27]; B100 tegangan rendah [1]","Batasan B100"),
 ]
 
 GROUPS = {"A":"Kesetiaan model kilang di papan","B":"Waktu pengendali","C":"Saluran sinyal",
@@ -128,7 +131,7 @@ REFS = [
  "[17] Espressif, ESP32 Series Datasheet, subbab 4.9 (Tabel 4-3, 4-4, 4-6) dan Tabel 5-4.",
  "[18] Espressif, ESP32-DevKitC V4 User Guide, docs.espressif.com.",
  "[19] Raspberry Pi Ltd, Raspberry Pi 3 Model B, halaman produk raspberrypi.com.",
- "[20] NVIDIA, Jetson Orin Nano Developer Kit: Quick Start Guide, docs.nvidia.com.",
+ "[20] NVIDIA, Jetson Orin Nano Developer Kit User Guide (daya 7–25 W), docs.nvidia.com; NVIDIA Technical Blog, \u201cJetson Orin Nano Developer Kit gets a super boost\u201d (mode 25 W, CPU 1,7 GHz, 102 GB/s), Des. 2024.",
  "[21] thinkstep AG, Greenhouse Gas Intensity of Natural Gas, 2017, hlm. 51.",
  "[22] Sirkuitku, layanan cetak PCB FR4 Rp1.200/cm², diakses 29 Okt. 2026.",
  "[23] CNC Store Bandung, ESP32-DevKitC V4 WROOM-32D Rp81.500, diakses 15 Des. 2026.",
@@ -137,13 +140,14 @@ REFS = [
  "[26] K. J. Åström dan R. M. Murray, Feedback Systems, ed. 2, 2021, Bab 11.",
  "[27] IEC 61140, Protection against electric shock (tegangan ekstra-rendah, SELV).",
  "[28] A. Verheyleweghen dan J. Jäschke, Self-optimizing control of an LNG liquefaction plant, J. Process Control 74, 2019.",
+ "[29] Core Electronics, NVIDIA Jetson Orin Nano Super Developer Kit, spesifikasi produk (catu 19 V 45 W; 100 × 79 × 21 mm), diakses 18 Des. 2026.",
 ]
 
 # ---- Architecture selection (S2). Criterion weights = share of spec rows each criterion covers.
 CRIT = [  # (code, name, spec ids)
  ("K1","Efek sinyal nyata dapat diukur",["S09","S10","S11","S12","S13","S14","S23","S24","S25"]),
  ("K2","Ketepatan waktu",["S04","S05","S06","S07","S08","S19","S22","S32"]),
- ("K3","Kesetiaan model dan skenario",["S01","S02","S03","S26","S27","S28","S29"]),
+ ("K3","Kesetiaan model dan skenario",["S01","S02","S03","S42","S26","S27","S28","S29"]),
  ("K4","Pengoperasian mandiri",["S30","S31","S33","S34","S35","S40"]),
  ("K5","Daya, ukuran, massa, keselamatan",["S36","S37","S38","S39","S41"]),
  ("K6","Kinerja kendali di perangkat",["S15","S16","S17","S18","S20","S21"]),
@@ -166,11 +170,14 @@ ARCH = [  # (code, name, gates pass?, scores K1..K6, reason)
 # ---- Board selection (owned boards first). Criteria tied to specs.
 BCRIT = [("B1","Waktu langkah/pindai (S04, S05, S06)"),("B2","Daya (S36)"),("B3","Waktu nyala (S31)"),
          ("B4","Berkas konfigurasi dan halaman ponsel (S30)"),("B5","I/O: I2C, UART, GPIO (S11–S13)"),("B6","Ukuran (S37)")]
-BW = [0.25,0.20,0.15,0.15,0.15,0.10]   # [ASUMSI] ordered by the spec group weights above
-PLANT = [("Raspberry Pi 3 Model B (milik tim)",[4,4,4,5,4,4],"4 inti 1,2 GHz, 1 GB [19]; catu 5 V hingga 2,5 A [19]"),
-         ("Jetson Orin Nano (milik tim)",[5,1,3,5,4,3],"7–25 W [20]: satu papan saja dapat melampaui S36 ideal"),
-         ("Papan Raspberry Pi kecil (milik tim, model belum pasti)",[3,5,4,4,4,5],"model perlu dipastikan GOY"),
-         ("ESP32 kedua",[2,5,5,2,4,5],"tanpa sistem berkas dan server web yang memadai untuk tabel model")]
+BW = [0.25,0.20,0.15,0.15,0.15,0.10]   # controller board weights [ASUMSI], ordered by the spec group weights
+# Plant board: model fidelity first; S42 (>= 10x real time) is a knock-out
+PCRIT = [("B0","Kesetiaan model: model dinamik penuh (S01–S03, S42)")] + BCRIT
+PW = [0.30,0.20,0.10,0.10,0.10,0.10,0.10]  # [ASUMSI]
+PLANT = [("Jetson Orin Nano Super Developer Kit (milik tim)","lulus [ASUMSI, diukur]",[5,5,2,3,5,4,3],"6 inti CPU 1,7 GHz, 102 GB/s, 7–25 W [20]; 100 × 79 × 21 mm [29]"),
+         ("Raspberry Pi 3 Model B (milik tim)","belum diukur",[2,3,4,4,5,4,4],"4 inti 1,2 GHz, 1 GB [19]; dipakai hanya bila lulus S42"),
+         ("Papan Raspberry Pi kecil (milik tim, model belum pasti)","belum diukur",[1,2,5,4,4,4,5],"model perlu dipastikan GOY"),
+         ("ESP32 kedua","gagal",[1,2,5,5,2,4,5],"tanpa sistem berkas; memori tidak cukup untuk model dinamik penuh")]
 CTRL  = [("ESP32-DevKitC V4 WROOM-32D (milik tim)",[5,5,5,3,4,5],"2 inti hingga 240 MHz, UART hingga 5 MBaud [17]; FreeRTOS, pindai deterministik"),
          ("Raspberry Pi 3 Model B",[2,4,4,5,4,4],"Linux tanpa patch waktu-nyata: jitter tidak terjamin [ASUMSI]"),
          ("Jetson Orin Nano",[2,1,3,5,4,3],"daya 7–25 W [20], Linux")]
@@ -194,11 +201,11 @@ SIGNALS = [  # (kode, sinyal, arah, jenis, rentang besaran -> listrik, laju, sum
  ("F1","Sakelar gangguan (putus ×4, derau, katup macet, putus RS-485)","panel → kedua papan","digital/analog","biner","saat uji","[3] §6"),
  ("F2","Kenop bias + pemilih saluran","panel → AI1–AI4","analog","±10 % rentang (±300 mV)","saat uji","S25"),
 ]
-PINS = [  # (papan, pin, fungsi)
- ("Pi 3B","GPIO2 / GPIO3 (I2C1)","DAC 4 kanal 0x60, ADC 4 kanal 0x48, OLED 0x3C"),
- ("Pi 3B","GPIO14 / GPIO15 (UART0)","RS-485 DI / RO"),("Pi 3B","GPIO18","RS-485 DE/RE"),
- ("Pi 3B","GPIO5, GPIO6, GPIO13","tombol menu, pilih, kembali"),
- ("Pi 3B","GPIO19, GPIO26","sakelar derau, sakelar katup macet"),("Pi 3B","GPIO20, GPIO21","pin uji langkah model (TP1), LED status"),
+PINS = [  # (papan, pin, fungsi); Jetson 40-pin header numbers, pinmux confirmed in B400 [ASUMSI]
+ ("Jetson","pin 3 / 5 (I2C)","DAC 4 kanal 0x60, ADC 4 kanal 0x48, OLED 0x3C"),
+ ("Jetson","pin 8 / 10 (UART)","RS-485 DI / RO"),("Jetson","pin 12","RS-485 DE/RE"),
+ ("Jetson","pin 29, 31, 33","tombol menu, pilih, kembali"),
+ ("Jetson","pin 35, 37","sakelar derau, sakelar katup macet"),("Jetson","pin 7, 40","pin uji langkah model (TP1), LED status"),
  ("ESP32","GPIO21 / GPIO22 (I2C)","ADC 4 kanal 0x48, DAC 4 kanal 0x60, OLED 0x3C"),
  ("ESP32","GPIO17 / GPIO16 (UART2)","RS-485 DI / RO"),("ESP32","GPIO4","RS-485 DE/RE"),
  ("ESP32","GPIO32, GPIO33, GPIO27","tombol start/stop, mode, konfirmasi"),
@@ -206,7 +213,7 @@ PINS = [  # (papan, pin, fungsi)
  ("ESP32","GPIO18, GPIO19","pin uji pindai (TP2), pin uji perintah (TP3)"),("ESP32","GPIO35 (masukan saja)","ADC siap (ALERT/RDY)"),
 ]
 POWER = [  # (bagian, tipikal W, maksimum W, sumber)
- ("Raspberry Pi 3 Model B (papan kilang)",2.5,5.0,"catu 5 V hingga 2,5 A [19]; angka pakai [ASUMSI], diukur B400"),
+ ("Jetson Orin Nano Super Dev Kit (papan kilang)",10.0,25.0,"mode 7–25 W [20]; tipikal [ASUMSI], diukur B400"),
  ("ESP32-DevKitC, Wi-Fi mati, 240 MHz",0.3,0.5,"30–68 mA modem-sleep [17] + regulator [ASUMSI]"),
  ("ADC 4 kanal ×2",0.001,0.002,"≤ 300 µA [15]"),
  ("DAC 4 kanal ×2",0.008,0.014,"800–1.400 µA pada 5 V [16]"),
@@ -215,12 +222,13 @@ POWER = [  # (bagian, tipikal W, maksimum W, sumber)
  ("Penguat sinyal dan panel gangguan",0.05,0.1,"[ASUMSI]"),
  ("LED ×6",0.1,0.2,"6 × 10 mA × 3,3 V [ASUMSI]"),
 ]
-MASS = [("Raspberry Pi 3 Model B",45),("ESP32-DevKitC",10),("2 PCB rantai sinyal dan panel",80),("Modul ADC, DAC, RS-485, OLED",40),
+MASS = [("Jetson Orin Nano Super Dev Kit (dengan pendingin)",250),("ESP32-DevKitC",10),("2 PCB rantai sinyal dan panel",80),("Modul ADC, DAC, RS-485, OLED",40),
         ("Sakelar, kenop, tombol, LED, konektor",120),("Kotak 250 × 190 × 80 mm dan pelat depan",500),("Kabel dan dudukan",100)]
 BOM = [  # (butir, jml, harga satuan Rp, sumber)
  ("ESP32-DevKitC V4 WROOM-32D (pengendali)",1,0,"milik tim"),
- ("Raspberry Pi 3 Model B (papan kilang)",1,0,"milik tim"),
- ("Jetson Orin Nano (pemeriksa silang v10, di luar alat uji)",1,0,"milik tim"),
+ ("Jetson Orin Nano Super Developer Kit (papan kilang)",1,0,"milik tim"),
+ ("Raspberry Pi 3 Model B (alternatif papan kilang)",1,0,"milik tim"),
+ ("Adaptor 19 V 45 W bawaan papan kilang",1,0,"milik tim [29]"),
  ("Papan Raspberry Pi kecil (cadangan)",1,0,"milik tim"),
  ("Modul ADC 16 bit 4 kanal (ADS1115)",2,35000,"[ASUMSI]"),
  ("Modul DAC 12 bit 4 kanal (MCP4728)",2,65000,"[ASUMSI]"),
@@ -230,7 +238,7 @@ BOM = [  # (butir, jml, harga satuan Rp, sumber)
  ("PCB rantai sinyal + panel gangguan, 2 × 100 cm²",2,120000,"Rp1.200/cm² [22]"),
  ("Sakelar, kenop, tombol, LED, konektor berkunci",1,120000,"[ASUMSI]"),
  ("Kotak, pelat depan, dudukan, kabel",1,250000,"[ASUMSI]"),
- ("Adaptor 5 V 3 A dan kabel USB",1,80000,"[ASUMSI]"),
+ ("Adaptor 5 V 2 A untuk pengendali dan kabel USB",1,60000,"[ASUMSI]"),
  ("Kartu microSD 32 GB",1,60000,"[ASUMSI]"),
  ("Penganalisis logika 24 MHz 8 kanal (alat uji)",1,90000,"[24], harga [ASUMSI]"),
  ("ESP32-DevKitC cadangan",1,81500,"Rp81.500 [23]"),
@@ -242,8 +250,8 @@ def rp(x): return "Rp" + f"{x:,.0f}".replace(",", ".")
 RUNS = {"S01":10,"S02":10,"S03":8,"S04":1,"S05":1,"S06":1,"S07":1,"S08":1,"S09":"11 titik × 6 saluran","S10":6,"S11":4,"S12":2,"S13":1,
  "S14":1,"S15":"5 loop × 3","S16":"5 loop × 3","S17":"5 loop × 3","S18":"semua uji","S19":10,"S20":1,"S21":"30 tiap arah","S22":"30 tiap jenis",
  "S23":4,"S24":5,"S25":2,"S26":3,"S27":2,"S28":2,"S29":3,"S30":5,"S31":10,"S32":30,"S33":"semua uji","S34":"3 skenario × 3","S35":"semua uji",
- "S36":1,"S37":1,"S38":1,"S39":1,"S40":3,"S41":1}
-ELEM = {"A":"M2.1 model tabel + dinamika","B":"M3 siklus 100 ms/1 s, M2 langkah 10 ms","C":"M4 rantai sinyal, M3.1 kalibrasi",
+ "S42":1,"S36":1,"S37":1,"S38":1,"S39":1,"S40":3,"S41":1}
+ELEM = {"A":"M2.1 model dinamik mendekati ideal","B":"M3 siklus 100 ms/1 s, M2 langkah 10 ms","C":"M4 rantai sinyal, M3.1 kalibrasi",
  "D":"M3.2–M3.5","E":"M5 panel gangguan, M2 injeksi","F":"M2 skenario","G":"M2 berkas/halaman ponsel, M3.6 log","H":"M6 daya, kotak"}
 ELEM_OVR = {"S22":"M3.1 validasi, M3.5 mode","S21":"M3.3 pelacakan PI, M3.5","S19":"M3.2 aturan daerah, M3.3 selektor",
  "S29":"M3.3 selektor kapasitas, M2 skenario","S35":"M2 hitung kerugian","S32":"M3 OLED dan LED","S40":"kotak, kartu petunjuk"}

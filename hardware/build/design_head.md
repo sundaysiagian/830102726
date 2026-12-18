@@ -1,6 +1,6 @@
 # Desain test bench SOC (B300)
 
-Turunan dari `hardware/spesifikasi.md` (S01–S41) dan `hardware/pemilihan.md` (arsitektur A3, Pi 3B + ESP32).
+Turunan dari `hardware/spesifikasi.md` (S01–S42) dan `hardware/pemilihan.md` (arsitektur A3, Jetson Orin Nano Super + ESP32).
 Gambar di `hardware/fig/` diekspor dari salindia 18 Des. (`submissions/b200-b300-slides-18des.pptx`).
 
 ## 1. Diagram tingkat 0 (netral solusi)
@@ -10,11 +10,11 @@ Satu kotak, "test bench SOC" (`fig/level0.png`).
 | Masukan | Isi | Cara masuk |
 |---|---|---|
 | Konfigurasi SOC | matriks H, setpoint, aturan daerah dan selektor, target rasio FF-1/2/3, setelan PI | berkas |
-| Data model kilang | model System 25 yang disederhanakan, diturunkan dari v10 | berkas, jarang berubah |
+| Data model kilang | model dinamik System 25 mendekati ideal, diturunkan dari v10 | berkas, jarang berubah |
 | Skenario gangguan | suhu air laut, laju gas masuk, komposisi gas masuk | menu di perangkat atau daftar di berkas |
 | Injeksi gangguan sinyal | bias, derau tambahan, putus, katup macet | sakelar dan kenop, saat uji berjalan |
 | Perintah pengguna | mulai, berhenti, mode | tombol |
-| Daya | 5 V DC | satu masukan |
+| Daya | DC, ≤ 30 W | adaptor papan kilang + 5 V |
 
 | Keluaran | Isi | Tempat |
 |---|---|---|
@@ -28,14 +28,14 @@ Satu kotak, "test bench SOC" (`fig/level0.png`).
 
 | Modul | Isi | Perangkat |
 |---|---|---|
-| M2 Papan kilang | model tabel dari v10 + dinamika orde-1 dan tunda per loop; loop dasar tekanan pc1–pc3; skenario; injeksi derau dan katup macet; hitung kerugian; berkas dan halaman ponsel; kalibrasi saluran | Raspberry Pi 3B |
+| M2 Papan kilang | model dinamik mendekati ideal (`model/emulator`, langkah tetap: y = step(u, d, gangguan)), tunaknya sama dengan v10 dan responsnya dengan dynamics.json; ≥ 10× waktu nyata (S42); loop dasar tekanan pc1–pc3; skenario; injeksi derau dan katup macet; hitung kerugian; berkas dan halaman ponsel; kalibrasi saluran | Jetson Orin Nano Super Developer Kit |
 | M4 Rantai sinyal | DAC 12 bit → penyangga → panel → kabel 1 m → filter RC (10 kΩ, 1 µF, fc ≈ 16 Hz) → ADC 16 bit; RS-485 dua arah | PCB tim |
 | M3 Papan pengendali | siklus kendali (bagian 3) | ESP32-DevKitC V4 |
 | M5 Panel gangguan | 4 sakelar putus analog, kenop bias + pemilih saluran (penjumlah op-amp), sakelar derau, katup macet, putus RS-485 | PCB tim |
-| M6 Daya | adaptor 5 V di luar; distribusi 5 V dan 3,3 V | — |
+| M6 Daya | adaptor 19 V 45 W bawaan papan kilang + adaptor 5 V untuk pengendali, keduanya di luar kotak | — |
 
 Data pada panah (laju dan satuan): AI1–AI4 0–3,0 V, 10 Hz; AO1–AO2 0–3,0 V; D1 120 B, 10 Hz; D2 68 B, 10 Hz; D3 ≤ 4 kB sekali muat;
-D4 64 B, 1 Hz; daya 5 V ≤ 6,2 W.
+D4 64 B, 1 Hz; daya 19 V ≤ 25 W ke papan kilang dan 5 V ≤ 1,3 W ke sisi pengendali.
 
 Pembagian loop: loop tekanan pc1–pc3 (τ 0,92–1,19 s [9]) dijalankan papan kilang sebagai bagian lapangan, seperti
 pengendali lokal. Pengendali menjalankan 5 loop suhu (superheat sh1–sh4 dan T_LNG), lapisan SOC, selektor, dan

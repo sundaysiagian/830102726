@@ -398,3 +398,11 @@ Notes verbatim in `context/feedback/2026-12-17-presentasi-b200-b300-catatan.md`;
   controller board running the SOC structure with FF-1/2/3) that measures how much SOC saving survives on real controller
   hardware. Model v10 and the robust SOC are inputs (Pak Risvan's research side), not the product; not changed for B200–B300.
 - Full brief and reasons: `context/decisions-2026-12-18-testbench.md`. Pak Risvan's validation of the reframing: pending.
+
+### 18 Dec 2026 (later): plant board runs the near-ideal dynamic model
+- GOY: the plant board runs the near-ideal dynamic plant model (`model/emulator/`, WS5), not tables.
+- New spec S42: model speed ≥ 10× real time at the S04 step (TA), ≥ 20× (Ideal); knock-out in the plant-board selection.
+- Plant-board matrix gets a model-fidelity criterion; Jetson Orin Nano Super Dev Kit (milik tim, Rp0) is the plant board,
+  Pi 3B is the alternative only if the emulator meets S42 on it.
+- S36 power ≤ 30 W (TA) / ≤ 20 W (Ideal); S39 supply = Jetson's own DC adapter + 5 V for the ESP32. S01–S04 read
+  "model dinamik mendekati ideal", accuracy targets against v10 unchanged. BOM Rp1.341.500.

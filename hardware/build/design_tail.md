@@ -9,10 +9,11 @@
 
 ## 12. HSE, ekonomi, kemudahan produksi
 
-- **Keselamatan**: hanya 5 V dan 3,3 V di dalam kotak (SELV [27]); adaptor bersertifikat di luar; tanpa baterai pada versi TA;
+- **Keselamatan**: di dalam kotak hanya 19 V, 5 V, dan 3,3 V DC (semua tegangan ekstra-rendah, SELV [27]); adaptor bersertifikat di luar; tanpa baterai pada versi TA;
   tepi pelat dibulatkan; sekring 3 A pada masukan [ASUMSI].
 - **Lingkungan**: memakai ulang papan milik tim; modul RoHS [ASUMSI]; tanpa bahan kimia atau tekanan.
 - **Penggunaan**: selalu luring dan berlabel konsep; operator tidak memakainya sendirian atau untuk keputusan kilang [3] §15.
+- **Panas**: papan kilang hingga 25 W [20] dengan kipas bawaan; kotak diberi lubang udara di depan kipas [ASUMSI].
 - **Ekonomi**: kas Rp1.361.500 (batas Rp1,5 juta); papan milik tim Rp0. Biaya pengembangan termasuk tenaga kerja di B100:
   Rp37,41 juta [1].
 - **Kemudahan produksi**: modul siap pakai di soket header; 2 PCB dua lapis; konektor berkunci; satu templat bor pelat;
