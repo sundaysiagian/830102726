@@ -1,19 +1,21 @@
 # Pemilihan arsitektur dan papan (B300)
 
-Urutan keputusan mengikuti Pedoman 3.3.6 [4]: arsitektur dulu, komponen sesudahnya. Bobot kriteria tidak dipilih
-bebas: bobot = bagian baris spesifikasi (hardware/spesifikasi.md) yang dilayani kriteria itu. Tiga syarat gugur dicek
-lebih dulu; alternatif yang gagal tidak dinilai lanjut, tetapi skornya tetap ditampilkan agar terlihat apa yang hilang.
+Dibangkitkan dari `hardware/build/data.py` (make_sel.py); jangan diedit tangan.
+
+Urutan keputusan mengikuti Pedoman 3.3.6 [4]: arsitektur dulu, komponen sesudahnya. Bobot kriteria berasal dari bobot
+kebutuhan AHP B100 (CR 0,002) yang dibagikan ke kriteria menurut baris spesifikasi yang dicakup (gaya HoQ). Syarat gugur
+dicek lebih dulu; alternatif yang gagal tidak diberi skor.
 
 ## 1. Kriteria dan bobot
 
 | Kode | Kriteria | Spesifikasi yang dilayani | Bobot |
 |---|---|---|---|
-| K1 | Efek sinyal nyata dapat diukur | S09, S10, S11, S12, S13, S14, S23, S24, S25 | 0,21 |
-| K2 | Ketepatan waktu | S04, S05, S06, S07, S08, S19, S22, S32 | 0,19 |
-| K3 | Kesetiaan model dan skenario | S01, S02, S03, S42, S26, S27, S28, S29 | 0,19 |
-| K4 | Pengoperasian mandiri | S30, S31, S33, S34, S35, S40 | 0,14 |
-| K5 | Daya, ukuran, massa, keselamatan | S36, S37, S38, S39, S41 | 0,12 |
-| K6 | Kinerja kendali di perangkat | S15, S16, S17, S18, S20, S21 | 0,14 |
+| K1 | Efek sinyal nyata dapat diukur | S10, S11, S12, S13, S14, S15, S16, S25, S26, S27 | 0,20 |
+| K2 | Ketepatan waktu | S05, S06, S07, S08, S09, S21, S33 | 0,16 |
+| K3 | Kesetiaan model dan skenario | S01, S02, S03, S04, S24, S28, S29, S30 | 0,28 |
+| K4 | Pengoperasian mandiri dan rekaman | S31, S32, S34, S35, S36, S37, S38 | 0,09 |
+| K5 | Fisik, daya, keselamatan | S39, S40, S41, S42, S43, S44, S45 | 0,13 |
+| K6 | Kinerja kendali di perangkat | S17, S18, S19, S20, S22, S23 | 0,14 |
 
 Syarat gugur:
 
@@ -23,69 +25,63 @@ Syarat gugur:
 
 ## 2. Alternatif arsitektur
 
-Skor 1 (buruk) sampai 5 (baik), dasar penilaian di kolom terakhir.
+Skala: 5 = memenuhi kolom Ideal; 4 = memenuhi TA dengan cadangan; 3 = memenuhi TA; 2 = hampir memenuhi TA; 1 = tidak memenuhi.
 
-| Alt. | Arsitektur | G1 | G2 | G3 | K1 | K2 | K3 | K4 | K5 | K6 | Skor | Alasan |
+| Alt. | Arsitektur | G1 | G2 | G3 | K1 | K2 | K3 | K4 | K5 | K6 | Skor | Kekuatan |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| A1 | Simulasi di satu komputer (software-in-the-loop) | gagal | lulus | gagal | 1 | 3 | 5 | 5 | 3 | 3 | 3,24 | gagal G1 dan G3; efek ADC, kabel, dan jitter tidak ada |
-| A2 | Satu papan menjalankan kilang dan pengendali | lulus | lulus | lulus | 1 | 3 | 4 | 4 | 5 | 3 | 3,14 | tanpa rantai sinyal; kedua tugas berebut prosesor yang sama |
-| A3 | Dua papan, tautan analog nyata + digital | lulus | lulus | lulus | 5 | 4 | 4 | 4 | 4 | 4 | 4,21 | rantai sinyal nyata dapat diukur dan diganggu; kilang dan pengendali terpisah |
-| A4 | PLC industri sebagai pengendali + papan kilang | lulus | gagal | lulus | 5 | 5 | 4 | 3 | 3 | 3 | 4,00 | gagal G2: PLC dengan I/O analog di atas batas kas [ASUMSI]; matriks c = Hy dan logika daerah lebih sulit |
-| A5 | Dua papan, tautan digital saja | lulus | lulus | lulus | 2 | 4 | 4 | 4 | 4 | 4 | 3,57 | hanya gangguan tingkat bingkai; tidak ada galat konversi analog |
+| A1 | Simulasi di satu komputer (software-in-the-loop) | gagal | lulus | gagal | – | – | – | – | – | – | gugur | murah, cepat diubah |
+| A2 | Satu papan menjalankan kilang dan pengendali | lulus | lulus | lulus | 1 | 3 | 4 | 4 | 5 | 3 | 3,24 | paling ringkas dan hemat daya |
+| A3 | Dua papan, tautan analog nyata + digital | lulus | lulus | lulus | 5 | 4 | 4 | 4 | 4 | 4 | 4,20 | galat konversi analog nyata dapat diukur dan diganggu |
+| A4 | PLC industri sebagai pengendali + papan kilang | lulus | gagal | lulus | – | – | – | – | – | – | gugur | realisme industri, I/O analog bersertifikat |
+| A5 | Dua papan, tautan digital saja | lulus | lulus | lulus | 2 | 4 | 4 | 4 | 4 | 4 | 3,60 | sederhana, tanpa kalibrasi analog |
 
-**Hasil: A3, dua papan dengan tautan analog nyata ditambah tautan digital (skor 4,21).** A4 (PLC) mendekati
-(4,00) tetapi gagal batas kas. A5 kehilangan satu-satunya hal yang tidak dapat ditiru perangkat lunak: galat konversi
-dan gangguan pada kabel analog. Kepekaan: bila bobot K1 dipotong setengah lalu dinormalkan ulang, A3 tetap teratas
-(A3 4,12; A4 3,88; A5 3,76).
+**Hasil: A3, dua papan, tautan analog nyata + digital (skor 4,20).** Kepekaan: bila bobot K1 dipotong setengah lalu
+dinormalkan ulang: A2 3,49; A3 4,11; A5 3,78.
 
 ## 3. Papan kilang
 
-Syarat gugur: S42, model dinamik ≥ 10× waktu nyata pada langkah S04. Bobot B0–B6 [ASUMSI].
+Syarat gugur: S04, waktu hitung tiap langkah ≤ 10 % panjang langkah (model dipacu 1:1 waktu nyata).
 
-| Papan | S42 | B0 | B1 | B2 | B3 | B4 | B5 | B6 | Skor | Catatan |
+| Papan | S04 | B0 | B1 | B2 | B3 | B4 | B5 | B6 | Skor | Dasar |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Bobot | | 0,30 | 0,20 | 0,10 | 0,10 | 0,10 | 0,10 | 0,10 | | |
-| Jetson Orin Nano Super Developer Kit (milik tim) | lulus [ASUMSI, diukur] | 5 | 5 | 2 | 3 | 5 | 4 | 3 | 4,20 | 6 inti CPU 1,7 GHz, 102 GB/s, 7–25 W [20]; 100 × 79 × 21 mm [29] |
-| Raspberry Pi 3 Model B (milik tim) | belum diukur | 2 | 3 | 4 | 4 | 5 | 4 | 4 | 3,30 | 4 inti 1,2 GHz, 1 GB [19]; dipakai hanya bila lulus S42 |
-| ESP32 kedua | gagal | 1 | 2 | 5 | 5 | 2 | 4 | 5 | 2,80 | tanpa sistem berkas; memori tidak cukup untuk model dinamik penuh |
+| Bobot | | 0,24 | 0,29 | 0,06 | 0,04 | 0,08 | 0,23 | 0,06 | | |
+| Jetson Orin Nano Super Dev Kit (milik tim) | bersyarat: diukur di PoC | 5 | 5 | 2 | 3 | 5 | 4 | 3 | 4,38 | 6 inti 1,7 GHz, 7–25 W [20]; 100 × 79 mm [29]; nyala ≤ 60 s [ASUMSI] |
+| Raspberry Pi 3 Model B (milik tim) | belum diukur | 2 | 3 | 3 | 4 | 5 | 4 | 4 | 3,24 | 4 inti 1,2 GHz, 1 GB; catu ≤ 2,5 A × 5 V = 12,5 W [19] |
+| ESP32 kedua | gugur: memori tidak cukup | – | – | – | – | – | – | – | gugur | tanpa sistem berkas; 520 kB SRAM [17] |
 
-Kriteria: B0 Kesetiaan model: model dinamik penuh (S01–S03, S42); B1 Waktu langkah/pindai (S04, S05, S06); B2 Daya (S36); B3 Waktu nyala (S31); B4 Berkas konfigurasi dan halaman ponsel (S30); B5 I/O: I2C, UART, GPIO (S11–S13); B6 Ukuran (S37).
+Kriteria: B0 Kesetiaan model dinamik penuh; B1 Waktu langkah/pindai; B2 Daya; B3 Waktu nyala; B4 Berkas konfigurasi, rekaman, ponsel; B5 I/O: I2C, UART, GPIO; B6 Ukuran. Angka B2, B3, B6: daya maks.: 5 ≤ 1 W, 4 ≤ 5 W, 3 ≤ 15 W, 2 ≤ 25 W, 1 > 25 W; nyala: 5 ≤ 5 s, 4 ≤ 30 s, 3 ≤ 60 s, 2 ≤ 120 s, 1 > 120 s; luas papan: 5 ≤ 20 cm², 4 ≤ 50 cm², 3 ≤ 80 cm², 2 ≤ 120 cm², 1 > 120 cm².
 
-**Hasil: Jetson Orin Nano Super Developer Kit sebagai papan kilang (M2).** Papan kilang menjalankan model dinamik
-mendekati ideal (bukan tabel), sehingga kesetiaan model menjadi kriteria terberat dan S42 (≥ 10× waktu nyata) menjadi
-syarat gugur. Hanya Jetson yang diperkirakan lulus; angka ini dipastikan dengan mengukur model dinamik di papan.
-Raspberry Pi 3B menjadi alternatif hanya bila model dinamik memenuhi S42 di papan itu. Daya Jetson (7–25 W [20])
-masuk dalam S36 TA ≤ 30 W; S36 Ideal ≤ 20 W terpenuhi pada mode 15 W.
+**Hasil: Jetson Orin Nano Super Developer Kit sebagai papan kilang (M2), bersyarat sampai S04 diukur di PoC.**
+Raspberry Pi 3B dipakai hanya bila lulus S04. Daya Jetson (7–25 W [20]) masuk dalam S39 TA ≤ 30 W.
 
 ## 4. Papan pengendali
 
-| Papan | B1 | B2 | B3 | B4 | B5 | B6 | Skor | Catatan |
+| Papan | B1 | B2 | B3 | B4 | B5 | B6 | Skor | Dasar |
 |---|---|---|---|---|---|---|---|---|
-| ESP32-DevKitC V4 WROOM-32D (milik tim) | 5 | 5 | 5 | 3 | 4 | 5 | 4,55 | 2 inti hingga 240 MHz, UART hingga 5 MBaud [17]; FreeRTOS, pindai deterministik |
-| Raspberry Pi 3 Model B | 2 | 4 | 4 | 5 | 4 | 4 | 3,65 | Linux tanpa patch waktu-nyata: jitter tidak terjamin [ASUMSI] |
-| Jetson Orin Nano | 2 | 1 | 3 | 5 | 4 | 3 | 2,80 | daya 7–25 W [20], Linux |
+| Bobot | 0,38 | 0,08 | 0,05 | 0,10 | 0,31 | 0,08 | | |
+| ESP32-DevKitC V4 WROOM-32D (milik tim) | 5 | 5 | 5 | 3 | 4 | 5 | 4,49 | 2 inti hingga 240 MHz, FreeRTOS, pindai deterministik; 0,3–0,5 W [17] |
+| Raspberry Pi 3 Model B | 2 | 3 | 4 | 5 | 4 | 4 | 3,26 | Linux tanpa patch waktu-nyata: jitter tidak terjamin [ASUMSI] |
+| Jetson Orin Nano | 2 | 2 | 3 | 5 | 4 | 3 | 3,05 | daya 7–25 W [20], Linux |
 
-**Hasil: ESP32-DevKitC V4 WROOM-32D sebagai pengendali**, sama dengan B300-001. Satu inti menjalankan siklus kendali,
-inti lain menangani tampilan dan tautan.
+**Hasil: ESP32-DevKitC V4 WROOM-32D sebagai papan pengendali (M3).**
 
-## 5. Konverter: ADC internal ESP32 tidak memenuhi S09
+## 5. Konverter terhadap S10 dan S11 (kolom TA)
 
-| Pilihan | Angka lembar data | Terhadap S09 (≤ 0,5 % rentang) |
+| Pilihan | Lembar data | Hasil |
 |---|---|---|
-| ADC internal ESP32, 12 bit | galat total setelah kalibrasi ±60 mV pada 150–2.450 mV (≈ 2,6 % rentang); DNL ±7, INL ±12 LSB [17] | gagal |
-| ADC luar 16 bit, 4 masukan (ADS1115) | galat penguatan 0,01 % tipikal, 0,15 % maksimum; INL 1 LSB; ofset ±3 LSB [15] | lulus dengan cadangan |
-| DAC luar 12 bit, 4 keluaran (MCP4728) | galat penguatan ±1,25 % FSR maks, ofset 20 mV maks; INL ±13 LSB maks [16] | lulus hanya setelah kalibrasi 2 titik per saluran |
-| DAC internal ESP32, 8 bit, 2 keluaran | resolusi 1/256 = 0,39 % [17] | resolusi saja hampir menghabiskan S09 |
+| ADC internal ESP32, 12 bit | ±60 mV pada 150–2.450 mV setelah kalibrasi (≈ 2,6 %) [17] | gagal S10 |
+| ADC luar 12 bit (ADS1015) | langkah 2 mV pada ±4,096 V = 0,067 % rentang | gagal S11 |
+| ADC luar 16 bit, 4 masukan (ADS1115) | galat penguatan 0,15 % maks., INL 1 LSB, 0,125 mV/kode [15] | lulus |
+| DAC internal ESP32, 8 bit | langkah 13 mV = 0,43 % rentang [17] | gagal S11 |
+| DAC PWM + filter RC | riak dan tunda filter bertukar; perlu filter orde 2 | hampir |
+| DAC luar 12 bit, 4 keluaran (MCP4728) | ±1,25 % maks. sebelum kalibrasi; 1 mV/kode [16] | lulus setelah kalibrasi 11 titik |
 
-Karena galat penguatan DAC melebihi S09, setiap saluran dikalibrasi 2 titik saat nyala: papan kilang mengirim 10 % dan 90 %
-rentang, pengendali membaca dengan ADC 16 bit, dan koefisien koreksi disimpan bersama konfigurasi. Inilah salah satu
-efek perangkat keras yang diukur alat uji: galat sisa setelah kalibrasi.
+Galat penguatan DAC MCP4728 (±1,25 %) melewati S10 sebelum kalibrasi; tiap saluran dikalibrasi 11 titik per sesi.
+Galat sisa setelah kalibrasi adalah salah satu efek perangkat keras yang diukur alat uji.
 
 ## 6. Jenis sinyal
 
-Dasar: 0–3,0 V di dalam sistem 3,3 V. Batas atas 3,0 V memberi ruang +10 % untuk bias yang
-disuntikkan (S25) tanpa melewati batas masukan ADC (VDD + 0,3 V [15]). Sasaran tambahan: 4–20 mA, seperti pemancar lapangan.
-Keputusan ini perlu dikonfirmasi GOY.
+0–3,0 V di dalam sistem 3,3 V; 4–20 mA dicatat sebagai pengembangan kolom Ideal.
 
 ## Referensi
 Lihat `hardware/spesifikasi.md`.

@@ -4,10 +4,10 @@ from data import *
 root = os.path.join(os.path.dirname(__file__), '..')
 el = lambda s: ELEM_OVR.get(s[0], ELEM[s[1]])
 o = ["# Rencana uji B500 dan pemisahan verifikasi–validasi", "",
- "Verifikasi menjawab \"apakah alat uji memenuhi spesifikasinya?\" dan dilakukan tim terhadap S01–S42.",
+ "Verifikasi menjawab \"apakah alat uji memenuhi spesifikasinya?\" dan dilakukan tim terhadap S01–S45.",
  "Validasi menjawab \"apakah alat uji memenuhi kebutuhan pengguna?\" dan dilakukan bersama pengguna. Keduanya dipisah [4, 7].", "",
  "## 1. Verifikasi (tim, di alat uji)", "",
- "Urutan: uji unit (modul) → uji integrasi (antarmuka AI/AO/D1–D4) → uji sistem (S01–S42) → uji ketahanan 8 jam [ASUMSI].",
+ "Urutan: uji unit (modul) → uji integrasi (antarmuka AI/AO/D1–D4) → uji sistem (S01–S45) → uji ketahanan 8 jam [ASUMSI].",
  "Instrumen: penganalisis logika 24 MHz [24], multimeter 4½ digit (lab, [ASUMSI]), meter daya USB, timbangan, stopwatch, skrip hitung ulang.", "",
  "| ID | Besaran | Lulus bila (TA) | Prosedur | Alat | Jumlah ulangan |", "|---|---|---|---|---|---|"]
 for s in SPECS: o.append(f"| {s[0]} | {s[2]} | {s[3]}; {s[7]} | {s[5]} | {s[6]} | {RUNS[s[0]]} |")

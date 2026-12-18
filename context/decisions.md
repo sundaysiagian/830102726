@@ -412,3 +412,10 @@ Notes verbatim in `context/feedback/2026-12-17-presentasi-b200-b300-catatan.md`;
 - Small Raspberry Pi removed from the design; plant board Jetson, Pi 3B alternative only if it meets S42.
 - Decks numbered as drafts: `submissions/b200-b300-draf-06.pptx` (17 Dec as presented), `-07` (first 18 Dec deck),
   `-08` (current, title above).
+
+## 18 Dec 2026: B200–B300 drafts 21 and 22 from the 13 audits
+- All 13 audits applied one after another (notional drafts 9–20), built as draft 21; checked against the 17 Dec meeting
+  notes and Pak Rahardian's notes, built as draft 22 (58 slides, PDF offline copy). Record:
+  `context/b200-b300/deck21/CHANGELOG.md`, decisions and research log in `context/b200-b300/deck21/DECISIONS.md`.
+- Data in `hardware/build/data.py`: spec register S01–S45 (TA and Ideal), weights from the B100 AHP via HoQ, BOM with 10 %
+  contingency (Rp1.453.500), WBS with CPM (3.4 and 4.1 split), budgets. Hardware md/csv regenerated; `hardware/bom.csv` added.

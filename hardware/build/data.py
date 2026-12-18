@@ -1,122 +1,172 @@
-"""Spec register of the SOC test bench (B200), single source for hardware/spesifikasi.{md,csv} and the 18 Dec deck.
-Every number: a repo file, a cited source [n] (list in REFS), or [ASUMSI]."""
+"""Spec register and design data of the SOC test bench (B200/B300), draft 21/22 state.
+Single source for hardware/spesifikasi.{md,csv}, hardware/*.md and the deck generator context/b200-b300/deck21/gen.py.
+Every number: a repo file, a cited source [n] (list in REFS), or [ASUMSI] with a reason in the 'alasan' field.
+Draft-8 version of this file: git show cf65a67:hardware/build/data.py (it builds draf-08 with deck18/gen.py)."""
 
-# (id, kelompok, besaran, TA, Ideal, prosedur, alat, lulus, sumber, asal B100)
+# Kondisi uji umum (berlaku untuk tiap baris kecuali disebut lain): suhu ruang 20–30 °C, catu nominal, pemanasan 15 menit,
+# tanpa injeksi gangguan sinyal, mode AUTO, gangguan proses di dalam rentang S28–S30.
+KONDISI = "suhu ruang 20–30 °C, catu nominal, pemanasan 15 menit, tanpa injeksi gangguan sinyal, mode AUTO"
+
+# (id, kelompok, besaran, TA, Ideal, prosedur, alat, lulus, sumber, N B100, alasan)
 SPECS = [
- # A. Kesetiaan model kilang di papan
- ("S01","A","Selisih biaya tunak J model dinamik mendekati ideal di papan kilang terhadap v10, gangguan sama","≤ 1 % J","≤ 0,1 % J",
-  "10 titik gangguan sah dari himpunan D; bandingkan J papan dengan J v10","log papan + berkas v10","semua titik di bawah batas",
-  "TA: [3] §11; Ideal [ASUMSI]","N5/F5 (SP7)"),
- ("S02","A","Galat kerugian (J − J*) model dinamik terhadap v10","≤ 20 USD/jam","≤ 5 USD/jam",
-  "titik yang sama dengan S01; hitung J − J* di papan dan di v10","log papan + berkas v10","semua titik di bawah batas",
-  "Ideal: di bawah rugi SOC maksimum 4,76 USD/jam pada galat E1 [9]; TA: ≈ 1/7 rugi jarak aman 147,9 USD/jam [9] [ASUMSI]","N1/F1"),
- ("S03","A","Konstanta waktu tiap loop model dinamik terhadap model loop acuan","±20 %","±5 %",
-  "uji langkah terbuka pada 8 loop; cocokkan orde-1 + tunda","log papan","8 dari 8 loop di dalam batas",
-  "acuan τ 0,92–133,9 s [9 dynamics.json]; batas [ASUMSI]","N5/F5"),
- ("S04","A","Periode langkah model dinamik","≤ 10 ms","≤ 1 ms",
-  "catat waktu tiap langkah selama 1 jam","pin uji + penganalisis logika","persentil 99 di bawah batas",
-  "= 1/10 periode pindai S05 [ASUMSI]","N3/F3"),
- ("S42","A","Kecepatan model dinamik terhadap waktu nyata, pada langkah S04","≥ 10×","≥ 20×",
-  "jalankan 1 jam waktu kilang; ukur waktu hitung tiap langkah","pin uji + penganalisis logika","persentil 99 waktu hitung ≤ 1/10 langkah (TA)",
-  "keputusan tim 18 Des. [3]; syarat gugur papan kilang","N3/F3"),
- # B. Waktu pengendali
- ("S05","B","Periode pindai loop cepat pengendali","100 ms","50 ms",
-  "ukur selang antarpindai selama 1 jam","pin uji + penganalisis logika","rerata dalam ±1 %",
-  "tunda terkecil θ = 0,28 s [9]; Ts/2 = 0,05 s menambah 18 % θ [14]","N3/F3 (SP3)"),
- ("S06","B","Jitter periode pindai (persentil 99 |Ts − nominal|)","≤ 5 ms","≤ 1 ms",
-  "data S05","penganalisis logika 24 MHz [24]","persentil 99 di bawah batas","TA: [3] §11; Ideal [ASUMSI]","N3/F3"),
- ("S07","B","Periode lapisan SOC dan kendali rasio","1 s","1 s",
-  "ukur selang pembaruan setpoint selama 1 jam","penganalisis logika","rerata dalam ±1 %",
-  "τc lapisan atas ≥ 10 s, Ts = τc/10 [10]","N1/F1"),
- ("S08","B","Latensi dari data ukur valid ke perintah keluar","≤ 100 ms","≤ 20 ms",
-  "beda waktu bingkai ukur terakhir dan perintah pertama, 1 jam","penganalisis logika","maksimum di bawah batas","B100 SP3 [1]","N3/F3 (SP3)"),
+ # A. Model kilang yang dijalankan alat uji
+ ("S01","A","Galat nilai tunak CV dan MV model kilang terhadap v10 pada gangguan yang sama (galat terbesar)","≤ 5 % rentang","≤ 1 % rentang",
+  "10 titik gangguan sah dari S28–S30; bandingkan nilai tunak model dengan v10","log model 10 Hz + berkas v10 + skrip","10 dari 10 titik di bawah batas",
+  "v10 [9]; batas [ASUMSI]","N1",
+  "Efek rantai sinyal diukur sebagai beda dua uji pada model yang sama, sehingga galat model terhadap v10 tidak masuk ke beda itu. TA longgar (5 %) sesuai catatan 17 Des. [2]"),
+ ("S02","A","Konstanta waktu tiap loop model terhadap model loop acuan","±20 %","±5 %",
+  "uji langkah terbuka pada 8 loop; cocokkan orde-1 + tunda","log model + skrip identifikasi","8 dari 8 loop di dalam batas",
+  "acuan τ 0,92–133,9 s, θ 0,28–3,97 s [9]; batas [ASUMSI]","N1",
+  "±20 % adalah ketelitian lazim identifikasi orde-1 + tunda dari uji langkah; SIMC tetap stabil pada galat model sebesar itu [14]"),
+ ("S03","A","Langkah waktu model kilang","≤ 10 ms","≤ 1 ms",
+  "catat cap waktu tiap langkah selama 1 jam; konvergensi: ulang dengan langkah 5 dan 2,5 ms, selisih CV ≤ 0,5 % rentang","pin uji + penganalisis logika","persentil 99 di bawah batas",
+  "turunan dari S05 dan θ terkecil 0,28 s [9]","N3",
+  "≥ 10 langkah model per pindai 100 ms (S05) dan ≤ θ terkecil/28, sehingga diskretisasi tidak terlihat oleh pengendali"),
+ ("S04","A","Waktu hitung tiap langkah model terhadap panjang langkah (model berjalan 1:1 waktu nyata)","≤ 10 %","≤ 5 %",
+  "jalankan 1 jam waktu kilang pada beban penuh (log, Wi-Fi, injeksi aktif); ukur waktu hitung tiap langkah","pin uji + penganalisis logika","persentil 99 di bawah batas",
+  "keputusan tim 18 Des. [3]; syarat gugur papan kilang","N3",
+  "Cadangan waktu ≥ 10× agar tenggat 10 ms tidak terlewat saat log dan Wi-Fi aktif. Model tetap dipacu 1:1; mode dipercepat bukan bukti S05–S09"),
+ # B. Waktu sistem kendali
+ ("S05","B","Periode pindai nominal loop kendali (lapisan PI)","100 ms","50 ms",
+  "ukur selang antarpindai selama 1 jam","pin uji + penganalisis logika","rerata dalam ±1 % nominal",
+  "θ terkecil 0,28 s [9]; Ts/2 = 0,05 s menambah 18 % θ [14]","N3",
+  "Tunda tambahan Ts/2 tetap kecil terhadap θ terkecil; 100 ms terjangkau mikrokontroler kelas prototipe"),
+ ("S06","B","Jitter periode pindai (persentil 99 |Ts − nominal|)","≤ 10 ms","≤ 1 ms",
+  "data S05","penganalisis logika 24 MHz [24]","persentil 99 di bawah batas","[ASUMSI]","N3",
+  "10 % periode: tunda tambahan ≤ 10 ms jauh di bawah θ terkecil 280 ms"),
+ ("S07","B","Periode lapisan setpoint (c = Hy) dan kendali rasio","1 s","1 s",
+  "ukur selang pembaruan setpoint selama 1 jam","penganalisis logika","rerata dalam ±1 %, jitter seperti S06",
+  "τc lapisan atas ≥ 10 s, Ts = τc/10 [10]","N1",
+  "Lapisan atas 10× lebih lambat dari loop PI; tidak perlu lebih cepat dari 1 s"),
+ ("S08","B","Latensi dari bingkai ukur sah diterima sampai perintah keluar","≤ 100 ms","≤ 20 ms",
+  "beda cap waktu bingkai ukur terakhir dan perintah pertama, 1 jam","penganalisis logika","maksimum di bawah batas","B100 SP3 [1]","N3",
+  "Nilai B100. Anggaran desain ≈ 11 ms (salindia Verifikasi desain)"),
+ ("S09","B","Waktu masuk BACKUP, dihitung dari awal kondisi data tidak sah","≤ 300 ms","≤ 250 ms",
+  "putus kabel, bingkai rusak, bingkai terlambat; 30 kali tiap jenis","penganalisis logika","semua di bawah batas","B100 SP5 [1]","N4",
+  "Nilai B100. Desain: batas umur 200 ms diperiksa tiap 10 ms → ≤ 220 ms"),
  # C. Saluran sinyal
- ("S09","C","Galat total saluran analog ukur, setelah kalibrasi","≤ 0,5 % rentang","≤ 0,1 % rentang",
+ ("S10","C","Galat total saluran ukur analog setelah kalibrasi","≤ 1 % rentang","≤ 0,1 % rentang",
   "11 titik 0–100 % rentang tiap saluran; bandingkan nilai kirim dan nilai baca","multimeter 4½ digit + log","semua titik di bawah batas",
-  "TA: [3] §11; Ideal: kelas pemancar industri 0,04 % [25]","N2/F2"),
- ("S10","C","Resolusi saluran analog ukur","≥ 12 bit","≥ 16 bit",
-  "naikkan nilai kirim 1 kode; catat perubahan terkecil yang terbaca","log","perubahan terbaca ≤ 1/4096 rentang","TA: [3] §11; Ideal [ASUMSI]","N2/F2"),
- ("S11","C","Jumlah saluran analog ukur (kabel nyata)","≥ 4","≥ 14",
-  "hitung dan uji tiap saluran dengan S09","daftar sinyal","jumlah lulus S09 ≥ batas",
-  "TA: [3] §11; Ideal: semua 14 sinyal batas [10]","N2/F2"),
- ("S12","C","Jumlah saluran analog perintah (kabel nyata)","≥ 2","≥ 16",
-  "hitung dan uji dengan prosedur S09","daftar sinyal","jumlah lulus ≥ batas","TA [ASUMSI]; Ideal: semua ≈ 16 setpoint [10]","N3/F3"),
- ("S13","C","Jumlah sinyal ukur yang sampai ke pengendali (analog + digital)","31","31",
-  "periksa isi tiap bingkai terhadap daftar sinyal","log","31 dari 31","17 pengukuran SOC + 14 sinyal batas [10]","N1/F1"),
- ("S14","C","Bingkai digital hilang atau rusak tanpa injeksi gangguan","≤ 0,1 %","≤ 0,01 %",
-  "hitung urutan dan CRC bingkai selama 1 jam","log","di bawah batas","[ASUMSI]","N3/F3"),
- # D. Kinerja kendali
- ("S15","D","Lewatan (overshoot) CV pada perubahan setpoint, tiap loop","≤ 10 %","≤ 5 %",
-  "langkah setpoint 5 % rentang pada tiap loop","log CV","semua loop di bawah batas","Ideal: [3] §11; TA [ASUMSI]","N2/F2"),
- ("S16","D","Waktu tunak 2 % di alat uji per waktu tunak simulasi acuan","≤ 1,2","≤ 1,05",
-  "langkah yang sama di alat uji dan di simulasi ideal dengan PI yang sama","log CV","semua loop di bawah batas","[ASUMSI]","N1/F1"),
- ("S17","D","Galat tunak CV, nilai sebenarnya di model papan","≤ 0,5 % rentang","≤ 0,1 % rentang",
-  "rerata 60 s setelah tunak, tiap loop","log nilai sebenarnya","semua loop di bawah batas","= S09 (galat ukur menjadi galat tunak) [12]","N1/F1"),
- ("S18","D","Pelanggaran batas proses sebenarnya selama skenario uji","0","0",
-  "periksa tiap sampel nilai sebenarnya terhadap batas","log model papan","nol sampel melewati batas","B100 SP2, syarat gugur [1]","N2/F2 (SP2)"),
- ("S19","D","Waktu pindah daerah operasi setelah syaratnya terpenuhi","≤ 3 pindai SOC (3 s)","≤ 1 pindai SOC (1 s)",
-  "skenario yang melintasi batas daerah R1–R2, 10 kali","log mode dan daerah","10 dari 10 di bawah batas","TA: [3] §11; daerah R1/R2 [9]","N2/F2"),
- ("S20","D","Pindah daerah tanpa sebab (karena derau) per jam","≤ 1","0",
-  "1 jam pada titik dekat batas daerah, derau ukur nominal","log daerah","di bawah batas","[ASUMSI]","N2/F2"),
- ("S21","D","Lonjakan perintah saat pindah AUTO ↔ MANUAL","≤ 0,5 % rentang","≤ 0,1 % rentang",
-  "30 kali pindah mode tiap arah","log perintah","semua di bawah batas","Ideal: B100 SP5 [1]; TA [ASUMSI]","N4/F4 (SP5)"),
- ("S22","D","Waktu masuk BACKUP setelah data tidak valid","≤ 300 ms","≤ 200 ms",
-  "putus kabel, bingkai rusak, bingkai terlambat; 30 kali tiap jenis","penganalisis logika","semua di bawah batas","B100 SP5 [1]","N4/F4 (SP5)"),
+  "Ideal: kelas pemancar industri 0,04 % [25]; TA [ASUMSI]","N2",
+  "Anggaran desain ≈ 0,12 % termasuk ketidakpastian multimeter; TA 1 % memberi cadangan 8× untuk prototipe di meja kerja"),
+ ("S11","C","Langkah terkecil yang terbaca di saluran ukur analog","≤ 0,05 % rentang","≤ 0,002 % rentang",
+  "naikkan nilai kirim satu kode; catat perubahan terkecil yang terbaca","log kode ADC 10 Hz + skrip","perubahan terbaca ≤ batas",
+  "DAC 1 mV/kode [16], ADC 0,125 mV/kode [15]","N2",
+  "0,05 % ≈ 11 bit pada rentang 3,0 V; dibatasi kode DAC, bukan ADC 16 bit"),
+ ("S12","C","Jumlah sinyal ukur yang melewati konversi analog fisik","≥ 4","≥ 14",
+  "uji tiap saluran dengan prosedur S10","daftar sinyal + log","jumlah yang lulus S10 ≥ batas",
+  "Ideal: semua 14 sinyal batas [10]","N2",
+  "Empat sinyal dengan harga bayangan tertinggi (salindia daftar sinyal); sisanya lewat tautan digital"),
+ ("S13","C","Jumlah sinyal perintah yang melewati konversi analog fisik","≥ 2","≥ 16",
+  "uji tiap saluran dengan prosedur S16","daftar sinyal + log","jumlah yang lulus S16 ≥ batas","Ideal: semua ≈ 16 setpoint [10]","N3",
+  "Satu loop suhu utama dan satu katup rasio sudah menunjukkan efek konversi perintah"),
+ ("S14","C","Jumlah sinyal ukur yang sampai ke pengendali (analog + digital)","31","31",
+  "periksa isi tiap bingkai terhadap daftar sinyal","log + skrip","31 dari 31","17 pengukuran SOC + 14 sinyal batas [10]","N1",
+  "Jumlah ditetapkan oleh struktur kendali yang diuji, bukan pilihan alat"),
+ ("S15","C","Data ukur atau perintah hilang atau rusak tanpa injeksi gangguan","≤ 0,1 %","≤ 0,01 %",
+  "hitung urutan dan CRC ≥ 36.000 bingkai (1 jam, 10 Hz)","log + skrip","di bawah batas","[ASUMSI]","N3",
+  "≤ 1 bingkai per 100 s; BACKUP baru masuk setelah 2 bingkai berturut-turut hilang (200 ms)"),
+ ("S16","C","Galat total saluran perintah analog setelah kalibrasi","≤ 1 % rentang","≤ 0,1 % rentang",
+  "11 titik 0–100 % tiap saluran perintah","multimeter 4½ digit + log","semua titik di bawah batas","= S10 [ASUMSI]","N3",
+  "Rantai sama dengan S10, arah terbalik"),
+ # D. Kinerja sistem kendali
+ ("S17","D","Lewatan (overshoot) CV pada langkah setpoint 5 % rentang, tiap loop","≤ 15 %","≤ 5 %",
+  "langkah setpoint 5 % rentang pada 5 loop suhu, 3 ulangan","log CV 10 Hz + skrip","semua loop di bawah batas","Ideal: [3]; TA [ASUMSI]","N2",
+  "PI disetel SIMC pada orde-1 + tunda; lewatan kecil tetapi tidak nol [14]. TA longgar karena galat model ±20 % (S02)"),
+ ("S18","D","Waktu tunak 2 % di alat uji terhadap simulasi acuan dengan PI yang sama","≤ 120 %","≤ 105 %",
+  "langkah yang sama dengan S17 di alat uji dan di simulasi acuan","log CV + skrip","semua loop di bawah batas","[ASUMSI]","N1",
+  "Perangkat boleh memperlambat loop paling banyak 20 %, setara toleransi S02"),
+ ("S19","D","Galat tunak CV (nilai sebenarnya di model)","≤ 1 % rentang","≤ 0,1 % rentang",
+  "rerata 60 s setelah tunak, tiap loop","log nilai sebenarnya + skrip","semua loop di bawah batas","= S10 [12]","N1",
+  "Galat ukur menjadi galat tunak; batasnya sama dengan S10"),
+ ("S20","D","Sampel nilai sebenarnya yang melewati batas proses, tanpa injeksi gangguan sinyal","0","0",
+  "periksa tiap sampel 10 Hz terhadap batas, 3 skenario × 30 menit","log model + skrip","nol sampel","B100 SP2, syarat gugur [1]","N2",
+  "Syarat gugur B100. Dengan injeksi, pelanggaran adalah hasil ukur, bukan kegagalan alat"),
+ ("S21","D","Waktu pindah daerah operasi setelah syaratnya terpenuhi","≤ 3 s","≤ 1 s",
+  "skenario yang melintasi batas daerah R1–R2, 10 kali","log mode dan daerah","10 dari 10 di bawah batas","daerah R1/R2 [9]; batas [3]","N2",
+  "3 pindai lapisan setpoint (S07)"),
+ ("S22","D","Pindah daerah tanpa sebab (karena derau) per jam, diamati ≥ 8 jam","≤ 1","0",
+  "8 jam pada titik dekat batas daerah, derau ukur nominal","log daerah 10 Hz + skrip","di bawah batas","[ASUMSI]","N2",
+  "Pita mati pada aturan daerah; satu kejadian per jam masih dapat dibaca di log"),
+ ("S23","D","Lonjakan perintah saat pindah AUTO ↔ MANUAL","≤ 1 % rentang","≤ 0,1 % rentang",
+  "30 kali pindah mode tiap arah","log perintah 10 Hz + skrip","semua di bawah batas","B100 SP5 [1]; TA [ASUMSI]","N4",
+  "PI melacak keluaran yang sedang dipakai; sisa hanya kuantisasi dan satu pindai"),
+ ("S24","D","Laju gas tercapai terhadap laju maksimum layak model, saat permintaan melebihi laju itu","≥ 95 %","≥ 99 %",
+  "permintaan 110 % nominal (uji beban lebih, ditetapkan tim di B100) pada air laut 8–9 °C; 3 kali","log model","laju tercapai ≥ batas dan S20 = 0",
+  "laju maksimum layak ≈ 107,8 % pada 9 °C [9 borders.json]; 110 % dari B100 A4 [1]","N2",
+  "Pengendali menurunkan laju gas sampai semua batas terpenuhi; 95 % menerima selisih ≤ 5 % karena back-off"),
  # E. Injeksi gangguan sinyal
- ("S23","E","Jenis gangguan sinyal yang dapat disuntikkan saat uji berjalan","4","6",
-  "suntikkan tiap jenis satu kali dan periksa jejaknya di log","log","semua jenis tercatat",
-  "TA: bias, derau tambahan, putus, katup macet [3] §6; Ideal + nilai beku, tunda [ASUMSI]","N2/F2"),
- ("S24","E","Ketepatan bias yang disuntikkan","±0,5 % rentang","±0,1 % rentang",
-  "5 nilai bias; bandingkan nilai setel dan beda bacaan","multimeter + log","semua di dalam batas","= S09 [ASUMSI]","N2/F2"),
- ("S25","E","Rentang bias yang dapat disuntikkan","±5 % rentang","±10 % rentang",
-  "putar ke kedua ujung, ukur","multimeter","kedua ujung mencapai batas","TA: Monev ±5 % [1]; Ideal [ASUMSI]","N2/F2"),
- # F. Gangguan proses (masukan skenario)
- ("S26","F","Rentang suhu air laut","6–9 °C","3–9 °C",
-  "skenario pada ujung dan tengah rentang","log model papan","kerugian terhitung pada semua titik",
-  "Hammerfest 3–9 °C [21]; 3 °C tanpa optimum acuan sah di v10 [9]","N1/F1"),
- ("S27","F","Rentang laju gas masuk (terhadap nominal)","100–103 %","90–110 %",
-  "skenario pada ujung rentang","log","kerugian terhitung pada semua titik","D ±3 % [9]; −3 % tanpa acuan sah [9]; Ideal B100 A4 [1]","N1/F1"),
- ("S28","F","Rentang fraksi nitrogen gas masuk","±0,002","±0,005",
-  "skenario pada ujung rentang","log","kerugian terhitung","TA: himpunan D [9]; Ideal [ASUMSI]","N1/F1"),
- ("S29","F","Laju gas tercapai saat permintaan melebihi kapasitas, per kapasitas","≥ 95 %","≥ 99 %",
-  "permintaan 110 % pada air laut 9 °C; kapasitas model 107,8 %","log","laju tercapai ≥ batas dan S18 = 0",
-  "kapasitas 107,8 % dan batas motor PR 104,0 % di 9 °C [9 borders.json]; batas [ASUMSI]","N2/F2 (SP8)"),
- # G. Konfigurasi, pengoperasian, pengukuran
- ("S30","G","Waktu memuat konfigurasi baru, tanpa memprogram ulang","≤ 5 menit","≤ 1 menit",
-  "muat berkas baru; ukur sampai uji pertama berjalan, 5 kali","stopwatch","5 dari 5 di bawah batas","[3] §11","N5/F5"),
- ("S31","G","Waktu nyala sampai siap uji, tanpa komputer luar","≤ 60 s","≤ 30 s",
-  "nyalakan dari mati, 10 kali","stopwatch","10 dari 10 di bawah batas","[3] §11","N4/F4"),
- ("S32","G","Waktu pembaruan tampilan status","≤ 1 s","≤ 0,2 s",
-  "ubah mode; ukur jeda ke tampilan, 30 kali","penganalisis logika","semua di bawah batas","B100 SP4 [1]","N4/F4 (SP4)"),
- ("S33","G","Kelengkapan rekaman tiap uji","100 %","100 %",
-  "audit isi log terhadap daftar butir rekaman","daftar periksa","semua butir ada","B100 SP6 [1]","N5/F5 (SP6)"),
- ("S34","G","Keterulangan kerugian terukur (3 ulangan, kondisi sama)","±5 USD/jam","±0,5 USD/jam",
-  "ulangi 3 skenario 3 kali","log","sebaran di bawah batas","Ideal: B100 SP6 [1]; TA [ASUMSI]","N5/F5 (SP6)"),
- ("S35","G","Galat hitung kerugian di alat uji terhadap hitung ulang dari log","≤ 1 USD/jam","≤ 0,1 USD/jam",
-  "hitung ulang J dari log dengan skrip terpisah","log + skrip","semua uji di bawah batas","[ASUMSI]","N1/F1"),
- # H. Fisik
- ("S36","H","Daya listrik total","≤ 30 W","≤ 20 W",
-  "ukur arus dan tegangan tiap masukan DC selama uji 1 jam","meter daya DC","maksimum di bawah batas","keputusan tim 18 Des. [3]; papan kilang 7–25 W [20]","Batasan B100"),
- ("S37","H","Ukuran luar (p × l × t)","≤ 350 × 250 × 120 mm","≤ 300 × 200 × 80 mm",
-  "ukur kotak tertutup","penggaris/jangka sorong","ketiga sisi di bawah batas","kotak sepatu [3] §11 [ASUMSI]","Batasan B100"),
- ("S38","H","Massa (tanpa adaptor)","≤ 2,5 kg","≤ 1,5 kg","timbang","timbangan digital","di bawah batas","[ASUMSI]","Batasan B100"),
- ("S39","H","Sumber daya","adaptor DC bawaan papan kilang + 5 V DC untuk pengendali","satu masukan DC",
-  "jalankan uji 1 jam dari masukan yang disebut","meter daya DC","berjalan tanpa sumber lain","catu 19 V, 45 W [29]; keputusan tim 18 Des. [3]","Batasan B100"),
- ("S40","H","Waktu pasang, dari kotak tertutup sampai uji berjalan","≤ 10 menit","≤ 5 menit",
-  "orang di luar tim mengikuti kartu petunjuk, 3 orang","stopwatch","3 dari 3 di bawah batas","[ASUMSI]","N4/F4"),
- ("S41","H","Tegangan tertinggi di dalam kotak","≤ 20 V DC","≤ 20 V DC",
-  "ukur semua titik di dalam kotak","multimeter","semua ≤ 20 V","masukan 19 V [29]; tegangan ekstra-rendah (SELV) [27]; B100 tegangan rendah [1]","Batasan B100"),
+ ("S25","E","Jenis gangguan sinyal yang dapat disuntikkan saat uji berjalan (bias, derau, putus, katup macet)","≥ 4","≥ 6",
+  "suntikkan tiap jenis satu kali dan periksa jejaknya di log","log peristiwa + daftar periksa","semua jenis tercatat",
+  "TA: [3]; Ideal + nilai beku dan tunda [ASUMSI]","N2","Empat jenis galat perangkat yang paling sering disebut di B100 Tabel 8 [1]"),
+ ("S26","E","Ketepatan bias yang disuntikkan","±1 % rentang","±0,1 % rentang",
+  "5 nilai bias; bandingkan nilai setel dan beda bacaan","multimeter + log","semua di dalam batas","= S10 [ASUMSI]","N2",
+  "Bias diukur di saluran yang sama, jadi ketelitiannya sama dengan S10"),
+ ("S27","E","Rentang bias yang dapat disuntikkan","±5 % rentang","±10 % rentang",
+  "setel ke kedua ujung, ukur","multimeter","kedua ujung tercapai tanpa saturasi","TA: Monev ±5 % [1]; Ideal [ASUMSI]","N2",
+  "±5 % = galat sensor terbesar di B100 setelah Monev; = ±150 mV pada 0–3,0 V"),
+ # F. Gangguan proses (masukan skenario, bukan variabel kendali)
+ ("S28","F","Rentang suhu air laut yang dapat dijalankan","6–9 °C","3–9 °C",
+  "skenario pada kedua ujung dan tengah rentang","log model 10 Hz + skrip","kinerja kendali terhitung pada semua titik",
+  "Hammerfest 3–9 °C [21]; 3 °C tanpa optimum acuan sah di v10 [9]","N1","Rentang yang punya optimum acuan sah di v10"),
+ ("S29","F","Rentang laju gas masuk terhadap nominal","100–103 %","90–110 %",
+  "skenario pada kedua ujung rentang","log model 10 Hz + skrip","kinerja kendali terhitung pada semua titik","himpunan D ±3 %, −3 % tanpa acuan sah [9]; Ideal B100 A4 [1]","N1",
+  "Rentang yang punya acuan sah; uji beban lebih 110 % ada di S24"),
+ ("S30","F","Rentang fraksi nitrogen gas masuk","±0,002","±0,005",
+  "skenario pada kedua ujung rentang","log model 10 Hz + skrip","kinerja kendali terhitung","TA: himpunan D [9]; Ideal [ASUMSI]","N1","Rentang himpunan gangguan v10"),
+ # G. Pengoperasian dan rekaman
+ ("S31","G","Waktu memuat konfigurasi struktur kendali baru, tanpa memprogram ulang","≤ 5 menit","≤ 1 menit",
+  "muat berkas baru; ukur sampai uji pertama berjalan, 5 kali","stopwatch","5 dari 5 di bawah batas","[3]","N5",
+  "Struktur kendali berganti antaruji; papan tidak diprogram ulang"),
+ ("S32","G","Waktu nyala sampai siap uji (kedua layar menampilkan INIT selesai), tanpa komputer luar","≤ 120 s","≤ 60 s",
+  "nyalakan dari mati, 10 kali","stopwatch","10 dari 10 di bawah batas","[3]; waktu boot papan kilang [ASUMSI]","N4",
+  "Waktu boot Linux papan kilang belum diukur; TA longgar sampai diukur di PoC"),
+ ("S33","G","Waktu pembaruan tampilan status","≤ 1 s","≤ 0,2 s",
+  "ubah mode; ukur jeda ke tampilan, 30 kali","penganalisis logika","semua di bawah batas","B100 SP4 [1]","N4","Nilai B100"),
+ ("S34","G","Medan wajib yang ada di rekaman tiap uji (hash konfigurasi, skenario, CV/MV 10 Hz, peristiwa, indeks kinerja)","5 dari 5","5 dari 5",
+  "audit isi log tiap uji terhadap 5 medan wajib","skrip audit log","5 dari 5 pada semua uji","B100 SP6 [1]","N5","Uji dapat diulang dari rekaman saja"),
+ ("S35","G","Keterulangan CV tunak antar 3 ulangan (selisih terbesar terhadap rerata)","≤ 1 % rentang","≤ 0,1 % rentang",
+  "ulangi 3 skenario 3 kali dengan seed derau tercatat","log + skrip","semua di bawah batas","B100 SP6 [1]; batas [ASUMSI]","N5",
+  "= S10: ulangan tidak boleh lebih buruk dari galat saluran"),
+ ("S36","G","Galat hitung indeks kinerja di alat uji terhadap hitung ulang dari log","≤ 1 %","≤ 0,1 %",
+  "hitung ulang galat tunak, lewatan, dan J dari log dengan skrip terpisah","log + skrip","semua uji di bawah batas","[ASUMSI]","N5",
+  "Hitungan di papan memakai float32; 1 % cukup untuk membandingkan dua uji"),
+ ("S37","G","Waktu pasang dari kotak tertutup sampai mode AUTO tampil, oleh orang di luar tim","≤ 15 menit","≤ 5 menit",
+  "3 orang di luar tim mengikuti kartu petunjuk","stopwatch","3 dari 3 di bawah batas","[ASUMSI]","N4",
+  "Cukup dipasang di awal sesi lab atau sidang"),
+ ("S38","G","Operasi kontinu tanpa FAULT, reset, atau kehilangan log","≥ 8 jam","≥ 24 jam",
+  "satu sesi kontinu pada skenario berganti, log suhu papan 1 Hz","log + skrip","nol kejadian","[ASUMSI]","N5",
+  "Satu hari kerja lab; 8 jam adalah demonstrasi, bukan bukti keandalan statistik"),
+ # H. Fisik, daya, lingkungan
+ ("S39","H","Daya listrik total, dijumlah di semua masukan DC","≤ 30 W","≤ 20 W",
+  "ukur V × I tiap masukan DC saat boot, uji penuh, dan Wi-Fi aktif, 1 jam","meter daya DC","maksimum di bawah batas","keputusan tim 18 Des. [3]; papan kilang 7–25 W [20]","Batasan",
+  "Satu adaptor kelas laptop; mode papan kilang 25 W ditambah sisi pengendali ≤ 1,3 W"),
+ ("S40","H","Ukuran luar (p × l × t)","≤ 350 × 250 × 120 mm","≤ 300 × 200 × 80 mm",
+  "ukur kotak tertutup","jangka sorong","ketiga sisi di bawah batas","[ASUMSI]","Batasan","Muat di meja kerja dan dibawa satu orang"),
+ ("S41","H","Massa tanpa adaptor","≤ 2,5 kg","≤ 1,5 kg","timbang","timbangan digital","di bawah batas","[ASUMSI]","Batasan",
+  "Portabel: dapat dibawa satu orang ke lab atau ruang sidang"),
+ ("S42","H","Jumlah masukan catu DC dari luar kotak","≤ 2","1","inspeksi + multimeter","inspeksi","jumlah ≤ batas, alat berjalan 1 jam",
+  "B100 batasan tegangan rendah [1]","Batasan","Adaptor bersertifikat tetap di luar kotak"),
+ ("S43","H","Tegangan tertinggi di dalam kotak","≤ 20 V DC","≤ 20 V DC","ukur semua titik di dalam kotak","multimeter","semua ≤ batas",
+  "tegangan ekstra-rendah (ELV ≤ 120 V DC) [27]; B100 tegangan rendah [1]","Batasan","Jauh di bawah batas ELV; adaptor 19 V ±5 % = 19,95 V"),
+ ("S44","H","Rentang suhu ruang operasi yang memenuhi S01–S43 (tanpa embun)","20–30 °C","15–35 °C",
+  "uji fungsi singkat pada kedua ujung rentang","termometer ruang + log","fungsi lulus pada kedua ujung","[ASUMSI]","N5",
+  "Ruang lab berpendingin di Bandung; Ideal untuk ruang tanpa pendingin"),
+ ("S45","H","Kenaikan suhu udara di dalam kotak pada daya maksimum","≤ 15 K","≤ 10 K",
+  "1 jam pada mode daya tertinggi, kotak tertutup","termokopel + log suhu papan","di bawah batas","perhitungan termal [30]; batas [ASUMSI]","N5",
+  "Kotak tertutup diperkirakan +29 K; dengan ventilasi bawah–atas ≤ 10 K"),
 ]
 
-GROUPS = {"A":"Kesetiaan model kilang di papan","B":"Waktu pengendali","C":"Saluran sinyal",
-          "D":"Kinerja kendali","E":"Injeksi gangguan sinyal","F":"Gangguan proses","G":"Konfigurasi, pengoperasian, pengukuran","H":"Fisik dan keselamatan"}
+GROUPS = {"A":"Model kilang yang dijalankan alat uji","B":"Waktu sistem kendali","C":"Saluran sinyal",
+          "D":"Kinerja sistem kendali","E":"Injeksi gangguan sinyal","F":"Gangguan proses (bukan variabel kendali)",
+          "G":"Pengoperasian dan rekaman","H":"Fisik, daya, dan lingkungan"}
 
 REFS = [
- "[1] Tim TA TA2627.01.038, Dokumen B100-TA2627.01.038 rev. 2, Prodi Teknik Elektro ITB, 29 Okt. 2026 (submissions/b100-002.pdf).",
+ "[1] Tim TA TA2627.01.038, Dokumen B100-TA2627.01.038 rev. 2, Prodi Teknik Elektro ITB, 30 Okt. 2026.",
  "[2] Catatan presentasi B200–B300, 17 Des. 2026 (context/feedback/2026-12-17-presentasi-b200-b300-catatan.md).",
- "[3] Keputusan tim 18 Des. 2026: produk berupa test bench SOC (context/decisions-2026-12-18-testbench.md).",
- "[4] Prodi Teknik Elektro ITB, Pedoman Pelaksanaan TA Capstone, versi Okt. 2026, subbab 2, 3.3.1, 3.3.4–3.3.6, 5.4.",
- "[5] Tim Pengajar EL4090, PPA01 Introduction, 2026, slide 10–11, 28–29.",
+ "[3] Keputusan tim 18 Des. 2026: produk berupa alat uji (context/decisions-2026-12-18-testbench.md).",
+ "[4] Tim Tugas Akhir STEI ITB, Pedoman Pelaksanaan Tugas Akhir Capstone Design, Prodi Teknik Elektro ITB, Okt. 2026, subbab 2, 3.3.1, 3.3.4–3.3.6, 4.2, 5.4, 6.1, 7.2.",
+ "[5] Tim Pengajar EL4090, PPA01 Introduction, 2026.",
  "[6] Tim Pengajar EL4090, PPA02 Problem Formulation, 2026, slide 24–25.",
  "[7] Tim Pengajar EL4090, PPA05 Engineering Specification and Verification, 2026.",
  "[8] Tim Pengajar EL4090, PPA03a/b Solution Determination dan AHP, 2026.",
@@ -126,80 +176,140 @@ REFS = [
  "[12] V. Alstad, S. Skogestad, E. S. Hori, Optimal measurement combinations as controlled variables, J. Process Control 19, 2009.",
  "[13] M. G. Jacobsen dan S. Skogestad, Active constraint regions for optimal operation, Ind. Eng. Chem. Res. 50, 2011.",
  "[14] S. Skogestad, Simple analytic rules for model reduction and PID controller tuning, J. Process Control 13, 2003.",
- "[15] Texas Instruments, ADS111x data sheet SBAS444E, Des. 2024, subbab 5.5.",
- "[16] Microchip, MCP4728 data sheet DS22187E, Electrical Characteristics.",
+ "[15] Texas Instruments, ADS111x data sheet SBAS444E, Des. 2024 (laju 8–860 SPS; impedansi masukan mode bersama 6 MΩ pada ±4,096 V).",
+ "[16] Microchip, MCP4728 data sheet DS22187E (galat penguatan ±1,25 % maks., ofset 20 mV maks., INL ±13 LSB maks., DNL ±0,75 LSB).",
  "[17] Espressif, ESP32 Series Datasheet, subbab 4.9 (Tabel 4-3, 4-4, 4-6) dan Tabel 5-4.",
  "[18] Espressif, ESP32-DevKitC V4 User Guide, docs.espressif.com.",
- "[19] Raspberry Pi Ltd, Raspberry Pi 3 Model B, halaman produk raspberrypi.com.",
- "[20] NVIDIA, Jetson Orin Nano Developer Kit User Guide (daya 7–25 W), docs.nvidia.com; NVIDIA Technical Blog, \u201cJetson Orin Nano Developer Kit gets a super boost\u201d (mode 25 W, CPU 1,7 GHz, 102 GB/s), Des. 2024.",
+ "[19] Raspberry Pi Ltd, Raspberry Pi 3 Model B, halaman produk (4 inti 1,2 GHz, 1 GB, catu micro-USB hingga 2,5 A), diakses 18 Des. 2026.",
+ "[20] NVIDIA, Jetson Orin Nano Developer Kit User Guide (daya 7–25 W); NVIDIA Technical Blog, \u201cJetson Orin Nano Developer Kit gets a super boost\u201d, Des. 2024.",
  "[21] thinkstep AG, Greenhouse Gas Intensity of Natural Gas, 2017, hlm. 51.",
  "[22] Sirkuitku, layanan cetak PCB FR4 Rp1.200/cm², diakses 29 Okt. 2026.",
  "[23] CNC Store Bandung, ESP32-DevKitC V4 WROOM-32D Rp81.500, diakses 15 Des. 2026.",
  "[24] Eltech Online, USB logic analyzer 24 MHz 8 kanal, diakses 15 Des. 2026.",
  "[25] Emerson, Rosemount 3051 Pressure Transmitter, lembar data 00813-0105-4001 (akurasi acuan 0,04 % rentang).",
  "[26] K. J. Åström dan R. M. Murray, Feedback Systems, ed. 2, 2021, Bab 11.",
- "[27] IEC 61140, Protection against electric shock (tegangan ekstra-rendah, SELV).",
+ "[27] IEC 61140:2016, Protection against electric shock; IEC 60364-4-41 (ELV: ≤ 120 V DC tanpa riak).",
  "[28] A. Verheyleweghen dan J. Jäschke, Self-optimizing control of an LNG liquefaction plant, J. Process Control 74, 2019.",
- "[29] Core Electronics, NVIDIA Jetson Orin Nano Super Developer Kit, spesifikasi produk (catu 19 V 45 W; 100 × 79 × 21 mm), diakses 18 Des. 2026.",
+ "[29] Core Electronics, NVIDIA Jetson Orin Nano Super Developer Kit (catu 19 V 45 W; 100 × 79 × 21 mm; 7–25 W), diakses 18 Des. 2026.",
+ "[30] J. Lienig dan H. Bruemmer, Fundamentals of Electronic Systems Design, Springer, 2017, Bab 5 (termal) dan 6 (EMC, pentanahan).",
+ "[31] G. E. Dieter dan L. C. Schmidt, Engineering Design, ed. 4, McGraw-Hill, 2009, Bab 3, 7, 14, 15.",
+ "[32] R. M. Ford dan C. S. Coulston, Design for Electrical and Computer Engineers, McGraw-Hill, 2008.",
+ "[33] IEC 60529, Degrees of protection provided by enclosures (IP code).",
+ "[34] Muhammadiyah, Kalender Hijriah Global Tunggal: 1 Syawal 1448 H = 9 Mar. 2027 (dikutip metrotvnews.com), diakses 18 Des. 2026.",
 ]
 
-# ---- Architecture selection (S2). Criterion weights = share of spec rows each criterion covers.
+# ---- Needs (B100 rev 2) with AHP weights of the B100 criteria (Tabel A6, CR ≈ 0,002) [1]
+NEEDS = [  # (N, name, Kano B100, B100 criterion, weight)
+ ("N1","Kinerja ekonomi","kinerja","C1 Economic loss",0.394),
+ ("N2","Pemenuhan batas proses","dasar (syarat gugur)","C4 Penanganan batas operasi",0.124),
+ ("N3","Perintah tepat waktu","dasar (syarat gugur)","C2 Data dan perhitungan",0.234),
+ ("N4","Kemudahan penggunaan","dasar","C3 Implementasi dan penggunaan",0.124),
+ ("N5","Bukti kinerja","kinerja","C5 Kemudahan pembuktian",0.124),
+]
+NW = {n[0]: n[4] for n in NEEDS}
+# Rows traced to a B100 constraint ("Batasan") get the mean need weight: they are limits every concept must respect.
+NW["Batasan"] = sum(n[4] for n in NEEDS) / len(NEEDS)
+B100_AHP = [[1,2,3,3,3],[1/2,1,2,2,2],[1/3,1/2,1,1,1],[1/3,1/2,1,1,1],[1/3,1/2,1,1,1]]
+
+# ---- Architecture selection. Criteria and the spec rows each one covers.
 CRIT = [  # (code, name, spec ids)
- ("K1","Efek sinyal nyata dapat diukur",["S09","S10","S11","S12","S13","S14","S23","S24","S25"]),
- ("K2","Ketepatan waktu",["S04","S05","S06","S07","S08","S19","S22","S32"]),
- ("K3","Kesetiaan model dan skenario",["S01","S02","S03","S42","S26","S27","S28","S29"]),
- ("K4","Pengoperasian mandiri",["S30","S31","S33","S34","S35","S40"]),
- ("K5","Daya, ukuran, massa, keselamatan",["S36","S37","S38","S39","S41"]),
- ("K6","Kinerja kendali di perangkat",["S15","S16","S17","S18","S20","S21"]),
+ ("K1","Efek sinyal nyata dapat diukur",["S10","S11","S12","S13","S14","S15","S16","S25","S26","S27"]),
+ ("K2","Ketepatan waktu",["S05","S06","S07","S08","S09","S21","S33"]),
+ ("K3","Kesetiaan model dan skenario",["S01","S02","S03","S04","S24","S28","S29","S30"]),
+ ("K4","Pengoperasian mandiri dan rekaman",["S31","S32","S34","S35","S36","S37","S38"]),
+ ("K5","Fisik, daya, keselamatan",["S39","S40","S41","S42","S43","S44","S45"]),
+ ("K6","Kinerja kendali di perangkat",["S17","S18","S19","S20","S22","S23"]),
 ]
 GATES = [("G1","Bukan perangkat lunak murni di PC (Pedoman 2, 3.3.1 [4])"),
          ("G2","Kas ≤ Rp1,5 juta (B100 [1])"),
          ("G3","Tanpa laptop saat beroperasi (keputusan 18 Des. [3])")]
-ARCH = [  # (code, name, gates pass?, scores K1..K6, reason)
+RUBRIC = "5 = memenuhi kolom Ideal; 4 = memenuhi TA dengan cadangan; 3 = memenuhi TA; 2 = hampir memenuhi TA; 1 = tidak memenuhi"
+ARCH = [  # (code, name, gates pass?, scores K1..K6, strength, weakness, SCAMPER origin)
  ("A1","Simulasi di satu komputer (software-in-the-loop)",[False,True,False],[1,3,5,5,3,3],
-  "gagal G1 dan G3; efek ADC, kabel, dan jitter tidak ada"),
+  "murah, cepat diubah","tanpa perangkat keras: efek ADC, kabel, dan jitter tidak ada","Eliminate perangkat keras"),
  ("A2","Satu papan menjalankan kilang dan pengendali",[True,True,True],[1,3,4,4,5,3],
-  "tanpa rantai sinyal; kedua tugas berebut prosesor yang sama"),
+  "paling ringkas dan hemat daya","tanpa rantai sinyal; kilang dan pengendali berebut prosesor","Combine kilang + pengendali"),
  ("A3","Dua papan, tautan analog nyata + digital",[True,True,True],[5,4,4,4,4,4],
-  "rantai sinyal nyata dapat diukur dan diganggu; kilang dan pengendali terpisah"),
+  "galat konversi analog nyata dapat diukur dan diganggu","kabel dan kalibrasi lebih banyak","acuan"),
  ("A4","PLC industri sebagai pengendali + papan kilang",[True,False,True],[5,5,4,3,3,3],
-  "gagal G2: PLC dengan I/O analog di atas batas kas [ASUMSI]; matriks c = Hy dan logika daerah lebih sulit"),
+  "realisme industri, I/O analog bersertifikat","gagal G2 (kas); c = Hy dan logika daerah lebih sulit di PLC","Substitute pengendali"),
  ("A5","Dua papan, tautan digital saja",[True,True,True],[2,4,4,4,4,4],
-  "hanya gangguan tingkat bingkai; tidak ada galat konversi analog"),
+  "sederhana, tanpa kalibrasi analog","tanpa galat konversi analog, hanya gangguan tingkat bingkai","Eliminate tautan analog"),
 ]
-# ---- Board selection (owned boards first). Criteria tied to specs.
-BCRIT = [("B1","Waktu langkah/pindai (S04, S05, S06)"),("B2","Daya (S36)"),("B3","Waktu nyala (S31)"),
-         ("B4","Berkas konfigurasi dan halaman ponsel (S30)"),("B5","I/O: I2C, UART, GPIO (S11–S13)"),("B6","Ukuran (S37)")]
-BW = [0.25,0.20,0.15,0.15,0.15,0.10]   # controller board weights [ASUMSI], ordered by the spec group weights
-# Plant board: model fidelity first; S42 (>= 10x real time) is a knock-out
-PCRIT = [("B0","Kesetiaan model: model dinamik penuh (S01–S03, S42)")] + BCRIT
-PW = [0.30,0.20,0.10,0.10,0.10,0.10,0.10]  # [ASUMSI]
-PLANT = [("Jetson Orin Nano Super Developer Kit (milik tim)","lulus [ASUMSI, diukur]",[5,5,2,3,5,4,3],"6 inti CPU 1,7 GHz, 102 GB/s, 7–25 W [20]; 100 × 79 × 21 mm [29]"),
-         ("Raspberry Pi 3 Model B (milik tim)","belum diukur",[2,3,4,4,5,4,4],"4 inti 1,2 GHz, 1 GB [19]; dipakai hanya bila lulus S42"),
-         ("ESP32 kedua","gagal",[1,2,5,5,2,4,5],"tanpa sistem berkas; memori tidak cukup untuk model dinamik penuh")]
-CTRL  = [("ESP32-DevKitC V4 WROOM-32D (milik tim)",[5,5,5,3,4,5],"2 inti hingga 240 MHz, UART hingga 5 MBaud [17]; FreeRTOS, pindai deterministik"),
-         ("Raspberry Pi 3 Model B",[2,4,4,5,4,4],"Linux tanpa patch waktu-nyata: jitter tidak terjamin [ASUMSI]"),
-         ("Jetson Orin Nano",[2,1,3,5,4,3],"daya 7–25 W [20], Linux")]
+DISCARDED = [  # ideas recorded and why they were dropped
+ ("FPGA sebagai papan kilang","waktu pengembangan model di HDL > 32 minggu; tidak ada papan milik tim"),
+ ("PC + kartu DAQ","gagal G1 dan G3; kartu DAQ di atas batas kas"),
+ ("MATLAB/Simulink Real-Time + PC target","gagal G1, G3; lisensi"),
+ ("Model di server awan","bergantung jaringan; tunda tidak terjamin (S08)"),
+ ("Sinyal 4–20 mA","penerima dan pemancar arus menambah biaya dan kalibrasi; disimpan sebagai pengembangan Ideal"),
+]
+MORPH = [  # function: options (chosen marked *)
+ ("Tempat model kilang", ["PC", "papan Linux tertanam*", "mikrokontroler", "FPGA"]),
+ ("Tempat pengendali", ["sama dengan model", "mikrokontroler terpisah*", "PLC", "PC"]),
+ ("Tautan ukur dan perintah", ["perangkat lunak", "digital saja", "analog + digital*", "4–20 mA"]),
+ ("Injeksi gangguan", ["perangkat lunak", "panel fisik + perangkat lunak*", "generator sinyal luar"]),
+ ("Antarmuka pengguna", ["laptop", "layar + tombol di kotak*", "halaman ponsel*"]),
+ ("Catu daya", ["satu adaptor + regulator", "dua adaptor bersertifikat*", "baterai", "catu lab"]),
+]
+
+# ---- Board selection. Criteria map to spec rows, weights from the same need weights.
+BCRIT = [("B1","Waktu langkah/pindai",["S03","S05","S06","S08"]),("B2","Daya",["S39"]),("B3","Waktu nyala",["S32"]),
+         ("B4","Berkas konfigurasi, rekaman, ponsel",["S31","S34"]),("B5","I/O: I2C, UART, GPIO",["S12","S13","S14"]),("B6","Ukuran",["S40"])]
+PCRIT = [("B0","Kesetiaan model dinamik penuh",["S01","S02"])] + BCRIT
+BRUBRIC = {"B2":"daya maks.: 5 ≤ 1 W, 4 ≤ 5 W, 3 ≤ 15 W, 2 ≤ 25 W, 1 > 25 W",
+           "B3":"nyala: 5 ≤ 5 s, 4 ≤ 30 s, 3 ≤ 60 s, 2 ≤ 120 s, 1 > 120 s",
+           "B6":"luas papan: 5 ≤ 20 cm², 4 ≤ 50 cm², 3 ≤ 80 cm², 2 ≤ 120 cm², 1 > 120 cm²"}
+PLANT = [  # (name, gate S04, scores B0..B6, basis)
+ ("Jetson Orin Nano Super Dev Kit (milik tim)","bersyarat: diukur di PoC",[5,5,2,3,5,4,3],"6 inti 1,7 GHz, 7–25 W [20]; 100 × 79 mm [29]; nyala ≤ 60 s [ASUMSI]"),
+ ("Raspberry Pi 3 Model B (milik tim)","belum diukur",[2,3,3,4,5,4,4],"4 inti 1,2 GHz, 1 GB; catu ≤ 2,5 A × 5 V = 12,5 W [19]"),
+ ("ESP32 kedua","gugur: memori tidak cukup",None,"tanpa sistem berkas; 520 kB SRAM [17]"),
+]
+CTRL = [  # (name, scores B1..B6, basis)
+ ("ESP32-DevKitC V4 WROOM-32D (milik tim)",[5,5,5,3,4,5],"2 inti hingga 240 MHz, FreeRTOS, pindai deterministik; 0,3–0,5 W [17]"),
+ ("Raspberry Pi 3 Model B",[2,3,4,5,4,4],"Linux tanpa patch waktu-nyata: jitter tidak terjamin [ASUMSI]"),
+ ("Jetson Orin Nano",[2,2,3,5,4,3],"daya 7–25 W [20], Linux"),
+]
+CONV = [  # converter options against S10/S11 (TA)
+ ("ADC internal ESP32, 12 bit","±60 mV pada 150–2.450 mV setelah kalibrasi (≈ 2,6 %) [17]","gagal S10"),
+ ("ADC luar 12 bit (ADS1015)","langkah 2 mV pada ±4,096 V = 0,067 % rentang","gagal S11"),
+ ("ADC luar 16 bit, 4 masukan (ADS1115)","galat penguatan 0,15 % maks., INL 1 LSB, 0,125 mV/kode [15]","lulus"),
+ ("DAC internal ESP32, 8 bit","langkah 13 mV = 0,43 % rentang [17]","gagal S11"),
+ ("DAC PWM + filter RC","riak dan tunda filter bertukar; perlu filter orde 2","hampir"),
+ ("DAC luar 12 bit, 4 keluaran (MCP4728)","±1,25 % maks. sebelum kalibrasi; 1 mV/kode [16]","lulus setelah kalibrasi 11 titik"),
+]
 
 def wsum(w, s): return sum(a*b for a,b in zip(w,s))
-def crit_weights():
-    n = sum(len(c[2]) for c in CRIT); return [len(c[2])/n for c in CRIT]
+def row_weight(sid):
+    n = next(s[9] for s in SPECS if s[0] == sid); return NW[n]
+def hoq_weights(crit):
+    raw = [sum(row_weight(x) for x in c[2]) for c in crit]; t = sum(raw); return [r/t for r in raw]
+def count_weights(crit):
+    n = sum(len(c[2]) for c in crit); return [len(c[2])/n for c in crit]
+def crit_weights(): return hoq_weights(CRIT)
+PW = None; BW = None
+def _init():
+    global PW, BW
+    PW = hoq_weights(PCRIT); BW = hoq_weights(BCRIT)
+_init()
 
-# ---- Design data (S3)
+# ---- Design data (B300)
 SIGNALS = [  # (kode, sinyal, arah, jenis, rentang besaran -> listrik, laju, sumber besaran)
  ("AI1","Suhu LNG keluar penukar subcooling, T_LNG","kilang → pengendali","analog","−165 … −145 °C → 0–3,0 V","10 Hz","batas −155 °C [9]; harga 242,1 USD/jam per K [9]"),
  ("AI2","Superheat isap SR","kilang → pengendali","analog","0 … 30 K → 0–3,0 V","10 Hz","batas ≥ 10 K; 27,9 USD/jam per K [9]"),
- ("AI3","Tekanan buang PR","kilang → pengendali","analog","15 … 30 bar → 0–3,0 V","10 Hz","nominal 23,98 bar; pr.cond 218,3 USD/jam per bar [9]"),
+ ("AI3","Tekanan buang PR","kilang → pengendali","analog","15 … 30 bar → 0–3,0 V","10 Hz","nominal 23,98 bar; 218,3 USD/jam per bar [9]"),
  ("AI4","Daya motor LR","kilang → pengendali","analog","0 … 40 MW → 0–3,0 V","10 Hz","32,99 MWe, rating 32 [9]"),
  ("AO1","Perintah daya kompresor SR (MV loop T_LNG)","pengendali → kilang","analog","0 … 100 % → 0–3,0 V","10 Hz","pasangan T_LNG ← W_SR1 [10]"),
  ("AO2","Perintah bukaan katup rasio FF-1","pengendali → kilang","analog","0 … 100 % → 0–3,0 V","1 Hz","FF-1 [9 ratios.json]"),
- ("D1","27 pengukuran lain (SOC dan batas)","kilang → pengendali","RS-485, 460,8 kbaud","float32, 120 B per bingkai","10 Hz","17 + 14 = 31 sinyal [10]"),
- ("D2","14 perintah lain (setpoint, FF-2, FF-3)","pengendali → kilang","RS-485","float32, 68 B per bingkai","10 Hz","≈ 16 setpoint [10]"),
- ("D3","Konfigurasi (H, c_s, daerah, batas, PI, rasio, hash)","kilang → pengendali","RS-485","≤ 4 kB, sekali muat","sesuai perlu","[3] §6"),
+ ("D1","27 pengukuran lain (SOC dan batas)","kilang → pengendali","RS-485, 460,8 kbaud","float32, ≤ 120 B per bingkai","10 Hz","17 + 14 = 31 sinyal [10]"),
+ ("D2","14 perintah lain (setpoint, FF-2, FF-3)","pengendali → kilang","RS-485","float32, ≤ 68 B per bingkai","10 Hz","≈ 16 setpoint [10]"),
+ ("D3","Konfigurasi (H, c_s, daerah, batas, PI, rasio, hash)","kilang → pengendali","RS-485","≤ 4 kB, sekali muat","sesuai perlu","[3]"),
  ("D4","Log pengendali (mode, daerah, peristiwa)","pengendali → kilang","RS-485","64 B per bingkai","1 Hz","[10]"),
- ("F1","Sakelar gangguan (putus ×4, derau, katup macet, putus RS-485)","panel → kedua papan","digital/analog","biner","saat uji","[3] §6"),
- ("F2","Kenop bias + pemilih saluran","panel → AI1–AI4","analog","±10 % rentang (±300 mV)","saat uji","S25"),
+ ("F1","Sakelar gangguan (putus ×4, derau, katup macet, putus RS-485)","panel → kedua papan","digital","biner 3,3 V","saat uji","[3]"),
+ ("F2","Sakelar putar bias 5 posisi + pemilih saluran","panel → AI1–AI4","analog","−5, −2,5, 0, +2,5, +5 % rentang (±150 mV)","saat uji","S27"),
 ]
+FRAME = ["0xAA 0x55 | urutan (1 B) | jenis (1 B) | panjang (1 B) | data float32 little-endian | CRC-16/CCITT (2 B)",
+         "8N1, 460,8 kbaud; D1 120 B = 2,6 ms, D2 68 B = 1,5 ms; beban bus ≈ 4 % [hitung]",
+         "batas umur bingkai 200 ms; urutan berulang atau melompat = tidak sah; kabel 1 m pasangan terpilin, bias gagal-aman, tanpa terminasi (λ ≈ 650 m ≫ 1 m)"]
 PINS = [  # (papan, pin, fungsi); Jetson 40-pin header numbers, pinmux confirmed in B400 [ASUMSI]
  ("Jetson","pin 3 / 5 (I2C)","DAC 4 kanal 0x60, ADC 4 kanal 0x48, OLED 0x3C"),
  ("Jetson","pin 8 / 10 (UART)","RS-485 DI / RO"),("Jetson","pin 12","RS-485 DE/RE"),
@@ -207,53 +317,146 @@ PINS = [  # (papan, pin, fungsi); Jetson 40-pin header numbers, pinmux confirmed
  ("Jetson","pin 35, 37","sakelar derau, sakelar katup macet"),("Jetson","pin 7, 40","pin uji langkah model (TP1), LED status"),
  ("ESP32","GPIO21 / GPIO22 (I2C)","ADC 4 kanal 0x48, DAC 4 kanal 0x60, OLED 0x3C"),
  ("ESP32","GPIO17 / GPIO16 (UART2)","RS-485 DI / RO"),("ESP32","GPIO4","RS-485 DE/RE"),
- ("ESP32","GPIO32, GPIO33, GPIO27","tombol start/stop, mode, konfirmasi"),
+ ("ESP32","GPIO32, GPIO33, GPIO27","tombol mulai/berhenti, mode, konfirmasi"),
  ("ESP32","GPIO25, GPIO26, GPIO13","LED AUTO, MANUAL, BACKUP/FAULT"),
  ("ESP32","GPIO18, GPIO19","pin uji pindai (TP2), pin uji perintah (TP3)"),("ESP32","GPIO35 (masukan saja)","ADC siap (ALERT/RDY)"),
 ]
-POWER = [  # (bagian, tipikal W, maksimum W, sumber)
- ("Jetson Orin Nano Super Dev Kit (papan kilang)",10.0,25.0,"mode 7–25 W [20]; tipikal [ASUMSI], diukur B400"),
- ("ESP32-DevKitC, Wi-Fi mati, 240 MHz",0.3,0.5,"30–68 mA modem-sleep [17] + regulator [ASUMSI]"),
- ("ADC 4 kanal ×2",0.001,0.002,"≤ 300 µA [15]"),
- ("DAC 4 kanal ×2",0.008,0.014,"800–1.400 µA pada 5 V [16]"),
- ("OLED 0,96\" ×2",0.1,0.2,"[ASUMSI]"),
- ("Transceiver RS-485 ×2",0.05,0.2,"[ASUMSI]"),
- ("Penguat sinyal dan panel gangguan",0.05,0.1,"[ASUMSI]"),
- ("LED ×6",0.1,0.2,"6 × 10 mA × 3,3 V [ASUMSI]"),
+POWER = [  # (bagian, tipikal W, maksimum W, rel, sumber)
+ ("Jetson Orin Nano Super Dev Kit (papan kilang)",10.0,25.0,"19 V","mode 7–25 W [20]; tipikal [ASUMSI], diukur di PoC"),
+ ("ESP32-DevKitC, Wi-Fi mati, 240 MHz",0.3,0.5,"5 V","30–68 mA [17] + regulator [ASUMSI]"),
+ ("ADC 4 kanal ×2",0.001,0.002,"3,3 V","≤ 300 µA [15]"),
+ ("DAC 4 kanal ×2",0.008,0.014,"3,3 V","800–1.400 µA [16]"),
+ ("OLED 0,96\" ×2",0.1,0.2,"3,3 V","[ASUMSI]"),
+ ("Transceiver RS-485 ×2",0.05,0.2,"3,3 V","[ASUMSI]"),
+ ("Penyangga dan panel gangguan",0.05,0.1,"3,3 V","[ASUMSI]"),
+ ("LED ×7 (termasuk LED daya)",0.12,0.23,"3,3 V","7 × 10 mA × 3,3 V [ASUMSI]"),
 ]
 MASS = [("Jetson Orin Nano Super Dev Kit (dengan pendingin)",250),("ESP32-DevKitC",10),("2 PCB rantai sinyal dan panel",80),("Modul ADC, DAC, RS-485, OLED",40),
-        ("Sakelar, kenop, tombol, LED, konektor",120),("Kotak 250 × 190 × 80 mm dan pelat depan",500),("Kabel dan dudukan",100)]
-BOM = [  # (butir, jml, harga satuan Rp, sumber)
- ("ESP32-DevKitC V4 WROOM-32D (pengendali)",1,0,"milik tim"),
- ("Jetson Orin Nano Super Developer Kit (papan kilang)",1,0,"milik tim"),
- ("Raspberry Pi 3 Model B (alternatif papan kilang)",1,0,"milik tim"),
- ("Adaptor 19 V 45 W bawaan papan kilang",1,0,"milik tim [29]"),
- ("Modul ADC 16 bit 4 kanal (ADS1115)",2,35000,"[ASUMSI]"),
- ("Modul DAC 12 bit 4 kanal (MCP4728)",2,65000,"[ASUMSI]"),
- ("Modul transceiver RS-485 3,3 V",2,15000,"[ASUMSI]"),
- ("OLED 0,96 inci I2C",2,30000,"[ASUMSI]"),
- ("Penguat operasional rail-to-rail, resistor, kapasitor",1,50000,"[ASUMSI]"),
- ("PCB rantai sinyal + panel gangguan, 2 × 100 cm²",2,120000,"Rp1.200/cm² [22]"),
- ("Sakelar, kenop, tombol, LED, konektor berkunci",1,120000,"[ASUMSI]"),
- ("Kotak, pelat depan, dudukan, kabel",1,250000,"[ASUMSI]"),
- ("Adaptor 5 V 2 A untuk pengendali dan kabel USB",1,60000,"[ASUMSI]"),
- ("Kartu microSD 32 GB",1,60000,"[ASUMSI]"),
- ("Penganalisis logika 24 MHz 8 kanal (alat uji)",1,90000,"[24], harga [ASUMSI]"),
- ("ESP32-DevKitC cadangan",1,81500,"Rp81.500 [23]"),
- ("Dana tak terduga",1,100000,"[ASUMSI]"),
+        ("Sakelar, tombol, LED, konektor",130),("Kotak ABS 250 × 190 × 80 mm dan pelat depan",500),("Kabel dan dudukan",100)]
+# Error budget of one analog measurement channel (S10), 0–3,0 V span, after 11-point calibration. mV, worst case.
+ERRB = [
+ ("Sisa INL/DNL DAC setelah kalibrasi 11 titik","DNL ±0,75 LSB × 1 mV [16]",0.75),
+ ("Kuantisasi DAC","±0,5 LSB × 1 mV [16]",0.50),
+ ("Hanyut penguatan DAC, ±10 K","3 ppm/K × 10 K × 3 V [16]",0.09),
+ ("Ofset dan hanyut penyangga op-amp setelah kalibrasi","[ASUMSI]",0.10),
+ ("Pembebanan filter RC oleh ADC (1 kΩ / 6 MΩ), sisa setelah kalibrasi","0,017 % sebelum kalibrasi [15]",0.05),
+ ("Jatuh tegangan tanah (titik bintang, ≤ 3 mA × 84 mΩ)","[30] Bab 6",0.25),
+ ("INL dan derau ADC (rerata 6 sampel)","1 LSB + 1 LSB × 0,125 mV [15] [ASUMSI derau]",0.25),
+ ("Ketidakpastian multimeter 4½ digit pada 3 V","±(0,05 % + 2 digit) [ASUMSI]",1.70),
 ]
+# Latency budget S08 (ms) and BACKUP timing S09
+LATB = [("Bingkai D1 di kabel (120 B, 460,8 kbaud)",2.6),("Periksa CRC, urutan, umur",0.5),("c = Hy, PI, pembatas (5 loop)",5.0),
+        ("Bingkai D2 di kabel (68 B)",1.5),("Tulis DAC lewat I2C 400 kHz",0.5),("Cadangan jitter tugas",1.0)]
+BOM = [  # (butir, kategori, jml, harga satuan Rp, sumber, waktu tunggu, unit?)
+ ("ESP32-DevKitC V4 WROOM-32D (pengendali)","Elektronik",1,0,"milik tim; nilai ganti Rp81.500 [23]","ada","unit"),
+ ("Jetson Orin Nano Super Developer Kit (papan kilang)","Elektronik",1,0,"milik tim; harga peluncuran US$249 [20]","ada","unit"),
+ ("Adaptor 19 V 45 W bawaan papan kilang","Daya",1,0,"milik tim [29]","ada","unit"),
+ ("Modul ADC 16 bit 4 kanal ADS1115","Elektronik",2,35000,"estimasi toko daring [ASUMSI]","2–3 hari","unit"),
+ ("Modul DAC 12 bit 4 kanal MCP4728","Elektronik",2,65000,"estimasi toko daring [ASUMSI]","2–3 hari","unit"),
+ ("Modul transceiver RS-485 3,3 V (MAX3485)","Elektronik",2,15000,"[ASUMSI]","2–3 hari","unit"),
+ ("OLED 0,96 inci I2C (SSD1306)","Elektronik",2,30000,"[ASUMSI]","2–3 hari","unit"),
+ ("Op-amp rail-to-rail MCP6002 (atau setara), resistor 1 kΩ, kapasitor 10 µF","Elektronik",1,50000,"[ASUMSI]","2–3 hari","unit"),
+ ("PCB rantai sinyal + panel gangguan, 2 × 100 cm²","Elektronik",2,120000,"Rp1.200/cm² [22]","2 minggu [ASUMSI]","unit"),
+ ("Sakelar, sakelar putar bias, tombol, LED","Mekanik",1,120000,"[ASUMSI]","2–3 hari","unit"),
+ ("Sakelar daya, LED daya, polyfuse 5 V","Daya",1,25000,"[ASUMSI]","2–3 hari","unit"),
+ ("Konektor berkunci beda jenis (19 V, 5 V, analog, RS-485), kabel terpilin","Mekanik",1,55000,"[ASUMSI]","2–3 hari","unit"),
+ ("Kotak ABS, pelat depan, dudukan, kabel","Mekanik",1,250000,"[ASUMSI]","1 minggu","unit"),
+ ("Adaptor 5 V 2 A untuk pengendali dan kabel USB","Daya",1,60000,"[ASUMSI]","2–3 hari","unit"),
+ ("Kartu microSD 32 GB","Elektronik",1,60000,"[ASUMSI]","2–3 hari","unit"),
+ ("Penganalisis logika 24 MHz 8 kanal","Alat uji",1,90000,"[24], harga [ASUMSI]","2–3 hari","alat"),
+ ("ESP32-DevKitC cadangan","Cadangan",1,81500,"Rp81.500 [23]","2–3 hari","cadangan"),
+]
+CONTINGENCY = 0.10  # dana tak terduga, fraksi dari subtotal [ASUMSI]
+CASH_CAP = 1500000
 def rp(x): return "Rp" + f"{x:,.0f}".replace(",", ".")
+def bom_totals():
+    sub = sum(q * p for _, _, q, p, _, _, _ in BOM); cont = round(sub * CONTINGENCY / 500) * 500
+    unit = sum(q * p for _, _, q, p, _, _, u in BOM if u == "unit")
+    return sub, cont, sub + cont, unit
 
-# ---- Test plan (S4): runs per spec and design element per spec
-RUNS = {"S01":10,"S02":10,"S03":8,"S04":1,"S05":1,"S06":1,"S07":1,"S08":1,"S09":"11 titik × 6 saluran","S10":6,"S11":4,"S12":2,"S13":1,
- "S14":1,"S15":"5 loop × 3","S16":"5 loop × 3","S17":"5 loop × 3","S18":"semua uji","S19":10,"S20":1,"S21":"30 tiap arah","S22":"30 tiap jenis",
- "S23":4,"S24":5,"S25":2,"S26":3,"S27":2,"S28":2,"S29":3,"S30":5,"S31":10,"S32":30,"S33":"semua uji","S34":"3 skenario × 3","S35":"semua uji",
- "S42":1,"S36":1,"S37":1,"S38":1,"S39":1,"S40":3,"S41":1}
-ELEM = {"A":"M2.1 model dinamik mendekati ideal","B":"M3 siklus 100 ms/1 s, M2 langkah 10 ms","C":"M4 rantai sinyal, M3.1 kalibrasi",
- "D":"M3.2–M3.5","E":"M5 panel gangguan, M2 injeksi","F":"M2 skenario","G":"M2 berkas/halaman ponsel, M3.6 log","H":"M6 daya, kotak"}
-ELEM_OVR = {"S22":"M3.1 validasi, M3.5 mode","S21":"M3.3 pelacakan PI, M3.5","S19":"M3.2 aturan daerah, M3.3 selektor",
- "S29":"M3.3 selektor kapasitas, M2 skenario","S35":"M2 hitung kerugian","S32":"M3 OLED dan LED","S40":"kotak, kartu petunjuk"}
-B100 = [  # P, O, N, F (B100 rev 2 Tabel 4-5 [1])
+# ---- Work breakdown (EL4091 W1 = 18 Jan. 2027 [ASUMSI]; weeks before W1 are the semester break, W-4 = 21 Des. 2026)
+# (id, name, PJ, duration weeks, predecessors, output, people)
+WBS = [
+ ("1","Dokumen dan validasi",None,None,None,None,None),
+ ("1.1","Dokumen B200/B300 ditandatangani","B+Y",1,[],"B200/B300 bertanda tangan",2),
+ ("1.2","Validasi masalah dengan pengguna","B",3,[],"jawaban pengguna tercatat",1),
+ ("2","Bukti konsep (PoC)",None,None,None,None,None),
+ ("2.1","Model kilang di papan kilang, ukur S04","Y",3,["1.1"],"waktu hitung/langkah terukur",1),
+ ("2.2","Rantai sinyal 1 kanal di papan uji, ukur S10","B",2,["1.1"],"galat 11 titik terukur",1),
+ ("2.3","Tautan RS-485, bingkai D1, ukur S15 dan S08","B",1,["2.2"],"log 1 jam; demo 1 loop tertutup",1),
+ ("3","Prototipe (B400)",None,None,None,None,None),
+ ("3.1","Desain skema dan PCB M4/M5","B",2,["2.2"],"berkas gerber",1),
+ ("3.2","Pesan dan kirim PCB","B",2,["3.1"],"PCB diterima",1),
+ ("3.3","Pengadaan modul BOM","Y",1,["1.1"],"modul diterima",1),
+ ("3.4.1","Perangkat lunak M3: validasi, kalibrasi, c = Hy, PI","B",3,["1.1"],"demo loop PI dengan stub",1),
+ ("3.4.2","Perangkat lunak M3: mode, BACKUP, rasio, log","B",2,["3.4.1"],"demo AUTO/BACKUP",1),
+ ("3.5","Perangkat lunak papan kilang M2 (I/O, berkas, ponsel)","Y",4,["2.1"],"demo skenario",1),
+ ("3.6","Kotak, pelat depan, ventilasi","Y",2,["3.3"],"kotak siap",1),
+ ("3.7","Rakit PCB dan uji unit M4/M5","B",1,["3.2","3.3"],"uji unit lulus",1),
+ ("3.8","Integrasi dan kalibrasi","B+Y",1,["2.3","3.4.2","3.5","3.6","3.7"],"T-S10 awal lulus",2),
+ ("3.9","Dokumen B400 dan Monev B400 (W7)","B+Y",1,["3.8"],"B400",2),
+ ("4","Verifikasi dan validasi (B500)",None,None,None,None,None),
+ ("4.1.1","Uji verifikasi A–C (model, waktu, saluran sinyal)","B+Y",2,["3.9"],"laporan T-S01…T-S16",2),
+ ("4.1.2","Uji verifikasi D–H (kendali, injeksi, operasi, fisik)","B+Y",2,["4.1.1"],"laporan T-S17…T-S45",2),
+ ("4.2","Uji ketahanan 8 jam","Y",1,["4.1.2"],"log 8 jam",1),
+ ("4.3","Validasi prototipe dengan pengguna","B",1,["4.1.2"],"umpan balik pengguna",1),
+ ("4.4","Dokumen B500 dan Monev B500 (W14)","B+Y",1,["4.2","4.3"],"B500",2),
+ ("5","Penutup",None,None,None,None,None),
+ ("5.1","Makalah, poster, video, salindia EE Days","B+Y",1,["4.4"],"bahan EE Days",2),
+ ("5.2","Revisi dan tanda tangan B-series (W16)","B+Y",1,["5.1"],"B-series final",2),
+]
+WBS_START = -3   # week index: -3 = 21 Des. 2026 ... 0 = 11 Jan. 2027 (libur semester, label L1–L4); 1 = W1 = 18 Jan. 2027 [ASUMSI]
+def wlabel(i): return f"L{i+4}" if i <= 0 else f"W{i}"
+HOLIDAYS = [(-3, "Natal"), (-2, "Tahun Baru"), (8, "Idulfitri ≈ 9 Mar. [34]")]
+DEADLINES = {"3.9": 8, "4.4": 15, "5.2": 17}   # end index (exclusive): Monev B400 W7, Monev B500 W14, B-series ditandatangani W16 (Pedoman 7.2 [4])
+def cpm():
+    """Forward/backward pass on WBS leaves in weeks. The Idulfitri week (W8) adds one week to a task that spans it.
+    Late finish is bounded by the successors and by the Pedoman deadlines, so float is slack against those deadlines."""
+    T = {w[0]: w for w in WBS if w[3] is not None}
+    es, ef = {}, {}
+    def fwd(i):
+        if i in ef: return ef[i]
+        s = max([fwd(p) for p in T[i][4]] or [WBS_START])
+        e = s + T[i][3]
+        if s <= 8 < e: e += 1
+        es[i], ef[i] = s, e; return e
+    for i in T: fwd(i)
+    succ = {i: [j for j in T if i in T[j][4]] for i in T}
+    ls, lf = {}, {}
+    def back(i):
+        if i in ls: return ls[i]
+        f = min([back(j) for j in succ[i]] + [DEADLINES.get(i, 17)])
+        lf[i] = f; ls[i] = f - (ef[i] - es[i]); return ls[i]
+    for i in T: back(i)
+    return {i: (es[i], ef[i], ls[i], lf[i], ls[i] - es[i]) for i in T}
+RISKS = [  # (risiko, P 1-5, I 1-5, pemicu, mitigasi, PJ)
+ ("Papan kilang tidak memenuhi S04",3,5,"waktu hitung > 10 % langkah di PoC (Jan. 2027)","profil dan reduksi model; langkah 20 ms bila S03 diubah; Pi 3B bila lulus","Y"),
+ ("PCB terlambat",3,4,"belum diterima 2 minggu setelah pesan","pesan di W3; rantai sinyal sementara di papan lubang","B"),
+ ("Galat DAC melebihi anggaran",2,3,"T-S10 awal > 0,5 % setelah kalibrasi","kalibrasi 11 titik; DAC cadangan; turunkan rentang","B"),
+ ("Panas di dalam kotak",2,4,"kenaikan > 15 K atau papan kilang menurunkan frekuensi","ventilasi bawah–atas; mode 15 W; kipas 5 V","Y"),
+ ("Pengguna belum menjawab validasi",3,3,"tidak ada jawaban sebelum W1","pembimbing akademik sebagai pengguna pengganti; catat apa adanya","B"),
+ ("Harga modul naik",2,2,"total kas > Rp1,5 juta saat pesan","pinjam penganalisis logika lab; tunda ESP32 cadangan","Y"),
+]
+DFMEA = [  # (modul, mode gagal, efek, S, O, D, kendali/aksi) illustrative ratings [ASUMSI]
+ ("M2","langkah model melewati tenggat","kerugian dan respons salah","8","4","3","pin uji TP1, log tenggat, S04"),
+ ("M4","hanyut galat DAC/ADC","CV salah, galat tunak","7","4","5","kalibrasi tiap sesi, kartu kendali ofset"),
+ ("M4","AI putus tetapi terbaca di dalam rentang","pengendali memakai nilai salah","8","3","6","resistor tarik ke 0 V di luar rentang hidup; uji putus"),
+ ("M3","bingkai rusak atau diulang","perintah dari data lama","7","3","3","CRC, nomor urut, batas umur 200 ms"),
+ ("M3","konfigurasi salah atau usang","struktur salah diuji","7","3","3","hash di layar; AUTO ditolak bila hash beda"),
+ ("M6","19 V masuk ke rel 5 V","papan pengendali rusak","9","2","3","konektor beda jenis, polyfuse, cek kontinuitas"),
+ ("M2","kartu memori penuh atau rusak","log hilang","6","3","4","cek ruang saat nyala; S38"),
+ ("M5","sakelar gangguan tertinggal aktif","uji tanpa injeksi tercemar","5","4","4","status sakelar di layar dan log"),
+]
+# ---- Traceability: B100 P, O, N, F
+B100 = [
  ("P1","O1","N1 Kinerja ekonomi","F1 Penyesuaian operasi"),("P2","O2","N2 Pemenuhan batas proses (gugur)","F2 Pembatasan operasi"),
  ("P3","O3","N3 Perintah tepat waktu (gugur)","F3 Pembaruan perintah"),("P4","O4","N4 Kemudahan penggunaan","F4 Status dan mode"),
  ("P5","O5","N5 Bukti kinerja","F5 Perekaman hasil")]
+ELEM = {"A":"M2.1 model dinamik","B":"M3 siklus 100 ms/1 s; M2 langkah 10 ms","C":"M4 rantai sinyal; M3.1 kalibrasi",
+ "D":"M3.2–M3.5","E":"M5 panel gangguan; M2.4 injeksi","F":"M2.3 skenario","G":"M2.5 berkas dan ponsel; M3.6 log","H":"M6 daya; M1 kotak"}
+ELEM_OVR = {"S09":"M3.1 validasi, M3.5 mode","S23":"M3.3 pelacakan PI, M3.5","S21":"M3.2 aturan daerah, M3.3 selektor",
+ "S24":"M3.3 selektor kapasitas, M2.3 skenario","S36":"M2.6 indeks kinerja","S33":"M3 layar dan LED","S37":"M1 kotak, kartu petunjuk"}
+RUNS = {"S01":10,"S02":8,"S03":1,"S04":1,"S05":1,"S06":1,"S07":1,"S08":1,"S09":"30 tiap jenis","S10":"11 titik × 4 saluran","S11":4,"S12":4,
+ "S13":2,"S14":1,"S15":"≥ 36.000 bingkai","S16":"11 titik × 2 saluran","S17":"5 loop × 3","S18":"5 loop × 3","S19":"5 loop × 3","S20":"3 skenario × 30 menit",
+ "S21":10,"S22":"8 jam","S23":"30 tiap arah","S24":3,"S25":4,"S26":5,"S27":2,"S28":3,"S29":2,"S30":2,"S31":5,"S32":10,"S33":30,"S34":"semua uji",
+ "S35":"3 skenario × 3","S36":"semua uji","S37":3,"S38":1,"S39":1,"S40":1,"S41":1,"S42":1,"S43":1,"S44":2,"S45":1}

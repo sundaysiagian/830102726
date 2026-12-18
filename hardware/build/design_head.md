@@ -1,6 +1,6 @@
 # Desain test bench SOC (B300)
 
-Turunan dari `hardware/spesifikasi.md` (S01–S42) dan `hardware/pemilihan.md` (arsitektur A3, Jetson Orin Nano Super + ESP32).
+Turunan dari `hardware/spesifikasi.md` (S01–S45) dan `hardware/pemilihan.md` (arsitektur A3, Jetson Orin Nano Super + ESP32).
 Gambar di `hardware/fig/` diekspor dari salindia draf 8 (`submissions/b200-b300-draf-08.pptx`).
 
 ## 1. Diagram tingkat 0 (netral solusi)
@@ -28,7 +28,7 @@ Satu kotak, "test bench SOC" (`fig/level0.png`).
 
 | Modul | Isi | Perangkat |
 |---|---|---|
-| M2 Papan kilang | model dinamik mendekati ideal (`model/emulator`, langkah tetap: y = step(u, d, gangguan)), tunaknya sama dengan v10 dan responsnya dengan dynamics.json; ≥ 10× waktu nyata (S42); loop dasar tekanan pc1–pc3; skenario; injeksi derau dan katup macet; hitung kerugian; berkas dan halaman ponsel; kalibrasi saluran | Jetson Orin Nano Super Developer Kit |
+| M2 Papan kilang | model dinamik mendekati ideal (`model/emulator`, langkah tetap: y = step(u, d, gangguan)), tunaknya sama dengan v10 dan responsnya dengan dynamics.json; dipacu 1:1 waktu nyata, waktu hitung ≤ 10 % langkah (S04); loop dasar tekanan pc1–pc3; skenario; injeksi derau dan katup macet; hitung kerugian; berkas dan halaman ponsel; kalibrasi saluran | Jetson Orin Nano Super Developer Kit |
 | M4 Rantai sinyal | DAC 12 bit → penyangga → panel → kabel 1 m → filter RC (10 kΩ, 1 µF, fc ≈ 16 Hz) → ADC 16 bit; RS-485 dua arah | PCB tim |
 | M3 Papan pengendali | siklus kendali (bagian 3) | ESP32-DevKitC V4 |
 | M5 Panel gangguan | 4 sakelar putus analog, kenop bias + pemilih saluran (penjumlah op-amp), sakelar derau, katup macet, putus RS-485 | PCB tim |
