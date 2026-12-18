@@ -1,7 +1,8 @@
 # Report, 18 Dec 2026: B200–B300 deck for the SOC test bench
 
 ## What was made
-- **Deck (goes out tonight):** `submissions/b200-b300-slides-18des.pptx`, 32 slides in the 17 Dec look (B100 recap 4,
+- **Draft numbers:** `b200-b300-draf-06.pptx` (17 Dec deck as presented), `-07` (first 18 Dec deck, commit a9cb489), `-08` (current).
+- **Deck, draft 8:** `submissions/b200-b300-draf-08.pptx`, 32 slides in the 17 Dec look (B100 recap 4,
   why a test bench, research vs product, B200 need + spec register over 4 slides, B300 level 0, architecture selection,
   level 1, controller decomposition, state diagram, boards and converters, signals and pins, power/size/mass/enclosure,
   BOM, dynamic plant model and interface, HSE/economics/manufacturability, test plan, traceability, Gantt, estimated impact,
@@ -14,13 +15,12 @@
 - Brief committed as `context/decisions-2026-12-18-testbench.md`; entries in `context/decisions.md` and CONTEXT §15.
 
 ## Decisions GOY must confirm
-1. **Title:** first candidate of §16, *Sistem kendali untuk operasi optimal pada kilang LNG berjenjang dengan fluida campuran*
-   (slide 1). The test-bench title is the alternative.
+1. **Title (chosen by GOY):** *Alat Uji Hardware-in-the-Loop Sistem Kendali Self-Optimizing untuk Kilang LNG Hammerfest (Snøhvit)*.
 2. **Boards:** architecture A3 (two boards, real analog + RS-485; 4,21 vs PLC 4,00 which fails the cash cap). Plant board
    **Jetson Orin Nano Super Dev Kit** (4,20, milik tim, Rp0): it runs the near-ideal dynamic model from `model/emulator/`,
    and the new knock-out spec S42 asks ≥ 10× faster than real time at the 10 ms step (TA), ≥ 20× (Ideal). Jetson's "lulus"
    on S42 is [ASUMSI] until the emulator is timed on it (Jan. 2027). Pi 3B (3,30) stays the alternative only if the emulator
-   meets S42 on it; the small Pi (2,90): **which model is it?** Controller ESP32-DevKitC V4 (4,55). External 16-bit ADC and
+   meets S42 on it; the small Pi is out of the design. Controller ESP32-DevKitC V4 (4,55). External 16-bit ADC and
    12-bit DAC because the ESP32 ADC (±60 mV after calibration, ≈ 2,6 %) fails S09. Jetson pinmux for I2C/UART is [ASUMSI].
 3. **Signal type:** 0–3,0 V inside the 3,3 V system (headroom for +10 % bias); 4–20 mA as stretch. 4 analog measurements
    (T_LNG, SR superheat, PR discharge pressure, LR motor power) + 2 analog commands; the rest over RS-485.

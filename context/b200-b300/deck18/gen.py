@@ -1,4 +1,4 @@
-"""Builds submissions/b200-b300-slides-18des.pptx. Run: python3 context/b200-b300/deck18/gen.py
+"""Builds submissions/b200-b300-draf-08.pptx. Run: python3 context/b200-b300/deck18/gen.py
 Numbers come from hardware/build/data.py (spec register, selection, design) and model/v10/results via the files named on each slide."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
@@ -6,7 +6,7 @@ sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(ROOT, 'hardware', 'bui
 from lib import *
 from data import *
 
-prs = Presentation(os.path.join(ROOT, 'submissions', 'b200-b300-slides-17des.pptx'))
+prs = Presentation(os.path.join(ROOT, 'submissions', 'b200-b300-draf-06.pptx'))
 ids = prs.slides._sldIdLst
 for sid in list(ids)[1:]:
     prs.part.drop_rel(sid.rId); ids.remove(sid)
@@ -20,8 +20,8 @@ dec = lambda x, d=2: f"{x:.{d}f}".replace('.', ',')
 
 # ---------- 1. Title
 s = prs.slides[0]
-T = {"Text 3": "Sistem kendali untuk operasi optimal pada kilang LNG berjenjang dengan fluida campuran",
-     "Text 4": "B200 Spesifikasi dan B300 Desain: test bench sistem kendali self-optimizing control (SOC)",
+T = {"Text 3": "Alat Uji Hardware-in-the-Loop Sistem Kendali Self-Optimizing untuk Kilang LNG Hammerfest (Snøhvit)",
+     "Text 4": "B200 Spesifikasi dan B300 Desain   |   Draf 8",
      "Text 7": "Desember 2026   |   Capstone Engineering Design, EL4090"}
 for sh in s.shapes:
     if sh.name in T:
@@ -317,7 +317,7 @@ text(s, 6.9, 5.1, 5.83, 1.8, [[("Mengapa model dan perangkat dapat dikembangkan 
 s = F("Desain", "B300, Subbab 4", "Keselamatan, ekonomi, dan kemudahan produksi", "[1], [3], [22]–[24], [27]")
 cols = [("Kesehatan, keselamatan, lingkungan", ["Di dalam kotak hanya 19 V, 5 V, 3,3 V DC (tegangan ekstra-rendah)", "Adaptor bersertifikat di luar kotak; lubang udara untuk kipas papan kilang (≤ 25 W)",
           "Tanpa baterai, tekanan, atau bahan kimia", "Papan milik tim dipakai ulang", "Selalu luring dan berlabel konsep; tidak untuk keputusan operasi"]),
-        ("Ekonomi", [f"Kas {rp(tot)} dari batas Rp1.500.000", "Papan milik tim: Rp0 (Jetson, ESP32, Pi 3B, Pi kecil)", "Biaya pengembangan B100 termasuk tenaga kerja: Rp37,41 juta",
+        ("Ekonomi", [f"Kas {rp(tot)} dari batas Rp1.500.000", "Papan milik tim: Rp0 (Jetson, ESP32, Pi 3B)", "Biaya pengembangan B100 termasuk tenaga kerja: Rp37,41 juta",
           "Nilai bagi pengguna: menguji struktur sebelum diajukan ke sistem kendali kilang"]),
         ("Kemudahan produksi", ["Modul siap pakai di soket header", "2 PCB dua lapis rancangan tim (Rp1.200/cm²)", "Konektor berkunci; satu templat bor pelat depan",
           "Uji mandiri saat nyala: kalibrasi DAC → ADC", "Konfigurasi dan model di kartu memori; dirakit ulang dari BOM dan berkas"])]
@@ -408,7 +408,7 @@ box(s, 0.78, 1.85, 5.8, 2.2, "Validasi masalah: menunggu konfirmasi", ["Pertanya
 table(s, 6.95, 1.85, 5.78, [["Kapan", "Langkah"], ["19 Des.", "Tinjauan pembimbing atas salindia ini"], ["20 Des.", "Pengumpulan B200–B300"],
     ["Setelah 20 Des.", "Dokumen B200/B300 lengkap; tinjauan model bertahap bersama pembimbing industri"], ["Jan. 2027", "Model dinamik diukur di papan kilang (S42); desain PCB"],
     ["EL4091", "Rakit (B400), uji dan validasi (B500)"]], [1.4, 4.38], size=12, rowh=0.48)
-text(s, 0.78, 4.35, 5.8, 2.2, [[("Yang diminta dari pembimbing: ", {'bold': True}), "persetujuan judul \u201csistem kendali\u201d, arsitektur dua papan, dan angka kolom TA sebagai dasar perakitan di B400."]], size=13)
+text(s, 0.78, 4.35, 5.8, 2.2, [[("Yang diminta dari pembimbing: ", {'bold': True}), "persetujuan judul alat uji hardware-in-the-loop, arsitektur dua papan, dan angka kolom TA sebagai dasar perakitan di B400."]], size=13)
 
 # ---------- 30. Backup: model numbers
 s = F("Lampiran", "Lampiran A", "Angka model (masukan alat uji)", "[9] STATUS.md, soc_robust_design.json, ratios; TRACE.md")
@@ -438,5 +438,5 @@ half = (len(REFS) + 1) // 2
 for k, part in enumerate([REFS[:half], REFS[half:]]):
     text(s, 0.78 + k * 6.05, 1.75, 5.9, 5.2, part, size=10, color=INK, spacing=3)
 
-out = os.path.join(ROOT, 'submissions', 'b200-b300-slides-18des.pptx')
+out = os.path.join(ROOT, 'submissions', 'b200-b300-draf-08.pptx')
 prs.save(out); print('saved', out, len(prs.slides))

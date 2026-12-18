@@ -30,7 +30,7 @@ o += ["", "Kriteria: " + "; ".join(f"{b[0]} {b[1]}" for b in PCRIT) + ".", "",
       "mendekati ideal (bukan tabel), sehingga kesetiaan model menjadi kriteria terberat dan S42 (≥ 10× waktu nyata) menjadi",
       "syarat gugur. Hanya Jetson yang diperkirakan lulus; angka ini dipastikan dengan mengukur model dinamik di papan.",
       "Raspberry Pi 3B menjadi alternatif hanya bila model dinamik memenuhi S42 di papan itu. Daya Jetson (7–25 W [20])",
-      "masuk dalam S36 TA ≤ 30 W; S36 Ideal ≤ 20 W terpenuhi pada mode 15 W. Model papan Raspberry Pi kecil perlu dipastikan GOY.", "",
+      "masuk dalam S36 TA ≤ 30 W; S36 Ideal ≤ 20 W terpenuhi pada mode 15 W.", "",
       "## 4. Papan pengendali", "", "| Papan | " + " | ".join(b[0] for b in BCRIT) + " | Skor | Catatan |",
       "|---|" + "---|" * len(BCRIT) + "---|---|"]
 for p in CTRL: o.append(f"| {p[0]} | " + " | ".join(str(s) for s in p[1]) + f" | {f(wsum(BW, p[1]))} | {p[2]} |")

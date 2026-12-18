@@ -1,7 +1,7 @@
 # Desain test bench SOC (B300)
 
 Turunan dari `hardware/spesifikasi.md` (S01–S42) dan `hardware/pemilihan.md` (arsitektur A3, Jetson Orin Nano Super + ESP32).
-Gambar di `hardware/fig/` diekspor dari salindia 18 Des. (`submissions/b200-b300-slides-18des.pptx`).
+Gambar di `hardware/fig/` diekspor dari salindia draf 8 (`submissions/b200-b300-draf-08.pptx`).
 
 ## 1. Diagram tingkat 0 (netral solusi)
 
@@ -154,7 +154,6 @@ Kotak 250 × 190 × 80 mm [ASUMSI] memuat papan kilang 100 × 79 × 21 mm [29]: 
 | Jetson Orin Nano Super Developer Kit (papan kilang) | 1 | Rp0 | Rp0 | milik tim |
 | Raspberry Pi 3 Model B (alternatif papan kilang) | 1 | Rp0 | Rp0 | milik tim |
 | Adaptor 19 V 45 W bawaan papan kilang | 1 | Rp0 | Rp0 | milik tim [29] |
-| Papan Raspberry Pi kecil (cadangan) | 1 | Rp0 | Rp0 | milik tim |
 | Modul ADC 16 bit 4 kanal (ADS1115) | 2 | Rp35.000 | Rp70.000 | [ASUMSI] |
 | Modul DAC 12 bit 4 kanal (MCP4728) | 2 | Rp65.000 | Rp130.000 | [ASUMSI] |
 | Modul transceiver RS-485 3,3 V | 2 | Rp15.000 | Rp30.000 | [ASUMSI] |

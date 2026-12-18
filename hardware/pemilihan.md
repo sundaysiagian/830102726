@@ -47,7 +47,6 @@ Syarat gugur: S42, model dinamik ≥ 10× waktu nyata pada langkah S04. Bobot B0
 | Bobot | | 0,30 | 0,20 | 0,10 | 0,10 | 0,10 | 0,10 | 0,10 | | |
 | Jetson Orin Nano Super Developer Kit (milik tim) | lulus [ASUMSI, diukur] | 5 | 5 | 2 | 3 | 5 | 4 | 3 | 4,20 | 6 inti CPU 1,7 GHz, 102 GB/s, 7–25 W [20]; 100 × 79 × 21 mm [29] |
 | Raspberry Pi 3 Model B (milik tim) | belum diukur | 2 | 3 | 4 | 4 | 5 | 4 | 4 | 3,30 | 4 inti 1,2 GHz, 1 GB [19]; dipakai hanya bila lulus S42 |
-| Papan Raspberry Pi kecil (milik tim, model belum pasti) | belum diukur | 1 | 2 | 5 | 4 | 4 | 4 | 5 | 2,90 | model perlu dipastikan GOY |
 | ESP32 kedua | gagal | 1 | 2 | 5 | 5 | 2 | 4 | 5 | 2,80 | tanpa sistem berkas; memori tidak cukup untuk model dinamik penuh |
 
 Kriteria: B0 Kesetiaan model: model dinamik penuh (S01–S03, S42); B1 Waktu langkah/pindai (S04, S05, S06); B2 Daya (S36); B3 Waktu nyala (S31); B4 Berkas konfigurasi dan halaman ponsel (S30); B5 I/O: I2C, UART, GPIO (S11–S13); B6 Ukuran (S37).
@@ -56,7 +55,7 @@ Kriteria: B0 Kesetiaan model: model dinamik penuh (S01–S03, S42); B1 Waktu lan
 mendekati ideal (bukan tabel), sehingga kesetiaan model menjadi kriteria terberat dan S42 (≥ 10× waktu nyata) menjadi
 syarat gugur. Hanya Jetson yang diperkirakan lulus; angka ini dipastikan dengan mengukur model dinamik di papan.
 Raspberry Pi 3B menjadi alternatif hanya bila model dinamik memenuhi S42 di papan itu. Daya Jetson (7–25 W [20])
-masuk dalam S36 TA ≤ 30 W; S36 Ideal ≤ 20 W terpenuhi pada mode 15 W. Model papan Raspberry Pi kecil perlu dipastikan GOY.
+masuk dalam S36 TA ≤ 30 W; S36 Ideal ≤ 20 W terpenuhi pada mode 15 W.
 
 ## 4. Papan pengendali
 

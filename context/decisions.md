@@ -376,7 +376,7 @@ document `equipment/06-ratio-control-composition/komposisi-refrigeran.pdf` (chec
   values of c and the PR motor override, level-1 diagram points to Gambar 3 for the state machine. B300-001 rebuilt (17 pages).
 
 ## 17 Dec 2026 — B200–B300 presentation feedback (academic supervisors)
-Notes verbatim in `context/feedback/2026-12-17-presentasi-b200-b300-catatan.md`; deck in `submissions/b200-b300-slides-17des.pptx`.
+Notes verbatim in `context/feedback/2026-12-17-presentasi-b200-b300-catatan.md`; deck in `submissions/b200-b300-draf-06.pptx`.
 - Specs must describe the device (the control system prototype): accuracy, sampling rate, error, overshoot and the other
   control-performance variables, size, weight, power source, portable or not. Operating-cost specs are hard to verify and
   company-dependent: move SP1 (economic loss) to the back as an estimated impact / discussion, not a spec.
@@ -406,3 +406,9 @@ Notes verbatim in `context/feedback/2026-12-17-presentasi-b200-b300-catatan.md`;
   Pi 3B is the alternative only if the emulator meets S42 on it.
 - S36 power ≤ 30 W (TA) / ≤ 20 W (Ideal); S39 supply = Jetson's own DC adapter + 5 V for the ESP32. S01–S04 read
   "model dinamik mendekati ideal", accuracy targets against v10 unchanged. BOM Rp1.341.500.
+
+### 18 Dec 2026 (later): title and draft numbers
+- GOY chose the title *Alat Uji Hardware-in-the-Loop Sistem Kendali Self-Optimizing untuk Kilang LNG Hammerfest (Snøhvit)*.
+- Small Raspberry Pi removed from the design; plant board Jetson, Pi 3B alternative only if it meets S42.
+- Decks numbered as drafts: `submissions/b200-b300-draf-06.pptx` (17 Dec as presented), `-07` (first 18 Dec deck),
+  `-08` (current, title above).

@@ -176,7 +176,6 @@ PCRIT = [("B0","Kesetiaan model: model dinamik penuh (S01–S03, S42)")] + BCRIT
 PW = [0.30,0.20,0.10,0.10,0.10,0.10,0.10]  # [ASUMSI]
 PLANT = [("Jetson Orin Nano Super Developer Kit (milik tim)","lulus [ASUMSI, diukur]",[5,5,2,3,5,4,3],"6 inti CPU 1,7 GHz, 102 GB/s, 7–25 W [20]; 100 × 79 × 21 mm [29]"),
          ("Raspberry Pi 3 Model B (milik tim)","belum diukur",[2,3,4,4,5,4,4],"4 inti 1,2 GHz, 1 GB [19]; dipakai hanya bila lulus S42"),
-         ("Papan Raspberry Pi kecil (milik tim, model belum pasti)","belum diukur",[1,2,5,4,4,4,5],"model perlu dipastikan GOY"),
          ("ESP32 kedua","gagal",[1,2,5,5,2,4,5],"tanpa sistem berkas; memori tidak cukup untuk model dinamik penuh")]
 CTRL  = [("ESP32-DevKitC V4 WROOM-32D (milik tim)",[5,5,5,3,4,5],"2 inti hingga 240 MHz, UART hingga 5 MBaud [17]; FreeRTOS, pindai deterministik"),
          ("Raspberry Pi 3 Model B",[2,4,4,5,4,4],"Linux tanpa patch waktu-nyata: jitter tidak terjamin [ASUMSI]"),
@@ -229,7 +228,6 @@ BOM = [  # (butir, jml, harga satuan Rp, sumber)
  ("Jetson Orin Nano Super Developer Kit (papan kilang)",1,0,"milik tim"),
  ("Raspberry Pi 3 Model B (alternatif papan kilang)",1,0,"milik tim"),
  ("Adaptor 19 V 45 W bawaan papan kilang",1,0,"milik tim [29]"),
- ("Papan Raspberry Pi kecil (cadangan)",1,0,"milik tim"),
  ("Modul ADC 16 bit 4 kanal (ADS1115)",2,35000,"[ASUMSI]"),
  ("Modul DAC 12 bit 4 kanal (MCP4728)",2,65000,"[ASUMSI]"),
  ("Modul transceiver RS-485 3,3 V",2,15000,"[ASUMSI]"),

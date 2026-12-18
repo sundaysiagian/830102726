@@ -1,6 +1,6 @@
 # Catatan presentasi B200–B300, 17 Des 2026 (10:00 WIB, daring, pembimbing akademik)
 
-Dicatat tim selama presentasi; disalin apa adanya. Deck yang dipresentasikan: `submissions/b200-b300-slides-17des.pptx`.
+Dicatat tim selama presentasi; disalin apa adanya. Deck yang dipresentasikan: `submissions/b200-b300-draf-06.pptx`.
 
 - dari b100 disampaikan lagi, dari formulasi masalahnya dilampirkan lagi, constraint, alternatif solusi. jadi dari b100 tiga itu minimal ada lagi. formulasi masalah, needs, analisis constraint, dan allternatif pemilihan solusi. itu maksimal 5 slide, jadi ga terlalu bahas
 - spesifikasinya masih alat yang ingin dirancang, kalo diliat masih kerugian biaya dan lain lain, ga spesifikasi alatnya, kalo spesifikasi biaya operasi itu susah mengujinya, harus ke sana, harus nunggu sehingga baru dapat, spesifikasi ini alat yang ingin dirancang, misal sistem kendali, akurasinya berapa, sampling ratenya berapa, errornya berapa
