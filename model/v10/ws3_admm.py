@@ -11,7 +11,9 @@ touches. Iteration j:
 rho by residual balancing every 5 iterations (mu = 10, tau = 2; Boyd et al. 2011, Sec. 3.4.1) up to iteration 150,
 then doubled when the consensus residual has not halved over 5 iterations. Converged when the copies agree to 1e-6 (scaled units) and
 |sum_k J_k - J*| < 0.01 USD/h.
-Run: cd model/v10 && OMP_NUM_THREADS=1 python3 -I ws3_run.py admm <case>
+Run: cd model/v10 && OMP_NUM_THREADS=1 python3 -I ws3_run.py admm <case> [cap <rho_max> <maxit>]
+Variant 'monotone': rho doubled when the consensus residual has not halved over 5 iterations (file
+admm_<case>_monotone). Variant 'cap': residual balancing at every 5th iteration throughout, rho <= rho_max (file admm_<case>_cap<rho_max>).
 """
 import time, functools
 import numpy as np
@@ -42,7 +44,8 @@ def violation(D, za):
     return float(max(0., max(l - v), max(v - h)))
 
 
-def run(name, rho=0.5, lam0='modeI'):
+def run(name, rho=0.5, lam0='modeI', sched='balance', rho_max=1e4, maxit=MAXIT):
+    tag = {'balance': name, 'monotone': f'{name}_monotone'}.get(sched, f'{name}_{sched}{int(rho_max)}')
     t0 = time.time()
     m, r, p = case_model(name)
     D = Decomp(m)
@@ -70,7 +73,7 @@ def run(name, rho=0.5, lam0='modeI'):
     hist = []
     rho_k = rho
     yk = {}
-    for it in range(1, MAXIT + 1):
+    for it in range(1, maxit + 1):
         Jk = {}
         for s in SUBS:
             sol, ny, nr = D.sub_solver(s, 'admm')
@@ -108,16 +111,19 @@ def run(name, rho=0.5, lam0='modeI'):
         if rp < TOL and abs(rec['gap']) < 0.01: break
         # rho schedule: residual balancing every 5 iterations (mu 10, tau 2); after iteration 150 doubled when the
         # consensus residual has not halved over 5 iterations
-        if it % 5 == 0 and it < 150:
-            if rp > 10 * dp: rho_k = min(2 * rho_k, 1e4)
+        # sched 'cap': residual balancing throughout, rho capped at rho_max (keeps the coordinator able to move ybar)
+        if sched == 'monotone':
+            if it % 5 == 0 and it >= 10 and rp > 0.5 * hist[-6]['primal_res']: rho_k = min(2 * rho_k, rho_max)
+        elif it % 5 == 0 and (it < 150 or sched == 'cap'):
+            if rp > 10 * dp: rho_k = min(2 * rho_k, rho_max)
             elif dp > 10 * rp: rho_k = max(rho_k / 2, 1e-3)
-        elif it % 5 == 0 and rp > 0.5 * hist[-6]['primal_res']: rho_k = min(2 * rho_k, 1e4)
+        elif it % 5 == 0 and rp > 0.5 * hist[-6]['primal_res']: rho_k = min(2 * rho_k, rho_max)
         out = dict(case=name, method=__doc__, start=start, J_star=Jstar, J_central_copies=oc['J'],
                    central_status=oc['status'], central_prices=oc['prices'], ybar_star=ystar, history=hist,
-                   command=f'cd model/v10 && OMP_NUM_THREADS=1 python3 -I ws3_run.py admm {name}')
-        save3(f'admm_{name}', out)
+                   command=f'cd model/v10 && OMP_NUM_THREADS=1 python3 -I ws3_run.py admm {name}' + ('' if sched == 'balance' else f' {sched} {int(rho_max)} {maxit}'), sched=sched, rho_max=rho_max)
+        save3(f'admm_{tag}', out)
     out.update(converged=bool(hist[-1]['primal_res'] < TOL and abs(hist[-1]['gap']) < 0.01),
                iterations=len(hist), seconds=round(time.time() - t0, 1), final=hist[-1])
-    save3(f'admm_{name}', out)
+    save3(f'admm_{tag}', out)
     print('done', name, out['converged'], out['iterations'], out['seconds'])
     return out

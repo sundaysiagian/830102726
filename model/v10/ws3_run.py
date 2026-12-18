@@ -255,6 +255,7 @@ if __name__ == '__main__':
     elif what == 'path': nominal_path(sys.argv[2:] or None)
     elif what == 'rebuilt': held_rebuild(sys.argv[2:] or None)
     elif what == 'admm':
-        import ws3_admm; ws3_admm.run(sys.argv[2] if len(sys.argv) > 2 else 'modeI')
+        import ws3_admm; a = sys.argv[2:]
+        ws3_admm.run(a[0] if a else 'modeI', **(dict(sched=a[1], rho_max=float(a[2]), maxit=int(a[3])) if len(a) > 3 else {}))
     elif what == 'prices':
         import ws3_prices; ws3_prices.run(sys.argv[2:] or None)

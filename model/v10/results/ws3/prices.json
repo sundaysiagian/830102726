@@ -1,0 +1,1624 @@
+{
+ "modeI": {
+  "J_star": 18219.952113473624,
+  "J_central_copies": 18219.952113503638,
+  "ybar": {
+   "Tng2": 220.82011476957058,
+   "Tng3": 187.75103161891695,
+   "F.lr": 5605.1787527830675,
+   "F.sr": 6110.327398779665,
+   "lr.Ph": 20.439438091910134,
+   "sr.Ph": 60.00000000468038
+  },
+  "copies": [
+   {
+    "interface": "Tng2",
+    "unit": "K",
+    "set_by": "PR",
+    "used_in": "PR",
+    "price_multiplier": -260.2028858610408,
+    "price_fd": -260.2025191154098,
+    "fd_step": 0.01,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "F.lr",
+    "unit": "mol/s",
+    "set_by": "LR",
+    "used_in": "PR",
+    "price_multiplier": 0.6057096115899707,
+    "price_fd": 0.6057096116783214,
+    "fd_step": 0.5,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "F.sr",
+    "unit": "mol/s",
+    "set_by": "SR",
+    "used_in": "PR",
+    "price_multiplier": 0.3405062128702021,
+    "price_fd": 0.3405062129422731,
+    "fd_step": 0.5,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "lr.Ph",
+    "unit": "bar",
+    "set_by": "LR",
+    "used_in": "PR",
+    "price_multiplier": -131.54666503116252,
+    "price_fd": -131.54594347070088,
+    "fd_step": 0.005,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "sr.Ph",
+    "unit": "bar",
+    "set_by": "SR",
+    "used_in": "PR",
+    "price_multiplier": 15.973910576774761,
+    "price_fd": 17.869809909097967,
+    "fd_step": 0.005,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "Tng2",
+    "unit": "K",
+    "set_by": "PR",
+    "used_in": "LR",
+    "price_multiplier": 260.2028858610137,
+    "price_fd": 260.2025187354229,
+    "fd_step": 0.01,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "Tng3",
+    "unit": "K",
+    "set_by": "LR",
+    "used_in": "LR",
+    "price_multiplier": -277.08247371230425,
+    "price_fd": -277.08248270810145,
+    "fd_step": 0.01,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "F.lr",
+    "unit": "mol/s",
+    "set_by": "LR",
+    "used_in": "LR",
+    "price_multiplier": -0.6057096115884771,
+    "price_fd": -0.6057096116346656,
+    "fd_step": 0.5,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "F.sr",
+    "unit": "mol/s",
+    "set_by": "SR",
+    "used_in": "LR",
+    "price_multiplier": 0.4912181668244739,
+    "price_fd": 0.49121816708066035,
+    "fd_step": 0.5,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "lr.Ph",
+    "unit": "bar",
+    "set_by": "LR",
+    "used_in": "LR",
+    "price_multiplier": 131.54666503145208,
+    "price_fd": 131.5459446355817,
+    "fd_step": 0.005,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "sr.Ph",
+    "unit": "bar",
+    "set_by": "SR",
+    "used_in": "LR",
+    "price_multiplier": -58.312002395034945,
+    "price_fd": -56.420426085969666,
+    "fd_step": 0.005,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "Tng3",
+    "unit": "K",
+    "set_by": "LR",
+    "used_in": "SR",
+    "price_multiplier": 277.0824737123628,
+    "price_fd": 277.08248270682816,
+    "fd_step": 0.01,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "F.sr",
+    "unit": "mol/s",
+    "set_by": "SR",
+    "used_in": "SR",
+    "price_multiplier": -0.8317243796933343,
+    "price_fd": -0.8317166590204579,
+    "fd_step": 0.5,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "sr.Ph",
+    "unit": "bar",
+    "set_by": "SR",
+    "used_in": "SR",
+    "price_multiplier": 40.44360554080607,
+    "price_fd": 42.33959249468171,
+    "fd_step": 0.005,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   }
+  ],
+  "plant": {
+   "Tng2": {
+    "value": 220.82011476957058,
+    "sum_of_copy_prices": -2.7057467377744615e-11,
+    "fd_central": -7.3450792115181684e-06,
+    "fd_plus": 0.07398941561405081,
+    "fd_minus": -0.07400410577247385,
+    "status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   "Tng3": {
+    "value": 187.75103161891695,
+    "sum_of_copy_prices": 5.854872142663226e-11,
+    "fd_central": 3.6325218388810754e-06,
+    "fd_plus": 0.09039945616677869,
+    "fd_minus": -0.09039219112310093,
+    "status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   "F.lr": {
+    "value": 5605.1787527830675,
+    "sum_of_copy_prices": 1.493583035028223e-12,
+    "fd_central": -1.0346411727368832e-08,
+    "fd_plus": 0.00017480901442468166,
+    "fd_minus": -0.0001748297072481364,
+    "status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   "F.sr": {
+    "value": 6110.327398779665,
+    "sum_of_copy_prices": 1.3416490141082704e-12,
+    "fd_central": -1.732769305817783e-08,
+    "fd_plus": 0.00014463892875937745,
+    "fd_minus": -0.0001446735841454938,
+    "status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   "lr.Ph": {
+    "value": 20.439438091910134,
+    "sum_of_copy_prices": 2.8956037567695603e-10,
+    "fd_central": -1.5315526979975402e-05,
+    "fd_plus": 0.03793257928919047,
+    "fd_minus": -0.03796321034315042,
+    "status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   "sr.Ph": {
+    "value": 60.00000000468038,
+    "sum_of_copy_prices": -1.8944862774541154,
+    "fd_central": -7.577945045341039,
+    "fd_plus": -7.577925486839376,
+    "fd_minus": -7.577964603842702,
+    "status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   }
+  },
+  "pairs": {
+   "LR -> PR": [
+    "F.lr",
+    "lr.Ph"
+   ],
+   "SR -> PR": [
+    "F.sr",
+    "sr.Ph"
+   ],
+   "PR -> LR": [
+    "Tng2"
+   ],
+   "SR -> LR": [
+    "F.sr",
+    "sr.Ph"
+   ],
+   "PR -> SR": [],
+   "LR -> SR": [
+    "Tng3"
+   ]
+  },
+  "verdict": {
+   "PR-LR": {
+    "a_vars_in_b": [
+     "Tng2"
+    ],
+    "b_vars_in_a": [
+     "F.lr",
+     "lr.Ph"
+    ],
+    "kind": "two-way: not separable, merged or price-coordinated"
+   },
+   "LR-SR": {
+    "a_vars_in_b": [
+     "Tng3"
+    ],
+    "b_vars_in_a": [
+     "F.sr",
+     "sr.Ph"
+    ],
+    "kind": "two-way: not separable, merged or price-coordinated"
+   },
+   "PR-SR": {
+    "a_vars_in_b": [],
+    "b_vars_in_a": [
+     "F.sr",
+     "sr.Ph"
+    ],
+    "kind": "one-way: separable with a downstream price"
+   }
+  },
+  "meaning": {
+   "Tng2": "NG temperature leaving the PR exchangers (LR and SR refrigerants leave at the same T)",
+   "Tng3": "NG temperature leaving the LR exchanger (SR refrigerant leaves at the same T)",
+   "F.lr": "LR refrigerant flow (precooled in the PR exchangers; ratio control FF-1)",
+   "F.sr": "SR refrigerant flow (precooled in the PR and LR exchangers; ratio control FF-2)",
+   "lr.Ph": "LR discharge pressure (LR high-pressure stream through the PR exchangers)",
+   "sr.Ph": "SR discharge pressure (SR high-pressure stream through the PR and LR exchangers)"
+  },
+  "seconds": 25.3
+ },
+ "_method": "WS3 step 4: interface prices and the separability test.\n\nPrice of interface y in subsystem k (USD/h per unit): dJ*/de where subsystem k sees y + e and the other users of\ny see y, everything else re-optimised (the coupled problem with copies, ws3_core.Decomp.central, offset e on the\ncopy constraint y_k - ybar = e). Two values: the KKT multiplier of y_k - ybar = 0 and the central finite\ndifference (J(+e) - J(-e)) / 2e. The plant price of y (all users together) is the sum over its users; it equals\nthe multiplier of the bound on y (nonzero only where y is at a bound: sr.Ph <= 60 bar), checked by a finite\ndifference of the plant optimum with y held at y* +- e.\n\nSeparability test (4 Dec rule): for a pair of subsystems (A, B), the variables that B sets and that enter A's\nproblem (incidence of the v10 equations). Costs add without coordination only where B's variables do not enter\nA; where they do, the pair is merged or coordinated through the interface prices.\nRun: cd model/v10 && OMP_NUM_THREADS=1 python3 -I ws3_run.py prices [case ...]\n",
+ "_command": "cd model/v10 && OMP_NUM_THREADS=1 python3 -I ws3_run.py prices feed-5",
+ "tsw9": {
+  "J_star": 17640.77221939959,
+  "J_central_copies": 17640.772219474904,
+  "ybar": {
+   "Tng2": 221.06837205489458,
+   "Tng3": 187.50243996701633,
+   "F.lr": 5667.415933974072,
+   "F.sr": 6066.639401805941,
+   "lr.Ph": 19.888242569705014,
+   "sr.Ph": 60.00000000418078
+  },
+  "copies": [
+   {
+    "interface": "Tng2",
+    "unit": "K",
+    "set_by": "PR",
+    "used_in": "PR",
+    "price_multiplier": -245.03297060990724,
+    "price_fd": -245.0325148378397,
+    "fd_step": 0.01,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "F.lr",
+    "unit": "mol/s",
+    "set_by": "LR",
+    "used_in": "PR",
+    "price_multiplier": 0.5639197391645656,
+    "price_fd": 0.5639197392338247,
+    "fd_step": 0.5,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "F.sr",
+    "unit": "mol/s",
+    "set_by": "SR",
+    "used_in": "PR",
+    "price_multiplier": 0.31112594449126735,
+    "price_fd": 0.31112594455771614,
+    "fd_step": 0.5,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "lr.Ph",
+    "unit": "bar",
+    "set_by": "LR",
+    "used_in": "PR",
+    "price_multiplier": -131.11944711200263,
+    "price_fd": -131.12054923476535,
+    "fd_step": 0.005,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "sr.Ph",
+    "unit": "bar",
+    "set_by": "SR",
+    "used_in": "PR",
+    "price_multiplier": 14.12429318755543,
+    "price_fd": 15.568662653822685,
+    "fd_step": 0.005,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "Tng2",
+    "unit": "K",
+    "set_by": "PR",
+    "used_in": "LR",
+    "price_multiplier": 245.03297060987953,
+    "price_fd": 245.0325141840949,
+    "fd_step": 0.01,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "Tng3",
+    "unit": "K",
+    "set_by": "LR",
+    "used_in": "LR",
+    "price_multiplier": -263.1816633088724,
+    "price_fd": -263.18167142326274,
+    "fd_step": 0.01,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "F.lr",
+    "unit": "mol/s",
+    "set_by": "LR",
+    "used_in": "LR",
+    "price_multiplier": -0.563919739163092,
+    "price_fd": -0.5639197392192727,
+    "fd_step": 0.5,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "F.sr",
+    "unit": "mol/s",
+    "set_by": "SR",
+    "used_in": "LR",
+    "price_multiplier": 0.4726023884987191,
+    "price_fd": 0.4726023888288182,
+    "fd_step": 0.5,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "lr.Ph",
+    "unit": "bar",
+    "set_by": "LR",
+    "used_in": "LR",
+    "price_multiplier": 131.11944711231234,
+    "price_fd": 131.120551973072,
+    "fd_step": 0.005,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "sr.Ph",
+    "unit": "bar",
+    "set_by": "SR",
+    "used_in": "LR",
+    "price_multiplier": -55.0747497908301,
+    "price_fd": -53.63441311274073,
+    "fd_step": 0.005,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "Tng3",
+    "unit": "K",
+    "set_by": "LR",
+    "used_in": "SR",
+    "price_multiplier": 263.1816633089316,
+    "price_fd": 263.18167142162565,
+    "fd_step": 0.01,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "F.sr",
+    "unit": "mol/s",
+    "set_by": "SR",
+    "used_in": "SR",
+    "price_multiplier": -0.7837283329886324,
+    "price_fd": -0.7837283371954982,
+    "fd_step": 0.5,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "sr.Ph",
+    "unit": "bar",
+    "set_by": "SR",
+    "used_in": "SR",
+    "price_multiplier": 39.50735860633361,
+    "price_fd": 40.951895014586626,
+    "fd_step": 0.005,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   }
+  ],
+  "plant": {
+   "Tng2": {
+    "value": 221.06837205489458,
+    "sum_of_copy_prices": -2.7711166694643907e-11,
+    "fd_central": -6.041591404937208e-06,
+    "fd_plus": 0.07081990297592711,
+    "fd_minus": -0.07083198615873698,
+    "status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   "Tng3": {
+    "value": 187.50243996701633,
+    "sum_of_copy_prices": 5.923084245296195e-11,
+    "fd_central": 4.364119376987219e-06,
+    "fd_plus": 0.0886506950337207,
+    "fd_minus": -0.08864196679496672,
+    "status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   "F.lr": {
+    "value": 5667.415933974072,
+    "sum_of_copy_prices": 1.4735990205849703e-12,
+    "fd_central": -9.742507245391607e-09,
+    "fd_plus": 0.00016573828906985,
+    "fd_minus": -0.00016575777408434078,
+    "status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   "F.sr": {
+    "value": 6066.639401805941,
+    "sum_of_copy_prices": 1.354028000832841e-12,
+    "fd_central": -1.6938429325819016e-08,
+    "fd_plus": 0.0001452456126571633,
+    "fd_minus": -0.00014527948951581493,
+    "status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   "lr.Ph": {
+    "value": 19.888242569705014,
+    "sum_of_copy_prices": 3.0971136766311247e-10,
+    "fd_central": -1.643202267587185e-05,
+    "fd_plus": 0.039409967575920746,
+    "fd_minus": -0.03944283162127249,
+    "status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   "sr.Ph": {
+    "value": 60.00000000418078,
+    "sum_of_copy_prices": -1.4430979969410558,
+    "fd_central": -5.772391914069885,
+    "fd_plus": -5.772471959062386,
+    "fd_minus": -5.7723118690773845,
+    "status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   }
+  },
+  "pairs": {
+   "LR -> PR": [
+    "F.lr",
+    "lr.Ph"
+   ],
+   "SR -> PR": [
+    "F.sr",
+    "sr.Ph"
+   ],
+   "PR -> LR": [
+    "Tng2"
+   ],
+   "SR -> LR": [
+    "F.sr",
+    "sr.Ph"
+   ],
+   "PR -> SR": [],
+   "LR -> SR": [
+    "Tng3"
+   ]
+  },
+  "verdict": {
+   "PR-LR": {
+    "a_vars_in_b": [
+     "Tng2"
+    ],
+    "b_vars_in_a": [
+     "F.lr",
+     "lr.Ph"
+    ],
+    "kind": "two-way: not separable, merged or price-coordinated"
+   },
+   "LR-SR": {
+    "a_vars_in_b": [
+     "Tng3"
+    ],
+    "b_vars_in_a": [
+     "F.sr",
+     "sr.Ph"
+    ],
+    "kind": "two-way: not separable, merged or price-coordinated"
+   },
+   "PR-SR": {
+    "a_vars_in_b": [],
+    "b_vars_in_a": [
+     "F.sr",
+     "sr.Ph"
+    ],
+    "kind": "one-way: separable with a downstream price"
+   }
+  },
+  "meaning": {
+   "Tng2": "NG temperature leaving the PR exchangers (LR and SR refrigerants leave at the same T)",
+   "Tng3": "NG temperature leaving the LR exchanger (SR refrigerant leaves at the same T)",
+   "F.lr": "LR refrigerant flow (precooled in the PR exchangers; ratio control FF-1)",
+   "F.sr": "SR refrigerant flow (precooled in the PR and LR exchangers; ratio control FF-2)",
+   "lr.Ph": "LR discharge pressure (LR high-pressure stream through the PR exchangers)",
+   "sr.Ph": "SR discharge pressure (SR high-pressure stream through the PR and LR exchangers)"
+  },
+  "seconds": 28.7
+ },
+ "tsw15": {
+  "J_star": 18832.059459761243,
+  "J_central_copies": 18832.059459872766,
+  "ybar": {
+   "Tng2": 220.56114013428342,
+   "Tng3": 188.00594599425085,
+   "F.lr": 5540.312855708389,
+   "F.sr": 6155.657195610017,
+   "lr.Ph": 21.036053876888538,
+   "sr.Ph": 60.00000000492669
+  },
+  "copies": [
+   {
+    "interface": "Tng2",
+    "unit": "K",
+    "set_by": "PR",
+    "used_in": "PR",
+    "price_multiplier": -276.3831240873322,
+    "price_fd": -276.38312677718204,
+    "fd_step": 0.01,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "F.lr",
+    "unit": "mol/s",
+    "set_by": "LR",
+    "used_in": "PR",
+    "price_multiplier": 0.6496299984613526,
+    "price_fd": 0.649629998497403,
+    "fd_step": 0.5,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "F.sr",
+    "unit": "mol/s",
+    "set_by": "SR",
+    "used_in": "PR",
+    "price_multiplier": 0.3721782981774754,
+    "price_fd": 0.37217829835935845,
+    "fd_step": 0.5,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "lr.Ph",
+    "unit": "bar",
+    "set_by": "LR",
+    "used_in": "PR",
+    "price_multiplier": -131.79378285438116,
+    "price_fd": -131.7937861651444,
+    "fd_step": 0.005,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "sr.Ph",
+    "unit": "bar",
+    "set_by": "SR",
+    "used_in": "PR",
+    "price_multiplier": 17.9652181176014,
+    "price_fd": 20.352160757465754,
+    "fd_step": 0.005,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "Tng2",
+    "unit": "K",
+    "set_by": "PR",
+    "used_in": "LR",
+    "price_multiplier": 276.38312408730576,
+    "price_fd": 276.38312677827344,
+    "fd_step": 0.01,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "Tng3",
+    "unit": "K",
+    "set_by": "LR",
+    "used_in": "LR",
+    "price_multiplier": -291.8637961905767,
+    "price_fd": -291.8638061737511,
+    "fd_step": 0.01,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "F.lr",
+    "unit": "mol/s",
+    "set_by": "LR",
+    "used_in": "LR",
+    "price_multiplier": -0.6496299984598376,
+    "price_fd": -0.6496299985083169,
+    "fd_step": 0.5,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "F.sr",
+    "unit": "mol/s",
+    "set_by": "SR",
+    "used_in": "LR",
+    "price_multiplier": 0.5102069773834012,
+    "price_fd": 0.5102069776839926,
+    "fd_step": 0.5,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "lr.Ph",
+    "unit": "bar",
+    "set_by": "LR",
+    "used_in": "LR",
+    "price_multiplier": 131.79378285464986,
+    "price_fd": 131.79378615386668,
+    "fd_step": 0.005,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "sr.Ph",
+    "unit": "bar",
+    "set_by": "SR",
+    "used_in": "LR",
+    "price_multiplier": -61.771930204761865,
+    "price_fd": -59.38963154039811,
+    "fd_step": 0.005,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "Tng3",
+    "unit": "K",
+    "set_by": "LR",
+    "used_in": "SR",
+    "price_multiplier": 291.8637961906344,
+    "price_fd": 291.86380617393297,
+    "fd_step": 0.01,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "F.sr",
+    "unit": "mol/s",
+    "set_by": "SR",
+    "used_in": "SR",
+    "price_multiplier": -0.8823852755595473,
+    "price_fd": -0.8823852826062648,
+    "fd_step": 0.5,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "sr.Ph",
+    "unit": "bar",
+    "set_by": "SR",
+    "used_in": "SR",
+    "price_multiplier": 41.421339563196916,
+    "price_fd": 43.80828130815644,
+    "fd_step": 0.005,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   }
+  ],
+  "plant": {
+   "Tng2": {
+    "value": 220.56114013428342,
+    "sum_of_copy_prices": -2.6432189770275727e-11,
+    "fd_central": -8.741881174501032e-06,
+    "fd_plus": 0.07760887056065258,
+    "fd_minus": -0.07762635432300158,
+    "status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   "Tng3": {
+    "value": 188.00594599425085,
+    "sum_of_copy_prices": 5.7696070143720135e-11,
+    "fd_central": 2.849992597475648e-06,
+    "fd_plus": 0.09222732587659266,
+    "fd_minus": -0.09222162589139771,
+    "status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   "F.lr": {
+    "value": 5540.312855708389,
+    "sum_of_copy_prices": 1.5150103394034886e-12,
+    "fd_central": -1.3133103493601084e-08,
+    "fd_plus": 0.00018572602130007,
+    "fd_minus": -0.0001857522875070572,
+    "status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   "F.sr": {
+    "value": 6155.657195610017,
+    "sum_of_copy_prices": 1.3292700273837e-12,
+    "fd_central": -1.813532435335219e-08,
+    "fd_plus": 0.00014422246749745682,
+    "fd_minus": -0.00014425873814616352,
+    "status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   "lr.Ph": {
+    "value": 21.036053876888538,
+    "sum_of_copy_prices": 2.686988409550395e-10,
+    "fd_central": -1.3011231203563511e-05,
+    "fd_plus": 0.03656768676592037,
+    "fd_minus": -0.0365937092283275,
+    "status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   "sr.Ph": {
+    "value": 60.00000000492669,
+    "sum_of_copy_prices": -2.38537252396355,
+    "fd_central": -9.541490031551803,
+    "fd_plus": -9.54133155028103,
+    "fd_minus": -9.541648512822576,
+    "status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   }
+  },
+  "pairs": {
+   "LR -> PR": [
+    "F.lr",
+    "lr.Ph"
+   ],
+   "SR -> PR": [
+    "F.sr",
+    "sr.Ph"
+   ],
+   "PR -> LR": [
+    "Tng2"
+   ],
+   "SR -> LR": [
+    "F.sr",
+    "sr.Ph"
+   ],
+   "PR -> SR": [],
+   "LR -> SR": [
+    "Tng3"
+   ]
+  },
+  "verdict": {
+   "PR-LR": {
+    "a_vars_in_b": [
+     "Tng2"
+    ],
+    "b_vars_in_a": [
+     "F.lr",
+     "lr.Ph"
+    ],
+    "kind": "two-way: not separable, merged or price-coordinated"
+   },
+   "LR-SR": {
+    "a_vars_in_b": [
+     "Tng3"
+    ],
+    "b_vars_in_a": [
+     "F.sr",
+     "sr.Ph"
+    ],
+    "kind": "two-way: not separable, merged or price-coordinated"
+   },
+   "PR-SR": {
+    "a_vars_in_b": [],
+    "b_vars_in_a": [
+     "F.sr",
+     "sr.Ph"
+    ],
+    "kind": "one-way: separable with a downstream price"
+   }
+  },
+  "meaning": {
+   "Tng2": "NG temperature leaving the PR exchangers (LR and SR refrigerants leave at the same T)",
+   "Tng3": "NG temperature leaving the LR exchanger (SR refrigerant leaves at the same T)",
+   "F.lr": "LR refrigerant flow (precooled in the PR exchangers; ratio control FF-1)",
+   "F.sr": "SR refrigerant flow (precooled in the PR and LR exchangers; ratio control FF-2)",
+   "lr.Ph": "LR discharge pressure (LR high-pressure stream through the PR exchangers)",
+   "sr.Ph": "SR discharge pressure (SR high-pressure stream through the PR and LR exchangers)"
+  },
+  "seconds": 35.8
+ },
+ "feed+5": {
+  "J_star": 19461.697844500988,
+  "J_central_copies": 19461.69784453099,
+  "ybar": {
+   "Tng2": 219.6154424997815,
+   "Tng3": 187.88547183046774,
+   "F.lr": 5659.691020617456,
+   "F.sr": 6451.340691932423,
+   "lr.Ph": 19.724998814644835,
+   "sr.Ph": 60.00000000514577
+  },
+  "copies": [
+   {
+    "interface": "Tng2",
+    "unit": "K",
+    "set_by": "PR",
+    "used_in": "PR",
+    "price_multiplier": -292.688999536498,
+    "price_fd": -292.6890023809392,
+    "fd_step": 0.01,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "F.lr",
+    "unit": "mol/s",
+    "set_by": "LR",
+    "used_in": "PR",
+    "price_multiplier": 0.6494556791141599,
+    "price_fd": 0.6494556791985815,
+    "fd_step": 0.5,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "F.sr",
+    "unit": "mol/s",
+    "set_by": "SR",
+    "used_in": "PR",
+    "price_multiplier": 0.36783163939870345,
+    "price_fd": 0.36783163953077747,
+    "fd_step": 0.5,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "lr.Ph",
+    "unit": "bar",
+    "set_by": "LR",
+    "used_in": "PR",
+    "price_multiplier": -147.33505477758985,
+    "price_fd": -147.3350589734764,
+    "fd_step": 0.005,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "sr.Ph",
+    "unit": "bar",
+    "set_by": "SR",
+    "used_in": "PR",
+    "price_multiplier": 18.355013937066698,
+    "price_fd": 21.283434030556236,
+    "fd_step": 0.005,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "Tng2",
+    "unit": "K",
+    "set_by": "PR",
+    "used_in": "LR",
+    "price_multiplier": 292.68899953647394,
+    "price_fd": 292.6890023763917,
+    "fd_step": 0.01,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "Tng3",
+    "unit": "K",
+    "set_by": "LR",
+    "used_in": "LR",
+    "price_multiplier": -306.3860043519962,
+    "price_fd": -306.3860147483865,
+    "fd_step": 0.01,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "F.lr",
+    "unit": "mol/s",
+    "set_by": "LR",
+    "used_in": "LR",
+    "price_multiplier": -0.649455679112684,
+    "price_fd": -0.6494556792531512,
+    "fd_step": 0.5,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "F.sr",
+    "unit": "mol/s",
+    "set_by": "SR",
+    "used_in": "LR",
+    "price_multiplier": 0.4943573074830571,
+    "price_fd": 0.49435730779441656,
+    "fd_step": 0.5,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "lr.Ph",
+    "unit": "bar",
+    "set_by": "LR",
+    "used_in": "LR",
+    "price_multiplier": 147.33505477790573,
+    "price_fd": 147.33505897747818,
+    "fd_step": 0.005,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "sr.Ph",
+    "unit": "bar",
+    "set_by": "SR",
+    "used_in": "LR",
+    "price_multiplier": -64.94198713506299,
+    "price_fd": -62.01871997582202,
+    "fd_step": 0.005,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "Tng3",
+    "unit": "K",
+    "set_by": "LR",
+    "used_in": "SR",
+    "price_multiplier": 306.38600435205433,
+    "price_fd": 306.3860147469313,
+    "fd_step": 0.01,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "F.sr",
+    "unit": "mol/s",
+    "set_by": "SR",
+    "used_in": "SR",
+    "price_multiplier": -0.8621889468805082,
+    "price_fd": -0.8621889467904111,
+    "fd_step": 0.5,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "sr.Ph",
+    "unit": "bar",
+    "set_by": "SR",
+    "used_in": "SR",
+    "price_multiplier": 43.66034411562739,
+    "price_fd": 46.58867830403324,
+    "fd_step": 0.005,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   }
+  ],
+  "plant": {
+   "Tng2": {
+    "value": 219.6154424997815,
+    "sum_of_copy_prices": -2.404476617812179e-11,
+    "fd_central": -1.1386509868316352e-05,
+    "fd_plus": 0.08407591703871731,
+    "fd_minus": -0.08409869005845394,
+    "status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   "Tng3": {
+    "value": 187.88547183046774,
+    "sum_of_copy_prices": 5.81508174946066e-11,
+    "fd_central": 4.004505171906203e-06,
+    "fd_plus": 0.09415686072316021,
+    "fd_minus": -0.0941488517128164,
+    "status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   "F.lr": {
+    "value": 5659.691020617456,
+    "sum_of_copy_prices": 1.4759304889366831e-12,
+    "fd_central": -1.2623786460608244e-08,
+    "fd_plus": 0.00018670381541596726,
+    "fd_minus": -0.00018672906298888847,
+    "status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   "F.sr": {
+    "value": 6451.340691932423,
+    "sum_of_copy_prices": 1.2523870829284078e-12,
+    "fd_central": -1.4770193956792355e-08,
+    "fd_plus": 0.00013358177238842472,
+    "fd_minus": -0.0001336113127763383,
+    "status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   "lr.Ph": {
+    "value": 19.724998814644835,
+    "sum_of_copy_prices": 3.1587887860951014e-10,
+    "fd_central": -1.794178388081491e-05,
+    "fd_plus": 0.04431480338098481,
+    "fd_minus": -0.04435068694874644,
+    "status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   "sr.Ph": {
+    "value": 60.00000000514577,
+    "sum_of_copy_prices": -2.926629082368901,
+    "fd_central": -11.706516253616428,
+    "fd_plus": -11.706235786550678,
+    "fd_minus": -11.706796720682178,
+    "status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   }
+  },
+  "pairs": {
+   "LR -> PR": [
+    "F.lr",
+    "lr.Ph"
+   ],
+   "SR -> PR": [
+    "F.sr",
+    "sr.Ph"
+   ],
+   "PR -> LR": [
+    "Tng2"
+   ],
+   "SR -> LR": [
+    "F.sr",
+    "sr.Ph"
+   ],
+   "PR -> SR": [],
+   "LR -> SR": [
+    "Tng3"
+   ]
+  },
+  "verdict": {
+   "PR-LR": {
+    "a_vars_in_b": [
+     "Tng2"
+    ],
+    "b_vars_in_a": [
+     "F.lr",
+     "lr.Ph"
+    ],
+    "kind": "two-way: not separable, merged or price-coordinated"
+   },
+   "LR-SR": {
+    "a_vars_in_b": [
+     "Tng3"
+    ],
+    "b_vars_in_a": [
+     "F.sr",
+     "sr.Ph"
+    ],
+    "kind": "two-way: not separable, merged or price-coordinated"
+   },
+   "PR-SR": {
+    "a_vars_in_b": [],
+    "b_vars_in_a": [
+     "F.sr",
+     "sr.Ph"
+    ],
+    "kind": "one-way: separable with a downstream price"
+   }
+  },
+  "meaning": {
+   "Tng2": "NG temperature leaving the PR exchangers (LR and SR refrigerants leave at the same T)",
+   "Tng3": "NG temperature leaving the LR exchanger (SR refrigerant leaves at the same T)",
+   "F.lr": "LR refrigerant flow (precooled in the PR exchangers; ratio control FF-1)",
+   "F.sr": "SR refrigerant flow (precooled in the PR and LR exchangers; ratio control FF-2)",
+   "lr.Ph": "LR discharge pressure (LR high-pressure stream through the PR exchangers)",
+   "sr.Ph": "SR discharge pressure (SR high-pressure stream through the PR and LR exchangers)"
+  },
+  "seconds": 34.7
+ },
+ "feed-5": {
+  "J_star": 17035.149272420833,
+  "J_central_copies": 17035.149272452476,
+  "ybar": {
+   "Tng2": 222.17766162226891,
+   "Tng3": 187.66465069308782,
+   "F.lr": 5550.267550026478,
+   "F.sr": 5781.356830287505,
+   "lr.Ph": 21.237622064425217,
+   "sr.Ph": 60.00000000346833
+  },
+  "copies": [
+   {
+    "interface": "Tng2",
+    "unit": "K",
+    "set_by": "PR",
+    "used_in": "PR",
+    "price_multiplier": -230.51251056220227,
+    "price_fd": -230.5125126900748,
+    "fd_step": 0.01,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "F.lr",
+    "unit": "mol/s",
+    "set_by": "LR",
+    "used_in": "PR",
+    "price_multiplier": 0.5618810211049817,
+    "price_fd": 0.5618810210908123,
+    "fd_step": 0.5,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "F.sr",
+    "unit": "mol/s",
+    "set_by": "SR",
+    "used_in": "PR",
+    "price_multiplier": 0.312739075965704,
+    "price_fd": 0.3127390761510469,
+    "fd_step": 0.5,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "lr.Ph",
+    "unit": "bar",
+    "set_by": "LR",
+    "used_in": "PR",
+    "price_multiplier": -116.81208705863153,
+    "price_fd": -116.81208949230495,
+    "fd_step": 0.005,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "sr.Ph",
+    "unit": "bar",
+    "set_by": "SR",
+    "used_in": "PR",
+    "price_multiplier": 13.767927084001936,
+    "price_fd": 14.759623739882954,
+    "fd_step": 0.005,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "Tng2",
+    "unit": "K",
+    "set_by": "PR",
+    "used_in": "LR",
+    "price_multiplier": 230.5125105621715,
+    "price_fd": 230.5125126924395,
+    "fd_step": 0.01,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "Tng3",
+    "unit": "K",
+    "set_by": "LR",
+    "used_in": "LR",
+    "price_multiplier": -249.7094618065089,
+    "price_fd": -249.70946949088102,
+    "fd_step": 0.01,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "F.lr",
+    "unit": "mol/s",
+    "set_by": "LR",
+    "used_in": "LR",
+    "price_multiplier": -0.5618810211034719,
+    "price_fd": -0.5618810210471565,
+    "fd_step": 0.5,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "F.sr",
+    "unit": "mol/s",
+    "set_by": "SR",
+    "used_in": "LR",
+    "price_multiplier": 0.4877079685646978,
+    "price_fd": 0.48770796873941435,
+    "fd_step": 0.5,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "lr.Ph",
+    "unit": "bar",
+    "set_by": "LR",
+    "used_in": "LR",
+    "price_multiplier": 116.81208705889502,
+    "price_fd": 116.81208949266875,
+    "fd_step": 0.005,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "sr.Ph",
+    "unit": "bar",
+    "set_by": "SR",
+    "used_in": "LR",
+    "price_multiplier": -52.165388989285255,
+    "price_fd": -51.177325677417684,
+    "fd_step": 0.005,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "Tng3",
+    "unit": "K",
+    "set_by": "LR",
+    "used_in": "SR",
+    "price_multiplier": 249.70946180656787,
+    "price_fd": 249.70946948978963,
+    "fd_step": 0.01,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "F.sr",
+    "unit": "mol/s",
+    "set_by": "SR",
+    "used_in": "SR",
+    "price_multiplier": -0.8004470445289604,
+    "price_fd": -0.8004470442720049,
+    "fd_step": 0.5,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   {
+    "interface": "sr.Ph",
+    "unit": "bar",
+    "set_by": "SR",
+    "used_in": "SR",
+    "price_multiplier": 37.40687109122689,
+    "price_fd": 38.398789201528416,
+    "fd_step": 0.005,
+    "fd_status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   }
+  ],
+  "plant": {
+   "Tng2": {
+    "value": 222.17766162226891,
+    "sum_of_copy_prices": -3.0752289603697136e-11,
+    "fd_central": -3.821332938969135e-06,
+    "fd_plus": 0.06522492367366794,
+    "fd_minus": -0.06523256633954588,
+    "status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   "Tng3": {
+    "value": 187.66465069308782,
+    "sum_of_copy_prices": 5.897504706808832e-11,
+    "fd_central": 3.6798155633732677e-06,
+    "fd_plus": 0.08761981516727246,
+    "fd_minus": -0.08761245553614572,
+    "status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   "F.lr": {
+    "value": 5550.267550026478,
+    "sum_of_copy_prices": 1.5097922911877504e-12,
+    "fd_central": -6.9885572884231806e-09,
+    "fd_plus": 0.00016372215031879023,
+    "fd_minus": -0.00016373612743336707,
+    "status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   "F.sr": {
+    "value": 5781.356830287505,
+    "sum_of_copy_prices": 1.4413470417196095e-12,
+    "fd_central": -2.5385816115885973e-08,
+    "fd_plus": 0.00015829715266590938,
+    "fd_minus": -0.00015834792429814115,
+    "status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   "lr.Ph": {
+    "value": 21.237622064425217,
+    "sum_of_copy_prices": 2.6348345727456035e-10,
+    "fd_central": -0.0006634843884967268,
+    "fd_plus": 0.03225668697268702,
+    "fd_minus": -0.033583655749680474,
+    "status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   },
+   "sr.Ph": {
+    "value": 60.00000000346833,
+    "sum_of_copy_prices": -0.9905908140564286,
+    "fd_central": -3.962363187019946,
+    "fd_plus": -3.962543032685062,
+    "fd_minus": -3.96218334135483,
+    "status": [
+     "Solve_Succeeded",
+     "Solve_Succeeded"
+    ]
+   }
+  },
+  "pairs": {
+   "LR -> PR": [
+    "F.lr",
+    "lr.Ph"
+   ],
+   "SR -> PR": [
+    "F.sr",
+    "sr.Ph"
+   ],
+   "PR -> LR": [
+    "Tng2"
+   ],
+   "SR -> LR": [
+    "F.sr",
+    "sr.Ph"
+   ],
+   "PR -> SR": [],
+   "LR -> SR": [
+    "Tng3"
+   ]
+  },
+  "verdict": {
+   "PR-LR": {
+    "a_vars_in_b": [
+     "Tng2"
+    ],
+    "b_vars_in_a": [
+     "F.lr",
+     "lr.Ph"
+    ],
+    "kind": "two-way: not separable, merged or price-coordinated"
+   },
+   "LR-SR": {
+    "a_vars_in_b": [
+     "Tng3"
+    ],
+    "b_vars_in_a": [
+     "F.sr",
+     "sr.Ph"
+    ],
+    "kind": "two-way: not separable, merged or price-coordinated"
+   },
+   "PR-SR": {
+    "a_vars_in_b": [],
+    "b_vars_in_a": [
+     "F.sr",
+     "sr.Ph"
+    ],
+    "kind": "one-way: separable with a downstream price"
+   }
+  },
+  "meaning": {
+   "Tng2": "NG temperature leaving the PR exchangers (LR and SR refrigerants leave at the same T)",
+   "Tng3": "NG temperature leaving the LR exchanger (SR refrigerant leaves at the same T)",
+   "F.lr": "LR refrigerant flow (precooled in the PR exchangers; ratio control FF-1)",
+   "F.sr": "SR refrigerant flow (precooled in the PR and LR exchangers; ratio control FF-2)",
+   "lr.Ph": "LR discharge pressure (LR high-pressure stream through the PR exchangers)",
+   "sr.Ph": "SR discharge pressure (SR high-pressure stream through the PR and LR exchangers)"
+  },
+  "seconds": 60.6
+ }
+}
