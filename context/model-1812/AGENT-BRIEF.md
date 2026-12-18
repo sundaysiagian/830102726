@@ -57,3 +57,17 @@ only where parts are decoupled.
 ## Final answer to the orchestrator
 ≤ 300 words: what is done (key numbers and paths), what is open, decisions taken, and the exact commands that
 reproduce your results from a clean process (the verifier will run them).
+
+## Settled in round 1 (use these; details in the WS files)
+- Plant board = Jetson Orin Nano Super running `model/emulator/` (numpy, dt 0.1 s); WS5.md.
+- Seawater 3/6/9 °C confirmed (thinkstep 2017, OGJ 2007, Rian et al. 2006, Jensen 2003 Table E.5 6 °C design).
+  v10 J* at Tsw 9/12/15 °C: 17,640.8 / 18,219.95 / 18,832.1 USD/h, same active set (WS6.md, `results/ws6/sens.json`).
+- **Warm-case start rule (WS6):** when a case raises the PR condensing limit (`plant.pr_limit`) above the start's PR
+  discharge pressure, raise the start's `p['pr']['Ph']` to that limit + 0.02 bar before solving; without it v10
+  stops at the iteration limit for Tsw > 12 °C. Code: `model/v10/ws6_sens.py`.
+- SR flow: v10 457.9 t/h (Statoil design 463.6 t/h, Jensen 2003 Table E.5); 632 t/h retired.
+- Motors: ratings are shaft output; LR has the 32 MW motor (only active machine limit, ≈ 32.7 USD/h per MWe).
+- pr-aux1/2: function unknown in public sources; working reading [ASUMSI] PR chillers serving Systems 26/27, not in v10.
+- Composition: P&ID sources only → ΔJ = 0 (all make-up raises J); with C2/C3/N2 make-up [ASUMSI] → −163.25 USD/h
+  (held) or −31.3 USD/h (continuous make-up steady state) (WS1.md, `results/ws1/`).
+- Format examples for a unit folder: `equipment/10-ff1/README.md`, `equipment/13-pr-k1/README.md`.
