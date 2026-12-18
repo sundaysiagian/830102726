@@ -1,7 +1,7 @@
 # Search prompts for the numbers WS6 could not settle (18 Dec 2026)
 
 Each block is paste-ready for GPT, Gemini or another assistant with web browsing. Send each prompt to two assistants and
-compare. Save each answer as `research/model-1812/<item>-<assistant>-<date>.tex`. No number enters the model until its
+compare. Save each answer as `context/research/model-1812/<item>-<assistant>-<date>.tex`. No number enters the model until its
 quote has been checked in the source itself (CONTEXT.md §12). The common header and rules are repeated in every block so
 that each block can be pasted alone.
 
