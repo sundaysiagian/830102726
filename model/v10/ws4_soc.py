@@ -357,11 +357,17 @@ def main():
             log('  draw', k, 'region', rep, 'failed', sum(x['status'] != 'compared' for x in draws if x['draw'] == k and x['case'] in members))
         # reference check: a negative loss means the reference optimiser missed a better point
         for n, r in res.items():
-            if r.get('loss') is not None and r['loss'] < -1e-3:
+            if r.get('loss') is not None and r['loss'] < -1e-3 and r['status'] == 'compared':
                 z2, o2 = P0.solve(cases[n]['d'], x=r['z'])
                 r['reference_check'] = dict(J_resolved=o2['J'], ok=o2['ok'])
                 log('  negative loss case', n, round(r['loss'], 3), 're-solve', o2['ok'], round(o2['J'], 3))
         Sb = struct(tight, ())
+        if not Sb.ok:                                   # never report a design whose reference is infeasible
+            for h in reversed(hist):
+                if struct(h['_tight'], ()).ok:
+                    tight = dict(h['_tight'])
+                    break
+            Sb = struct(tight, ())
         lam_of = {P0.names[i]: float(abs(Sb.lam[i])) for i in tight}
         sel_info = []
         for i in sel_rows:
