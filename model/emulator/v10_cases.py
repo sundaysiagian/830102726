@@ -171,6 +171,47 @@ def run_geo():
     GEO.write_text(json.dumps(res, indent=1, default=float) + '\n')
 
 
+def run_hot():
+    """Warm-seawater optima by continuation (dTsw +0.5 K per point, each point starting from the reconstruction of
+    the previous optimum), with the emulator geometry (RPC-MP, RPC-LP at their mode-I UA); then the feed ramp at the
+    warmest point reached. Written to data/v10_hot.json."""
+    t0 = time.time()
+    HOT = HERE / 'data' / 'v10_hot.json'
+    B = json.loads((V10 / 'results' / 'mode_I_released.json').read_text())
+    p0, extra0 = B['p'], B['extra']
+    base = json.loads(OUT.read_text())['base']
+    uafix = {k: base['UA'][k] for k in ('RPC-MP', 'RPC-LP')}
+    res = dict(source='model/v10 (unchanged code), PR, continuation in Tsw, RPC UA held at mode I', uafix=uafix, cases=[])
+    orig = C.system
+    C.system = Sim(None, [], uafix, square=False)
+    try:
+        for seq in ([(0, 0.5 * k, 0, 0) for k in range(1, 7)], [(-0.05 * k, 3.0, 0, 0) for k in range(1, 3)]):
+            p, extra = p0, dict(extra0)
+            for d in seq:
+                t = time.time()
+                tag = 'Tsw%+.1f' % d[1] + ('_feed%+d' % round(100 * d[0]) if d[0] else '')
+                q = C.at_d(p0, d)
+                if p is not p0:                     # start from the previous optimum, at the new disturbance
+                    q = C.at_d(p, (0, 0, 0, 0)); q['Tsw'] = p0['Tsw'] + d[1]
+                    q['ng'] = dict(q['ng'], F=p0['ng']['F'] * (1 + d[0]))
+                m, r = C.solve_at(q, extra=extra, log=print)
+                row = dict(tag=tag, d=list(d), kind='optimum')
+                if r.get('ok'):
+                    row.update(profile(m, r))
+                    extra = r['extra']; p = C.reconstruction(m)
+                else:
+                    row.update(ok=False, status=r.get('status'))
+                res['cases'].append(row)
+                print('hot', tag, row.get('ok'), row.get('valid'), row.get('J'), row.get('status'), round(time.time() - t, 1), flush=True)
+                HOT.write_text(json.dumps(res, indent=1, default=float) + '\n')
+                if not r.get('ok'):
+                    break
+    finally:
+        C.system = orig
+    res['run_s'] = time.time() - t0
+    HOT.write_text(json.dumps(res, indent=1, default=float) + '\n')
+
+
 def run():
     t0 = time.time()
     B = json.loads((V10 / 'results' / 'mode_I_released.json').read_text())
@@ -232,5 +273,7 @@ if __name__ == '__main__':
         run_opt()
     elif 'geo' in sys.argv[1:]:
         run_geo()
+    elif 'hot' in sys.argv[1:]:
+        run_hot()
     else:
         run()

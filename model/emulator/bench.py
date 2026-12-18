@@ -4,7 +4,7 @@ Each run: reset at mode I, then n steps with the inputs moving (valve and power 
 ramp), so the work per step is that of a transient. Repeated R times; best and median are reported with the load
 average of the machine, because other processes share the cores. Pass marks: RTF >= 10 (TA) and >= 20 (Ideal).
 
-    python3 -I model/emulator/bench.py [--reps 5] [--sim 60] [--dts 0.01,0.05,0.1,0.2,0.5] [--ncell 20] [--out f]
+    python3 -I model/emulator/bench.py [--reps 5] [--sim 60] [--dts 0.01,0.05,0.1,0.2,0.5] [--h 0.05] [--out f]
 """
 import argparse
 import json
@@ -48,8 +48,8 @@ def inputs(u0, t):
     return u, {'Tsea': 6.0 + 2.0 * math.sin(t / 120)}
 
 
-def run_emu(dt, n, tables, cal):
-    em = E.Emulator(dt=dt, h=min(0.05, dt), calib=cal, tables=tables)
+def run_emu(dt, n, tables, cal, h=0.05):
+    em = E.Emulator(dt=dt, h=min(h, dt), calib=cal, tables=tables)
     u0 = dict(em.u)
     t0 = time.perf_counter()
     for i in range(n):
@@ -76,6 +76,7 @@ def main():
     ap.add_argument('--sim', type=float, default=60.0, help='simulated seconds per run')
     ap.add_argument('--dts', default='0.01,0.05,0.1,0.2,0.5')
     ap.add_argument('--ncell', type=int, default=None)
+    ap.add_argument('--h', type=float, default=0.05, help='largest substep, s')
     ap.add_argument('--out', default=None)
     a = ap.parse_args()
     cal = json.loads((E.DATA / 'calibration.json').read_text())
@@ -85,18 +86,18 @@ def main():
     y0 = E.Emulator(calib=cal, tables=tables).y_true
     info = dict(cpu=cpu_name(), board=board_name(), machine=platform.machine(), python=platform.python_version(),
                 numpy=__import__('numpy').__version__, ncpu=os.cpu_count(), ncell=cal.get('ncell'),
-                load_before=os.getloadavg())
+                load_before=os.getloadavg(), h=a.h)
     print('#', json.dumps(info))
     rows = []
     for dt in [float(x) for x in a.dts.split(',')]:
         n = max(50, int(a.sim / dt))
         ws, fl = [], None
         for _ in range(a.reps):
-            w, fl = run_emu(dt, n, tables, cal)
+            w, fl = run_emu(dt, n, tables, cal, a.h)
             ws.append(w)
         wf = [run_fb(dt, n, cal, y0) for _ in range(a.reps)]
         best, med = min(ws), statistics.median(ws)
-        r = dict(dt=dt, steps=n, substeps=max(1, int(round(dt / min(0.05, dt)))), ms_best=best * 1e3,
+        r = dict(dt=dt, steps=n, substeps=max(1, int(round(dt / min(a.h, dt)))), h=min(a.h, dt), ms_best=best * 1e3,
                  ms_median=med * 1e3, rtf_best=dt / best, rtf_median=dt / med,
                  pass_TA=dt / med >= 10, pass_Ideal=dt / med >= 20,
                  fallback_ms_median=statistics.median(wf) * 1e3, fallback_rtf_median=dt / statistics.median(wf),

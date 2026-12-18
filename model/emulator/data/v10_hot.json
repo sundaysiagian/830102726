@@ -1,0 +1,34 @@
+{
+ "source": "model/v10 (unchanged code), PR, continuation in Tsw, RPC UA held at mode I",
+ "uafix": {
+  "RPC-MP": 10.829671467229284,
+  "RPC-LP": 5.1563642976237425
+ },
+ "cases": [
+  {
+   "tag": "Tsw+0.5",
+   "d": [
+    0,
+    0.5,
+    0,
+    0
+   ],
+   "kind": "optimum",
+   "ok": false,
+   "status": "Infeasible_Problem_Detected"
+  },
+  {
+   "tag": "Tsw+3.0_feed-5",
+   "d": [
+    -0.05,
+    3.0,
+    0,
+    0
+   ],
+   "kind": "optimum",
+   "ok": false,
+   "status": "Infeasible_Problem_Detected"
+  }
+ ],
+ "run_s": 117.32360124588013
+}

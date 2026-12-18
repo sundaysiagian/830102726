@@ -77,6 +77,7 @@ class Tables:
         # PR leaves the accumulator as liquid and is only subcooled in the RPC tubes: every row of hot.pr is the
         # liquid branch (above the row's bubble point the liquid enthalpy is extrapolated linearly from the last
         # two liquid points), so that the bubble-point state at the condenser outlet is not smeared by the P grid
+        self.z['hot.pr.h2p'] = self.z['hot.pr.h'].copy()                   # true PR enthalpy (two-phase above bubble)
         H = self.z['hot.pr.h'].copy(); B = self.z['hot.pr.bub']
         Tg = self.T0 + self.dT * np.arange(self.nT)
         for c in range(H.shape[0]):
@@ -110,6 +111,7 @@ class Tables:
                         self.dew[k] = self.blend(self.z[k + '.dew'], w)
                     if k == 'hot.pr':
                         self.bub_pr = self.blend(self.z['hot.pr.bub'], w)
+                        self.h2p = self.blend(self.z['hot.pr.h2p'], w)
             if f != 'ng':
                 j = LOOPS.index(f); n = self.vnP * self.vnT
                 self.vflat[j * n:(j + 1) * n] = self.blend(self.z[f'vap.{f}.h'], w).ravel()
@@ -157,6 +159,30 @@ class Tables:
         fi = min(max((P - P0) / dP, 0.0), nP - 1.000001); i = int(fi); a = fi - i
         d = self.dew[key]
         return (1 - a) * d[i] + a * d[i + 1]
+
+    def pr_excess(self, Tc, P):
+        """Enthalpy (J/mol) of PR at (Tc, P) above saturated liquid at P, for a condenser outlet warmer than the bubble
+        point (partial condensation). Rows are read at the same distance above their own bubble point, so the
+        bubble-point kink is not smeared by the P grid."""
+        P0, dP, nP = self.Pg['hot.pr']
+        fi = min(max((P - P0) / dP, 0.0), nP - 1.000001); i = int(fi); a = fi - i
+        b = self.bub_pr
+        x = Tc - ((1 - a) * b[i] + a * b[i + 1])
+        if x <= 0.0:
+            return 0.0
+        Tg0, dT, nT = self.T0, self.dT, self.nT
+        out = 0.0
+        for r, wgt in ((i, 1 - a), (i + 1, a)):
+            row = self.h2p[r]
+            hb = np.interp(b[r], Tg0 + dT * np.arange(nT), row)
+            hx = np.interp(b[r] + x, Tg0 + dT * np.arange(nT), row)
+            out += wgt * (hx - hb)
+        return out
+
+    def pbub_pr(self, T):
+        """Bubble pressure (bar) of the PR at T (inverse of tbub_pr on the P grid of hot.pr)."""
+        P0, dP, nP = self.Pg['hot.pr']
+        return float(np.interp(T, self.bub_pr, P0 + dP * np.arange(int(nP))))
 
     def tbub_pr(self, P):
         P0, dP, nP = self.Pg['hot.pr']
@@ -389,7 +415,7 @@ class Emulator:
         Fcold = np.array([phM * Fpr1, (1 - phM) * Fpr1, phL * Fpr2, (1 - phL) * Fpr2, Flr, Fsr])
         # ---------------- one batched lookup: exchanger walls and nodes, hot inlets, valve inlets, cold side
         Tw, Th, Tc = x['Tw'], x['Th'], x['Tc']
-        Tpr = min(Tcool, t.tbub_pr(prH - DPSW - DPHOT * 0.5 / n))       # accumulator: liquid at <= bubble point
+        Tpr = min(Tcool, t.tbub_pr(prH - DPSW))       # accumulator: liquid at <= bubble point (v10 pr.cond at Ph - 0.5 bar)
         src = np.concatenate([Tw.ravel(), Th.ravel(), Tc.ravel(), (Tfeed, Tpr, Tcool)])
         TT = src[self.qT]
         Psrc = np.array([62.0, prH - DPSW, lrH - DPSW, srH - DPSW, prM, prL, lrL, srL])
@@ -403,6 +429,9 @@ class Emulator:
         Ch = np.bincount(self.hslot, weights=wq * dhv[:m], minlength=6 * npos).reshape(6, npos)
         Chl = np.bincount(self.hslot, weights=wq * dlv[:m], minlength=6 * npos).reshape(6, npos)
         Hin_h = np.bincount(self.in_e, weights=flows * hv[m:mi_], minlength=6)
+        if Tcool > Tpr + 1e-6:                  # partial condensation: vapour carried with the PR liquid
+            exh = t.pr_excess(Tcool, prH - DPSW)
+            Hin_h[1] += (Fpr1 + Fpr2) * exh
         hval = hv[mi_:mo]                                                 # pr1, pr2, lr, sr valve inlet h (J/mol)
         hc = hv[mo:].reshape(6, npos); dhc = dhv[mo:].reshape(6, npos)
         Hc = hc * Fcold[:, None]; Cc = dhc * Fcold[:, None]; Ccl = dlv[mo:].reshape(6, npos) * Fcold[:, None]
@@ -450,6 +479,14 @@ class Emulator:
                 dO[i] = (pc['Kco'] / pc['Tio'] * eo) if (lo < rawo < hi or (rawo - Phsp[i]) * eo < 0) else 0.0
             else:
                 Phsp[i] = u['Ph.' + l]
+            if i == 0:
+                # PR condenser: uncondensed vapour gathers in the accumulator and lifts the pressure, so the
+                # discharge pressure does not fall below the bubble pressure at the cooler outlet (+ cooler dP)
+                pfl = t.pbub_pr(Tcool) + DPSW
+                if Phsp[0] < pfl:
+                    Phsp[0] = pfl
+                    if self.cfg['pc_cv'] == 'Pl' and dO[0] < 0:       # integrator held while clamped
+                        dO[0] = 0.0
             e = Phsp[i] - Ph
             raw = pc['Kc'] * e + x['pcI'][i]
             mi[i] = min(max(raw, -pc['max']), pc['max'])
