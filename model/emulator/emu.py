@@ -174,7 +174,7 @@ class Emulator:
         self.cal = calib if calib is not None else json.loads((DATA / 'calibration.json').read_text())
         self.cfg = dict(valve_mode='opening', actuator_tau={'valve': 0.0, 'motor': 0.0, 'ff': 0.0},
                         valve_rate=None, motor_rate=None, sensor_tau={}, noise={}, seed=1, comp_speedup=1.0,
-                        tau_cool=20.0, pc_tauc=2.0, pc_cv='Pl', delays=True, fallback=True, max_halvings=3, fail_limit=5)
+                        tau_cool=20.0, pc_tauc=2.0, pc_cv='Pl', split_tic=True, split_ki=2e-4, delays=True, fallback=True, max_halvings=3, fail_limit=5)
         self.cfg.update(config or {})
         self.dt = float(dt)
         self.nsub = max(1, int(round(self.dt / h)))
@@ -288,6 +288,8 @@ class Emulator:
         self.d = dict(self.d0 if d is None else d)
         if 'pcO' not in self.x:
             self.x['pcO'] = np.array([self.u['Ph.' + l] for l in LOOPS], float)
+        if 'phi' not in self.x:
+            self.x['phi'] = np.array([self.phi['MP'], self.phi['LP']], float)
         self.act = {k: float(v) for k, v in self.x.get('act', {}).items()} if 'act' in self.x else None
         if self.act is None:
             self.act = {k: float(self.u[k]) for k in self._act_keys()}
@@ -383,7 +385,7 @@ class Emulator:
             Flr = Cv['lr'] * a['v.lr'] * 0.01 * math.sqrt(max(lrH - 2.0 - lrL - DPCOLD, 0.0))
             Fsr = Cv['sr'] * a['v.sr'] * 0.01 * math.sqrt(max(srH - 2.5 - srL - DPCOLD, 0.0))
         flows = np.array([Fng, Fpr1 + Fpr2, Flr, Fsr, Fng, Fpr2, Flr, Fsr, Fng - m1, Flr, Fsr, Fng - m1 - m2, Fsr])
-        phM, phL = self.phi['MP'], self.phi['LP']
+        phM, phL = (float(x['phi'][0]), float(x['phi'][1])) if self.cfg['split_tic'] else (self.phi['MP'], self.phi['LP'])
         Fcold = np.array([phM * Fpr1, (1 - phM) * Fpr1, phL * Fpr2, (1 - phL) * Fpr2, Flr, Fsr])
         # ---------------- one batched lookup: exchanger walls and nodes, hot inlets, valve inlets, cold side
         Tw, Th, Tc = x['Tw'], x['Th'], x['Tc']
@@ -459,7 +461,14 @@ class Emulator:
         dth = np.array([m3 * (ts['pr'] - th[0]) / M['pr'], m1 * (ts['lr'] - th[1]) / M['lr'],
                         m2 * (ts['sr'] - th[2]) / M['sr']]) * self.cfg['comp_speedup']
         dTcool = (d['Tsea'] + 6.0 + 273.15 - Tcool) / max(self.cfg['tau_cool'], 1e-6)
-        der = dict(Tw=dTw, n=dn, pcI=dI, pcO=dO, theta=dth, Tcool=dTcool)
+        # cold PR split between the NG and the refrigerant precoolers (MP, LP): a slow integral loop moves the split
+        # until both hot outlets leave at one temperature, the common boundary temperature of v10 [ASUMSI]
+        if self.cfg['split_tic']:
+            ki = self.cfg['split_ki']
+            dphi = np.array([ki * (Th[0, n] - Th[1, n]), ki * (Th[2, n] - Th[3, n])])
+        else:
+            dphi = np.zeros(2)
+        der = dict(Tw=dTw, n=dn, pcI=dI, pcO=dO, theta=dth, Tcool=dTcool, phi=dphi)
         alg = dict(Th=Th_new, Tc=Tc_new, comp=cs['T'])
         if out:
             Fv = {'pr1': Fpr1, 'pr2': Fpr2, 'lr': Flr, 'sr': Fsr}
@@ -530,6 +539,7 @@ class Emulator:
         y['n'] = x['n'] + h * der['n']
         y['pcI'] = x['pcI'] + h * der['pcI']
         y['pcO'] = x['pcO'] + h * der['pcO']
+        y['phi'] = x['phi'] + h * der['phi']
         y['theta'] = x['theta'] + h * der['theta']
         y['Tcool'] = x['Tcool'] + h * der['Tcool']
         y['Th'] = alg['Th']; y['Tc'] = alg['Tc']; y['comp'] = alg['comp']; y['dh'] = info['cs']['dh']
@@ -561,6 +571,9 @@ class Emulator:
         v = x['n']
         if (v < self._nmin).any() or (v > self._nmax).any():
             x['n'] = np.minimum(np.maximum(v, self._nmin), self._nmax); c += 1
+        v = x['phi']
+        if (v < 0.02).any() or (v > 0.6).any():
+            x['phi'] = np.minimum(np.maximum(v, 0.02), 0.6); c += 1
         v = x['theta']
         if (v < 0).any() or (v > 0.10).any():
             x['theta'] = np.minimum(np.maximum(v, 0.0), 0.10); c += 1
@@ -570,7 +583,7 @@ class Emulator:
     @staticmethod
     def _finite(x):
         s = float(x['Tw'].sum() + x['Th'].sum() + x['Tc'].sum() + x['n'].sum() + x['comp'].sum() + x['dh'].sum()
-                  + x['pcI'].sum() + x['pcO'].sum() + x['theta'].sum()) + float(x['Tcool'])
+                  + x['pcI'].sum() + x['pcO'].sum() + x['phi'].sum() + x['theta'].sum()) + float(x['Tcool'])
         return math.isfinite(s)
 
     def _integrate(self, x, u, d, h, depth=0):
@@ -743,7 +756,7 @@ def steady_state(em, u=None, d=None, x0=None, tol=1e-7, maxit=40, verbose=False)
     x = copy.deepcopy(x0 if x0 is not None else em.x)
     x['act'] = dict(em.act)
     em._set_tables(x)
-    keys = ['Tw', 'n', 'pcI', 'pcO', 'Tcool', 'Th', 'Tc', 'comp', 'dh']
+    keys = ['Tw', 'n', 'pcI', 'pcO', 'phi', 'Tcool', 'Th', 'Tc', 'comp', 'dh']
     shapes = {k: np.shape(x[k]) for k in keys}
     sizes = {k: int(np.prod(shapes[k])) for k in keys}
 
@@ -757,7 +770,7 @@ def steady_state(em, u=None, d=None, x0=None, tol=1e-7, maxit=40, verbose=False)
             z[k] = v[o:o + s].reshape(shapes[k]) if shapes[k] else float(v[o]); o += s
         return z
     # scaled residual: rates for dynamic states, (new - old) for algebraic memory
-    scale = {'Tw': 1.0, 'n': 1e-2, 'pcI': 1e-2, 'pcO': 1.0, 'Tcool': 1.0, 'Th': 1.0, 'Tc': 1.0, 'comp': 1.0, 'dh': 1e-3}
+    scale = {'Tw': 1.0, 'n': 1e-2, 'pcI': 1e-2, 'pcO': 1.0, 'phi': 1e3, 'Tcool': 1.0, 'Th': 1.0, 'Tc': 1.0, 'comp': 1.0, 'dh': 1e-3}
 
     # node residual: enthalpy mismatch (W) over a slope frozen at the start, so the residual is continuous in T
     # across phase kinks of the tables (the dynamic node update is a safeguarded Newton step, see rates())
@@ -808,6 +821,6 @@ def steady_state(em, u=None, d=None, x0=None, tol=1e-7, maxit=40, verbose=False)
             lam *= 0.5
         v, r = vn, rn
     z = unpack(v)
-    for k in ('Tw', 'Th', 'Tc', 'comp', 'n', 'pcI', 'pcO', 'theta'):
+    for k in ('Tw', 'Th', 'Tc', 'comp', 'n', 'pcI', 'pcO', 'phi', 'theta'):
         if isinstance(z[k], np.ndarray): z[k] = z[k].copy()
     return z, dict(residual=float(np.max(np.abs(r))), iterations=len(hist), history=hist)

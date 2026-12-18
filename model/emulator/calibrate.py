@@ -56,7 +56,8 @@ def initial_state(base, cal):
                    W['SR1'] * 1e6 / F['sr'], W['SR2'] * 1e6 / F['sr']])
     act = {**{'W.' + c: W[c] for c in P.COMPS}, **{'v.' + v: 50.0 for v in P.VALVES}, **{'ff.' + f: 0.0 for f in P.FF}}
     pcO = np.array([Pb[c]['Ph'] for c in P.LOOPS])
-    return dict(Tw=Tw, Th=Th, Tc=Tc, n=nn, pcI=np.zeros(3), pcO=pcO, theta=np.zeros(3), Tcool=Tsw, comp=comp, dh=dh,
+    phi = np.array([cal['split']['MP'], cal['split']['LP']])
+    return dict(Tw=Tw, Th=Th, Tc=Tc, n=nn, pcI=np.zeros(3), pcO=pcO, phi=phi, theta=np.zeros(3), Tcool=Tsw, comp=comp, dh=dh,
                 act=act)
 
 
@@ -142,7 +143,7 @@ def pc_outer(cal, x, dPh=0.2, tauco=4.0, t_gain=10.0):
 
 
 def EM(c):
-    return P.Emulator(calib=c, config={'pc_cv': 'Ph'})
+    return P.Emulator(calib=c, config={'pc_cv': 'Ph', 'split_tic': False})
 
 
 def targets(base):
