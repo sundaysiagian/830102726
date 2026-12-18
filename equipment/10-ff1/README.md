@@ -8,7 +8,7 @@ FF-1 is the ratio station on the make-up line from the precooled natural gas (ta
 
 ## Results in one paragraph
 
-Every 0.1 % of the LR inventory replaced by FF-1 make-up raises the plant cost by 0.83 USD/h (v10, every other DOF re-optimised; equipment/06: 0.83). The unit cost therefore rises with R everywhere, and the optimum make-up is the smallest one that keeps the loop inventory: IPOPT gives R* = 2.49e-06 (m* = 0.85 kg/h) at the emissions-based loss, with the inventory constraint active and J_unit = 1.04 USD/h averaged over a 7-day composition cycle; 34.8 USD/h at ten times that loss, and 49.6 USD/h when a 9,278 kg leak (Havtil 2024) is refilled through FF-1 within the cycle. The grid check agrees with IPOPT within 7.1e-13 USD/h. Self-optimising control: a constant ratio, a constant make-up flow and an analyser composition setpoint ignore the loss rate and are feasible in 23, 25 and 25 of 60 cases; the loop inventory (receiver or accumulator level) with the ratio station as the inner loop is feasible in 60 of 60 (worst loss 0.14 USD/h, no negative loss). It is the recommended CV. Control: ratio PI on the make-up flow (SIMC Kc = 0.0457 per mol/s of error, tauI = 3.0 s), its setpoint from the inventory controller (integrating, SIMC tauI = 2,445 s), with a rate limiter from the composition rate bound.
+Every 0.1 % of the LR inventory replaced by FF-1 make-up raises the plant cost by 0.82 USD/h (v10, every other DOF re-optimised; equipment/06: 0.83). The unit cost therefore rises with R everywhere, and the optimum make-up is the smallest one that keeps the loop inventory: IPOPT gives R* = 2.49e-06 (m* = 0.85 kg/h) at the emissions-based loss, with the inventory constraint active and J_unit = 1.04 USD/h averaged over a 7-day composition cycle; 34.6 USD/h at ten times that loss, and 49.8 USD/h when a 9,278 kg leak (Havtil 2024) is refilled through FF-1 within the cycle. The grid check agrees with IPOPT within 1.2e-12 USD/h. Self-optimising control: a constant ratio, a constant make-up flow and an analyser composition setpoint ignore the loss rate and are feasible in 32, 35 and 35 of 84 cases; the loop inventory (receiver or accumulator level) with the ratio station as the inner loop is feasible in 84 of 84 (worst loss 0.15 USD/h, no negative loss). It is the recommended CV. Control: ratio PI on the make-up flow (SIMC Kc = 0.0457 per mol/s of error, tauI = 3.0 s), its setpoint from the inventory controller (integrating, SIMC tauI = 2,445 s), with a rate limiter from the composition rate bound.
 
 ## Step 1. Inputs (v10 mode I through the stream map)
 
@@ -19,7 +19,7 @@ Every 0.1 % of the LR inventory replaced by FF-1 make-up raises the plant cost b
 | S42 | pc-ref (LP) -> lchx (tube LR) | 5,605.2 | -52.33 | 18.939 | L | 0.0000 / 0.0912 / 0.8756 / 0.0332 |
 | S47 | lchx (shell) -> lr-sd | 5,605.2 | -60.37 | 2.063 | V | 0.0000 / 0.0912 / 0.8756 / 0.0332 |
 
-Source: precooled NG at the LCHX inlet (S04/S05, from pc-ng LP). Injection: LR liquid from pc-ref LP into the LCHX tube (S42). The make-up flow is zero in v10 mode I (D7 of the stream map); the inlet of the valve is the take-off stream itself, and the loop stream is the outlet of the upstream unit. Checks: S05 (valve inlet) = S04 (take-off) in T, P, z: pass; wild flow S47 = v10 mode I circulation: pass; after-valve state recomputed (PH flash) = stream map S06: pass; loop stream S42 phase by PR flash = stream map: pass.
+Source: precooled NG at the LCHX inlet (S04/S05, from pc-ng LP). Injection: LR liquid from pc-ref LP into the LCHX tube (S42). The make-up flow is zero in v10 mode I (D7 of the stream map); the inlet of the valve is the take-off stream itself, the loop stream is the outlet of the upstream unit. Checks: S05 (valve inlet) = S04 (take-off) in T, P, z: pass; wild flow S47 = v10 mode I circulation: pass; after-valve state recomputed (PH flash) = stream map S06: pass; loop stream S42 phase by PR flash = stream map: pass.
 
 ## Step 2. Outputs
 
@@ -62,13 +62,13 @@ Make-up direction z (restricted to the loop support): 0.0000 / 0.9636 / 0.0286 /
 
 | Disturbance | F_wild (mol/s) | dJ* per 0.1 % theta (USD/h) | Basis |
 |---|---|---|---|
-| nominal (seawater 6 degC, Tsw 12) | 5,605.2 | 0.826 | make-up runs (equipment/06) and v10_extend.json |
-| seawater 3 degC (Tsw 9) | 5,667.4 | not computed | theta points not solved |
-| seawater 9 degC (Tsw 15) | 5,540.3 | not computed | theta points not solved |
-| feed flow -5 % | 5,550.3 | 0.637 | composition_dist (equipment/06): slope at theta 0.25 %, curve scaled |
-| feed flow +5 % | 5,659.7 | 1.037 | composition_dist (equipment/06): slope at theta 0.25 %, curve scaled |
-| feed N2 -0.5 %-point | 5,623.8 | 0.799 | composition_dist (equipment/06): slope at theta 0.25 %, curve scaled |
-| feed N2 +0.5 %-point | 5,586.6 | 0.852 | composition_dist (equipment/06): slope at theta 0.25 %, curve scaled |
+| nominal (seawater 6 degC, Tsw 12) | 5,605.2 | 0.821 | make-up runs (equipment/06) and v10_extend.json |
+| seawater 3 degC (Tsw 9) | 5,667.4 | 0.626 | v10_seawater_fill.json (theta at Tsw 12, then continuation in Tsw at fixed composition; difference to the base on the same path); nominal curve scaled by 0.762 (ratios 0.760, 0.765) |
+| seawater 9 degC (Tsw 15) | 5,540.3 | 1.036 | v10_seawater.json (continuation in Tsw at the base composition, then theta); nominal curve scaled by 1.261 (ratios 1.269, 1.252) |
+| feed flow -5 % | 5,550.3 | 0.633 | composition_dist (equipment/06): slope at theta 0.25 %, curve scaled |
+| feed flow +5 % | 5,659.7 | 1.032 | composition_dist (equipment/06): slope at theta 0.25 %, curve scaled |
+| feed N2 -0.5 %-point | 5,623.8 | 0.794 | composition_dist (equipment/06): slope at theta 0.25 %, curve scaled |
+| feed N2 +0.5 %-point | 5,586.6 | 0.848 | composition_dist (equipment/06): slope at theta 0.25 %, curve scaled |
 
 Inventory loss L (mol/s, at the loop composition): zero; L0 = 0.0418 (4.40 kg/h, 20.6 % of the whole-plant cold vent + diffuse emissions of 21.4 kg/h, Equinor Årsrapport 2024, p. 7, split by inventory mass [ASUMSI]); 10 L0; and L0 plus the 9,278 kg leak of Havtil (2024, p. 27) refilled within the cycle (0.5661 mol/s on average). Seawater 3 / 6 / 9 degC enters v10 as Tsw 9 / 12 / 15 (PLAN 0).
 
@@ -82,21 +82,23 @@ R = m/F_wild (ratio station, FFIC); m (make-up flow, FIC); loop key composition 
 
 ## Step 7. Objective
 
-J_unit(R) = (1/T_c) int_0^T_c dJ*(theta(t)) dt, T_c = 168 h [ASUMSI]. dJ*(theta) is the v10 plant cost change (USD/h) with the LR composition at x0 + theta (z - x0) and every other operating DOF re-optimised (equipment/06 make-up runs to theta = 0.04, `equipment/tools/ws2a/results/v10_extend.json` beyond; rebuilt models, PR): fitted dJ* = 820.3 theta + 5,691.5 theta^2 - 26,850.6 theta^3 (largest relative residual 0.25 % over 11 v10 points up to theta = 0.080; beyond the last point the curve is continued along its tangent).
+J_unit(R) = (1/T_c) int_0^T_c dJ*(theta(t)) dt, T_c = 168 h [ASUMSI]. dJ*(theta) is the v10 plant cost change (USD/h) with the LR composition at x0 + theta (z - x0) and every other operating DOF re-optimised (equipment/06 make-up runs to theta = 0.04, `equipment/tools/ws2a/results/v10_extend.json` beyond; rebuilt models, PR): fitted dJ* = 814.3 theta + 7,175.7 theta^2 - 85,289.4 theta^3 + 533,928.9 theta^4 (largest relative residual 0.95 % over 13 v10 points up to theta = 0.120; beyond the last point the curve is continued along its tangent).
 
 | theta | dJ* v10 (USD/h) | fit (USD/h) |
 |---|---|---|
-| 0.0010 | 0.825 | 0.826 |
-| 0.0025 | 2.085 | 2.086 |
+| 0.0010 | 0.825 | 0.821 |
+| 0.0025 | 2.085 | 2.079 |
 | 0.0050 | 4.240 | 4.241 |
-| 0.0075 | 6.464 | 6.461 |
-| 0.0100 | 8.752 | 8.746 |
-| 0.0150 | 13.509 | 13.495 |
-| 0.0200 | 18.488 | 18.469 |
-| 0.0300 | 29.021 | 29.008 |
-| 0.0400 | 40.179 | 40.202 |
-| 0.0600 | 63.752 | 63.910 |
-| 0.0800 | 88.429 | 88.305 |
+| 0.0075 | 6.464 | 6.477 |
+| 0.0100 | 8.752 | 8.781 |
+| 0.0150 | 13.509 | 13.568 |
+| 0.0200 | 18.488 | 18.559 |
+| 0.0300 | 29.021 | 29.017 |
+| 0.0400 | 40.179 | 39.961 |
+| 0.0600 | 63.752 | 63.187 |
+| 0.0800 | 88.429 | 89.270 |
+| 0.1000 | 121.314 | 121.290 |
+| 0.1200 | 164.662 | 164.381 |
 
 Not in J_unit: value of the make-up gas and of any withdrawn refrigerant (outlet not known, CONTEXT 14.1).
 
@@ -122,32 +124,38 @@ min over R of J_unit(R) subject to the Step-8 bounds; R scaled by its valve maxi
 
 | Disturbance | Loss | R* | m* (mol/s) | J_unit* (USD/h) | Active |
 |---|---|---|---|---|---|
-| nominal | L0 | 2.49e-06 | 0.0140 | 1.042 | inv_low |
+| nominal | L0 | 2.49e-06 | 0.0140 | 1.037 | inv_low |
 | nominal | zero | 0 | 0 | 0 | R >= 0 |
-| nominal | ten | 6.96e-05 | 0.3900 | 34.832 | inv_low |
-| nominal | leak | 9.60e-05 | 0.5383 | 49.584 | inv_low |
-| Tsw9 | - | not computed | | | |
-| Tsw15 | - | not computed | | | |
-| feed-5 | L0 | 2.52e-06 | 0.0140 | 0.803 | inv_low |
+| nominal | ten | 6.96e-05 | 0.3900 | 34.599 | inv_low |
+| nominal | leak | 9.60e-05 | 0.5383 | 49.788 | inv_low |
+| Tsw9 | L0 | 2.47e-06 | 0.0140 | 0.791 | inv_low |
+| Tsw9 | zero | 0 | 0 | 0 | R >= 0 |
+| Tsw9 | ten | 6.88e-05 | 0.3900 | 26.382 | inv_low |
+| Tsw9 | leak | 9.50e-05 | 0.5383 | 37.963 | inv_low |
+| Tsw15 | L0 | 2.52e-06 | 0.0140 | 1.308 | inv_low |
+| Tsw15 | zero | 0 | 0 | 0 | R >= 0 |
+| Tsw15 | ten | 7.04e-05 | 0.3900 | 43.619 | inv_low |
+| Tsw15 | leak | 9.72e-05 | 0.5383 | 62.767 | inv_low |
+| feed-5 | L0 | 2.52e-06 | 0.0140 | 0.799 | inv_low |
 | feed-5 | zero | 0 | 0 | 0 | R >= 0 |
-| feed-5 | ten | 7.03e-05 | 0.3900 | 26.842 | inv_low |
-| feed-5 | leak | 9.70e-05 | 0.5383 | 38.210 | inv_low |
-| feed+5 | L0 | 2.47e-06 | 0.0140 | 1.308 | inv_low |
+| feed-5 | ten | 7.03e-05 | 0.3900 | 26.663 | inv_low |
+| feed-5 | leak | 9.70e-05 | 0.5383 | 38.367 | inv_low |
+| feed+5 | L0 | 2.47e-06 | 0.0140 | 1.303 | inv_low |
 | feed+5 | zero | 0 | 0 | 0 | R >= 0 |
-| feed+5 | ten | 6.89e-05 | 0.3900 | 43.745 | inv_low |
-| feed+5 | leak | 9.51e-05 | 0.5383 | 62.270 | inv_low |
-| N2-0.5 | L0 | 2.49e-06 | 0.0140 | 1.008 | inv_low |
+| feed+5 | ten | 6.89e-05 | 0.3900 | 43.452 | inv_low |
+| feed+5 | leak | 9.51e-05 | 0.5383 | 62.527 | inv_low |
+| N2-0.5 | L0 | 2.49e-06 | 0.0140 | 1.003 | inv_low |
 | N2-0.5 | zero | 0 | 0 | 0 | R >= 0 |
-| N2-0.5 | ten | 6.93e-05 | 0.3900 | 33.683 | inv_low |
-| N2-0.5 | leak | 9.57e-05 | 0.5383 | 47.947 | inv_low |
-| N2+0.5 | L0 | 2.50e-06 | 0.0140 | 1.075 | inv_low |
+| N2-0.5 | ten | 6.93e-05 | 0.3900 | 33.458 | inv_low |
+| N2-0.5 | leak | 9.57e-05 | 0.5383 | 48.145 | inv_low |
+| N2+0.5 | L0 | 2.50e-06 | 0.0140 | 1.070 | inv_low |
 | N2+0.5 | zero | 0 | 0 | 0 | R >= 0 |
-| N2+0.5 | ten | 6.98e-05 | 0.3900 | 35.944 | inv_low |
-| N2+0.5 | leak | 9.64e-05 | 0.5383 | 51.166 | inv_low |
+| N2+0.5 | ten | 6.98e-05 | 0.3900 | 35.703 | inv_low |
+| N2+0.5 | leak | 9.64e-05 | 0.5383 | 51.376 | inv_low |
 
 ## Step 11. Verification against the grid
 
-Each optimum is compared with a 4,001-point grid over the valve range and a 2,001-point grid next to the lower feasible bound: largest |J_IPOPT - J_grid| = 7.11e-13 USD/h, largest |R_IPOPT - R_grid| = 1.35e-18; J_unit monotone increasing in R on every grid: yes; the five starts agree within 9.12e-12 USD/h.
+Each optimum is compared with a 4,001-point grid over the valve range and a 2,001-point grid next to the lower feasible bound: largest |J_IPOPT - J_grid| = 1.20e-12 USD/h, largest |R_IPOPT - R_grid| = 2.85e-18; J_unit monotone increasing in R on every grid: yes; the five starts agree within 1.04e-11 USD/h.
 
 ## Step 12. Self-optimising control
 
@@ -155,10 +163,10 @@ Candidates set the cycle-average make-up; each is tuned at the nominal point (R_
 
 | CV | Feasible cases | Mean loss (USD/h) | Worst loss (USD/h) | Negative losses |
 |---|---|---|---|---|
-| constant R | 23 / 60 | 0.689 | 1.348 | 0 |
-| constant m | 25 / 60 | 0.630 | 1.322 | 0 |
-| analyser x_key | 25 / 60 | 0.727 | 1.916 | 0 |
-| inventory (level) + ratio inner loop | 60 / 60 | 0.038 | 0.139 | 0 |
+| constant R | 32 / 84 | 0.691 | 1.342 | 0 |
+| constant m | 35 / 84 | 0.629 | 1.321 | 0 |
+| analyser x_key | 35 / 84 | 0.725 | 1.917 | 0 |
+| inventory (level) + ratio inner loop | 84 / 84 | 0.039 | 0.152 | 0 |
 
 Why: a loss at the loop composition does not change x, so neither the ratio, the flow nor the analyser sees it; only the inventory does. The inventory CV meets every constraint in every case.
 
@@ -178,26 +186,26 @@ SIMC gives Ms 1.59 and 1.15 against ZN 2.30 and 2.82 (flow, composition loop): Z
 
 | Changed | Value | R* | J_unit* (USD/h) | Note |
 |---|---|---|---|---|
-| base (T_c 168 h, M = 600 s x F, band 0.5 %) | - | 2.49e-06 | 1.042 |  |
+| base (T_c 168 h, M = 600 s x F, band 0.5 %) | - | 2.49e-06 | 1.037 |  |
 | composition cycle T_c (h) | 24.000 | 0 | 0 |  |
-| composition cycle T_c (h) | 720.000 | 6.30e-06 | 12.301 |  |
-| inventory M / F (s) | 300.000 | 4.97e-06 | 4.282 | all three inventories scaled together; L0 unchanged |
+| composition cycle T_c (h) | 720.000 | 6.30e-06 | 12.349 |  |
+| inventory M / F (s) | 300.000 | 4.97e-06 | 4.287 | all three inventories scaled together; L0 unchanged |
 | inventory M / F (s) | 1,200.000 | 0 | 0 | all three inventories scaled together; L0 unchanged |
-| inventory band (fraction of M) | 0.002 | 5.47e-06 | 2.314 |  |
+| inventory band (fraction of M) | 0.002 | 5.47e-06 | 2.310 |  |
 | inventory band (fraction of M) | 0.020 | 0 | 0 |  |
 
 A cycle shorter than the time the band takes to fill (or a wider band) gives R* = 0: the loss is carried by the inventory until the next correction.
 
 ## Interface to the LR subsystem
 
-The ratio controls belong to the subsystem of the loop they feed (8 Dec). FF-1 passes upward one number: the cost of the composition it moves, 0.83 USD/h per 0.1 % of inventory replaced (nominal; Step 4 for the disturbed values). The number is a slope at the base; the full curve is the Step-7 fit (v10 points to theta = 0.08). Because every source on the P&ID is methane-rich, the unit never lowers the plant cost: its economic optimum is the inventory constraint, and the composition optimum of equipment/06 (heavier refrigerants) is reached only through a C2/C3 source or a light-end outlet (CONTEXT 14.1).
+The ratio controls belong to the subsystem of the loop they feed (8 Dec). FF-1 passes upward one number: the cost of the composition it moves, 0.82 USD/h per 0.1 % of inventory replaced (nominal; Step 4 for the disturbed values). The number is a slope at the base; the full curve is the Step-7 fit (v10 points to theta = 0.12). Because every source on the P&ID is methane-rich, the unit never lowers the plant cost: its economic optimum is the inventory constraint, and the composition optimum of equipment/06 (heavier refrigerants) is reached only through a C2/C3 source or a light-end outlet (CONTEXT 14.1).
 
 ## Open
 
-- Beyond the last v10 point (theta = 0.080) J_unit uses the tangent of the fit; the leak case of a small loop can reach there.
+- Beyond the last v10 point (theta = 0.120) J_unit uses the tangent of the fit; the leak case of a small loop can reach there.
 - Loop inventory (M = 600 s of circulation) and the loss split are [ASUMSI]; both scale R* and J_unit directly.
 - The outlet of the loop (vent, bleed, drain) is unknown (CONTEXT 14.1); the upper inventory line assumes none.
-- Seawater points: seawater 3 degC (Tsw 9): not computed, seawater 9 degC (Tsw 15): not computed.
+- Seawater points: seawater 3 degC (Tsw 9): computed, seawater 9 degC (Tsw 15): computed.
 
 ## Summary of every number used and its status
 
@@ -222,11 +230,11 @@ The ratio controls belong to the subsystem of the loop they feed (8 Dec). FF-1 p
 | 17 | Composition bound | +-0.1 mol/mol | Partial | Composition bound +-0.1 mole fraction around the base (CONTEXT 14.5; PLAN 0) |
 | 18 | Composition rate limit | 0.005 per h | Not yet | [ASUMSI] composition rate limit 0.005 mol/mol per hour: over the fast-layer settling time (about 10 min) the composition moves < 0.001; B100 rev 2 promises a rate limit without a value (course/notes/00_B100_digest.md) |
 | 19 | Source availability | 1 % of the source stream | Not yet | [ASUMSI] source availability: make-up at most 1 % of the source stream flow |
-| 20 | dJ* per 0.1 % theta (nominal) | 0.826 USD/h | Partial | v10 (equipment/06, composition_makeup.json), rebuilt models, PR; v10 costs (fuel 9 USD/MMBtu, eta_GT 0.42, CO2) carry their own status |
+| 20 | dJ* per 0.1 % theta (nominal) | 0.821 USD/h | Partial | v10 (equipment/06, composition_makeup.json), rebuilt models, PR; v10 costs (fuel 9 USD/MMBtu, eta_GT 0.42, CO2) carry their own status |
 | 21 | Seawater cases | Tsw 9 / 12 / 15 degC | Partial | thinkstep (2020) p. 51, 3-9 degC; 6 K approach [ASUMSI] (PLAN 0, D1) |
 | 22 | Flow / GC / level errors | 1 % / 0.001 / 1 % of span | Partial | Flow measurement error 1 % (Verheyleweghen & Jaeschke level, CONTEXT 5); GC and level [ASUMSI] |
 | 23 | GC dead time | 600 s | Not yet | [ASUMSI] analyser dead time: 5 min GC cycle + 5 min sample line |
 | 24 | Valve loop lag / dead time | 3.0 s / 1.0 s | Not yet | [ASUMSI] valve actuator + flow transmitter lag |
 | 25 | Optimum R* | 2.49e-06 (L0), 6.96e-05 (10 L0), 9.60e-05 (leak) | Partial | this unit, Step 10 (inherits M, L0 [ASUMSI]) |
-| 26 | J_unit at R* | 1.042 / 34.83 / 49.58 USD/h | Partial | this unit, Step 10 |
+| 26 | J_unit at R* | 1.037 / 34.60 / 49.79 USD/h | Partial | this unit, Step 10 |
 

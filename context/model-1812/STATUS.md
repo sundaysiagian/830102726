@@ -4,11 +4,11 @@ One section per workstream, written by its agent with `bin/status.py`.
 
 ## WS1
 
-_18 Dec 08:30 UTC_ Started 18 Dec: reading v10 composition code, equipment/06 and ratios.json; formulation: FF-1/2/3 make-up flows with withdrawal and loss at loop composition, steady component balance inside the v10 NLP (case A P&ID sources, case B + C2/C3/N2 [ASUMSI]). Next: ws1_core.py and base check (J 18,219.95 with composition fixed).
+_18 Dec 08:55 UTC_ Milestone 1 (commit dc9d1f3): FF-1/2/3 make-up balance inside the v10 NLP (compositions + make-up weights as variables, +-0.1 box, pr.cond -> pr.b0 guard). Case A (P&ID sources only, composition held after a move): J* free = J* fixed (18,220.06 with the same 0.001 K guard; v10 18,219.95), every make-up and light-end vent direction raises J (FF-3 +10.3, FF-1 +0.96, FF-2 ~+1 USD/h per 0.1 % exchange). Case B hold (C2/C3/N2 [ASUMSI]): 18,056.70, dJ -163.25 USD/h = equipment/06 joint optimum. Case B steady (continuous make-up against loss): -30.7 so far (NG make-up brings N2 into LR and C3 into SR), multistart pending. results/ws1/composition_states.json committed for WS5. Next: SOC with composition free, multistart, grid, seawater check.
 
 ## WS2a
 
-_18 Dec 08:46 UTC_ FF-1 (equipment/10-ff1) 12 steps written: dJ* 0.83 USD/h per 0.1 % of LR inventory replaced (= equipment/06), R* = 2.49e-6 at the emissions-based loss (inventory band active), J_unit 1.04 USD/h over a 7-day cycle; inventory-level CV feasible 60/60 (worst loss 0.13 USD/h), constant R / m / GC 23-25/60. Seawater Tsw 9/15 and theta > 0.04 v10 points still running; FF-2, FF-3 next.
+_18 Dec 08:55 UTC_ FF-1, FF-2, FF-3 12 steps written (equipment/10-ff1, 11-ff2, 12-ff3). dJ* per 0.1 % of inventory replaced: FF-1 0.82, FF-2 1.15, FF-3 10.42 USD/h (+4.50 USD/h per 0.001 R through the PR LP superheat). R* = inventory bound (2.49e-6 at the emissions-based loss) in every case; J_unit 1.04 / 1.45 / 13.2 USD/h over a 7-day cycle. Inventory-level CV with ratio inner loop is the only candidate feasible in all cases. Seawater Tsw 9/15 v10 points done for all three directions. Running: FF-3 theta > 0.04 by fine continuation; then final regeneration and WS2a.md.
 
 ## WS2b
 

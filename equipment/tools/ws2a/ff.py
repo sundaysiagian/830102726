@@ -240,14 +240,20 @@ def makeup_dir(u):
     return [r for r in MAKEUP['directions'] if r['tag'] == u][0]
 
 
-EXF = HERE / 'results' / 'v10_extend.json'
-EXT = json.loads(EXF.read_text()) if EXF.exists() else None
+EXT = [json.loads(f_.read_text()) for f_ in (HERE / 'results' / 'v10_extend.json', HERE / 'results' / 'v10_extend_fine.json') if f_.exists()]
 
 
-def extend_points(u):
-    if not EXT: return []
-    q = [r for r in EXT['directions'] if r['tag'] == u]
-    return [(p['theta'], p['J'] - EXT['nominal']['J']) for p in (q[0]['points'] if q else []) if good(p)]
+def extend_points(u, rejected=False):
+    """v10 points beyond equipment/06 (v10_extend*.json); rejected=True gives the solved points that fail the
+    site-flash check (phase mismatch), which are reported but not used."""
+    out = []
+    for E in EXT:
+        for r in E['directions']:
+            if r['tag'] != u: continue
+            for p in r['points']:
+                if p.get('ok') and (good(p) != rejected):
+                    out.append((p['theta'], p['J'] - E['nominal']['J']) + ((p.get('mismatch'),) if rejected else ()))
+    return sorted(set(out) if not rejected else out, key=lambda x: x[0])
 
 
 def nominal_points(u):
@@ -278,7 +284,8 @@ def dist_row(tag):
 def disturbances(u):
     """Disturbance set of the unit: (tag, label, F_wild, cost coefficients, source composition shift, loss factor)."""
     U = UNITS[u]; c = U['loop']
-    cn, resn = fit(nominal_points(u), 3)
+    pn = nominal_points(u)
+    cn, resn = fit(pn, 4 if max(p[0] for p in pn) > 0.05 else 3)
     s0 = dist_row('nominal')['dJdtheta_per_0p1pct'][u]
     thf = max(p[0] for p in nominal_points(u))
     out = [dict(tag='nominal', label='nominal (seawater 6 degC, Tsw 12)', F=Floop(c, F0), c=cn, fit_res=resn, src='make-up runs (equipment/06) and v10_extend.json')]

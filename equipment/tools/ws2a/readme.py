@@ -93,8 +93,9 @@ def write(u):
         src = s1['source']
         w(f'| S33 | System 27 (outside the model) -> rv-27 | 0 (base) | {f(src["T"], 2)} [ASUMSI] | {f(src["P"], 1)} [ASUMSI] | L | {zs(src["z"])} |')
     w('')
-    w(f'Source: {nar["src"]}. Injection: {nar["inj"]}. The make-up flow is zero in v10 mode I (D7 of the stream map); the inlet of the valve is '
-      f'the take-off stream itself, and the loop stream is the outlet of the upstream unit. Checks: ' +
+    w(f'Source: {nar["src"]}. Injection: {nar["inj"]}. The make-up flow is zero in v10 mode I (D7 of the stream map); ' +
+      ('the inlet of the valve is the take-off stream itself, ' if U['take'] else 'S33 comes from outside the model and has no state on the stream map, so its state is [ASUMSI]; ') +
+      f'the loop stream is the outlet of the upstream unit. Checks: ' +
       '; '.join(f'{c["check"]}: {"pass" if c["ok"] else "FAIL"}' for c in S['checks']) + '.\n')
     # ---------------------------------------------------------------- step 2
     av = s2['after_valve']
@@ -168,6 +169,12 @@ def write(u):
     for th, y in s7['nominal_points'][1:]:
         w(f'| {f(th, 4)} | {f(y, 3)} | {f(ff.dJ(c, th), 3)} |')
     w('')
+    rej = ff.extend_points(u, True)
+    if rej:
+        w(f'Solved v10 points that fail the site-flash check and are not used (phase label of one block differs): ' +
+          ', '.join(f'theta {f(t_, 3)}: {f(y_, 1)} USD/h ({m_[0][0]} model {m_[0][1]}, site {m_[0][2]})' for t_, y_, m_ in rej) +
+          f'. Up to theta = 0.16 they lie within ' + f(max(abs(y_ - ff.dJ(c, t_, max(p[0] for p in s7["nominal_points"]))) / y_ for t_, y_, m_ in rej if t_ <= 0.16) * 100, 1) +
+          ' % of the tangent continuation used in J_unit.\n')
     if s7.get('direct'):
         dd = s7['direct']
         w(f'c_sh = shadow price of the PR LP superheat ({f(dd["shadow_USD_h_per_K"], 3)} USD/h per K, `loop_pr_base.json`) x superheat taken per unit R '
