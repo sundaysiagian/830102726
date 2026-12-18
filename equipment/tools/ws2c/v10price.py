@@ -156,7 +156,7 @@ def nominal():
             if rep['ok']: x0 = zz
             out['fd'][u][str(d)] = rep
             print(u, d, rep['status'], round(rep['J'], 3), rep['valid'], rep['mismatch'][:3], rep['prLiq'], flush=True)
-        (OUT / 'price_nominal.json').write_text(json.dumps(out, indent=1))
+        (OUT / 'price_nominal.json').write_text(json.dumps(out, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o)))
     return out
 
 
@@ -182,7 +182,7 @@ def cases():
         out[name] = rep
         print(name, round(rep['J'], 2), rep['valid'], r.get('valid'), {k: round(v, 2) for k, v in rep['price'].items()},
               f'{time.time() - t:.0f}s', flush=True)
-        (OUT / 'price_cases.json').write_text(json.dumps(out, indent=1))
+        (OUT / 'price_cases.json').write_text(json.dumps(out, indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o)))
     return out
 
 
