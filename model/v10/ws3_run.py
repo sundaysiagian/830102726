@@ -165,10 +165,66 @@ def cases():
     return res
 
 
+FRACS = (0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0)
+
+
+def separate_path(D, z, y_from, y_to):
+    """Separate optima with the held interface moved in steps from y_from (the case's own optimum, where every
+    part is feasible) to y_to, each step started from the previous one. Returns per subsystem the last fraction
+    reached and its result; the parts at fraction 1 sum to J_sep."""
+    out = {}
+    for s in SUBS:
+        S = D.sym[s]; zs = np.array(z, float).copy(); last = None
+        for t in FRACS:
+            yb = {y: y_from[y] + t * (y_to[y] - y_from[y]) for y in Y}
+            zn, yk, dk, o = D.solve_sub(s, 'fixed', zs, yb)
+            if not o['ok']:
+                out[s] = dict(reached=last, failed_at=t, status=o['status'], result=prev if last else None); break
+            zs = zn; zs[S['dsrc']] = dk; prev = o; last = t
+        else:
+            out[s] = dict(reached=1.0, result=prev)
+    ok = all(out[s]['reached'] == 1.0 for s in SUBS)
+    return dict(sub=out, ok=ok, J_sep=sum(out[s]['result']['J'] for s in SUBS) if ok else None)
+
+
+def plant_held_path(D, z, y_from, y_to, which):
+    zs = np.array(z, float).copy(); last = None; o = None
+    for t in FRACS:
+        yb = {y: y_from[y] + t * (y_to[y] - y_from[y]) for y in Y}
+        zn, o = plant_held(D, zs, yb, which)
+        if not o['ok']: return dict(o, reached=last, failed_at=t)
+        zs = zn; last = t
+    return dict(o, reached=1.0)
+
+
+def nominal_path(names=None):
+    """Held-at-nominal separate optima and groupings by continuation from the case's own optimum."""
+    res = load3('cases')
+    y0 = res['modeI']['ybar_opt']
+    for name in names or [c for c in CASES if c != 'modeI']:
+        m, r, p = case_model(name)
+        D = Decomp(m)
+        z = D.P.n.sol.copy()
+        ys = ybar_of(D, z); yn = nominal(y0, name)
+        a = separate_path(D, z, ys, yn)
+        if a['ok']: a['gap'] = a['J_sep'] - r['J']
+        print(name, 'path: J_sep', a['J_sep'], 'gap', a.get('gap'), {s: (a['sub'][s]['reached'], a['sub'][s].get('status')) for s in SUBS})
+        gr = {}
+        for gname, (Ys, Ds) in GROUPINGS.items():
+            o = plant_held_path(D, z, ys, yn, Ys)
+            gr[gname] = dict(J=o['J'], status=o['status'], reached=o['reached'], gap=o['J'] - r['J'] if o['reached'] == 1.0 else None)
+            print('   grouping', gname, gr[gname])
+        res = load3('cases')
+        res[name]['held_at_nominal_path'] = a
+        res[name]['groupings_held_at_nominal_path'] = gr
+        save3('cases', res)
+
+
 if __name__ == '__main__':
     what = sys.argv[1] if len(sys.argv) > 1 else 'cases'
     if what == 'cases': cases()
+    elif what == 'path': nominal_path(sys.argv[2:] or None)
     elif what == 'admm':
         import ws3_admm; ws3_admm.run(sys.argv[2] if len(sys.argv) > 2 else 'modeI')
     elif what == 'prices':
-        import ws3_prices; ws3_prices.run()
+        import ws3_prices; ws3_prices.run(sys.argv[2:] or None)

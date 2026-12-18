@@ -59,7 +59,9 @@ def save3(name, obj):
     def scalar(x):
         if isinstance(x, (np.ndarray, np.generic)): return x.tolist()
         raise TypeError(type(x))
-    (OUT / f'{name}.json').write_text(json.dumps(obj, indent=1, default=scalar, allow_nan=False) + '\n')
+    tmp = OUT / f'.{name}.json.tmp'
+    tmp.write_text(json.dumps(obj, indent=1, default=scalar, allow_nan=False) + '\n')
+    tmp.replace(OUT / f'{name}.json')
 
 
 def load3(name):

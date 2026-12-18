@@ -6,10 +6,11 @@ touches. Iteration j:
        min_k  J_k(x_k, y_k) + lam_k'(y_k - ybar)/s + rho/2 |(y_k - ybar)/s|^2    s.t. subsystem k's constraints
   2. coordinator: ybar = mean over the users of each interface of (y_k + s lam_k/rho), projected on its bounds
   3. price update: lam_k += rho (y_k - ybar)/s      (prices in kUSD/h per scaled unit; USD/h per unit = -1000 lam/s)
-  4. every few iterations, primal recovery: subsystems solved with y_k = ybar held (a consistent plant point),
-     J_fix(ybar) >= J* by construction; reported gap J_fix - J*.
-rho adapts by residual balancing (Boyd et al. 2011, Sec. 3.4.1). Converged when the copies agree to
-1e-4 (scaled units) and J_fix - J* < 0.01 USD/h.
+  4. consistency check: the subsystems' parts assembled at ybar into one plant vector; its plant cost and its
+     largest constraint violation are recorded (the violation goes to zero with the consensus residual).
+rho by residual balancing every 5 iterations (mu = 10, tau = 2; Boyd et al. 2011, Sec. 3.4.1) up to iteration 150,
+then doubled when the consensus residual has not halved over 5 iterations. Converged when the copies agree to 1e-6 (scaled units) and
+|sum_k J_k - J*| < 0.01 USD/h.
 Run: cd model/v10 && OMP_NUM_THREADS=1 python3 -I ws3_run.py admm <case>
 """
 import time, functools
@@ -21,7 +22,24 @@ from ws3_core import Decomp, SUBS, Y, save3, load3
 from ws3_run import case_model, nominal, ybar_of, SC, separate
 print = functools.partial(print, flush=True)
 
-MAXIT = 120
+MAXIT = 250
+TOL = 1e-6
+
+
+def assemble(D, z, xk, ybar):
+    za = np.array(z, float).copy()
+    for s in reversed(SUBS):
+        S = D.sym[s]; no, ny = len(S['idx_own']), len(S['ycp'])
+        za[S['idx_own']] = xk[s][:no]
+        for i, v in zip(S['dsrc'], xk[s][no + ny:]): za[i] = v
+    for y, i in zip(Y, D.iY): za[i] = ybar[y]
+    return za
+
+
+def violation(D, za):
+    l, h = D.bounds()
+    v = col(D.P.V(za))
+    return float(max(0., max(l - v), max(v - h)))
 
 
 def run(name, rho=0.5, lam0='modeI'):
@@ -79,23 +97,26 @@ def run(name, rho=0.5, lam0='modeI'):
         dp = rho_k * max(abs(ybar[y] - old[y]) / SC[y] for y in Y)
         rec = dict(it=it, rho=rho_k, primal_res=rp, dual_res=dp, J_sum_copies=sum(Jk.values()), Jk=Jk, ybar=dict(ybar),
                    prices={f'{s}:{y}': float(-1000 * lam[s][j] / SC[y]) for s in SUBS for j, y in enumerate(D.Yk[s])})
-        if it % 3 == 0 or rp < 1e-4 or it == MAXIT:
-            a, _ = separate(D, z, ybar)
-            rec['J_fix'] = a['J_sep']; rec['fix_ok'] = a['ok']
-            rec['gap_fix'] = a['J_sep'] - Jstar if a['ok'] else None
+        # consistent plant point from the copies: assembled at ybar, plant cost and largest constraint violation
+        za = assemble(D, z, xk, ybar)
+        rec['J_assembled'] = float(D.P.J(za)); rec['violation_assembled'] = violation(D, za)
+        rec['gap'] = rec['J_sum_copies'] - Jstar
         hist.append(rec)
         print(f"{it:3d} rho {rho_k:.3g} r {rp:.2e} s {dp:.2e} Jsum {rec['J_sum_copies']:.3f} "
-              f"Jfix {rec.get('J_fix') if rec.get('J_fix') is None else round(rec['J_fix'], 3)} "
+              f"Jasm {rec['J_assembled']:.3f} vio {rec['violation_assembled']:.1e} "
               f"dY {max(abs(ybar[y] - ystar[y]) / SC[y] for y in Y):.2e}")
-        if rp < 1e-4 and rec.get('gap_fix') is not None and abs(rec['gap_fix']) < 0.01: break
-        if it % 2 == 0:
-            if rp > 10 * dp: rho_k *= 2
-            elif dp > 10 * rp: rho_k /= 2
+        if rp < TOL and abs(rec['gap']) < 0.01: break
+        # rho schedule: residual balancing every 5 iterations (mu 10, tau 2); after iteration 150 doubled when the
+        # consensus residual has not halved over 5 iterations
+        if it % 5 == 0 and it < 150:
+            if rp > 10 * dp: rho_k = min(2 * rho_k, 1e4)
+            elif dp > 10 * rp: rho_k = max(rho_k / 2, 1e-3)
+        elif it % 5 == 0 and rp > 0.5 * hist[-6]['primal_res']: rho_k = min(2 * rho_k, 1e4)
         out = dict(case=name, method=__doc__, start=start, J_star=Jstar, J_central_copies=oc['J'],
                    central_status=oc['status'], central_prices=oc['prices'], ybar_star=ystar, history=hist,
                    command=f'cd model/v10 && OMP_NUM_THREADS=1 python3 -I ws3_run.py admm {name}')
         save3(f'admm_{name}', out)
-    out.update(converged=bool(hist[-1]['primal_res'] < 1e-4 and abs(hist[-1].get('gap_fix') or 1) < 0.01),
+    out.update(converged=bool(hist[-1]['primal_res'] < TOL and abs(hist[-1]['gap']) < 0.01),
                iterations=len(hist), seconds=round(time.time() - t0, 1), final=hist[-1])
     save3(f'admm_{name}', out)
     print('done', name, out['converged'], out['iterations'], out['seconds'])

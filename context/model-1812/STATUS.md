@@ -28,7 +28,7 @@ _18 Dec 13:48 UTC_ Partial: plant states of 7 cases re-solved on v10 (J* matches
 
 ## WS3
 
-_18 Dec 13:41 UTC_ Steps 1-2 running. Loop decomposition on v10: removing the interface set Y={Tng2,Tng3,F.lr,F.sr,lr.Ph,sr.Ph} (+5 boundary state blocks) splits the incidence graph into exactly PR (465 vars), LR (169), SR (124). Sum J_k = J* to 1e-11 USD/h at mode I (7246.30+4178.93+6794.72=18219.95), J linear in W. Separate optima with interfaces held at the optimum reproduce each part. Coupling cost with interfaces held at mode I: Tsw 9 C +2.38 USD/h, Tsw 15 C +2.81 USD/h; feed cases running. ADMM price coordination at mode I running. Next: prices table, ADMM at disturbed cases, WS3.md.
+_18 Dec 13:53 UTC_ Step 1 done: interface set Y={Tng2,Tng3,F.lr,F.sr,lr.Ph,sr.Ph} splits v10 into PR/LR/SR; sum J_k = J* to 1e-11 USD/h at all 5 cases. Step 2: separate optima held at mode I interfaces: Tsw 9 C +2.38, Tsw 15 C +2.81 USD/h coupling cost; feed +5 % infeasible (LR motor would need 34.97 MW > 32.99); feed -5 % under check (PR end point fails, continuation running). Grouping PR+LR|SR: +0.55/+0.60/+12.65/+25.16 USD/h. Step 3: ADMM at mode I converges to J* (18219.952, consensus 6e-7) in 120 iterations; disturbed cases running. Next: prices table, WS3.md.
 
 ## WS4
 
