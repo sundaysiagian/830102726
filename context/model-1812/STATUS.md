@@ -44,7 +44,7 @@ not started
 
 ## WS7
 
-_18 Dec 08:31 UTC_ Round 1 baseline in progress. Clean rerun of loops.start(): J* 18,219.95 USD/h, W 139.519 MW, valid, 12 active constraints and 4 free directions identical to mode_I_released.json and soc.json. Closure on stream_map.json passes per unit and plant-wide (residual 0.29 kW of 270.5 MW). Benchmarks rerun bit-identical (VH2015 COP 1.34187; J&S strict replay 10.551 MW, -3.17 %, infeasible). Next: sources, seawater basis, STATUS.md consistency, check_ws.py, VERIFY.md.
+_18 Dec 08:37 UTC_ Round 1 baseline done (context/model-1812/VERIFY.md, scripts in verify/). PASS: clean rerun of loops.start() (J* 18,219.952113 USD/h, W 139.518599 MW, valid, same 12 active constraints and 4 free directions SR1.T2, F.pr2, F.sr, LR.T2); closure per unit and plant-wide (residual 0.29 kW of 270.5 MW, = verification.json); all mode I limits; VH2015 COP 1.341870; J&S ledgers reproduce exactly; STATUS.md regenerates identically from the JSONs. FAIL: J&S 10.896 MW not held on the published point (strict replay 10.551 MW, -3.17 %, infeasible; 10.860 MW is a modified BASE point); fuel price, EUA, HHV/LHV and component HHVs cited only to repo files, no [ASUMSI]; equipment/01 rows unmarked or without page; seawater 3-9 C quote not in context/papers or context/research; STATUS.md §3 sentence on two *.valid guards is stale. check_ws.py <WS> [--rerun] ready for rounds 2-3 (fill verify/ws_commands.json).
 
 ## WS0
 
