@@ -48,6 +48,18 @@ INTRO = {
 }
 
 
+LAM_COND, S_COND = 218.3, 0.513   # v10 mode I: pr.cond multiplier (equipment/14-pr-k2) and d(pr_limit)/dTsw
+PRCOND = (f'**Key constraint pr.cond.** The PR must leave pr-c2 fully liquid (v10 pr.cond: Ph >= bubble pressure of the PR at '
+          f'the pr-c2 outlet temperature + 0.5 bar). It is active at mode I, with shadow price {LAM_COND} USD/h per bar (the same '
+          f'number as the price slope of the PR discharge pressure in equipment/14-pr-k2). The limit moves {S_COND} bar per K of '
+          f'pr-c2 outlet temperature, so the pressure route alone is worth {LAM_COND * S_COND:.1f} USD/h per K, '
+          f'{100 * LAM_COND * S_COND / 169.76:.0f} % of the 169.76 USD/h per K price of T_out; the rest '
+          f'({169.76 - LAM_COND * S_COND:.1f} USD/h per K) is the warmer PR liquid entering the precooler. A margin on this limit '
+          f'costs the same rate: 0.3 K of back-off on the pr-c2 outlet is about {0.3 * 169.76:.0f} USD/h at the plant price, or '
+          f'about {0.3 * LAM_COND * S_COND:.0f} USD/h through the pressure alone (LESSONS 12: check the shadow price before adding '
+          f'a margin). pr-c1 does not touch this limit: its outlet is pr-c2\'s inlet.')
+
+
 def f(x, n=2):
     try: return f'{x:,.{n}f}'
     except Exception: return str(x)
@@ -141,6 +153,8 @@ def build(u):
         L.append(f"| {c_['name']} | {f(c_['value'],2) if not isinstance(c_['value'], str) else c_['value']} | "
                  f"{c_['limit'] if not isinstance(c_['limit'], list) else ' - '.join(f(x,1) for x in c_['limit'])} | {f(c_['margin'],2)} |")
     L += ['']
+    if u in ('pr-c1', 'pr-c2'):
+        L += [PRCOND, '']
     # 9-11
     fg = R['fig']
     L += ['## 9. Contour and cost curve', '', '![steps 9-11](results/fig_step9.png)', '',
@@ -217,6 +231,8 @@ def build(u):
         ('Disturbance fouling', 'UA -10 %', 'Not yet', '[ASUMSI], as equipment 01'),
     ]
     if u.startswith('pr'):
+        rows.append(('pr.cond shadow price; slope of the condensing limit', f'{LAM_COND} USD/h per bar; {S_COND} bar/K', 'Partial',
+                     'v10 multiplier (equipment/14-pr-k2, step 7; LESSONS 12); slope from plant.pr_limit at Tsw 12 +- 0.5 C'))
         rows.append(('Statoil cooler data', 'SW1 44.4 MW, 6 -> 16 C; SW2 173.1 MW, 6 -> 12 C', 'Partial', E5.split(':')[0] + ' (pre-permit design data)'))
     for i, r in enumerate(rows, 1):
         L.append(f'| {i} | ' + ' | '.join(r) + ' |')

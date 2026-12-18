@@ -16,7 +16,7 @@ _18 Dec 09:53 UTC_ Done. Equipment 13-17 (PR1, PR2, LR, SR1, SR2 casings with mo
 
 ## WS2c
 
-_18 Dec 13:56 UTC_ lr-c, sr-ac, sr-ic done: each optimum sits on the 15 C seawater outlet limit in all six cases (price of outlet 10.7 / 10.4 / 7.5 USD/h/K is small against pump work); IPOPT = grid within 1.4 kg/s, 4/4 starts. SOC: T_so with 1 K back-off has the lowest mean loss, flow +50 % the lowest worst loss. Running pr-c1 (merged with pr-c2 re-optimised) and pr-c2.
+_18 Dec 18:33 UTC_ All five seawater coolers done (equipment 20-24, twelve steps each). pr-c1: optimum on the 15 C seawater outlet limit in all six cases (nominal 1,349.5 kg/s, PR out 25.08 C). pr-c2: interior optimum 5,362 kg/s, T_out 11.84 C, price 169.76 USD/h/K, of which 112.0 via pr.cond (218.3 USD/h/bar x 0.513 bar/K); best CV seawater flow (worst loss 97 USD/h). WS2c.md complete. Committing.
 
 ## WS2d
 
@@ -44,7 +44,7 @@ _18 Dec 08:46 UTC_ All six items written in context/model-1812/WS6.md with sourc
 
 ## WS7
 
-_18 Dec 13:45 UTC_ Round 2: WS2a and WS2b PASS with notes (byte-identical reruns, 3 WS2b plant points re-solved exactly). Warm-seawater adjudication: without the start rule v10 fails at Tsw 12.5/15 in both geometries; with it Tsw 12.5 solves (free 18,319.58, fixed RPC UA 18,319.59) and Tsw 15 free = 18,832.06 (= WS6). WS1 reruns: opt A/Bhold/B reproduce; rest running. Next: WS6, WS5, WS1 write-up.
+_18 Dec 18:32 UTC_ Round 3: WS1 reruns (states, soc Bhold, seawater Bhold) running; opt A/Bhold/B reproduced (dJ 0.112108 / -163.253227 / -30.673127 = stored within 1e-9); multistart_Bhold.json equals git HEAD. Next: WS1 closure, WS2e, WS5.
 
 ## WS0
 
