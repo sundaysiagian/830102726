@@ -1,0 +1,69 @@
+{
+ "files": {
+  "vh2015": {
+   "ndiff": 0,
+   "first": [],
+   "ok": true
+  },
+  "continuation": {
+   "ndiff": 0,
+   "first": [],
+   "ok": true
+  },
+  "site_base": {
+   "ndiff": 0,
+   "first": [],
+   "ok": true
+  },
+  "js_restore": {
+   "ndiff": 0,
+   "first": [],
+   "ok": true
+  },
+  "js_active_test": {
+   "ndiff": 0,
+   "first": [],
+   "ok": true
+  }
+ },
+ "key": {
+  "VH2015_COP_economic": {
+   "rerun": 1.3418700985780871,
+   "thesis": 1.342,
+   "stored": 1.3418700985780871
+  },
+  "VH2015_COP_cop": {
+   "rerun": 1.6290429163781346,
+   "thesis": 1.629
+  },
+  "VH2015_max_abs_error": 0.04990538524069166,
+  "VH2015_orig_COP": {
+   "economic": 1.3418700985780871,
+   "cop": 1.6290429163781346
+  },
+  "VH2015_orig_status": {
+   "economic": "Solve_Succeeded",
+   "cop": "Solve_Succeeded"
+  },
+  "VH2015_orig_vs_stored": [],
+  "JS_site_base_W_MW": {
+   "rerun": 10.860420983400058,
+   "stored": 10.860420983400058,
+   "vs_JS_pct": -0.3265328248893473
+  },
+  "JS_js_restore_W_MW": {
+   "rerun": 10.79605446069176,
+   "stored": 10.79605446069176,
+   "vs_JS_pct": -0.9172681654574188
+  },
+  "JS_continuation_W_MW": {
+   "rerun": 10.550985839562305,
+   "stored": 10.550985839562305,
+   "vs_JS_pct": -3.166429519435532
+  },
+  "JS_active_forced_W_MW": {
+   "rerun": 11.161472444721259,
+   "stored": 11.161472444721259
+  }
+ }
+}

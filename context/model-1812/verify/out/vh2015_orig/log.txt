@@ -1,0 +1,29 @@
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+== economic: IPOPT Solve_Succeeded, active bounds ['FCP3'] (thesis: FCP3 upper)
+  N     ours      1.003   thesis      1.0
+  XV1   ours     0.5039   thesis      0.5
+  FCP3  ours        348   thesis         
+  Q1    ours       1044   thesis   1044.2
+  Q2    ours      74.47   thesis     74.5
+  PTH1  ours      288.5   thesis    288.5
+  PTH2  ours      545.2   thesis    545.2
+  COP   ours      1.342   thesis    1.342
+  TP1O  ours      225.8   thesis         
+  TP2O  ours      277.3   thesis         
+== cop: IPOPT Solve_Succeeded, active bounds ['N', 'XV1', 'FCP3'] (thesis: N lower, XV1 upper, FCP3 upper)
+  N     ours        0.9   thesis         
+  XV1   ours          1   thesis         
+  FCP3  ours        348   thesis         
+  Q1    ours      524.8   thesis    524.8
+  Q2    ours      89.84   thesis     89.8
+  PTH1  ours        134   thesis    134.0
+  PTH2  ours      243.3   thesis    243.3
+  COP   ours      1.629   thesis    1.629
+  TP1O  ours      230.5   thesis         
+  TP2O  ours      276.7   thesis         
