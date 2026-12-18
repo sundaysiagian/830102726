@@ -141,7 +141,8 @@ def write(u):
     if o and u == 'sr-exp':
         L.append(f"Unit problem: min over φ ∈ [0, 1] of J_net(φ) − J*, quadratic fit through the v10 points φ = {', '.join(f(v, 2) for v in o['phi'])} "
                  f"({o['fit']['a']:.2f}·φ² + {o['fit']['b']:.2f}·φ USD/h, rms {f(o['fit']['rms'], 2)}). IPOPT: φ* = **{f(o['ipopt']['F'], 3)}**, "
-                 f"J_net − J* = {f(o['ipopt']['J'], 1)} USD/h.\n")
+                 f"J_net − J* = {f(o['ipopt']['J'], 1)} USD/h: the plant with the expander is a different design from the v10 basis, so this "
+                 f"difference is the design benefit of the expander ({f(-o['ipopt']['J'], 1)} USD/h), not a loss.\n")
     elif o:
         xo = o.get('x_opt')
         L.append(f"Unit problem: min over the unit's flow of the interface price (step 7), bounded by the valid v10 range "

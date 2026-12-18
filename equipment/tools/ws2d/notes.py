@@ -7,8 +7,8 @@ SRC_COMP = {'pr': 'Jensen (2003) Table E.1 p. 54, 65/35 wt % converted to mol % 
 HAV = 'Havtil (2024), investigation report 2023/809, §4.1 p. 10 (context/papers/hammerfest-plant-sources.md)'
 JEN = 'Jensen (2003) §3.1 p. 10: "Trykkavspenningen ... skjer delvis i turbin og over en ventil"'
 SIMC = 'Skogestad (2003), J. Process Control 13, 291–309'
-SOC_NOISE = ('benchmark noise as in Verheyleweghen & Jäschke: flow 1 %, temperature 1 K, high-side pressure 1 bar; a flow ratio '
-             'carries √2 % (two flow transmitters)')
+SOC_NOISE = ('benchmark noise as in Verheyleweghen & Jäschke: flow 1 %, temperature 1 K, low-side pressure 0.2 bar, '
+             'high-side pressure 1 bar; a flow ratio carries √2 % (two flow transmitters); no candidate here is a low-side pressure')
 CASE5 = ('nominal', 'Tsw9', 'Tsw15', 'feed-10', 'feed+10')
 
 
@@ -262,7 +262,8 @@ def jt(u, s):
 
 
 def exp(u, s):
-    import json
+    import json, pathlib
+    BX = json.load(open(pathlib.Path(__file__).resolve().parent / 'runs' / 'base.json'))['point']['x']
     a = s['s123']; E = s.get('expander', {}); anc = a['anchor_ct102']
     ph = E.get('phi', {}); et = E.get('eta', {}); ds = E.get('dist', {})
     J0 = s['J0']
@@ -349,8 +350,12 @@ def exp(u, s):
     if p1.get('valid'):
         opt = (f"On its own DOF φ the plant cost falls monotonically from the bypass (φ = 0) to the full expander (φ = 1): the optimum is the "
                f"upper bound φ = 1 (an active bound, no interior optimum), benefit {f(J0 - p1['J_net'], 1)} USD/h at η 0.80. F.sr at the "
-               f"optimum moves from {f(a['F_line'], 1)} to {f(p1['x']['F.sr'], 1)} mol/s: the colder outlet lowers the SR circulation the "
-               f"subcooling duty needs.")
+               f"optimum rises from {f(a['F_line'], 1)} to {f(p1['x']['F.sr'], 1)} mol/s and the NG temperatures between the cycles rise "
+               f"(T_ng1 / T_ng2 / T_ng3 {f(p1['x']['Tng1'] - BX['Tng1'], 2)} / {f(p1['x']['Tng2'] - BX['Tng2'], 2)} / "
+               f"{f(p1['x']['Tng3'] - BX['Tng3'], 2)} K) while F.pr1 / F.pr2 fall and the PR and LR suction pressures rise: the "
+               f"cheaper SR refrigeration takes duty from the warmer cycles. J_net lies below J* because the expander is a design change "
+               f"(a new machine with its own DOF φ and a generator credit), not an operating point of the v10 plant; it is not a loss, "
+               f"and every SOC loss with the expander is measured against J_net*(d) of the plant with the expander in line.")
     soc_intro = ("SOC with the expander in line (φ = 1, η 0.80): each candidate held at its setpoint ± noise (" + SOC_NOISE + "), every "
                  "other operating variable re-optimised in the plant with the expander row; loss = J_net − J_net*(d).")
     soc = soc_sentence(s, 'F.sr', 'R:F.sr')

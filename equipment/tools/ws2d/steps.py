@@ -49,7 +49,14 @@ def load(n):
 
 
 BASE = load('base'); DIST = load('dist'); PRICES = load('prices'); EXP = load('expander'); WIDE = load('wide')
-SOC = load('soc'); SOCX = load('socexp')
+SOC = load('soc')
+for _n in ('soc_a', 'soc_b'):                     # the SOC runs split over two processes (WS2D_SOC_UNITS)
+    SOC.update({k: v for k, v in load(_n).items() if k != '_optimum'})
+SOCX = load('socexp')
+for _t, _r in load('expcont').items():           # feed cases of the expander by continuation: keep the better optimum
+    _o = EXP.setdefault('dist', {}).get(_t, {})
+    if _r.get('valid') and _r.get('reached') and (not _o.get('valid') or _r['J_net'] < _o['J_net'] - 1e-6):
+        EXP['dist'][_t] = _r
 DYN = json.loads((ROOT / 'model/v10/results/dynamics.json').read_text())
 Z = {c: BASE['p'][c]['z'] for c in ('pr', 'lr', 'sr')}
 J0 = BASE['J']

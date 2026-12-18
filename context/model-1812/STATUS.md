@@ -20,7 +20,7 @@ _18 Dec 18:33 UTC_ All five seawater coolers done (equipment 20-24, twelve steps
 
 ## WS2d
 
-_18 Dec 13:57 UTC_ Prices of the six valve flows from v10 (all smooth quadratics, no negative loss; F.pr1 curvature 2.3e-4 USD/h per (mol/s)^2 equiv. +0.23 USD/h at +0.5 %). Expander vs bypass: whole SR through 25-CT-101 at eta 0.80 gives J 17835.1 (compressors -384.8 USD/h) and 1.00 MWe generator, J_net 17708.3 -> benefit 511.7 USD/h; eta 0.75/0.85 -> 480.4/542.8 USD/h. Running: wide sweep, expander under disturbances, then SOC.
+_18 Dec 18:38 UTC_ Wide sweep done (runs/wide.json): feasible ranges of the held unit flows around x*, e.g. F.sr -2..+20 %, F.lr -20..+2 %, F.NGPC-LP -10..+35 %. Expander under disturbances (phi 1, eta 0.80) vs bypass optimum: seawater 3 C 496.6, 9 C 527.0, feed +5 % 556.5 USD/h; feed -5 % lands on another local optimum (188.0, different active set) and is being re-solved by feed continuation. Step 12 SOC running for the six valves (two processes), then SOC with the expander in line.
 
 ## WS2e
 
@@ -28,11 +28,11 @@ _18 Dec 13:54 UTC_ 13 drum folders 40-52 with 12-step READMEs (J_unit=0, 0 stead
 
 ## WS3
 
-_18 Dec 13:53 UTC_ Step 1 done: interface set Y={Tng2,Tng3,F.lr,F.sr,lr.Ph,sr.Ph} splits v10 into PR/LR/SR; sum J_k = J* to 1e-11 USD/h at all 5 cases. Step 2: separate optima held at mode I interfaces: Tsw 9 C +2.38, Tsw 15 C +2.81 USD/h coupling cost; feed +5 % infeasible (LR motor would need 34.97 MW > 32.99); feed -5 % under check (PR end point fails, continuation running). Grouping PR+LR|SR: +0.55/+0.60/+12.65/+25.16 USD/h. Step 3: ADMM at mode I converges to J* (18219.952, consensus 6e-7) in 120 iterations; disturbed cases running. Next: prices table, WS3.md.
+_18 Dec 18:37 UTC_ Prices done at 5 cases (results/ws3/prices.json): KKT multiplier = finite difference to 1e-3 for every interface copy except sr.Ph (at its 60 bar bound, bound multiplier shared by the 4 redundant bounds); plant price of sr.Ph<=60 bar -7.58 USD/h/bar (mode I). feed-5 held-interface optimum (rebuilt): +112.43 USD/h PR|LR|SR. ADMM Tsw 9/15 with rho schedule to 1024 stall at +0.78/+0.79 USD/h; capped-rho variant reaches +0.086 at 400 it (Tsw 9), 1500-it runs for Tsw 9 and 15 running. Next: WS3.md, commit.
 
 ## WS4
 
-_18 Dec 13:42 UTC_ References of all 33 SOC cases rebuilt from the regime optimum (results/ws4/references.json; multistart spread <= 0.19 USD/h; the 10 cases soc.json had dropped, seawater 3 C and feed -3 %, all have valid references and fall in region 0). ws4_soc.py base reproduces 5/23 at benchmark (mean 397.7) and gives 7/33 on the full set. Running: margins (robust setpoints) and selectors at benchmark and instrument.
+_18 Dec 18:36 UTC_ Resumed after restart. Logs read: base 7/33 benchmark (mean 292.5, worst 566.4; 5/23 on the soc.json set, mean 397.7) and 26/33 instrument (mean 340.3, worst 945.9; 21/23); override selectors 4/33 at both levels (rejected); negative losses appear only on rejected points that cross limits, and the re-solve from them returns the stored reference J (references confirmed). Running: margins (robust setpoints) at benchmark and instrument; next selectors at instrument, then WS4.md.
 
 ## WS5
 
@@ -44,7 +44,7 @@ _18 Dec 08:46 UTC_ All six items written in context/model-1812/WS6.md with sourc
 
 ## WS7
 
-_18 Dec 18:32 UTC_ Round 3: WS1 reruns (states, soc Bhold, seawater Bhold) running; opt A/Bhold/B reproduced (dJ 0.112108 / -163.253227 / -30.673127 = stored within 1e-9); multistart_Bhold.json equals git HEAD. Next: WS1 closure, WS2e, WS5.
+_18 Dec 18:37 UTC_ Round 3: WS1 states and soc Bhold reproduced (0 differences), two multistart points re-solved exactly (18,056.698887), make-up closure 2.8e-16, box excess 0; seawater Bhold rerun running. WS2e scans done (closures <= 1e-6 kg/s, 5/5 feasible, J = stored except feed-10 +0.149); WS2e rerun running. Next: WS5.
 
 ## WS0
 

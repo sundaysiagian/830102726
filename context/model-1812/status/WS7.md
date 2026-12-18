@@ -1,1 +1,1 @@
-_18 Dec 18:32 UTC_ Round 3: WS1 reruns (states, soc Bhold, seawater Bhold) running; opt A/Bhold/B reproduced (dJ 0.112108 / -163.253227 / -30.673127 = stored within 1e-9); multistart_Bhold.json equals git HEAD. Next: WS1 closure, WS2e, WS5.
+_18 Dec 18:37 UTC_ Round 3: WS1 states and soc Bhold reproduced (0 differences), two multistart points re-solved exactly (18,056.698887), make-up closure 2.8e-16, box excess 0; seawater Bhold rerun running. WS2e scans done (closures <= 1e-6 kg/s, 5/5 feasible, J = stored except feed-10 +0.149); WS2e rerun running. Next: WS5.

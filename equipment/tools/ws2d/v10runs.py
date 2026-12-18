@@ -3,7 +3,7 @@
 JT bypass 25-PV-1282B, the LR JT valve, and the four PR level valves lv1-lv4.
 
     cd <repo> && OMP_NUM_THREADS=1 python3 -I equipment/tools/ws2d/v10runs.py <task>
-    tasks: base | prices | dist | expander | soc | socexp | wide     (results: equipment/tools/ws2d/runs/<task>.json)
+    tasks: base | prices | dist | expander | expcont | soc | socexp | wide    (results: equipment/tools/ws2d/runs/<task>.json)
 
 Every run starts from the corrected mode I optimum (model/v10/results/mode_I_released.json through loops.start(),
 Peng-Robinson: composition.choose('PR')). Each point is the plant NLP of that start, warm-started, checked with the
@@ -271,14 +271,14 @@ def exp_work(v, phi, eta, z_sr):
     return phi * float(e['w'])
 
 
-def exp_solve(PL, phi, eta, d=(0., 0., 0., 0.), hold=None, x0=None, w0=None):
+def exp_solve(PL, phi, eta, d=(0., 0., 0., 0.), hold=None, x0=None, w0=None, rebuild=True):
     """Plant optimum with a fraction phi of the SR through the expander (fixed-point on the specific work)."""
     zsr = PL.F.p0['sr']['z']
     v = PL.base['x'] if w0 is None else None
     w = w0 if w0 is not None else exp_work(v, phi, eta, zsr)
     z = x0; rec = {}
     for it in range(8):
-        z1, rec = PL.solve(d=d, hold=hold, x0=z, expw=w, phieta=phi * eta)
+        z1, rec = PL.solve(d=d, hold=hold, x0=z, expw=w, phieta=phi * eta, rebuild=rebuild)
         if not rec.get('ok') or 'x' not in rec: break
         w1 = exp_work(rec['x'], phi, eta, zsr)
         rec['iter'] = it; rec['w_used'] = w; rec['w_state'] = w1
@@ -363,7 +363,11 @@ def case_optima(PL, exp=False):
             z, rec = PL.P.x0, dict(PL.base)
         else:
             d = D.get(tag, (0., 0., 0., 0.))
-            if exp:
+            if exp and tag.startswith('feed'):
+                z, rec, _ = exp_cont(PL, d[0])
+                if z is None:
+                    z, rec = exp_solve(PL, 1.0, ETA_EXP, d=d)
+            elif exp:
                 z, rec = exp_solve(PL, 1.0, ETA_EXP, d=d)
                 if not rec.get('valid') and tag.startswith('feed'):
                     zh, _ = exp_solve(PL, 1.0, ETA_EXP, d=(d[0] / 2, 0, 0, 0)); z, rec = exp_solve(PL, 1.0, ETA_EXP, d=d, x0=zh)
@@ -377,13 +381,15 @@ def case_optima(PL, exp=False):
 
 
 def task_soc(PL, exp=False):
-    name = 'socexp' if exp else 'soc'
+    name = 'socexp' if exp else os.environ.get('WS2D_SOC_NAME', 'soc')
     res = load(name)
     D = dict(DIST); D['nominal'] = (0., 0., 0., 0.)
     opt, zs = case_optima(PL, exp)
     res['_optimum'] = {k: {kk: v.get(kk) for kk in ('J', 'J_net', 'valid', 'src', 'active', 'x', 'valves', 'branches', 'W_exp_MW', 'credit_USD_h', 'w_used')} for k, v in opt.items()}
     dump(name, res)
     cvs = {'sr-exp': CVS_EXP} if exp else CVS
+    only = os.environ.get('WS2D_SOC_UNITS')
+    if only and not exp: cvs = {u: c for u, c in cvs.items() if u in only.split(',')}
     for unit, cands in cvs.items():
         out = res.get(unit, {})
         for cv in cands:
@@ -414,6 +420,45 @@ def task_soc(PL, exp=False):
             out[cv] = dict(cv=cv, setpoint=sp, sigma=s, nominal_value=PL.value(cv, PL.P.x0), rows=rows)
             res[unit] = out
             dump(name, res)
+
+
+EXPZ = {}
+
+
+def exp_cont(PL, target, step=0.01):
+    """Expander plant optimum at feed fraction target, by continuation in the feed from the nominal expander optimum
+    (fast path only, warm start from the previous step); returns (z, rec, path) with the last valid step."""
+    if 'nom' not in EXPZ:
+        z = PL.P.x0
+        for phi in (0.25, 0.5, 0.75, 1.0):
+            z1, r = exp_solve(PL, phi, ETA_EXP, x0=z, rebuild=False)
+            if r.get('valid') and z1 is not None: z = z1
+        if not (r.get('valid') and z1 is not None):
+            z1, r = exp_solve(PL, 1.0, ETA_EXP, x0=z)
+        print('expcont nominal', r.get('src'), r.get('valid'), r.get('J_net'), z1 is not None, flush=True)
+        EXPZ['nom'] = (z1 if z1 is not None else z, r)
+    z, rec = EXPZ['nom']
+    n = int(round(abs(target) / step)); sg = 1 if target > 0 else -1
+    path = []
+    for k in range(1, n + 1):
+        d = (sg * k * step, 0., 0., 0.)
+        z1, r = exp_solve(PL, 1.0, ETA_EXP, d=d, x0=z, w0=rec.get('w_used'), rebuild=False)
+        path.append(dict(f=d[0], valid=r.get('valid'), J_net=r.get('J_net'), status=r.get('status')))
+        if not r.get('valid') or z1 is None: break
+        z, rec = z1, r
+    rec = dict(rec, route='continuation in feed from the nominal expander optimum, step %.2f' % step)
+    return (z if abs(rec['d'][0] - target) < 1e-9 else None), rec, path
+
+
+def task_expcont(PL):
+    res = load('expcont')
+    for tag, tgt in (('feed-5', -0.05), ('feed+5', 0.05), ('feed-10', -0.10), ('feed+10', 0.10)):
+        if tag in res: continue
+        z, rec, path = exp_cont(PL, tgt)
+        rec['path'] = path; rec['reached'] = abs(rec['d'][0] - tgt) < 1e-9
+        res[tag] = rec
+        print('expcont', tag, rec['reached'], rec.get('valid'), rec.get('J_net'), rec.get('active'), flush=True)
+        dump('expcont', res)
 
 
 WIDE = ('F.NGPC-MP', 'D:F.pr1|F.NGPC-MP', 'F.NGPC-LP', 'D:F.pr2|F.NGPC-LP', 'F.lr', 'F.sr')
@@ -449,5 +494,5 @@ if __name__ == '__main__':
     print('plant ready', round(time.perf_counter() - t0, 1), 's', PL.J0, flush=True)
     for t in tasks:
         dict(base=task_base, prices=task_prices, dist=task_dist, expander=task_expander, soc=task_soc,
-             socexp=lambda P: task_soc(P, exp=True), wide=task_wide)[t](PL)
+             socexp=lambda P: task_soc(P, exp=True), wide=task_wide, expcont=task_expcont)[t](PL)
         print('done', t, round(time.perf_counter() - t0, 1), 's', flush=True)
