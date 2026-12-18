@@ -89,7 +89,7 @@ STATUS.md do not describe the current data (7b).
 | WS3 | superposition of costs | not yet verified | |
 | WS4 | SOC with noise and back-off | not yet verified | |
 | WS5 | plant emulator | not yet verified | |
-| WS6 | open data items | not yet verified | |
+| WS6 | open data items | PASS with notes (round 2) | below; warm-seawater conflict decided for WS6 |
 
 For each row a later round runs `check_ws.py <WS> --rerun` with the commands from the workstream's final answer in
 `verify/ws_commands.json`, compares its J* with 18,219.952113 USD/h wherever composition and disturbances are at the
@@ -135,6 +135,44 @@ and give the v10 value (10.343 for FF-3) next to it; (ii) mark the Step-12 measu
 **WS2b verdict: PASS with notes.** Fix: (i) flag the SR2 `sr.Ph` rows held above 60 bar as outside bounds in the run files
 (not `valid: true`); (ii) give η_motor 0.97 and the cost constants a source or [ASUMSI] (round-1 5a); (iii) list the
 number of points dropped by Decision 12 per CV.
+
+#### WS6 · open data items (`WS6.md`, `SEARCH-PROMPTS.md`, `model/v10/ws6_*.py`, `model/v10/results/ws6/`)
+
+| Item | Check | Result | Evidence |
+|---|---|---|---|
+| 1 | `ws6_sens.py`, `ws6_srscan.py`, `ws6_praux.py` from a clean process | PASS | 166 / 178 / 8 s; `sens.json`, `srscan.json`, `praux.json` equal to the stored files within 1e-6 (0 differences; `out/rerun_WS6.txt`). |
+| 2 | Plant closure of the warm point | PASS | Independent solve of Tsw 15 (`verify/warm.py`, below): valid, site power − model power +0.006 kW, max violation 3.0e-9, PR liquid at the condenser. |
+| 3 | Base unchanged; claims J* at Tsw 9 / 12 / 15 | PASS | `sens.json`: 17,640.772 / 18,219.952 (base, ΔJ 0) / 18,832.059 USD/h, 12 active constraints each; Tsw 15 reproduced to 1e-9 by `warm.py`. Tsw 9 and 17 (and 10) are `valid: false`, `accepted: true`: PR condenser outlet exactly at its bubble point (site flash `2P`), accepted by `loops.good`; stated in WS6.md §4. |
+| 4 | No negative loss, no broken constraint | PASS | 0 negative losses. J below J*: Tsw 9 / 10 (disturbance) and three make-up directions (PR C3 −1.09, LR C3 −0.80, LR C2 −0.19 USD/h): legitimate, composition moved. |
+| 5a | Arithmetic spot checks | PASS | pr-aux: 707.2 × 2.728 + 375.5 × (2.686 + 2.728) = 3.96 MW, × 130.6 = 517 USD/h; 131.88 t/h / 1,082.7 mol/s = 33.8 g/mol = PR molar mass; PR motor 57.20 + 3.96/0.97 = 61.28 MWe; SR 6,110.3 mol/s × 20.82 g/mol = 457.9 t/h. |
+| 5b | Numbers have a source or [ASUMSI] (25 sampled) | PASS with note | 25 of 25 sourced (Jensen 2003 Table E.5 and p. 7, p. 10; Bernocchi et al. 2007 Table 1; IEC 60034-1 cl. 5.5.3; Havtil 2020 p. 13, 2024 p. 9; Bellona 2020 p. 18; Rian et al. 2006 p. 4; OED p. 31; Linde brochure p. 12; Siemens 2020), [ASUMSI] (6 K approach, make-up tie-ins, System 27 state) or computed. The thinkstep 2017 p. 51 quote is still not checked against the document (round-1 item 6 stays FAIL; WS6 says so). |
+| 6 | Decisions | PASS with note | All justified with the alternative stated. The System 27 state (about −160 °C liquid, [ASUMSI]) differs from WS2a's FF-3 state (−155 °C, 10 bar, [ASUMSI]); one value should be used by both. |
+| 7 | `SEARCH-PROMPTS.md` meets the brief | PASS with note | Five prompts P1–P5, each self-contained: STEP 0 reads LESSONS.md, CONTEXT.md and the source notes first (summary given when the repository is not reachable); "independent … a contradiction or a NOT FOUND is as useful"; four search rounds with different techniques (English, Norwegian, data portals, academic/citation chasing); first line = model name, version, date, browsing; output one LaTeX file in one code block with fixed packages. Private content: none beyond the repository name and two paraphrased supervisor statements needed for P3 (System 27 = nitrogen removal; three make-up lines); no names, e-mails, feedback files or restricted drawings. Note: the header names GPT and Gemini, which conflicts with the brief's rule that documents mention no AI; keep the file out of supervisor-facing material. Save path `research/model-1812/` should read `context/research/model-1812/`. |
+
+**WS6 verdict: PASS with notes.** Fix: (i) one System 27 stream state shared with WS2a; (ii) the save path in
+SEARCH-PROMPTS.md; (iii) thinkstep quote still to be checked in the document (P1).
+
+#### Conflict: warm seawater (WS5 "no feasible v10 point above 6 °C" against WS6 "Tsw 15 solves")
+
+`python3 -I context/model-1812/verify/warm.py` (`out/warm.json`): v10 from mode I via `composition.solve_at` with the
+stored regime (the call `model/emulator/v10_cases.py` makes), start rule off (mode I seed) or on (PR discharge raised to
+`plant.pr_limit` + 0.02 bar, `ws6_sens.py`), geometry free (plain v10) or fixed (RPC-MP, RPC-LP at their mode-I UA, the
+emulator geometry).
+
+| Tsw (°C) | Feed | Geometry | Start rule off | Start rule on: J (USD/h), check |
+|---|---|---|---|---|
+| 12.5 | 0 | free | Maximum_Iterations_Exceeded | 18,319.583, valid, dW −0.02 kW, 12 active |
+| 12.5 | 0 | fixed | Infeasible_Problem_Detected | 18,319.586, valid, dW +0.20 kW, 12 active |
+| 15 | 0 | free | Infeasible_Problem_Detected | 18,832.059 (= WS6), valid, dW +0.006 kW, 12 active |
+| 15 | 0 | fixed | Infeasible_Problem_Detected | 18,832.726, valid, dW −0.003 kW, 12 active |
+| 15 | −5 % | fixed | Infeasible_Problem_Detected | 17,620.853, valid, dW −0.09 kW, 12 active |
+
+Every start-rule solve: max violation ≤ 3.0e-9, PR liquid at the condenser, PR motor 61.4–61.6 MWe (limit 67.01), same
+12-constraint active set as mode I. **WS6 is right.** The mode-I start lies below the warm case's PR condensing limit
+(23.98 against 24.24 / 25.55 bar), and IPOPT reports infeasibility from there; the plant is feasible. WS5's reasoning
+"12 active constraints for 12 MVs, so warmer water leaves no feasible point" does not hold: the vertex moves with the
+disturbance. **WS5's reference set should add the warm cases** (Tsw 15 fixed geometry 18,832.73; Tsw 15 with feed −5 %
+17,620.85; Tsw 12.5), solved with the start rule, and WS5.md §2.2 and §3 should drop the infeasibility statement.
 
 ## Decisions
 
