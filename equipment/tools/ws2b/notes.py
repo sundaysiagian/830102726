@@ -28,16 +28,18 @@ def opt_text(R, plant_set):
     if not T: return 'The interface price of the discharge pressure has too few valid v10 points; the unit problem is not solved.'
     a, b = T['results']['fixed_inlet'], T['results']['inlet_response']
     x0 = R['base']['v10']['P2']
+    bnd = {'P2_lb': 'the low end of the range where the price is known', 'P2_ub': 'the high end of the range where the price is known',
+           'motor': 'the motor limit', 'Pmax': 'the 60 bar limit'}
+    act = ', '.join(bnd.get(q, q) for q in a['best']['active']) or 'no constraint'
     s = (f"With its inlet held at the v10 values and the quadratic interface price, the casing alone goes to "
-         f"P₂ = {f(a['best']['P2'], 3)} bar a (active: {', '.join(a['best']['active']) or 'none'}); the plant pays "
-         f"{f(a.get('plant_cost_of_unit_optimum_USD_h'), 1)} USD/h for that pressure. The reason: with a fixed inlet W(P₂) is concave "
-         "(W grows like (P₂/P₁)^((κ−1)/κ)), while the rest of the plant gains from a higher P₂ partly because the casing's own flow "
-         "and suction state change with it. Those inlet changes are set by the rest of the plant, so the casing and the rest are not "
-         "separable on P₂ (4 Dec rule). With the inlet following P₂ as in v10 (linear response dF/dP₂ = "
-         f"{f(b['inlet']['F'], 1)} mol/s per bar, dP₁/dP₂ = {f(b['inlet']['P1'], 4)}, dT₁/dP₂ = {f(b['inlet']['T1'], 3)} K per bar), the unit "
-         f"optimum is P₂ = {f(b['best']['P2'], 4)} bar a against the plant value {f(x0, 4)} bar a "
-         f"(plant cost {f(b.get('plant_cost_of_unit_optimum_USD_h'), 3)} USD/h, inside the {f(R['step7']['prices']['outlet']['J_fit']['rms'], 2)} USD/h "
-         "rms of the price fit). ")
+         f"P₂ = {f(a['best']['P2'], 3)} bar a ({act}); the plant pays {f(a.get('plant_cost_of_unit_optimum_USD_h'), 2)} USD/h for that "
+         "pressure (v10 fit). The fixed-inlet cost misses that the casing's own flow and suction state move with P₂ "
+         f"(dF/dP₂ = {f(b['inlet']['F'], 1)} mol/s per bar, dP₁/dP₂ = {f(b['inlet']['P1'], 4)}, dT₁/dP₂ = {f(b['inlet']['T1'], 3)} K per bar "
+         "along the v10 points), and those moves are set by the rest of the plant: the casing and the rest are not separable on P₂ "
+         "(4 Dec rule), as the loop studies found for the loops (model/v10/results/loop_*_coupling.json). With the inlet following P₂ as in "
+         f"v10, the unit optimum is P₂ = {f(b['best']['P2'], 4)} bar a against the plant value {f(x0, 4)} bar a "
+         f"(plant cost {f(b.get('plant_cost_of_unit_optimum_USD_h'), 3)} USD/h; rms of the price fit "
+         f"{f(R['step7']['prices']['outlet']['J_fit']['rms'], 2)} USD/h). ")
     return s + plant_set
 
 

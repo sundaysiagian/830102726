@@ -120,7 +120,11 @@ def run(k):
     Bj = load('base'); B = Bj['point']
     Pr = load('prices') or {}
     Dj = load('dist') or {}
-    So = load('soc') or {}
+    So = {}
+    for fsoc in sorted(RUNS.glob('soc*.json')):               # soc_<units>.json, one file per run
+        for kk, vv in json.loads(fsoc.read_text()).items():
+            if kk == '_optimum': So.setdefault('_optimum', vv)
+            else: So.setdefault(kk, {}).update(vv)
     Et = load('eta') or {}
     MP = maps(B)
     mp = MP[k]
@@ -156,7 +160,7 @@ def run(k):
     # ---- step 4: disturbances (plant re-optimised) and suction-condition disturbances (casing alone)
     dist = {}
     for tag, rec in Dj.items():
-        if not rec.get('ok') or 'units' not in rec: dist[tag] = dict(valid=False, src=rec.get('src')); continue
+        if not (rec.get('ok') or rec.get('valid')) or 'units' not in rec: dist[tag] = dict(valid=False, src=rec.get('src')); continue
         c = casing(k, rec['units'][k], mp)
         dist[tag] = dict(valid=rec.get('valid'), src=rec.get('src'), J=rec.get('J'), active=rec.get('active'), motors_MWe=rec.get('motors_MWe'),
                          T1_C=c['T1'] - K0, P1=c['P1'], P2=c['P2'], F=c['F'], W_MW=c['W_MW'], T2_C=c['T2'] - K0, Q1=c['Q1_m3_s'],
@@ -176,7 +180,7 @@ def run(k):
     if U['other']:
         sh = {}
         for tag, rec in Dj.items():
-            if rec.get('valid') and 'units' in rec:
+            if rec.get('valid') and 'units' in rec and 'N_rpm' in dist.get(tag, {}):
                 sh[tag] = dist[tag]['N_rpm'] - casing(U['other'], rec['units'][U['other']], MP[U['other']])['N_rpm']
         R['_shaft'] = sh
 
@@ -275,7 +279,7 @@ def run(k):
                 Jg[i, j] = e['W_MW'] * CE + sum(c * dd ** (q + 1) for q, c in enumerate(price['c']))
                 Wg[i, j] = e['W_MW'] + Wother; SMg[i, j] = m['surge_margin']; Ng[i, j] = m['N_rpm']; T2g[i, j] = e['T2'] - K0; Qg[i, j] = m['q']
         R['contour'] = dict(note='inlet-response unit cost; F = loop flow at the base P2 (disturbance axis)',
-                            P2_opt_per_F=[float(P2s[int(np.argmin(r))]) for r in Jg], F=Fs.tolist(), P2=P2s.tolist(), J=Jg.tolist(), W_train=Wg.tolist(), surge_margin=SMg.tolist(), N_rpm=Ng.tolist(),
+                            P2_opt_per_F=[opt_row(Jg[i], Wg[i], SMg[i], Ng[i], T2g[i], Qg[i], P2s, Wmax, Pmax) for i in range(len(Fs))], F=Fs.tolist(), P2=P2s.tolist(), J=Jg.tolist(), W_train=Wg.tolist(), surge_margin=SMg.tolist(), N_rpm=Ng.tolist(),
                             T2_C=T2g.tolist(), q=Qg.tolist(), Wmax=Wmax, Pmax=Pmax)
         figure(k, R, out_dir / 'fig_step9.png')
 
@@ -304,6 +308,12 @@ def run(k):
     (out_dir / 'steps.json').write_text(json.dumps(R, indent=1, default=float) + '\n')
     print('wrote', out_dir / 'steps.json')
     return R
+
+
+def opt_row(J, W, SMr, Nr, T2r, Qr, P2s, Wmax, Pmax):
+    ok = [(J[j], P2s[j]) for j in range(len(P2s)) if W[j] <= Wmax + 1e-9 and SMr[j] >= comp.SM_MIN and Qr[j] <= comp.QC
+          and comp.N_MIN <= Nr[j] <= comp.N_MAX and T2r[j] <= comp.T2_MAX - K0 and (Pmax is None or P2s[j] <= Pmax + 1e-9)]
+    return float(min(ok)[1]) if ok else None
 
 
 def loops_tuning(k, U, u0, e0, mp, z):
@@ -365,7 +375,8 @@ def figure(k, R, path):
         if V.min() < lim < V.max():
             c2 = a.contour(P2, F, V, [lim], colors=col, linewidths=1.2, linestyles='--'); a.clabel(c2, fmt=lab, fontsize=6)
     if C['Pmax']: a.axvline(C['Pmax'], c='k', ls='--', lw=1)
-    a.plot(C['P2_opt_per_F'], F, 'k:', lw=1, label='unit optimum per flow')
+    po = [(x, y) for x, y in zip(C['P2_opt_per_F'], F) if x is not None]
+    if po: a.plot([x for x, _ in po], [y for _, y in po], 'k:', lw=1, label='unit optimum per flow (feasible)')
     a.plot(R['base']['v10']['P2'], R['base']['v10']['F'], 'k*', ms=9)
     a.set_xlabel('discharge pressure P2 (bar a)'); a.set_ylabel('flow F (mol/s)'); a.set_title('unit cost (USD/h above min) over P2 and loop flow')
     fig.tight_layout(); fig.savefig(path, dpi=110); plt.close(fig)

@@ -58,63 +58,82 @@ def snap(xname, z, W):
     return dict(x=v, units=u, motors_MWe=[(W['PR1'] + W['PR2']) / plant.MOTOR, W['LR'] / plant.MOTOR, (W['SR1'] + W['SR2']) / plant.MOTOR])
 
 
-class Plant:
-    """loops.Fast with disturbances and held expressions."""
+class Ctx:
+    """One plant NLP (loops.Fast program or a model rebuilt at a disturbed optimum) with its held-expression solvers."""
 
-    def __init__(self):
-        global FN
-        self.F = Fast('pr')
-        self.P = self.F.P
+    def __init__(self, m, P=None):
+        self.m = m
+        self.P = P or loops.Program(m)
         self.xn = self.P.n.xname
-        FN = float(self.P.x0[self.P.ids[0]])
-        self.FN = FN
-        self.J0 = self.F.r0['J']
+        self.keys = list(m.W)
+        self.Wf = ca.Function('W', [self.P.x], [ca.vertcat(*[m.W[k] for k in self.keys])])
         self.solvers = {}
-        self.base = self.point(self.P.x0, dict(src='base', valid=True, J=self.J0))
 
     def expr(self, name):
-        """Candidate CV expression: a variable, 'a/b' (ratio of variables), 'W:PR1' (shaft power MW), 'F:PR2' (flow sum)."""
+        """Candidate CV expression: a variable, 'a/b' (ratio of variables), 'W:PR1' (shaft power MW), 'a+b' (sum)."""
         x = self.P.x
-        if name.startswith('W:'): return sum(self.F.m0.W[k] for k in name[2:].split('+')) / 1e6
+        if name.startswith('W:'): return sum(self.m.W[k] for k in name[2:].split('+')) / 1e6
         if '/' in name:
             a, b = name.split('/'); return x[self.xn.index(a)] / x[self.xn.index(b)]
         if '+' in name: return sum(x[self.xn.index(a)] for a in name.split('+'))
         return x[self.xn.index(name)]
 
+    def value(self, name, z):
+        return float(ca.Function('e', [self.P.x], [self.expr(name)])(z))
+
     def solver(self, held):
         key = tuple(held)
         if key not in self.solvers:
             g = ca.vertcat(self.P.g, *[self.expr(h) for h in held]) if held else self.P.g
-            self.solvers[key] = ca.nlpsol('h%d' % len(self.solvers), 'ipopt', {'x': self.P.x, 'f': self.P.n.f, 'g': g}, loops.FAST_OPTS)
+            self.solvers[key] = ca.nlpsol('h%d' % len(self.solvers), 'ipopt', {'x': self.P.x, 'f': self.P.n.f, 'g': g},
+                                          dict(loops.FAST_OPTS, **{'ipopt.max_iter': 250}))
         return self.solvers[key]
 
-    def value(self, name, z):
-        f = ca.Function('e', [self.P.x], [self.expr(name)])
-        return float(f(z))
-
     def point(self, z, rec):
-        Wv = col(self.F.Wf(z)) / 1e6
-        W = dict(zip(self.F.keys, Wv.tolist()))
+        Wv = col(self.Wf(z)) / 1e6
+        W = dict(zip(self.keys, Wv.tolist()))
         rec.update(snap(self.xn, z, W), W=W, W_MW=float(Wv.sum()))
         return rec
 
-    def solve(self, d=(0., 0., 0., 0.), hold=None, x0=None, rebuild=True):
+
+class Plant:
+    """loops.Fast with disturbances and held expressions; a disturbed optimum that needs a rebuilt model gets its
+    own context (that model's NLP, its phase regime), so held points near it are solved on the fast path."""
+
+    def __init__(self):
+        global FN
+        self.F = Fast('pr')
+        self.P = self.F.P
+        self.ctx0 = Ctx(self.F.m0, self.P)
+        self.xn = self.P.n.xname
+        FN = float(self.P.x0[self.P.ids[0]])
+        self.FN = FN
+        self.J0 = self.F.r0['J']
+        self.base = self.ctx0.point(self.P.x0, dict(src='base', valid=True, J=self.J0))
+
+    def value(self, name, z, ctx=None):
+        return (ctx or self.ctx0).value(name, z)
+
+    def solve(self, d=(0., 0., 0., 0.), hold=None, x0=None, rebuild=True, ctx=None):
         """Plant optimum under disturbance d = (feed fraction, dTsw K, dTin K, N2 shift), with hold = {expr: value}.
-        Fast path first; a variable-only hold that is not valid there is rebuilt at its operating point."""
+        Fast path first; a variable-only hold that is not valid there is rebuilt at its operating point. With ctx
+        (a model rebuilt at the disturbed point) the disturbance is already inside the model: d is used only for
+        the rebuild path."""
         hold = dict(hold or {})
-        P = self.P
-        dd = (d[0] * self.FN, d[1], d[2], d[3])
+        C = ctx or self.ctx0
+        P = C.P
+        dd = (0., 0., 0., 0.) if ctx else (d[0] * self.FN, d[1], d[2], d[3])
         l, h = P.bounds(dd)
         a = P.nn
         names = list(hold)
-        S = self.solver(names)
+        S = C.solver(names)
         lg = np.r_[l[a:], [hold[k] for k in names]]; ug = np.r_[h[a:], [hold[k] for k in names]]
         sol = S(x0=P.x0 if x0 is None else x0, lbx=l[:a], ubx=h[:a], lbg=lg, ubg=ug)
         z = col(sol['x']); st = S.stats()['return_status']
         v = col(P.V(z)); vio = float(max(0., max(l - v), max(v - h)))
-        hv = [self.value(k, z) for k in names]
+        hv = [C.value(k, z) for k in names]
         vio = max([vio] + [abs(x - hold[k]) for x, k in zip(hv, names)])
-        rec = dict(src='fast', status=st, ok=bool(st in ACCEPT and vio < 1e-6), violation=vio, d=list(d), hold=hold)
+        rec = dict(src='fast' if ctx is None else 'fast-case', status=st, ok=bool(st in ACCEPT and vio < 1e-6), violation=vio, d=list(d), hold=hold)
         if rec['ok']:
             au = P.audit(z)
             rec.update(J=float(P.J(z)), mismatch=[str(t) for t in au['mismatch']], dW_kW=float(au['dW']) * 1000, prLiq=au['pr_phase'])
@@ -122,7 +141,7 @@ class Plant:
             rec['active'] = [P.names[i] + ('+' if h[i] - v[i] < v[i] - l[i] else '-')
                              for i in np.where((h > l) & (np.minimum(h - v, v - l) < 1e-5))[0]
                              if loops._KEEP.search(P.names[i]) and not loops._DROP.search(P.names[i])]
-            self.point(z, rec)
+            C.point(z, rec)
             if rec['valid']: return z, rec
         if rebuild and all(k in self.xn for k in names):
             p = loops.with_fix(at_d(reconstruction(self.F.m0), d), hold)
@@ -132,7 +151,7 @@ class Plant:
                 W = {k: float(m.val(m.W[k])) / 1e6 for k in m.W}
                 rr = dict(src='rebuild', status=r.get('status'), ok=True, valid=good(r), J=r['J'], d=list(d), hold=hold,
                           mismatch=r.get('mismatch'), dW_kW=r.get('dW_kW'), prLiq=r.get('prLiq'), active=loops.plant_active(m),
-                          fast=dict(status=rec.get('status'), valid=rec.get('valid')))
+                          fast=dict(status=rec.get('status'), valid=rec.get('valid')), _m=m)
                 rr.update(snap(xn, zz, W), W=W, W_MW=sum(W.values()))
                 return None, rr
         return None, rec
@@ -146,7 +165,7 @@ def dump(name, obj):
 
 
 def clean(rec):
-    return {k: v for k, v in rec.items() if k != 'z'}
+    return {k: v for k, v in rec.items() if k not in ('z', '_m')}
 
 
 # ------------------------------------------------------------------------------------------------ tasks
@@ -249,35 +268,53 @@ def task_soc(PL, only=None):
     name = 'soc' + ('_' + '_'.join(only) if only else '')
     f = OUT / f'{name}.json'
     res = json.loads(f.read_text()) if f.exists() else {}
-    opt, zopt = {}, {}
-    D = json.loads((OUT / 'dist.json').read_text()) if (OUT / 'dist.json').exists() else {}
+    opt, zopt, ctx = {}, {}, {}
     for tag, d in SOCD:
         if tag == 'nominal': z, rec = PL.P.x0, dict(PL.base)
         else:
             z, rec = PL.solve(d=d, x0=None)
-            if (z is None or not rec.get('valid')) and tag.startswith('feed'):    # continuation through +-5 %
+            if (not rec.get('valid')) and tag.startswith('feed'):    # continuation through +-5 %
                 z5, _ = PL.solve(d=(d[0] / 2, 0, 0, 0))
                 z, rec = PL.solve(d=d, x0=z5)
+        C = None
+        if rec.get('valid') and rec.get('_m') is not None:      # rebuilt at the disturbed optimum: own NLP
+            C = Ctx(rec['_m'])
+            z = C.P.x0.copy()
         opt[tag] = dict(J=rec.get('J'), valid=rec.get('valid'), src=rec.get('src'), active=rec.get('active'))
-        zopt[tag] = z
-        print('soc-opt', tag, rec.get('valid'), rec.get('J'), flush=True)
+        zopt[tag] = z; ctx[tag] = C
+        print('soc-opt', tag, rec.get('valid'), rec.get('src'), rec.get('J'), flush=True)
     res['_optimum'] = opt
     dump(name, res)
     for unit, cands in CVS.items():
         if only and unit not in only: continue
         out = res.get(unit, {})
         for cv, nz in cands:
+            if cv in out: continue
             c0 = PL.value(cv, PL.P.x0); s = sigma(PL, cv, nz)
             rows = []
             for tag, d in SOCD:
                 if not opt[tag].get('valid'): rows.append(dict(case=tag, note='no valid optimum')); continue
+                # noise-free point from the case optimum, noisy points from it; the noise-free point is solved again from a
+                # neighbour when that gives a lower cost (the lowest valid cost at the same hold is the optimum)
+                got = {}
                 for sgn in (0, 1, -1):
-                    z, rec = PL.solve(d=d, hold={cv: c0 + sgn * s}, x0=zopt[tag] if zopt[tag] is not None else None,
-                                      rebuild=False)
+                    zs = got.get(0, (None, None))[0] if sgn else None
+                    z, rec = PL.solve(d=d, hold={cv: c0 + sgn * s}, x0=zs if zs is not None else zopt[tag], rebuild=False, ctx=ctx[tag])
+                    if not rec.get('valid') and zs is not None:
+                        z, rec = PL.solve(d=d, hold={cv: c0 + sgn * s}, x0=zopt[tag], rebuild=False, ctx=ctx[tag])
+                    got[sgn] = (z if rec.get('valid') else None, rec)
+                for nb in (1, -1):
+                    zn_ = got[nb][0]
+                    if zn_ is None: continue
+                    z, rec = PL.solve(d=d, hold={cv: c0}, x0=zn_, rebuild=False, ctx=ctx[tag])
+                    if rec.get('valid') and (not got[0][1].get('valid') or rec['J'] < got[0][1]['J'] - 1e-3):
+                        rec['restart'] = f'from noise {nb:+d}'; got[0] = (z, rec)
+                for sgn in (0, 1, -1):
+                    rec = got[sgn][1]
                     L = (rec['J'] - opt[tag]['J']) if rec.get('valid') else None
-                    rows.append(dict(case=tag, noise=sgn * s, valid=rec.get('valid'), src=rec.get('src'), J=rec.get('J'), loss=L,
-                                     active=rec.get('active'), units=rec.get('units'), motors_MWe=rec.get('motors_MWe')))
-                    print('soc', unit, cv, tag, sgn, rec.get('valid'), None if L is None else round(L, 3), flush=True)
+                    rows.append(dict(case=tag, noise=sgn * s, valid=rec.get('valid'), src=rec.get('src'), status=rec.get('status'), J=rec.get('J'), loss=L,
+                                     restart=rec.get('restart'), active=rec.get('active'), units=rec.get('units'), motors_MWe=rec.get('motors_MWe')))
+                    print('soc', unit, cv, tag, sgn, rec.get('valid'), rec.get('status'), None if L is None else round(L, 3), flush=True)
             out[cv] = dict(cv=cv, c0=c0, sigma=s, rows=rows)
             res[unit] = out
             dump(name, res)
