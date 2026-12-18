@@ -390,6 +390,9 @@ def task_soc(PL, exp=False):
     cvs = {'sr-exp': CVS_EXP} if exp else CVS
     only = os.environ.get('WS2D_SOC_UNITS')
     if only and not exp: cvs = {u: c for u, c in cvs.items() if u in only.split(',')}
+    pick = os.environ.get('WS2D_SOC_CVS')          # JSON {unit: [cv, ...]}: a subset of the candidates (time limit)
+    if pick:
+        pick = json.loads(pick); cvs = {u: [c for c in cvs[u] if c in pick[u]] for u in cvs if u in pick}
     for unit, cands in cvs.items():
         out = res.get(unit, {})
         for cv in cands:

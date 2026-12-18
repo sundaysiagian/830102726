@@ -60,6 +60,8 @@ Under the plant disturbances (φ = 1, η 0.80), against the bypass optimum of th
 |---|---|---|---|---|---|---|
 | Tsw9 | 17,640.8 | 17,144.1 | 496.6 | 1.048 | 0.995 | yes |
 | Tsw15 | 18,832.1 | 18,305.0 | 527.0 | 1.059 | 1.006 | yes |
+| feed-5 | 17,035.1 | 16,847.2 | 188.0 | 0.991 | 0.942 | yes |
+| feed+5 | 19,461.7 | 18,905.2 | 556.5 | 1.117 | 1.061 | yes |
 
 ## 5. Manipulated variable
 
@@ -73,6 +75,19 @@ Candidates as for the bypass (the SR let-down is one function): the SR shell exi
 
 J_net = J(v10 with the expander row) − CE·η_motor·P_gen: the compressor cost of the re-optimised plant minus the value of the generator power. Unit DOF: φ. The benefit J* − J_net must be ≥ 0 at φ ≥ 0 (a work-producing let-down can always be run as a valve); every run below satisfies it.
 
+Wide sweep (the flow held at x*(1 ± 2 … 35 %), outward from the optimum with warm starts): valid from -5 % to 35 %.
+
+| Flow / x* − 1 | F (mol/s) | Valid | J − J* (USD/h) | Opening (%) | Limits that change |
+|---|---|---|---|---|---|
+| -5 % | 5,804.8 | yes | — | — | — |
+| -2 % | 5,988.1 | yes | 4.45 | — | — |
+| 0 % | 6,110.3 | yes | 0.00 | — | −LCHX.UA+, −NGPC-LP.UA+, −NGPC-MP.UA+, −SCHX.UA+, −Tng4+, −lr.motor+, −lr.superheat-, −pr.cond-, −pr1.superheat-, −pr2.superheat-, −sr.Ph+, −sr.superheat- |
+| 2 % | 6,232.5 | yes | 4.19 | — | — |
+| 5 % | 6,415.8 | yes | 25.08 | — | — |
+| 10 % | 6,721.4 | yes | 94.82 | — | RPC-LP.lr6.valid- |
+| 20 % | 7,332.4 | yes | 542.52 | — | LCHX.sr5.valid-, −lr.motor+ |
+| 35 % | 8,248.9 | yes | — | — | — |
+
 ## 8. Constraints
 
 Inlet liquid (subcooled), outlet two-phase allowed (the plant expander discharges to 3.1 barg, Havtil 2024), φ in 0–1, the superheat ≥ 10 K at the SR shell exit and every v10 limit (held in every run). Machine limits (speed, minimum flow, cavitation) are not public: the 10–90 % range of the bypass gives the trim range.
@@ -85,9 +100,9 @@ Left: plant cost of holding F.sr (as the bypass, unit 26). Right: J_net − J* a
 
 ## 10. Optimum (IPOPT)
 
-Unit problem: min over φ ∈ [0, 1] of J_net(φ) − J*, quadratic fit through the v10 points φ = 0.00, 0.25, 0.50, 0.75, 1.00 (12.16·φ² + -523.81·φ USD/h, rms 0.02). IPOPT: φ* = **1.000**, J_net − J* = -511.7 USD/h.
+Unit problem: min over φ ∈ [0, 1] of J_net(φ) − J*, quadratic fit through the v10 points φ = 0.00, 0.25, 0.50, 0.75, 1.00 (12.16·φ² + -523.81·φ USD/h, rms 0.02). IPOPT: φ* = **1.000**, J_net − J* = -511.7 USD/h: the plant with the expander is a different design from the v10 basis, so this difference is the design benefit of the expander (511.7 USD/h), not a loss.
 
-On its own DOF φ the plant cost falls monotonically from the bypass (φ = 0) to the full expander (φ = 1): the optimum is the upper bound φ = 1 (an active bound, no interior optimum), benefit 511.7 USD/h at η 0.80. F.sr at the optimum moves from 6,110.3 to 6,217.4 mol/s: the colder outlet lowers the SR circulation the subcooling duty needs.
+On its own DOF φ the plant cost falls monotonically from the bypass (φ = 0) to the full expander (φ = 1): the optimum is the upper bound φ = 1 (an active bound, no interior optimum), benefit 511.7 USD/h at η 0.80. F.sr at the optimum rises from 6,110.3 to 6,217.4 mol/s and the NG temperatures between the cycles rise (T_ng1 / T_ng2 / T_ng3 0.95 / 1.15 / 1.43 K) while F.pr1 / F.pr2 fall and the PR and LR suction pressures rise: the cheaper SR refrigeration takes duty from the warmer cycles. J_net lies below J* because the expander is a design change (a new machine with its own DOF φ and a generator credit), not an operating point of the v10 plant; it is not a loss, and every SOC loss with the expander is measured against J_net*(d) of the plant with the expander in line.
 
 ## 11. Verification
 
@@ -97,7 +112,7 @@ On its own DOF φ the plant cost falls monotonically from the bypass (φ = 0) to
 
 ## 12. Self-optimising control
 
-SOC with the expander in line (φ = 1, η 0.80): each candidate held at its setpoint ± noise (benchmark noise as in Verheyleweghen & Jäschke: flow 1 %, temperature 1 K, high-side pressure 1 bar; a flow ratio carries √2 % (two flow transmitters)), every other operating variable re-optimised in the plant with the expander row; loss = J_net − J_net*(d).
+SOC with the expander in line (φ = 1, η 0.80): each candidate held at its setpoint ± noise (benchmark noise as in Verheyleweghen & Jäschke: flow 1 %, temperature 1 K, low-side pressure 0.2 bar, high-side pressure 1 bar; a flow ratio carries √2 % (two flow transmitters); no candidate here is a low-side pressure), every other operating variable re-optimised in the plant with the expander row; loss = J_net − J_net*(d).
 
 _SOC runs not available._
 

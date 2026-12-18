@@ -47,6 +47,8 @@ def soc_md(soc, exp=False):
         inv = ', '.join(r['invalid'][:4]) + (' …' if len(r['invalid']) > 4 else '') if r['invalid'] else '—'
         t.append(f"| {r['cv']} | {f(r['setpoint'], 3)} | {f(r['sigma'], 3)} | {r['n_valid']}/{r['n']} | {f(r['worst_nonoise'])} | "
                  f"{f(r['worst'])} | {pc} | {f(r['mean'])} | {inv} |")
+    if soc.get('not_run'):
+        t.append(f"\nCandidates of this unit not yet run in the plant: {', '.join(soc['not_run'])}.")
     return '\n'.join(t)
 
 
@@ -140,7 +142,7 @@ def write(u):
     L.append('## 10. Optimum (IPOPT)\n')
     if o and u == 'sr-exp':
         L.append(f"Unit problem: min over φ ∈ [0, 1] of J_net(φ) − J*, quadratic fit through the v10 points φ = {', '.join(f(v, 2) for v in o['phi'])} "
-                 f"({o['fit']['a']:.2f}·φ² + {o['fit']['b']:.2f}·φ USD/h, rms {f(o['fit']['rms'], 2)}). IPOPT: φ* = **{f(o['ipopt']['F'], 3)}**, "
+                 f"({o['fit']['a']:.2f}·φ² {('%+.2f' % o['fit']['b']).replace('-', '− ').replace('+', '+ ')}·φ USD/h, rms {f(o['fit']['rms'], 2)}). IPOPT: φ* = **{f(o['ipopt']['F'], 3)}**, "
                  f"J_net − J* = {f(o['ipopt']['J'], 1)} USD/h: the plant with the expander is a different design from the v10 basis, so this "
                  f"difference is the design benefit of the expander ({f(-o['ipopt']['J'], 1)} USD/h), not a loss.\n")
     elif o:

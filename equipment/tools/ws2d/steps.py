@@ -237,7 +237,13 @@ def soc_table(u):
                                  [f"{x['case']} (no optimum)" for x in r['rows'] if 'loss' not in x]))
     full = [r for r in rows if r['worst'] is not None and r['n_valid'] == r['n']]
     best = min(full, key=lambda r: r['worst']) if full else None
-    return dict(rows=rows, best=best['cv'] if best else None)
+    return dict(rows=rows, best=best['cv'] if best else None, not_run=[c for c in CANDS.get(key, []) if c not in res])
+
+
+CANDS = {'lv1': ['F.NGPC-MP', 'R:F.NGPC-MP', 'SH:pr1'], 'lv3': ['D:F.pr1|F.NGPC-MP', 'F.pr1', 'R:F.pr1'],
+         'lv2': ['F.NGPC-LP', 'R:F.NGPC-LP', 'SH:pr2'], 'lv4': ['D:F.pr2|F.NGPC-LP', 'F.pr2', 'R:F.pr2'],
+         'lr-jt': ['F.lr', 'R:F.lr', 'SH:lr'], 'sr-byp': ['F.sr', 'R:F.sr', 'SH:sr', 'sr.Ph'],
+         'sr-exp': ['F.sr', 'R:F.sr', 'SH:sr', 'sr.Ph']}      # = v10runs.CVS / CVS_EXP
 
 
 def level_loop(u, F0, beta):

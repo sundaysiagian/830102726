@@ -6,7 +6,7 @@ Files: `code/run.py` (runs the steps for this unit), shared code in `equipment/t
 
 ## Results in one paragraph
 
-1,089.3 mol/s of PR liquid, subcooled by 30.7 K, let down from 22.979 to 8.761 bar a: -26.52 °C, vapour fraction 0.0519, choked (flashing) flow. Sized at 60 % opening (Kv 263 m³/h), the valve stays at 56.0–62.8 % over seawater 3–9 °C and feed ±10 %. Its own DOF (the flow) costs ΔJ ≈ 4.87e-03·ΔF² USD/h when held off the plant optimum (v10 re-optimised; +1.30 USD/h at +1.5 %); the unit optimum by IPOPT is 1,089.3 mol/s against x* = 1,089.3 mol/s, confirmed by a grid and four starts. Regulatory loop: opening → level of td1 (SIMC).
+1,089.3 mol/s of PR liquid, subcooled by 30.7 K, let down from 22.979 to 8.761 bar a: -26.52 °C, vapour fraction 0.0519, choked (flashing) flow. Sized at 60 % opening (Kv 263 m³/h), the valve stays at 56.0–62.8 % over seawater 3–9 °C and feed ±10 %. Its own DOF (the flow) costs ΔJ ≈ 4.87e-03·ΔF² USD/h when held off the plant optimum (v10 re-optimised; +1.30 USD/h at +1.5 %); the unit optimum by IPOPT is 1,089.3 mol/s against x* = 1,089.3 mol/s, confirmed by a grid and four starts. Best single CV of this valve: R:F.NGPC-MP (worst loss 41.49 USD/h with noise). Regulatory loop: opening → level of td1 (SIMC).
 
 ## 1. Inputs
 
@@ -87,6 +87,21 @@ Price of the unit's flow `F.NGPC-MP` (x* = 1,089.3 mol/s, step δ = 5.45 mol/s, 
 | 2 | 1,100.2 | 18,220.531 | 0.579 | fast |
 | 3 | 1,105.6 | 18,221.256 | 1.304 | fast |
 
+Wide sweep (the flow held at x*(1 ± 2 … 35 %), outward from the optimum with warm starts): valid from -35 % to 20 %.
+
+| Flow / x* − 1 | F (mol/s) | Valid | J − J* (USD/h) | Opening (%) | Limits that change |
+|---|---|---|---|---|---|
+| -35 % | 708.0 | yes | — | — | — |
+| -20 % | 871.4 | yes | 1,438.01 | 56.0 | pr.motor+, −LCHX.UA+, −lr.motor+, −pr1.superheat-, −sr.superheat- |
+| -10 % | 980.4 | yes | 56.29 | 58.2 | — |
+| -5 % | 1,034.8 | yes | 14.24 | 59.1 | — |
+| -2 % | 1,067.5 | yes | 2.30 | 59.7 | — |
+| 0 % | 1,089.3 | yes | 0.00 | 60.0 | −LCHX.UA+, −NGPC-LP.UA+, −NGPC-MP.UA+, −SCHX.UA+, −Tng4+, −lr.motor+, −lr.superheat-, −pr.cond-, −pr1.superheat-, −pr2.superheat-, −sr.Ph+, −sr.superheat- |
+| 2 % | 1,111.1 | yes | 2.32 | 60.3 | — |
+| 5 % | 1,143.8 | yes | 14.64 | 60.8 | — |
+| 10 % | 1,198.2 | yes | 59.48 | 61.6 | — |
+| 20 % | 1,307.2 | yes | — | — | — |
+
 ## 8. Constraints
 
 Opening 10–90 % [ASUMSI] (flow 154–3,522 mol/s at the mode I inlet state); liquid at the inlet (subcooling > 0, 30.7 K at mode I); two-phase outlet; superheat ≥ 10 K at the exit of the core it feeds (held in every v10 point); P₁ > P₂. The superheat limit is active in mode I and in every disturbance case; the opening limits are far from the operating range.
@@ -109,11 +124,16 @@ Unit problem: min over the unit's flow of the interface price (step 7), bounded 
 
 ## 12. Self-optimising control
 
-Each candidate CV is held at its setpoint (a superheat at the limit + 1 K back-off), shifted by its measurement error (benchmark noise as in Verheyleweghen & Jäschke: flow 1 %, temperature 1 K, high-side pressure 1 bar; a flow ratio carries √2 % (two flow transmitters)), while every other operating variable of the plant is re-optimised, for the nominal case and four disturbances (seawater 3 and 9 °C, feed ±10 %); loss = J − J*(d). Every point is checked with the site flash.
+Each candidate CV is held at its setpoint (a superheat at the limit + 1 K back-off), shifted by its measurement error (benchmark noise as in Verheyleweghen & Jäschke: flow 1 %, temperature 1 K, low-side pressure 0.2 bar, high-side pressure 1 bar; a flow ratio carries √2 % (two flow transmitters); no candidate here is a low-side pressure), while every other operating variable of the plant is re-optimised, for the nominal case and four disturbances (seawater 3 and 9 °C, feed ±10 %); loss = J − J*(d). Every point is checked with the site flash.
 
-_SOC runs not available._
+| CV | Setpoint | Noise | Valid points | Worst loss, no noise (USD/h) | Worst loss with noise (USD/h) | Worst per case: nominal / sw 3 °C / sw 9 °C / feed −10 % / feed +10 % | Mean (USD/h) | Not valid |
+|---|---|---|---|---|---|---|---|---|
+| R:F.NGPC-MP | 0.105 | 0.001 | 15/15 | 25.31 | 41.49 | 1.2 / 9.2 / 10.4 / 41.5 / 10.1 | 9.10 | — |
+| F.NGPC-MP | 1,089.297 | 10.893 | 15/15 | 143.33 | 158.85 | 0.6 / 7.4 / 8.5 / 158.9 / 122.9 | 51.87 | — |
 
-SOC runs are not available for this unit. The superheat at the limit is the active constraint of this pressure level: held at 11 K (back-off for 1 K noise) it costs about 7.11 USD/h per K, the shadow price. The plant-level CV set for the four free directions is chosen together (WS4).
+Candidates of this unit not yet run in the plant: SH:pr1.
+
+Ranked by worst loss over candidates that are valid in every point: **R:F.NGPC-MP** 41.49 USD/h (no noise 25.31); **F.NGPC-MP** 158.85 USD/h (no noise 143.33). Held as a flow the unit cannot follow a ±10 % feed change (feed −10 % 158.9, feed +10 % 122.9 USD/h); held as a ratio to the feed the worst loss is 41.49 USD/h. The superheat at the limit is the active constraint of this pressure level: held at 11 K (back-off for 1 K noise) it costs about 7.11 USD/h per K, the shadow price. The plant-level CV set for the four free directions is chosen together (WS4).
 
 **Control loops and tuning** (SIMC τ_c = θ against Ziegler–Nichols; `equipment/tools/tuning.py` for the FOPTD loops):
 
@@ -160,3 +180,4 @@ Status: **Confirmed** = a source quote matches the number and its use; **Partial
 | 21 | Drum liquid surface A | 8.0 m² | Not yet | [ASUMSI] no public drum data |
 | 22 | Level loop delay | 3 s | Not yet | [ASUMSI] actuator 2 s + transmitter 1 s |
 | 23 | Level loop SIMC K_c / τ_I | 507.8 %/m / 24.0 s | Partial | Skogestad (2003), J. Process Control 13, 291–309, with the two [ASUMSI] above |
+| 24 | Best single CV of the unit (worst loss with noise) | R:F.NGPC-MP: 41.49 USD/h | Partial | this unit, step 12 (v10 re-optimised, 5 cases × 3 noise points) |
