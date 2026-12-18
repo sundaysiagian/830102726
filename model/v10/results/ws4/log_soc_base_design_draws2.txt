@@ -1,0 +1,9 @@
+[  30 s]   struct rep 0 tight {} extra [] ok True J 18219.95
+[  75 s] region 0 it 0 failed 1 of 30 {'RPC-MP.UA': 0.0488} mean 138.9 max 281.4
+[ 113 s]   draw 0 region 0 failed 1
+[ 138 s]   draw 1 region 0 failed 1
+[ 143 s]   struct rep 13 tight {} extra [] ok True J 18047.82
+[ 144 s] region 13 it 0 failed 0 of 3 {} mean 120.5 max 235.8
+[ 146 s]   draw 0 region 13 failed 0
+[ 148 s]   draw 1 region 13 failed 0
+[ 148 s] SUMMARY {"tested": 33, "feasible": 32, "failed": 1, "mean": 137.13481467321458, "worst": 281.4223706811754, "minimum": 8.286040667517227, "failed_cases": {"10": ["RPC-MP.UA"]}, "soc_json_23": {"tested": 23, "feasible": 23, "mean": 131.585824227197, "worst": 281.4223706811754}, "draws": {"draws": 2, "tested": 66, "feasible": 64, "mean": 147.48281098249686, "worst": 301.16540917670864, "crossed": ["RPC-MP.UA"]}}

@@ -2,7 +2,7 @@
 
     cd model/v10 && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -I ws4_soc.py <level> <policy>
     level  = benchmark | instrument | design
-    policy = base | margins | selectors
+    policy = base | margins | selectors | override
 
 Basis: the region structure of soc_robust.py (Jacobsen & Skogestad 2011 regions, exact local H of Alstad et al. 2009,
 measured active constraints held at limit +- measurement error). Test set: the 33 cases of results/soc.json, each with
@@ -30,6 +30,8 @@ Policies
              unmeasured crossed limits (exchanger area UA, approach dTN) get margins as above.
 The cost of each margin is reported twice: actual (J of the robust reference - J of the region optimum) and predicted
 (shadow price x margin, Lagrange multiplier of the moved limit at the robust reference).
+Error patterns: WS4_DESIGN_DRAWS=k sizes the margins over k extra random patterns per case (seed tag 97);
+WS4_DRAWS=k tests the final design on k fresh patterns (seed tags 98/99).
 A negative loss would mean the reference is not the optimum: the case is re-solved from the operating point.
 """
 import os, sys, json, time, copy, pathlib
@@ -41,6 +43,7 @@ import ws4_common as W
 from soc_robust import *          # Program, resume, load, col, np, LocalR, design_h, check, solve_full, measured, CERR, ...
 
 MAXIT = 8
+DESIGN_DRAWS = int(os.environ.get('WS4_DESIGN_DRAWS', '0'))   # extra error patterns per case used to size the margins
 DRAWS = int(os.environ.get('WS4_DRAWS', '0'))   # extra random error patterns per case for the final design
 SAFETY = 1.05                     # margin = 1.05 x deviation of the operating point from the reference value
 import soc_region
@@ -294,6 +297,18 @@ def main():
             for n, r in res.items():
                 for i, v in r.get('crossed_idx', {}).items():
                     worst[i] = max(worst.get(i, 0.), v)
+            dfail = 0
+            for k in range(DESIGN_DRAWS):               # design patterns (seed tag 97), separate from the test draws (98/99)
+                def sgn_d(n, i, k=k):
+                    return float(np.random.default_rng(np.random.SeedSequence([SIGNS_SEED, 97, k, n, i])).choice([-1., 1.]))
+                for n in members:
+                    ns = np.random.default_rng(np.random.SeedSequence([SIGNS_SEED, 96, k, n])).choice([-1., 1.], len(S0.L.names))
+                    r = evaluate(n, tight, sel_rows, ns=ns, sgn=sgn_d)
+                    dfail += r['status'] != 'compared'
+                    for i, v in r.get('crossed_idx', {}).items():
+                        worst[i] = max(worst.get(i, 0.), v)
+            if DESIGN_DRAWS:
+                log('  design patterns', DESIGN_DRAWS, 'failed', dfail)
             nfail = sum(r['status'] != 'compared' for r in res.values())
             L = [r['loss'] for r in res.values() if r['status'] == 'compared']
             hist.append(dict(iteration=it, margins={P0.names[i]: v for i, v in tight.items()}, selectors=[P0.names[i] for i in sel_rows],
@@ -406,7 +421,7 @@ def main():
         summ['draws'] = dict(draws=DRAWS, tested=len(draws), feasible=len(dv), mean=float(np.mean(dv)) if dv else None,
                              worst=float(max(dv)) if dv else None,
                              crossed=sorted({k for x in draws if x['status'] != 'compared' for k in (x.get('crossed') or {'status: ' + x['status']: 0})}))
-    W.save(f'soc_{POLICY}_{LEVEL}' + (f'_draws{DRAWS}' if DRAWS else ''), dict(draws=draws, method=__doc__, command='cd model/v10 && ' + (f'WS4_DRAWS={DRAWS} ' if DRAWS else '') + f'python3 -I ws4_soc.py {LEVEL} {POLICY}', level=LEVEL,
+    W.save(f'soc_{POLICY}_{LEVEL}' + (f'_design{DESIGN_DRAWS}' if DESIGN_DRAWS else '') + (f'_draws{DRAWS}' if DRAWS else ''), dict(draws=draws, method=__doc__, command='cd model/v10 && ' + (f'WS4_DESIGN_DRAWS={DESIGN_DRAWS} ' if DESIGN_DRAWS else '') + (f'WS4_DRAWS={DRAWS} ' if DRAWS else '') + f'python3 -I ws4_soc.py {LEVEL} {POLICY}', level=LEVEL,
                                          policy=POLICY, constraint_errors=CERR, summary=summ, regions=out_regions, cases=rr))
     log('SUMMARY', json.dumps({k: v for k, v in summ.items()}, default=W._scalar))
 
