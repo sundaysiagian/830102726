@@ -30,7 +30,8 @@ Code: `model/v10/ws3_core.py` (decomposition), `ws3_run.py` (cases, held interfa
    unit) and a central finite difference of the coupled optimum with copy k offset by ±e (steps: 0.01 K,
    0.5 mol/s, 0.005 bar). The plant price of y (all users) by a finite difference of the plant optimum with y held.
 
-Cases (seawater is a disturbance, AGENT-BRIEF / PLAN §0): mode I (Tsw 12 °C), Tsw 9 and 15 °C, feed ±5 %.
+Cases (seawater is a disturbance, AGENT-BRIEF / PLAN §0): mode I (Tsw 12 °C), Tsw 9 and 15 °C, feed ±5 % (size of the
+feed step [ASUMSI], chosen as a moderate throughput disturbance; no published feed-variation range is used).
 
 ## Results
 
@@ -59,7 +60,7 @@ J_LR is the same in every case: the LR motor (32 MW) is at its limit in all five
   Y held gives the same J to 1e-6 USD/h (e.g. Tsw 9 °C: 17,643.150 both ways), the check that the held problem
   separates.
 - **feed +5 %** (`diag.json`): with Y held at mode I (flows +5 %), the LR loop is infeasible: the LR motor
-  constraint would need 34.97 against its bound 32.99 (v10's 32 MW rating), found by releasing the binding
+  constraint would need 34.97 against its bound 32.99 MWe (v10's 32 MW shaft rating / motor efficiency 0.97 [ASUMSI]), found by releasing the binding
   limits one at a time. Only the grouping that lets PR and LR set Tng2, F.lr, lr.Ph together is feasible.
 - **feed −5 %**: the PR subsystem solved alone from the mode I phase regime stops infeasible (also on a
   continuation path, at 60 % of the way, `cases.json` `held_at_nominal_path`); rebuilding the model at the held point with the phase
@@ -76,14 +77,14 @@ J_LR is the same in every case: the LR motor (32 MW) is at its limit in all five
 | mode I (start: optimum Y, prices zero) | ρ doubled when the residual has not halved in 5 it. | 120 | 6.4e-7 | −0.0006 (within the 0.01 tolerance) | 18,219.952 | converged |
 | mode I | residual balancing, then doubling after it. 150 | 250 | 2.4e-6 | −0.001 | 18,219.951 | tolerance not met |
 | Tsw 9 °C (start: mode I Y and prices) | residual balancing, then doubling | 250 | 7e-9 | +0.78 | 17,641.549 | stalled: ρ = 1024 freezes ȳ |
-| Tsw 15 °C (same start) | residual balancing, then doubling | 250 | 7e-9 | +0.79 | 18,832.848 | stalled, as Tsw 9 |
+| Tsw 15 °C (same start) | residual balancing, then doubling | 250 | 7e-9 | +0.79 | 18,832.848 | stalled: ρ = 512 freezes ȳ |
 | Tsw 9 °C (same start) | residual balancing, ρ ≤ 64 (ρ settles at 0.125) | 1086 | 1.0e-6 | +0.0002 | 17,640.772 | converged |
 | Tsw 15 °C (same start) | residual balancing, ρ ≤ 64 (ρ settles at 0.125) | 1050 | 1.0e-6 | +0.0003 | 18,832.060 | converged |
 | feed −5 % | residual balancing | 48 (run interrupted) | 8.3e-4 | +20.8 | 17,055.92 | not finished |
 
 The assembled plant point (subsystem parts put together at ȳ) has a constraint violation that falls with the
 consensus residual (1e-8 at 7e-9), so every stalled run still ends at a feasible plant point; its cost is above
-J*, never below. With a large ρ the coordinator moves ȳ by about λ/ρ per iteration, which is why the disturbed
+J*; below J* only within the consensus tolerance (mode I runs −0.0006 and −0.001 USD/h at violation 2–5e-6). With a large ρ the coordinator moves ȳ by about λ/ρ per iteration, which is why the disturbed
 runs stop 0.78 USD/h short; keeping ρ small lets ȳ keep moving towards the optimum: both disturbed cases then converge to J* (≈ 650 s each).
 At the converged point ȳ is within 0.005 K and 0.004 bar of the optimum interfaces; F.sr is within 1 mol/s
 (of 6,100), where the cost is flat (price ≤ 0.9 USD/h per mol/s).
@@ -130,7 +131,7 @@ re-optimised. Multiplier and finite difference agree to ≤ 0.002 USD/h per unit
   seawater, +12.65 USD/h or infeasible for feed +5 % and +25 to +112 USD/h for feed −5 %. PR+LR | SR is the
   cheapest split in every case, consistent with the two-way PR–LR coupling through Tng2 / F.lr / lr.Ph.
 - With the interface prices the loops' separate problems reproduce J*: mode I to 6e-4 USD/h, Tsw 9 and 15 °C to
-  3e-4 USD/h, never below J*.
+  3e-4 USD/h: within ±6e-4 USD/h of J* (mode I −0.0006 at violation 2e-6; disturbed cases above J*).
 
 ## Open
 
@@ -145,7 +146,7 @@ re-optimised. Multiplier and finite difference agree to ≤ 0.002 USD/h per unit
 | interface set | Y = {Tng2, Tng3, F.lr, F.sr, lr.Ph, sr.Ph} + the boundary state blocks they fix | smallest set whose removal splits the v10 incidence graph into exactly the three loops | a larger set splits finer (per exchanger), more prices |
 | nominal held interfaces for disturbed cases | mode I values, flows scaled with the feed ratio | what a loop-by-loop operation without coordination would hold | other nominals give other coupling costs; the sign is unchanged (≥ 0) |
 | feed −5 % held solve | rebuilt plant model at the held Y (phase regime updated) instead of the subsystem solve from the mode I regime | the subsystem solve fails only because its phase regime is fixed at mode I; with Y held the plant problem separates, so the rebuilt plant optimum is the sum of the separate optima | feed −5 % would be reported infeasible |
-| ADMM ρ schedule for disturbed cases | residual balancing with ρ ≤ 64 next to the original schedule | the original schedule drives ρ to 1024 and freezes ȳ 0.78 USD/h above J* | stalled result only |
+| ADMM ρ schedule for disturbed cases | residual balancing with ρ ≤ 64 next to the original schedule | the original schedule drives ρ to 512–1024 and freezes ȳ 0.78 USD/h above J* | stalled result only |
 | prices at an active bound | report the plant finite difference as the price of the sr.Ph ≤ 60 bar limit; copy multipliers carry a quarter share | redundant bounds on ȳ and copies split the bound multiplier | a per-copy multiplier read alone understates the price of the limit by a factor 4 |
 
 ## Reproduce
