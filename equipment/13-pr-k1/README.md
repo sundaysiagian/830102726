@@ -102,7 +102,7 @@ J_unit(P₂) = CE · W(P₂; inlet) + price(P₂). The price of an interface var
 |---|---|---|---|---|---|---|
 | outlet | pr.Pm | 0.2500 | 7/7 | -1.22 / 124.5 | -477.36 / 83.9 | 3.6461 |
 | inlet | pr.Pl | 0.1000 | 6/7 | 4.55 / 839.7 | 941.47 / 2,618.0 | -7.1745 |
-| flow | F.pr2 | 27.2352 | 7/7 | -0.00 / 0.0 | -0.63 / 0.0 | 0.0049 |
+| flow | F.pr2 | 27.2352 | 7/7 | 0.00 / 0.0 | -0.63 / 0.0 | 0.0049 |
 
 Units: USD/h per bar (per mol/s for flows) and per bar² (per (mol/s)²).
 
@@ -151,14 +151,14 @@ Each candidate CV of the casing is held at its nominal value, shifted by its mea
 
 | CV | Setpoint | Noise | Valid points | Worst loss, no noise (USD/h) | Worst loss with noise (USD/h) | Worst per case: nominal / sw 3 °C / sw 9 °C / feed −10 % / feed +10 % | Mean (USD/h) | Not valid |
 |---|---|---|---|---|---|---|---|---|
-| pr.Pm | 8.561 | 0.200 | 15/15 | 143.21 | 222.50 | 2.5 / 12.4 / 14.1 / 222.5 / 45.3 | 36.72 | — |
-| PR1.T2 | 298.003 | 1.000 | 12/15 | 4.19 | 9.42 | 1.0 / 8.3 / 9.4 / — / 7.5 | 3.28 | feed-10 +0, feed-10 +1, feed-10 -1 |
+| PR1.T2 | 298.003 | 1.000 | 15/15 | 16.85 | 25.33 | 1.0 / 8.3 / 9.4 / 25.3 / 7.5 | 6.12 | — |
+| pr.Pm | 8.561 | 0.200 | 15/15 | 55.64 | 75.13 | 2.5 / 12.4 / 14.1 / 75.1 / 45.3 | 21.06 | — |
+| F.pr2 | 5,447.049 | 54.470 | 15/15 | 96.75 | 111.63 | 0.4 / 4.2 / 5.1 / 102.4 / 111.6 | 38.57 | — |
 | R:F.pr2 | 0.527 | 0.007 | 12/15 | 7.84 | 14.94 | 0.7 / 5.2 / 6.3 / — / 14.9 | 3.73 | feed-10 +0, feed-10 +0.00746, feed-10 -0.00746 |
 | pr.Pm/pr.Pl | 2.943 | 0.214 | 8/15 | 3.06 | 23.35 | 0.0 / 18.7 / 23.3 / — / 7.6 | 7.11 | nominal +0.214, nominal -0.214, Tsw9 -0.214, feed-10 +0 … |
-| pr.Pl | 2.909 | 0.200 | 9/15 | 0.50 | 29.66 | 17.7 / 24.5 / 28.6 / 29.7 / 0.0 | 12.61 | nominal -0.2, Tsw9 +0.2, feed-10 +0, feed-10 -0.2 … |
-| F.pr2 | 5,447.049 | 54.470 | 12/15 | 96.75 | 111.63 | 0.4 / 4.2 / 5.1 / — / 111.6 | 25.68 | feed-10 +0, feed-10 +54.5, feed-10 -54.5 |
+| pr.Pl | 2.909 | 0.200 | 12/15 | 75.89 | 146.88 | 17.7 / 24.5 / 28.6 / 146.9 / 0.0 | 29.31 | Tsw9 +0.2, feed+10 +0, feed+10 +0.2 |
 
-Ranked by worst loss over the points that are all valid: **pr.Pm** 222.50 USD/h (no noise 143.21). Candidates with points that are not valid (the hold is infeasible there, e.g. beyond a plant limit, or IPOPT found no verified optimum on the fast path or after a rebuild): PR1.T2 (12/15), R:F.pr2 (12/15), pr.Pm/pr.Pl (8/15), pr.Pl (9/15), F.pr2 (12/15). A casing flow held at its nominal value cannot follow a ±10 % feed change (F.pr2: feed −10 % —, feed +10 % 111.6 USD/h, blank = not valid); held as a ratio to the feed (ratio control, R:F.pr2) the worst loss is 14.94 USD/h (12/15 valid). The suction pressure pr.Pl is pinned in the plant by the exchanger UA and superheat limits (its price curvature in step 7 is large), so holding it costs much more under noise than holding a free-direction variable. This is the casing's own SOC: one CV of the casing held, the rest of the plant optimal; the plant-level CV set for the four free directions is chosen together (model/v10/results/loop_*_soc.json, WS4).
+Ranked by worst loss over the points that are all valid: **PR1.T2** 25.33 USD/h (no noise 16.85); **pr.Pm** 75.13 USD/h (no noise 55.64); **F.pr2** 111.63 USD/h (no noise 96.75). Candidates with points that are not valid (the hold is infeasible there, e.g. beyond a plant limit, or IPOPT found no verified optimum on the fast path or after a rebuild): R:F.pr2 (12/15), pr.Pm/pr.Pl (8/15), pr.Pl (12/15). A casing flow held at its nominal value cannot follow a ±10 % feed change (F.pr2: feed −10 % 102.4, feed +10 % 111.6 USD/h, blank = not valid); held as a ratio to the feed (ratio control, R:F.pr2) the worst loss is 14.94 USD/h (12/15 valid). The suction pressure pr.Pl is pinned in the plant by the exchanger UA and superheat limits (its price curvature in step 7 is large), so holding it costs much more under noise than holding a free-direction variable. This is the casing's own SOC: one CV of the casing held, the rest of the plant optimal; the plant-level CV set for the four free directions is chosen together (model/v10/results/loop_*_soc.json, WS4). For the PR train the casing's own candidates that stay valid include P_PR,m (also the MP evaporator pressure, a free direction): worst 75.1 USD/h, set by feed −10 % where the optimal P_PR,m moves by about 1 bar.
 
 **Control loops and tuning** (FOPTD models, SIMC τ_c = θ against Ziegler–Nichols; `equipment/tools/tuning.py`):
 
@@ -213,5 +213,5 @@ Status: **Confirmed** = a source quote matches the number and its use; **Partial
 | 19 | Drive and transmitter delays; recycle valve; power dynamics | 1.0 + 0.5 s; τ 1.0 s, θ 0.3 s; τ 2.0 s, θ 0.5 s | Not yet | [ASUMSI] |
 | 20 | Interface price of P₂ (plant J*: slope, curvature) | -1.22 USD/h/bar, 124.5 USD/h/bar² | Partial | v10, 7 valid held-P₂ points (equipment/tools/ws2b/runs/prices.json) |
 | 21 | Unit optimum P₂ (inlet response) | 8.5711 bar a (plant 8.5612) | Partial | IPOPT on the unit problem, grid-checked |
-| 22 | Best single CV of the casing (step 12) | pr.Pm = 8.561, worst loss 222.50 USD/h | Partial | v10 plant runs, 5 cases × 3 noise levels |
+| 22 | Best single CV of the casing (step 12) | PR1.T2 = 298.003, worst loss 25.33 USD/h | Partial | v10 plant runs, 5 cases × 3 noise levels |
 
