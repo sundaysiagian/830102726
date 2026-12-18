@@ -20,7 +20,7 @@ _18 Dec 18:33 UTC_ All five seawater coolers done (equipment 20-24, twelve steps
 
 ## WS2d
 
-_18 Dec 18:38 UTC_ Wide sweep done (runs/wide.json): feasible ranges of the held unit flows around x*, e.g. F.sr -2..+20 %, F.lr -20..+2 %, F.NGPC-LP -10..+35 %. Expander under disturbances (phi 1, eta 0.80) vs bypass optimum: seawater 3 C 496.6, 9 C 527.0, feed +5 % 556.5 USD/h; feed -5 % lands on another local optimum (188.0, different active set) and is being re-solved by feed continuation. Step 12 SOC running for the six valves (two processes), then SOC with the expander in line.
+_18 Dec 23:35 UTC_ Step 12 in all READMEs 25-31 with closing tables. Best valid CVs: SH:sr 179.3, SH:lr 26.7, SH:pr1 23.0, F.pr2 111.6 USD/h worst loss. SOC open: 25-sr-exp (socexp unfinished), sr.Ph, F.NGPC-LP, SH:pr2, F.pr1; expander feed -5/-10 open. Write-up complete.
 
 ## WS2e
 
@@ -44,7 +44,7 @@ _18 Dec 08:46 UTC_ All six items written in context/model-1812/WS6.md with sourc
 
 ## WS7
 
-_18 Dec 18:49 UTC_ Round 3 committed (3e5d6da). WS1 PASS with notes (all reruns reproduce; 2 multistart points re-solved exactly; closure 2.8e-16; box ok; fixes: feed/S27 sources, Verheyleweghen year, one B-steady number). WS2e PASS with notes after fix: drum.py outputs stale vs code (3 steps.json dof fields, 7 READMEs) - rerun drum.py and commit; closure bounds; thinkstep 2017. WS5 PASS with notes: compare/steps/bench/pytest/soak reproduce, RTF 110 at load 6; add warm Tsw 15 reference cases, mark 4 v10_valid false refs.
+_18 Dec 23:39 UTC_ Round 4: WS2c PASS with notes (reruns reproduce, lr-c/sr-ic/sr-ac steps.json stale by a null Tout2 key; pump efficiency 0.75 does not follow from the cited flow/power (0.49); pr.cond 218.3x0.513=112.0 ok; citation pages). WS3 PASS with notes (tsw9 re-solve exact; sum Jk-J* <= 7e-12; no negative coupling cost; ADMM -0.0006/+0.0002/+0.0003; fix 'never below J*', rho 512, feed 5 % source). WS4 PASS with notes (33/33, 140.1, 283.5, 0.76 from stored file; design base rerun equal except method text; 14/33 rely on the site-replay regime exception; flag 0.4 K in Method and Recommended structure).
 
 ## WS0
 

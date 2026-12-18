@@ -1,0 +1,1102 @@
+{
+ "ws": "WS3",
+ "time": "2026-12-18 23:36:56",
+ "results_paths": [
+  "model/v10/results/ws3"
+ ],
+ "md_paths": [
+  "context/model-1812/WS3.md"
+ ],
+ "tol": {
+  "loss": 0.001,
+  "J": 0.01,
+  "energy_MW": 0.001,
+  "rel": 1e-05,
+  "kW": 1.0,
+  "violation": 1e-06
+ },
+ "json": {
+  "files": 10,
+  "negative_loss": [],
+  "base_J_mismatch": [
+   [
+    "model/v10/results/ws3/admm_feed-5.json",
+    "/J_star",
+    17035.149272420815,
+    -1184.8028410528095
+   ],
+   [
+    "model/v10/results/ws3/admm_tsw15.json",
+    "/J_star",
+    18832.059459761243,
+    612.1073462876193
+   ],
+   [
+    "model/v10/results/ws3/admm_tsw15_cap64.json",
+    "/J_star",
+    18832.059459761243,
+    612.1073462876193
+   ],
+   [
+    "model/v10/results/ws3/admm_tsw9.json",
+    "/J_star",
+    17640.77221939959,
+    -579.1798940740337
+   ],
+   [
+    "model/v10/results/ws3/admm_tsw9_cap64.json",
+    "/J_star",
+    17640.77221939959,
+    -579.1798940740337
+   ],
+   [
+    "model/v10/results/ws3/prices.json",
+    "/tsw9/J_star",
+    17640.77221939959,
+    -579.1798940740337
+   ],
+   [
+    "model/v10/results/ws3/prices.json",
+    "/tsw15/J_star",
+    18832.059459761243,
+    612.1073462876193
+   ],
+   [
+    "model/v10/results/ws3/prices.json",
+    "/feed+5/J_star",
+    19461.697844500988,
+    1241.745731027364
+   ],
+   [
+    "model/v10/results/ws3/prices.json",
+    "/feed-5/J_star",
+    17035.149272420833,
+    -1184.8028410527913
+   ]
+  ],
+  "J_below_Jstar": [
+   [
+    "model/v10/results/ws3/cases.json",
+    "/tsw9/held_at_optimum/assembled/J",
+    17640.772219452214,
+    -579.1798940214103
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/tsw9/held_at_nominal/assembled/J",
+    17643.150171898404,
+    -576.8019415752206
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/tsw9/held_at_nominal/plant_with_Y_held/J",
+    17643.15017208691,
+    -576.801941386715
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/tsw9/groupings_held_at_nominal/PR | LR+SR/J",
+    17643.150172271744,
+    -576.8019412018803
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/tsw9/groupings_held_at_nominal/PR+LR | SR/J",
+    17641.320647758916,
+    -578.6314657147086
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/tsw9/groupings_held_at_nominal/PR | LR | SR/J",
+    17643.150171838,
+    -576.8019416356256
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/tsw9/groupings_held_at_nominal_path/PR+LR | SR/J",
+    17641.32064775916,
+    -578.6314657144649
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/tsw9/held_at_nominal_rebuilt/PR | LR+SR/J",
+    17643.15017231641,
+    -576.8019411572132
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/tsw9/held_at_nominal_rebuilt/PR+LR | SR/J",
+    17641.320647758483,
+    -578.6314657151415
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/tsw9/held_at_nominal_rebuilt/PR | LR | SR/J",
+    17643.150204768295,
+    -576.801908705329
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/feed-5/held_at_optimum/assembled/J",
+    17035.149272422932,
+    -1184.8028410506922
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/feed-5/groupings_held_at_nominal/PR+LR | SR/J",
+    17060.311122518353,
+    -1159.6409909552713
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/feed-5/groupings_held_at_nominal_path/PR+LR | SR/J",
+    17060.31112252877,
+    -1159.6409909448557
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/feed-5/held_at_nominal_rebuilt/PR | LR+SR/J",
+    17128.36236690788,
+    -1091.5897465657436
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/feed-5/held_at_nominal_rebuilt/PR+LR | SR/J",
+    17060.311122515348,
+    -1159.6409909582762
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/feed-5/held_at_nominal_rebuilt/PR | LR | SR/J",
+    17147.582420560495,
+    -1072.3696929131293
+   ]
+  ],
+  "closure_fields": [
+   [
+    "model/v10/results/ws3/cases.json",
+    "/modeI/held_at_optimum/sub/PR/violation",
+    4.680380527588568e-09,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/modeI/held_at_optimum/sub/LR/violation",
+    4.680380527588568e-09,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/modeI/held_at_optimum/sub/SR/violation",
+    1.1777288477787806e-08,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/modeI/held_at_optimum/assembled/violation",
+    1.1777288477787806e-08,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/tsw9/held_at_optimum/sub/PR/violation",
+    4.180776613793569e-09,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/tsw9/held_at_optimum/sub/LR/violation",
+    4.180776613793569e-09,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/tsw9/held_at_optimum/sub/SR/violation",
+    1.1776720043599198e-08,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/tsw9/held_at_optimum/assembled/violation",
+    1.1776720043599198e-08,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/tsw9/held_at_nominal/sub/PR/violation",
+    4.680380527588568e-09,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/tsw9/held_at_nominal/sub/LR/violation",
+    4.680380527588568e-09,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/tsw9/held_at_nominal/sub/SR/violation",
+    1.1774147878895747e-08,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/tsw9/held_at_nominal/assembled/violation",
+    1.1774147878895747e-08,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/tsw9/held_at_nominal_path/sub/PR/result/violation",
+    4.680380527588568e-09,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/tsw9/held_at_nominal_path/sub/SR/result/violation",
+    1.177369313154486e-08,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/tsw15/held_at_optimum/sub/PR/violation",
+    4.926690166939807e-09,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/tsw15/held_at_optimum/sub/LR/violation",
+    4.926690166939807e-09,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/tsw15/held_at_optimum/sub/SR/violation",
+    1.1785999731728225e-08,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/tsw15/held_at_optimum/assembled/violation",
+    1.1785999731728225e-08,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/tsw15/held_at_nominal/sub/PR/violation",
+    4.680380527588568e-09,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/tsw15/held_at_nominal/sub/LR/violation",
+    4.680380527588568e-09,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/tsw15/held_at_nominal/sub/SR/violation",
+    1.177721742351423e-08,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/tsw15/held_at_nominal/assembled/violation",
+    1.177721742351423e-08,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/tsw15/held_at_nominal_path/sub/PR/result/violation",
+    4.680380527588568e-09,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/tsw15/held_at_nominal_path/sub/SR/result/violation",
+    1.1777501640608534e-08,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/feed+5/held_at_optimum/sub/PR/violation",
+    5.145771808656718e-09,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/feed+5/held_at_optimum/sub/LR/violation",
+    5.145771808656718e-09,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/feed+5/held_at_optimum/sub/SR/violation",
+    1.1785374454120756e-08,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/feed+5/held_at_optimum/assembled/violation",
+    1.1785374454120756e-08,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/feed+5/held_at_nominal/sub/PR/violation",
+    4.680380527588568e-09,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/feed+5/held_at_nominal/sub/LR/violation",
+    6.119504897399093e-05,
+    1e-06,
+    false
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/feed+5/held_at_nominal/sub/SR/violation",
+    1.1774318409152329e-08,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/feed+5/held_at_nominal/assembled/violation",
+    6.119504897399093e-05,
+    1e-06,
+    false
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/feed+5/held_at_nominal_path/sub/PR/result/violation",
+    4.680380527588568e-09,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/feed+5/held_at_nominal_path/sub/SR/result/violation",
+    1.1788586107286392e-08,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/feed-5/held_at_optimum/sub/PR/violation",
+    3.4683296235016314e-09,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/feed-5/held_at_optimum/sub/LR/violation",
+    3.4683296235016314e-09,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/feed-5/held_at_optimum/sub/SR/violation",
+    1.177046726752451e-08,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/feed-5/held_at_optimum/assembled/violation",
+    1.177046726752451e-08,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/feed-5/held_at_nominal/sub/PR/violation",
+    0.00014287179291815576,
+    1e-06,
+    false
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/feed-5/held_at_nominal/sub/LR/violation",
+    4.680380527588568e-09,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/feed-5/held_at_nominal/sub/SR/violation",
+    4.680380527588568e-09,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/feed-5/held_at_nominal/assembled/violation",
+    0.00014287179291815576,
+    1e-06,
+    false
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/feed-5/held_at_nominal_path/sub/PR/result/violation",
+    4.195563008124736e-09,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/feed-5/held_at_nominal_path/sub/LR/result/violation",
+    4.680380527588568e-09,
+    1e-06,
+    true
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/feed-5/held_at_nominal_path/sub/SR/result/violation",
+    4.680380527588568e-09,
+    1e-06,
+    true
+   ]
+  ],
+  "closure_fail": [
+   [
+    "model/v10/results/ws3/cases.json",
+    "/feed+5/held_at_nominal/sub/LR/violation",
+    6.119504897399093e-05,
+    1e-06,
+    false
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/feed+5/held_at_nominal/assembled/violation",
+    6.119504897399093e-05,
+    1e-06,
+    false
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/feed-5/held_at_nominal/sub/PR/violation",
+    0.00014287179291815576,
+    1e-06,
+    false
+   ],
+   [
+    "model/v10/results/ws3/cases.json",
+    "/feed-5/held_at_nominal/assembled/violation",
+    0.00014287179291815576,
+    1e-06,
+    false
+   ]
+  ],
+  "unreadable": []
+ },
+ "markdown_unsourced": [
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 17,
+   "numbers": [
+    "465",
+    "473, 169, 124"
+   ],
+   "text": "boundaries 2 and 3) leaves exactly three connected components: the PR, LR and SR loops (465\u2013473, 169, 124"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 28,
+   "numbers": [
+    "0.01 USD"
+   ],
+   "text": "coordinator averages, prices updated; converged when copies agree to 1e-6 (scaled) and |\u03a3J_k \u2212 J*| < 0.01 USD/h."
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 30,
+   "numbers": [
+    "0.01 K"
+   ],
+   "text": "unit) and a central finite difference of the coupled optimum with copy k offset by \u00b1e (steps: 0.01 K,"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 31,
+   "numbers": [
+    "0.5 mol",
+    "0.005 bar"
+   ],
+   "text": "0.5 mol/s, 0.005 bar). The plant price of y (all users) by a finite difference of the plant optimum with y held."
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 41,
+   "numbers": [
+    "18,219.95",
+    "7,246.30",
+    "4,178.93",
+    "6,794.72",
+    "18,219.95"
+   ],
+   "text": "| mode I | 18,219.95 | 7,246.30 | 4,178.93 | 6,794.72 | 4e-12 | 18,219.95 (gap \u22122e-9) |"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 42,
+   "numbers": [
+    "9 \u00b0C",
+    "17,640.77",
+    "6,721.70",
+    "4,178.93",
+    "6,740.14",
+    "17,640.77"
+   ],
+   "text": "| Tsw 9 \u00b0C | 17,640.77 | 6,721.70 | 4,178.93 | 6,740.14 | 4e-12 | 17,640.77 (5e-8) |"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 43,
+   "numbers": [
+    "15 \u00b0C",
+    "18,832.06",
+    "7,802.71",
+    "4,178.93",
+    "6,850.42",
+    "18,832.06"
+   ],
+   "text": "| Tsw 15 \u00b0C | 18,832.06 | 7,802.71 | 4,178.93 | 6,850.42 | 7e-12 | assembled 18,832.06; LR subsystem solver stops \"Error_In_Step_Computation\" at the optimum it "
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 44,
+   "numbers": [
+    "5 %",
+    "19,461.70",
+    "8,053.90",
+    "4,178.93",
+    "7,228.87",
+    "19,461.70"
+   ],
+   "text": "| feed +5 % | 19,461.70 | 8,053.90 | 4,178.93 | 7,228.87 | 0 | 19,461.70 (7e-9) |"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 45,
+   "numbers": [
+    "5 %",
+    "17,035.15",
+    "6,476.98",
+    "4,178.93",
+    "6,379.24",
+    "17,035.15"
+   ],
+   "text": "| feed \u22125 % | 17,035.15 | 6,476.98 | 4,178.93 | 6,379.24 | 4e-12 | 17,035.15 (2e-9) |"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 47,
+   "numbers": [
+    "32 MW",
+    "12"
+   ],
+   "text": "J_LR is the same in every case: the LR motor (32 MW) is at its limit in all five (same active set, 12 constraints)."
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 53,
+   "numbers": [
+    "9 \u00b0C",
+    "2.38",
+    "2.38",
+    "0.55"
+   ],
+   "text": "| Tsw 9 \u00b0C | +2.38 | +2.38 | +0.55 |"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 54,
+   "numbers": [
+    "15 \u00b0C",
+    "2.81",
+    "2.81",
+    "0.60"
+   ],
+   "text": "| Tsw 15 \u00b0C | +2.81 | +2.81 | +0.60 |"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 55,
+   "numbers": [
+    "5 %",
+    "12.65"
+   ],
+   "text": "| feed +5 % | infeasible | not solved (max. iterations) | +12.65 |"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 56,
+   "numbers": [
+    "5 %",
+    "112.43",
+    "93.21",
+    "25.16"
+   ],
+   "text": "| feed \u22125 % | +112.43 | +93.21 | +25.16 |"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 59,
+   "numbers": [
+    "9 \u00b0C",
+    "17,643.150"
+   ],
+   "text": "Y held gives the same J to 1e-6 USD/h (e.g. Tsw 9 \u00b0C: 17,643.150 both ways), the check that the held problem"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 62,
+   "numbers": [
+    "34.97",
+    "32.99",
+    "32 MW"
+   ],
+   "text": "constraint would need 34.97 against its bound 32.99 (v10's 32 MW rating), found by releasing the binding"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 64,
+   "numbers": [
+    "5 %"
+   ],
+   "text": "- **feed \u22125 %**: the PR subsystem solved alone from the mode I phase regime stops infeasible (also on a"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 68,
+   "numbers": [
+    "222.18 K",
+    "21.24 bar"
+   ],
+   "text": "optimum has 222.18 K and 21.24 bar."
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 69,
+   "numbers": [
+    "9 \u00b0C"
+   ],
+   "text": "- Tsw 9 \u00b0C, PR+LR | SR: the rebuilt solve flags its end point as outside the phase-regime check (`valid` false);"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 70,
+   "numbers": [
+    "17,641.32"
+   ],
+   "text": "the subsystem solve at the same held Y gives the same J (17,641.32) with every check passed."
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 76,
+   "numbers": [
+    "120",
+    "6.4",
+    "\u22120.0006",
+    "0.01",
+    "18,219.952"
+   ],
+   "text": "| mode I (start: optimum Y, prices zero) | \u03c1 doubled when the residual has not halved in 5 it. | 120 | 6.4e-7 | \u22120.0006 (within the 0.01 tolerance) | 18,219.952"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 77,
+   "numbers": [
+    "150",
+    "250",
+    "2.4",
+    "\u22120.001",
+    "18,219.951"
+   ],
+   "text": "| mode I | residual balancing, then doubling after it. 150 | 250 | 2.4e-6 | \u22120.001 | 18,219.951 | tolerance not met |"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 79,
+   "numbers": [
+    "15 \u00b0C",
+    "250",
+    "0.79",
+    "18,832.848"
+   ],
+   "text": "| Tsw 15 \u00b0C (same start) | residual balancing, then doubling | 250 | 7e-9 | +0.79 | 18,832.848 | stalled, as Tsw 9 |"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 80,
+   "numbers": [
+    "9 \u00b0C",
+    "64",
+    "0.125",
+    "1086",
+    "1.0",
+    "0.0002"
+   ],
+   "text": "| Tsw 9 \u00b0C (same start) | residual balancing, \u03c1 \u2264 64 (\u03c1 settles at 0.125) | 1086 | 1.0e-6 | +0.0002 | 17,640.772 | converged |"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 81,
+   "numbers": [
+    "15 \u00b0C",
+    "64",
+    "0.125",
+    "1050",
+    "1.0",
+    "0.0003"
+   ],
+   "text": "| Tsw 15 \u00b0C (same start) | residual balancing, \u03c1 \u2264 64 (\u03c1 settles at 0.125) | 1050 | 1.0e-6 | +0.0003 | 18,832.060 | converged |"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 82,
+   "numbers": [
+    "5 %",
+    "48",
+    "8.3",
+    "20.8",
+    "17,055.92"
+   ],
+   "text": "| feed \u22125 % | residual balancing | 48 (run interrupted) | 8.3e-4 | +20.8 | 17,055.92 | not finished |"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 87,
+   "numbers": [
+    "0.78 USD",
+    "650"
+   ],
+   "text": "runs stop 0.78 USD/h short; keeping \u03c1 small lets \u0233 keep moving towards the optimum: both disturbed cases then converge to J* (\u2248 650 s each)."
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 88,
+   "numbers": [
+    "0.005 K",
+    "0.004 bar"
+   ],
+   "text": "At the converged point \u0233 is within 0.005 K and 0.004 bar of the optimum interfaces; F.sr is within 1 mol/s"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 89,
+   "numbers": [
+    "6,100",
+    "0.9 USD"
+   ],
+   "text": "(of 6,100), where the cost is flat (price \u2264 0.9 USD/h per mol/s)."
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 94,
+   "numbers": [
+    "0.002 USD"
+   ],
+   "text": "re-optimised. Multiplier and finite difference agree to \u2264 0.002 USD/h per unit for every copy except sr.Ph"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 95,
+   "numbers": [
+    "15 \u00b0C",
+    "5 %"
+   ],
+   "text": "(mode I values; Tsw 9 / 15 \u00b0C and feed \u00b15 % in the file)."
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 99,
+   "numbers": [
+    "260.20",
+    "260.20"
+   ],
+   "text": "| Tng2 (K) | PR \u2192 LR | +260.20 | +260.20 | yes: LR's F.lr and lr.Ph enter PR (LR stream precooled in the PR exchangers) |"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 100,
+   "numbers": [
+    "\u2212260.20",
+    "\u2212260.20"
+   ],
+   "text": "| Tng2 (K) | PR (own copy) | \u2212260.20 | \u2212260.20 | |"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 101,
+   "numbers": [
+    "277.08",
+    "277.08"
+   ],
+   "text": "| Tng3 (K) | LR \u2192 SR | +277.08 | +277.08 | yes: SR's F.sr and sr.Ph enter LR (SR stream precooled in LCHX) |"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 102,
+   "numbers": [
+    "\u2212277.08",
+    "\u2212277.08"
+   ],
+   "text": "| Tng3 (K) | LR (own copy) | \u2212277.08 | \u2212277.08 | |"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 103,
+   "numbers": [
+    "0.6057",
+    "0.6057"
+   ],
+   "text": "| F.lr (mol/s) | LR \u2192 PR | +0.6057 | +0.6057 | is itself the downstream variable in PR |"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 104,
+   "numbers": [
+    "\u22120.6057",
+    "\u22120.6057"
+   ],
+   "text": "| F.lr (mol/s) | LR (own copy) | \u22120.6057 | \u22120.6057 | |"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 105,
+   "numbers": [
+    "\u2212131.55",
+    "\u2212131.55"
+   ],
+   "text": "| lr.Ph (bar) | LR \u2192 PR | \u2212131.55 | \u2212131.55 | is itself the downstream variable in PR |"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 106,
+   "numbers": [
+    "131.55",
+    "131.55"
+   ],
+   "text": "| lr.Ph (bar) | LR (own copy) | +131.55 | +131.55 | |"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 107,
+   "numbers": [
+    "0.3405",
+    "0.3405"
+   ],
+   "text": "| F.sr (mol/s) | SR \u2192 PR | +0.3405 | +0.3405 | is itself the downstream variable in PR |"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 108,
+   "numbers": [
+    "0.4912",
+    "0.4912"
+   ],
+   "text": "| F.sr (mol/s) | SR \u2192 LR | +0.4912 | +0.4912 | is itself the downstream variable in LR |"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 109,
+   "numbers": [
+    "\u22120.8317",
+    "\u22120.8317"
+   ],
+   "text": "| F.sr (mol/s) | SR (own copy) | \u22120.8317 | \u22120.8317 | |"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 110,
+   "numbers": [
+    "15.97",
+    "17.87",
+    "60 bar"
+   ],
+   "text": "| sr.Ph (bar) | SR \u2192 PR | +15.97 | +17.87 | at its 60 bar limit, see below |"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 111,
+   "numbers": [
+    "\u221258.31",
+    "\u221256.42",
+    "60 bar"
+   ],
+   "text": "| sr.Ph (bar) | SR \u2192 LR | \u221258.31 | \u221256.42 | at its 60 bar limit |"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 112,
+   "numbers": [
+    "40.44",
+    "42.34",
+    "60 bar"
+   ],
+   "text": "| sr.Ph (bar) | SR (own copy) | +40.44 | +42.34 | at its 60 bar limit |"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 116,
+   "numbers": [
+    "60 bar",
+    "\u22127.58 USD",
+    "9 \u00b0C"
+   ],
+   "text": "- sr.Ph sits at its 60 bar upper bound. The plant price of that limit is \u22127.58 USD/h per bar (mode I; Tsw 9 \u00b0C"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 117,
+   "numbers": [
+    "\u22125.77",
+    "15 \u00b0C",
+    "\u22129.54",
+    "5 %",
+    "\u221211.71",
+    "5 %"
+   ],
+   "text": "\u22125.77, Tsw 15 \u00b0C \u22129.54, feed +5 % \u221211.71, feed \u22125 % \u22123.96), from the plant optimum with sr.Ph held at 60 \u00b1 0.005"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 120,
+   "numbers": [
+    "1.89"
+   ],
+   "text": "finite difference differs from its multiplier by the same +1.89 (its own bound share)."
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 129,
+   "numbers": [
+    "0.55",
+    "2.81 USD",
+    "3 \u00b0C"
+   ],
+   "text": "optimising the loops separately with fixed interfaces gives J*: the gap is +0.55 to +2.81 USD/h for \u00b13 \u00b0C"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 130,
+   "numbers": [
+    "12.65 USD",
+    "5 %",
+    "25",
+    "112 USD",
+    "5 %"
+   ],
+   "text": "seawater, +12.65 USD/h or infeasible for feed +5 % and +25 to +112 USD/h for feed \u22125 %. PR+LR | SR is the"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 132,
+   "numbers": [
+    "15 \u00b0C"
+   ],
+   "text": "- With the interface prices the loops' separate problems reproduce J*: mode I to 6e-4 USD/h, Tsw 9 and 15 \u00b0C to"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 137,
+   "numbers": [
+    "5 %",
+    "5 %"
+   ],
+   "text": "- ADMM for feed +5 % / \u22125 % not run to the end."
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 138,
+   "numbers": [
+    "15 \u00b0C"
+   ],
+   "text": "- Tsw 15 \u00b0C: the LR subsystem solver started at the case optimum stops with \"Error_In_Step_Computation\""
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 139,
+   "numbers": [
+    "18,832.06"
+   ],
+   "text": "(the assembled point is the optimum, 18,832.06); not investigated further."
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 147,
+   "numbers": [
+    "5 %",
+    "5 %"
+   ],
+   "text": "| feed \u22125 % held solve | rebuilt plant model at the held Y (phase regime updated) instead of the subsystem solve from the mode I regime | the subsystem solve fa"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 148,
+   "numbers": [
+    "64",
+    "1024",
+    "0.78 USD"
+   ],
+   "text": "| ADMM \u03c1 schedule for disturbed cases | residual balancing with \u03c1 \u2264 64 next to the original schedule | the original schedule drives \u03c1 to 1024 and freezes \u0233 0.78"
+  },
+  {
+   "file": "context/model-1812/WS3.md",
+   "line": 149,
+   "numbers": [
+    "60 bar"
+   ],
+   "text": "| prices at an active bound | report the plant finite difference as the price of the sr.Ph \u2264 60 bar limit; copy multipliers carry a quarter share | redundant bo"
+  }
+ ],
+ "fail": [
+  "base J differs ['model/v10/results/ws3/admm_feed-5.json', '/J_star', 17035.149272420815, -1184.8028410528095]",
+  "base J differs ['model/v10/results/ws3/admm_tsw15.json', '/J_star', 18832.059459761243, 612.1073462876193]",
+  "base J differs ['model/v10/results/ws3/admm_tsw15_cap64.json', '/J_star', 18832.059459761243, 612.1073462876193]",
+  "base J differs ['model/v10/results/ws3/admm_tsw9.json', '/J_star', 17640.77221939959, -579.1798940740337]",
+  "base J differs ['model/v10/results/ws3/admm_tsw9_cap64.json', '/J_star', 17640.77221939959, -579.1798940740337]",
+  "base J differs ['model/v10/results/ws3/prices.json', '/tsw9/J_star', 17640.77221939959, -579.1798940740337]",
+  "base J differs ['model/v10/results/ws3/prices.json', '/tsw15/J_star', 18832.059459761243, 612.1073462876193]",
+  "base J differs ['model/v10/results/ws3/prices.json', '/feed+5/J_star', 19461.697844500988, 1241.745731027364]",
+  "base J differs ['model/v10/results/ws3/prices.json', '/feed-5/J_star', 17035.149272420833, -1184.8028410527913]",
+  "closure ['model/v10/results/ws3/cases.json', '/feed+5/held_at_nominal/sub/LR/violation', 6.119504897399093e-05, 1e-06, False]",
+  "closure ['model/v10/results/ws3/cases.json', '/feed+5/held_at_nominal/assembled/violation', 6.119504897399093e-05, 1e-06, False]",
+  "closure ['model/v10/results/ws3/cases.json', '/feed-5/held_at_nominal/sub/PR/violation', 0.00014287179291815576, 1e-06, False]",
+  "closure ['model/v10/results/ws3/cases.json', '/feed-5/held_at_nominal/assembled/violation', 0.00014287179291815576, 1e-06, False]"
+ ],
+ "verdict": "FAIL"
+}

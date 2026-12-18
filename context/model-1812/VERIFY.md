@@ -17,6 +17,7 @@ only under `context/model-1812/verify/out/`; no file in `model/v10/results/` or 
 | `python3 -I context/model-1812/verify/sources.py` | 5 | 1 s | `out/sources.json` |
 | `python3 -I context/model-1812/verify/status_md.py` | 7 | 1 s | `out/status_md.json`, `out/status_regen/STATUS.md` |
 | `python3 -I context/model-1812/verify/check_ws.py <WS> [--rerun] [--cmd "..." --out path ...]` | workstreams | per command | `out/<WS>/check.json` |
+| `python3 -I context/model-1812/verify/ws3_resolve.py [case]` | WS3 re-solve (round 4) | 13 s | `out/WS3/resolve_<case>.json` |
 
 `check_ws.py <WS>` (WS1, WS2a … WS2e, WS3 … WS6, or `baseline`) runs on the paths PLAN.md §2 gives that workstream
 (override with `--paths` and `--md`):
@@ -237,6 +238,68 @@ Load during the reruns (1-min average, 4 vCPU shared with other jobs): 5.9–7.1
 and §2.2 / §3 drop the infeasibility statement; (ii) mark the four `v10_valid: false` references in the case-set
 table; (iii) state the mode-I bound per signal group (T_LNG/Tng ≤ 0.0011 K, pressures ≤ 0.006 bar, superheats ≤ 0.26 K).
 The bench's speed claim and the step contract stand.
+
+### Round 4 (18 Dec 2026)
+
+Reruns one at a time from a clean process. WS2c: the five unit folders were copied first and
+put back after the reruns (copy byte-identical to git HEAD, then deleted). WS3: `verify/ws3_resolve.py` re-solves one case and writes only `out/WS3/`. WS4: one
+variant through `check_ws.py --rerun` (stored bytes put back). `git status` of `equipment/20-*` … `24-*` and
+`model/v10/` is clean afterwards (the modified `equipment/25-*` … `31-*` and `tools/ws2d/` belong to WS2d, untouched).
+
+#### WS2c · seawater coolers (`equipment/20-pr-c1` … `24-sr-ac`, `equipment/tools/ws2c/`, `WS2c.md`)
+
+| Item | Check | Result | Evidence |
+|---|---|---|---|
+| 1a | `steps.py lr-c` from a clean process | PASS with note | 9 s; six cases give the stored m, T_out, T_so, J (lr-c nominal 548.2 kg/s, 12.168 °C, 53.298 USD/h). `steps.json` differs only by a new key `opt_rated.Tout2: null` in all six cases: the committed file predates the last `steps.py` (a68520d). Numbers equal within 1e-6 (`out/WS2c_r4/steps_lrc.log`). |
+| 1b | `steps.py pr-c2 pr-c1 sr-ic sr-ac` | PASS with note | 41 s; pr-c1 and pr-c2 `steps.json` identical; sr-ic and sr-ac only the same `Tout2: null` key. Figures unchanged (`out/WS2c_r4/steps_rest.log`). |
+| 1c | `readme.py` | PASS | 0.03 s; the five READMEs byte-identical. |
+| 1d | Run logs | PASS with note | `runs/steps_pr.log` matches the rerun (pr-c1 nominal J 602.568). `runs/steps.log` is an older run that ends in a traceback at pr-c1 sw9 (`min() iterable argument is empty`) and prints pr-c1 nominal J 604.327: stale. |
+| 2 | pr.cond price arithmetic | PASS with note | 218.3 × 0.513 = 111.99 → 112.0; 112.0 / 169.76 = 66 %; 169.76 − 112.0 = 57.8; 0.3 K × 169.76 = 50.9 ≈ 51. Inputs: `price_nominal.json` `state.s_cond` 0.51266 bar/K, `base.price.pr-c2` 169.760; 218.26 USD/h/bar in `equipment/14-pr-k2` (step 7, no. 21) = WS4 R0 `pr.cond` shadow price 218.28. Unrounded 218.26 × 0.51266 = 111.9 (remainder 57.9); `readme.py` hard-codes 218.3 and 0.513 (line 51) instead of reading them. |
+| 3 | Internal sums | PASS | Four slopes 169.76 + 10.72 + 7.46 + 10.40 = 198.34; PR split 48.8 / 210.9 = 23 %, Jensen Table E.5 44.4 / 217.5 = 20 %, 20 % split moves 6.6 MW; pr-c2 margin to 15 °C 1.42 K; v10 T_out 12 − 11.835 = 0.165 K; table rows = rerun values. |
+| 4 | No negative loss; base | PASS | `check_ws.py WS2c`: 0 negative losses, 0 base-J mismatches; J below J* only in the price finite differences (cooler outlet moved, legitimate). |
+| 5 | Sources, 15 numbers | PASS with notes | Sourced: 15 °C (SFT 2004 cond. 3.4), 8 K rise (Ministry IA p. 31, also [ASUMSI]), 3–9 °C / 6 °C (thinkstep 2017 p. 51; Jensen 2003 Table E.5), SW1/SW2 44.4 / 173.1 MW (Table E.5), cp 3,995 (Sharqawy 2010), 130.59 USD/h per MW (v10 `plant.costs`), τ 90 s / θ 6 s, 0.25 bar split, fouling −10 % ([ASUMSI]), 218.26 / 0.513 (computed, files above). Weak: tube velocity 1.5–4.9 m/s "IOGP S-614" without clause/table; 55 m head "Coyle & Patel (2005)" without page; noise T 1 K / flow 1 % "Verheyleweghen & Jäschke" without year/page; pump efficiency 0.75 "from Hammerfest 43,000 m³/h with five 2.7 MW pumps" does not follow: 43,000 m³/h × 55 m is 6.6 MW hydraulic = 0.49 of the 13.5 MW installed rating. |
+| 6 | Decisions | PASS | Six, each with the alternative. |
+
+**WS2c verdict: PASS with notes.** Fix: (i) rerun `steps.py lr-c sr-ic sr-ac` and commit the three `steps.json`
+(schema only, `Tout2: null`); delete or regenerate `runs/steps.log`; (ii) pump efficiency 0.75 as [ASUMSI] (or a pump
+curve source): the cited flow and installed power give 0.49 at 55 m; (iii) clause/table for IOGP S-614, page for
+Coyle & Patel 2005, year/page for Verheyleweghen & Jäschke; (iv) optional: 111.9 USD/h per K from the unrounded inputs,
+or read 218.26 and `s_cond` from their files in `readme.py`.
+
+#### WS3 · plant cost as a sum of loop costs (`model/v10/ws3_*.py`, `results/ws3/`, `WS3.md`)
+
+| Item | Check | Result | Evidence |
+|---|---|---|---|
+| 1 | Re-solve one case: Tsw 9 °C (`verify/ws3_resolve.py tsw9`; `ws3_run.py cases` skips cases marked done, so a plain rerun recomputes nothing) | PASS | 13 s: J* 17,640.772219, ΣJ_k, J_PR/LR/SR, separate optimum at own Y 17,640.772219452 and held at mode I 17,643.150172 (gap +2.3780) all equal to `cases.json` to the last digit (`out/WS3/resolve_tsw9.json`). |
+| 2 | ΣJ_k = J* (`cases.json`) | PASS | ΣJ_k − J* ≤ 7.3e-12 USD/h in all five cases; separate optima at the own Y: gap −2e-9 … 5e-8 (Tsw 15 LR subsystem fails, stated in §Step 1 and Open). J_LR 4,178.93 in all five: `lr.motor+` in the 12-row active set of every case. |
+| 3 | No negative coupling cost | PASS | 23 gap fields in `cases.json` (held at mode I, rebuilt, path): min +0.548 (Tsw 9, PR+LR \| SR), max +112.43 (feed −5 %); none negative. Table values match. `check_ws.py WS3`: 0 negative losses; base-J flags are the disturbed cases' own J*; 4 violation flags (1.4e-4, 6.1e-5) are the feed ±5 % held solves stated infeasible in WS3.md. |
+| 4 | ADMM final J vs centralised | PASS with note | `admm_modeI_monotone.json`: converged, 120 it., ΣJ_k − J* = −0.000556, assembled −0.000572 at violation 2e-6 (within 6e-4); `admm_tsw9_cap64` +0.000193, `admm_tsw15_cap64` +0.000312, both converged, violation 0. The Reading line "never below J*" and the Step-3 paragraph conflict with the mode I runs (−0.0006 and −0.0015 at violation 2–5e-6): below J* only within the consensus tolerance. `admm_tsw15.json` ends at ρ = 512, not 1,024 as the table says. |
+| 5 | Price arithmetic | PASS | sr.Ph copy multipliers 15.97 − 58.31 + 40.44 = −1.90 = −7.58 / 4; each finite difference − multiplier = +1.89/1.90. |
+| 6 | Sources (12 numbers) | PASS with note | Boyd et al. 2011 FTML 3(1) §3.4.1, §7; c = 130.59 USD/h per MW (v10 `plant.costs`); Tsw ±3 K (PLAN §0); every result number links to its `results/ws3/*.json`. Feed ±5 % case size has no source or [ASUMSI]; LR bound written "32.99 (v10's 32 MW rating)" without the conversion (32 / 0.97). |
+| 7 | Decisions | PASS | Five, each with the alternative. |
+
+**WS3 verdict: PASS with notes.** Fix: (i) "never below J*" → "within ±6e-4 USD/h of J* (mode I −0.0006 at
+violation 2e-6; disturbed cases above)"; (ii) Tsw 15 stalled run ends at ρ = 512; (iii) feed ±5 % as [ASUMSI] or
+sourced; LR bound 32.99 = 32 MW / 0.97 stated.
+
+#### WS4 · SOC under noise and back-off (`model/v10/ws4_*.py`, `results/ws4/`, `WS4.md`)
+
+| Item | Check | Result | Evidence |
+|---|---|---|---|
+| 1 | Rerun `ws4_soc.py design base` (82 s stored) from a clean process | PASS with note | 39 s; `soc_base_design.json`: the only difference is the `method` text (the docstring gained `OPENBLAS_NUM_THREADS=1` after the run); every number equal within 1e-6 (`out/rerun_WS4_r4.txt`). `check_ws` reports FAIL for that string alone. |
+| 2 | Recommended structure from `soc_margins_design_design4_draws4.json` | PASS | Recomputed from `cases[].both`: 33 / 33 status compared with no crossed limit; mean 140.144, worst 283.496, min 8.567 USD/h; 23-case subset 23 / 23, mean 132.83. Fresh draws: 127 / 132, mean 141.64, worst 303.51. 0.77 % / 1.56 % / 1.67 % of J* hold. |
+| 3 | Phase-regime exception on the accepted points | PASS with note | 14 of the 33 accepted cases carry a regime row: 13 × RPC-MP.lr5 modelled V but two-phase at the site (β 0.76–0.99), 1 × RPC-LP.lr6.vV crossed by 0.006. All pass the stated replay test (|dW| ≤ 0.25 kW < 1 kW, min approach 2.09 K ≥ 2 K). WS4.md states the rule but not that 14 of 33 rely on it. |
+| 4 | No negative loss on feasible points | PASS | 28 negative losses over all `soc_*` / `repro_*` files (cases and draws), all on points with crossed limits; 0 on a feasible point; 0 in the recommended file. |
+| 5 | Margins' cost | PASS | `regions[0]`: J_reference − J_region_optimum = 0.75996 = `margin_cost_actual`; R13 no margin. Into the optimum: RPC-MP.UA 0.676 − 0.588 = 0.088, lr.Pl 0.0654 − 0.0630 = 0.0024 bar; 0.088 × 15.51 + 0.0024 × 47.90 = 1.48 ≈ 1.5 predicted, as stated. |
+| 6 | Back-off table | PASS | `regions[0].backoff_prices`: Tng4 242.12, pr.cond 218.28, sr.superheat 27.95, lr.motor 32.68, superheats 7.11 / 7.59 / 5.61, sr.Ph 7.58; sums 527 / 345 / 132; Tng4 share 90 % / 73 %. |
+| 7 | 0.4 K T_LNG requirement flagged as unsourced | PASS with note | Open: "not met by a catalogue element … [ASUMSI]; the source for that accuracy is still to be found"; the requirement itself is derived (`context/decisions.md` l. 358–374: 0.4 K keeps the random-sign worst case under 2 %). Class B ±1.28 K at −196 °C = 0.3 + 0.005 × 196 (IEC 60751 form) checks. Method and Recommended structure item 1 state 0.4 K with no flag. |
+| 8 | Sources | PASS with note | Alstad et al. 2009, Jacobsen & Skogestad 2011, Govatsmark & Skogestad 2005, vendor sheets [26–29], Rosemount 214C Table 6; no journal/page for the three papers; "Verheyleweghen & Jäschke" without year; margin factor 1.05 not marked [ASUMSI]. |
+
+**WS4 verdict: PASS with notes.** The recommended structure's claims hold from the stored file. Fix: (i) mark 0.4 K as
+"derived requirement, element not yet sourced [ASUMSI]" in Method and in Recommended structure item 1; (ii) state
+that 14 of the 33 accepted points pass by the site-replay exception (RPC-MP.lr5 two-phase, β ≥ 0.76; one RPC-LP.lr6
+row 0.006); (iii) rerun `design base` (or update the `method` strings) so the stored text matches the script;
+(iv) journal/page for the cited papers, year for Verheyleweghen & Jäschke, [ASUMSI] on the 1.05 factor.
 
 ## Decisions
 
