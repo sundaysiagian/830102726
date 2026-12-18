@@ -12,7 +12,7 @@ Tables (common temperature grid for the exchanger tables so that hot composites 
             plus the dew temperature Tdew(P)
   vap.<c>   h(T, lnP), s(T, lnP) of compressor vapour   T 170-470 K step 1 K, P 1.2-65 bar (log grid)
 Refrigerant tables are made at three compositions on the make-up line x(theta) = x0 + theta*(zsrc - x0)/max|zsrc - x0|,
-theta = 0, 0.05, 0.10 (largest mole-fraction change); NG tables at N2 shift -0.01, 0, +0.01.
+theta = 0, 0.025, 0.05, 0.075, 0.10 (largest mole-fraction change); NG tables at N2 shift -0.01, 0, +0.01.
 The fit error (bilinear interpolation, composition interpolation) is measured against fresh flashes at random
 off-grid points and written to data/tables_fit.json.
 """
@@ -31,7 +31,7 @@ PWIN = {   # bar a, step
     'cold.prMP': (5.0, 12.0, 0.1), 'cold.prLP': (1.5, 5.0, 0.1), 'cold.lr': (1.2, 4.5, 0.1), 'cold.sr': (1.2, 4.5, 0.1)}
 FLUID = {'hot.ng': 'ng', 'hot.pr': 'pr', 'hot.lr': 'lr', 'hot.sr': 'sr', 'cold.prMP': 'pr', 'cold.prLP': 'pr',
          'cold.lr': 'lr', 'cold.sr': 'sr', 'vap.pr': 'pr', 'vap.lr': 'lr', 'vap.sr': 'sr'}
-THETA = [0.0, 0.05, 0.10]
+THETA = [0.0, 0.025, 0.05, 0.075, 0.10]
 NSHIFT = [-0.01, 0.0, 0.01]
 
 
@@ -86,9 +86,10 @@ def build():
     for key, (P0, P1, dP) in PWIN.items():
         f = FLUID[key]
         Ps = np.round(np.arange(P0, P1 + 1e-9, dP), 6)
-        H = np.zeros((3, len(Ps), len(Tg)))
-        dew = np.zeros((3, len(Ps))); bub = np.zeros((3, len(Ps)))
-        for k in range(3):
+        nk = len(NSHIFT) if f == 'ng' else len(THETA)
+        H = np.zeros((nk, len(Ps), len(Tg)))
+        dew = np.zeros((nk, len(Ps))); bub = np.zeros((nk, len(Ps)))
+        for k in range(nk):
             z = comp_of(f, k, x0, zng, dirn)
             h, s, b = flash_grid(z, Tg, Ps * 1e5)
             nfail += int((~np.isfinite(h)).sum())
@@ -106,8 +107,8 @@ def build():
     out['vap.T'] = np.array([VG['T0'], VG['dT'], VG['nT']], float)
     out['vap.lnP'] = np.array([VG['lnP0'], (VG['lnP1'] - VG['lnP0']) / (VG['nP'] - 1), VG['nP']], float)
     for c in ('pr', 'lr', 'sr'):
-        H = np.zeros((3, VG['nP'], VG['nT'])); S = np.zeros_like(H)
-        for k in range(3):
+        H = np.zeros((len(THETA), VG['nP'], VG['nT'])); S = np.zeros_like(H)
+        for k in range(len(THETA)):
             z = comp_of(c, k, x0, zng, dirn)
             h, s, b = flash_grid(z, Tv, np.exp(lnP))
             nfail += int((~np.isfinite(h)).sum())
@@ -115,8 +116,8 @@ def build():
         out[f'vap.{c}.h'] = H; out[f'vap.{c}.s'] = S
         print('vap', c, flush=True)
     for c in ('pr', 'lr', 'sr'):
-        out['comp.' + c] = np.array([comp_of(c, k, x0, zng, dirn) for k in range(3)])
-    out['comp.ng'] = np.array([comp_of('ng', k, x0, zng, dirn) for k in range(3)])
+        out['comp.' + c] = np.array([comp_of(c, k, x0, zng, dirn) for k in range(len(THETA))])
+    out['comp.ng'] = np.array([comp_of('ng', k, x0, zng, dirn) for k in range(len(NSHIFT))])
     meta['failed_flashes_filled'] = nfail
     return out, meta
 
@@ -138,7 +139,7 @@ def fit_check(out, meta, n=400, seed=5):
         # operating sub-window: where the plant runs (+-30 K around the exchanger ranges is covered by 100-310 K)
         Ts = rng.uniform(TG['T0'] + 1, TG['T0'] + TG['dT'] * (TG['nT'] - 2), n)
         Ps = rng.uniform(P0, P1 - dP, n)
-        for kk, th in [(0, None), ('mid', 0.025)]:
+        for kk, th in [(0, None), ('mid', 0.5 * THETA[1])]:
             if kk == 0:
                 z = comp_of(f, 0, x0, zng, dirn); tab = out[key + '.h'][0]
             else:

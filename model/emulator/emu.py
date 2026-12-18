@@ -89,12 +89,15 @@ class Tables:
         self.z['hot.pr.h'] = H
         self.dew = {}
         self.bub_pr = None
+        th = self.z['theta']
+        self.dtheta = float(th[1] - th[0])
 
     @staticmethod
     def blend(a, w):
-        """Piecewise-linear blend along the composition axis (index 0..2), w in [0, 2]."""
-        w = min(max(w, 0.0), 2.0)
-        i = min(int(w), 1); f = w - i
+        """Piecewise-linear blend along the composition axis (index 0..len-1), w in [0, len-1]."""
+        m = a.shape[0] - 1
+        w = min(max(w, 0.0), float(m))
+        i = min(int(w), m - 1); f = w - i
         return (1 - f) * a[i] + f * a[i + 1]
 
     def set_comp(self, wd):
@@ -356,7 +359,7 @@ class Emulator:
         th = x['theta']
         wd = {'ng': (self.d.get('N2shift', 0.0) + 0.01) / 0.01}
         for i, l in enumerate(LOOPS):
-            wd[l] = th[i] / 0.05
+            wd[l] = th[i] / self.tab.dtheta
         self.tab.set_comp(wd)
 
     # -------------------------------------------------------------- inputs
