@@ -27,7 +27,7 @@ Counter-current exchanger in N equal-duty segments (`cooler.py`):
 - refrigerant: h_j = h_in - (j/N)(h_in - h_out), T_j from the Peng-Robinson enthalpy h(T, P) of the v10 site flash (condensation and the phase boundaries on the table, pressure linear between inlet and outlet);
 - seawater: T_w,j = T_si + ((N - j)/N) Q / (m c_p), entering at the refrigerant outlet end;
 - UA = Σ (Q/N) / LMTD_j (exact log mean in the rating model; Chen (1987) mean in the IPOPT model, each calibrated at the same design point);
-- pump: W = g H m / η, H = 55 m, η = 0.75; cost c_pump = W · CE, CE = 130.59 USD/h per MW shaft (v10).
+- pump: W = g H m / η, H = 55 m, η = 0.75 [ASUMSI]; cost c_pump = W · CE, CE = 130.59 USD/h per MW shaft (v10).
 
 | Quantity | Value |
 |---|---|
@@ -155,12 +155,12 @@ Status: **Confirmed** = a source quote matches the number and its use; **Partial
 | 7 | Seawater cp | 3,995 J/kg K | Confirmed | Sharqawy et al. (2010) via CoolProp MITSW, 3,995 J/kg K (equipment 01, no. 9) |
 | 8 | UA at mode I | 788.6 kW/K | Partial | computed from nos. 1-3 and 6; constant in operation [ASUMSI] |
 | 9 | Seawater outlet limit | 15 C | Confirmed | SFT (2004), Tillatelse til Snøhvit LNG etter forurensningsloven, condition 3.4: cooling water "skal ha en maksimal temperatur på 15 ºC" (as equipment 01, C1); applied per cooler [ASUMSI] (the permit is on the discharge) |
-| 10 | Tube velocity range | 1.5-4.9 m/s -> 425-1,387 kg/s | Partial | IOGP S-614, 1.5-4.9 m/s for titanium tubes (equipment 01, no. 24); design velocity 2.5 m/s [ASUMSI] |
-| 11 | Pump head, efficiency | 55 m, 0.75 | Partial | Coyle & Patel (2005) 50-60 m head for LNG plants; efficiency 0.75 from Hammerfest 43,000 m3/h with five 2.7 MW pumps (equipment 01, nos. 18-19) |
+| 10 | Tube velocity range | 1.5-4.9 m/s -> 425-1,387 kg/s | Partial | IOGP S-614 (clause/table to confirm), 1.5-4.9 m/s for titanium tubes (equipment 01, no. 24); design velocity 2.5 m/s [ASUMSI] |
+| 11 | Pump head, efficiency | 55 m, 0.75 [ASUMSI] | Partial | Coyle & Patel (2005, page to confirm) 50-60 m head for LNG plants; efficiency 0.75 [ASUMSI] (no pump curve; the Hammerfest 43,000 m3/h with five 2.7 MW pumps of equipment 01, nos. 18-19, gives 0.49 at 55 m) |
 | 12 | Cost of electricity | 130.59 USD/h per MW shaft | Partial | v10 plant.costs: fuel 9 USD/MMBtu [ASUMSI], CO2 86.69 EUR/t, eta_GT 0.42, motor 0.97 |
 | 13 | Plant price of T_out: slope, curvature | 7.46 USD/h/K, -0.09 USD/h/K² | Partial | v10 with a per-cooler outlet offset (equipment/tools/ws2c/runs/price_nominal.json) |
 | 14 | Unit optimum (nominal) | m 628.0 kg/s, T_out 12.139 C, T_so 15.000 C | Partial | IPOPT, grid- and multistart-checked |
-| 15 | Measurement noise for SOC | T 1 K, flow 1 % | Partial | Verheyleweghen & Jäschke benchmark levels: T 1 K, flow 1 % (CONTEXT section 5) |
+| 15 | Measurement noise for SOC | T 1 K, flow 1 % | Partial | Verheyleweghen & Jäschke (undated author preprint; year and page to confirm) benchmark levels: T 1 K, flow 1 % (CONTEXT section 5) |
 | 16 | Best CV (step 12) | m: worst loss 39.42 USD/h | Partial | unit model, 6 cases × 3 noise levels |
 | 17 | Loop dynamics τ, θ | 40 s, 6 s | Not yet | [ASUMSI] |
 | 18 | Disturbance fouling | UA -10 % | Not yet | [ASUMSI], as equipment 01 |
