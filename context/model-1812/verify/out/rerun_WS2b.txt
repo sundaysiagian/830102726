@@ -1,0 +1,61 @@
+WS2b: 6 result paths, 17 JSON files, 6 Markdown paths
+  rerun ok   rc=0 5.7 s  python3 -I equipment/13-pr-k1/code/run.py
+      equipment/13-pr-k1/results/steps.json: same
+      equipment/13-pr-k1/README.md: same
+      equipment/13-pr-k1/results/fig_step9.png: same
+  rerun ok   rc=0 4.1 s  python3 -I equipment/14-pr-k2/code/run.py
+      equipment/14-pr-k2/results/steps.json: same
+      equipment/14-pr-k2/README.md: same
+      equipment/14-pr-k2/results/fig_step9.png: same
+  rerun ok   rc=0 4.4 s  python3 -I equipment/15-lr-k/code/run.py
+      equipment/15-lr-k/results/steps.json: same
+      equipment/15-lr-k/README.md: same
+      equipment/15-lr-k/results/fig_step9.png: same
+  rerun ok   rc=0 4.2 s  python3 -I equipment/16-sr-k1/code/run.py
+      equipment/16-sr-k1/results/steps.json: same
+      equipment/16-sr-k1/README.md: same
+      equipment/16-sr-k1/results/fig_step9.png: same
+  rerun ok   rc=0 5.4 s  python3 -I equipment/17-sr-k2/code/run.py
+      equipment/17-sr-k2/results/steps.json: same
+      equipment/17-sr-k2/README.md: same
+      equipment/17-sr-k2/results/fig_step9.png: same
+  rerun ok   rc=0 0.3 s  python3 -I equipment/tools/ws2b/summary.py > context/model-1812/verify/out/WS2b/summary.md
+  negative losses: 14   base-J mismatches: 0   J below J*: 306 (review)   closure fields: 150, failing 20
+    negative_loss: ['equipment/tools/ws2b/runs/soc_SR1_SR2.json', '/SR2/sr.Ph/rows[1]/loss', -7.57136796706618]
+    negative_loss: ['equipment/tools/ws2b/runs/soc_SR1_SR2.json', '/SR2/sr.Ph/rows[4]/loss', -5.7874597527807055]
+    negative_loss: ['equipment/tools/ws2b/runs/soc_SR1_SR2.json', '/SR2/sr.Ph/rows[7]/loss', -9.510536738540395]
+    negative_loss: ['equipment/tools/ws2b/runs/soc_SR1_SR2.json', '/SR2/sr.Ph/rows[13]/loss', -33.64732655931948]
+    negative_loss: ['equipment/tools/ws2b/runs/socfix_SR1_SR2.json', '/SR2/sr.Ph/rows[1]/loss', -7.57136796706618]
+    negative_loss: ['equipment/tools/ws2b/runs/socfix_SR1_SR2.json', '/SR2/sr.Ph/rows[4]/loss', -5.7874597527807055]
+    negative_loss: ['equipment/tools/ws2b/runs/socfix_SR1_SR2.json', '/SR2/sr.Ph/rows[7]/loss', -9.510536738540395]
+    negative_loss: ['equipment/tools/ws2b/runs/socfix_SR1_SR2.json', '/SR2/sr.Ph/rows[10]/loss', -0.8857993346828152]
+    J_below_Jstar: ['equipment/13-pr-k1/results/steps.json', '/step4/plant/Tsw9/J', 17640.772219399627, -579.1798940739973]
+    J_below_Jstar: ['equipment/13-pr-k1/results/steps.json', '/step4/plant/feed-5/J', 17035.14927242084, -1184.802841052784]
+    J_below_Jstar: ['equipment/13-pr-k1/results/steps.json', '/step12/optimum/Tsw9/J', 17640.772219399627, -579.1798940739973]
+    J_below_Jstar: ['equipment/14-pr-k2/results/steps.json', '/step4/plant/Tsw9/J', 17640.772219399627, -579.1798940739973]
+    J_below_Jstar: ['equipment/14-pr-k2/results/steps.json', '/step4/plant/feed-5/J', 17035.14927242084, -1184.802841052784]
+    J_below_Jstar: ['equipment/14-pr-k2/results/steps.json', '/step12/optimum/Tsw9/J', 17640.772219399627, -579.1798940739973]
+    J_below_Jstar: ['equipment/15-lr-k/results/steps.json', '/step4/plant/Tsw9/J', 17640.772219399627, -579.1798940739973]
+    J_below_Jstar: ['equipment/15-lr-k/results/steps.json', '/step4/plant/feed-5/J', 17035.14927242084, -1184.802841052784]
+    closure_fail: ['equipment/13-pr-k1/results/steps.json', '/step4/suction/T1+5K/dW_kW', 346.9927333624661, 1.0, False]
+    closure_fail: ['equipment/13-pr-k1/results/steps.json', '/step4/suction/T1-5K/dW_kW', -349.65427941909513, 1.0, False]
+    closure_fail: ['equipment/13-pr-k1/results/steps.json', '/step4/suction/P1+0.2bar/dW_kW', -1027.4070428452635, 1.0, False]
+    closure_fail: ['equipment/13-pr-k1/results/steps.json', '/step4/suction/P1-0.2bar/dW_kW', 1115.7970826793023, 1.0, False]
+    closure_fail: ['equipment/14-pr-k2/results/steps.json', '/step4/suction/T1+5K/dW_kW', 1035.3582977745148, 1.0, False]
+    closure_fail: ['equipment/14-pr-k2/results/steps.json', '/step4/suction/T1-5K/dW_kW', -1050.376067420558, 1.0, False]
+    closure_fail: ['equipment/14-pr-k2/results/steps.json', '/step4/suction/P1+0.2bar/dW_kW', -1104.485551567528, 1.0, False]
+    closure_fail: ['equipment/14-pr-k2/results/steps.json', '/step4/suction/P1-0.2bar/dW_kW', 1136.9017127868447, 1.0, False]
+  Markdown lines with numbers and no source marker (heuristic): 365
+    context/model-1812/WS2b.md:3  ['12', '25']  | Moves the 3 Oct goal through Pak Risvan's 12 steps per equipment by ID/tag: the five compr
+    context/model-1812/WS2b.md:10  ['13', '14']  | | 13 | pr-k1 | PR1 (LP section) | pr-m, shared with 14 | `equipment/13-pr-k1/` |
+    context/model-1812/WS2b.md:11  ['14', '13']  | | 14 | pr-k2 | PR.mix + PR2 (MP/HP section with the side-stream mixing point) | pr-m, shar
+    context/model-1812/WS2b.md:12  ['15']  | | 15 | lr-k | LR | lr-m | `equipment/15-lr-k/` |
+    context/model-1812/WS2b.md:13  ['16', '17']  | | 16 | sr-k1 | SR1 | sr-m, shared with 17 | `equipment/16-sr-k1/` |
+    context/model-1812/WS2b.md:14  ['17', '16']  | | 17 | sr-k2 | SR2 | sr-m, shared with 16 | `equipment/17-sr-k2/` |
+    context/model-1812/WS2b.md:22  ['12', '10 %']  | `base`, `prices` (12 interface variables held at x* + kδ, rest re-optimised), `dist` (seaw
+    context/model-1812/WS2b.md:23  ['0.75', '0.90']  | `eta` (ηₛ 0.75 and 0.90 by continuation), `soc` (candidate CVs held with noise under the d
+    context/model-1812/WS2b.md:24  ['13']  | `recheck` (rebuilt passes over SOC points, Decision 13);
+    context/model-1812/WS2b.md:32  ['0.05 kW']  | plus suction volume, density, superheat and dew point from Peng–Robinson. Closure: mass 0,
+    context/model-1812/WS2b.md:33  ['0.03 kW', '0.001 K']  | - Step 3: the v10 compressor equations for one casing; reproduces v10 W and T₂ to < 0.03 k
+    context/model-1812/WS2b.md:35  ['8.7 %', '35.6', '36 m³', '46.1', '42', '9.7 %']  | (+8.7 %); suction volume PR 35.6 vs 36 m³/s, LR 46.1 vs 42 (+9.7 %), SR 43.0 vs 42 (+2.3 %
+FAIL -> context/model-1812/verify/out/WS2b/check.json

@@ -82,7 +82,7 @@ STATUS.md do not describe the current data (7b).
 |---|---|---|---|
 | WS1 | ratio controls, composition in the plant optimum | not yet verified | |
 | WS2a | FF-1/2/3 units | PASS with notes (round 2) | below |
-| WS2b | compressors and motors | not yet verified | |
+| WS2b | compressors and motors | PASS with notes (round 2) | below |
 | WS2c | seawater coolers | not yet verified | |
 | WS2d | expander, bypass, JT, level valves | not yet verified | |
 | WS2e | drums, separators, accumulator | not yet verified | |
@@ -118,6 +118,23 @@ a model result in a named results file.
 **WS2a verdict: PASS with notes.** Fix: (i) in WS2a.md and the three READMEs label 0.821 / 1.153 / 10.443 as the fit slope
 and give the v10 value (10.343 for FF-3) next to it; (ii) mark the Step-12 measurement errors [ASUMSI] or source them;
 (iii) state next to the J_unit table that WS1's full-component slopes (0.93 / 1.29) are 12 % higher.
+
+#### WS2b · compressor casings and motors (`equipment/13-pr-k1` … `17-sr-k2`, `equipment/tools/ws2b/`)
+
+| Item | Check | Result | Evidence |
+|---|---|---|---|
+| 1a | Five `code/run.py` and `summary.py` from a clean process | PASS | 4–6 s each; `steps.json`, `README.md`, `fig_step9.png` byte-identical for all five (`out/rerun_WS2b.txt`). |
+| 1b | Three plant points re-solved without `v10runs.py` (`verify/ws2b_spot.py`, from `mode_I_released.json`) | PASS | ηₛ 0.90: J 16,492.853723, W 126.293408 MW, ΔJ vs `eta.json` 0.0; pr.Pm held at +0.25 bar: ΔJ 3.5e-9; feed +10 %: J 20,833.408297, ΔJ 2.9e-11; all valid (`out/ws2b_spot.json`). |
+| 2 | Casing closure and casing model = v10 | PASS | Step 3 W(model) − W(v10): −0.007 / −0.025 / −0.007 / −0.006 / +0.006 kW, T₂ within 4.4e-5 K (claim < 0.03 kW holds); stream-map energy closure ≤ 0.05 kW per casing. The 20 `closure_fail` flags of `check.json` are `step4/suction/*/dW_kW`, the power response to suction T ± 5 K and P ± 0.2 bar (a sensitivity, not a residual): heuristic false positive. |
+| 3 | Base unchanged | PASS | 0 base-J mismatches; motors at the base PR 15.085 + 42.120 = 57.20, LR 32.99, SR 41.797 + 11.842 = 53.64 MWe = round-1 item 4d. The 306 J below J* are seawater 3 °C, feed −10 %, ηₛ 0.90 points and the SOC rows listed next. |
+| 4 | No negative loss, no broken constraint | PASS with note | 14 negative losses, all in `runs/soc_SR1_SR2.json` / `socfix_SR1_SR2.json`, SR2 `sr.Ph` held at 60 bar + 1 bar noise (−0.9 … −33.6 USD/h): held value above the 60 bar limit, i.e. a broken constraint. Decision 12 excludes them and the READMEs report the back-off instead (7.6 / 143.0 USD/h); none reaches `steps.json`. The raw rows still carry `valid: true`. |
+| 5a | Claims: motors 57.2 / 33.0 / 53.6 MWe; ηₛ 153.9 / 139.5 / 126.3 MW | PASS | `steps.json` step 3 `eta_plant`: 153.848 / 139.519 / 126.293 MW, same 12-constraint active set; ηₛ 0.90 reproduced by re-solving (1b). |
+| 5b | Numbers have a source or [ASUMSI] (23 sampled) | PASS with note | 21 of 23 sourced, [ASUMSI] or computed (Bernocchi et al. 2007 Table 1 heads, flows, ratings, speeds; Statoil 2002 Table 2.1; OGJ 2007 127 MW; Jensen 2003 ηₛ 0.75; map, T₂ ≤ 150 °C, noise, volumes, delays [ASUMSI]). Unsourced: η_motor 0.97 and CE 130.59 USD/h per MW (inherited from v10, round-1 item 5a), stated without a source or [ASUMSI] in WS2b.md and the READMEs. |
+| 6 | Decisions | PASS with note | Decision 12 (drop points with Tng4 off its bound as poor local solutions) is a filter on results; justified for a plant where Tng4 is active at every optimum, but the count of dropped points per CV should be in the README so the worst-case loss can be judged. Decision 13's threshold (3× mirror + 5 USD/h) is arbitrary but only keeps the lower of two valid objectives. |
+
+**WS2b verdict: PASS with notes.** Fix: (i) flag the SR2 `sr.Ph` rows held above 60 bar as outside bounds in the run files
+(not `valid: true`); (ii) give η_motor 0.97 and the cost constants a source or [ASUMSI] (round-1 5a); (iii) list the
+number of points dropped by Decision 12 per CV.
 
 ## Decisions
 

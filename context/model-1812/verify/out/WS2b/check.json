@@ -1,0 +1,7327 @@
+{
+ "ws": "WS2b",
+ "time": "2026-12-18 13:35:10",
+ "results_paths": [
+  "equipment/13-pr-k1",
+  "equipment/14-pr-k2",
+  "equipment/15-lr-k",
+  "equipment/16-sr-k1",
+  "equipment/17-sr-k2",
+  "equipment/tools/ws2b"
+ ],
+ "md_paths": [
+  "context/model-1812/WS2b.md",
+  "equipment/13-pr-k1",
+  "equipment/14-pr-k2",
+  "equipment/15-lr-k",
+  "equipment/16-sr-k1",
+  "equipment/17-sr-k2"
+ ],
+ "tol": {
+  "loss": 0.001,
+  "J": 0.01,
+  "energy_MW": 0.001,
+  "rel": 1e-05,
+  "kW": 1.0,
+  "violation": 1e-06
+ },
+ "rerun": [
+  {
+   "cmd": "python3 -I equipment/13-pr-k1/code/run.py",
+   "rc": 0,
+   "seconds": 5.7,
+   "outputs": [
+    {
+     "file": "equipment/13-pr-k1/results/steps.json",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    },
+    {
+     "file": "equipment/13-pr-k1/README.md",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    },
+    {
+     "file": "equipment/13-pr-k1/results/fig_step9.png",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    }
+   ],
+   "ok": true,
+   "tail": "wrote /home/user/830102726/equipment/13-pr-k1/results/steps.json\nwrote /home/user/830102726/equipment/13-pr-k1/README.md\n"
+  },
+  {
+   "cmd": "python3 -I equipment/14-pr-k2/code/run.py",
+   "rc": 0,
+   "seconds": 4.1,
+   "outputs": [
+    {
+     "file": "equipment/14-pr-k2/results/steps.json",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    },
+    {
+     "file": "equipment/14-pr-k2/README.md",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    },
+    {
+     "file": "equipment/14-pr-k2/results/fig_step9.png",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    }
+   ],
+   "ok": true,
+   "tail": "wrote /home/user/830102726/equipment/14-pr-k2/results/steps.json\nwrote /home/user/830102726/equipment/14-pr-k2/README.md\n"
+  },
+  {
+   "cmd": "python3 -I equipment/15-lr-k/code/run.py",
+   "rc": 0,
+   "seconds": 4.4,
+   "outputs": [
+    {
+     "file": "equipment/15-lr-k/results/steps.json",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    },
+    {
+     "file": "equipment/15-lr-k/README.md",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    },
+    {
+     "file": "equipment/15-lr-k/results/fig_step9.png",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    }
+   ],
+   "ok": true,
+   "tail": "wrote /home/user/830102726/equipment/15-lr-k/results/steps.json\nwrote /home/user/830102726/equipment/15-lr-k/README.md\n"
+  },
+  {
+   "cmd": "python3 -I equipment/16-sr-k1/code/run.py",
+   "rc": 0,
+   "seconds": 4.2,
+   "outputs": [
+    {
+     "file": "equipment/16-sr-k1/results/steps.json",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    },
+    {
+     "file": "equipment/16-sr-k1/README.md",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    },
+    {
+     "file": "equipment/16-sr-k1/results/fig_step9.png",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    }
+   ],
+   "ok": true,
+   "tail": "wrote /home/user/830102726/equipment/16-sr-k1/results/steps.json\nwrote /home/user/830102726/equipment/16-sr-k1/README.md\n"
+  },
+  {
+   "cmd": "python3 -I equipment/17-sr-k2/code/run.py",
+   "rc": 0,
+   "seconds": 5.4,
+   "outputs": [
+    {
+     "file": "equipment/17-sr-k2/results/steps.json",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    },
+    {
+     "file": "equipment/17-sr-k2/README.md",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    },
+    {
+     "file": "equipment/17-sr-k2/results/fig_step9.png",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    }
+   ],
+   "ok": true,
+   "tail": "wrote /home/user/830102726/equipment/17-sr-k2/results/steps.json\nwrote /home/user/830102726/equipment/17-sr-k2/README.md\n"
+  },
+  {
+   "cmd": "python3 -I equipment/tools/ws2b/summary.py > context/model-1812/verify/out/WS2b/summary.md",
+   "rc": 0,
+   "seconds": 0.3,
+   "outputs": [],
+   "ok": true,
+   "tail": ""
+  }
+ ],
+ "json": {
+  "files": 17,
+  "negative_loss": [
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR2/sr.Ph/rows[1]/loss",
+    -7.57136796706618
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR2/sr.Ph/rows[4]/loss",
+    -5.7874597527807055
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR2/sr.Ph/rows[7]/loss",
+    -9.510536738540395
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR2/sr.Ph/rows[13]/loss",
+    -33.64732655931948
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR2/sr.Ph/rows[1]/loss",
+    -7.57136796706618
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR2/sr.Ph/rows[4]/loss",
+    -5.7874597527807055
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR2/sr.Ph/rows[7]/loss",
+    -9.510536738540395
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR2/sr.Ph/rows[10]/loss",
+    -0.8857993346828152
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR2/sr.Ph/rows[13]/loss",
+    -33.64732655931948
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR2/sr.Ph/rows[1]/loss",
+    -7.57136796706618
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR2/sr.Ph/rows[4]/loss",
+    -5.7874597527807055
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR2/sr.Ph/rows[7]/loss",
+    -9.510536738540395
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR2/sr.Ph/rows[10]/loss",
+    -0.8857993346828152
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR2/sr.Ph/rows[13]/loss",
+    -33.64732655931948
+   ]
+  ],
+  "base_J_mismatch": [],
+  "J_below_Jstar": [
+   [
+    "equipment/13-pr-k1/results/steps.json",
+    "/step4/plant/Tsw9/J",
+    17640.772219399627,
+    -579.1798940739973
+   ],
+   [
+    "equipment/13-pr-k1/results/steps.json",
+    "/step4/plant/feed-5/J",
+    17035.14927242084,
+    -1184.802841052784
+   ],
+   [
+    "equipment/13-pr-k1/results/steps.json",
+    "/step12/optimum/Tsw9/J",
+    17640.772219399627,
+    -579.1798940739973
+   ],
+   [
+    "equipment/14-pr-k2/results/steps.json",
+    "/step4/plant/Tsw9/J",
+    17640.772219399627,
+    -579.1798940739973
+   ],
+   [
+    "equipment/14-pr-k2/results/steps.json",
+    "/step4/plant/feed-5/J",
+    17035.14927242084,
+    -1184.802841052784
+   ],
+   [
+    "equipment/14-pr-k2/results/steps.json",
+    "/step12/optimum/Tsw9/J",
+    17640.772219399627,
+    -579.1798940739973
+   ],
+   [
+    "equipment/15-lr-k/results/steps.json",
+    "/step4/plant/Tsw9/J",
+    17640.772219399627,
+    -579.1798940739973
+   ],
+   [
+    "equipment/15-lr-k/results/steps.json",
+    "/step4/plant/feed-5/J",
+    17035.14927242084,
+    -1184.802841052784
+   ],
+   [
+    "equipment/15-lr-k/results/steps.json",
+    "/step12/optimum/Tsw9/J",
+    17640.772219399627,
+    -579.1798940739973
+   ],
+   [
+    "equipment/16-sr-k1/results/steps.json",
+    "/step4/plant/Tsw9/J",
+    17640.772219399627,
+    -579.1798940739973
+   ],
+   [
+    "equipment/16-sr-k1/results/steps.json",
+    "/step4/plant/feed-5/J",
+    17035.14927242084,
+    -1184.802841052784
+   ],
+   [
+    "equipment/16-sr-k1/results/steps.json",
+    "/step12/optimum/Tsw9/J",
+    17640.772219399627,
+    -579.1798940739973
+   ],
+   [
+    "equipment/17-sr-k2/results/steps.json",
+    "/step4/plant/Tsw9/J",
+    17640.772219399627,
+    -579.1798940739973
+   ],
+   [
+    "equipment/17-sr-k2/results/steps.json",
+    "/step4/plant/feed-5/J",
+    17035.14927242084,
+    -1184.802841052784
+   ],
+   [
+    "equipment/17-sr-k2/results/steps.json",
+    "/step7/prices/outlet/points[5]/J",
+    18216.164450735923,
+    -3.7876627377008845
+   ],
+   [
+    "equipment/17-sr-k2/results/steps.json",
+    "/step7/prices/outlet/points[6]/J",
+    18212.38074543783,
+    -7.571368035794876
+   ],
+   [
+    "equipment/17-sr-k2/results/steps.json",
+    "/step12/optimum/Tsw9/J",
+    17640.772219399627,
+    -579.1798940739973
+   ],
+   [
+    "equipment/tools/ws2b/runs/dist.json",
+    "/Tsw9/J",
+    17640.772219399627,
+    -579.1798940739973
+   ],
+   [
+    "equipment/tools/ws2b/runs/dist.json",
+    "/feed-5/J",
+    17035.14927242084,
+    -1184.802841052784
+   ],
+   [
+    "equipment/tools/ws2b/runs/eta.json",
+    "/0.9[0]/J",
+    17309.28280054309,
+    -910.6693129305349
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/sr.Ph/points[5]/J",
+    18216.164450735923,
+    -3.7876627377008845
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/sr.Ph/points[6]/J",
+    18212.38074543783,
+    -7.571368035794876
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/_optimum/Tsw9/J",
+    17640.772219399627,
+    -579.1798940739973
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/PR1/pr.Pl/rows[3]/J",
+    17641.17989917615,
+    -578.7722142974744
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/PR1/pr.Pl/rows[4]/J",
+    17651.4101407228,
+    -568.5419727508233
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/PR1/pr.Pl/rows[5]/J",
+    17665.288695130945,
+    -554.6634183426795
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/PR1/pr.Pm/rows[3]/J",
+    17644.681281821457,
+    -575.2708316521675
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/PR1/pr.Pm/rows[4]/J",
+    17653.14333397547,
+    -566.8087794981548
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/PR1/pr.Pm/rows[5]/J",
+    17640.938596858043,
+    -579.0135166155815
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/PR1/F.pr2/rows[3]/J",
+    17642.944383325674,
+    -577.0077301479505
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/PR1/F.pr2/rows[4]/J",
+    17644.979014838573,
+    -574.9730986350514
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/PR1/F.pr2/rows[5]/J",
+    17641.56901545034,
+    -578.3830980232851
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/PR1/pr.Pm/pr.Pl/rows[3]/J",
+    17643.368834514233,
+    -576.5832789593915
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/PR1/pr.Pm/pr.Pl/rows[4]/J",
+    17659.476132517055,
+    -560.4759809565694
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/PR1/pr.Pm/pr.Pl/rows[5]/J",
+    17642.57772393847,
+    -577.3743895351545
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/PR1/PR1.T2/rows[3]/J",
+    17644.33200641496,
+    -575.6201070586649
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/PR1/PR1.T2/rows[4]/J",
+    17649.037416290015,
+    -570.914697183609
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/PR1/PR1.T2/rows[5]/J",
+    17641.576209589093,
+    -578.375903884531
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/PR1/PR1.T2/rows[10]/J",
+    17001.515554853766,
+    -1218.4365586198583
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/PR2/pr.Pm/rows[3]/J",
+    17644.681281821457,
+    -575.2708316521675
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/PR2/pr.Pm/rows[4]/J",
+    17653.14333397547,
+    -566.8087794981548
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/PR2/pr.Pm/rows[5]/J",
+    17640.938596858043,
+    -579.0135166155815
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/PR2/pr.Ph/rows[3]/J",
+    17967.44946295985,
+    -252.50265051377573
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/PR2/pr.Ph/rows[4]/J",
+    18173.457917764805,
+    -46.49419570881946
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/PR2/pr.Ph/rows[5]/J",
+    17752.661968691547,
+    -467.2901447820768
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/PR2/pr.Ph/pr.Pm/rows[3]/J",
+    17646.107989873206,
+    -573.8441236004182
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/PR2/pr.Ph/pr.Pm/rows[4]/J",
+    17669.78820424212,
+    -550.1639092315054
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/PR2/pr.Ph/pr.Pm/rows[5]/J",
+    17641.631401032504,
+    -578.3207124411201
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/PR2/pr.Ph/pr.Pm/rows[11]/J",
+    17709.219998874403,
+    -510.73211459922095
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/PR2/PR2.T2/rows[3]/J",
+    17680.062134251148,
+    -539.8899792224765
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/PR2/PR2.T2/rows[4]/J",
+    17694.336034938086,
+    -525.6160785355387
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/PR2/PR2.T2/rows[5]/J",
+    17667.258114558288,
+    -552.6939989153361
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/PR2/PR.Tmix/rows[3]/J",
+    17642.78917247604,
+    -577.1629409975831
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/PR2/PR.Tmix/rows[4]/J",
+    17647.783909350917,
+    -572.1682041227068
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/PR2/PR.Tmix/rows[5]/J",
+    17640.80347647035,
+    -579.1486370032726
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/PR2/W:PR1+PR2/rows[3]/J",
+    17743.65311934147,
+    -476.2989941321539
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/PR2/W:PR1+PR2/rows[4]/J",
+    17765.49438140782,
+    -454.4577320658027
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/PR2/W:PR1+PR2/rows[5]/J",
+    17723.205200288197,
+    -496.7469131854268
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/LR/lr.Pl/rows[3]/J",
+    17641.076269789075,
+    -578.8758436845492
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/LR/lr.Pl/rows[4]/J",
+    17800.067864436824,
+    -419.8842490368006
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/LR/lr.Pl/rows[5]/J",
+    17763.580394578195,
+    -456.3717188954288
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/LR/lr.Ph/rows[3]/J",
+    17643.059646119644,
+    -576.8924673539805
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/LR/lr.Ph/rows[4]/J",
+    17660.890878960217,
+    -559.0612345134068
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/LR/lr.Ph/rows[5]/J",
+    17642.421691994663,
+    -577.5304214789612
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/LR/F.lr/rows[3]/J",
+    17642.064017018067,
+    -577.8880964555574
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/LR/F.lr/rows[4]/J",
+    17640.78490361186,
+    -579.1672098617637
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/LR/F.lr/rows[5]/J",
+    17645.46563514802,
+    -574.4864783256053
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/LR/F.lr/rows[10]/J",
+    17339.572524599196,
+    -880.379588874428
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/LR/lr.Ph/lr.Pl/rows[3]/J",
+    17641.98446304646,
+    -577.9676504271629
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/LR/lr.Ph/lr.Pl/rows[4]/J",
+    17725.60001733267,
+    -494.35209614095584
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/LR/lr.Ph/lr.Pl/rows[5]/J",
+    17701.427891097657,
+    -518.5242223759669
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/LR/LR.T2/rows[3]/J",
+    17642.60809115504,
+    -577.3440223185826
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/LR/LR.T2/rows[4]/J",
+    17645.71986156721,
+    -574.2322519064146
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/LR/LR.T2/rows[5]/J",
+    17640.99687666714,
+    -578.9552368064833
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/LR/W:LR/rows[3]/J",
+    17640.77222233382,
+    -579.1798911398037
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR.json",
+    "/LR/W:LR/rows[5]/J",
+    17649.796635985636,
+    -570.1554774879878
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR_SR1_cv.json",
+    "/_optimum/Tsw9/J",
+    17640.772219399627,
+    -579.1798940739973
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR_SR1_cv.json",
+    "/PR1/R:F.pr2/rows[3]/J",
+    17642.944383280348,
+    -577.0077301932761
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR_SR1_cv.json",
+    "/PR1/R:F.pr2/rows[4]/J",
+    17646.012040892238,
+    -573.9400725813866
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR_SR1_cv.json",
+    "/PR1/R:F.pr2/rows[5]/J",
+    17641.195678683558,
+    -578.7564347900661
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR_SR1_cv.json",
+    "/LR/R:F.lr/rows[3]/J",
+    17642.064017026776,
+    -577.8880964468481
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR_SR1_cv.json",
+    "/LR/R:F.lr/rows[4]/J",
+    17640.868155839642,
+    -579.0839576339822
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR_SR1_cv.json",
+    "/LR/R:F.lr/rows[5]/J",
+    17647.50457176977,
+    -572.4475417038557
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR_SR1_cv.json",
+    "/SR1/R:F.sr/rows[3]/J",
+    17641.320647749955,
+    -578.631465723669
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR_SR1_cv.json",
+    "/SR1/R:F.sr/rows[4]/J",
+    17645.536241575723,
+    -574.4158718979015
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_PR1_PR2_LR_SR1_cv.json",
+    "/SR1/R:F.sr/rows[5]/J",
+    17641.30761468867,
+    -578.6444987849536
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/_optimum/Tsw9/J",
+    17640.772219399627,
+    -579.1798940739973
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR1/sr.Pl/rows[3]/J",
+    17641.32064775945,
+    -578.6314657141738
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR1/sr.Pl/rows[4]/J",
+    17887.560963005762,
+    -332.39115046786173
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR1/sr.Pl/rows[5]/J",
+    17807.33212267811,
+    -412.6199907955124
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR1/sr.Pm/rows[3]/J",
+    17641.125608593953,
+    -578.8265048796711
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR1/sr.Pm/rows[4]/J",
+    17642.888338452103,
+    -577.063775021521
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR1/sr.Pm/rows[5]/J",
+    17640.856499498164,
+    -579.0956139754599
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR1/F.sr/rows[3]/J",
+    17641.320647759763,
+    -578.631465713861
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR1/F.sr/rows[4]/J",
+    17643.881778209525,
+    -576.0703352640994
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR1/F.sr/rows[5]/J",
+    17640.86064304324,
+    -579.0914704303832
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR1/sr.Pm/sr.Pl/rows[3]/J",
+    17640.924636256535,
+    -579.0274772170887
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR1/sr.Pm/sr.Pl/rows[4]/J",
+    17649.16681298219,
+    -570.7853004914359
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR1/sr.Pm/sr.Pl/rows[5]/J",
+    17646.375411367673,
+    -573.576702105951
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR1/sr.Pm/sr.Pl/rows[9]/J",
+    17261.84839478169,
+    -958.1037186919348
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR1/sr.Pm/sr.Pl/rows[11]/J",
+    17379.10580019471,
+    -840.8463132789147
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR1/SR1.T2/rows[3]/J",
+    17640.99241612571,
+    -578.9596973479129
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR1/SR1.T2/rows[4]/J",
+    17641.41333214824,
+    -578.5387813253838
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR1/SR1.T2/rows[5]/J",
+    17640.79119271844,
+    -579.1609207551846
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR2/sr.Pm/rows[3]/J",
+    17641.125608593953,
+    -578.8265048796711
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR2/sr.Pm/rows[4]/J",
+    17642.888338452103,
+    -577.063775021521
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR2/sr.Pm/rows[5]/J",
+    17640.856499498164,
+    -579.0956139754599
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR2/sr.Ph/rows[1]/J",
+    18212.380745506558,
+    -7.57136796706618
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR2/sr.Ph/rows[3]/J",
+    17640.772219439645,
+    -579.1798940339795
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR2/sr.Ph/rows[4]/J",
+    17634.984759646846,
+    -584.967353826778
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR2/sr.Ph/rows[5]/J",
+    17646.585589588023,
+    -573.366523885601
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR2/F.sr/rows[3]/J",
+    17641.320647759763,
+    -578.631465713861
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR2/F.sr/rows[4]/J",
+    17643.881778209525,
+    -576.0703352640994
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR2/F.sr/rows[5]/J",
+    17640.86064304324,
+    -579.0914704303832
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR2/sr.Ph/sr.Pm/rows[3]/J",
+    17641.125625483426,
+    -578.8264879901981
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR2/sr.Ph/sr.Pm/rows[4]/J",
+    17640.90644655827,
+    -579.0456669153536
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR2/sr.Ph/sr.Pm/rows[5]/J",
+    17643.318983756595,
+    -576.6331297170291
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR2/SR2.T2/rows[3]/J",
+    17640.978384405258,
+    -578.9737290683661
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR2/SR2.T2/rows[4]/J",
+    17641.36916080092,
+    -578.582952672703
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR2/SR2.T2/rows[5]/J",
+    17640.790395157434,
+    -579.1617183161907
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR2/W:SR1+SR2/rows[3]/J",
+    17642.358629101032,
+    -577.5934843725918
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR2/W:SR1+SR2/rows[4]/J",
+    17648.37120459251,
+    -571.5809088811147
+   ],
+   [
+    "equipment/tools/ws2b/runs/soc_SR1_SR2.json",
+    "/SR2/W:SR1+SR2/rows[5]/J",
+    17640.872798738736,
+    -579.0793147348886
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_LR.json",
+    "/LR/lr.Pl/rows[3]/J",
+    17641.076269789075,
+    -578.8758436845492
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_LR.json",
+    "/LR/lr.Pl/rows[4]/J",
+    17800.067864436824,
+    -419.8842490368006
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_LR.json",
+    "/LR/lr.Pl/rows[5]/J",
+    17763.580394578195,
+    -456.3717188954288
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_LR.json",
+    "/LR/lr.Ph/rows[3]/J",
+    17643.059646119644,
+    -576.8924673539805
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_LR.json",
+    "/LR/lr.Ph/rows[4]/J",
+    17660.890878960217,
+    -559.0612345134068
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_LR.json",
+    "/LR/lr.Ph/rows[5]/J",
+    17642.42169204452,
+    -577.5304214291027
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_LR.json",
+    "/LR/F.lr/rows[3]/J",
+    17642.064017018067,
+    -577.8880964555574
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_LR.json",
+    "/LR/F.lr/rows[4]/J",
+    17640.78490361186,
+    -579.1672098617637
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_LR.json",
+    "/LR/F.lr/rows[5]/J",
+    17645.46563514802,
+    -574.4864783256053
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_LR.json",
+    "/LR/lr.Ph/lr.Pl/rows[3]/J",
+    17641.98446304646,
+    -577.9676504271629
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_LR.json",
+    "/LR/lr.Ph/lr.Pl/rows[4]/J",
+    17725.60001733267,
+    -494.35209614095584
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_LR.json",
+    "/LR/lr.Ph/lr.Pl/rows[5]/J",
+    17701.427891097657,
+    -518.5242223759669
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_LR.json",
+    "/LR/LR.T2/rows[3]/J",
+    17642.60809115504,
+    -577.3440223185826
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_LR.json",
+    "/LR/LR.T2/rows[4]/J",
+    17645.71986156721,
+    -574.2322519064146
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_LR.json",
+    "/LR/LR.T2/rows[5]/J",
+    17640.99687666714,
+    -578.9552368064833
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_LR.json",
+    "/LR/W:LR/rows[3]/J",
+    17640.77222233382,
+    -579.1798911398037
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_LR.json",
+    "/LR/W:LR/rows[5]/J",
+    17649.796635985636,
+    -570.1554774879878
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_PR1_PR2.json",
+    "/PR1/pr.Pl/rows[3]/J",
+    17641.17989917615,
+    -578.7722142974744
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_PR1_PR2.json",
+    "/PR1/pr.Pl/rows[4]/J",
+    17651.4101407228,
+    -568.5419727508233
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_PR1_PR2.json",
+    "/PR1/pr.Pl/rows[5]/J",
+    17665.288695130945,
+    -554.6634183426795
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_PR1_PR2.json",
+    "/PR1/pr.Pm/rows[3]/J",
+    17644.681281821457,
+    -575.2708316521675
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_PR1_PR2.json",
+    "/PR1/pr.Pm/rows[4]/J",
+    17653.14333397547,
+    -566.8087794981548
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_PR1_PR2.json",
+    "/PR1/pr.Pm/rows[5]/J",
+    17640.938596858043,
+    -579.0135166155815
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_PR1_PR2.json",
+    "/PR1/F.pr2/rows[3]/J",
+    17642.944383325674,
+    -577.0077301479505
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_PR1_PR2.json",
+    "/PR1/F.pr2/rows[4]/J",
+    17644.979014838573,
+    -574.9730986350514
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_PR1_PR2.json",
+    "/PR1/F.pr2/rows[5]/J",
+    17641.56901545034,
+    -578.3830980232851
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_PR1_PR2.json",
+    "/PR1/pr.Pm/pr.Pl/rows[3]/J",
+    17643.368834514233,
+    -576.5832789593915
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_PR1_PR2.json",
+    "/PR1/pr.Pm/pr.Pl/rows[4]/J",
+    17659.476132517055,
+    -560.4759809565694
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_PR1_PR2.json",
+    "/PR1/pr.Pm/pr.Pl/rows[5]/J",
+    17642.57772393847,
+    -577.3743895351545
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_PR1_PR2.json",
+    "/PR1/PR1.T2/rows[3]/J",
+    17644.33200641496,
+    -575.6201070586649
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_PR1_PR2.json",
+    "/PR1/PR1.T2/rows[4]/J",
+    17649.037416290015,
+    -570.914697183609
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_PR1_PR2.json",
+    "/PR1/PR1.T2/rows[5]/J",
+    17641.576209589093,
+    -578.375903884531
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_PR1_PR2.json",
+    "/PR2/pr.Pm/rows[3]/J",
+    17644.681281821457,
+    -575.2708316521675
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_PR1_PR2.json",
+    "/PR2/pr.Pm/rows[4]/J",
+    17653.14333397547,
+    -566.8087794981548
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_PR1_PR2.json",
+    "/PR2/pr.Pm/rows[5]/J",
+    17640.938596858043,
+    -579.0135166155815
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_PR1_PR2.json",
+    "/PR2/pr.Ph/rows[3]/J",
+    17967.44946295985,
+    -252.50265051377573
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_PR1_PR2.json",
+    "/PR2/pr.Ph/rows[4]/J",
+    18173.457917764805,
+    -46.49419570881946
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_PR1_PR2.json",
+    "/PR2/pr.Ph/rows[5]/J",
+    17752.661968691547,
+    -467.2901447820768
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_PR1_PR2.json",
+    "/PR2/pr.Ph/pr.Pm/rows[3]/J",
+    17646.107989873206,
+    -573.8441236004182
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_PR1_PR2.json",
+    "/PR2/pr.Ph/pr.Pm/rows[4]/J",
+    17669.78820424212,
+    -550.1639092315054
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_PR1_PR2.json",
+    "/PR2/pr.Ph/pr.Pm/rows[5]/J",
+    17641.631401032504,
+    -578.3207124411201
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_PR1_PR2.json",
+    "/PR2/pr.Ph/pr.Pm/rows[11]/J",
+    17709.219998874403,
+    -510.73211459922095
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_PR1_PR2.json",
+    "/PR2/PR2.T2/rows[3]/J",
+    17680.062134251148,
+    -539.8899792224765
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_PR1_PR2.json",
+    "/PR2/PR2.T2/rows[4]/J",
+    17694.336034938086,
+    -525.6160785355387
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_PR1_PR2.json",
+    "/PR2/PR2.T2/rows[5]/J",
+    17667.258114558288,
+    -552.6939989153361
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_PR1_PR2.json",
+    "/PR2/PR.Tmix/rows[3]/J",
+    17642.78917247604,
+    -577.1629409975831
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_PR1_PR2.json",
+    "/PR2/PR.Tmix/rows[4]/J",
+    17647.783909350917,
+    -572.1682041227068
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_PR1_PR2.json",
+    "/PR2/PR.Tmix/rows[5]/J",
+    17640.80347647035,
+    -579.1486370032726
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_PR1_PR2.json",
+    "/PR2/W:PR1+PR2/rows[3]/J",
+    17743.65311934147,
+    -476.2989941321539
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_PR1_PR2.json",
+    "/PR2/W:PR1+PR2/rows[4]/J",
+    17765.49438140782,
+    -454.4577320658027
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_PR1_PR2_LR_PR1_PR2.json",
+    "/PR2/W:PR1+PR2/rows[5]/J",
+    17723.205200288197,
+    -496.7469131854268
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR1/sr.Pl/rows[3]/J",
+    17641.32064775945,
+    -578.6314657141738
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR1/sr.Pl/rows[4]/J",
+    17887.560963005762,
+    -332.39115046786173
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR1/sr.Pl/rows[5]/J",
+    17807.20707784115,
+    -412.74503563247345
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR1/sr.Pm/rows[3]/J",
+    17641.125608593953,
+    -578.8265048796711
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR1/sr.Pm/rows[4]/J",
+    17642.888338452103,
+    -577.063775021521
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR1/sr.Pm/rows[5]/J",
+    17640.856499498164,
+    -579.0956139754599
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR1/F.sr/rows[3]/J",
+    17641.320647759763,
+    -578.631465713861
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR1/F.sr/rows[4]/J",
+    17643.881778209525,
+    -576.0703352640994
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR1/F.sr/rows[5]/J",
+    17640.86064304324,
+    -579.0914704303832
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR1/sr.Pm/sr.Pl/rows[3]/J",
+    17640.924636256535,
+    -579.0274772170887
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR1/sr.Pm/sr.Pl/rows[4]/J",
+    17649.16681298219,
+    -570.7853004914359
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR1/sr.Pm/sr.Pl/rows[5]/J",
+    17646.375411367673,
+    -573.576702105951
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR1/sr.Pm/sr.Pl/rows[9]/J",
+    17261.84839478169,
+    -958.1037186919348
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR1/sr.Pm/sr.Pl/rows[11]/J",
+    17379.10580019471,
+    -840.8463132789147
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR1/SR1.T2/rows[3]/J",
+    17640.99241612571,
+    -578.9596973479129
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR1/SR1.T2/rows[4]/J",
+    17641.41333214824,
+    -578.5387813253838
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR1/SR1.T2/rows[5]/J",
+    17640.79119271844,
+    -579.1609207551846
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR2/sr.Pm/rows[3]/J",
+    17641.125608593953,
+    -578.8265048796711
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR2/sr.Pm/rows[4]/J",
+    17642.888338452103,
+    -577.063775021521
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR2/sr.Pm/rows[5]/J",
+    17640.856499498164,
+    -579.0956139754599
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR2/sr.Ph/rows[1]/J",
+    18212.380745506558,
+    -7.57136796706618
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR2/sr.Ph/rows[3]/J",
+    17640.772219439645,
+    -579.1798940339795
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR2/sr.Ph/rows[4]/J",
+    17634.984759646846,
+    -584.967353826778
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR2/sr.Ph/rows[5]/J",
+    17646.585589588023,
+    -573.366523885601
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR2/F.sr/rows[3]/J",
+    17641.320647759763,
+    -578.631465713861
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR2/F.sr/rows[4]/J",
+    17643.881778209525,
+    -576.0703352640994
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR2/F.sr/rows[5]/J",
+    17640.86064304324,
+    -579.0914704303832
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR2/sr.Ph/sr.Pm/rows[3]/J",
+    17641.125625483426,
+    -578.8264879901981
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR2/sr.Ph/sr.Pm/rows[4]/J",
+    17640.90644655827,
+    -579.0456669153536
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR2/sr.Ph/sr.Pm/rows[5]/J",
+    17643.318983756595,
+    -576.6331297170291
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR2/SR2.T2/rows[3]/J",
+    17640.978384405258,
+    -578.9737290683661
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR2/SR2.T2/rows[4]/J",
+    17641.36916080092,
+    -578.582952672703
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR2/SR2.T2/rows[5]/J",
+    17640.790395157434,
+    -579.1617183161907
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR2/W:SR1+SR2/rows[3]/J",
+    17642.358629101032,
+    -577.5934843725918
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR2/W:SR1+SR2/rows[4]/J",
+    17648.37120459251,
+    -571.5809088811147
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_SR1_SR2.json",
+    "/SR2/W:SR1+SR2/rows[5]/J",
+    17640.872798738736,
+    -579.0793147348886
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_LR.json",
+    "/LR/lr.Pl/rows[3]/J",
+    17641.076269789075,
+    -578.8758436845492
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_LR.json",
+    "/LR/lr.Pl/rows[4]/J",
+    17800.067864436824,
+    -419.8842490368006
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_LR.json",
+    "/LR/lr.Pl/rows[5]/J",
+    17763.580394578195,
+    -456.3717188954288
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_LR.json",
+    "/LR/lr.Ph/rows[3]/J",
+    17643.059646119644,
+    -576.8924673539805
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_LR.json",
+    "/LR/lr.Ph/rows[4]/J",
+    17657.46341368225,
+    -562.4886997913745
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_LR.json",
+    "/LR/lr.Ph/rows[5]/J",
+    17642.42169204452,
+    -577.5304214291027
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_LR.json",
+    "/LR/F.lr/rows[3]/J",
+    17642.064017018067,
+    -577.8880964555574
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_LR.json",
+    "/LR/F.lr/rows[4]/J",
+    17640.78490361186,
+    -579.1672098617637
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_LR.json",
+    "/LR/F.lr/rows[5]/J",
+    17645.46563514802,
+    -574.4864783256053
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_LR.json",
+    "/LR/lr.Ph/lr.Pl/rows[3]/J",
+    17641.98446304646,
+    -577.9676504271629
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_LR.json",
+    "/LR/lr.Ph/lr.Pl/rows[4]/J",
+    17725.60001733267,
+    -494.35209614095584
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_LR.json",
+    "/LR/lr.Ph/lr.Pl/rows[5]/J",
+    17701.427891097657,
+    -518.5242223759669
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_LR.json",
+    "/LR/LR.T2/rows[3]/J",
+    17642.60809115504,
+    -577.3440223185826
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_LR.json",
+    "/LR/LR.T2/rows[4]/J",
+    17645.71986156721,
+    -574.2322519064146
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_LR.json",
+    "/LR/LR.T2/rows[5]/J",
+    17640.99687666714,
+    -578.9552368064833
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_LR.json",
+    "/LR/W:LR/rows[3]/J",
+    17640.77222233382,
+    -579.1798911398037
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_LR.json",
+    "/LR/W:LR/rows[5]/J",
+    17649.796635985636,
+    -570.1554774879878
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_LR.json",
+    "/LR/R:F.lr/rows[3]/J",
+    17642.064017026776,
+    -577.8880964468481
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_LR.json",
+    "/LR/R:F.lr/rows[4]/J",
+    17640.868155839642,
+    -579.0839576339822
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_LR.json",
+    "/LR/R:F.lr/rows[5]/J",
+    17647.50457176977,
+    -572.4475417038557
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR1/pr.Pl/rows[3]/J",
+    17641.17989917615,
+    -578.7722142974744
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR1/pr.Pl/rows[4]/J",
+    17651.4101407228,
+    -568.5419727508233
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR1/pr.Pl/rows[5]/J",
+    17665.288695130945,
+    -554.6634183426795
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR1/pr.Pm/rows[3]/J",
+    17644.681281821457,
+    -575.2708316521675
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR1/pr.Pm/rows[4]/J",
+    17653.14333397547,
+    -566.8087794981548
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR1/pr.Pm/rows[5]/J",
+    17640.938596858043,
+    -579.0135166155815
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR1/F.pr2/rows[3]/J",
+    17642.944383325674,
+    -577.0077301479505
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR1/F.pr2/rows[4]/J",
+    17644.979014838573,
+    -574.9730986350514
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR1/F.pr2/rows[5]/J",
+    17641.56901545034,
+    -578.3830980232851
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR1/pr.Pm/pr.Pl/rows[3]/J",
+    17643.368834514233,
+    -576.5832789593915
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR1/pr.Pm/pr.Pl/rows[4]/J",
+    17659.476132517055,
+    -560.4759809565694
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR1/pr.Pm/pr.Pl/rows[5]/J",
+    17642.57772393847,
+    -577.3743895351545
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR1/PR1.T2/rows[3]/J",
+    17644.33200641496,
+    -575.6201070586649
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR1/PR1.T2/rows[4]/J",
+    17649.037416290015,
+    -570.914697183609
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR1/PR1.T2/rows[5]/J",
+    17641.576209589093,
+    -578.375903884531
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR1/R:F.pr2/rows[3]/J",
+    17642.944383280348,
+    -577.0077301932761
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR1/R:F.pr2/rows[4]/J",
+    17646.012040892238,
+    -573.9400725813866
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR1/R:F.pr2/rows[5]/J",
+    17641.195678683558,
+    -578.7564347900661
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR2/pr.Pm/rows[3]/J",
+    17644.681281821457,
+    -575.2708316521675
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR2/pr.Pm/rows[4]/J",
+    17653.14333397547,
+    -566.8087794981548
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR2/pr.Pm/rows[5]/J",
+    17640.938596858043,
+    -579.0135166155815
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR2/pr.Ph/rows[3]/J",
+    17967.44946295985,
+    -252.50265051377573
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR2/pr.Ph/rows[4]/J",
+    18173.457917764805,
+    -46.49419570881946
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR2/pr.Ph/rows[5]/J",
+    17752.661968691547,
+    -467.2901447820768
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR2/pr.Ph/pr.Pm/rows[3]/J",
+    17646.107989873206,
+    -573.8441236004182
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR2/pr.Ph/pr.Pm/rows[4]/J",
+    17669.78820424212,
+    -550.1639092315054
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR2/pr.Ph/pr.Pm/rows[5]/J",
+    17641.631401032504,
+    -578.3207124411201
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR2/pr.Ph/pr.Pm/rows[11]/J",
+    17709.219998874403,
+    -510.73211459922095
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR2/PR2.T2/rows[3]/J",
+    17680.062134251148,
+    -539.8899792224765
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR2/PR2.T2/rows[4]/J",
+    17694.336034938086,
+    -525.6160785355387
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR2/PR2.T2/rows[5]/J",
+    17667.258114558288,
+    -552.6939989153361
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR2/PR.Tmix/rows[3]/J",
+    17642.78917247604,
+    -577.1629409975831
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR2/PR.Tmix/rows[4]/J",
+    17647.783909350917,
+    -572.1682041227068
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR2/PR.Tmix/rows[5]/J",
+    17640.80347647035,
+    -579.1486370032726
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR2/W:PR1+PR2/rows[3]/J",
+    17743.65311934147,
+    -476.2989941321539
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR2/W:PR1+PR2/rows[4]/J",
+    17765.49438140782,
+    -454.4577320658027
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/PR2/W:PR1+PR2/rows[5]/J",
+    17723.205200288197,
+    -496.7469131854268
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR1/R:F.sr/rows[3]/J",
+    17641.320647749955,
+    -578.631465723669
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR1/R:F.sr/rows[4]/J",
+    17645.536241575723,
+    -574.4158718979015
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR1/R:F.sr/rows[5]/J",
+    17641.30761468867,
+    -578.6444987849536
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR1/sr.Pl/rows[3]/J",
+    17641.32064775945,
+    -578.6314657141738
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR1/sr.Pl/rows[4]/J",
+    17887.560963005762,
+    -332.39115046786173
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR1/sr.Pl/rows[5]/J",
+    17807.20707784115,
+    -412.74503563247345
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR1/sr.Pm/rows[3]/J",
+    17641.125608593953,
+    -578.8265048796711
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR1/sr.Pm/rows[4]/J",
+    17642.888338452103,
+    -577.063775021521
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR1/sr.Pm/rows[5]/J",
+    17640.856499498164,
+    -579.0956139754599
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR1/F.sr/rows[3]/J",
+    17641.320647759763,
+    -578.631465713861
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR1/F.sr/rows[4]/J",
+    17643.881778209525,
+    -576.0703352640994
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR1/F.sr/rows[5]/J",
+    17640.86064304324,
+    -579.0914704303832
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR1/sr.Pm/sr.Pl/rows[3]/J",
+    17640.924636256535,
+    -579.0274772170887
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR1/sr.Pm/sr.Pl/rows[4]/J",
+    17649.16681298219,
+    -570.7853004914359
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR1/sr.Pm/sr.Pl/rows[5]/J",
+    17646.375411367673,
+    -573.576702105951
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR1/sr.Pm/sr.Pl/rows[9]/J",
+    17261.84839478169,
+    -958.1037186919348
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR1/sr.Pm/sr.Pl/rows[11]/J",
+    17379.10580019471,
+    -840.8463132789147
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR1/SR1.T2/rows[3]/J",
+    17640.99241612571,
+    -578.9596973479129
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR1/SR1.T2/rows[4]/J",
+    17641.41333214824,
+    -578.5387813253838
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR1/SR1.T2/rows[5]/J",
+    17640.79119271844,
+    -579.1609207551846
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR2/sr.Pm/rows[3]/J",
+    17641.125608593953,
+    -578.8265048796711
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR2/sr.Pm/rows[4]/J",
+    17642.888338452103,
+    -577.063775021521
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR2/sr.Pm/rows[5]/J",
+    17640.856499498164,
+    -579.0956139754599
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR2/sr.Ph/rows[1]/J",
+    18212.380745506558,
+    -7.57136796706618
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR2/sr.Ph/rows[3]/J",
+    17640.772219439645,
+    -579.1798940339795
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR2/sr.Ph/rows[4]/J",
+    17634.984759646846,
+    -584.967353826778
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR2/sr.Ph/rows[5]/J",
+    17646.585589588023,
+    -573.366523885601
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR2/F.sr/rows[3]/J",
+    17641.320647759763,
+    -578.631465713861
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR2/F.sr/rows[4]/J",
+    17643.881778209525,
+    -576.0703352640994
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR2/F.sr/rows[5]/J",
+    17640.86064304324,
+    -579.0914704303832
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR2/sr.Ph/sr.Pm/rows[3]/J",
+    17641.125625483426,
+    -578.8264879901981
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR2/sr.Ph/sr.Pm/rows[4]/J",
+    17640.90644655827,
+    -579.0456669153536
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR2/sr.Ph/sr.Pm/rows[5]/J",
+    17643.318983756595,
+    -576.6331297170291
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR2/SR2.T2/rows[3]/J",
+    17640.978384405258,
+    -578.9737290683661
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR2/SR2.T2/rows[4]/J",
+    17641.36916080092,
+    -578.582952672703
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR2/SR2.T2/rows[5]/J",
+    17640.790395157434,
+    -579.1617183161907
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR2/W:SR1+SR2/rows[3]/J",
+    17642.358629101032,
+    -577.5934843725918
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR2/W:SR1+SR2/rows[4]/J",
+    17648.37120459251,
+    -571.5809088811147
+   ],
+   [
+    "equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json",
+    "/SR2/W:SR1+SR2/rows[5]/J",
+    17640.872798738736,
+    -579.0793147348886
+   ]
+  ],
+  "closure_fields": [
+   [
+    "equipment/13-pr-k1/results/steps.json",
+    "/step4/suction/T1+5K/dW_kW",
+    346.9927333624661,
+    1.0,
+    false
+   ],
+   [
+    "equipment/13-pr-k1/results/steps.json",
+    "/step4/suction/T1-5K/dW_kW",
+    -349.65427941909513,
+    1.0,
+    false
+   ],
+   [
+    "equipment/13-pr-k1/results/steps.json",
+    "/step4/suction/P1+0.2bar/dW_kW",
+    -1027.4070428452635,
+    1.0,
+    false
+   ],
+   [
+    "equipment/13-pr-k1/results/steps.json",
+    "/step4/suction/P1-0.2bar/dW_kW",
+    1115.7970826793023,
+    1.0,
+    false
+   ],
+   [
+    "equipment/14-pr-k2/results/steps.json",
+    "/step4/suction/T1+5K/dW_kW",
+    1035.3582977745148,
+    1.0,
+    false
+   ],
+   [
+    "equipment/14-pr-k2/results/steps.json",
+    "/step4/suction/T1-5K/dW_kW",
+    -1050.376067420558,
+    1.0,
+    false
+   ],
+   [
+    "equipment/14-pr-k2/results/steps.json",
+    "/step4/suction/P1+0.2bar/dW_kW",
+    -1104.485551567528,
+    1.0,
+    false
+   ],
+   [
+    "equipment/14-pr-k2/results/steps.json",
+    "/step4/suction/P1-0.2bar/dW_kW",
+    1136.9017127868447,
+    1.0,
+    false
+   ],
+   [
+    "equipment/15-lr-k/results/steps.json",
+    "/step4/suction/T1+5K/dW_kW",
+    810.1138752318207,
+    1.0,
+    false
+   ],
+   [
+    "equipment/15-lr-k/results/steps.json",
+    "/step4/suction/T1-5K/dW_kW",
+    -818.7339723890581,
+    1.0,
+    false
+   ],
+   [
+    "equipment/15-lr-k/results/steps.json",
+    "/step4/suction/P1+0.2bar/dW_kW",
+    -1702.001660688051,
+    1.0,
+    false
+   ],
+   [
+    "equipment/15-lr-k/results/steps.json",
+    "/step4/suction/P1-0.2bar/dW_kW",
+    1904.4995124938496,
+    1.0,
+    false
+   ],
+   [
+    "equipment/16-sr-k1/results/steps.json",
+    "/step4/suction/T1+5K/dW_kW",
+    1127.8397540037872,
+    1.0,
+    false
+   ],
+   [
+    "equipment/16-sr-k1/results/steps.json",
+    "/step4/suction/T1-5K/dW_kW",
+    -1139.6892980417733,
+    1.0,
+    false
+   ],
+   [
+    "equipment/16-sr-k1/results/steps.json",
+    "/step4/suction/P1+0.2bar/dW_kW",
+    -1894.088756205356,
+    1.0,
+    false
+   ],
+   [
+    "equipment/16-sr-k1/results/steps.json",
+    "/step4/suction/P1-0.2bar/dW_kW",
+    2118.983039820243,
+    1.0,
+    false
+   ],
+   [
+    "equipment/17-sr-k2/results/steps.json",
+    "/step4/suction/T1+5K/dW_kW",
+    283.70068633574164,
+    1.0,
+    false
+   ],
+   [
+    "equipment/17-sr-k2/results/steps.json",
+    "/step4/suction/T1-5K/dW_kW",
+    -287.6251496139837,
+    1.0,
+    false
+   ],
+   [
+    "equipment/17-sr-k2/results/steps.json",
+    "/step4/suction/P1+0.2bar/dW_kW",
+    -127.86971163390426,
+    1.0,
+    false
+   ],
+   [
+    "equipment/17-sr-k2/results/steps.json",
+    "/step4/suction/P1-0.2bar/dW_kW",
+    128.988057246481,
+    1.0,
+    false
+   ],
+   [
+    "equipment/tools/ws2b/runs/dist.json",
+    "/Tsw9/dW_kW",
+    -0.06995814572974268,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/dist.json",
+    "/Tsw15/violation",
+    1.177505737359752e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/dist.json",
+    "/Tsw15/dW_kW",
+    0.005433925139186613,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/dist.json",
+    "/feed-5/dW_kW",
+    0.10788348808432602,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/dist.json",
+    "/feed+5/violation",
+    1.1777103736676509e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/dist.json",
+    "/feed+5/dW_kW",
+    0.045585274449422286,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/dist.json",
+    "/feed-10/dW_kW",
+    -0.12663926754896693,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/dist.json",
+    "/feed+10/violation",
+    1.1786170261984807e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/dist.json",
+    "/feed+10/dW_kW",
+    0.10978001648709323,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/pr.Pl/points[0]/dW_kW",
+    -0.1712821376145257,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/pr.Pl/points[1]/dW_kW",
+    -0.052415939109096144,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/pr.Pl/points[2]/violation",
+    1.1772726793424226e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/pr.Pl/points[2]/dW_kW",
+    0.109178737915272,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/pr.Pl/points[4]/violation",
+    1.1774645258810779e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/pr.Pl/points[4]/dW_kW",
+    0.07559239188026368,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/pr.Pl/points[5]/violation",
+    1.1775725283769134e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/pr.Pl/points[5]/dW_kW",
+    0.043349993603669645,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/pr.Pl/points[6]/violation",
+    1.1776080555137014e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/pr.Pl/points[6]/dW_kW",
+    -0.0349067562979144,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/pr.Pm/points[0]/dW_kW",
+    -0.11465351386164002,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/pr.Pm/points[1]/violation",
+    1.177227204607334e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/pr.Pm/points[1]/dW_kW",
+    0.0821331231009026,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/pr.Pm/points[2]/violation",
+    1.177301101051853e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/pr.Pm/points[2]/dW_kW",
+    -0.11057512787715496,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/pr.Pm/points[4]/violation",
+    1.1774361041716475e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/pr.Pm/points[4]/dW_kW",
+    0.01540648571562997,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/pr.Pm/points[5]/dW_kW",
+    0.10009664262611295,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/pr.Pm/points[6]/dW_kW",
+    -0.04184385335292973,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/pr.Ph/points[1]/violation",
+    1.1773778396673151e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/pr.Ph/points[1]/dW_kW",
+    -0.15200219596067654,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/pr.Ph/points[2]/violation",
+    1.1773849450946727e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/pr.Ph/points[2]/dW_kW",
+    -0.10016524902312085,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/pr.Ph/points[3]/violation",
+    1.1773934716075019e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/pr.Ph/points[3]/dW_kW",
+    0.21112376163046065,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/pr.Ph/points[4]/violation",
+    1.177401998120331e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/pr.Ph/points[4]/dW_kW",
+    0.14977980293906512,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/lr.Pl/points[0]/dW_kW",
+    -0.055339590943503936,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/lr.Pl/points[1]/dW_kW",
+    -0.1870904493728176,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/lr.Pl/points[2]/dW_kW",
+    -0.09243760788990585,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/lr.Pl/points[4]/violation",
+    1.1776563724197331e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/lr.Pl/points[4]/dW_kW",
+    -0.15285497175909768,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/lr.Pl/points[5]/dW_kW",
+    0.044147907800606845,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/lr.Pl/points[6]/violation",
+    1.1781992270698538e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/lr.Pl/points[6]/dW_kW",
+    -0.04625080114806224,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/lr.Ph/points[0]/violation",
+    1.1773153119065682e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/lr.Ph/points[0]/dW_kW",
+    -0.02586891790201662,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/lr.Ph/points[1]/violation",
+    1.177333786017698e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/lr.Ph/points[1]/dW_kW",
+    -0.10334899351960303,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/lr.Ph/points[2]/violation",
+    1.177265573915065e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/lr.Ph/points[2]/dW_kW",
+    0.01022328444832965,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/lr.Ph/points[4]/violation",
+    1.1773778396673151e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/lr.Ph/points[4]/dW_kW",
+    -0.007836445746534082,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/lr.Ph/points[5]/dW_kW",
+    0.06833430168740051,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/lr.Ph/points[6]/dW_kW",
+    -0.23563625956057876,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/sr.Pl/points[0]/dW_kW",
+    -0.0017851028246695932,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/sr.Pl/points[1]/dW_kW",
+    0.027773051186841258,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/sr.Pl/points[2]/violation",
+    1.1746024597414362e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/sr.Pl/points[2]/dW_kW",
+    0.09764432519432376,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/sr.Pl/points[4]/dW_kW",
+    -0.04454466156289527,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/sr.Pl/points[5]/dW_kW",
+    -0.022656517415953203,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/sr.Pl/points[6]/violation",
+    1.1807969713117927e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/sr.Pl/points[6]/dW_kW",
+    0.15143416200658066,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/sr.Pm/points[0]/violation",
+    1.1773209962484543e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/sr.Pm/points[0]/dW_kW",
+    -0.009351339315344376,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/sr.Pm/points[1]/violation",
+    1.177330943846755e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/sr.Pm/points[1]/dW_kW",
+    -0.06386112710288216,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/sr.Pm/points[2]/violation",
+    1.1773408914450556e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/sr.Pm/points[2]/dW_kW",
+    -0.088035398619013,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/sr.Pm/points[4]/violation",
+    1.1773565233852423e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/sr.Pm/points[4]/dW_kW",
+    -0.16188332401156913,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/sr.Pm/points[5]/violation",
+    1.1773636288126e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/sr.Pm/points[5]/dW_kW",
+    0.01360492836965932,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/sr.Pm/points[6]/violation",
+    1.1773707342399575e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/sr.Pm/points[6]/dW_kW",
+    -0.06268684654742174,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/sr.Ph/points[0]/dW_kW",
+    0.031340575787908165,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/sr.Ph/points[1]/violation",
+    1.1772385732911061e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/sr.Ph/points[1]/dW_kW",
+    0.0978628653456326,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/sr.Ph/points[2]/violation",
+    1.1773778396673151e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/sr.Ph/points[2]/dW_kW",
+    0.11449500868820905,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/sr.Ph/points[3]/violation",
+    1.1773749974963721e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/sr.Ph/points[3]/dW_kW",
+    -0.031781393772689626,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/sr.Ph/points[5]/dW_kW",
+    -0.17616042677559562,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/sr.Ph/points[6]/dW_kW",
+    -0.15979071685023882,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.pr2/points[0]/violation",
+    1.1773821029237297e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.pr2/points[0]/dW_kW",
+    0.06667375748747872,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.pr2/points[1]/violation",
+    1.1773778396673151e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.pr2/points[1]/dW_kW",
+    -0.06374169251444073,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.pr2/points[2]/violation",
+    1.1773735764109006e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.pr2/points[2]/dW_kW",
+    -0.08941268720263906,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.pr2/points[4]/violation",
+    1.177366470983543e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.pr2/points[4]/dW_kW",
+    -0.14434846420385838,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.pr2/points[5]/violation",
+    1.1773622077271284e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.pr2/points[5]/dW_kW",
+    -0.19265230324094773,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.pr2/points[6]/violation",
+    1.1773593655561854e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.pr2/points[6]/dW_kW",
+    0.08158873535535349,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.pr1+F.pr2/points[0]/violation",
+    1.1776904784710496e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.pr1+F.pr2/points[0]/dW_kW",
+    0.033940510377306055,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.pr1+F.pr2/points[1]/violation",
+    1.1776549513342616e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.pr1+F.pr2/points[1]/dW_kW",
+    0.08779767571809316,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.pr1+F.pr2/points[2]/violation",
+    1.1776279507103027e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.pr1+F.pr2/points[2]/dW_kW",
+    0.12668748354371928,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.pr1+F.pr2/points[4]/violation",
+    1.1769017760343559e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.pr1+F.pr2/points[4]/dW_kW",
+    -0.09280124882593555,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.pr1+F.pr2/points[5]/violation",
+    1.1763773954953649e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.pr1+F.pr2/points[5]/dW_kW",
+    0.07856067529132815,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.pr1+F.pr2/points[6]/violation",
+    1.1752774753404083e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.pr1+F.pr2/points[6]/dW_kW",
+    0.02532462181648043,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.lr/points[0]/dW_kW",
+    0.08753533185767992,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.lr/points[1]/violation",
+    1.1771462027354573e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.lr/points[1]/dW_kW",
+    -0.16961038923568594,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.lr/points[2]/violation",
+    1.1773636288126e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.lr/points[2]/dW_kW",
+    0.06291721467732714,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.lr/points[4]/violation",
+    1.1773764185818436e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.lr/points[4]/dW_kW",
+    0.1456113422193539,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.lr/points[5]/violation",
+    1.1773835240092012e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.lr/points[5]/dW_kW",
+    0.04825316881351682,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.lr/points[6]/violation",
+    1.1773906294365588e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.lr/points[6]/dW_kW",
+    0.10840814974244495,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.sr/points[0]/violation",
+    1.1773465757869417e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.sr/points[0]/dW_kW",
+    -0.008957908136153492,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.sr/points[1]/violation",
+    1.1773551022997708e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.sr/points[1]/dW_kW",
+    0.012089343414345421,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.sr/points[2]/violation",
+    1.1773622077271284e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.sr/points[2]/dW_kW",
+    0.022159430812962455,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.sr/points[4]/violation",
+    1.1773806818382582e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.sr/points[4]/dW_kW",
+    0.02515003023972895,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.sr/points[5]/violation",
+    1.1773863661801443e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.sr/points[5]/dW_kW",
+    0.06376788365969333,
+    1.0,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.sr/points[6]/violation",
+    1.1773934716075019e-08,
+    1e-06,
+    true
+   ],
+   [
+    "equipment/tools/ws2b/runs/prices.json",
+    "/F.sr/points[6]/dW_kW",
+    0.15811113215136174,
+    1.0,
+    true
+   ]
+  ],
+  "closure_fail": [
+   [
+    "equipment/13-pr-k1/results/steps.json",
+    "/step4/suction/T1+5K/dW_kW",
+    346.9927333624661,
+    1.0,
+    false
+   ],
+   [
+    "equipment/13-pr-k1/results/steps.json",
+    "/step4/suction/T1-5K/dW_kW",
+    -349.65427941909513,
+    1.0,
+    false
+   ],
+   [
+    "equipment/13-pr-k1/results/steps.json",
+    "/step4/suction/P1+0.2bar/dW_kW",
+    -1027.4070428452635,
+    1.0,
+    false
+   ],
+   [
+    "equipment/13-pr-k1/results/steps.json",
+    "/step4/suction/P1-0.2bar/dW_kW",
+    1115.7970826793023,
+    1.0,
+    false
+   ],
+   [
+    "equipment/14-pr-k2/results/steps.json",
+    "/step4/suction/T1+5K/dW_kW",
+    1035.3582977745148,
+    1.0,
+    false
+   ],
+   [
+    "equipment/14-pr-k2/results/steps.json",
+    "/step4/suction/T1-5K/dW_kW",
+    -1050.376067420558,
+    1.0,
+    false
+   ],
+   [
+    "equipment/14-pr-k2/results/steps.json",
+    "/step4/suction/P1+0.2bar/dW_kW",
+    -1104.485551567528,
+    1.0,
+    false
+   ],
+   [
+    "equipment/14-pr-k2/results/steps.json",
+    "/step4/suction/P1-0.2bar/dW_kW",
+    1136.9017127868447,
+    1.0,
+    false
+   ],
+   [
+    "equipment/15-lr-k/results/steps.json",
+    "/step4/suction/T1+5K/dW_kW",
+    810.1138752318207,
+    1.0,
+    false
+   ],
+   [
+    "equipment/15-lr-k/results/steps.json",
+    "/step4/suction/T1-5K/dW_kW",
+    -818.7339723890581,
+    1.0,
+    false
+   ],
+   [
+    "equipment/15-lr-k/results/steps.json",
+    "/step4/suction/P1+0.2bar/dW_kW",
+    -1702.001660688051,
+    1.0,
+    false
+   ],
+   [
+    "equipment/15-lr-k/results/steps.json",
+    "/step4/suction/P1-0.2bar/dW_kW",
+    1904.4995124938496,
+    1.0,
+    false
+   ],
+   [
+    "equipment/16-sr-k1/results/steps.json",
+    "/step4/suction/T1+5K/dW_kW",
+    1127.8397540037872,
+    1.0,
+    false
+   ],
+   [
+    "equipment/16-sr-k1/results/steps.json",
+    "/step4/suction/T1-5K/dW_kW",
+    -1139.6892980417733,
+    1.0,
+    false
+   ],
+   [
+    "equipment/16-sr-k1/results/steps.json",
+    "/step4/suction/P1+0.2bar/dW_kW",
+    -1894.088756205356,
+    1.0,
+    false
+   ],
+   [
+    "equipment/16-sr-k1/results/steps.json",
+    "/step4/suction/P1-0.2bar/dW_kW",
+    2118.983039820243,
+    1.0,
+    false
+   ],
+   [
+    "equipment/17-sr-k2/results/steps.json",
+    "/step4/suction/T1+5K/dW_kW",
+    283.70068633574164,
+    1.0,
+    false
+   ],
+   [
+    "equipment/17-sr-k2/results/steps.json",
+    "/step4/suction/T1-5K/dW_kW",
+    -287.6251496139837,
+    1.0,
+    false
+   ],
+   [
+    "equipment/17-sr-k2/results/steps.json",
+    "/step4/suction/P1+0.2bar/dW_kW",
+    -127.86971163390426,
+    1.0,
+    false
+   ],
+   [
+    "equipment/17-sr-k2/results/steps.json",
+    "/step4/suction/P1-0.2bar/dW_kW",
+    128.988057246481,
+    1.0,
+    false
+   ]
+  ],
+  "unreadable": []
+ },
+ "markdown_unsourced": [
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 3,
+   "numbers": [
+    "12",
+    "25"
+   ],
+   "text": "Moves the 3 Oct goal through Pak Risvan's 12 steps per equipment by ID/tag: the five compressor casings of System 25,"
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 10,
+   "numbers": [
+    "13",
+    "14"
+   ],
+   "text": "| 13 | pr-k1 | PR1 (LP section) | pr-m, shared with 14 | `equipment/13-pr-k1/` |"
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 11,
+   "numbers": [
+    "14",
+    "13"
+   ],
+   "text": "| 14 | pr-k2 | PR.mix + PR2 (MP/HP section with the side-stream mixing point) | pr-m, shared with 13 | `equipment/14-pr-k2/` |"
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 12,
+   "numbers": [
+    "15"
+   ],
+   "text": "| 15 | lr-k | LR | lr-m | `equipment/15-lr-k/` |"
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 13,
+   "numbers": [
+    "16",
+    "17"
+   ],
+   "text": "| 16 | sr-k1 | SR1 | sr-m, shared with 17 | `equipment/16-sr-k1/` |"
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 14,
+   "numbers": [
+    "17",
+    "16"
+   ],
+   "text": "| 17 | sr-k2 | SR2 | sr-m, shared with 16 | `equipment/17-sr-k2/` |"
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 22,
+   "numbers": [
+    "12",
+    "10 %"
+   ],
+   "text": "`base`, `prices` (12 interface variables held at x* + k\u03b4, rest re-optimised), `dist` (seawater 3/9 \u00b0C, feed \u00b15/\u00b110 %),"
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 23,
+   "numbers": [
+    "0.75",
+    "0.90"
+   ],
+   "text": "`eta` (\u03b7\u209b 0.75 and 0.90 by continuation), `soc` (candidate CVs held with noise under the disturbances), `socfix` and"
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 24,
+   "numbers": [
+    "13"
+   ],
+   "text": "`recheck` (rebuilt passes over SOC points, Decision 13);"
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 32,
+   "numbers": [
+    "0.05 kW"
+   ],
+   "text": "plus suction volume, density, superheat and dew point from Peng\u2013Robinson. Closure: mass 0, energy < 0.05 kW per casing."
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 33,
+   "numbers": [
+    "0.03 kW",
+    "0.001 K"
+   ],
+   "text": "- Step 3: the v10 compressor equations for one casing; reproduces v10 W and T\u2082 to < 0.03 kW and < 0.001 K. Checks against"
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 35,
+   "numbers": [
+    "8.7 %",
+    "35.6",
+    "36 m\u00b3",
+    "46.1",
+    "42",
+    "9.7 %"
+   ],
+   "text": "(+8.7 %); suction volume PR 35.6 vs 36 m\u00b3/s, LR 46.1 vs 42 (+9.7 %), SR 43.0 vs 42 (+2.3 %). Motor loads (electric) 57.2 / 33.0 /"
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 38,
+   "numbers": [
+    "3,600",
+    "3,300",
+    "3,800"
+   ],
+   "text": "control margin, Q_d from SATE, v10 point at 3,600 rpm (SATE 3,300\u20133,800 rpm)."
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 42,
+   "numbers": [
+    "10 K",
+    "60 bar"
+   ],
+   "text": "suction superheat \u2265 10 K, SR discharge \u2264 60 bar."
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 45,
+   "numbers": [
+    "11"
+   ],
+   "text": "- Steps 9\u201311: unit problem in IPOPT (4 starts) on the casing's DOF (P\u2082, one-to-one with speed through the map), two forms:"
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 47,
+   "numbers": [
+    "61"
+   ],
+   "text": "verified on a 61-point grid of the same objective; contour over P\u2082 and the loop flow with every constraint line."
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 48,
+   "numbers": [
+    "12",
+    "1 %",
+    "1 K"
+   ],
+   "text": "- Step 12: each candidate CV of the casing held at its nominal value \u00b1 noise (flow 1 %, temperature 1 K, low-side pressure"
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 57,
+   "numbers": [
+    "13",
+    "14.632",
+    "66.1",
+    "35.62",
+    "3,600",
+    "29.3"
+   ],
+   "text": "| 13 pr-k1 | 14.632 | 66.1 | 35.62 | 3,600 / 29.3 | -1.22 / 124.5 | 9.311 (P2_ub, 34.1 USD/h) | 8.5711 vs 8.5612 | PR1.T2: 25.33 |"
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 58,
+   "numbers": [
+    "14",
+    "40.856",
+    "67.0",
+    "36.42",
+    "3,600",
+    "29.3"
+   ],
+   "text": "| 14 pr-k2 | 40.856 | 67.0 | 36.42 | 3,600 / 29.3 | 218.26 / -9.0 | 23.979 (P2_lb, 0.0 USD/h) | 23.9787 vs 23.9787 (P2_lb) | PR.Tmix: 36.57; at a limit, backed "
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 59,
+   "numbers": [
+    "15",
+    "32.000",
+    "164.0",
+    "46.08",
+    "3,600",
+    "36.2"
+   ],
+   "text": "| 15 lr-k | 32.000 | 164.0 | 46.08 | 3,600 / 36.2 | -0.13 / 15.2 | 19.689 (P2_lb, 4.4 USD/h) | 20.4654 vs 20.4394 (motor) | LR.T2: 35.20; at a limit, backed off"
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 60,
+   "numbers": [
+    "16",
+    "40.544",
+    "272.5",
+    "42.97",
+    "3,600",
+    "31.6"
+   ],
+   "text": "| 16 sr-k1 | 40.544 | 272.5 | 42.97 | 3,600 / 31.6 | -0.02 / 1.5 | 31.815 (interior, 0.7 USD/h) | 30.8368 vs 30.8183 | SR1.T2: 0.65 |"
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 61,
+   "numbers": [
+    "17",
+    "11.487",
+    "75.3",
+    "4.23",
+    "3,600",
+    "31.6"
+   ],
+   "text": "| 17 sr-k2 | 11.487 | 75.3 | 4.23 | 3,600 / 31.6 | -7.58 / 0.0 | 58.000 (P2_lb, 15.2 USD/h) | 60.0000 vs 60.0000 (Pmax) | SR2.T2: 0.60; at a limit, backed off o"
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 63,
+   "numbers": [
+    "55.49",
+    "57.20 MW",
+    "85 %",
+    "67.01",
+    "32.00",
+    "32.99 MW"
+   ],
+   "text": "- Motors (shaft / electric at the base): PR 55.49 / 57.20 MWe (85 % of 67.01), LR 32.00 / 32.99 MWe (at its limit in all"
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 64,
+   "numbers": [
+    "32.7 USD",
+    "52.03",
+    "53.64 MW",
+    "80 %",
+    "10 %"
+   ],
+   "text": "seven cases; shadow price 32.7 USD/h per MWe), SR 52.03 / 53.64 MWe (80 %). PR motor reaches its limit at feed +10 %."
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 67,
+   "numbers": [
+    "840",
+    "6,849",
+    "10,185 USD"
+   ],
+   "text": "suction pressures pinned (curvature 840 / 6,849 / 10,185 USD/h per bar\u00b2 for PR / LR / SR)."
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 70,
+   "numbers": [
+    "60 bar"
+   ],
+   "text": "(P_PR,h at pr.cond, P_LR,h at the LR motor limit, P_SR,h at 60 bar). Grid and 4/4 IPOPT starts agree."
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 71,
+   "numbers": [
+    "8.2 %",
+    "\u221210 %",
+    "10 %"
+   ],
+   "text": "- Disturbances: PR LP-section surge margin 8.2 % at feed \u221210 % on the assumed map (below the 10 % control line, anti-surge"
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 72,
+   "numbers": [
+    "122",
+    "\u221210 %",
+    "50"
+   ],
+   "text": "recycle would open); PR section speed mismatch up to 122 rpm (feed \u221210 %), SR up to ~50 rpm."
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 73,
+   "numbers": [
+    "15"
+   ],
+   "text": "- SOC (one casing CV held, rest of plant optimal, 15 points each): discharge temperatures are the best casing CVs for the"
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 74,
+   "numbers": [
+    "0.65",
+    "0.60",
+    "25.3",
+    "36.6 USD",
+    "\u221210 %"
+   ],
+   "text": "free directions (SR1.T2 0.65, SR2.T2 0.60, PR1.T2 25.3, PR.Tmix 36.6 USD/h, worst at feed \u221210 % for PR); absolute flows fail"
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 75,
+   "numbers": [
+    "10 %",
+    "14.9",
+    "5.2",
+    "8.8 USD"
+   ],
+   "text": "at feed \u00b110 % while flow ratios to the feed stay cheap (R:F.pr2 14.9, R:F.sr 5.2, R:F.lr 8.8 USD/h); suction pressures"
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 76,
+   "numbers": [
+    "147",
+    "247 USD",
+    "11.0 USD",
+    "36.2"
+   ],
+   "text": "cost 147\u2013247 USD/h. Active constraints are the CVs where they bind: LR shaft power (back-off 11.0 USD/h at the base, 36.2 at"
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 77,
+   "numbers": [
+    "10 %",
+    "60 bar",
+    "7.6",
+    "143.0",
+    "10 %"
+   ],
+   "text": "feed +10 %), SR discharge at 60 bar (7.6 at the base, 143.0 at feed +10 % where PR and LR motors are both at their limits),"
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 78,
+   "numbers": [
+    "9 \u00b0C",
+    "533 USD",
+    "3 \u00b0C"
+   ],
+   "text": "PR condensation margin rather than P_PR,h (a fixed P_PR,h is infeasible at seawater 9 \u00b0C and loses 533 USD/h at 3 \u00b0C)."
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 79,
+   "numbers": [
+    "0.98",
+    "1.5",
+    "\u22126.87 %",
+    "0.98"
+   ],
+   "text": "- Loops: speed \u2192 suction pressure FOPTD from the map (PR1 \u03c4 0.98 s, \u03b8 1.5 s, SIMC K_c \u22126.87 % per bar, \u03c4_I 0.98 s), anti-surge"
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 80,
+   "numbers": [
+    "1.59",
+    "1.96",
+    "2.37"
+   ],
+   "text": "and power limiter (low-select override on the speed setpoint); SIMC M_s 1.59 on every loop against ZN 1.96\u20132.37."
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 85,
+   "numbers": [
+    "36",
+    "135"
+   ],
+   "text": "(inlet volume flow 36/42/42 m\u00b3/s, casings 1/1/2, impellers 4/6/13, total polytropic head 135/170/320 kJ/kg, driver rating"
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 86,
+   "numbers": [
+    "65",
+    "3,300",
+    "3,800",
+    "65 MW",
+    "32 MW",
+    "65 MW"
+   ],
+   "text": "65/32/65 MWe, normal operating speed 3,300\u20133,800 rpm; \"65 MW side stream compressor train\", \"32 MW inline\", \"65 MW tandem"
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 99,
+   "numbers": [
+    "120",
+    "\u221210 %",
+    "50"
+   ],
+   "text": "that differ by up to ~120 rpm (PR, feed \u221210 %) and ~50 rpm (SR, seawater cases). A shared-speed constraint is not in v10."
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 102,
+   "numbers": [
+    "12"
+   ],
+   "text": "valid there (e.g. R:F.pr2 12/15, W:PR1+PR2 8/15) are not rebuilt, so their worst loss covers the valid points only."
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 118,
+   "numbers": [
+    "0.7",
+    "34 USD"
+   ],
+   "text": "casing optimum would look 0.7\u201334 USD/h worse than the plant without saying why."
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 121,
+   "numbers": [
+    "\u221210 %"
+   ],
+   "text": "SATE gives flows and speeds only \u00b7 a vendor map changes speeds and surge margins (feed \u221210 % PR LP section below the"
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 127,
+   "numbers": [
+    "65",
+    "32",
+    "65 MW"
+   ],
+   "text": "7. **Motor limit in the unit problem** \u00b7 the train limit (65 / 32 / 65 MW shaft) with the other casing's power held at its base"
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 130,
+   "numbers": [
+    "8.6 bar",
+    "31 bar"
+   ],
+   "text": "8.6 bar vs 31 bar \u00b7 changes only the noise column of PR1/PR2 and SR1/SR2."
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 131,
+   "numbers": [
+    "3 \u00b0C"
+   ],
+   "text": "9. **SOC points** \u00b7 solved on the fast path of the plant NLP of each disturbed optimum (the rebuilt model at seawater 3 \u00b0C and"
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 132,
+   "numbers": [
+    "\u221210 %"
+   ],
+   "text": "feed \u221210 % gives its own NLP); points not valid there are rebuilt once for held plain variables (`socfix`); held expressions"
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 135,
+   "numbers": [
+    "1.0",
+    "0.5",
+    "0.3",
+    "0.5"
+   ],
+   "text": "drive delay 1.0 s + 0.5 s transmitter, recycle valve \u03c4 1 s \u03b8 0.3 s, power \u03c4 2 s \u03b8 0.5 s \u00b7 not binding / tuning only."
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 136,
+   "numbers": [
+    "11"
+   ],
+   "text": "11. **CV candidates** \u00b7 casing power dropped as a CV for PR1 and SR1 (one shaft: only the train power is a measured drive"
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 137,
+   "numbers": [
+    "14",
+    "17"
+   ],
+   "text": "quantity); kept for LR and for the PR and SR trains (on 14 and 17)."
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 138,
+   "numbers": [
+    "12",
+    "60 bar"
+   ],
+   "text": "12. **Which SOC points count** \u00b7 a point is not counted when the held pressure lies outside the v10 bounds (2\u201360 bar; the"
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 140,
+   "numbers": [
+    "\u2212155 \u00b0C"
+   ],
+   "text": "is not at its bound (Tng4 at \u2212155 \u00b0C is active at every plant optimum, so a point without it is a poor local solution) \u00b7"
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 142,
+   "numbers": [
+    "\u221234 USD",
+    "60 bar",
+    "1,000",
+    "3,600 USD"
+   ],
+   "text": "report losses of \u22128 to \u221234 USD/h for SR discharge holds above 60 bar and 1,000\u20133,600 USD/h for poor local points."
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 143,
+   "numbers": [
+    "13"
+   ],
+   "text": "13. **Rebuilt second and third passes** \u00b7 `socfix` rebuilds held plain-variable points that are not valid on the fast path;"
+  },
+  {
+   "file": "context/model-1812/WS2b.md",
+   "line": 149,
+   "numbers": [
+    "10 %"
+   ],
+   "text": "feed \u00b110 % \u00b7 the absolute flow would rank last for every casing."
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 11,
+   "numbers": [
+    "-31.22",
+    "2.909",
+    "5,447.0",
+    "184.3",
+    "35.62",
+    "0.0000"
+   ],
+   "text": "| S35 | Uap PR LP ke casing LP | pr-sd-lp | -31.22 | 2.909 | 5,447.0 | 184.3 | V | 35.62 | 0.0000 / 0.0000 / 0.7314 / 0.2686 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 13,
+   "numbers": [
+    "10.00 K",
+    "2.909 bar",
+    "-41.22 \u00b0C"
+   ],
+   "text": "Suction state: vapour, superheat 10.00 K above the dew point at 2.909 bar a (dew point -41.22 \u00b0C)."
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 19,
+   "numbers": [
+    "24.85",
+    "8.561",
+    "5,447.0",
+    "184.3",
+    "14.30"
+   ],
+   "text": "| S37 | Discharge casing LP | pr-k2 (titik campur) | 24.85 | 8.561 | 5,447.0 | 184.3 | V | 14.30 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 21,
+   "numbers": [
+    "0.0",
+    "00 kg",
+    "-0.046 kW",
+    "14.632 MW",
+    "15.085 MW",
+    "0.97"
+   ],
+   "text": "Closure on the stream map: mass 0.0e+00 kg/s; energy (F h out \u2212 \u03a3 F h in \u2212 W) -0.046 kW. Shaft power 14.632 MW, motor electric power 15.085 MWe at \u03b7_motor 0.97."
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 34,
+   "numbers": [
+    "24.85",
+    "24.85"
+   ],
+   "text": "| Discharge T\u2082 (\u00b0C) | 24.85 | 24.85 (v10) |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 35,
+   "numbers": [
+    "2.943"
+   ],
+   "text": "| Pressure ratio | 2.943 | \u2014 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 38,
+   "numbers": [
+    "0.82",
+    "0.832"
+   ],
+   "text": "| Polytropic efficiency (from \u03b7\u209b 0.82) | 0.832 | \u2014 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 39,
+   "numbers": [
+    "184.3"
+   ],
+   "text": "| Mass flow (kg/s) | 184.3 | \u2014 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 45,
+   "numbers": [
+    "0.75",
+    "15.998",
+    "16.493",
+    "28.90",
+    "2,089.2"
+   ],
+   "text": "| 0.75 | 15.998 | 16.493 | 28.90 | 2,089.2 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 46,
+   "numbers": [
+    "0.82",
+    "14.632",
+    "15.085",
+    "24.85",
+    "1,910.9"
+   ],
+   "text": "| 0.82 | 14.632 | 15.085 | 24.85 | 1,910.9 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 47,
+   "numbers": [
+    "0.90",
+    "13.332",
+    "13.744",
+    "20.98",
+    "1,741.0"
+   ],
+   "text": "| 0.90 | 13.332 | 13.744 | 20.98 | 1,741.0 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 59,
+   "numbers": [
+    "18,220.0",
+    "2.909",
+    "8.561",
+    "5,447",
+    "-31.22",
+    "14.632"
+   ],
+   "text": "| nominal | 18,220.0 | 2.909 | 8.561 | 5,447 | -31.22 | 14.632 | 3,600 | 29.3 | 85.4 | sr.Ph+, lr.motor+ |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 60,
+   "numbers": [
+    "17,640.8",
+    "2.942",
+    "8.310",
+    "5,310",
+    "-30.94",
+    "13.691"
+   ],
+   "text": "| Tsw9 | 17,640.8 | 2.942 | 8.310 | 5,310 | -30.94 | 13.691 | 3,519 | 28.3 | 79.2 | sr.Ph+, lr.motor+ |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 61,
+   "numbers": [
+    "18,832.1",
+    "2.873",
+    "8.832",
+    "5,595",
+    "-31.52",
+    "15.669"
+   ],
+   "text": "| Tsw15 | 18,832.1 | 2.873 | 8.832 | 5,595 | -31.52 | 15.669 | 3,686 | 30.3 | 91.9 | sr.Ph+, lr.motor+ |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 62,
+   "numbers": [
+    "17,035.1",
+    "3.166",
+    "9.051",
+    "5,087",
+    "-29.13",
+    "13.313"
+   ],
+   "text": "| feed-5 | 17,035.1 | 3.166 | 9.051 | 5,087 | -29.13 | 13.313 | 3,499 | 20.2 | 76.3 | sr.Ph+, lr.motor+ |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 63,
+   "numbers": [
+    "19,461.7",
+    "2.679",
+    "8.102",
+    "5,808",
+    "-33.19",
+    "15.968"
+   ],
+   "text": "| feed+5 | 19,461.7 | 2.679 | 8.102 | 5,808 | -33.19 | 15.968 | 3,726 | 36.4 | 94.9 | sr.Ph+, lr.motor+ |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 64,
+   "numbers": [
+    "15,907.4",
+    "3.424",
+    "9.594",
+    "4,677",
+    "-27.17",
+    "12.027"
+   ],
+   "text": "| feed-10 | 15,907.4 | 3.424 | 9.594 | 4,677 | -27.17 | 12.027 | 3,439 | 8.2 | 67.5 | sr.Ph+, lr.motor+ |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 65,
+   "numbers": [
+    "10",
+    "20,833.4",
+    "2.709",
+    "8.085",
+    "6,218",
+    "-32.93"
+   ],
+   "text": "| feed+10 | 20,833.4 | 2.709 | 8.085 | 6,218 | -32.93 | 16.883 | 3,757 | 39.5 | 100.0 | sr.Ph+, pr.motor+, lr.motor+ |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 71,
+   "numbers": [
+    "5K",
+    "347.0",
+    "30.14",
+    "36.48",
+    "3,648",
+    "30.0"
+   ],
+   "text": "| T1+5K | 347.0 | 30.14 | 36.48 | 3,648 | 30.0 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 72,
+   "numbers": [
+    "-349.7",
+    "19.55",
+    "34.77",
+    "3,551",
+    "28.5"
+   ],
+   "text": "| T1-5K | -349.7 | 19.55 | 34.77 | 3,551 | 28.5 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 73,
+   "numbers": [
+    "0.2bar",
+    "-1,027.4",
+    "21.45",
+    "33.19",
+    "3,454",
+    "27.2"
+   ],
+   "text": "| P1+0.2bar | -1,027.4 | 21.45 | 33.19 | 3,454 | 27.2 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 74,
+   "numbers": [
+    "1,115.8",
+    "28.49",
+    "38.41",
+    "3,758",
+    "31.5"
+   ],
+   "text": "| P1-0.2bar | 1,115.8 | 28.49 | 38.41 | 3,758 | 31.5 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 76,
+   "numbers": [
+    "9 \u00b0C",
+    "13.691",
+    "15.669 MW",
+    "3,519",
+    "3,686",
+    "28.3"
+   ],
+   "text": "Seawater 3 \u2192 9 \u00b0C moves this casing from 13.691 to 15.669 MW and from 3,519 to 3,686 rpm on the map; surge margin 28.3 \u2192 30.3 %. On the assumed map the surge ma"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 80,
+   "numbers": [
+    "3,600",
+    "1 %",
+    "388.1 mol",
+    "1.042 MW",
+    "28",
+    "31"
+   ],
+   "text": "speed setpoint of the variable-speed drive (motor pr-m). At the base: 3,600 rpm; at fixed suction state and discharge pressure, +1 % speed passes 388.1 mol/s mo"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 86,
+   "numbers": [
+    "2.909"
+   ],
+   "text": "| Suction pressure P\u2081 (bar a) | 2.909 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 87,
+   "numbers": [
+    "8.561"
+   ],
+   "text": "| Discharge pressure P\u2082 (bar a) | 8.561 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 88,
+   "numbers": [
+    "5,447.0"
+   ],
+   "text": "| Flow F (mol/s) | 5,447.0 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 89,
+   "numbers": [
+    "35.62"
+   ],
+   "text": "| Suction volume Q\u2081 (m\u00b3/s) | 35.62 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 92,
+   "numbers": [
+    "14.632"
+   ],
+   "text": "| Shaft power (MW) | 14.632 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 93,
+   "numbers": [
+    "24.85"
+   ],
+   "text": "| Discharge temperature (\u00b0C) | 24.85 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 103,
+   "numbers": [
+    "0.2500",
+    "-1.22",
+    "124.5",
+    "-477.36",
+    "83.9",
+    "3.6461"
+   ],
+   "text": "| outlet | pr.Pm | 0.2500 | 7/7 | -1.22 / 124.5 | -477.36 / 83.9 | 3.6461 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 104,
+   "numbers": [
+    "0.1000",
+    "4.55",
+    "839.7",
+    "941.47",
+    "2,618.0",
+    "-7.1745"
+   ],
+   "text": "| inlet | pr.Pl | 0.1000 | 6/7 | 4.55 / 839.7 | 941.47 / 2,618.0 | -7.1745 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 105,
+   "numbers": [
+    "27.2352",
+    "0.00",
+    "0.0",
+    "-0.63",
+    "0.0",
+    "0.0049"
+   ],
+   "text": "| flow | F.pr2 | 27.2352 | 7/7 | 0.00 / 0.0 | -0.63 / 0.0 | 0.0049 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 118,
+   "numbers": [
+    "3,600",
+    "3,300",
+    "3,800"
+   ],
+   "text": "| Speed (rpm) | 3,600 | 3,300\u20133,800 | \u2014 | no |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 120,
+   "numbers": [
+    "10.00 K",
+    "10 K",
+    "7.59 USD"
+   ],
+   "text": "| Suction superheat | 10.00 K | \u2265 10 K | \u2014 | yes, at the evaporator outlet (pr2.superheat, 7.59 USD/h per K) |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 122,
+   "numbers": [
+    "65 MW",
+    "67.01 MW",
+    "40.856 MW",
+    "24.144 MW"
+   ],
+   "text": "The PR motor limit is shared: W_PR1 + W_PR2 \u2264 65 MW shaft (67.01 MWe electric). The unit problem holds W_PR2 at its base value (40.856 MW), so pr-k1 sees 24.144"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 134,
+   "numbers": [
+    "9.3112",
+    "15.848",
+    "3,728",
+    "26.8",
+    "34.10"
+   ],
+   "text": "| fixed inlet | 9.3112 | 15.848 | 3,728 | 26.8 | P2_ub | 34.10 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 135,
+   "numbers": [
+    "8.5711",
+    "14.669",
+    "3,603",
+    "29.3",
+    "-0.01"
+   ],
+   "text": "| inlet response | 8.5711 | 14.669 | 3,603 | 29.3 | none | -0.01 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 143,
+   "numbers": [
+    "9.3112",
+    "0.0250",
+    "0.0000",
+    "0.00000"
+   ],
+   "text": "| fixed inlet | 9.3112 | 0.0250 | 0.0000 | 4/4 | 0.00000 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 144,
+   "numbers": [
+    "8.5612",
+    "0.0250",
+    "0.0099",
+    "0.00000"
+   ],
+   "text": "| inlet response | 8.5612 | 0.0250 | 0.0099 | 4/4 | 0.00000 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 152,
+   "numbers": [
+    "3 \u00b0C",
+    "9 \u00b0C",
+    "\u221210 %",
+    "10 %"
+   ],
+   "text": "| CV | Setpoint | Noise | Valid points | Worst loss, no noise (USD/h) | Worst loss with noise (USD/h) | Worst per case: nominal / sw 3 \u00b0C / sw 9 \u00b0C / feed \u221210 %"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 154,
+   "numbers": [
+    "298.003",
+    "1.000",
+    "15",
+    "16.85",
+    "25.33",
+    "1.0"
+   ],
+   "text": "| PR1.T2 | 298.003 | 1.000 | 15/15 | 16.85 | 25.33 | 1.0 / 8.3 / 9.4 / 25.3 / 7.5 | 6.12 | \u2014 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 155,
+   "numbers": [
+    "8.561",
+    "0.200",
+    "15",
+    "55.64",
+    "75.13",
+    "2.5"
+   ],
+   "text": "| pr.Pm | 8.561 | 0.200 | 15/15 | 55.64 | 75.13 | 2.5 / 12.4 / 14.1 / 75.1 / 45.3 | 21.06 | \u2014 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 156,
+   "numbers": [
+    "5,447.049",
+    "54.470",
+    "15",
+    "96.75",
+    "111.63",
+    "0.4"
+   ],
+   "text": "| F.pr2 | 5,447.049 | 54.470 | 15/15 | 96.75 | 111.63 | 0.4 / 4.2 / 5.1 / 102.4 / 111.6 | 38.57 | \u2014 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 157,
+   "numbers": [
+    "0.527",
+    "0.007",
+    "12",
+    "7.84",
+    "14.94",
+    "0.7"
+   ],
+   "text": "| R:F.pr2 | 0.527 | 0.007 | 12/15 | 7.84 | 14.94 | 0.7 / 5.2 / 6.3 / \u2014 / 14.9 | 3.73 | feed-10 +0, feed-10 +0.00746, feed-10 -0.00746 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 158,
+   "numbers": [
+    "2.943",
+    "0.214",
+    "3.06",
+    "23.35",
+    "0.0",
+    "18.7"
+   ],
+   "text": "| pr.Pm/pr.Pl | 2.943 | 0.214 | 8/15 | 3.06 | 23.35 | 0.0 / 18.7 / 23.3 / \u2014 / 7.6 | 7.11 | nominal +0.214, nominal -0.214, Tsw9 -0.214, feed-10 +0 \u2026 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 159,
+   "numbers": [
+    "2.909",
+    "0.200",
+    "12",
+    "75.89",
+    "146.88",
+    "17.7"
+   ],
+   "text": "| pr.Pl | 2.909 | 0.200 | 12/15 | 75.89 | 146.88 | 17.7 / 24.5 / 28.6 / 146.9 / 0.0 | 29.31 | Tsw9 +0.2, feed+10 +0, feed+10 +0.2 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 167,
+   "numbers": [
+    "-0.0477",
+    "0.98",
+    "1.50",
+    "-6.871",
+    "0.98",
+    "1.59"
+   ],
+   "text": "| Speed \u2192 suction pressure (bar per % speed) | -0.0477 | 0.98 | 1.50 | -6.871 / 0.98 | 1.59 | -16.467 / 3.60 | 1.98 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 168,
+   "numbers": [
+    "1.0000",
+    "1.00",
+    "0.30",
+    "1.667",
+    "1.00",
+    "1.59"
+   ],
+   "text": "| Anti-surge: recycle valve \u2192 suction flow | 1.0000 | 1.00 | 0.30 | 1.667 / 1.00 | 1.59 | 2.651 / 0.90 | 2.33 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 169,
+   "numbers": [
+    "1.0277",
+    "2.00",
+    "0.50",
+    "1.946",
+    "2.00",
+    "1.59"
+   ],
+   "text": "| Motor power limiter: speed setpoint \u2192 shaft power (MW per % speed) | 1.0277 | 2.00 | 0.50 | 1.946 / 2.00 | 1.59 | 3.037 / 1.53 | 2.37 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 181,
+   "numbers": [
+    "55.488",
+    "57.204",
+    "85.4"
+   ],
+   "text": "| nominal | 55.488 | 57.204 | 85.4 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 182,
+   "numbers": [
+    "51.471",
+    "53.063",
+    "79.2"
+   ],
+   "text": "| Tsw9 | 51.471 | 53.063 | 79.2 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 183,
+   "numbers": [
+    "59.749",
+    "61.597",
+    "91.9"
+   ],
+   "text": "| Tsw15 | 59.749 | 61.597 | 91.9 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 184,
+   "numbers": [
+    "49.597",
+    "51.131",
+    "76.3"
+   ],
+   "text": "| feed-5 | 49.597 | 51.131 | 76.3 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 185,
+   "numbers": [
+    "61.672",
+    "63.580",
+    "94.9"
+   ],
+   "text": "| feed+5 | 61.672 | 63.580 | 94.9 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 186,
+   "numbers": [
+    "43.876",
+    "45.233",
+    "67.5"
+   ],
+   "text": "| feed-10 | 43.876 | 45.233 | 67.5 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 187,
+   "numbers": [
+    "10",
+    "65.000",
+    "67.010",
+    "100.0"
+   ],
+   "text": "| feed+10 | 65.000 | 67.010 | 100.0 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 197,
+   "numbers": [
+    "24.85 \u00b0C",
+    "8.561 bar"
+   ],
+   "text": "| 3 | Outlet S37: T, P | 24.85 \u00b0C, 8.561 bar a | Partial | v10 mode I; the pressure is a plant optimum |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 198,
+   "numbers": [
+    "14.632 MW",
+    "0.82"
+   ],
+   "text": "| 4 | Shaft power | 14.632 MW | Partial | v10 mode I at \u03b7\u209b 0.82 |"
+  },
+  {
+   "file": "equipment/13-pr-k1/README.md",
+   "line": 215,
+   "numbers": [
+    "21",
+    "8.5711 bar",
+    "8.5612"
+   ],
+   "text": "| 21 | Unit optimum P\u2082 (inlet response) | 8.5711 bar a (plant 8.5612) | Partial | IPOPT on the unit problem, grid-checked |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 11,
+   "numbers": [
+    "24.85",
+    "8.561",
+    "5,447.0",
+    "184.3",
+    "14.30",
+    "0.0000"
+   ],
+   "text": "| S37 | Discharge casing LP | pr-k1 | 24.85 | 8.561 | 5,447.0 | 184.3 | V | 14.30 | 0.0000 / 0.0000 / 0.7314 / 0.2686 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 12,
+   "numbers": [
+    "-1.33",
+    "8.561",
+    "9,529.4",
+    "322.4",
+    "22.07",
+    "0.0000"
+   ],
+   "text": "| S36 | Uap PR MP ke side inlet casing HP | pr-sd-mp | -1.33 | 8.561 | 9,529.4 | 322.4 | V | 22.07 | 0.0000 / 0.0000 / 0.7314 / 0.2686 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 16,
+   "numbers": [
+    "19.63 K",
+    "8.561 bar",
+    "-11.33 \u00b0C"
+   ],
+   "text": "Suction state: vapour, superheat 19.63 K above the dew point at 8.561 bar a (dew point -11.33 \u00b0C)."
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 22,
+   "numbers": [
+    "68.20",
+    "23.979",
+    "14,976.4",
+    "506.7",
+    "14.52"
+   ],
+   "text": "| S11 | Discharge kompresor PR | pr-c1 | 68.20 | 23.979 | 14,976.4 | 506.7 | V | 14.52 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 24,
+   "numbers": [
+    "5.7",
+    "-0.090 kW",
+    "40.856 MW",
+    "42.120 MW",
+    "0.97"
+   ],
+   "text": "Closure on the stream map: mass 5.7e-14 kg/s; energy (F h out \u2212 \u03a3 F h in \u2212 W) -0.090 kW. Shaft power 40.856 MW, motor electric power 42.120 MWe at \u03b7_motor 0.97."
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 37,
+   "numbers": [
+    "68.20",
+    "68.20"
+   ],
+   "text": "| Discharge T\u2082 (\u00b0C) | 68.20 | 68.20 (v10) |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 38,
+   "numbers": [
+    "2.801"
+   ],
+   "text": "| Pressure ratio | 2.801 | \u2014 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 41,
+   "numbers": [
+    "0.82",
+    "0.831"
+   ],
+   "text": "| Polytropic efficiency (from \u03b7\u209b 0.82) | 0.831 | \u2014 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 42,
+   "numbers": [
+    "506.7"
+   ],
+   "text": "| Mass flow (kg/s) | 506.7 | \u2014 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 48,
+   "numbers": [
+    "0.75",
+    "44.669",
+    "46.051",
+    "71.63",
+    "5,833.4"
+   ],
+   "text": "| 0.75 | 44.669 | 46.051 | 71.63 | 5,833.4 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 49,
+   "numbers": [
+    "0.82",
+    "40.856",
+    "42.120",
+    "68.20",
+    "5,335.4"
+   ],
+   "text": "| 0.82 | 40.856 | 42.120 | 68.20 | 5,335.4 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 50,
+   "numbers": [
+    "0.90",
+    "37.224",
+    "38.376",
+    "64.94",
+    "4,861.2"
+   ],
+   "text": "| 0.90 | 37.224 | 38.376 | 64.94 | 4,861.2 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 62,
+   "numbers": [
+    "18,220.0",
+    "8.561",
+    "23.979",
+    "14,976",
+    "8.30",
+    "40.856"
+   ],
+   "text": "| nominal | 18,220.0 | 8.561 | 23.979 | 14,976 | 8.30 | 40.856 | 3,600 | 29.3 | 85.4 | sr.Ph+, lr.motor+ |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 63,
+   "numbers": [
+    "17,640.8",
+    "8.310",
+    "22.474",
+    "14,364",
+    "7.16",
+    "37.781"
+   ],
+   "text": "| Tsw9 | 17,640.8 | 8.310 | 22.474 | 14,364 | 7.16 | 37.781 | 3,537 | 29.6 | 79.2 | sr.Ph+, lr.motor+ |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 64,
+   "numbers": [
+    "18,832.1",
+    "8.832",
+    "25.551",
+    "15,639",
+    "9.50",
+    "44.080"
+   ],
+   "text": "| Tsw15 | 18,832.1 | 8.832 | 25.551 | 15,639 | 9.50 | 44.080 | 3,658 | 29.1 | 91.9 | sr.Ph+, lr.motor+ |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 65,
+   "numbers": [
+    "17,035.1",
+    "9.051",
+    "23.979",
+    "14,125",
+    "9.64",
+    "36.284"
+   ],
+   "text": "| feed-5 | 17,035.1 | 9.051 | 23.979 | 14,125 | 9.64 | 36.284 | 3,456 | 23.8 | 76.3 | sr.Ph+, lr.motor+ |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 66,
+   "numbers": [
+    "19,461.7",
+    "8.102",
+    "23.979",
+    "15,835",
+    "6.98",
+    "45.705"
+   ],
+   "text": "| feed+5 | 19,461.7 | 8.102 | 23.979 | 15,835 | 6.98 | 45.705 | 3,754 | 34.0 | 94.9 | sr.Ph+, lr.motor+ |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 67,
+   "numbers": [
+    "15,907.4",
+    "9.594",
+    "23.979",
+    "13,251",
+    "11.09",
+    "31.849"
+   ],
+   "text": "| feed-10 | 15,907.4 | 9.594 | 23.979 | 13,251 | 11.09 | 31.849 | 3,317 | 17.3 | 67.5 | sr.Ph+, lr.motor+ |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 68,
+   "numbers": [
+    "10",
+    "20,833.4",
+    "8.085",
+    "23.979",
+    "16,631",
+    "6.98"
+   ],
+   "text": "| feed+10 | 20,833.4 | 8.085 | 23.979 | 16,631 | 6.98 | 48.117 | 3,796 | 36.6 | 100.0 | sr.Ph+, pr.motor+, lr.motor+ |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 74,
+   "numbers": [
+    "5K",
+    "1,035.4",
+    "73.20",
+    "37.31",
+    "3,651",
+    "30.0"
+   ],
+   "text": "| T1+5K | 1,035.4 | 73.20 | 37.31 | 3,651 | 30.0 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 75,
+   "numbers": [
+    "-1,050.4",
+    "63.21",
+    "35.52",
+    "3,548",
+    "28.5"
+   ],
+   "text": "| T1-5K | -1,050.4 | 63.21 | 35.52 | 3,548 | 28.5 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 76,
+   "numbers": [
+    "0.2bar",
+    "-1,104.5",
+    "66.96",
+    "35.48",
+    "3,545",
+    "28.5"
+   ],
+   "text": "| P1+0.2bar | -1,104.5 | 66.96 | 35.48 | 3,545 | 28.5 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 77,
+   "numbers": [
+    "1,136.9",
+    "69.47",
+    "37.41",
+    "3,657",
+    "30.0"
+   ],
+   "text": "| P1-0.2bar | 1,136.9 | 69.47 | 37.41 | 3,657 | 30.0 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 79,
+   "numbers": [
+    "9 \u00b0C",
+    "37.781",
+    "44.080 MW",
+    "3,537",
+    "3,658",
+    "29.6"
+   ],
+   "text": "Seawater 3 \u2192 9 \u00b0C moves this casing from 37.781 to 44.080 MW and from 3,537 to 3,658 rpm on the map; surge margin 29.6 \u2192 29.1 %. One shaft: the speed each casin"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 83,
+   "numbers": [
+    "3,600",
+    "1 %",
+    "1,067.0 mol",
+    "2.911 MW",
+    "13"
+   ],
+   "text": "speed setpoint of the variable-speed drive (motor pr-m). At the base: 3,600 rpm; at fixed suction state and discharge pressure, +1 % speed passes 1,067.0 mol/s "
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 89,
+   "numbers": [
+    "8.561"
+   ],
+   "text": "| Suction pressure P\u2081 (bar a) | 8.561 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 90,
+   "numbers": [
+    "23.979"
+   ],
+   "text": "| Discharge pressure P\u2082 (bar a) | 23.979 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 91,
+   "numbers": [
+    "14,976.5"
+   ],
+   "text": "| Flow F (mol/s) | 14,976.5 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 92,
+   "numbers": [
+    "36.42"
+   ],
+   "text": "| Suction volume Q\u2081 (m\u00b3/s) | 36.42 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 95,
+   "numbers": [
+    "40.856"
+   ],
+   "text": "| Shaft power (MW) | 40.856 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 96,
+   "numbers": [
+    "68.20"
+   ],
+   "text": "| Discharge temperature (\u00b0C) | 68.20 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 106,
+   "numbers": [
+    "0.2500",
+    "218.26",
+    "-9.0",
+    "5.51",
+    "-0.3",
+    "1.6291"
+   ],
+   "text": "| outlet | pr.Ph | 0.2500 | 5/5 (one side) | 218.26 / -9.0 | 5.51 / -0.3 | 1.6291 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 107,
+   "numbers": [
+    "0.2500",
+    "-1.22",
+    "124.5",
+    "614.69",
+    "33.0",
+    "-4.7163"
+   ],
+   "text": "| inlet | pr.Pm | 0.2500 | 7/7 | -1.22 / 124.5 | 614.69 / 33.0 | -4.7163 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 121,
+   "numbers": [
+    "3,600",
+    "3,300",
+    "3,800"
+   ],
+   "text": "| Speed (rpm) | 3,600 | 3,300\u20133,800 | \u2014 | no |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 123,
+   "numbers": [
+    "19.63 K",
+    "10 K",
+    "19.63 K",
+    "10 K",
+    "7.11 USD"
+   ],
+   "text": "| Suction superheat | 19.63 K | \u2265 10 K | \u2014 | mixed suction 19.63 K above the MP dew point; the MP vapour itself is at 10 K (pr1.superheat, 7.11 USD/h per K) |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 125,
+   "numbers": [
+    "23.979 bar",
+    "12 \u00b0C"
+   ],
+   "text": "Discharge pressure lower bound: pr.cond, P_PR,h \u2265 23.979 bar a at Tsw 12 \u00b0C (active, plant constraint). PR motor limit shared with pr-k1 (W_PR1 held at its base"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 137,
+   "numbers": [
+    "23.9787",
+    "40.856",
+    "3,600",
+    "29.3",
+    "0.00"
+   ],
+   "text": "| fixed inlet | 23.9787 | 40.856 | 3,600 | 29.3 | P2_lb | 0.00 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 138,
+   "numbers": [
+    "23.9787",
+    "40.856",
+    "3,600",
+    "29.3",
+    "0.00"
+   ],
+   "text": "| inlet response | 23.9787 | 40.856 | 3,600 | 29.3 | P2_lb | 0.00 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 146,
+   "numbers": [
+    "23.9787",
+    "0.0167",
+    "0.0000",
+    "0.00000"
+   ],
+   "text": "| fixed inlet | 23.9787 | 0.0167 | 0.0000 | 4/4 | 0.00000 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 147,
+   "numbers": [
+    "23.9787",
+    "0.0167",
+    "0.0000",
+    "0.00000"
+   ],
+   "text": "| inlet response | 23.9787 | 0.0167 | 0.0000 | 4/4 | 0.00000 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 155,
+   "numbers": [
+    "3 \u00b0C",
+    "9 \u00b0C",
+    "\u221210 %",
+    "10 %"
+   ],
+   "text": "| CV | Setpoint | Noise | Valid points | Worst loss, no noise (USD/h) | Worst loss with noise (USD/h) | Worst per case: nominal / sw 3 \u00b0C / sw 9 \u00b0C / feed \u221210 %"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 157,
+   "numbers": [
+    "281.449",
+    "1.000",
+    "15",
+    "24.29",
+    "36.57",
+    "1.6"
+   ],
+   "text": "| PR.Tmix | 281.449 | 1.000 | 15/15 | 24.29 | 36.57 | 1.6 / 7.0 / 8.3 / 36.6 / 12.2 | 7.69 | \u2014 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 158,
+   "numbers": [
+    "8.561",
+    "0.200",
+    "15",
+    "55.64",
+    "75.13",
+    "2.5"
+   ],
+   "text": "| pr.Pm | 8.561 | 0.200 | 15/15 | 55.64 | 75.13 | 2.5 / 12.4 / 14.1 / 75.1 / 45.3 | 21.06 | \u2014 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 159,
+   "numbers": [
+    "341.354",
+    "1.000",
+    "39.29",
+    "54.02",
+    "9.6",
+    "53.6"
+   ],
+   "text": "| PR2.T2 | 341.354 | 1.000 | 7/15 | 39.29 | 54.02 | 9.6 / 53.6 / \u2014 / 54.0 / \u2014 | 31.63 | nominal -1, Tsw15 +0, Tsw15 +1, Tsw15 -1 \u2026 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 160,
+   "numbers": [
+    "14,976.453",
+    "149.765",
+    "153.80",
+    "217.54",
+    "0.0",
+    "217.5"
+   ],
+   "text": "| F.pr1+F.pr2 | 14,976.453 | 149.765 | 4/15 | 153.80 | 217.54 | 0.0 / \u2014 / 217.5 / \u2014 / \u2014 | 118.97 | nominal +150, nominal -150, Tsw9 +0, Tsw9 +150 \u2026 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 161,
+   "numbers": [
+    "1.450",
+    "0.021",
+    "153.80",
+    "250.72",
+    "0.0",
+    "250.7"
+   ],
+   "text": "| R:F.pr1+F.pr2 | 1.450 | 0.021 | 7/15 | 153.80 | 250.72 | 0.0 / \u2014 / 250.7 / 0.9 / 85.4 | 86.20 | nominal +0.0205, nominal -0.0205, Tsw9 +0, Tsw9 +0.0205 \u2026 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 162,
+   "numbers": [
+    "2.801",
+    "0.134",
+    "12",
+    "23.41",
+    "301.86",
+    "11.0"
+   ],
+   "text": "| pr.Ph/pr.Pm | 2.801 | 0.134 | 12/15 | 23.41 | 301.86 | 11.0 / 5.3 / 87.2 / 301.9 / 77.8 | 43.68 | Tsw9 +0.134, feed-10 +0, feed-10 -0.134 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 163,
+   "numbers": [
+    "55.488",
+    "0.555",
+    "523.07",
+    "523.07",
+    "2.9",
+    "124.7"
+   ],
+   "text": "| W:PR1+PR2 | 55.488 | 0.555 | 8/15 | 523.07 | 523.07 | 2.9 / 124.7 / \u2014 / 523.1 / \u2014 | 164.78 | Tsw15 +0, Tsw15 +0.555, Tsw15 -0.555, feed-10 +0.555 \u2026 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 164,
+   "numbers": [
+    "23.979",
+    "1.000",
+    "326.68",
+    "532.69",
+    "213.8",
+    "532.7"
+   ],
+   "text": "| pr.Ph | 23.979 | 1.000 | 8/15 | 326.68 | 532.69 | 213.8 / 532.7 / \u2014 / 186.8 / 0.0 | 171.48 | nominal -1, Tsw15 +0, Tsw15 +1, Tsw15 -1 \u2026 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 170,
+   "numbers": [
+    "532.69",
+    "738.69"
+   ],
+   "text": "| pr.Ph | lower | 532.69 | 738.69 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 178,
+   "numbers": [
+    "-0.1281",
+    "0.88",
+    "1.50",
+    "-2.283",
+    "0.88",
+    "1.59"
+   ],
+   "text": "| Speed \u2192 suction pressure (bar per % speed) | -0.1281 | 0.88 | 1.50 | -2.283 / 0.88 | 1.59 | -5.767 / 3.53 | 1.96 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 179,
+   "numbers": [
+    "1.0000",
+    "1.00",
+    "0.30",
+    "1.667",
+    "1.00",
+    "1.59"
+   ],
+   "text": "| Anti-surge: recycle valve \u2192 suction flow | 1.0000 | 1.00 | 0.30 | 1.667 / 1.00 | 1.59 | 2.651 / 0.90 | 2.33 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 180,
+   "numbers": [
+    "2.8694",
+    "2.00",
+    "0.50",
+    "0.697",
+    "2.00",
+    "1.59"
+   ],
+   "text": "| Motor power limiter: speed setpoint \u2192 shaft power (MW per % speed) | 2.8694 | 2.00 | 0.50 | 0.697 / 2.00 | 1.59 | 1.088 / 1.53 | 2.37 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 184,
+   "numbers": [
+    "13",
+    "13"
+   ],
+   "text": "Speed loop as in 13 (one PR train speed). The discharge pressure is not a speed CV: it sits at the condensation limit, which the condenser (seawater) and the PR"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 192,
+   "numbers": [
+    "55.488",
+    "57.204",
+    "85.4"
+   ],
+   "text": "| nominal | 55.488 | 57.204 | 85.4 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 193,
+   "numbers": [
+    "51.471",
+    "53.063",
+    "79.2"
+   ],
+   "text": "| Tsw9 | 51.471 | 53.063 | 79.2 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 194,
+   "numbers": [
+    "59.749",
+    "61.597",
+    "91.9"
+   ],
+   "text": "| Tsw15 | 59.749 | 61.597 | 91.9 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 195,
+   "numbers": [
+    "49.597",
+    "51.131",
+    "76.3"
+   ],
+   "text": "| feed-5 | 49.597 | 51.131 | 76.3 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 196,
+   "numbers": [
+    "61.672",
+    "63.580",
+    "94.9"
+   ],
+   "text": "| feed+5 | 61.672 | 63.580 | 94.9 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 197,
+   "numbers": [
+    "43.876",
+    "45.233",
+    "67.5"
+   ],
+   "text": "| feed-10 | 43.876 | 45.233 | 67.5 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 198,
+   "numbers": [
+    "10",
+    "65.000",
+    "67.010",
+    "100.0"
+   ],
+   "text": "| feed+10 | 65.000 | 67.010 | 100.0 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 209,
+   "numbers": [
+    "68.20 \u00b0C",
+    "23.979 bar"
+   ],
+   "text": "| 4 | Outlet S11: T, P | 68.20 \u00b0C, 23.979 bar a | Partial | v10 mode I; the pressure is a plant optimum |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 210,
+   "numbers": [
+    "40.856 MW",
+    "0.82"
+   ],
+   "text": "| 5 | Shaft power | 40.856 MW | Partial | v10 mode I at \u03b7\u209b 0.82 |"
+  },
+  {
+   "file": "equipment/14-pr-k2/README.md",
+   "line": 227,
+   "numbers": [
+    "22",
+    "23.9787 bar",
+    "23.9787"
+   ],
+   "text": "| 22 | Unit optimum P\u2082 (inlet response) | 23.9787 bar a (plant 23.9787) | Partial | IPOPT on the unit problem, grid-checked |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 11,
+   "numbers": [
+    "-60.37",
+    "2.063",
+    "5,605.2",
+    "164.0",
+    "46.08",
+    "0.0000"
+   ],
+   "text": "| S48 | Uap LR ke kompresor | lr-sd | -60.37 | 2.063 | 5,605.2 | 164.0 | V | 46.08 | 0.0000 / 0.0912 / 0.8756 / 0.0332 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 13,
+   "numbers": [
+    "10.00 K",
+    "2.063 bar",
+    "-70.37 \u00b0C"
+   ],
+   "text": "Suction state: vapour, superheat 10.00 K above the dew point at 2.063 bar a (dew point -70.37 \u00b0C)."
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 19,
+   "numbers": [
+    "70.42",
+    "20.439",
+    "5,605.2",
+    "164.0",
+    "6.98"
+   ],
+   "text": "| S39 | Discharge kompresor LR | lr-c | 70.42 | 20.439 | 5,605.2 | 164.0 | V | 6.98 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 21,
+   "numbers": [
+    "0.0",
+    "00 kg",
+    "-0.019 kW",
+    "32.000 MW",
+    "32.990 MW",
+    "0.97"
+   ],
+   "text": "Closure on the stream map: mass 0.0e+00 kg/s; energy (F h out \u2212 \u03a3 F h in \u2212 W) -0.019 kW. Shaft power 32.000 MW, motor electric power 32.990 MWe at \u03b7_motor 0.97."
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 34,
+   "numbers": [
+    "70.42",
+    "70.42"
+   ],
+   "text": "| Discharge T\u2082 (\u00b0C) | 70.42 | 70.42 (v10) |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 35,
+   "numbers": [
+    "9.908"
+   ],
+   "text": "| Pressure ratio | 9.908 | \u2014 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 38,
+   "numbers": [
+    "0.82",
+    "0.840"
+   ],
+   "text": "| Polytropic efficiency (from \u03b7\u209b 0.82) | 0.840 | \u2014 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 39,
+   "numbers": [
+    "164.0"
+   ],
+   "text": "| Mass flow (kg/s) | 164.0 | \u2014 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 45,
+   "numbers": [
+    "0.75",
+    "34.987",
+    "36.069",
+    "78.94",
+    "4,569.0"
+   ],
+   "text": "| 0.75 | 34.987 | 36.069 | 78.94 | 4,569.0 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 46,
+   "numbers": [
+    "0.82",
+    "32.000",
+    "32.990",
+    "70.42",
+    "4,178.9"
+   ],
+   "text": "| 0.82 | 32.000 | 32.990 | 70.42 | 4,178.9 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 47,
+   "numbers": [
+    "0.90",
+    "29.156",
+    "30.057",
+    "62.23",
+    "3,807.5"
+   ],
+   "text": "| 0.90 | 29.156 | 30.057 | 62.23 | 3,807.5 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 59,
+   "numbers": [
+    "18,220.0",
+    "2.063",
+    "20.439",
+    "5,605",
+    "-60.37",
+    "32.000"
+   ],
+   "text": "| nominal | 18,220.0 | 2.063 | 20.439 | 5,605 | -60.37 | 32.000 | 3,600 | 36.2 | 100.0 | sr.Ph+, lr.motor+ |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 60,
+   "numbers": [
+    "17,640.8",
+    "2.051",
+    "19.888",
+    "5,667",
+    "-60.50",
+    "32.000"
+   ],
+   "text": "| Tsw9 | 17,640.8 | 2.051 | 19.888 | 5,667 | -60.50 | 32.000 | 3,597 | 37.3 | 100.0 | sr.Ph+, lr.motor+ |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 61,
+   "numbers": [
+    "18,832.1",
+    "2.076",
+    "21.036",
+    "5,540",
+    "-60.25",
+    "32.000"
+   ],
+   "text": "| Tsw15 | 18,832.1 | 2.076 | 21.036 | 5,540 | -60.25 | 32.000 | 3,604 | 35.0 | 100.0 | sr.Ph+, lr.motor+ |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 62,
+   "numbers": [
+    "17,035.1",
+    "2.105",
+    "21.238",
+    "5,550",
+    "-59.96",
+    "32.000"
+   ],
+   "text": "| feed-5 | 17,035.1 | 2.105 | 21.238 | 5,550 | -59.96 | 32.000 | 3,594 | 34.5 | 100.0 | sr.Ph+, lr.motor+ |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 63,
+   "numbers": [
+    "19,461.7",
+    "2.027",
+    "19.725",
+    "5,660",
+    "-60.74",
+    "32.000"
+   ],
+   "text": "| feed+5 | 19,461.7 | 2.027 | 19.725 | 5,660 | -60.74 | 32.000 | 3,607 | 37.7 | 100.0 | sr.Ph+, lr.motor+ |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 64,
+   "numbers": [
+    "15,907.4",
+    "2.161",
+    "22.594",
+    "5,448",
+    "-59.41",
+    "32.000"
+   ],
+   "text": "| feed-10 | 15,907.4 | 2.161 | 22.594 | 5,448 | -59.41 | 32.000 | 3,594 | 31.6 | 100.0 | sr.Ph+, lr.motor+ |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 65,
+   "numbers": [
+    "10",
+    "20,833.4",
+    "2.168",
+    "19.937",
+    "5,814",
+    "-59.34"
+   ],
+   "text": "| feed+10 | 20,833.4 | 2.168 | 19.937 | 5,814 | -59.34 | 32.000 | 3,541 | 36.6 | 100.0 | sr.Ph+, pr.motor+, lr.motor+ |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 71,
+   "numbers": [
+    "5K",
+    "810.1",
+    "76.30",
+    "47.29",
+    "3,655",
+    "36.9"
+   ],
+   "text": "| T1+5K | 810.1 | 76.30 | 47.29 | 3,655 | 36.9 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 72,
+   "numbers": [
+    "-818.7",
+    "64.50",
+    "44.87",
+    "3,544",
+    "35.5"
+   ],
+   "text": "| T1-5K | -818.7 | 64.50 | 44.87 | 3,544 | 35.5 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 73,
+   "numbers": [
+    "0.2bar",
+    "-1,702.0",
+    "65.23",
+    "41.83",
+    "3,457",
+    "32.5"
+   ],
+   "text": "| P1+0.2bar | -1,702.0 | 65.23 | 41.83 | 3,457 | 32.5 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 74,
+   "numbers": [
+    "1,904.5",
+    "76.16",
+    "51.25",
+    "3,772",
+    "39.9"
+   ],
+   "text": "| P1-0.2bar | 1,904.5 | 76.16 | 51.25 | 3,772 | 39.9 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 76,
+   "numbers": [
+    "9 \u00b0C",
+    "32.000",
+    "32.000 MW",
+    "3,597",
+    "3,604",
+    "37.3"
+   ],
+   "text": "Seawater 3 \u2192 9 \u00b0C moves this casing from 32.000 to 32.000 MW and from 3,597 to 3,604 rpm on the map; surge margin 37.3 \u2192 35.0 %."
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 80,
+   "numbers": [
+    "3,600",
+    "1 %",
+    "272.2 mol",
+    "1.554 MW"
+   ],
+   "text": "speed setpoint of the variable-speed drive (motor lr-m). At the base: 3,600 rpm; at fixed suction state and discharge pressure, +1 % speed passes 272.2 mol/s mo"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 86,
+   "numbers": [
+    "2.063"
+   ],
+   "text": "| Suction pressure P\u2081 (bar a) | 2.063 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 87,
+   "numbers": [
+    "20.439"
+   ],
+   "text": "| Discharge pressure P\u2082 (bar a) | 20.439 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 88,
+   "numbers": [
+    "5,605.2"
+   ],
+   "text": "| Flow F (mol/s) | 5,605.2 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 89,
+   "numbers": [
+    "46.08"
+   ],
+   "text": "| Suction volume Q\u2081 (m\u00b3/s) | 46.08 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 92,
+   "numbers": [
+    "32.000"
+   ],
+   "text": "| Shaft power (MW) | 32.000 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 93,
+   "numbers": [
+    "70.42"
+   ],
+   "text": "| Discharge temperature (\u00b0C) | 70.42 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 103,
+   "numbers": [
+    "0.2500",
+    "-0.13",
+    "15.2",
+    "-0.13",
+    "15.2",
+    "0.0000"
+   ],
+   "text": "| outlet | lr.Ph | 0.2500 | 7/7 | -0.13 / 15.2 | -0.13 / 15.2 | 0.0000 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 104,
+   "numbers": [
+    "0.1000",
+    "6.01",
+    "6,849.1",
+    "39.44",
+    "7,326.6",
+    "-0.2560"
+   ],
+   "text": "| inlet | lr.Pl | 0.1000 | 7/7 | 6.01 / 6,849.1 | 39.44 / 7,326.6 | -0.2560 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 105,
+   "numbers": [
+    "28.0259",
+    "0.00",
+    "0.0",
+    "0.00",
+    "0.0",
+    "0.0000"
+   ],
+   "text": "| flow | F.lr | 28.0259 | 7/7 | 0.00 / 0.0 | 0.00 / 0.0 | 0.0000 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 109,
+   "numbers": [
+    "32.68 USD"
+   ],
+   "text": "The LR motor limit is active at the plant optimum, so the casing's own optimum is set by the plant: the plant wants more LR power than the motor gives (each ext"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 118,
+   "numbers": [
+    "3,600",
+    "3,300",
+    "3,800"
+   ],
+   "text": "| Speed (rpm) | 3,600 | 3,300\u20133,800 | \u2014 | no |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 120,
+   "numbers": [
+    "10.00 K",
+    "10 K",
+    "5.61 USD"
+   ],
+   "text": "| Suction superheat | 10.00 K | \u2265 10 K | \u2014 | yes (lr.superheat, 5.61 USD/h per K) |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 134,
+   "numbers": [
+    "19.6894",
+    "31.396",
+    "3,573",
+    "36.7",
+    "4.37"
+   ],
+   "text": "| fixed inlet | 19.6894 | 31.396 | 3,573 | 36.7 | P2_lb | 4.37 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 135,
+   "numbers": [
+    "20.4654",
+    "32.000",
+    "3,600",
+    "36.2",
+    "0.00"
+   ],
+   "text": "| inlet response | 20.4654 | 32.000 | 3,600 | 36.2 | motor | 0.00 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 143,
+   "numbers": [
+    "19.6894",
+    "0.0250",
+    "0.0000",
+    "0.00000"
+   ],
+   "text": "| fixed inlet | 19.6894 | 0.0250 | 0.0000 | 4/4 | 0.00000 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 144,
+   "numbers": [
+    "20.4644",
+    "0.0250",
+    "0.0010",
+    "0.03326"
+   ],
+   "text": "| inlet response | 20.4644 | 0.0250 | 0.0010 | 4/4 | 0.03326 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 152,
+   "numbers": [
+    "3 \u00b0C",
+    "9 \u00b0C",
+    "\u221210 %",
+    "10 %"
+   ],
+   "text": "| CV | Setpoint | Noise | Valid points | Worst loss, no noise (USD/h) | Worst loss with noise (USD/h) | Worst per case: nominal / sw 3 \u00b0C / sw 9 \u00b0C / feed \u221210 %"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 154,
+   "numbers": [
+    "343.572",
+    "1.000",
+    "15",
+    "25.48",
+    "35.20",
+    "0.8"
+   ],
+   "text": "| LR.T2 | 343.572 | 1.000 | 15/15 | 25.48 | 35.20 | 0.8 / 4.9 / 6.2 / 35.2 / 22.5 | 10.16 | \u2014 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 155,
+   "numbers": [
+    "5,605.179",
+    "56.052",
+    "15",
+    "135.02",
+    "135.02",
+    "1.1"
+   ],
+   "text": "| F.lr | 5,605.179 | 56.052 | 15/15 | 135.02 | 135.02 | 1.1 / 4.7 / 5.9 / 135.0 / 59.8 | 27.24 | \u2014 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 156,
+   "numbers": [
+    "0.543",
+    "0.008",
+    "1.55",
+    "8.82",
+    "2.2",
+    "6.7"
+   ],
+   "text": "| R:F.lr | 0.543 | 0.008 | 8/15 | 1.55 | 8.82 | 2.2 / 6.7 / 8.8 / \u2014 / \u2014 | 2.59 | nominal -0.00768, feed-10 +0, feed-10 +0.00768, feed-10 -0.00768 \u2026 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 157,
+   "numbers": [
+    "32.000",
+    "0.320",
+    "10",
+    "0.00",
+    "36.19",
+    "11.0"
+   ],
+   "text": "| W:LR | 32.000 | 0.320 | 10/15 | 0.00 | 36.19 | 11.0 / 9.0 / 13.2 / 3.2 / 36.2 | 7.26 | nominal +0.32, Tsw9 +0.32, Tsw15 +0.32, feed-10 +0.32 \u2026 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 158,
+   "numbers": [
+    "20.439",
+    "1.000",
+    "11",
+    "3.23",
+    "36.77",
+    "8.2"
+   ],
+   "text": "| lr.Ph | 20.439 | 1.000 | 11/15 | 3.23 | 36.77 | 8.2 / 16.7 / 2.7 / \u2014 / 36.8 | 7.58 | Tsw15 -1, feed-10 +0, feed-10 +1, feed-10 -1 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 159,
+   "numbers": [
+    "2.063",
+    "0.200",
+    "77.42",
+    "159.30",
+    "131.7",
+    "159.3"
+   ],
+   "text": "| lr.Pl | 2.063 | 0.200 | 9/15 | 77.42 | 159.30 | 131.7 / 159.3 / 132.5 / 82.1 / 115.2 | 77.65 | nominal -0.2, Tsw9 -0.2, Tsw15 -0.2, feed-10 -0.2 \u2026 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 160,
+   "numbers": [
+    "9.908",
+    "1.076",
+    "36.29",
+    "203.45",
+    "0.0",
+    "84.8"
+   ],
+   "text": "| lr.Ph/lr.Pl | 9.908 | 1.076 | 7/15 | 36.29 | 203.45 | 0.0 / 84.8 / 38.6 / 203.4 / 36.3 | 52.25 | nominal +1.08, nominal -1.08, Tsw9 -1.08, Tsw15 -1.08 \u2026 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 166,
+   "numbers": [
+    "36.19",
+    "72.37"
+   ],
+   "text": "| W:LR | upper | 36.19 | 72.37 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 174,
+   "numbers": [
+    "-0.0463",
+    "3.02",
+    "1.50",
+    "-21.740",
+    "3.02",
+    "1.59"
+   ],
+   "text": "| Speed \u2192 suction pressure (bar per % speed) | -0.0463 | 3.02 | 1.50 | -21.740 / 3.02 | 1.59 | -37.199 / 4.28 | 2.20 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 175,
+   "numbers": [
+    "1.0000",
+    "1.00",
+    "0.30",
+    "1.667",
+    "1.00",
+    "1.59"
+   ],
+   "text": "| Anti-surge: recycle valve \u2192 suction flow | 1.0000 | 1.00 | 0.30 | 1.667 / 1.00 | 1.59 | 2.651 / 0.90 | 2.33 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 176,
+   "numbers": [
+    "1.5482",
+    "2.00",
+    "0.50",
+    "1.292",
+    "2.00",
+    "1.59"
+   ],
+   "text": "| Motor power limiter: speed setpoint \u2192 shaft power (MW per % speed) | 1.5482 | 2.00 | 0.50 | 1.292 / 2.00 | 1.59 | 2.016 / 1.53 | 2.37 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 188,
+   "numbers": [
+    "32.000",
+    "32.990",
+    "100.0"
+   ],
+   "text": "| nominal | 32.000 | 32.990 | 100.0 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 189,
+   "numbers": [
+    "32.000",
+    "32.990",
+    "100.0"
+   ],
+   "text": "| Tsw9 | 32.000 | 32.990 | 100.0 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 190,
+   "numbers": [
+    "32.000",
+    "32.990",
+    "100.0"
+   ],
+   "text": "| Tsw15 | 32.000 | 32.990 | 100.0 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 191,
+   "numbers": [
+    "32.000",
+    "32.990",
+    "100.0"
+   ],
+   "text": "| feed-5 | 32.000 | 32.990 | 100.0 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 192,
+   "numbers": [
+    "32.000",
+    "32.990",
+    "100.0"
+   ],
+   "text": "| feed+5 | 32.000 | 32.990 | 100.0 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 193,
+   "numbers": [
+    "32.000",
+    "32.990",
+    "100.0"
+   ],
+   "text": "| feed-10 | 32.000 | 32.990 | 100.0 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 194,
+   "numbers": [
+    "10",
+    "32.000",
+    "32.990",
+    "100.0"
+   ],
+   "text": "| feed+10 | 32.000 | 32.990 | 100.0 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 204,
+   "numbers": [
+    "70.42 \u00b0C",
+    "20.439 bar"
+   ],
+   "text": "| 3 | Outlet S39: T, P | 70.42 \u00b0C, 20.439 bar a | Partial | v10 mode I; the pressure is a plant optimum |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 205,
+   "numbers": [
+    "32.000 MW",
+    "0.82"
+   ],
+   "text": "| 4 | Shaft power | 32.000 MW | Partial | v10 mode I at \u03b7\u209b 0.82 |"
+  },
+  {
+   "file": "equipment/15-lr-k/README.md",
+   "line": 223,
+   "numbers": [
+    "22",
+    "20.4654 bar",
+    "20.4394"
+   ],
+   "text": "| 22 | Unit optimum P\u2082 (inlet response) | 20.4654 bar a (plant 20.4394) | Partial | IPOPT on the unit problem, grid-checked |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 11,
+   "numbers": [
+    "-88.21",
+    "2.126",
+    "6,110.3",
+    "127.2",
+    "42.97",
+    "0.0743"
+   ],
+   "text": "| S63 | Uap SR ke tingkat 1 | sr-sd | -88.21 | 2.126 | 6,110.3 | 127.2 | V | 42.97 | 0.0743 / 0.6488 / 0.2769 / 0.0000 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 13,
+   "numbers": [
+    "10.00 K",
+    "2.126 bar",
+    "-98.21 \u00b0C"
+   ],
+   "text": "Suction state: vapour, superheat 10.00 K above the dew point at 2.126 bar a (dew point -98.21 \u00b0C)."
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 19,
+   "numbers": [
+    "93.46",
+    "30.818",
+    "6,110.3",
+    "127.2",
+    "5.75"
+   ],
+   "text": "| S49 | Discharge SR tingkat 1 | sr-ic | 93.46 | 30.818 | 6,110.3 | 127.2 | V | 5.75 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 21,
+   "numbers": [
+    "0.0",
+    "00 kg",
+    "-0.018 kW",
+    "40.544 MW",
+    "41.797 MW",
+    "0.97"
+   ],
+   "text": "Closure on the stream map: mass 0.0e+00 kg/s; energy (F h out \u2212 \u03a3 F h in \u2212 W) -0.018 kW. Shaft power 40.544 MW, motor electric power 41.797 MWe at \u03b7_motor 0.97."
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 34,
+   "numbers": [
+    "93.46",
+    "93.46"
+   ],
+   "text": "| Discharge T\u2082 (\u00b0C) | 93.46 | 93.46 (v10) |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 35,
+   "numbers": [
+    "14.495"
+   ],
+   "text": "| Pressure ratio | 14.495 | \u2014 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 38,
+   "numbers": [
+    "0.82",
+    "0.855"
+   ],
+   "text": "| Polytropic efficiency (from \u03b7\u209b 0.82) | 0.855 | \u2014 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 39,
+   "numbers": [
+    "127.2"
+   ],
+   "text": "| Mass flow (kg/s) | 127.2 | \u2014 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 45,
+   "numbers": [
+    "0.75",
+    "44.328",
+    "45.699",
+    "106.54",
+    "5,788.8"
+   ],
+   "text": "| 0.75 | 44.328 | 45.699 | 106.54 | 5,788.8 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 46,
+   "numbers": [
+    "0.82",
+    "40.544",
+    "41.797",
+    "93.46",
+    "5,294.6"
+   ],
+   "text": "| 0.82 | 40.544 | 41.797 | 93.46 | 5,294.6 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 47,
+   "numbers": [
+    "0.90",
+    "36.940",
+    "38.082",
+    "80.84",
+    "4,824.0"
+   ],
+   "text": "| 0.90 | 36.940 | 38.082 | 80.84 | 4,824.0 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 59,
+   "numbers": [
+    "18,220.0",
+    "2.126",
+    "30.818",
+    "6,110",
+    "-88.21",
+    "40.544"
+   ],
+   "text": "| nominal | 18,220.0 | 2.126 | 30.818 | 6,110 | -88.21 | 40.544 | 3,600 | 31.6 | 80.0 | sr.Ph+, lr.motor+ |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 60,
+   "numbers": [
+    "17,640.8",
+    "2.111",
+    "30.143",
+    "6,067",
+    "-88.33",
+    "39.947"
+   ],
+   "text": "| Tsw9 | 17,640.8 | 2.111 | 30.143 | 6,067 | -88.33 | 39.947 | 3,588 | 31.8 | 79.4 | sr.Ph+, lr.motor+ |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 61,
+   "numbers": [
+    "18,832.1",
+    "2.142",
+    "31.507",
+    "6,156",
+    "-88.09",
+    "41.157"
+   ],
+   "text": "| Tsw15 | 18,832.1 | 2.142 | 31.507 | 6,156 | -88.09 | 41.157 | 3,612 | 31.4 | 80.7 | sr.Ph+, lr.motor+ |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 62,
+   "numbers": [
+    "17,035.1",
+    "2.175",
+    "31.005",
+    "5,781",
+    "-87.83",
+    "38.093"
+   ],
+   "text": "| feed-5 | 17,035.1 | 2.175 | 31.005 | 5,781 | -87.83 | 38.093 | 3,550 | 27.2 | 75.2 | sr.Ph+, lr.motor+ |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 63,
+   "numbers": [
+    "19,461.7",
+    "2.078",
+    "30.634",
+    "6,451",
+    "-88.58",
+    "43.102"
+   ],
+   "text": "| feed+5 | 19,461.7 | 2.078 | 30.634 | 6,451 | -88.58 | 43.102 | 3,660 | 35.5 | 85.2 | sr.Ph+, lr.motor+ |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 64,
+   "numbers": [
+    "15,907.4",
+    "2.239",
+    "31.241",
+    "5,490",
+    "-87.35",
+    "35.855"
+   ],
+   "text": "| feed-10 | 15,907.4 | 2.239 | 31.241 | 5,490 | -87.35 | 35.855 | 3,505 | 22.2 | 70.7 | sr.Ph+, lr.motor+ |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 65,
+   "numbers": [
+    "10",
+    "20,833.4",
+    "2.142",
+    "30.785",
+    "7,352",
+    "-87.76"
+   ],
+   "text": "| feed+10 | 20,833.4 | 2.142 | 30.785 | 7,352 | -87.76 | 48.685 | 3,736 | 40.7 | 96.2 | sr.Ph+, pr.motor+, lr.motor+ |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 71,
+   "numbers": [
+    "5K",
+    "1,127.8",
+    "101.20",
+    "44.22",
+    "3,657",
+    "32.4"
+   ],
+   "text": "| T1+5K | 1,127.8 | 101.20 | 44.22 | 3,657 | 32.4 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 72,
+   "numbers": [
+    "-1,139.7",
+    "85.63",
+    "41.72",
+    "3,542",
+    "30.7"
+   ],
+   "text": "| T1-5K | -1,139.7 | 85.63 | 41.72 | 3,542 | 30.7 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 73,
+   "numbers": [
+    "0.2bar",
+    "-1,894.1",
+    "86.62",
+    "39.17",
+    "3,480",
+    "27.4"
+   ],
+   "text": "| P1+0.2bar | -1,894.1 | 86.62 | 39.17 | 3,480 | 27.4 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 74,
+   "numbers": [
+    "2,119.0",
+    "101.03",
+    "47.56",
+    "3,744",
+    "35.7"
+   ],
+   "text": "| P1-0.2bar | 2,119.0 | 101.03 | 47.56 | 3,744 | 35.7 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 76,
+   "numbers": [
+    "9 \u00b0C",
+    "39.947",
+    "41.157 MW",
+    "3,588",
+    "3,612",
+    "31.8"
+   ],
+   "text": "Seawater 3 \u2192 9 \u00b0C moves this casing from 39.947 to 41.157 MW and from 3,588 to 3,612 rpm on the map; surge margin 31.8 \u2192 31.4 %."
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 80,
+   "numbers": [
+    "3,600",
+    "1 %",
+    "381.2 mol",
+    "2.529 MW"
+   ],
+   "text": "speed setpoint of the variable-speed drive (motor sr-m). At the base: 3,600 rpm; at fixed suction state and discharge pressure, +1 % speed passes 381.2 mol/s mo"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 86,
+   "numbers": [
+    "2.126"
+   ],
+   "text": "| Suction pressure P\u2081 (bar a) | 2.126 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 87,
+   "numbers": [
+    "30.818"
+   ],
+   "text": "| Discharge pressure P\u2082 (bar a) | 30.818 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 88,
+   "numbers": [
+    "6,110.3"
+   ],
+   "text": "| Flow F (mol/s) | 6,110.3 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 89,
+   "numbers": [
+    "42.97"
+   ],
+   "text": "| Suction volume Q\u2081 (m\u00b3/s) | 42.97 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 92,
+   "numbers": [
+    "40.544"
+   ],
+   "text": "| Shaft power (MW) | 40.544 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 93,
+   "numbers": [
+    "93.46"
+   ],
+   "text": "| Discharge temperature (\u00b0C) | 93.46 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 103,
+   "numbers": [
+    "0.5000",
+    "-0.02",
+    "1.5",
+    "-85.62",
+    "3.9",
+    "0.6555"
+   ],
+   "text": "| outlet | sr.Pm | 0.5000 | 7/7 | -0.02 / 1.5 | -85.62 / 3.9 | 0.6555 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 104,
+   "numbers": [
+    "0.1000",
+    "71.52",
+    "10,185.2",
+    "-1,244.20",
+    "-2,561.7",
+    "10.0751"
+   ],
+   "text": "| inlet | sr.Pl | 0.1000 | 7/7 | 71.52 / 10,185.2 | -1,244.20 / -2,561.7 | 10.0751 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 105,
+   "numbers": [
+    "30.5516",
+    "0.00",
+    "0.0",
+    "-0.60",
+    "0.0",
+    "0.0046"
+   ],
+   "text": "| flow | F.sr | 30.5516 | 7/7 | 0.00 / 0.0 | -0.60 / 0.0 | 0.0046 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 118,
+   "numbers": [
+    "3,600",
+    "3,300",
+    "3,800"
+   ],
+   "text": "| Speed (rpm) | 3,600 | 3,300\u20133,800 | \u2014 | no |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 120,
+   "numbers": [
+    "10.00 K",
+    "10 K",
+    "27.95 USD"
+   ],
+   "text": "| Suction superheat | 10.00 K | \u2265 10 K | \u2014 | yes (sr.superheat, 27.95 USD/h per K) |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 134,
+   "numbers": [
+    "31.8149",
+    "41.175",
+    "3,624",
+    "31.1",
+    "0.74"
+   ],
+   "text": "| fixed inlet | 31.8149 | 41.175 | 3,624 | 31.1 | none | 0.74 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 135,
+   "numbers": [
+    "30.8368",
+    "40.556",
+    "3,600",
+    "31.6",
+    "0.00"
+   ],
+   "text": "| inlet response | 30.8368 | 40.556 | 3,600 | 31.6 | none | 0.00 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 143,
+   "numbers": [
+    "31.8683",
+    "0.0500",
+    "0.0534",
+    "0.00000"
+   ],
+   "text": "| fixed inlet | 31.8683 | 0.0500 | 0.0534 | 4/4 | 0.00000 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 144,
+   "numbers": [
+    "30.8183",
+    "0.0500",
+    "0.0185",
+    "0.00000"
+   ],
+   "text": "| inlet response | 30.8183 | 0.0500 | 0.0185 | 4/4 | 0.00000 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 152,
+   "numbers": [
+    "3 \u00b0C",
+    "9 \u00b0C",
+    "\u221210 %",
+    "10 %"
+   ],
+   "text": "| CV | Setpoint | Noise | Valid points | Worst loss, no noise (USD/h) | Worst loss with noise (USD/h) | Worst per case: nominal / sw 3 \u00b0C / sw 9 \u00b0C / feed \u221210 %"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 154,
+   "numbers": [
+    "366.614",
+    "1.000",
+    "15",
+    "0.24",
+    "0.65",
+    "0.1"
+   ],
+   "text": "| SR1.T2 | 366.614 | 1.000 | 15/15 | 0.24 | 0.65 | 0.1 / 0.6 / 0.7 / 0.6 / 0.1 | 0.21 | \u2014 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 155,
+   "numbers": [
+    "30.818",
+    "1.000",
+    "15",
+    "0.36",
+    "2.21",
+    "0.8"
+   ],
+   "text": "| sr.Pm | 30.818 | 1.000 | 15/15 | 0.36 | 2.21 | 0.8 / 2.1 / 2.2 / 1.4 / 0.9 | 0.68 | \u2014 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 156,
+   "numbers": [
+    "0.592",
+    "0.008",
+    "10",
+    "0.60",
+    "5.17",
+    "2.2"
+   ],
+   "text": "| R:F.sr | 0.592 | 0.008 | 10/15 | 0.60 | 5.17 | 2.2 / 4.8 / 5.2 / 0.3 / \u2014 | 1.67 | feed-10 +0.00837, feed-10 -0.00837, feed+10 +0, feed+10 +0.00837 \u2026 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 157,
+   "numbers": [
+    "14.495",
+    "1.442",
+    "12",
+    "0.16",
+    "10.15",
+    "7.7"
+   ],
+   "text": "| sr.Pm/sr.Pl | 14.495 | 1.442 | 12/15 | 0.16 | 10.15 | 7.7 / 8.4 / 10.1 / \u2014 / 9.5 | 5.06 | feed-10 +0, feed-10 +1.44, feed-10 -1.44 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 158,
+   "numbers": [
+    "6,110.327",
+    "61.103",
+    "12",
+    "213.61",
+    "213.61",
+    "1.1"
+   ],
+   "text": "| F.sr | 6,110.327 | 61.103 | 12/15 | 213.61 | 213.61 | 1.1 / 3.1 / 3.4 / 213.6 / \u2014 | 46.01 | feed+10 +0, feed+10 +61.1, feed+10 -61.1 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 159,
+   "numbers": [
+    "2.126",
+    "0.200",
+    "62.32",
+    "246.79",
+    "218.9",
+    "246.8"
+   ],
+   "text": "| sr.Pl | 2.126 | 0.200 | 9/15 | 62.32 | 246.79 | 218.9 / 246.8 / 227.3 / 62.3 / 1.1 | 89.37 | nominal -0.2, Tsw9 -0.2, Tsw15 -0.2, feed-10 -0.2 \u2026 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 167,
+   "numbers": [
+    "-0.0551",
+    "2.93",
+    "1.50",
+    "-17.705",
+    "2.93",
+    "1.59"
+   ],
+   "text": "| Speed \u2192 suction pressure (bar per % speed) | -0.0551 | 2.93 | 1.50 | -17.705 / 2.93 | 1.59 | -30.468 / 4.26 | 2.19 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 168,
+   "numbers": [
+    "1.0000",
+    "1.00",
+    "0.30",
+    "1.667",
+    "1.00",
+    "1.59"
+   ],
+   "text": "| Anti-surge: recycle valve \u2192 suction flow | 1.0000 | 1.00 | 0.30 | 1.667 / 1.00 | 1.59 | 2.651 / 0.90 | 2.33 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 169,
+   "numbers": [
+    "2.5067",
+    "2.00",
+    "0.50",
+    "0.798",
+    "2.00",
+    "1.59"
+   ],
+   "text": "| Motor power limiter: speed setpoint \u2192 shaft power (MW per % speed) | 2.5067 | 2.00 | 0.50 | 0.798 / 2.00 | 1.59 | 1.245 / 1.53 | 2.37 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 181,
+   "numbers": [
+    "52.030",
+    "53.639",
+    "80.0"
+   ],
+   "text": "| nominal | 52.030 | 53.639 | 80.0 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 182,
+   "numbers": [
+    "51.612",
+    "53.209",
+    "79.4"
+   ],
+   "text": "| Tsw9 | 51.612 | 53.209 | 79.4 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 183,
+   "numbers": [
+    "52.457",
+    "54.079",
+    "80.7"
+   ],
+   "text": "| Tsw15 | 52.457 | 54.079 | 80.7 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 184,
+   "numbers": [
+    "48.849",
+    "50.360",
+    "75.2"
+   ],
+   "text": "| feed-5 | 48.849 | 50.360 | 75.2 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 185,
+   "numbers": [
+    "55.355",
+    "57.067",
+    "85.2"
+   ],
+   "text": "| feed+5 | 55.355 | 57.067 | 85.2 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 186,
+   "numbers": [
+    "45.935",
+    "47.355",
+    "70.7"
+   ],
+   "text": "| feed-10 | 45.935 | 47.355 | 70.7 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 187,
+   "numbers": [
+    "10",
+    "62.531",
+    "64.465",
+    "96.2"
+   ],
+   "text": "| feed+10 | 62.531 | 64.465 | 96.2 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 197,
+   "numbers": [
+    "93.46 \u00b0C",
+    "30.818 bar"
+   ],
+   "text": "| 3 | Outlet S49: T, P | 93.46 \u00b0C, 30.818 bar a | Partial | v10 mode I; the pressure is a plant optimum |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 198,
+   "numbers": [
+    "40.544 MW",
+    "0.82"
+   ],
+   "text": "| 4 | Shaft power | 40.544 MW | Partial | v10 mode I at \u03b7\u209b 0.82 |"
+  },
+  {
+   "file": "equipment/16-sr-k1/README.md",
+   "line": 215,
+   "numbers": [
+    "21",
+    "30.8368 bar",
+    "30.8183"
+   ],
+   "text": "| 21 | Unit optimum P\u2082 (inlet response) | 30.8368 bar a (plant 30.8183) | Partial | IPOPT on the unit problem, grid-checked |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 11,
+   "numbers": [
+    "12.00",
+    "30.318",
+    "6,110.3",
+    "127.2",
+    "4.23",
+    "0.0743"
+   ],
+   "text": "| S50 | SR setelah intercooler | sr-ic | 12.00 | 30.318 | 6,110.3 | 127.2 | V | 4.23 | 0.0743 / 0.6488 / 0.2769 / 0.0000 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 13,
+   "numbers": [
+    "30.318 bar"
+   ],
+   "text": "Suction state: vapour, superheat \u2014 K above the dew point at 30.318 bar a (after the intercooler at the seawater-cooled temperature)."
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 19,
+   "numbers": [
+    "67.38",
+    "60.000",
+    "6,110.3",
+    "127.2",
+    "2.55"
+   ],
+   "text": "| S51 | Discharge SR tingkat 2 | sr-ac | 67.38 | 60.000 | 6,110.3 | 127.2 | V | 2.55 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 21,
+   "numbers": [
+    "0.0",
+    "00 kg",
+    "0.012 kW",
+    "11.487 MW",
+    "11.842 MW",
+    "0.97"
+   ],
+   "text": "Closure on the stream map: mass 0.0e+00 kg/s; energy (F h out \u2212 \u03a3 F h in \u2212 W) 0.012 kW. Shaft power 11.487 MW, motor electric power 11.842 MWe at \u03b7_motor 0.97."
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 34,
+   "numbers": [
+    "67.38",
+    "67.38"
+   ],
+   "text": "| Discharge T\u2082 (\u00b0C) | 67.38 | 67.38 (v10) |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 35,
+   "numbers": [
+    "1.979"
+   ],
+   "text": "| Pressure ratio | 1.979 | \u2014 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 38,
+   "numbers": [
+    "0.82",
+    "0.834"
+   ],
+   "text": "| Polytropic efficiency (from \u03b7\u209b 0.82) | 0.834 | \u2014 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 39,
+   "numbers": [
+    "127.2"
+   ],
+   "text": "| Mass flow (kg/s) | 127.2 | \u2014 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 45,
+   "numbers": [
+    "0.75",
+    "12.559",
+    "12.947",
+    "70.90",
+    "1,640.1"
+   ],
+   "text": "| 0.75 | 12.559 | 12.947 | 70.90 | 1,640.1 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 46,
+   "numbers": [
+    "0.82",
+    "11.487",
+    "11.842",
+    "67.38",
+    "1,500.1"
+   ],
+   "text": "| 0.82 | 11.487 | 11.842 | 67.38 | 1,500.1 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 47,
+   "numbers": [
+    "0.90",
+    "10.466",
+    "10.789",
+    "64.02",
+    "1,366.7"
+   ],
+   "text": "| 0.90 | 10.466 | 10.789 | 64.02 | 1,366.7 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 59,
+   "numbers": [
+    "18,220.0",
+    "30.318",
+    "60.000",
+    "6,110",
+    "12.00",
+    "11.487"
+   ],
+   "text": "| nominal | 18,220.0 | 30.318 | 60.000 | 6,110 | 12.00 | 11.487 | 3,600 | 31.6 | 80.0 | sr.Ph+, lr.motor+ |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 60,
+   "numbers": [
+    "17,640.8",
+    "29.643",
+    "60.000",
+    "6,067",
+    "9.00",
+    "11.666"
+   ],
+   "text": "| Tsw9 | 17,640.8 | 29.643 | 60.000 | 6,067 | 9.00 | 11.666 | 3,637 | 31.1 | 79.4 | sr.Ph+, lr.motor+ |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 61,
+   "numbers": [
+    "18,832.1",
+    "31.007",
+    "60.000",
+    "6,156",
+    "15.00",
+    "11.300"
+   ],
+   "text": "| Tsw15 | 18,832.1 | 31.007 | 60.000 | 6,156 | 15.00 | 11.300 | 3,562 | 32.1 | 80.7 | sr.Ph+, lr.motor+ |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 62,
+   "numbers": [
+    "17,035.1",
+    "30.505",
+    "60.000",
+    "5,781",
+    "12.00",
+    "10.755"
+   ],
+   "text": "| feed-5 | 17,035.1 | 30.505 | 60.000 | 5,781 | 12.00 | 10.755 | 3,551 | 28.2 | 75.2 | sr.Ph+, lr.motor+ |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 63,
+   "numbers": [
+    "19,461.7",
+    "30.134",
+    "60.000",
+    "6,451",
+    "12.00",
+    "12.253"
+   ],
+   "text": "| feed+5 | 19,461.7 | 30.134 | 60.000 | 6,451 | 12.00 | 12.253 | 3,655 | 34.7 | 85.2 | sr.Ph+, lr.motor+ |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 64,
+   "numbers": [
+    "15,907.4",
+    "30.741",
+    "60.000",
+    "5,490",
+    "12.00",
+    "10.079"
+   ],
+   "text": "| feed-10 | 15,907.4 | 30.741 | 60.000 | 5,490 | 12.00 | 10.079 | 3,504 | 24.7 | 70.7 | sr.Ph+, lr.motor+ |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 65,
+   "numbers": [
+    "10",
+    "20,833.4",
+    "30.285",
+    "60.000",
+    "7,352",
+    "12.00"
+   ],
+   "text": "| feed+10 | 20,833.4 | 30.285 | 60.000 | 7,352 | 12.00 | 13.846 | 3,747 | 40.9 | 96.2 | sr.Ph+, pr.motor+, lr.motor+ |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 71,
+   "numbers": [
+    "5K",
+    "283.7",
+    "72.83",
+    "4.33",
+    "3,651",
+    "32.3"
+   ],
+   "text": "| T1+5K | 283.7 | 72.83 | 4.33 | 3,651 | 32.3 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 72,
+   "numbers": [
+    "-287.6",
+    "61.91",
+    "4.12",
+    "3,548",
+    "30.8"
+   ],
+   "text": "| T1-5K | -287.6 | 61.91 | 4.12 | 3,548 | 30.8 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 73,
+   "numbers": [
+    "0.2bar",
+    "-127.9",
+    "66.83",
+    "4.19",
+    "3,579",
+    "31.5"
+   ],
+   "text": "| P1+0.2bar | -127.9 | 66.83 | 4.19 | 3,579 | 31.5 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 74,
+   "numbers": [
+    "129.0",
+    "67.92",
+    "4.26",
+    "3,621",
+    "31.7"
+   ],
+   "text": "| P1-0.2bar | 129.0 | 67.92 | 4.26 | 3,621 | 31.7 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 76,
+   "numbers": [
+    "9 \u00b0C",
+    "11.666",
+    "11.300 MW",
+    "3,637",
+    "3,562",
+    "31.1"
+   ],
+   "text": "Seawater 3 \u2192 9 \u00b0C moves this casing from 11.666 to 11.300 MW and from 3,637 to 3,562 rpm on the map; surge margin 31.1 \u2192 32.1 %. One shaft: the speed each casin"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 80,
+   "numbers": [
+    "3,600",
+    "1 %",
+    "381.2 mol",
+    "0.717 MW",
+    "16"
+   ],
+   "text": "speed setpoint of the variable-speed drive (motor sr-m). At the base: 3,600 rpm; at fixed suction state and discharge pressure, +1 % speed passes 381.2 mol/s mo"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 86,
+   "numbers": [
+    "30.318"
+   ],
+   "text": "| Suction pressure P\u2081 (bar a) | 30.318 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 87,
+   "numbers": [
+    "60.000"
+   ],
+   "text": "| Discharge pressure P\u2082 (bar a) | 60.000 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 88,
+   "numbers": [
+    "6,110.3"
+   ],
+   "text": "| Flow F (mol/s) | 6,110.3 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 89,
+   "numbers": [
+    "4.23"
+   ],
+   "text": "| Suction volume Q\u2081 (m\u00b3/s) | 4.23 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 92,
+   "numbers": [
+    "11.487"
+   ],
+   "text": "| Shaft power (MW) | 11.487 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 93,
+   "numbers": [
+    "67.38"
+   ],
+   "text": "| Discharge temperature (\u00b0C) | 67.38 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 95,
+   "numbers": [
+    "60 bar"
+   ],
+   "text": "Candidates: P_SR,m (suction), P_SR,h (discharge, at 60 bar), the SR flow, the pressure ratio, the discharge temperature, the SR train power."
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 103,
+   "numbers": [
+    "0.5000",
+    "-7.58",
+    "0.0",
+    "-22.81",
+    "0.6",
+    "0.1166"
+   ],
+   "text": "| outlet | sr.Ph | 0.5000 | 7/7 | -7.58 / 0.0 | -22.81 / 0.6 | 0.1166 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 104,
+   "numbers": [
+    "0.5000",
+    "-0.02",
+    "1.5",
+    "83.00",
+    "-2.0",
+    "-0.6357"
+   ],
+   "text": "| inlet | sr.Pm | 0.5000 | 7/7 | -0.02 / 1.5 | 83.00 / -2.0 | -0.6357 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 105,
+   "numbers": [
+    "30.5516",
+    "0.00",
+    "0.0",
+    "-0.13",
+    "0.0",
+    "0.0010"
+   ],
+   "text": "| flow | F.sr | 30.5516 | 7/7 | 0.00 / 0.0 | -0.13 / 0.0 | 0.0010 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 109,
+   "numbers": [
+    "60 bar",
+    "60 bar",
+    "60 bar",
+    "-7.58 USD",
+    "-7.58 USD"
+   ],
+   "text": "P_SR,h sits at its 60 bar upper limit (active). The held points above 60 bar (the limit replaced by the hold) give the other side of the price curve; only P\u2082 \u2264 "
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 118,
+   "numbers": [
+    "3,600",
+    "3,300",
+    "3,800"
+   ],
+   "text": "| Speed (rpm) | 3,600 | 3,300\u20133,800 | \u2014 | no |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 120,
+   "numbers": [
+    "10 K"
+   ],
+   "text": "| Suction superheat | seawater-cooled inlet | \u2265 10 K | \u2014 | \u2014 (seawater-cooled inlet, far from its dew point) |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 121,
+   "numbers": [
+    "60.000 bar",
+    "60 bar",
+    "-7.58 USD"
+   ],
+   "text": "| SR discharge pressure | 60.000 bar a | \u2264 60 bar a | 0 | yes (-7.58 USD/h per bar) |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 123,
+   "numbers": [
+    "60 bar"
+   ],
+   "text": "SR discharge \u2264 60 bar a is active (plant constraint). SR motor shared with sr-k1."
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 135,
+   "numbers": [
+    "58.0000",
+    "10.875",
+    "3,518",
+    "33.1",
+    "15.17"
+   ],
+   "text": "| fixed inlet | 58.0000 | 10.875 | 3,518 | 33.1 | P2_lb | 15.17 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 136,
+   "numbers": [
+    "60.0000",
+    "11.487",
+    "3,600",
+    "31.6",
+    "0.00"
+   ],
+   "text": "| inlet response | 60.0000 | 11.487 | 3,600 | 31.6 | Pmax | 0.00 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 144,
+   "numbers": [
+    "58.0000",
+    "0.0500",
+    "0.0000",
+    "0.00000"
+   ],
+   "text": "| fixed inlet | 58.0000 | 0.0500 | 0.0000 | 4/4 | 0.00000 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 145,
+   "numbers": [
+    "59.9500",
+    "0.0500",
+    "0.0500",
+    "0.00000"
+   ],
+   "text": "| inlet response | 59.9500 | 0.0500 | 0.0500 | 4/4 | 0.00000 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 147,
+   "numbers": [
+    "60 bar"
+   ],
+   "text": "The 60 bar line bounds the unit problem; IPOPT and the grid agree within one grid step."
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 153,
+   "numbers": [
+    "3 \u00b0C",
+    "9 \u00b0C",
+    "\u221210 %",
+    "10 %"
+   ],
+   "text": "| CV | Setpoint | Noise | Valid points | Worst loss, no noise (USD/h) | Worst loss with noise (USD/h) | Worst per case: nominal / sw 3 \u00b0C / sw 9 \u00b0C / feed \u221210 %"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 155,
+   "numbers": [
+    "340.528",
+    "1.000",
+    "15",
+    "0.21",
+    "0.60",
+    "0.1"
+   ],
+   "text": "| SR2.T2 | 340.528 | 1.000 | 15/15 | 0.21 | 0.60 | 0.1 / 0.6 / 0.6 / 0.4 / 0.1 | 0.18 | \u2014 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 156,
+   "numbers": [
+    "30.818",
+    "1.000",
+    "15",
+    "0.36",
+    "2.21",
+    "0.8"
+   ],
+   "text": "| sr.Pm | 30.818 | 1.000 | 15/15 | 0.36 | 2.21 | 0.8 / 2.1 / 2.2 / 1.4 / 0.9 | 0.68 | \u2014 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 157,
+   "numbers": [
+    "1.947",
+    "0.071",
+    "15",
+    "0.36",
+    "2.55",
+    "1.0"
+   ],
+   "text": "| sr.Ph/sr.Pm | 1.947 | 0.071 | 15/15 | 0.36 | 2.55 | 1.0 / 2.5 / 2.4 / 1.6 / 1.2 | 0.82 | \u2014 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 158,
+   "numbers": [
+    "52.030",
+    "0.520",
+    "1.66",
+    "8.66",
+    "2.6",
+    "7.6"
+   ],
+   "text": "| W:SR1+SR2 | 52.030 | 0.520 | 9/15 | 1.66 | 8.66 | 2.6 / 7.6 / 8.7 / \u2014 / \u2014 | 2.74 | feed-10 +0, feed-10 +0.52, feed-10 -0.52, feed+10 +0 \u2026 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 159,
+   "numbers": [
+    "60.000",
+    "1.000",
+    "10",
+    "0.00",
+    "143.01",
+    "7.6"
+   ],
+   "text": "| sr.Ph | 60.000 | 1.000 | 10/15 | 0.00 | 143.01 | 7.6 / 5.8 / 9.6 / 0.8 / 143.0 | 16.68 | nominal +1, Tsw9 +1, Tsw15 +1, feed-10 +1 \u2026 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 160,
+   "numbers": [
+    "6,110.327",
+    "61.103",
+    "12",
+    "213.61",
+    "213.61",
+    "1.1"
+   ],
+   "text": "| F.sr | 6,110.327 | 61.103 | 12/15 | 213.61 | 213.61 | 1.1 / 3.1 / 3.4 / 213.6 / \u2014 | 46.01 | feed+10 +0, feed+10 +61.1, feed+10 -61.1 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 166,
+   "numbers": [
+    "143.01",
+    "286.02"
+   ],
+   "text": "| sr.Ph | upper | 143.01 | 286.02 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 174,
+   "numbers": [
+    "-0.3349",
+    "2.11",
+    "1.50",
+    "-2.104",
+    "2.11",
+    "1.59"
+   ],
+   "text": "| Speed \u2192 suction pressure (bar per % speed) | -0.3349 | 2.11 | 1.50 | -2.104 / 2.11 | 1.59 | -3.883 / 4.08 | 2.12 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 175,
+   "numbers": [
+    "1.0000",
+    "1.00",
+    "0.30",
+    "1.667",
+    "1.00",
+    "1.59"
+   ],
+   "text": "| Anti-surge: recycle valve \u2192 suction flow | 1.0000 | 1.00 | 0.30 | 1.667 / 1.00 | 1.59 | 2.651 / 0.90 | 2.33 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 176,
+   "numbers": [
+    "0.7102",
+    "2.00",
+    "0.50",
+    "2.816",
+    "2.00",
+    "1.59"
+   ],
+   "text": "| Motor power limiter: speed setpoint \u2192 shaft power (MW per % speed) | 0.7102 | 2.00 | 0.50 | 2.816 / 2.00 | 1.59 | 4.394 / 1.53 | 2.37 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 180,
+   "numbers": [
+    "60 bar",
+    "7.58 USD",
+    "16"
+   ],
+   "text": "Discharge pressure 60 bar: a pressure controller with the back-off of the 1-bar high-side error (cost \u2248 7.58 USD/h per bar of back-off). Anti-surge: SR2 recycle"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 188,
+   "numbers": [
+    "52.030",
+    "53.639",
+    "80.0"
+   ],
+   "text": "| nominal | 52.030 | 53.639 | 80.0 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 189,
+   "numbers": [
+    "51.612",
+    "53.209",
+    "79.4"
+   ],
+   "text": "| Tsw9 | 51.612 | 53.209 | 79.4 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 190,
+   "numbers": [
+    "52.457",
+    "54.079",
+    "80.7"
+   ],
+   "text": "| Tsw15 | 52.457 | 54.079 | 80.7 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 191,
+   "numbers": [
+    "48.849",
+    "50.360",
+    "75.2"
+   ],
+   "text": "| feed-5 | 48.849 | 50.360 | 75.2 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 192,
+   "numbers": [
+    "55.355",
+    "57.067",
+    "85.2"
+   ],
+   "text": "| feed+5 | 55.355 | 57.067 | 85.2 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 193,
+   "numbers": [
+    "45.935",
+    "47.355",
+    "70.7"
+   ],
+   "text": "| feed-10 | 45.935 | 47.355 | 70.7 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 194,
+   "numbers": [
+    "10",
+    "62.531",
+    "64.465",
+    "96.2"
+   ],
+   "text": "| feed+10 | 62.531 | 64.465 | 96.2 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 204,
+   "numbers": [
+    "67.38 \u00b0C",
+    "60.000 bar"
+   ],
+   "text": "| 3 | Outlet S51: T, P | 67.38 \u00b0C, 60.000 bar a | Partial | v10 mode I; the pressure is a plant optimum |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 205,
+   "numbers": [
+    "11.487 MW",
+    "0.82"
+   ],
+   "text": "| 4 | Shaft power | 11.487 MW | Partial | v10 mode I at \u03b7\u209b 0.82 |"
+  },
+  {
+   "file": "equipment/17-sr-k2/README.md",
+   "line": 222,
+   "numbers": [
+    "21",
+    "60.0000 bar",
+    "60.0000"
+   ],
+   "text": "| 21 | Unit optimum P\u2082 (inlet response) | 60.0000 bar a (plant 60.0000) | Partial | IPOPT on the unit problem, grid-checked |"
+  }
+ ],
+ "fail": [
+  "negative loss ['equipment/tools/ws2b/runs/soc_SR1_SR2.json', '/SR2/sr.Ph/rows[1]/loss', -7.57136796706618]",
+  "negative loss ['equipment/tools/ws2b/runs/soc_SR1_SR2.json', '/SR2/sr.Ph/rows[4]/loss', -5.7874597527807055]",
+  "negative loss ['equipment/tools/ws2b/runs/soc_SR1_SR2.json', '/SR2/sr.Ph/rows[7]/loss', -9.510536738540395]",
+  "negative loss ['equipment/tools/ws2b/runs/soc_SR1_SR2.json', '/SR2/sr.Ph/rows[13]/loss', -33.64732655931948]",
+  "negative loss ['equipment/tools/ws2b/runs/socfix_SR1_SR2.json', '/SR2/sr.Ph/rows[1]/loss', -7.57136796706618]",
+  "negative loss ['equipment/tools/ws2b/runs/socfix_SR1_SR2.json', '/SR2/sr.Ph/rows[4]/loss', -5.7874597527807055]",
+  "negative loss ['equipment/tools/ws2b/runs/socfix_SR1_SR2.json', '/SR2/sr.Ph/rows[7]/loss', -9.510536738540395]",
+  "negative loss ['equipment/tools/ws2b/runs/socfix_SR1_SR2.json', '/SR2/sr.Ph/rows[10]/loss', -0.8857993346828152]",
+  "negative loss ['equipment/tools/ws2b/runs/socfix_SR1_SR2.json', '/SR2/sr.Ph/rows[13]/loss', -33.64732655931948]",
+  "negative loss ['equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json', '/SR2/sr.Ph/rows[1]/loss', -7.57136796706618]",
+  "negative loss ['equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json', '/SR2/sr.Ph/rows[4]/loss', -5.7874597527807055]",
+  "negative loss ['equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json', '/SR2/sr.Ph/rows[7]/loss', -9.510536738540395]",
+  "negative loss ['equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json', '/SR2/sr.Ph/rows[10]/loss', -0.8857993346828152]",
+  "negative loss ['equipment/tools/ws2b/runs/socfix_zz_recheck_PR1_PR2_SR1_SR2.json', '/SR2/sr.Ph/rows[13]/loss', -33.64732655931948]",
+  "closure ['equipment/13-pr-k1/results/steps.json', '/step4/suction/T1+5K/dW_kW', 346.9927333624661, 1.0, False]",
+  "closure ['equipment/13-pr-k1/results/steps.json', '/step4/suction/T1-5K/dW_kW', -349.65427941909513, 1.0, False]",
+  "closure ['equipment/13-pr-k1/results/steps.json', '/step4/suction/P1+0.2bar/dW_kW', -1027.4070428452635, 1.0, False]",
+  "closure ['equipment/13-pr-k1/results/steps.json', '/step4/suction/P1-0.2bar/dW_kW', 1115.7970826793023, 1.0, False]",
+  "closure ['equipment/14-pr-k2/results/steps.json', '/step4/suction/T1+5K/dW_kW', 1035.3582977745148, 1.0, False]",
+  "closure ['equipment/14-pr-k2/results/steps.json', '/step4/suction/T1-5K/dW_kW', -1050.376067420558, 1.0, False]",
+  "closure ['equipment/14-pr-k2/results/steps.json', '/step4/suction/P1+0.2bar/dW_kW', -1104.485551567528, 1.0, False]",
+  "closure ['equipment/14-pr-k2/results/steps.json', '/step4/suction/P1-0.2bar/dW_kW', 1136.9017127868447, 1.0, False]",
+  "closure ['equipment/15-lr-k/results/steps.json', '/step4/suction/T1+5K/dW_kW', 810.1138752318207, 1.0, False]",
+  "closure ['equipment/15-lr-k/results/steps.json', '/step4/suction/T1-5K/dW_kW', -818.7339723890581, 1.0, False]",
+  "closure ['equipment/15-lr-k/results/steps.json', '/step4/suction/P1+0.2bar/dW_kW', -1702.001660688051, 1.0, False]",
+  "closure ['equipment/15-lr-k/results/steps.json', '/step4/suction/P1-0.2bar/dW_kW', 1904.4995124938496, 1.0, False]",
+  "closure ['equipment/16-sr-k1/results/steps.json', '/step4/suction/T1+5K/dW_kW', 1127.8397540037872, 1.0, False]",
+  "closure ['equipment/16-sr-k1/results/steps.json', '/step4/suction/T1-5K/dW_kW', -1139.6892980417733, 1.0, False]",
+  "closure ['equipment/16-sr-k1/results/steps.json', '/step4/suction/P1+0.2bar/dW_kW', -1894.088756205356, 1.0, False]",
+  "closure ['equipment/16-sr-k1/results/steps.json', '/step4/suction/P1-0.2bar/dW_kW', 2118.983039820243, 1.0, False]",
+  "closure ['equipment/17-sr-k2/results/steps.json', '/step4/suction/T1+5K/dW_kW', 283.70068633574164, 1.0, False]",
+  "closure ['equipment/17-sr-k2/results/steps.json', '/step4/suction/T1-5K/dW_kW', -287.6251496139837, 1.0, False]",
+  "closure ['equipment/17-sr-k2/results/steps.json', '/step4/suction/P1+0.2bar/dW_kW', -127.86971163390426, 1.0, False]",
+  "closure ['equipment/17-sr-k2/results/steps.json', '/step4/suction/P1-0.2bar/dW_kW', 128.988057246481, 1.0, False]"
+ ],
+ "verdict": "FAIL"
+}
