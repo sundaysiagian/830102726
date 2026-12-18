@@ -1,0 +1,47 @@
+[
+ {
+  "cmd": "cd model/v10 && python3 -I ws1_run.py states",
+  "rc": 0,
+  "seconds": 2.3,
+  "outputs": [
+   {
+    "file": "model/v10/results/ws1/composition_states.json",
+    "ndiff": 0,
+    "first": [],
+    "ok": true
+   }
+  ],
+  "ok": true,
+  "tail": "{\"pr\": {\"A\": [18220.06, [0.0, 0.0, 0.7314, 0.2686]], \"B\": [18189.28, [0.0, 0.0, 0.6638, 0.3362]], \"Bhold\": [18056.7, [0.0, 0.0, 0.6423, 0.3577]]}, \"lr\": {\"A\": [18220.06, [0.0, 0.0912, 0.8756, 0.0332]], \"B\": [18189.28, [0.0011, 0.0574, 0.8778, 0.0637]], \"Bhold\": [18056.7, [0.0, 0.0667, 0.8829, 0.0504]]}, \"sr\": {\"A\": [18220.06, [0.0743, 0.6488, 0.2769, 0.0]], \"B\": [18189.28, [0.0771, 0.613, 0.305, 0.005]], \"Bhold\": [18056.7, [0.0747, 0.6138, 0.3116, 0.0]]}}\n"
+ },
+ {
+  "cmd": "cd model/v10 && python3 -I ws1_soc.py Bhold",
+  "rc": 0,
+  "seconds": 66.7,
+  "outputs": [
+   {
+    "file": "model/v10/results/ws1/soc_Bhold.json",
+    "ndiff": 0,
+    "first": [],
+    "ok": true
+   }
+  ],
+  "ok": true,
+  "tail": " 0.73, 'N2shift': 0.09}\nindividual sets 1947792\nbest individual set [F.pr1, PR.Tmix, SR1.T2, lr.w.C2, lr.w.C3, sr.w.C2] avg      9.703 worst      5.001 d-only     7.170 {'feed': 3.73, 'TswOut': 2.97, 'Tin': 0.36, 'N2shift': 0.11}\nbest individual set [F.pr1, PR.Tmix, SR1.T2, lr.w.inventory, lr.w.C3, sr.w.C2] avg      9.826 worst      5.001 d-only     7.170 {'feed': 3.73, 'TswOut': 2.97, 'Tin': 0.36, 'N2shift': 0.11}\nbest individual set [F.pr1, PR.Tmix, SR1.T2, lr.w.C2, lr.w.C3, sr.xC1] avg      9.947 worst      5.021 d-only     7.176 {'feed': 3.76, 'TswOut': 2.97, 'Tin': 0.36, 'N2shift': 0.09}\n"
+ },
+ {
+  "cmd": "cd model/v10 && python3 -I ws1_run.py seawater Bhold",
+  "rc": 0,
+  "seconds": 426.7,
+  "outputs": [
+   {
+    "file": "model/v10/results/ws1/seawater_Bhold.json",
+    "ndiff": 0,
+    "first": [],
+    "ok": true
+   }
+  ],
+  "ok": true,
+  "tail": "00/0.0000/0.6390/0.3610 lr:0.0001/0.0637/0.8915/0.0448 sr:0.0770/0.6122/0.3108/0.0000 binding [] w pr[FF-3:0.0000,C2:0.6390,C3:0.3610] lr[inventory:0.8869,FF-1:0.0048,C2:0.1083,C3:-0.0000] sr[inventory:0.9975,FF-2:0.0000,C2:0.0000,N2:0.0025]\n it 1: J 18798.564 W 143.9493 z pr:0.0000/0.0000/0.6390/0.3610 lr:0.0001/0.0637/0.8915/0.0448 sr:0.0770/0.6122/0.3108/0.0000 binding [] w pr[FF-3:0.0000,C2:0.6390,C3:0.3610] lr[inventory:0.8869,FF-1:0.0048,C2:0.1083,C3:-0.0000] sr[inventory:0.9975,FF-2:0.0000,C2:0.0000,N2:0.0025]\nSW feed+3 None 18798.563882944865 18958.177601684318 None 159.61371873945245\n"
+ }
+]

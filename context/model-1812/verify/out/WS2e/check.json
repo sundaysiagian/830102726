@@ -1,0 +1,4747 @@
+{
+ "ws": "WS2e",
+ "time": "2026-12-18 18:37:40",
+ "results_paths": [
+  "equipment/40-td1",
+  "equipment/41-td2",
+  "equipment/42-td3",
+  "equipment/43-td4",
+  "equipment/44-pr-acc",
+  "equipment/45-pr-aux1",
+  "equipment/46-pr-aux2",
+  "equipment/47-pr-sd-mp",
+  "equipment/48-pr-sd-lp",
+  "equipment/49-lr-sd",
+  "equipment/50-lr-drum",
+  "equipment/51-sr-sd",
+  "equipment/52-sr-drum",
+  "equipment/tools/ws2e"
+ ],
+ "md_paths": [
+  "context/model-1812/WS2e.md",
+  "equipment/40-td1",
+  "equipment/41-td2",
+  "equipment/42-td3",
+  "equipment/43-td4",
+  "equipment/44-pr-acc",
+  "equipment/45-pr-aux1",
+  "equipment/46-pr-aux2",
+  "equipment/47-pr-sd-mp",
+  "equipment/48-pr-sd-lp",
+  "equipment/49-lr-sd",
+  "equipment/50-lr-drum",
+  "equipment/51-sr-sd",
+  "equipment/52-sr-drum"
+ ],
+ "tol": {
+  "loss": 0.001,
+  "J": 0.01,
+  "energy_MW": 0.001,
+  "rel": 1e-05,
+  "kW": 1.0,
+  "violation": 1e-06
+ },
+ "rerun": [
+  {
+   "cmd": "python3 -I equipment/tools/ws2e/cases.py",
+   "rc": 0,
+   "seconds": 146.9,
+   "outputs": [
+    {
+     "file": "equipment/tools/ws2e/runs/cases.json",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    }
+   ],
+   "ok": true,
+   "tail": "nominal True True 18219.952113473624 0.2\nTsw9 True True 17640.77221939959 11.4\nTsw15 True True 18832.059459761243 10.6\nfeed-5 True True 17035.149272420822 29.9\nfeed+5 True True 19461.697844500974 10.1\nfeed-10 True True 15907.556344540984 67.4\nfeed+10 True True 20833.40829747457 7.0\n"
+  },
+  {
+   "cmd": "python3 -I equipment/tools/ws2e/drum.py",
+   "rc": 0,
+   "seconds": 6.2,
+   "outputs": [
+    {
+     "file": "equipment/40-td1/results/steps.json",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    },
+    {
+     "file": "equipment/41-td2/results/steps.json",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    },
+    {
+     "file": "equipment/42-td3/results/steps.json",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    },
+    {
+     "file": "equipment/43-td4/results/steps.json",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    },
+    {
+     "file": "equipment/44-pr-acc/results/steps.json",
+     "ndiff": 2,
+     "first": [
+      [
+       "/dof/holdup_without_ss_effect",
+       0,
+       1
+      ],
+      [
+       "/dof/mv",
+       0,
+       1
+      ]
+     ],
+     "ok": false
+    },
+    {
+     "file": "equipment/45-pr-aux1/results/steps.json",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    },
+    {
+     "file": "equipment/46-pr-aux2/results/steps.json",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    },
+    {
+     "file": "equipment/47-pr-sd-mp/results/steps.json",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    },
+    {
+     "file": "equipment/48-pr-sd-lp/results/steps.json",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    },
+    {
+     "file": "equipment/49-lr-sd/results/steps.json",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    },
+    {
+     "file": "equipment/50-lr-drum/results/steps.json",
+     "ndiff": 2,
+     "first": [
+      [
+       "/dof/holdup_without_ss_effect",
+       0,
+       1
+      ],
+      [
+       "/dof/mv",
+       0,
+       1
+      ]
+     ],
+     "ok": false
+    },
+    {
+     "file": "equipment/51-sr-sd/results/steps.json",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    },
+    {
+     "file": "equipment/52-sr-drum/results/steps.json",
+     "ndiff": 2,
+     "first": [
+      [
+       "/dof/holdup_without_ss_effect",
+       0,
+       1
+      ],
+      [
+       "/dof/mv",
+       0,
+       1
+      ]
+     ],
+     "ok": false
+    },
+    {
+     "file": "equipment/40-td1/README.md",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    },
+    {
+     "file": "equipment/41-td2/README.md",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    },
+    {
+     "file": "equipment/42-td3/README.md",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    },
+    {
+     "file": "equipment/43-td4/README.md",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    },
+    {
+     "file": "equipment/44-pr-acc/README.md",
+     "ndiff": 1,
+     "first": [
+      [
+       "bytes",
+       "differ",
+       ""
+      ]
+     ],
+     "ok": false
+    },
+    {
+     "file": "equipment/45-pr-aux1/README.md",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    },
+    {
+     "file": "equipment/46-pr-aux2/README.md",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    },
+    {
+     "file": "equipment/47-pr-sd-mp/README.md",
+     "ndiff": 1,
+     "first": [
+      [
+       "bytes",
+       "differ",
+       ""
+      ]
+     ],
+     "ok": false
+    },
+    {
+     "file": "equipment/48-pr-sd-lp/README.md",
+     "ndiff": 1,
+     "first": [
+      [
+       "bytes",
+       "differ",
+       ""
+      ]
+     ],
+     "ok": false
+    },
+    {
+     "file": "equipment/49-lr-sd/README.md",
+     "ndiff": 1,
+     "first": [
+      [
+       "bytes",
+       "differ",
+       ""
+      ]
+     ],
+     "ok": false
+    },
+    {
+     "file": "equipment/50-lr-drum/README.md",
+     "ndiff": 1,
+     "first": [
+      [
+       "bytes",
+       "differ",
+       ""
+      ]
+     ],
+     "ok": false
+    },
+    {
+     "file": "equipment/51-sr-sd/README.md",
+     "ndiff": 1,
+     "first": [
+      [
+       "bytes",
+       "differ",
+       ""
+      ]
+     ],
+     "ok": false
+    },
+    {
+     "file": "equipment/52-sr-drum/README.md",
+     "ndiff": 1,
+     "first": [
+      [
+       "bytes",
+       "differ",
+       ""
+      ]
+     ],
+     "ok": false
+    }
+   ],
+   "ok": false,
+   "tail": "td1 ok [True, True, True, True, True]\ntd2 ok [True, True, True, True, True]\ntd3 ok [True, True, True, True, True]\ntd4 ok [True, True, True, True, True]\npr-acc ok [True, True, True, True, True]\npr-aux1 ok [True, True, True, True, True]\npr-aux2 ok [True, True, True, True, True]\npr-sd-mp ok [True, True, True, True, True]\npr-sd-lp ok [True, True, True, True, True]\nlr-sd ok [True, True, True, True, True]\nlr-drum ok [True, True, True, True, True]\nsr-sd ok [True, True, True, True, True]\nsr-drum ok [True, True, True, True, True]\n"
+  }
+ ],
+ "json": {
+  "files": 14,
+  "negative_loss": [],
+  "base_J_mismatch": [],
+  "J_below_Jstar": [
+   [
+    "equipment/tools/ws2e/runs/cases.json",
+    "/Tsw9/J",
+    17640.77221939959,
+    -579.1798940740337
+   ],
+   [
+    "equipment/tools/ws2e/runs/cases.json",
+    "/feed-5/J",
+    17035.149272420822,
+    -1184.8028410528023
+   ]
+  ],
+  "closure_fields": [],
+  "closure_fail": [],
+  "unreadable": []
+ },
+ "markdown_unsourced": [
+  {
+   "file": "context/model-1812/WS2e.md",
+   "line": 3,
+   "numbers": [
+    "12",
+    "25"
+   ],
+   "text": "Moves the 3 Oct goal through Pak Risvan's 12 steps per equipment by ID/tag: the thirteen vessels of System 25 on the"
+  },
+  {
+   "file": "context/model-1812/WS2e.md",
+   "line": 12,
+   "numbers": [
+    "40",
+    "43"
+   ],
+   "text": "| 40\u201343 | td1\u2013td4 | PR drum after the level valves lv1\u2013lv4 | merged with the exchanger cold side (stream map D3) | `equipment/40-td1/` \u2026 `43-td4/` |"
+  },
+  {
+   "file": "context/model-1812/WS2e.md",
+   "line": 13,
+   "numbers": [
+    "44"
+   ],
+   "text": "| 44 | pr-acc | PR receiver after the condensers | mass balance only; pr.cond active | `equipment/44-pr-acc/` |"
+  },
+  {
+   "file": "context/model-1812/WS2e.md",
+   "line": 15,
+   "numbers": [
+    "47",
+    "48"
+   ],
+   "text": "| 47\u201348 | pr-sd-mp/lp | PR suction knock-out drums | no equations | `equipment/47-pr-sd-mp/`, `48-pr-sd-lp/` |"
+  },
+  {
+   "file": "context/model-1812/WS2e.md",
+   "line": 16,
+   "numbers": [
+    "49"
+   ],
+   "text": "| 49 | lr-sd | LR suction knock-out drum | no equations | `equipment/49-lr-sd/` |"
+  },
+  {
+   "file": "context/model-1812/WS2e.md",
+   "line": 17,
+   "numbers": [
+    "50"
+   ],
+   "text": "| 50 | lr-drum | LR separator after lr-jt | two-phase stream to the shell (D6) | `equipment/50-lr-drum/` |"
+  },
+  {
+   "file": "context/model-1812/WS2e.md",
+   "line": 18,
+   "numbers": [
+    "51"
+   ],
+   "text": "| 51 | sr-sd | SR suction knock-out drum | no equations | `equipment/51-sr-sd/` |"
+  },
+  {
+   "file": "context/model-1812/WS2e.md",
+   "line": 41,
+   "numbers": [
+    "80 %",
+    "0.12",
+    "0.07"
+   ],
+   "text": "drums L/D 3, diameter from the liquid or from 80 % of the Souders\u2013Brown velocity (K 0.12 m/s horizontal, 0.07 m/s"
+  },
+  {
+   "file": "context/model-1812/WS2e.md",
+   "line": 46,
+   "numbers": [
+    "11",
+    "10 %"
+   ],
+   "text": "- Steps 9\u201311: feasibility over Tsw 9/12/15 \u00b0C and feed \u00b110 % with the vessel fixed at its base size: phase at entry,"
+  },
+  {
+   "file": "context/model-1812/WS2e.md",
+   "line": 49,
+   "numbers": [
+    "\u221210 %",
+    "0.149 USD"
+   ],
+   "text": "feed \u221210 % (+0.149 USD/h, solved directly instead of by continuation; same active set as stored)."
+  },
+  {
+   "file": "context/model-1812/WS2e.md",
+   "line": 59,
+   "numbers": [
+    "\u221226.52 \u00b0C",
+    "8.761 bar",
+    "1,089 mol",
+    "5.19 %",
+    "22 m\u00b3",
+    "4.5"
+   ],
+   "text": "| td1 | S22 \u221226.52 \u00b0C, 8.761 bar a, 1,089 mol/s, \u03b2 5.19 % | D 3.29 m (vapour), V_N 22 m\u00b3 | pass; t_res 4.5\u20135.9 min, u/u_max \u2264 0.92 | level \u2192 lv1, tight |"
+  },
+  {
+   "file": "context/model-1812/WS2e.md",
+   "line": 60,
+   "numbers": [
+    "\u221257.50 \u00b0C",
+    "3.109 bar",
+    "1,254 mol",
+    "3.39 %",
+    "24 m\u00b3"
+   ],
+   "text": "| td2 | S23 \u221257.50 \u00b0C, 3.109 bar a, 1,254 mol/s, \u03b2 3.39 % | D 4.40 m, V_N 24 m\u00b3 | pass | level \u2192 lv2, tight |"
+  },
+  {
+   "file": "context/model-1812/WS2e.md",
+   "line": 61,
+   "numbers": [
+    "\u221226.52 \u00b0C",
+    "8.761 bar",
+    "8,440 mol",
+    "173 m\u00b3"
+   ],
+   "text": "| td3 | S24 \u221226.52 \u00b0C, 8.761 bar a, 8,440 mol/s | D 9.15 m equivalent (parallel drums), V_N 173 m\u00b3 | pass | level \u2192 lv3, tight |"
+  },
+  {
+   "file": "context/model-1812/WS2e.md",
+   "line": 62,
+   "numbers": [
+    "\u221257.50 \u00b0C",
+    "3.109 bar",
+    "4,193 mol",
+    "82 m\u00b3"
+   ],
+   "text": "| td4 | S25 \u221257.50 \u00b0C, 3.109 bar a, 4,193 mol/s | D 8.04 m equivalent, V_N 82 m\u00b3 | pass | level \u2192 lv4, tight |"
+  },
+  {
+   "file": "context/model-1812/WS2e.md",
+   "line": 63,
+   "numbers": [
+    "12.00 \u00b0C",
+    "23.479 bar",
+    "14,976 mol",
+    "355 m\u00b3"
+   ],
+   "text": "| pr-acc | S13 12.00 \u00b0C, 23.479 bar a, 14,976 mol/s, saturated | D 6.71 m, V_N 355 m\u00b3 | pass (saturated liquid at Tsw 9) | floating; slow inventory loop on FF-3"
+  },
+  {
+   "file": "context/model-1812/WS2e.md",
+   "line": 65,
+   "numbers": [
+    "\u22121.33 \u00b0C",
+    "8.561 bar",
+    "9,529 mol",
+    "10 K",
+    "10 K",
+    "0.90"
+   ],
+   "text": "| pr-sd-mp | S28 \u22121.33 \u00b0C, 8.561 bar a, 9,529 mol/s, 10 K superheat | D 9.17 m vertical | dry, 10 K in every case, u/u_max \u2264 0.90 | suction pressure via pr-k2 s"
+  },
+  {
+   "file": "context/model-1812/WS2e.md",
+   "line": 66,
+   "numbers": [
+    "\u221231.22 \u00b0C",
+    "2.909 bar",
+    "5,447 mol"
+   ],
+   "text": "| pr-sd-lp | S31 \u221231.22 \u00b0C, 2.909 bar a, 5,447 mol/s | D 8.71 m | pass | via pr-k1 speed |"
+  },
+  {
+   "file": "context/model-1812/WS2e.md",
+   "line": 67,
+   "numbers": [
+    "\u221260.37 \u00b0C",
+    "2.063 bar",
+    "5,605 mol"
+   ],
+   "text": "| lr-sd | S47 \u221260.37 \u00b0C, 2.063 bar a, 5,605 mol/s | D 9.02 m | pass | via lr-k speed |"
+  },
+  {
+   "file": "context/model-1812/WS2e.md",
+   "line": 68,
+   "numbers": [
+    "\u221293.48 \u00b0C",
+    "2.263 bar",
+    "6.59 %",
+    "369.1",
+    "5,236.1 mol",
+    "79 m\u00b3"
+   ],
+   "text": "| lr-drum | S44 \u221293.48 \u00b0C, 2.263 bar a, \u03b2 6.59 %; V 369.1 / L 5,236.1 mol/s | D 4.06 m (liquid), V_N 79 m\u00b3 | pass; t_res 4.8\u20135.1 min | floating; inventory via F"
+  },
+  {
+   "file": "context/model-1812/WS2e.md",
+   "line": 69,
+   "numbers": [
+    "\u221288.21 \u00b0C",
+    "2.126 bar",
+    "6,110 mol",
+    "0.96"
+   ],
+   "text": "| sr-sd | S62 \u221288.21 \u00b0C, 2.126 bar a, 6,110 mol/s | D 8.31 m | pass (u/u_max \u2264 0.96) | via sr-k1 speed |"
+  },
+  {
+   "file": "context/model-1812/WS2e.md",
+   "line": 70,
+   "numbers": [
+    "\u2212158.97 \u00b0C",
+    "2.326 bar",
+    "6.54 %",
+    "399.7",
+    "5,710.6 mol",
+    "0.614"
+   ],
+   "text": "| sr-drum | S58 \u2212158.97 \u00b0C, 2.326 bar a, \u03b2 6.54 %; V 399.7 / L 5,710.6 mol/s, y_N2 0.614 | D 3.76 m, V_N 63 m\u00b3 | pass; t_res 4.2\u20135.5 min | floating; inventory v"
+  },
+  {
+   "file": "context/model-1812/WS2e.md",
+   "line": 73,
+   "numbers": [
+    "15.371",
+    "19.881",
+    "119.094",
+    "66.488 MW"
+   ],
+   "text": "(15.371 / 19.881 / 119.094 / 66.488 MW): 0 by construction of the v10 cold side, as VERIFY.md 2b says."
+  },
+  {
+   "file": "context/model-1812/WS2e.md",
+   "line": 77,
+   "numbers": [
+    "6.85 K",
+    "5.17 K"
+   ],
+   "text": "inlet (reading b), the cold-end approach of the section falls from 6.85 K (MP) / 5.17 K (LP) to zero at a recirculation"
+  },
+  {
+   "file": "context/model-1812/WS2e.md",
+   "line": 78,
+   "numbers": [
+    "0.90",
+    "0.54"
+   ],
+   "text": "of R/F \u2248 0.90 (MP) and 0.54 (LP). The v10 duties need once-through boiling (reading a), which is what the MFC patent"
+  },
+  {
+   "file": "context/model-1812/WS2e.md",
+   "line": 79,
+   "numbers": [
+    "\u221210.60 \u00b0C",
+    "\u22121.33 \u00b0C",
+    "10 K"
+   ],
+   "text": "describes. In reading (b) the drum vapour leaves saturated (\u221210.60 \u00b0C at MP vs v10 \u22121.33 \u00b0C); the 10 K superheat is"
+  },
+  {
+   "file": "context/model-1812/WS2e.md",
+   "line": 80,
+   "numbers": [
+    "0.62",
+    "0.58",
+    "4.83",
+    "1.93 MW"
+   ],
+   "text": "0.62 / 0.58 / 4.83 / 1.93 MW of the four section duties."
+  },
+  {
+   "file": "context/model-1812/WS2e.md",
+   "line": 81,
+   "numbers": [
+    "25",
+    "\u2212156.63 \u00b0C",
+    "3.1 bar",
+    "4.11 bar",
+    "0.4 K"
+   ],
+   "text": "2. **Receiver 25-VD-114:** the v10 SR composition boils at \u2212156.63 \u00b0C at the Havtil 3.1 barg (4.11 bar a), 0.4 K from"
+  },
+  {
+   "file": "context/model-1812/WS2e.md",
+   "line": 82,
+   "numbers": [
+    "\u2212157 \u00b0C",
+    "2.326 bar",
+    "2 bar"
+   ],
+   "text": "the plant's \u2212157 \u00b0C; v10 lets down to 2.326 bar a because the SR suction sits at the 2 bar bound (WS6 open item)."
+  },
+  {
+   "file": "context/model-1812/WS2e.md",
+   "line": 85,
+   "numbers": [
+    "0.16 K"
+   ],
+   "text": "head (0.16 K for 2 m)."
+  },
+  {
+   "file": "context/model-1812/WS2e.md",
+   "line": 90,
+   "numbers": [
+    "1 %"
+   ],
+   "text": "their holdup moves (Remark 3). Per 1 % of the loop charge moved into the drum: td1\u2013td4 reading (a) |\u0394z| \u2248 1e-4"
+  },
+  {
+   "file": "context/model-1812/WS2e.md",
+   "line": 91,
+   "numbers": [
+    "0.0033",
+    "0.0042"
+   ],
+   "text": "(flash liquid close to z), reading (b) \u0394z_C2 +0.0033 (MP) / +0.0042 (LP) with the dew-point liquid;"
+  },
+  {
+   "file": "context/model-1812/WS2e.md",
+   "line": 92,
+   "numbers": [
+    "0.0004",
+    "0.0004",
+    "61 %"
+   ],
+   "text": "lr-drum \u0394z_C1 +0.0004; sr-drum \u0394z_N2 +0.0004. The SR receiver vapour is 61 % N2: a vapour bleed there removes N2"
+  },
+  {
+   "file": "context/model-1812/WS2e.md",
+   "line": 120,
+   "numbers": [
+    "\u221210 %",
+    "0.15 USD"
+   ],
+   "text": "| Plant states per case | re-solve the 7 cases on v10 (cases.py) and check J* against the stored results | the stored case files hold no stream states | none: J"
+  },
+  {
+   "file": "context/model-1812/WS2e.md",
+   "line": 121,
+   "numbers": [
+    "0.5",
+    "0.9"
+   ],
+   "text": "| td1\u2013td4 base reading | (a) separator, once-through boiling; (b) thermosiphon shown with the recirculation check | (a) equals v10 and the patent text; (b) brea"
+  },
+  {
+   "file": "context/model-1812/WS2e.md",
+   "line": 123,
+   "numbers": [
+    "80 %"
+   ],
+   "text": "| Vessel diameter | max(liquid, 80 % of Souders\u2013Brown) | both checks must hold at the base | vapour-sized drums above ~5 m are equivalent parallel drums |"
+  },
+  {
+   "file": "context/model-1812/WS2e.md",
+   "line": 125,
+   "numbers": [
+    "707.2 mol",
+    "375.5 mol"
+   ],
+   "text": "| pr-aux1/2 | reading R2, aux1 at MP (707.2 mol/s), aux2 at LP (375.5 mol/s) | WS6 flows per level; P&ID does not show which level | swap of the two cards only "
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 11,
+   "numbers": [
+    "-26.52",
+    "8.761",
+    "1,089.3",
+    "36.9",
+    "5.19",
+    "0.0000"
+   ],
+   "text": "| S22 | PR after the level valve lv1 | lv1 | -26.52 | 8.761 | 1,089.3 | 36.9 | 2P | 5.19 | 0.0000 / 0.0000 / 0.7314 / 0.2686 |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 21,
+   "numbers": [
+    "-26.52",
+    "8.761",
+    "56.5",
+    "1.8",
+    "100.00",
+    "0.0000"
+   ],
+   "text": "| \u2014 | Flash gas to the core | NGPC-MP boiling passages | -26.52 | 8.761 | 56.5 | 1.8 | V | 100.00 | 0.0000 / 0.0000 / 0.9231 / 0.0769 |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 22,
+   "numbers": [
+    "-26.52",
+    "8.761",
+    "1,032.8",
+    "35.1",
+    "0.00",
+    "0.0000"
+   ],
+   "text": "| \u2014 | Liquid to the core | NGPC-MP boiling passages | -26.52 | 8.761 | 1,032.8 | 35.1 | L | 0.00 | 0.0000 / 0.0000 / 0.7210 / 0.2790 |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 23,
+   "numbers": [
+    "10 K",
+    "-1.33",
+    "8.561",
+    "1,089.3",
+    "36.9",
+    "100.00"
+   ],
+   "text": "| S26 | Vapour from the core (v10: 10 K superheat, header pressure) | vapour header | -1.33 | 8.561 | 1,089.3 | 36.9 | V | 100.00 | 0.0000 / 0.0000 / 0.7314 / 0"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 47,
+   "numbers": [
+    "-19.67 \u00b0C"
+   ],
+   "text": "- Recirculation check: drum liquid R (at T_dew) mixed adiabatically with the valve outlet F at the channel inlet. The hot streams leave this section at -19.67 \u00b0"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 51,
+   "numbers": [
+    "0.00",
+    "-26.52",
+    "6.85"
+   ],
+   "text": "| 0.00 | -26.52 | 6.85 |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 52,
+   "numbers": [
+    "0.25",
+    "-23.70",
+    "4.03"
+   ],
+   "text": "| 0.25 | -23.70 | 4.03 |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 53,
+   "numbers": [
+    "0.50",
+    "-21.73",
+    "2.06"
+   ],
+   "text": "| 0.50 | -21.73 | 2.06 |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 54,
+   "numbers": [
+    "1.00",
+    "-19.15",
+    "-0.52"
+   ],
+   "text": "| 1.00 | -19.15 | -0.52 |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 55,
+   "numbers": [
+    "2.00",
+    "-16.45",
+    "-3.22"
+   ],
+   "text": "| 2.00 | -16.45 | -3.22 |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 56,
+   "numbers": [
+    "4.00",
+    "-14.18",
+    "-5.49"
+   ],
+   "text": "| 4.00 | -14.18 | -5.49 |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 64,
+   "numbers": [
+    "0.0743"
+   ],
+   "text": "| Liquid inflow Q_L (m\u00b3/s) | 0.0743 |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 65,
+   "numbers": [
+    "22.3"
+   ],
+   "text": "| Liquid volume of the level span V_N (m\u00b3) | 22.3 |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 66,
+   "numbers": [
+    "2.67",
+    "3.29"
+   ],
+   "text": "| Diameter from the liquid / from the vapour (m) | 2.67 / 3.29 (sized by the vapour velocity) |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 67,
+   "numbers": [
+    "3.29",
+    "9.86, 83.7"
+   ],
+   "text": "| Vessel D \u00d7 L (m), volume (m\u00b3) | 3.29 \u00d7 9.86, 83.7 |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 69,
+   "numbers": [
+    "300"
+   ],
+   "text": "| Time for the full liquid flow to empty the span (s) | 300 |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 82,
+   "numbers": [
+    "18,220.0",
+    "8.761",
+    "-10.60",
+    "1,089.3",
+    "5.19",
+    "15.371"
+   ],
+   "text": "| nominal | 18,220.0 | 8.761 | -10.60 | 1,089.3 | 5.19 | 15.371 | 0.0743 |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 83,
+   "numbers": [
+    "17,640.8",
+    "8.510",
+    "-11.52",
+    "1,117.9",
+    "5.23",
+    "15.833"
+   ],
+   "text": "| Tsw9 | 17,640.8 | 8.510 | -11.52 | 1,117.9 | 5.23 | 15.833 | 0.0760 |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 84,
+   "numbers": [
+    "18,832.1",
+    "9.032",
+    "-9.64",
+    "1,058.9",
+    "5.14",
+    "14.883"
+   ],
+   "text": "| Tsw15 | 18,832.1 | 9.032 | -9.64 | 1,058.9 | 5.14 | 14.883 | 0.0725 |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 85,
+   "numbers": [
+    "17,035.1",
+    "9.251",
+    "-8.88",
+    "999.2",
+    "4.70",
+    "14.051"
+   ],
+   "text": "| feed-5 | 17,035.1 | 9.251 | -8.88 | 999.2 | 4.70 | 14.051 | 0.0689 |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 86,
+   "numbers": [
+    "19,461.7",
+    "8.302",
+    "-12.29",
+    "1,180.3",
+    "5.69",
+    "16.702"
+   ],
+   "text": "| feed+5 | 19,461.7 | 8.302 | -12.29 | 1,180.3 | 5.69 | 16.702 | 0.0797 |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 87,
+   "numbers": [
+    "15,907.6",
+    "9.799",
+    "-7.02",
+    "907.8",
+    "4.24",
+    "12.708"
+   ],
+   "text": "| feed-10 | 15,907.6 | 9.799 | -7.02 | 907.8 | 4.24 | 12.708 | 0.0633 |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 88,
+   "numbers": [
+    "10",
+    "20,833.4",
+    "8.285",
+    "-12.36",
+    "1,219.5",
+    "6.11"
+   ],
+   "text": "| feed+10 | 20,833.4 | 8.285 | -12.36 | 1,219.5 | 6.11 | 17.193 | 0.0820 |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 92,
+   "numbers": [
+    "28",
+    "31"
+   ],
+   "text": "The level valve lv1 upstream (equipment 28\u201331, WS2d) is the only handle on the drum. In steady state its flow is fixed by the channel duty (all liquid that ente"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 96,
+   "numbers": [
+    "13",
+    "14"
+   ],
+   "text": "Level of the drum (% of span) for the holdup; drum pressure and temperature as measurements for the loops around it (the PR level pressures are the CVs of the P"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 109,
+   "numbers": [
+    "0.800",
+    "0.200"
+   ],
+   "text": "| Vapour velocity / Souders\u2013Brown limit | 0.800 | \u2264 1 | 0.200 |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 110,
+   "numbers": [
+    "0.40 K"
+   ],
+   "text": "| Subcooling of the liquid outlet by the static head | 0.40 K | > 0 | \u2014 |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 111,
+   "numbers": [
+    "25",
+    "75 %",
+    "50 %",
+    "100 %",
+    "50 %"
+   ],
+   "text": "| Level within the span (25\u201375 % of volume) | 50 % | 0\u2013100 % of span | 50 % of span |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 121,
+   "numbers": [
+    "8.761",
+    "-26.52",
+    "5.19",
+    "0.0743",
+    "5.00",
+    "0.800"
+   ],
+   "text": "| nominal | 8.761 | -26.52 | 2P | 5.19 | 0.0743 | 5.00 | 0.800 | 0.40 | yes |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 122,
+   "numbers": [
+    "8.510",
+    "-27.51",
+    "5.23",
+    "0.0760",
+    "4.89",
+    "0.831"
+   ],
+   "text": "| Tsw9 | 8.510 | -27.51 | 2P | 5.23 | 0.0760 | 4.89 | 0.831 | 0.41 | yes |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 123,
+   "numbers": [
+    "9.032",
+    "-25.48",
+    "5.14",
+    "0.0725",
+    "5.13",
+    "0.768"
+   ],
+   "text": "| Tsw15 | 9.032 | -25.48 | 2P | 5.14 | 0.0725 | 5.13 | 0.768 | 0.39 | yes |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 124,
+   "numbers": [
+    "9.799",
+    "-22.72",
+    "4.24",
+    "0.0633",
+    "5.87",
+    "0.636"
+   ],
+   "text": "| feed-10 | 9.799 | -22.72 | 2P | 4.24 | 0.0633 | 5.87 | 0.636 | 0.36 | yes |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 125,
+   "numbers": [
+    "10",
+    "8.285",
+    "-28.33",
+    "6.11",
+    "0.0820",
+    "4.53"
+   ],
+   "text": "| feed+10 | 8.285 | -28.33 | 2P | 6.11 | 0.0820 | 4.53 | 0.917 | 0.42 | yes |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 137,
+   "numbers": [
+    "18,220.0",
+    "18,220.0",
+    "0.000"
+   ],
+   "text": "| nominal | 18,220.0 | 18,220.0 | +0.000 |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 138,
+   "numbers": [
+    "17,640.8",
+    "17,640.8",
+    "0.000"
+   ],
+   "text": "| Tsw9 | 17,640.8 | 17,640.8 | +0.000 |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 139,
+   "numbers": [
+    "18,832.1",
+    "18,832.1",
+    "0.000"
+   ],
+   "text": "| Tsw15 | 18,832.1 | 18,832.1 | +0.000 |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 140,
+   "numbers": [
+    "17,035.1",
+    "17,035.1",
+    "-0.000"
+   ],
+   "text": "| feed-5 | 17,035.1 | 17,035.1 | -0.000 |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 141,
+   "numbers": [
+    "19,461.7",
+    "19,461.7",
+    "0.000"
+   ],
+   "text": "| feed+5 | 19,461.7 | 19,461.7 | +0.000 |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 142,
+   "numbers": [
+    "15,907.6",
+    "15,907.4",
+    "0.149"
+   ],
+   "text": "| feed-10 | 15,907.6 | 15,907.4 | +0.149 |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 143,
+   "numbers": [
+    "10",
+    "20,833.4",
+    "20,833.4",
+    "0.000"
+   ],
+   "text": "| feed+10 | 20,833.4 | 20,833.4 | +0.000 |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 145,
+   "numbers": [
+    "-26.520",
+    "-26.520 \u00b0C",
+    "8.7612",
+    "8.7612 bar",
+    "1,089.3",
+    "1,089.3 mol"
+   ],
+   "text": "Inlet against the stream map (S22): T -26.520 vs -26.520 \u00b0C, P 8.7612 vs 8.7612 bar a, F 1,089.3 vs 1,089.3 mol/s, vapour fraction 5.185 vs 5.185 %."
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 151,
+   "numbers": [
+    "5 %"
+   ],
+   "text": "| Tuning | \u03c4c (s) | Kc (mol/s per %) | \u03c4I (s) | Peak level deviation (% of span) | Time to peak (s) | Peak MV move / \u0394u0 | Settling to 5 % (s) |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 153,
+   "numbers": [
+    "1.5",
+    "1,032.8",
+    "12.0",
+    "0.099",
+    "4.5",
+    "1.28"
+   ],
+   "text": "| Tight | 1.5 | 1,032.8 | 12.0 | 0.099 | 4.5 | 1.28 | 30 |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 154,
+   "numbers": [
+    "748.5",
+    "4.13",
+    "3,000.0",
+    "18.41",
+    "1,498.2",
+    "1.14"
+   ],
+   "text": "| Averaging | 748.5 | 4.13 | 3,000.0 | 18.41 | 1,498.2 | 1.14 | 8,612.5 |"
+  },
+  {
+   "file": "equipment/40-td1/README.md",
+   "line": 169,
+   "numbers": [
+    "0.0000",
+    "0.0000",
+    "0.4019",
+    "0.5981"
+   ],
+   "text": "| 6 | Drum liquid composition | 0.0000 / 0.0000 / 0.4019 / 0.5981 | Partial | Peng\u2013Robinson dew-point liquid |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 11,
+   "numbers": [
+    "-57.50",
+    "3.109",
+    "1,253.9",
+    "42.4",
+    "3.39",
+    "0.0000"
+   ],
+   "text": "| S23 | PR after the level valve lv2 | lv2 | -57.50 | 3.109 | 1,253.9 | 42.4 | 2P | 3.39 | 0.0000 / 0.0000 / 0.7314 / 0.2686 |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 21,
+   "numbers": [
+    "-57.50",
+    "3.109",
+    "42.5",
+    "1.3",
+    "100.00",
+    "0.0000"
+   ],
+   "text": "| \u2014 | Flash gas to the core | NGPC-LP boiling passages | -57.50 | 3.109 | 42.5 | 1.3 | V | 100.00 | 0.0000 / 0.0000 / 0.9509 / 0.0491 |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 22,
+   "numbers": [
+    "-57.50",
+    "3.109",
+    "1,211.4",
+    "41.1",
+    "0.00",
+    "0.0000"
+   ],
+   "text": "| \u2014 | Liquid to the core | NGPC-LP boiling passages | -57.50 | 3.109 | 1,211.4 | 41.1 | L | 0.00 | 0.0000 / 0.0000 / 0.7237 / 0.2763 |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 23,
+   "numbers": [
+    "10 K",
+    "-31.22",
+    "2.909",
+    "1,253.9",
+    "42.4",
+    "100.00"
+   ],
+   "text": "| S29 | Vapour from the core (v10: 10 K superheat, header pressure) | vapour header | -31.22 | 2.909 | 1,253.9 | 42.4 | V | 100.00 | 0.0000 / 0.0000 / 0.7314 / "
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 47,
+   "numbers": [
+    "-52.33 \u00b0C"
+   ],
+   "text": "- Recirculation check: drum liquid R (at T_dew) mixed adiabatically with the valve outlet F at the channel inlet. The hot streams leave this section at -52.33 \u00b0"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 51,
+   "numbers": [
+    "0.00",
+    "-57.50",
+    "5.17"
+   ],
+   "text": "| 0.00 | -57.50 | 5.17 |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 52,
+   "numbers": [
+    "0.25",
+    "-54.64",
+    "2.31"
+   ],
+   "text": "| 0.25 | -54.64 | 2.31 |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 53,
+   "numbers": [
+    "0.50",
+    "-52.56",
+    "0.23"
+   ],
+   "text": "| 0.50 | -52.56 | 0.23 |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 54,
+   "numbers": [
+    "1.00",
+    "-49.74",
+    "-2.59"
+   ],
+   "text": "| 1.00 | -49.74 | -2.59 |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 55,
+   "numbers": [
+    "2.00",
+    "-46.66",
+    "-5.67"
+   ],
+   "text": "| 2.00 | -46.66 | -5.67 |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 56,
+   "numbers": [
+    "4.00",
+    "-43.99",
+    "-8.34"
+   ],
+   "text": "| 4.00 | -43.99 | -8.34 |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 64,
+   "numbers": [
+    "0.0813"
+   ],
+   "text": "| Liquid inflow Q_L (m\u00b3/s) | 0.0813 |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 65,
+   "numbers": [
+    "24.4"
+   ],
+   "text": "| Liquid volume of the level span V_N (m\u00b3) | 24.4 |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 66,
+   "numbers": [
+    "2.75",
+    "4.40"
+   ],
+   "text": "| Diameter from the liquid / from the vapour (m) | 2.75 / 4.40 (sized by the vapour velocity) |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 67,
+   "numbers": [
+    "4.40",
+    "13.19, 200.2"
+   ],
+   "text": "| Vessel D \u00d7 L (m), volume (m\u00b3) | 4.40 \u00d7 13.19, 200.2 |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 69,
+   "numbers": [
+    "300"
+   ],
+   "text": "| Time for the full liquid flow to empty the span (s) | 300 |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 82,
+   "numbers": [
+    "18,220.0",
+    "3.109",
+    "-39.59",
+    "1,253.9",
+    "3.39",
+    "19.881"
+   ],
+   "text": "| nominal | 18,220.0 | 3.109 | -39.59 | 1,253.9 | 3.39 | 19.881 | 0.0813 |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 83,
+   "numbers": [
+    "17,640.8",
+    "3.142",
+    "-39.32",
+    "1,212.6",
+    "3.35",
+    "19.221"
+   ],
+   "text": "| Tsw9 | 17,640.8 | 3.142 | -39.32 | 1,212.6 | 3.35 | 19.221 | 0.0787 |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 84,
+   "numbers": [
+    "18,832.1",
+    "3.073",
+    "-39.87",
+    "1,297.3",
+    "3.43",
+    "20.578"
+   ],
+   "text": "| Tsw15 | 18,832.1 | 3.073 | -39.87 | 1,297.3 | 3.43 | 20.578 | 0.0840 |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 85,
+   "numbers": [
+    "17,035.1",
+    "3.366",
+    "-37.60",
+    "1,163.9",
+    "2.99",
+    "18.424"
+   ],
+   "text": "| feed-5 | 17,035.1 | 3.366 | -37.60 | 1,163.9 | 2.99 | 18.424 | 0.0760 |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 86,
+   "numbers": [
+    "19,461.7",
+    "2.879",
+    "-41.46",
+    "1,344.8",
+    "3.79",
+    "21.348"
+   ],
+   "text": "| feed+5 | 19,461.7 | 2.879 | -41.46 | 1,344.8 | 3.79 | 21.348 | 0.0865 |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 87,
+   "numbers": [
+    "15,907.6",
+    "3.623",
+    "-35.74",
+    "1,087.0",
+    "2.62",
+    "17.173"
+   ],
+   "text": "| feed-10 | 15,907.6 | 3.623 | -35.74 | 1,087.0 | 2.62 | 17.173 | 0.0715 |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 88,
+   "numbers": [
+    "10",
+    "20,833.4",
+    "2.909",
+    "-41.21",
+    "1,394.6",
+    "4.01"
+   ],
+   "text": "| feed+10 | 20,833.4 | 2.909 | -41.21 | 1,394.6 | 4.01 | 22.080 | 0.0895 |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 92,
+   "numbers": [
+    "28",
+    "31"
+   ],
+   "text": "The level valve lv2 upstream (equipment 28\u201331, WS2d) is the only handle on the drum. In steady state its flow is fixed by the channel duty (all liquid that ente"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 96,
+   "numbers": [
+    "13",
+    "14"
+   ],
+   "text": "Level of the drum (% of span) for the holdup; drum pressure and temperature as measurements for the loops around it (the PR level pressures are the CVs of the P"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 109,
+   "numbers": [
+    "0.800",
+    "0.200"
+   ],
+   "text": "| Vapour velocity / Souders\u2013Brown limit | 0.800 | \u2264 1 | 0.200 |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 110,
+   "numbers": [
+    "1.02 K"
+   ],
+   "text": "| Subcooling of the liquid outlet by the static head | 1.02 K | > 0 | \u2014 |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 111,
+   "numbers": [
+    "25",
+    "75 %",
+    "50 %",
+    "100 %",
+    "50 %"
+   ],
+   "text": "| Level within the span (25\u201375 % of volume) | 50 % | 0\u2013100 % of span | 50 % of span |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 121,
+   "numbers": [
+    "3.109",
+    "-57.50",
+    "3.39",
+    "0.0813",
+    "5.00",
+    "0.800"
+   ],
+   "text": "| nominal | 3.109 | -57.50 | 2P | 3.39 | 0.0813 | 5.00 | 0.800 | 1.02 | yes |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 122,
+   "numbers": [
+    "3.142",
+    "-57.22",
+    "3.35",
+    "0.0787",
+    "5.17",
+    "0.770"
+   ],
+   "text": "| Tsw9 | 3.142 | -57.22 | 2P | 3.35 | 0.0787 | 5.17 | 0.770 | 1.01 | yes |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 123,
+   "numbers": [
+    "3.073",
+    "-57.79",
+    "3.43",
+    "0.0840",
+    "4.84",
+    "0.832"
+   ],
+   "text": "| Tsw15 | 3.073 | -57.79 | 2P | 3.43 | 0.0840 | 4.84 | 0.832 | 1.03 | yes |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 124,
+   "numbers": [
+    "3.623",
+    "-53.51",
+    "2.62",
+    "0.0715",
+    "5.68",
+    "0.649"
+   ],
+   "text": "| feed-10 | 3.623 | -53.51 | 2P | 2.62 | 0.0715 | 5.68 | 0.649 | 0.90 | yes |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 125,
+   "numbers": [
+    "10",
+    "2.909",
+    "-59.15",
+    "4.01",
+    "0.0895",
+    "4.54"
+   ],
+   "text": "| feed+10 | 2.909 | -59.15 | 2P | 4.01 | 0.0895 | 4.54 | 0.916 | 1.08 | yes |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 137,
+   "numbers": [
+    "18,220.0",
+    "18,220.0",
+    "0.000"
+   ],
+   "text": "| nominal | 18,220.0 | 18,220.0 | +0.000 |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 138,
+   "numbers": [
+    "17,640.8",
+    "17,640.8",
+    "0.000"
+   ],
+   "text": "| Tsw9 | 17,640.8 | 17,640.8 | +0.000 |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 139,
+   "numbers": [
+    "18,832.1",
+    "18,832.1",
+    "0.000"
+   ],
+   "text": "| Tsw15 | 18,832.1 | 18,832.1 | +0.000 |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 140,
+   "numbers": [
+    "17,035.1",
+    "17,035.1",
+    "-0.000"
+   ],
+   "text": "| feed-5 | 17,035.1 | 17,035.1 | -0.000 |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 141,
+   "numbers": [
+    "19,461.7",
+    "19,461.7",
+    "0.000"
+   ],
+   "text": "| feed+5 | 19,461.7 | 19,461.7 | +0.000 |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 142,
+   "numbers": [
+    "15,907.6",
+    "15,907.4",
+    "0.149"
+   ],
+   "text": "| feed-10 | 15,907.6 | 15,907.4 | +0.149 |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 143,
+   "numbers": [
+    "10",
+    "20,833.4",
+    "20,833.4",
+    "0.000"
+   ],
+   "text": "| feed+10 | 20,833.4 | 20,833.4 | +0.000 |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 145,
+   "numbers": [
+    "-57.496",
+    "-57.496 \u00b0C",
+    "3.1085",
+    "3.1085 bar",
+    "1,253.9",
+    "1,253.9 mol"
+   ],
+   "text": "Inlet against the stream map (S23): T -57.496 vs -57.496 \u00b0C, P 3.1085 vs 3.1085 bar a, F 1,253.9 vs 1,253.9 mol/s, vapour fraction 3.387 vs 3.387 %."
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 151,
+   "numbers": [
+    "5 %"
+   ],
+   "text": "| Tuning | \u03c4c (s) | Kc (mol/s per %) | \u03c4I (s) | Peak level deviation (% of span) | Time to peak (s) | Peak MV move / \u0394u0 | Settling to 5 % (s) |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 153,
+   "numbers": [
+    "1.5",
+    "1,211.4",
+    "12.0",
+    "0.099",
+    "4.5",
+    "1.28"
+   ],
+   "text": "| Tight | 1.5 | 1,211.4 | 12.0 | 0.099 | 4.5 | 1.28 | 30 |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 154,
+   "numbers": [
+    "748.5",
+    "4.85",
+    "3,000.0",
+    "18.41",
+    "1,498.2",
+    "1.14"
+   ],
+   "text": "| Averaging | 748.5 | 4.85 | 3,000.0 | 18.41 | 1,498.2 | 1.14 | 8,612.5 |"
+  },
+  {
+   "file": "equipment/41-td2/README.md",
+   "line": 169,
+   "numbers": [
+    "0.0000",
+    "0.0000",
+    "0.3140",
+    "0.6860"
+   ],
+   "text": "| 6 | Drum liquid composition | 0.0000 / 0.0000 / 0.3140 / 0.6860 | Partial | Peng\u2013Robinson dew-point liquid |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 11,
+   "numbers": [
+    "-26.52",
+    "8.761",
+    "8,440.1",
+    "285.6",
+    "5.19",
+    "0.0000"
+   ],
+   "text": "| S24 | PR after the level valve lv3 | lv3 | -26.52 | 8.761 | 8,440.1 | 285.6 | 2P | 5.19 | 0.0000 / 0.0000 / 0.7314 / 0.2686 |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 21,
+   "numbers": [
+    "-26.52",
+    "8.761",
+    "437.6",
+    "13.6",
+    "100.00",
+    "0.0000"
+   ],
+   "text": "| \u2014 | Flash gas to the core | RPC-MP boiling passages | -26.52 | 8.761 | 437.6 | 13.6 | V | 100.00 | 0.0000 / 0.0000 / 0.9231 / 0.0769 |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 22,
+   "numbers": [
+    "-26.52",
+    "8.761",
+    "8,002.5",
+    "271.9",
+    "0.00",
+    "0.0000"
+   ],
+   "text": "| \u2014 | Liquid to the core | RPC-MP boiling passages | -26.52 | 8.761 | 8,002.5 | 271.9 | L | 0.00 | 0.0000 / 0.0000 / 0.7210 / 0.2790 |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 23,
+   "numbers": [
+    "10 K",
+    "-1.33",
+    "8.561",
+    "8,440.1",
+    "285.6",
+    "100.00"
+   ],
+   "text": "| S27 | Vapour from the core (v10: 10 K superheat, header pressure) | vapour header | -1.33 | 8.561 | 8,440.1 | 285.6 | V | 100.00 | 0.0000 / 0.0000 / 0.7314 / "
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 47,
+   "numbers": [
+    "-19.67 \u00b0C"
+   ],
+   "text": "- Recirculation check: drum liquid R (at T_dew) mixed adiabatically with the valve outlet F at the channel inlet. The hot streams leave this section at -19.67 \u00b0"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 51,
+   "numbers": [
+    "0.00",
+    "-26.52",
+    "6.85"
+   ],
+   "text": "| 0.00 | -26.52 | 6.85 |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 52,
+   "numbers": [
+    "0.25",
+    "-23.70",
+    "4.03"
+   ],
+   "text": "| 0.25 | -23.70 | 4.03 |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 53,
+   "numbers": [
+    "0.50",
+    "-21.73",
+    "2.06"
+   ],
+   "text": "| 0.50 | -21.73 | 2.06 |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 54,
+   "numbers": [
+    "1.00",
+    "-19.15",
+    "-0.52"
+   ],
+   "text": "| 1.00 | -19.15 | -0.52 |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 55,
+   "numbers": [
+    "2.00",
+    "-16.45",
+    "-3.22"
+   ],
+   "text": "| 2.00 | -16.45 | -3.22 |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 56,
+   "numbers": [
+    "4.00",
+    "-14.18",
+    "-5.49"
+   ],
+   "text": "| 4.00 | -14.18 | -5.49 |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 64,
+   "numbers": [
+    "0.5760"
+   ],
+   "text": "| Liquid inflow Q_L (m\u00b3/s) | 0.5760 |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 65,
+   "numbers": [
+    "172.8"
+   ],
+   "text": "| Liquid volume of the level span V_N (m\u00b3) | 172.8 |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 66,
+   "numbers": [
+    "5.27",
+    "9.15"
+   ],
+   "text": "| Diameter from the liquid / from the vapour (m) | 5.27 / 9.15 (sized by the vapour velocity) |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 67,
+   "numbers": [
+    "9.15",
+    "27.45, 1,804.4"
+   ],
+   "text": "| Vessel D \u00d7 L (m), volume (m\u00b3) | 9.15 \u00d7 27.45, 1,804.4 |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 69,
+   "numbers": [
+    "300"
+   ],
+   "text": "| Time for the full liquid flow to empty the span (s) | 300 |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 82,
+   "numbers": [
+    "18,220.0",
+    "8.761",
+    "-10.60",
+    "8,440.1",
+    "5.19",
+    "119.094"
+   ],
+   "text": "| nominal | 18,220.0 | 8.761 | -10.60 | 8,440.1 | 5.19 | 119.094 | 0.5760 |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 83,
+   "numbers": [
+    "17,640.8",
+    "8.510",
+    "-11.52",
+    "7,936.5",
+    "5.23",
+    "112.401"
+   ],
+   "text": "| Tsw9 | 17,640.8 | 8.510 | -11.52 | 7,936.5 | 5.23 | 112.401 | 0.5399 |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 84,
+   "numbers": [
+    "18,832.1",
+    "9.032",
+    "-9.64",
+    "8,984.4",
+    "5.14",
+    "126.273"
+   ],
+   "text": "| Tsw15 | 18,832.1 | 9.032 | -9.64 | 8,984.4 | 5.14 | 126.273 | 0.6153 |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 85,
+   "numbers": [
+    "17,035.1",
+    "9.251",
+    "-8.88",
+    "8,039.3",
+    "4.70",
+    "113.047"
+   ],
+   "text": "| feed-5 | 17,035.1 | 9.251 | -8.88 | 8,039.3 | 4.70 | 113.047 | 0.5545 |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 86,
+   "numbers": [
+    "19,461.7",
+    "8.302",
+    "-12.29",
+    "8,846.0",
+    "5.69",
+    "125.173"
+   ],
+   "text": "| feed+5 | 19,461.7 | 8.302 | -12.29 | 8,846.0 | 5.69 | 125.173 | 0.5974 |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 87,
+   "numbers": [
+    "15,907.6",
+    "9.799",
+    "-7.02",
+    "7,662.2",
+    "4.24",
+    "107.254"
+   ],
+   "text": "| feed-10 | 15,907.6 | 9.799 | -7.02 | 7,662.2 | 4.24 | 107.254 | 0.5343 |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 88,
+   "numbers": [
+    "10",
+    "20,833.4",
+    "8.285",
+    "-12.36",
+    "9,193.8",
+    "6.11"
+   ],
+   "text": "| feed+10 | 20,833.4 | 8.285 | -12.36 | 9,193.8 | 6.11 | 129.622 | 0.6180 |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 92,
+   "numbers": [
+    "28",
+    "31"
+   ],
+   "text": "The level valve lv3 upstream (equipment 28\u201331, WS2d) is the only handle on the drum. In steady state its flow is fixed by the channel duty (all liquid that ente"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 96,
+   "numbers": [
+    "13",
+    "14"
+   ],
+   "text": "Level of the drum (% of span) for the holdup; drum pressure and temperature as measurements for the loops around it (the PR level pressures are the CVs of the P"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 109,
+   "numbers": [
+    "0.800",
+    "0.200"
+   ],
+   "text": "| Vapour velocity / Souders\u2013Brown limit | 0.800 | \u2264 1 | 0.200 |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 110,
+   "numbers": [
+    "0.40 K"
+   ],
+   "text": "| Subcooling of the liquid outlet by the static head | 0.40 K | > 0 | \u2014 |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 111,
+   "numbers": [
+    "25",
+    "75 %",
+    "50 %",
+    "100 %",
+    "50 %"
+   ],
+   "text": "| Level within the span (25\u201375 % of volume) | 50 % | 0\u2013100 % of span | 50 % of span |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 121,
+   "numbers": [
+    "8.761",
+    "-26.52",
+    "5.19",
+    "0.5760",
+    "5.00",
+    "0.800"
+   ],
+   "text": "| nominal | 8.761 | -26.52 | 2P | 5.19 | 0.5760 | 5.00 | 0.800 | 0.40 | yes |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 122,
+   "numbers": [
+    "8.510",
+    "-27.51",
+    "5.23",
+    "0.5399",
+    "5.33",
+    "0.761"
+   ],
+   "text": "| Tsw9 | 8.510 | -27.51 | 2P | 5.23 | 0.5399 | 5.33 | 0.761 | 0.41 | yes |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 123,
+   "numbers": [
+    "9.032",
+    "-25.48",
+    "5.14",
+    "0.6153",
+    "4.68",
+    "0.841"
+   ],
+   "text": "| Tsw15 | 9.032 | -25.48 | 2P | 5.14 | 0.6153 | 4.68 | 0.841 | 0.39 | yes |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 124,
+   "numbers": [
+    "9.799",
+    "-22.72",
+    "4.24",
+    "0.5343",
+    "5.39",
+    "0.693"
+   ],
+   "text": "| feed-10 | 9.799 | -22.72 | 2P | 4.24 | 0.5343 | 5.39 | 0.693 | 0.36 | yes |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 125,
+   "numbers": [
+    "10",
+    "8.285",
+    "-28.33",
+    "6.11",
+    "0.6180",
+    "4.66"
+   ],
+   "text": "| feed+10 | 8.285 | -28.33 | 2P | 6.11 | 0.6180 | 4.66 | 0.892 | 0.42 | yes |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 137,
+   "numbers": [
+    "18,220.0",
+    "18,220.0",
+    "0.000"
+   ],
+   "text": "| nominal | 18,220.0 | 18,220.0 | +0.000 |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 138,
+   "numbers": [
+    "17,640.8",
+    "17,640.8",
+    "0.000"
+   ],
+   "text": "| Tsw9 | 17,640.8 | 17,640.8 | +0.000 |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 139,
+   "numbers": [
+    "18,832.1",
+    "18,832.1",
+    "0.000"
+   ],
+   "text": "| Tsw15 | 18,832.1 | 18,832.1 | +0.000 |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 140,
+   "numbers": [
+    "17,035.1",
+    "17,035.1",
+    "-0.000"
+   ],
+   "text": "| feed-5 | 17,035.1 | 17,035.1 | -0.000 |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 141,
+   "numbers": [
+    "19,461.7",
+    "19,461.7",
+    "0.000"
+   ],
+   "text": "| feed+5 | 19,461.7 | 19,461.7 | +0.000 |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 142,
+   "numbers": [
+    "15,907.6",
+    "15,907.4",
+    "0.149"
+   ],
+   "text": "| feed-10 | 15,907.6 | 15,907.4 | +0.149 |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 143,
+   "numbers": [
+    "10",
+    "20,833.4",
+    "20,833.4",
+    "0.000"
+   ],
+   "text": "| feed+10 | 20,833.4 | 20,833.4 | +0.000 |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 145,
+   "numbers": [
+    "-26.520",
+    "-26.520 \u00b0C",
+    "8.7612",
+    "8.7612 bar",
+    "8,440.1",
+    "8,440.1 mol"
+   ],
+   "text": "Inlet against the stream map (S24): T -26.520 vs -26.520 \u00b0C, P 8.7612 vs 8.7612 bar a, F 8,440.1 vs 8,440.1 mol/s, vapour fraction 5.185 vs 5.185 %."
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 151,
+   "numbers": [
+    "5 %"
+   ],
+   "text": "| Tuning | \u03c4c (s) | Kc (mol/s per %) | \u03c4I (s) | Peak level deviation (% of span) | Time to peak (s) | Peak MV move / \u0394u0 | Settling to 5 % (s) |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 153,
+   "numbers": [
+    "1.5",
+    "8,002.5",
+    "12.0",
+    "0.099",
+    "4.5",
+    "1.28"
+   ],
+   "text": "| Tight | 1.5 | 8,002.5 | 12.0 | 0.099 | 4.5 | 1.28 | 30 |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 154,
+   "numbers": [
+    "748.5",
+    "32.01",
+    "3,000.0",
+    "18.41",
+    "1,498.2",
+    "1.14"
+   ],
+   "text": "| Averaging | 748.5 | 32.01 | 3,000.0 | 18.41 | 1,498.2 | 1.14 | 8,612.5 |"
+  },
+  {
+   "file": "equipment/42-td3/README.md",
+   "line": 169,
+   "numbers": [
+    "0.0000",
+    "0.0000",
+    "0.4019",
+    "0.5981"
+   ],
+   "text": "| 6 | Drum liquid composition | 0.0000 / 0.0000 / 0.4019 / 0.5981 | Partial | Peng\u2013Robinson dew-point liquid |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 11,
+   "numbers": [
+    "-57.50",
+    "3.109",
+    "4,193.2",
+    "141.9",
+    "3.39",
+    "0.0000"
+   ],
+   "text": "| S25 | PR after the level valve lv4 | lv4 | -57.50 | 3.109 | 4,193.2 | 141.9 | 2P | 3.39 | 0.0000 / 0.0000 / 0.7314 / 0.2686 |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 21,
+   "numbers": [
+    "-57.50",
+    "3.109",
+    "142.0",
+    "4.4",
+    "100.00",
+    "0.0000"
+   ],
+   "text": "| \u2014 | Flash gas to the core | RPC-LP boiling passages | -57.50 | 3.109 | 142.0 | 4.4 | V | 100.00 | 0.0000 / 0.0000 / 0.9509 / 0.0491 |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 22,
+   "numbers": [
+    "-57.50",
+    "3.109",
+    "4,051.2",
+    "137.5",
+    "0.00",
+    "0.0000"
+   ],
+   "text": "| \u2014 | Liquid to the core | RPC-LP boiling passages | -57.50 | 3.109 | 4,051.2 | 137.5 | L | 0.00 | 0.0000 / 0.0000 / 0.7237 / 0.2763 |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 23,
+   "numbers": [
+    "10 K",
+    "-31.22",
+    "2.909",
+    "4,193.2",
+    "141.9",
+    "100.00"
+   ],
+   "text": "| S30 | Vapour from the core (v10: 10 K superheat, header pressure) | vapour header | -31.22 | 2.909 | 4,193.2 | 141.9 | V | 100.00 | 0.0000 / 0.0000 / 0.7314 /"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 47,
+   "numbers": [
+    "-52.33 \u00b0C"
+   ],
+   "text": "- Recirculation check: drum liquid R (at T_dew) mixed adiabatically with the valve outlet F at the channel inlet. The hot streams leave this section at -52.33 \u00b0"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 51,
+   "numbers": [
+    "0.00",
+    "-57.50",
+    "5.17"
+   ],
+   "text": "| 0.00 | -57.50 | 5.17 |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 52,
+   "numbers": [
+    "0.25",
+    "-54.64",
+    "2.31"
+   ],
+   "text": "| 0.25 | -54.64 | 2.31 |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 53,
+   "numbers": [
+    "0.50",
+    "-52.56",
+    "0.23"
+   ],
+   "text": "| 0.50 | -52.56 | 0.23 |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 54,
+   "numbers": [
+    "1.00",
+    "-49.74",
+    "-2.59"
+   ],
+   "text": "| 1.00 | -49.74 | -2.59 |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 55,
+   "numbers": [
+    "2.00",
+    "-46.66",
+    "-5.67"
+   ],
+   "text": "| 2.00 | -46.66 | -5.67 |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 56,
+   "numbers": [
+    "4.00",
+    "-43.99",
+    "-8.34"
+   ],
+   "text": "| 4.00 | -43.99 | -8.34 |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 64,
+   "numbers": [
+    "0.2717"
+   ],
+   "text": "| Liquid inflow Q_L (m\u00b3/s) | 0.2717 |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 65,
+   "numbers": [
+    "81.5"
+   ],
+   "text": "| Liquid volume of the level span V_N (m\u00b3) | 81.5 |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 66,
+   "numbers": [
+    "4.11",
+    "8.04"
+   ],
+   "text": "| Diameter from the liquid / from the vapour (m) | 4.11 / 8.04 (sized by the vapour velocity) |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 67,
+   "numbers": [
+    "8.04",
+    "24.12, 1,224.1"
+   ],
+   "text": "| Vessel D \u00d7 L (m), volume (m\u00b3) | 8.04 \u00d7 24.12, 1,224.1 |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 69,
+   "numbers": [
+    "300"
+   ],
+   "text": "| Time for the full liquid flow to empty the span (s) | 300 |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 82,
+   "numbers": [
+    "18,220.0",
+    "3.109",
+    "-39.59",
+    "4,193.2",
+    "3.39",
+    "66.488"
+   ],
+   "text": "| nominal | 18,220.0 | 3.109 | -39.59 | 4,193.2 | 3.39 | 66.488 | 0.2717 |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 83,
+   "numbers": [
+    "17,640.8",
+    "3.142",
+    "-39.32",
+    "4,097.0",
+    "3.35",
+    "64.940"
+   ],
+   "text": "| Tsw9 | 17,640.8 | 3.142 | -39.32 | 4,097.0 | 3.35 | 64.940 | 0.2657 |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 84,
+   "numbers": [
+    "18,832.1",
+    "3.073",
+    "-39.87",
+    "4,298.0",
+    "3.43",
+    "68.172"
+   ],
+   "text": "| Tsw15 | 18,832.1 | 3.073 | -39.87 | 4,298.0 | 3.43 | 68.172 | 0.2782 |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 85,
+   "numbers": [
+    "17,035.1",
+    "3.366",
+    "-37.60",
+    "3,922.8",
+    "2.99",
+    "62.092"
+   ],
+   "text": "| feed-5 | 17,035.1 | 3.366 | -37.60 | 3,922.8 | 2.99 | 62.092 | 0.2562 |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 86,
+   "numbers": [
+    "19,461.7",
+    "2.879",
+    "-41.46",
+    "4,463.6",
+    "3.79",
+    "70.857"
+   ],
+   "text": "| feed+5 | 19,461.7 | 2.879 | -41.46 | 4,463.6 | 3.79 | 70.857 | 0.2870 |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 87,
+   "numbers": [
+    "15,907.6",
+    "3.623",
+    "-35.74",
+    "3,593.7",
+    "2.62",
+    "56.779"
+   ],
+   "text": "| feed-10 | 15,907.6 | 3.623 | -35.74 | 3,593.7 | 2.62 | 56.779 | 0.2365 |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 88,
+   "numbers": [
+    "10",
+    "20,833.4",
+    "2.909",
+    "-41.21",
+    "4,823.5",
+    "4.01"
+   ],
+   "text": "| feed+10 | 20,833.4 | 2.909 | -41.21 | 4,823.5 | 4.01 | 76.367 | 0.3096 |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 92,
+   "numbers": [
+    "28",
+    "31"
+   ],
+   "text": "The level valve lv4 upstream (equipment 28\u201331, WS2d) is the only handle on the drum. In steady state its flow is fixed by the channel duty (all liquid that ente"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 96,
+   "numbers": [
+    "13",
+    "14"
+   ],
+   "text": "Level of the drum (% of span) for the holdup; drum pressure and temperature as measurements for the loops around it (the PR level pressures are the CVs of the P"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 109,
+   "numbers": [
+    "0.800",
+    "0.200"
+   ],
+   "text": "| Vapour velocity / Souders\u2013Brown limit | 0.800 | \u2264 1 | 0.200 |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 110,
+   "numbers": [
+    "1.02 K"
+   ],
+   "text": "| Subcooling of the liquid outlet by the static head | 1.02 K | > 0 | \u2014 |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 111,
+   "numbers": [
+    "25",
+    "75 %",
+    "50 %",
+    "100 %",
+    "50 %"
+   ],
+   "text": "| Level within the span (25\u201375 % of volume) | 50 % | 0\u2013100 % of span | 50 % of span |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 121,
+   "numbers": [
+    "3.109",
+    "-57.50",
+    "3.39",
+    "0.2717",
+    "5.00",
+    "0.800"
+   ],
+   "text": "| nominal | 3.109 | -57.50 | 2P | 3.39 | 0.2717 | 5.00 | 0.800 | 1.02 | yes |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 122,
+   "numbers": [
+    "3.142",
+    "-57.22",
+    "3.35",
+    "0.2657",
+    "5.11",
+    "0.778"
+   ],
+   "text": "| Tsw9 | 3.142 | -57.22 | 2P | 3.35 | 0.2657 | 5.11 | 0.778 | 1.01 | yes |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 123,
+   "numbers": [
+    "3.073",
+    "-57.79",
+    "3.43",
+    "0.2782",
+    "4.88",
+    "0.824"
+   ],
+   "text": "| Tsw15 | 3.073 | -57.79 | 2P | 3.43 | 0.2782 | 4.88 | 0.824 | 1.03 | yes |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 124,
+   "numbers": [
+    "3.623",
+    "-53.51",
+    "2.62",
+    "0.2365",
+    "5.75",
+    "0.642"
+   ],
+   "text": "| feed-10 | 3.623 | -53.51 | 2P | 2.62 | 0.2365 | 5.75 | 0.642 | 0.90 | yes |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 125,
+   "numbers": [
+    "10",
+    "2.909",
+    "-59.15",
+    "4.01",
+    "0.3096",
+    "4.39"
+   ],
+   "text": "| feed+10 | 2.909 | -59.15 | 2P | 4.01 | 0.3096 | 4.39 | 0.947 | 1.08 | yes |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 137,
+   "numbers": [
+    "18,220.0",
+    "18,220.0",
+    "0.000"
+   ],
+   "text": "| nominal | 18,220.0 | 18,220.0 | +0.000 |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 138,
+   "numbers": [
+    "17,640.8",
+    "17,640.8",
+    "0.000"
+   ],
+   "text": "| Tsw9 | 17,640.8 | 17,640.8 | +0.000 |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 139,
+   "numbers": [
+    "18,832.1",
+    "18,832.1",
+    "0.000"
+   ],
+   "text": "| Tsw15 | 18,832.1 | 18,832.1 | +0.000 |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 140,
+   "numbers": [
+    "17,035.1",
+    "17,035.1",
+    "-0.000"
+   ],
+   "text": "| feed-5 | 17,035.1 | 17,035.1 | -0.000 |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 141,
+   "numbers": [
+    "19,461.7",
+    "19,461.7",
+    "0.000"
+   ],
+   "text": "| feed+5 | 19,461.7 | 19,461.7 | +0.000 |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 142,
+   "numbers": [
+    "15,907.6",
+    "15,907.4",
+    "0.149"
+   ],
+   "text": "| feed-10 | 15,907.6 | 15,907.4 | +0.149 |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 143,
+   "numbers": [
+    "10",
+    "20,833.4",
+    "20,833.4",
+    "0.000"
+   ],
+   "text": "| feed+10 | 20,833.4 | 20,833.4 | +0.000 |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 145,
+   "numbers": [
+    "-57.496",
+    "-57.496 \u00b0C",
+    "3.1085",
+    "3.1085 bar",
+    "4,193.2",
+    "4,193.2 mol"
+   ],
+   "text": "Inlet against the stream map (S25): T -57.496 vs -57.496 \u00b0C, P 3.1085 vs 3.1085 bar a, F 4,193.2 vs 4,193.2 mol/s, vapour fraction 3.387 vs 3.387 %."
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 151,
+   "numbers": [
+    "5 %"
+   ],
+   "text": "| Tuning | \u03c4c (s) | Kc (mol/s per %) | \u03c4I (s) | Peak level deviation (% of span) | Time to peak (s) | Peak MV move / \u0394u0 | Settling to 5 % (s) |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 153,
+   "numbers": [
+    "1.5",
+    "4,051.2",
+    "12.0",
+    "0.099",
+    "4.5",
+    "1.28"
+   ],
+   "text": "| Tight | 1.5 | 4,051.2 | 12.0 | 0.099 | 4.5 | 1.28 | 30 |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 154,
+   "numbers": [
+    "748.5",
+    "16.20",
+    "3,000.0",
+    "18.41",
+    "1,498.2",
+    "1.14"
+   ],
+   "text": "| Averaging | 748.5 | 16.20 | 3,000.0 | 18.41 | 1,498.2 | 1.14 | 8,612.5 |"
+  },
+  {
+   "file": "equipment/43-td4/README.md",
+   "line": 169,
+   "numbers": [
+    "0.0000",
+    "0.0000",
+    "0.3140",
+    "0.6860"
+   ],
+   "text": "| 6 | Drum liquid composition | 0.0000 / 0.0000 / 0.3140 / 0.6860 | Partial | Peng\u2013Robinson dew-point liquid |"
+  },
+  {
+   "file": "equipment/44-pr-acc/README.md",
+   "line": 11,
+   "numbers": [
+    "12.00",
+    "23.479",
+    "14,976.5",
+    "506.7",
+    "0.00",
+    "0.0000"
+   ],
+   "text": "| S13 | Condensed PR | pr-c2 | 12.00 | 23.479 | 14,976.5 | 506.7 | L | 0.00 | 0.0000 / 0.0000 / 0.7314 / 0.2686 |"
+  },
+  {
+   "file": "equipment/44-pr-acc/README.md",
+   "line": 19,
+   "numbers": [
+    "12.00",
+    "23.479",
+    "14,976.5",
+    "506.7",
+    "0.00",
+    "0.0000"
+   ],
+   "text": "| S14 | PR liquid from the accumulator | PR liquid line | 12.00 | 23.479 | 14,976.5 | 506.7 | L | 0.00 | 0.0000 / 0.0000 / 0.7314 / 0.2686 |"
+  },
+  {
+   "file": "equipment/44-pr-acc/README.md",
+   "line": 34,
+   "numbers": [
+    "1.1841"
+   ],
+   "text": "| Liquid inflow Q_L (m\u00b3/s) | 1.1841 |"
+  },
+  {
+   "file": "equipment/44-pr-acc/README.md",
+   "line": 35,
+   "numbers": [
+    "355.2"
+   ],
+   "text": "| Liquid volume of the level span V_N (m\u00b3) | 355.2 |"
+  },
+  {
+   "file": "equipment/44-pr-acc/README.md",
+   "line": 36,
+   "numbers": [
+    "6.71",
+    "0.00"
+   ],
+   "text": "| Diameter from the liquid / from the vapour (m) | 6.71 / 0.00 (sized by the liquid holdup) |"
+  },
+  {
+   "file": "equipment/44-pr-acc/README.md",
+   "line": 37,
+   "numbers": [
+    "6.71",
+    "20.12, 710.5"
+   ],
+   "text": "| Vessel D \u00d7 L (m), volume (m\u00b3) | 6.71 \u00d7 20.12, 710.5 |"
+  },
+  {
+   "file": "equipment/44-pr-acc/README.md",
+   "line": 39,
+   "numbers": [
+    "300"
+   ],
+   "text": "| Time for the full liquid flow to empty the span (s) | 300 |"
+  },
+  {
+   "file": "equipment/44-pr-acc/README.md",
+   "line": 46,
+   "numbers": [
+    "26"
+   ],
+   "text": "Disturbances: the condensed flow (PR circulation), the condenser outlet temperature (seawater) and the PR inventory (make-up through FF-3, leaks, the PR sent to"
+  },
+  {
+   "file": "equipment/44-pr-acc/README.md",
+   "line": 52,
+   "numbers": [
+    "18,220.0",
+    "23.479",
+    "12.00",
+    "14,976.5",
+    "0.000",
+    "1.1841"
+   ],
+   "text": "| nominal | 18,220.0 | 23.479 | 12.00 | 14,976.5 | 0.000 | 1.1841 |"
+  },
+  {
+   "file": "equipment/44-pr-acc/README.md",
+   "line": 53,
+   "numbers": [
+    "17,640.8",
+    "21.974",
+    "9.00",
+    "14,364.0",
+    "-0.000",
+    "1.1128"
+   ],
+   "text": "| Tsw9 | 17,640.8 | 21.974 | 9.00 | 14,364.0 | -0.000 | 1.1128 |"
+  },
+  {
+   "file": "equipment/44-pr-acc/README.md",
+   "line": 54,
+   "numbers": [
+    "18,832.1",
+    "25.051",
+    "15.00",
+    "15,638.6",
+    "0.000",
+    "1.2636"
+   ],
+   "text": "| Tsw15 | 18,832.1 | 25.051 | 15.00 | 15,638.6 | 0.000 | 1.2636 |"
+  },
+  {
+   "file": "equipment/44-pr-acc/README.md",
+   "line": 55,
+   "numbers": [
+    "17,035.1",
+    "23.479",
+    "12.00",
+    "14,125.2",
+    "0.000",
+    "1.1168"
+   ],
+   "text": "| feed-5 | 17,035.1 | 23.479 | 12.00 | 14,125.2 | 0.000 | 1.1168 |"
+  },
+  {
+   "file": "equipment/44-pr-acc/README.md",
+   "line": 56,
+   "numbers": [
+    "19,461.7",
+    "23.479",
+    "12.00",
+    "15,834.8",
+    "0.000",
+    "1.2520"
+   ],
+   "text": "| feed+5 | 19,461.7 | 23.479 | 12.00 | 15,834.8 | 0.000 | 1.2520 |"
+  },
+  {
+   "file": "equipment/44-pr-acc/README.md",
+   "line": 57,
+   "numbers": [
+    "15,907.6",
+    "23.479",
+    "12.00",
+    "13,250.7",
+    "0.000",
+    "1.0477"
+   ],
+   "text": "| feed-10 | 15,907.6 | 23.479 | 12.00 | 13,250.7 | 0.000 | 1.0477 |"
+  },
+  {
+   "file": "equipment/44-pr-acc/README.md",
+   "line": 58,
+   "numbers": [
+    "10",
+    "20,833.4",
+    "23.479",
+    "12.00",
+    "16,631.4",
+    "0.000"
+   ],
+   "text": "| feed+10 | 20,833.4 | 23.479 | 12.00 | 16,631.4 | 0.000 | 1.3150 |"
+  },
+  {
+   "file": "equipment/44-pr-acc/README.md",
+   "line": 62,
+   "numbers": [
+    "12"
+   ],
+   "text": "None of its own: no valve between the condenser and the receiver, and the liquid leaves through the level valves of the thermosiphon drums. Inventory moves only"
+  },
+  {
+   "file": "equipment/44-pr-acc/README.md",
+   "line": 79,
+   "numbers": [
+    "0.16 K"
+   ],
+   "text": "| Subcooling of the liquid outlet by the static head | 0.16 K | > 0 | \u2014 |"
+  },
+  {
+   "file": "equipment/44-pr-acc/README.md",
+   "line": 80,
+   "numbers": [
+    "25",
+    "75 %",
+    "50 %",
+    "100 %",
+    "50 %"
+   ],
+   "text": "| Level within the span (25\u201375 % of volume) | 50 % | 0\u2013100 % of span | 50 % of span |"
+  },
+  {
+   "file": "equipment/44-pr-acc/README.md",
+   "line": 90,
+   "numbers": [
+    "23.479",
+    "12.00",
+    "0.00",
+    "1.1841",
+    "5.00",
+    "0.000"
+   ],
+   "text": "| nominal | 23.479 | 12.00 | L | 0.00 | 1.1841 | 5.00 | 0.000 | 0.16 | yes |"
+  },
+  {
+   "file": "equipment/44-pr-acc/README.md",
+   "line": 91,
+   "numbers": [
+    "21.974",
+    "9.00",
+    "0.00",
+    "1.1128",
+    "5.32",
+    "0.000"
+   ],
+   "text": "| Tsw9 | 21.974 | 9.00 | 2P | 0.00 | 1.1128 | 5.32 | 0.000 | 0.17 | yes |"
+  },
+  {
+   "file": "equipment/44-pr-acc/README.md",
+   "line": 92,
+   "numbers": [
+    "25.051",
+    "15.00",
+    "0.00",
+    "1.2636",
+    "4.69",
+    "0.000"
+   ],
+   "text": "| Tsw15 | 25.051 | 15.00 | L | 0.00 | 1.2636 | 4.69 | 0.000 | 0.15 | yes |"
+  },
+  {
+   "file": "equipment/44-pr-acc/README.md",
+   "line": 93,
+   "numbers": [
+    "23.479",
+    "12.00",
+    "0.00",
+    "1.0477",
+    "5.65",
+    "0.000"
+   ],
+   "text": "| feed-10 | 23.479 | 12.00 | L | 0.00 | 1.0477 | 5.65 | 0.000 | 0.16 | yes |"
+  },
+  {
+   "file": "equipment/44-pr-acc/README.md",
+   "line": 94,
+   "numbers": [
+    "10",
+    "23.479",
+    "12.00",
+    "0.00",
+    "1.3150",
+    "4.50"
+   ],
+   "text": "| feed+10 | 23.479 | 12.00 | L | 0.00 | 1.3150 | 4.50 | 0.000 | 0.16 | yes |"
+  },
+  {
+   "file": "equipment/44-pr-acc/README.md",
+   "line": 106,
+   "numbers": [
+    "18,220.0",
+    "18,220.0",
+    "0.000"
+   ],
+   "text": "| nominal | 18,220.0 | 18,220.0 | +0.000 |"
+  },
+  {
+   "file": "equipment/44-pr-acc/README.md",
+   "line": 107,
+   "numbers": [
+    "17,640.8",
+    "17,640.8",
+    "0.000"
+   ],
+   "text": "| Tsw9 | 17,640.8 | 17,640.8 | +0.000 |"
+  },
+  {
+   "file": "equipment/44-pr-acc/README.md",
+   "line": 108,
+   "numbers": [
+    "18,832.1",
+    "18,832.1",
+    "0.000"
+   ],
+   "text": "| Tsw15 | 18,832.1 | 18,832.1 | +0.000 |"
+  },
+  {
+   "file": "equipment/44-pr-acc/README.md",
+   "line": 109,
+   "numbers": [
+    "17,035.1",
+    "17,035.1",
+    "-0.000"
+   ],
+   "text": "| feed-5 | 17,035.1 | 17,035.1 | -0.000 |"
+  },
+  {
+   "file": "equipment/44-pr-acc/README.md",
+   "line": 110,
+   "numbers": [
+    "19,461.7",
+    "19,461.7",
+    "0.000"
+   ],
+   "text": "| feed+5 | 19,461.7 | 19,461.7 | +0.000 |"
+  },
+  {
+   "file": "equipment/44-pr-acc/README.md",
+   "line": 111,
+   "numbers": [
+    "15,907.6",
+    "15,907.4",
+    "0.149"
+   ],
+   "text": "| feed-10 | 15,907.6 | 15,907.4 | +0.149 |"
+  },
+  {
+   "file": "equipment/44-pr-acc/README.md",
+   "line": 112,
+   "numbers": [
+    "10",
+    "20,833.4",
+    "20,833.4",
+    "0.000"
+   ],
+   "text": "| feed+10 | 20,833.4 | 20,833.4 | +0.000 |"
+  },
+  {
+   "file": "equipment/44-pr-acc/README.md",
+   "line": 114,
+   "numbers": [
+    "12.000",
+    "12.000 \u00b0C",
+    "23.4787",
+    "23.4787 bar",
+    "14,976.5",
+    "14,976.4 mol"
+   ],
+   "text": "Inlet against the stream map (S13): T 12.000 vs 12.000 \u00b0C, P 23.4787 vs 23.4787 bar a, F 14,976.5 vs 14,976.4 mol/s, vapour fraction 0.000 vs 0.000 %."
+  },
+  {
+   "file": "equipment/44-pr-acc/README.md",
+   "line": 120,
+   "numbers": [
+    "5 %"
+   ],
+   "text": "| Tuning | \u03c4c (s) | Kc (mol/s per %) | \u03c4I (s) | Peak level deviation (% of span) | Time to peak (s) | Peak MV move / \u0394u0 | Settling to 5 % (s) |"
+  },
+  {
+   "file": "equipment/44-pr-acc/README.md",
+   "line": 122,
+   "numbers": [
+    "1.5",
+    "14,976.5",
+    "12.0",
+    "0.099",
+    "4.5",
+    "1.28"
+   ],
+   "text": "| Tight | 1.5 | 14,976.5 | 12.0 | 0.099 | 4.5 | 1.28 | 30 |"
+  },
+  {
+   "file": "equipment/44-pr-acc/README.md",
+   "line": 123,
+   "numbers": [
+    "748.5",
+    "59.91",
+    "3,000.0",
+    "18.41",
+    "1,498.2",
+    "1.14"
+   ],
+   "text": "| Averaging | 748.5 | 59.91 | 3,000.0 | 18.41 | 1,498.2 | 1.14 | 8,612.5 |"
+  },
+  {
+   "file": "equipment/44-pr-acc/README.md",
+   "line": 135,
+   "numbers": [
+    "428.0 kg"
+   ],
+   "text": "| 3 | Liquid density | 428.0 kg/m\u00b3 | Partial | Peng\u2013Robinson (site volume) |"
+  },
+  {
+   "file": "equipment/45-pr-aux1/README.md",
+   "line": 11,
+   "numbers": [
+    "-19.67",
+    "22.979",
+    "707.2",
+    "23.9",
+    "0.00",
+    "0.0000"
+   ],
+   "text": "| \u2014 | PR liquid (subcooled) to the drum valve | PR liquid line | -19.67 | 22.979 | 707.2 | 23.9 | L | 0.00 | 0.0000 / 0.0000 / 0.7314 / 0.2686 |"
+  },
+  {
+   "file": "equipment/45-pr-aux1/README.md",
+   "line": 12,
+   "numbers": [
+    "-26.52",
+    "8.761",
+    "707.2",
+    "23.9",
+    "5.19",
+    "0.0000"
+   ],
+   "text": "| \u2014 | PR after the drum valve | valve | -26.52 | 8.761 | 707.2 | 23.9 | 2P | 5.19 | 0.0000 / 0.0000 / 0.7314 / 0.2686 |"
+  },
+  {
+   "file": "equipment/45-pr-aux1/README.md",
+   "line": 24,
+   "numbers": [
+    "0.0",
+    "00 kg",
+    "0.0",
+    "00 mol",
+    "9.575 MW"
+   ],
+   "text": "Closure (drum + side exchanger as one control volume, the side duty booked to it): mass 0.0e+00 kg/s; components 0.0e+00 mol/s; side duty to saturated vapour 9."
+  },
+  {
+   "file": "equipment/45-pr-aux1/README.md",
+   "line": 37,
+   "numbers": [
+    "0.0483"
+   ],
+   "text": "| Liquid inflow Q_L (m\u00b3/s) | 0.0483 |"
+  },
+  {
+   "file": "equipment/45-pr-aux1/README.md",
+   "line": 38,
+   "numbers": [
+    "14.5"
+   ],
+   "text": "| Liquid volume of the level span V_N (m\u00b3) | 14.5 |"
+  },
+  {
+   "file": "equipment/45-pr-aux1/README.md",
+   "line": 39,
+   "numbers": [
+    "2.31",
+    "2.65"
+   ],
+   "text": "| Diameter from the liquid / from the vapour (m) | 2.31 / 2.65 (sized by the vapour velocity) |"
+  },
+  {
+   "file": "equipment/45-pr-aux1/README.md",
+   "line": 40,
+   "numbers": [
+    "2.65",
+    "7.95, 43.8"
+   ],
+   "text": "| Vessel D \u00d7 L (m), volume (m\u00b3) | 2.65 \u00d7 7.95, 43.8 |"
+  },
+  {
+   "file": "equipment/45-pr-aux1/README.md",
+   "line": 42,
+   "numbers": [
+    "300"
+   ],
+   "text": "| Time for the full liquid flow to empty the span (s) | 300 |"
+  },
+  {
+   "file": "equipment/45-pr-aux1/README.md",
+   "line": 55,
+   "numbers": [
+    "18,220.0",
+    "8.761",
+    "-10.60",
+    "-19.67",
+    "5.19",
+    "9.575"
+   ],
+   "text": "| nominal | 18,220.0 | 8.761 | -10.60 | -19.67 | 5.19 | 9.575 |"
+  },
+  {
+   "file": "equipment/45-pr-aux1/README.md",
+   "line": 56,
+   "numbers": [
+    "17,640.8",
+    "8.510",
+    "-11.52",
+    "-20.56",
+    "5.23",
+    "9.614"
+   ],
+   "text": "| Tsw9 | 17,640.8 | 8.510 | -11.52 | -20.56 | 5.23 | 9.614 |"
+  },
+  {
+   "file": "equipment/45-pr-aux1/README.md",
+   "line": 57,
+   "numbers": [
+    "18,832.1",
+    "9.032",
+    "-9.64",
+    "-18.74",
+    "5.14",
+    "9.532"
+   ],
+   "text": "| Tsw15 | 18,832.1 | 9.032 | -9.64 | -18.74 | 5.14 | 9.532 |"
+  },
+  {
+   "file": "equipment/45-pr-aux1/README.md",
+   "line": 58,
+   "numbers": [
+    "17,035.1",
+    "9.251",
+    "-8.88",
+    "-18.56",
+    "4.70",
+    "9.535"
+   ],
+   "text": "| feed-5 | 17,035.1 | 9.251 | -8.88 | -18.56 | 4.70 | 9.535 |"
+  },
+  {
+   "file": "equipment/45-pr-aux1/README.md",
+   "line": 59,
+   "numbers": [
+    "19,461.7",
+    "8.302",
+    "-12.29",
+    "-20.70",
+    "5.69",
+    "9.607"
+   ],
+   "text": "| feed+5 | 19,461.7 | 8.302 | -12.29 | -20.70 | 5.69 | 9.607 |"
+  },
+  {
+   "file": "equipment/45-pr-aux1/README.md",
+   "line": 60,
+   "numbers": [
+    "15,907.6",
+    "9.799",
+    "-7.02",
+    "-17.26",
+    "4.24",
+    "9.485"
+   ],
+   "text": "| feed-10 | 15,907.6 | 9.799 | -7.02 | -17.26 | 4.24 | 9.485 |"
+  },
+  {
+   "file": "equipment/45-pr-aux1/README.md",
+   "line": 61,
+   "numbers": [
+    "10",
+    "20,833.4",
+    "8.285",
+    "-12.36",
+    "-20.17",
+    "6.11"
+   ],
+   "text": "| feed+10 | 20,833.4 | 8.285 | -12.36 | -20.17 | 6.11 | 9.571 |"
+  },
+  {
+   "file": "equipment/45-pr-aux1/README.md",
+   "line": 69,
+   "numbers": [
+    "13",
+    "14"
+   ],
+   "text": "Level of the drum (% of span) for the holdup; drum pressure and temperature as measurements for the loops around it (the PR level pressures are the CVs of the P"
+  },
+  {
+   "file": "equipment/45-pr-aux1/README.md",
+   "line": 82,
+   "numbers": [
+    "0.800",
+    "0.200"
+   ],
+   "text": "| Vapour velocity / Souders\u2013Brown limit | 0.800 | \u2264 1 | 0.200 |"
+  },
+  {
+   "file": "equipment/45-pr-aux1/README.md",
+   "line": 83,
+   "numbers": [
+    "0.40 K"
+   ],
+   "text": "| Subcooling of the liquid outlet by the static head | 0.40 K | > 0 | \u2014 |"
+  },
+  {
+   "file": "equipment/45-pr-aux1/README.md",
+   "line": 84,
+   "numbers": [
+    "25",
+    "75 %",
+    "50 %",
+    "100 %",
+    "50 %"
+   ],
+   "text": "| Level within the span (25\u201375 % of volume) | 50 % | 0\u2013100 % of span | 50 % of span |"
+  },
+  {
+   "file": "equipment/45-pr-aux1/README.md",
+   "line": 94,
+   "numbers": [
+    "8.761",
+    "-26.52",
+    "5.19",
+    "0.0483",
+    "5.00",
+    "0.800"
+   ],
+   "text": "| nominal | 8.761 | -26.52 | 2P | 5.19 | 0.0483 | 5.00 | 0.800 | 0.40 | yes |"
+  },
+  {
+   "file": "equipment/45-pr-aux1/README.md",
+   "line": 95,
+   "numbers": [
+    "8.510",
+    "-27.51",
+    "5.23",
+    "0.0481",
+    "5.02",
+    "0.810"
+   ],
+   "text": "| Tsw9 | 8.510 | -27.51 | 2P | 5.23 | 0.0481 | 5.02 | 0.810 | 0.41 | yes |"
+  },
+  {
+   "file": "equipment/45-pr-aux1/README.md",
+   "line": 96,
+   "numbers": [
+    "9.032",
+    "-25.48",
+    "5.14",
+    "0.0484",
+    "4.98",
+    "0.790"
+   ],
+   "text": "| Tsw15 | 9.032 | -25.48 | 2P | 5.14 | 0.0484 | 4.98 | 0.790 | 0.39 | yes |"
+  },
+  {
+   "file": "equipment/45-pr-aux1/README.md",
+   "line": 97,
+   "numbers": [
+    "9.799",
+    "-22.72",
+    "4.24",
+    "0.0493",
+    "4.89",
+    "0.764"
+   ],
+   "text": "| feed-10 | 9.799 | -22.72 | 2P | 4.24 | 0.0493 | 4.89 | 0.764 | 0.36 | yes |"
+  },
+  {
+   "file": "equipment/45-pr-aux1/README.md",
+   "line": 98,
+   "numbers": [
+    "10",
+    "8.285",
+    "-28.33",
+    "6.11",
+    "0.0475",
+    "5.08"
+   ],
+   "text": "| feed+10 | 8.285 | -28.33 | 2P | 6.11 | 0.0475 | 5.08 | 0.819 | 0.42 | yes |"
+  },
+  {
+   "file": "equipment/45-pr-aux1/README.md",
+   "line": 110,
+   "numbers": [
+    "18,220.0",
+    "18,220.0",
+    "0.000"
+   ],
+   "text": "| nominal | 18,220.0 | 18,220.0 | +0.000 |"
+  },
+  {
+   "file": "equipment/45-pr-aux1/README.md",
+   "line": 111,
+   "numbers": [
+    "17,640.8",
+    "17,640.8",
+    "0.000"
+   ],
+   "text": "| Tsw9 | 17,640.8 | 17,640.8 | +0.000 |"
+  },
+  {
+   "file": "equipment/45-pr-aux1/README.md",
+   "line": 112,
+   "numbers": [
+    "18,832.1",
+    "18,832.1",
+    "0.000"
+   ],
+   "text": "| Tsw15 | 18,832.1 | 18,832.1 | +0.000 |"
+  },
+  {
+   "file": "equipment/45-pr-aux1/README.md",
+   "line": 113,
+   "numbers": [
+    "17,035.1",
+    "17,035.1",
+    "-0.000"
+   ],
+   "text": "| feed-5 | 17,035.1 | 17,035.1 | -0.000 |"
+  },
+  {
+   "file": "equipment/45-pr-aux1/README.md",
+   "line": 114,
+   "numbers": [
+    "19,461.7",
+    "19,461.7",
+    "0.000"
+   ],
+   "text": "| feed+5 | 19,461.7 | 19,461.7 | +0.000 |"
+  },
+  {
+   "file": "equipment/45-pr-aux1/README.md",
+   "line": 115,
+   "numbers": [
+    "15,907.6",
+    "15,907.4",
+    "0.149"
+   ],
+   "text": "| feed-10 | 15,907.6 | 15,907.4 | +0.149 |"
+  },
+  {
+   "file": "equipment/45-pr-aux1/README.md",
+   "line": 116,
+   "numbers": [
+    "10",
+    "20,833.4",
+    "20,833.4",
+    "0.000"
+   ],
+   "text": "| feed+10 | 20,833.4 | 20,833.4 | +0.000 |"
+  },
+  {
+   "file": "equipment/45-pr-aux1/README.md",
+   "line": 122,
+   "numbers": [
+    "5 %"
+   ],
+   "text": "| Tuning | \u03c4c (s) | Kc (mol/s per %) | \u03c4I (s) | Peak level deviation (% of span) | Time to peak (s) | Peak MV move / \u0394u0 | Settling to 5 % (s) |"
+  },
+  {
+   "file": "equipment/45-pr-aux1/README.md",
+   "line": 124,
+   "numbers": [
+    "1.5",
+    "670.53",
+    "12.0",
+    "0.099",
+    "4.5",
+    "1.28"
+   ],
+   "text": "| Tight | 1.5 | 670.53 | 12.0 | 0.099 | 4.5 | 1.28 | 30 |"
+  },
+  {
+   "file": "equipment/45-pr-aux1/README.md",
+   "line": 125,
+   "numbers": [
+    "748.5",
+    "2.68",
+    "3,000.0",
+    "18.41",
+    "1,498.2",
+    "1.14"
+   ],
+   "text": "| Averaging | 748.5 | 2.68 | 3,000.0 | 18.41 | 1,498.2 | 1.14 | 8,612.5 |"
+  },
+  {
+   "file": "equipment/46-pr-aux2/README.md",
+   "line": 11,
+   "numbers": [
+    "-52.33",
+    "22.479",
+    "375.5",
+    "12.7",
+    "0.00",
+    "0.0000"
+   ],
+   "text": "| \u2014 | PR liquid (subcooled) to the drum valve | PR liquid line | -52.33 | 22.479 | 375.5 | 12.7 | L | 0.00 | 0.0000 / 0.0000 / 0.7314 / 0.2686 |"
+  },
+  {
+   "file": "equipment/46-pr-aux2/README.md",
+   "line": 12,
+   "numbers": [
+    "-57.50",
+    "3.109",
+    "375.5",
+    "12.7",
+    "3.39",
+    "0.0000"
+   ],
+   "text": "| \u2014 | PR after the drum valve | valve | -57.50 | 3.109 | 375.5 | 12.7 | 2P | 3.39 | 0.0000 / 0.0000 / 0.7314 / 0.2686 |"
+  },
+  {
+   "file": "equipment/46-pr-aux2/README.md",
+   "line": 24,
+   "numbers": [
+    "0.0",
+    "00 kg",
+    "0.0",
+    "00 mol",
+    "5.781 MW"
+   ],
+   "text": "Closure (drum + side exchanger as one control volume, the side duty booked to it): mass 0.0e+00 kg/s; components 0.0e+00 mol/s; side duty to saturated vapour 5."
+  },
+  {
+   "file": "equipment/46-pr-aux2/README.md",
+   "line": 37,
+   "numbers": [
+    "0.0243"
+   ],
+   "text": "| Liquid inflow Q_L (m\u00b3/s) | 0.0243 |"
+  },
+  {
+   "file": "equipment/46-pr-aux2/README.md",
+   "line": 38,
+   "numbers": [
+    "7.3"
+   ],
+   "text": "| Liquid volume of the level span V_N (m\u00b3) | 7.3 |"
+  },
+  {
+   "file": "equipment/46-pr-aux2/README.md",
+   "line": 39,
+   "numbers": [
+    "1.84",
+    "2.41"
+   ],
+   "text": "| Diameter from the liquid / from the vapour (m) | 1.84 / 2.41 (sized by the vapour velocity) |"
+  },
+  {
+   "file": "equipment/46-pr-aux2/README.md",
+   "line": 40,
+   "numbers": [
+    "2.41",
+    "7.22, 32.8"
+   ],
+   "text": "| Vessel D \u00d7 L (m), volume (m\u00b3) | 2.41 \u00d7 7.22, 32.8 |"
+  },
+  {
+   "file": "equipment/46-pr-aux2/README.md",
+   "line": 42,
+   "numbers": [
+    "300"
+   ],
+   "text": "| Time for the full liquid flow to empty the span (s) | 300 |"
+  },
+  {
+   "file": "equipment/46-pr-aux2/README.md",
+   "line": 55,
+   "numbers": [
+    "18,220.0",
+    "3.109",
+    "-39.59",
+    "-52.33",
+    "3.39",
+    "5.781"
+   ],
+   "text": "| nominal | 18,220.0 | 3.109 | -39.59 | -52.33 | 3.39 | 5.781 |"
+  },
+  {
+   "file": "equipment/46-pr-aux2/README.md",
+   "line": 56,
+   "numbers": [
+    "17,640.8",
+    "3.142",
+    "-39.32",
+    "-52.08",
+    "3.35",
+    "5.779"
+   ],
+   "text": "| Tsw9 | 17,640.8 | 3.142 | -39.32 | -52.08 | 3.35 | 5.779 |"
+  },
+  {
+   "file": "equipment/46-pr-aux2/README.md",
+   "line": 57,
+   "numbers": [
+    "18,832.1",
+    "3.073",
+    "-39.87",
+    "-52.59",
+    "3.43",
+    "5.783"
+   ],
+   "text": "| Tsw15 | 18,832.1 | 3.073 | -39.87 | -52.59 | 3.43 | 5.783 |"
+  },
+  {
+   "file": "equipment/46-pr-aux2/README.md",
+   "line": 58,
+   "numbers": [
+    "17,035.1",
+    "3.366",
+    "-37.60",
+    "-50.97",
+    "2.99",
+    "5.768"
+   ],
+   "text": "| feed-5 | 17,035.1 | 3.366 | -37.60 | -50.97 | 2.99 | 5.768 |"
+  },
+  {
+   "file": "equipment/46-pr-aux2/README.md",
+   "line": 59,
+   "numbers": [
+    "19,461.7",
+    "2.879",
+    "-41.46",
+    "-53.53",
+    "3.79",
+    "5.791"
+   ],
+   "text": "| feed+5 | 19,461.7 | 2.879 | -41.46 | -53.53 | 3.79 | 5.791 |"
+  },
+  {
+   "file": "equipment/46-pr-aux2/README.md",
+   "line": 60,
+   "numbers": [
+    "15,907.6",
+    "3.623",
+    "-35.74",
+    "-49.68",
+    "2.62",
+    "5.754"
+   ],
+   "text": "| feed-10 | 15,907.6 | 3.623 | -35.74 | -49.68 | 2.62 | 5.754 |"
+  },
+  {
+   "file": "equipment/46-pr-aux2/README.md",
+   "line": 61,
+   "numbers": [
+    "10",
+    "20,833.4",
+    "2.909",
+    "-41.21",
+    "-52.89",
+    "4.01"
+   ],
+   "text": "| feed+10 | 20,833.4 | 2.909 | -41.21 | -52.89 | 4.01 | 5.775 |"
+  },
+  {
+   "file": "equipment/46-pr-aux2/README.md",
+   "line": 69,
+   "numbers": [
+    "13",
+    "14"
+   ],
+   "text": "Level of the drum (% of span) for the holdup; drum pressure and temperature as measurements for the loops around it (the PR level pressures are the CVs of the P"
+  },
+  {
+   "file": "equipment/46-pr-aux2/README.md",
+   "line": 82,
+   "numbers": [
+    "0.800",
+    "0.200"
+   ],
+   "text": "| Vapour velocity / Souders\u2013Brown limit | 0.800 | \u2264 1 | 0.200 |"
+  },
+  {
+   "file": "equipment/46-pr-aux2/README.md",
+   "line": 83,
+   "numbers": [
+    "1.02 K"
+   ],
+   "text": "| Subcooling of the liquid outlet by the static head | 1.02 K | > 0 | \u2014 |"
+  },
+  {
+   "file": "equipment/46-pr-aux2/README.md",
+   "line": 84,
+   "numbers": [
+    "25",
+    "75 %",
+    "50 %",
+    "100 %",
+    "50 %"
+   ],
+   "text": "| Level within the span (25\u201375 % of volume) | 50 % | 0\u2013100 % of span | 50 % of span |"
+  },
+  {
+   "file": "equipment/46-pr-aux2/README.md",
+   "line": 94,
+   "numbers": [
+    "3.109",
+    "-57.50",
+    "3.39",
+    "0.0243",
+    "5.00",
+    "0.800"
+   ],
+   "text": "| nominal | 3.109 | -57.50 | 2P | 3.39 | 0.0243 | 5.00 | 0.800 | 1.02 | yes |"
+  },
+  {
+   "file": "equipment/46-pr-aux2/README.md",
+   "line": 95,
+   "numbers": [
+    "3.142",
+    "-57.22",
+    "3.35",
+    "0.0244",
+    "5.00",
+    "0.796"
+   ],
+   "text": "| Tsw9 | 3.142 | -57.22 | 2P | 3.35 | 0.0244 | 5.00 | 0.796 | 1.01 | yes |"
+  },
+  {
+   "file": "equipment/46-pr-aux2/README.md",
+   "line": 96,
+   "numbers": [
+    "3.073",
+    "-57.79",
+    "3.43",
+    "0.0243",
+    "5.01",
+    "0.804"
+   ],
+   "text": "| Tsw15 | 3.073 | -57.79 | 2P | 3.43 | 0.0243 | 5.01 | 0.804 | 1.03 | yes |"
+  },
+  {
+   "file": "equipment/46-pr-aux2/README.md",
+   "line": 97,
+   "numbers": [
+    "3.623",
+    "-53.51",
+    "2.62",
+    "0.0247",
+    "4.92",
+    "0.749"
+   ],
+   "text": "| feed-10 | 3.623 | -53.51 | 2P | 2.62 | 0.0247 | 4.92 | 0.749 | 0.90 | yes |"
+  },
+  {
+   "file": "equipment/46-pr-aux2/README.md",
+   "line": 98,
+   "numbers": [
+    "10",
+    "2.909",
+    "-59.15",
+    "4.01",
+    "0.0241",
+    "5.05"
+   ],
+   "text": "| feed+10 | 2.909 | -59.15 | 2P | 4.01 | 0.0241 | 5.05 | 0.823 | 1.08 | yes |"
+  },
+  {
+   "file": "equipment/46-pr-aux2/README.md",
+   "line": 110,
+   "numbers": [
+    "18,220.0",
+    "18,220.0",
+    "0.000"
+   ],
+   "text": "| nominal | 18,220.0 | 18,220.0 | +0.000 |"
+  },
+  {
+   "file": "equipment/46-pr-aux2/README.md",
+   "line": 111,
+   "numbers": [
+    "17,640.8",
+    "17,640.8",
+    "0.000"
+   ],
+   "text": "| Tsw9 | 17,640.8 | 17,640.8 | +0.000 |"
+  },
+  {
+   "file": "equipment/46-pr-aux2/README.md",
+   "line": 112,
+   "numbers": [
+    "18,832.1",
+    "18,832.1",
+    "0.000"
+   ],
+   "text": "| Tsw15 | 18,832.1 | 18,832.1 | +0.000 |"
+  },
+  {
+   "file": "equipment/46-pr-aux2/README.md",
+   "line": 113,
+   "numbers": [
+    "17,035.1",
+    "17,035.1",
+    "-0.000"
+   ],
+   "text": "| feed-5 | 17,035.1 | 17,035.1 | -0.000 |"
+  },
+  {
+   "file": "equipment/46-pr-aux2/README.md",
+   "line": 114,
+   "numbers": [
+    "19,461.7",
+    "19,461.7",
+    "0.000"
+   ],
+   "text": "| feed+5 | 19,461.7 | 19,461.7 | +0.000 |"
+  },
+  {
+   "file": "equipment/46-pr-aux2/README.md",
+   "line": 115,
+   "numbers": [
+    "15,907.6",
+    "15,907.4",
+    "0.149"
+   ],
+   "text": "| feed-10 | 15,907.6 | 15,907.4 | +0.149 |"
+  },
+  {
+   "file": "equipment/46-pr-aux2/README.md",
+   "line": 116,
+   "numbers": [
+    "10",
+    "20,833.4",
+    "20,833.4",
+    "0.000"
+   ],
+   "text": "| feed+10 | 20,833.4 | 20,833.4 | +0.000 |"
+  },
+  {
+   "file": "equipment/46-pr-aux2/README.md",
+   "line": 122,
+   "numbers": [
+    "5 %"
+   ],
+   "text": "| Tuning | \u03c4c (s) | Kc (mol/s per %) | \u03c4I (s) | Peak level deviation (% of span) | Time to peak (s) | Peak MV move / \u0394u0 | Settling to 5 % (s) |"
+  },
+  {
+   "file": "equipment/46-pr-aux2/README.md",
+   "line": 124,
+   "numbers": [
+    "1.5",
+    "362.75",
+    "12.0",
+    "0.099",
+    "4.5",
+    "1.28"
+   ],
+   "text": "| Tight | 1.5 | 362.75 | 12.0 | 0.099 | 4.5 | 1.28 | 30 |"
+  },
+  {
+   "file": "equipment/46-pr-aux2/README.md",
+   "line": 125,
+   "numbers": [
+    "748.5",
+    "1.45",
+    "3,000.0",
+    "18.41",
+    "1,498.2",
+    "1.14"
+   ],
+   "text": "| Averaging | 748.5 | 1.45 | 3,000.0 | 18.41 | 1,498.2 | 1.14 | 8,612.5 |"
+  },
+  {
+   "file": "equipment/47-pr-sd-mp/README.md",
+   "line": 11,
+   "numbers": [
+    "-1.33",
+    "8.561",
+    "9,529.4",
+    "322.4",
+    "100.00",
+    "0.0000"
+   ],
+   "text": "| S28 | Vapour to the suction drum | MP vapour header (td1 + td3) | -1.33 | 8.561 | 9,529.4 | 322.4 | V | 100.00 | 0.0000 / 0.0000 / 0.7314 / 0.2686 |"
+  },
+  {
+   "file": "equipment/47-pr-sd-mp/README.md",
+   "line": 19,
+   "numbers": [
+    "14",
+    "-1.33",
+    "8.561",
+    "9,529.4",
+    "322.4",
+    "100.00"
+   ],
+   "text": "| S36 | Dry vapour to the compressor | pr-k2 side inlet (equipment 14) | -1.33 | 8.561 | 9,529.4 | 322.4 | V | 100.00 | 0.0000 / 0.0000 / 0.7314 / 0.2686 |"
+  },
+  {
+   "file": "equipment/47-pr-sd-mp/README.md",
+   "line": 41,
+   "numbers": [
+    "18,220.0",
+    "8.561",
+    "-1.33",
+    "9,529.4",
+    "10.00",
+    "22.07"
+   ],
+   "text": "| nominal | 18,220.0 | 8.561 | -1.33 | 9,529.4 | 10.00 | 22.07 |"
+  },
+  {
+   "file": "equipment/47-pr-sd-mp/README.md",
+   "line": 42,
+   "numbers": [
+    "17,640.8",
+    "8.310",
+    "-2.26",
+    "9,054.4",
+    "10.00",
+    "21.59"
+   ],
+   "text": "| Tsw9 | 17,640.8 | 8.310 | -2.26 | 9,054.4 | 10.00 | 21.59 |"
+  },
+  {
+   "file": "equipment/47-pr-sd-mp/README.md",
+   "line": 43,
+   "numbers": [
+    "18,832.1",
+    "8.832",
+    "-0.35",
+    "10,043.3",
+    "10.00",
+    "22.55"
+   ],
+   "text": "| Tsw15 | 18,832.1 | 8.832 | -0.35 | 10,043.3 | 10.00 | 22.55 |"
+  },
+  {
+   "file": "equipment/47-pr-sd-mp/README.md",
+   "line": 44,
+   "numbers": [
+    "17,035.1",
+    "9.051",
+    "0.43",
+    "9,038.5",
+    "10.00",
+    "19.81"
+   ],
+   "text": "| feed-5 | 17,035.1 | 9.051 | 0.43 | 9,038.5 | 10.00 | 19.81 |"
+  },
+  {
+   "file": "equipment/47-pr-sd-mp/README.md",
+   "line": 45,
+   "numbers": [
+    "19,461.7",
+    "8.102",
+    "-3.05",
+    "10,026.3",
+    "10.00",
+    "24.52"
+   ],
+   "text": "| feed+5 | 19,461.7 | 8.102 | -3.05 | 10,026.3 | 10.00 | 24.52 |"
+  },
+  {
+   "file": "equipment/47-pr-sd-mp/README.md",
+   "line": 46,
+   "numbers": [
+    "15,907.6",
+    "9.599",
+    "2.31",
+    "8,570.0",
+    "10.00",
+    "17.71"
+   ],
+   "text": "| feed-10 | 15,907.6 | 9.599 | 2.31 | 8,570.0 | 10.00 | 17.71 |"
+  },
+  {
+   "file": "equipment/47-pr-sd-mp/README.md",
+   "line": 47,
+   "numbers": [
+    "10",
+    "20,833.4",
+    "8.085",
+    "-3.12",
+    "10,413.3",
+    "10.00"
+   ],
+   "text": "| feed+10 | 20,833.4 | 8.085 | -3.12 | 10,413.3 | 10.00 | 25.52 |"
+  },
+  {
+   "file": "equipment/47-pr-sd-mp/README.md",
+   "line": 67,
+   "numbers": [
+    "10.00 K",
+    "0 K",
+    "10 K",
+    "10.00 K",
+    "0 K"
+   ],
+   "text": "| Superheat at the inlet (no liquid into the compressor) | 10.00 K | > 0 K (v10: \u2265 10 K) | 10.00 K (0 K against the v10 bound) |"
+  },
+  {
+   "file": "equipment/47-pr-sd-mp/README.md",
+   "line": 68,
+   "numbers": [
+    "0.800",
+    "0.200"
+   ],
+   "text": "| Vapour velocity / Souders\u2013Brown limit | 0.800 | \u2264 1 | 0.200 |"
+  },
+  {
+   "file": "equipment/47-pr-sd-mp/README.md",
+   "line": 79,
+   "numbers": [
+    "8.561",
+    "-1.33",
+    "10.00",
+    "0.800"
+   ],
+   "text": "| nominal | 8.561 | -1.33 | 10.00 | 0.800 | yes | yes |"
+  },
+  {
+   "file": "equipment/47-pr-sd-mp/README.md",
+   "line": 80,
+   "numbers": [
+    "8.310",
+    "-2.26",
+    "10.00",
+    "0.770"
+   ],
+   "text": "| Tsw9 | 8.310 | -2.26 | 10.00 | 0.770 | yes | yes |"
+  },
+  {
+   "file": "equipment/47-pr-sd-mp/README.md",
+   "line": 81,
+   "numbers": [
+    "8.832",
+    "-0.35",
+    "10.00",
+    "0.832"
+   ],
+   "text": "| Tsw15 | 8.832 | -0.35 | 10.00 | 0.832 | yes | yes |"
+  },
+  {
+   "file": "equipment/47-pr-sd-mp/README.md",
+   "line": 82,
+   "numbers": [
+    "9.599",
+    "2.31",
+    "10.00",
+    "0.686"
+   ],
+   "text": "| feed-10 | 9.599 | 2.31 | 10.00 | 0.686 | yes | yes |"
+  },
+  {
+   "file": "equipment/47-pr-sd-mp/README.md",
+   "line": 83,
+   "numbers": [
+    "10",
+    "8.085",
+    "-3.12",
+    "10.00",
+    "0.895"
+   ],
+   "text": "| feed+10 | 8.085 | -3.12 | 10.00 | 0.895 | yes | yes |"
+  },
+  {
+   "file": "equipment/47-pr-sd-mp/README.md",
+   "line": 95,
+   "numbers": [
+    "18,220.0",
+    "18,220.0",
+    "0.000"
+   ],
+   "text": "| nominal | 18,220.0 | 18,220.0 | +0.000 |"
+  },
+  {
+   "file": "equipment/47-pr-sd-mp/README.md",
+   "line": 96,
+   "numbers": [
+    "17,640.8",
+    "17,640.8",
+    "0.000"
+   ],
+   "text": "| Tsw9 | 17,640.8 | 17,640.8 | +0.000 |"
+  },
+  {
+   "file": "equipment/47-pr-sd-mp/README.md",
+   "line": 97,
+   "numbers": [
+    "18,832.1",
+    "18,832.1",
+    "0.000"
+   ],
+   "text": "| Tsw15 | 18,832.1 | 18,832.1 | +0.000 |"
+  },
+  {
+   "file": "equipment/47-pr-sd-mp/README.md",
+   "line": 98,
+   "numbers": [
+    "17,035.1",
+    "17,035.1",
+    "-0.000"
+   ],
+   "text": "| feed-5 | 17,035.1 | 17,035.1 | -0.000 |"
+  },
+  {
+   "file": "equipment/47-pr-sd-mp/README.md",
+   "line": 99,
+   "numbers": [
+    "19,461.7",
+    "19,461.7",
+    "0.000"
+   ],
+   "text": "| feed+5 | 19,461.7 | 19,461.7 | +0.000 |"
+  },
+  {
+   "file": "equipment/47-pr-sd-mp/README.md",
+   "line": 100,
+   "numbers": [
+    "15,907.6",
+    "15,907.4",
+    "0.149"
+   ],
+   "text": "| feed-10 | 15,907.6 | 15,907.4 | +0.149 |"
+  },
+  {
+   "file": "equipment/47-pr-sd-mp/README.md",
+   "line": 101,
+   "numbers": [
+    "10",
+    "20,833.4",
+    "20,833.4",
+    "0.000"
+   ],
+   "text": "| feed+10 | 20,833.4 | 20,833.4 | +0.000 |"
+  },
+  {
+   "file": "equipment/47-pr-sd-mp/README.md",
+   "line": 103,
+   "numbers": [
+    "-1.332",
+    "-1.332 \u00b0C",
+    "8.5612",
+    "8.5612 bar",
+    "9,529.4",
+    "9,529.4 mol"
+   ],
+   "text": "Inlet against the stream map (S28): T -1.332 vs -1.332 \u00b0C, P 8.5612 vs 8.5612 bar a, F 9,529.4 vs 9,529.4 mol/s, vapour fraction 100.000 vs 100.000 %."
+  },
+  {
+   "file": "equipment/47-pr-sd-mp/README.md",
+   "line": 111,
+   "numbers": [
+    "1.5",
+    "712.9",
+    "1.92",
+    "0.5612",
+    "2.5",
+    "1.04"
+   ],
+   "text": "| Tight | 1.5 | 712.9 | 1.92 | 0.5612 | 2.5 | 1.04 |"
+  },
+  {
+   "file": "equipment/47-pr-sd-mp/README.md",
+   "line": 112,
+   "numbers": [
+    "7.5",
+    "237.6",
+    "1.92",
+    "0.6474",
+    "3.7",
+    "1.00"
+   ],
+   "text": "| Smooth | 7.5 | 237.6 | 1.92 | 0.6474 | 3.7 | 1.00 |"
+  },
+  {
+   "file": "equipment/47-pr-sd-mp/README.md",
+   "line": 113,
+   "numbers": [
+    "1.5",
+    "31,210.4",
+    "12.00",
+    "0.0291",
+    "4.5",
+    "1.24"
+   ],
+   "text": "| Tight, drum volume added | 1.5 | 31,210.4 | 12.00 | 0.0291 | 4.5 | 1.24 |"
+  },
+  {
+   "file": "equipment/47-pr-sd-mp/README.md",
+   "line": 131,
+   "numbers": [
+    "10 K"
+   ],
+   "text": "| 9 | Feasibility over the disturbance set | 5/5 cases dry with superheat \u2265 10 K | Partial | v10 cases |"
+  },
+  {
+   "file": "equipment/48-pr-sd-lp/README.md",
+   "line": 19,
+   "numbers": [
+    "13",
+    "-31.22",
+    "2.909",
+    "5,447.0",
+    "184.3",
+    "100.00"
+   ],
+   "text": "| S35 | Dry vapour to the compressor | pr-k1 (equipment 13) | -31.22 | 2.909 | 5,447.0 | 184.3 | V | 100.00 | 0.0000 / 0.0000 / 0.7314 / 0.2686 |"
+  },
+  {
+   "file": "equipment/48-pr-sd-lp/README.md",
+   "line": 41,
+   "numbers": [
+    "18,220.0",
+    "2.909",
+    "-31.22",
+    "5,447.0",
+    "10.00",
+    "35.62"
+   ],
+   "text": "| nominal | 18,220.0 | 2.909 | -31.22 | 5,447.0 | 10.00 | 35.62 |"
+  },
+  {
+   "file": "equipment/48-pr-sd-lp/README.md",
+   "line": 42,
+   "numbers": [
+    "17,640.8",
+    "2.942",
+    "-30.94",
+    "5,309.6",
+    "10.00",
+    "34.35"
+   ],
+   "text": "| Tsw9 | 17,640.8 | 2.942 | -30.94 | 5,309.6 | 10.00 | 34.35 |"
+  },
+  {
+   "file": "equipment/48-pr-sd-lp/README.md",
+   "line": 43,
+   "numbers": [
+    "18,832.1",
+    "2.873",
+    "-31.52",
+    "5,595.3",
+    "10.00",
+    "37.02"
+   ],
+   "text": "| Tsw15 | 18,832.1 | 2.873 | -31.52 | 5,595.3 | 10.00 | 37.02 |"
+  },
+  {
+   "file": "equipment/48-pr-sd-lp/README.md",
+   "line": 44,
+   "numbers": [
+    "17,035.1",
+    "3.166",
+    "-29.13",
+    "5,086.7",
+    "10.00",
+    "30.70"
+   ],
+   "text": "| feed-5 | 17,035.1 | 3.166 | -29.13 | 5,086.7 | 10.00 | 30.70 |"
+  },
+  {
+   "file": "equipment/48-pr-sd-lp/README.md",
+   "line": 45,
+   "numbers": [
+    "19,461.7",
+    "2.679",
+    "-33.19",
+    "5,808.4",
+    "10.00",
+    "41.04"
+   ],
+   "text": "| feed+5 | 19,461.7 | 2.679 | -33.19 | 5,808.4 | 10.00 | 41.04 |"
+  },
+  {
+   "file": "equipment/48-pr-sd-lp/README.md",
+   "line": 46,
+   "numbers": [
+    "15,907.6",
+    "3.423",
+    "-27.18",
+    "4,680.7",
+    "10.00",
+    "26.24"
+   ],
+   "text": "| feed-10 | 15,907.6 | 3.423 | -27.18 | 4,680.7 | 10.00 | 26.24 |"
+  },
+  {
+   "file": "equipment/48-pr-sd-lp/README.md",
+   "line": 47,
+   "numbers": [
+    "10",
+    "20,833.4",
+    "2.709",
+    "-32.93",
+    "6,218.1",
+    "10.00"
+   ],
+   "text": "| feed+10 | 20,833.4 | 2.709 | -32.93 | 6,218.1 | 10.00 | 43.48 |"
+  },
+  {
+   "file": "equipment/48-pr-sd-lp/README.md",
+   "line": 67,
+   "numbers": [
+    "10.00 K",
+    "0 K",
+    "10 K",
+    "10.00 K",
+    "0 K"
+   ],
+   "text": "| Superheat at the inlet (no liquid into the compressor) | 10.00 K | > 0 K (v10: \u2265 10 K) | 10.00 K (0 K against the v10 bound) |"
+  },
+  {
+   "file": "equipment/48-pr-sd-lp/README.md",
+   "line": 68,
+   "numbers": [
+    "0.800",
+    "0.200"
+   ],
+   "text": "| Vapour velocity / Souders\u2013Brown limit | 0.800 | \u2264 1 | 0.200 |"
+  },
+  {
+   "file": "equipment/48-pr-sd-lp/README.md",
+   "line": 79,
+   "numbers": [
+    "2.909",
+    "-31.22",
+    "10.00",
+    "0.800"
+   ],
+   "text": "| nominal | 2.909 | -31.22 | 10.00 | 0.800 | yes | yes |"
+  },
+  {
+   "file": "equipment/48-pr-sd-lp/README.md",
+   "line": 80,
+   "numbers": [
+    "2.942",
+    "-30.94",
+    "10.00",
+    "0.776"
+   ],
+   "text": "| Tsw9 | 2.942 | -30.94 | 10.00 | 0.776 | yes | yes |"
+  },
+  {
+   "file": "equipment/48-pr-sd-lp/README.md",
+   "line": 81,
+   "numbers": [
+    "2.873",
+    "-31.52",
+    "10.00",
+    "0.826"
+   ],
+   "text": "| Tsw15 | 2.873 | -31.52 | 10.00 | 0.826 | yes | yes |"
+  },
+  {
+   "file": "equipment/48-pr-sd-lp/README.md",
+   "line": 82,
+   "numbers": [
+    "3.423",
+    "-27.18",
+    "10.00",
+    "0.641"
+   ],
+   "text": "| feed-10 | 3.423 | -27.18 | 10.00 | 0.641 | yes | yes |"
+  },
+  {
+   "file": "equipment/48-pr-sd-lp/README.md",
+   "line": 83,
+   "numbers": [
+    "10",
+    "2.709",
+    "-32.93",
+    "10.00",
+    "0.942"
+   ],
+   "text": "| feed+10 | 2.709 | -32.93 | 10.00 | 0.942 | yes | yes |"
+  },
+  {
+   "file": "equipment/48-pr-sd-lp/README.md",
+   "line": 95,
+   "numbers": [
+    "18,220.0",
+    "18,220.0",
+    "0.000"
+   ],
+   "text": "| nominal | 18,220.0 | 18,220.0 | +0.000 |"
+  },
+  {
+   "file": "equipment/48-pr-sd-lp/README.md",
+   "line": 96,
+   "numbers": [
+    "17,640.8",
+    "17,640.8",
+    "0.000"
+   ],
+   "text": "| Tsw9 | 17,640.8 | 17,640.8 | +0.000 |"
+  },
+  {
+   "file": "equipment/48-pr-sd-lp/README.md",
+   "line": 97,
+   "numbers": [
+    "18,832.1",
+    "18,832.1",
+    "0.000"
+   ],
+   "text": "| Tsw15 | 18,832.1 | 18,832.1 | +0.000 |"
+  },
+  {
+   "file": "equipment/48-pr-sd-lp/README.md",
+   "line": 98,
+   "numbers": [
+    "17,035.1",
+    "17,035.1",
+    "-0.000"
+   ],
+   "text": "| feed-5 | 17,035.1 | 17,035.1 | -0.000 |"
+  },
+  {
+   "file": "equipment/48-pr-sd-lp/README.md",
+   "line": 99,
+   "numbers": [
+    "19,461.7",
+    "19,461.7",
+    "0.000"
+   ],
+   "text": "| feed+5 | 19,461.7 | 19,461.7 | +0.000 |"
+  },
+  {
+   "file": "equipment/48-pr-sd-lp/README.md",
+   "line": 100,
+   "numbers": [
+    "15,907.6",
+    "15,907.4",
+    "0.149"
+   ],
+   "text": "| feed-10 | 15,907.6 | 15,907.4 | +0.149 |"
+  },
+  {
+   "file": "equipment/48-pr-sd-lp/README.md",
+   "line": 101,
+   "numbers": [
+    "10",
+    "20,833.4",
+    "20,833.4",
+    "0.000"
+   ],
+   "text": "| feed+10 | 20,833.4 | 20,833.4 | +0.000 |"
+  },
+  {
+   "file": "equipment/48-pr-sd-lp/README.md",
+   "line": 103,
+   "numbers": [
+    "-31.217",
+    "-31.217 \u00b0C",
+    "2.9085",
+    "2.9085 bar",
+    "5,447.0",
+    "5,447.0 mol"
+   ],
+   "text": "Inlet against the stream map (S31): T -31.217 vs -31.217 \u00b0C, P 2.9085 vs 2.9085 bar a, F 5,447.0 vs 5,447.0 mol/s, vapour fraction 100.000 vs 100.000 %."
+  },
+  {
+   "file": "equipment/48-pr-sd-lp/README.md",
+   "line": 111,
+   "numbers": [
+    "1.5",
+    "743.0",
+    "1.19",
+    "0.2290",
+    "2.1",
+    "1.04"
+   ],
+   "text": "| Tight | 1.5 | 743.0 | 1.19 | 0.2290 | 2.1 | 1.04 |"
+  },
+  {
+   "file": "equipment/48-pr-sd-lp/README.md",
+   "line": 112,
+   "numbers": [
+    "7.5",
+    "247.7",
+    "1.19",
+    "0.2470",
+    "2.8",
+    "1.00"
+   ],
+   "text": "| Smooth | 7.5 | 247.7 | 1.19 | 0.2470 | 2.8 | 1.00 |"
+  },
+  {
+   "file": "equipment/48-pr-sd-lp/README.md",
+   "line": 113,
+   "numbers": [
+    "1.5",
+    "28,038.2",
+    "12.00",
+    "0.0181",
+    "4.4",
+    "1.21"
+   ],
+   "text": "| Tight, drum volume added | 1.5 | 28,038.2 | 12.00 | 0.0181 | 4.4 | 1.21 |"
+  },
+  {
+   "file": "equipment/48-pr-sd-lp/README.md",
+   "line": 131,
+   "numbers": [
+    "10 K"
+   ],
+   "text": "| 9 | Feasibility over the disturbance set | 5/5 cases dry with superheat \u2265 10 K | Partial | v10 cases |"
+  },
+  {
+   "file": "equipment/49-lr-sd/README.md",
+   "line": 11,
+   "numbers": [
+    "-60.37",
+    "2.063",
+    "5,605.2",
+    "164.0",
+    "100.00",
+    "0.0000"
+   ],
+   "text": "| S47 | Vapour to the suction drum | lchx shell outlet | -60.37 | 2.063 | 5,605.2 | 164.0 | V | 100.00 | 0.0000 / 0.0912 / 0.8756 / 0.0332 |"
+  },
+  {
+   "file": "equipment/49-lr-sd/README.md",
+   "line": 19,
+   "numbers": [
+    "15",
+    "-60.37",
+    "2.063",
+    "5,605.2",
+    "164.0",
+    "100.00"
+   ],
+   "text": "| S48 | Dry vapour to the compressor | lr-k (equipment 15) | -60.37 | 2.063 | 5,605.2 | 164.0 | V | 100.00 | 0.0000 / 0.0912 / 0.8756 / 0.0332 |"
+  },
+  {
+   "file": "equipment/49-lr-sd/README.md",
+   "line": 41,
+   "numbers": [
+    "18,220.0",
+    "2.063",
+    "-60.37",
+    "5,605.2",
+    "10.00",
+    "46.08"
+   ],
+   "text": "| nominal | 18,220.0 | 2.063 | -60.37 | 5,605.2 | 10.00 | 46.08 |"
+  },
+  {
+   "file": "equipment/49-lr-sd/README.md",
+   "line": 42,
+   "numbers": [
+    "17,640.8",
+    "2.051",
+    "-60.50",
+    "5,667.4",
+    "10.00",
+    "46.86"
+   ],
+   "text": "| Tsw9 | 17,640.8 | 2.051 | -60.50 | 5,667.4 | 10.00 | 46.86 |"
+  },
+  {
+   "file": "equipment/49-lr-sd/README.md",
+   "line": 43,
+   "numbers": [
+    "18,832.1",
+    "2.076",
+    "-60.25",
+    "5,540.3",
+    "10.00",
+    "45.29"
+   ],
+   "text": "| Tsw15 | 18,832.1 | 2.076 | -60.25 | 5,540.3 | 10.00 | 45.29 |"
+  },
+  {
+   "file": "equipment/49-lr-sd/README.md",
+   "line": 44,
+   "numbers": [
+    "17,035.1",
+    "2.105",
+    "-59.96",
+    "5,550.3",
+    "10.00",
+    "44.78"
+   ],
+   "text": "| feed-5 | 17,035.1 | 2.105 | -59.96 | 5,550.3 | 10.00 | 44.78 |"
+  },
+  {
+   "file": "equipment/49-lr-sd/README.md",
+   "line": 45,
+   "numbers": [
+    "19,461.7",
+    "2.027",
+    "-60.74",
+    "5,659.7",
+    "10.00",
+    "47.31"
+   ],
+   "text": "| feed+5 | 19,461.7 | 2.027 | -60.74 | 5,659.7 | 10.00 | 47.31 |"
+  },
+  {
+   "file": "equipment/49-lr-sd/README.md",
+   "line": 46,
+   "numbers": [
+    "15,907.6",
+    "2.161",
+    "-59.41",
+    "5,447.0",
+    "10.00",
+    "42.89"
+   ],
+   "text": "| feed-10 | 15,907.6 | 2.161 | -59.41 | 5,447.0 | 10.00 | 42.89 |"
+  },
+  {
+   "file": "equipment/49-lr-sd/README.md",
+   "line": 47,
+   "numbers": [
+    "10",
+    "20,833.4",
+    "2.168",
+    "-59.34",
+    "5,813.7",
+    "10.00"
+   ],
+   "text": "| feed+10 | 20,833.4 | 2.168 | -59.34 | 5,813.7 | 10.00 | 45.64 |"
+  },
+  {
+   "file": "equipment/49-lr-sd/README.md",
+   "line": 67,
+   "numbers": [
+    "10.00 K",
+    "0 K",
+    "10 K",
+    "10.00 K",
+    "0 K"
+   ],
+   "text": "| Superheat at the inlet (no liquid into the compressor) | 10.00 K | > 0 K (v10: \u2265 10 K) | 10.00 K (0 K against the v10 bound) |"
+  },
+  {
+   "file": "equipment/49-lr-sd/README.md",
+   "line": 68,
+   "numbers": [
+    "0.800",
+    "0.200"
+   ],
+   "text": "| Vapour velocity / Souders\u2013Brown limit | 0.800 | \u2264 1 | 0.200 |"
+  },
+  {
+   "file": "equipment/49-lr-sd/README.md",
+   "line": 79,
+   "numbers": [
+    "2.063",
+    "-60.37",
+    "10.00",
+    "0.800"
+   ],
+   "text": "| nominal | 2.063 | -60.37 | 10.00 | 0.800 | yes | yes |"
+  },
+  {
+   "file": "equipment/49-lr-sd/README.md",
+   "line": 80,
+   "numbers": [
+    "2.051",
+    "-60.50",
+    "10.00",
+    "0.811"
+   ],
+   "text": "| Tsw9 | 2.051 | -60.50 | 10.00 | 0.811 | yes | yes |"
+  },
+  {
+   "file": "equipment/49-lr-sd/README.md",
+   "line": 81,
+   "numbers": [
+    "2.076",
+    "-60.25",
+    "10.00",
+    "0.789"
+   ],
+   "text": "| Tsw15 | 2.076 | -60.25 | 10.00 | 0.789 | yes | yes |"
+  },
+  {
+   "file": "equipment/49-lr-sd/README.md",
+   "line": 82,
+   "numbers": [
+    "2.161",
+    "-59.41",
+    "10.00",
+    "0.762"
+   ],
+   "text": "| feed-10 | 2.161 | -59.41 | 10.00 | 0.762 | yes | yes |"
+  },
+  {
+   "file": "equipment/49-lr-sd/README.md",
+   "line": 83,
+   "numbers": [
+    "10",
+    "2.168",
+    "-59.34",
+    "10.00",
+    "0.812"
+   ],
+   "text": "| feed+10 | 2.168 | -59.34 | 10.00 | 0.812 | yes | yes |"
+  },
+  {
+   "file": "equipment/49-lr-sd/README.md",
+   "line": 95,
+   "numbers": [
+    "18,220.0",
+    "18,220.0",
+    "0.000"
+   ],
+   "text": "| nominal | 18,220.0 | 18,220.0 | +0.000 |"
+  },
+  {
+   "file": "equipment/49-lr-sd/README.md",
+   "line": 96,
+   "numbers": [
+    "17,640.8",
+    "17,640.8",
+    "0.000"
+   ],
+   "text": "| Tsw9 | 17,640.8 | 17,640.8 | +0.000 |"
+  },
+  {
+   "file": "equipment/49-lr-sd/README.md",
+   "line": 97,
+   "numbers": [
+    "18,832.1",
+    "18,832.1",
+    "0.000"
+   ],
+   "text": "| Tsw15 | 18,832.1 | 18,832.1 | +0.000 |"
+  },
+  {
+   "file": "equipment/49-lr-sd/README.md",
+   "line": 98,
+   "numbers": [
+    "17,035.1",
+    "17,035.1",
+    "-0.000"
+   ],
+   "text": "| feed-5 | 17,035.1 | 17,035.1 | -0.000 |"
+  },
+  {
+   "file": "equipment/49-lr-sd/README.md",
+   "line": 99,
+   "numbers": [
+    "19,461.7",
+    "19,461.7",
+    "0.000"
+   ],
+   "text": "| feed+5 | 19,461.7 | 19,461.7 | +0.000 |"
+  },
+  {
+   "file": "equipment/49-lr-sd/README.md",
+   "line": 100,
+   "numbers": [
+    "15,907.6",
+    "15,907.4",
+    "0.149"
+   ],
+   "text": "| feed-10 | 15,907.6 | 15,907.4 | +0.149 |"
+  },
+  {
+   "file": "equipment/49-lr-sd/README.md",
+   "line": 101,
+   "numbers": [
+    "10",
+    "20,833.4",
+    "20,833.4",
+    "0.000"
+   ],
+   "text": "| feed+10 | 20,833.4 | 20,833.4 | +0.000 |"
+  },
+  {
+   "file": "equipment/49-lr-sd/README.md",
+   "line": 103,
+   "numbers": [
+    "-60.375",
+    "-60.375 \u00b0C",
+    "2.0630",
+    "2.0630 bar",
+    "5,605.2",
+    "5,605.2 mol"
+   ],
+   "text": "Inlet against the stream map (S47): T -60.375 vs -60.375 \u00b0C, P 2.0630 vs 2.0630 bar a, F 5,605.2 vs 5,605.2 mol/s, vapour fraction 100.000 vs 100.000 %."
+  },
+  {
+   "file": "equipment/49-lr-sd/README.md",
+   "line": 111,
+   "numbers": [
+    "1.5",
+    "833.3",
+    "0.92",
+    "0.1754",
+    "1.9",
+    "1.04"
+   ],
+   "text": "| Tight | 1.5 | 833.3 | 0.92 | 0.1754 | 1.9 | 1.04 |"
+  },
+  {
+   "file": "equipment/49-lr-sd/README.md",
+   "line": 112,
+   "numbers": [
+    "7.5",
+    "277.8",
+    "0.92",
+    "0.1839",
+    "2.5",
+    "1.00"
+   ],
+   "text": "| Smooth | 7.5 | 277.8 | 0.92 | 0.1839 | 2.5 | 1.00 |"
+  }
+ ],
+ "fail": [
+  "python3 -I equipment/tools/ws2e/drum.py"
+ ],
+ "verdict": "FAIL"
+}

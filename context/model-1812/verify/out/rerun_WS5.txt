@@ -1,0 +1,33 @@
+WS5: 1 result paths, 13 JSON files, 2 Markdown paths
+  rerun FAIL rc=0 287.0 s  python3 -I model/emulator/compare.py
+      model/emulator/results/compare.json: 31 differences, e.g. [['/cases[0]/s', 8.593117475509644, 8.536892890930176], ['/cases[1]/s', 9.181554317474365, 8.533457517623901], ['/cases[2]/s', 9.435060501098633, 8.92409372329712]]
+  rerun FAIL rc=0 36.6 s  python3 -I model/emulator/steps.py
+      model/emulator/results/steps.json: 1 differences, e.g. [['/run_s', 36.51718473434448, 37.16314363479614]]
+  rerun FAIL rc=0 31.1 s  bash model/emulator/bench_jetson.sh 5 60
+      model/emulator/results/bench_vm.json: 51 differences, e.g. [['/info/load_after[0]', 6.39453125, 1.41796875], ['/info/load_after[1]', 5.9794921875, 2.2744140625], ['/info/load_after[2]', 3.98486328125, 3.396484375]]
+      model/emulator/results/bench_vm_h01.json: 24 differences, e.g. [['/info/load_after[0]', 6.443359375, 1.625], ['/info/load_after[1]', 5.99658203125, 2.30322265625], ['/info/load_after[2]', 4.00146484375, 3.39990234375]]
+  rerun ok   rc=0 21.5 s  python3 -m pytest -q -p no:cacheprovider model/emulator/tests
+  rerun ok   rc=0 63.1 s  python3 -I model/emulator/soak.py
+  negative losses: 0   base-J mismatches: 0   J below J*: 10 (review)   closure fields: 37, failing 0
+    J_below_Jstar: ['model/emulator/data/v10_geo.json', '/cases[0]/J', 17926.55186793841, -293.4002455352129]
+    J_below_Jstar: ['model/emulator/data/v10_geo.json', '/cases[1]/J', 17640.935373122167, -579.016740351457]
+    J_below_Jstar: ['model/emulator/data/v10_geo.json', '/cases[4]/J', 17556.283497549295, -663.6686159243291]
+    J_below_Jstar: ['model/emulator/data/v10_geo.json', '/cases[11]/J', 18135.556692848346, -84.39542062527835]
+    J_below_Jstar: ['model/emulator/data/v10_geo.json', '/cases[13]/J', 18218.964113616938, -0.9879998566866561]
+    J_below_Jstar: ['model/emulator/data/v10_opt.json', '/cases[0]/J', 17926.470941300442, -293.48117217318213]
+    J_below_Jstar: ['model/emulator/data/v10_opt.json', '/cases[1]/J', 17640.77221939959, -579.1798940740337]
+    J_below_Jstar: ['model/emulator/data/v10_opt.json', '/cases[4]/J', 17035.964558045853, -1183.9875554277714]
+  Markdown lines with numbers and no source marker (heuristic): 171
+    context/model-1812/WS5.md:3  ['25']  | A dynamic emulator of Hammerfest LNG System 25 (PR, LR, SR) that runs on the plant board i
+    context/model-1812/WS5.md:12  ['18,219.95 USD', '139.519 MW']  | (J 18,219.95 USD/h, W 139.519 MW). No v10 file is written.
+    context/model-1812/WS5.md:26  ['0.5 bar', '0.5 bar']  | | PR condenser | accumulator delivers liquid at ≤ bubble point at Ph − 0.5 bar (the v10 `p
+    context/model-1812/WS5.md:33  ['0.1', '0.05']  | Integration: fixed step dt (default 0.1 s), explicit Euler substeps h ≤ 0.05 s; a substep 
+    context/model-1812/WS5.md:34  ['2 K', '5 %']  | than 2 K or an inventory by more than 5 % is split in two, up to three levels.
+    context/model-1812/WS5.md:38  ['100', '310 K', '0.5 K', '0.5 bar', '0.1 bar']  | T grid 100–310 K, 0.5 K; P rows 0.5 bar (hot side) and 0.1 bar (cold side, with dew and bu
+    context/model-1812/WS5.md:45  ['0.0008', '0.004', '0.0025', '0.010']  | | hot.ng | 0.0008 / 0.004 | 0.0025 / 0.010 |
+    context/model-1812/WS5.md:46  ['0.009', '0.010', '0.39', '2.15']  | | hot.pr | 0.009 / 0.010 | 0.39 / 2.15 |
+    context/model-1812/WS5.md:47  ['0.051', '0.057', '0.10', '0.54']  | | hot.lr | 0.051 / 0.057 | 0.10 / 0.54 |
+    context/model-1812/WS5.md:48  ['0.002', '0.001', '0.05', '0.17']  | | hot.sr | 0.002 / 0.001 | 0.05 / 0.17 |
+    context/model-1812/WS5.md:49  ['0.007', '0.008', '0.37', '1.90']  | | cold.prMP | 0.007 / 0.008 | 0.37 / 1.90 |
+    context/model-1812/WS5.md:50  ['0.027', '0.045', '0.37', '1.45']  | | cold.prLP | 0.027 / 0.045 | 0.37 / 1.45 |
+FAIL -> context/model-1812/verify/out/WS5/check.json

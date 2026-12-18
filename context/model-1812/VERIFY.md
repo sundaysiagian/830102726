@@ -80,15 +80,15 @@ STATUS.md do not describe the current data (7b).
 
 | WS | Scope (PLAN §2) | Result | Evidence |
 |---|---|---|---|
-| WS1 | ratio controls, composition in the plant optimum | not yet verified | |
+| WS1 | ratio controls, composition in the plant optimum | PASS with notes (round 3) | below |
 | WS2a | FF-1/2/3 units | PASS with notes (round 2) | below |
 | WS2b | compressors and motors | PASS with notes (round 2) | below |
 | WS2c | seawater coolers | not yet verified | |
 | WS2d | expander, bypass, JT, level valves | not yet verified | |
-| WS2e | drums, separators, accumulator | not yet verified | |
+| WS2e | drums, separators, accumulator | PASS with notes after one fix: stored drum outputs stale (round 3) | below |
 | WS3 | superposition of costs | not yet verified | |
 | WS4 | SOC with noise and back-off | not yet verified | |
-| WS5 | plant emulator | not yet verified | |
+| WS5 | plant emulator | PASS with notes; warm reference cases to add (round 3) | below |
 | WS6 | open data items | PASS with notes (round 2) | below; warm-seawater conflict decided for WS6 |
 
 For each row a later round runs `check_ws.py <WS> --rerun` with the commands from the workstream's final answer in
@@ -174,6 +174,70 @@ Every start-rule solve: max violation ≤ 3.0e-9, PR liquid at the condenser, PR
 disturbance. **WS5's reference set should add the warm cases** (Tsw 15 fixed geometry 18,832.73; Tsw 15 with feed −5 %
 17,620.85; Tsw 12.5), solved with the start rule, and WS5.md §2.2 and §3 should drop the infeasibility statement.
 
+### Round 3 (18 Dec 2026)
+
+Reruns as in round 2. `verify/rerun_subset.py` reruns chosen entries of `verify/ws_commands.json` one at a time
+through `check_ws.rerun` (stored bytes copied to `out/<WS>_<tag>/ref/` first and put back after each command);
+`git status` of every rerun path is clean afterwards. `model/v10/results/ws1/multistart_Bhold.json` (overwritten by an
+interrupted round-2 rerun and restored) is byte-identical to git HEAD (d08be00) and to the round-2 reference copy.
+
+#### WS1 · ratio controls and composition in the plant optimum (`WS1.md`, `model/v10/ws1_*.py`, `results/ws1/`)
+
+| Item | Check | Result | Evidence |
+|---|---|---|---|
+| 1a | `opt A`, `opt Bhold`, `opt B` from a clean process | PASS | round-2 logs `out/WS1/rerun_0..2.log`: ΔJ vs v10 +0.112108 / −163.253227 / −30.673127 USD/h = stored `dJ_vs_v10` within 1e-9; `opt B` ends at the from-base point 18,189.28 as WS1.md says. |
+| 1b | `states`, `ws1_soc.py Bhold`, `seawater Bhold` | PASS | 2 / 67 / 427 s, 0 differences each in `composition_states.json`, `soc_Bhold.json`, `seawater_Bhold.json` (`out/WS1/rerun_subset_r3.json`). |
+| 1c | Multistart (B hold) without the 20-min rerun: two starts re-solved independently (`verify/ws1_ms2.py`) | PASS | `e06 SR` and `random 2` (seed 1812 regenerated): valid, J 18,056.698887 both, ΔJ vs stored 0.0, composition identical, dW +0.011 kW (`out/WS1/ms2.json`). Grid files not rerun; stored `grid_Bhold` + `gridfine_Bhold`: 29 of 49 valid, smallest rise +0.007 USD/h = WS1.md. |
+| 2 | Make-up component balance x_k = Σ w_kj z_j (`verify/ws1_closure.py`) | PASS | 15 optima (3 `opt_*`, 12 multistart): residual ≤ 2.8e-16, Σw − 1 ≤ 2.2e-16, min w 9.3e-10 ≥ 0, Σz − 1 ≤ 2.2e-16 (`out/WS1/closure.json`). |
+| 3 | ±0.1 composition box | PASS | Box excess 0 in all 15 optima; seawater rows: hold 0.089, free 0.036 (Tsw 9) and 0.100 (Tsw 15, on the bound, as stated). |
+| 4 | No negative loss; base unchanged | PASS | 0 negative losses. One base-J flag: `sectionsA.json` `J_fixed` 18,220.064 = the guarded fixed point (D5, +0.11 USD/h), explained. J below J*: composition free or disturbance, legitimate. All seawater/feed losses ≥ 0 (10.84, 5.00, 9.64; feed +3 % no valid held point, continuation 1.17 / 2.90 / 5.10). |
+| 5 | Numbers have a source or [ASUMSI] (22 sampled) | PASS with note | 17 of 22 sourced, [ASUMSI] or computed (Alstad, Skogestad & Hori 2009 JPC 19(1) 138–148; M, loss, R_move, analyser and ratio noise, case-B sources [ASUMSI]; ΔJ, slopes, vent states computed). Unsourced: feed composition "Jensen 2003" without page/table; FF-3 composition cited only to `basis.S27`; "Verheyleweghen & Jäschke" without year/page; the SOC disturbance magnitudes (feed ±3 %, Tin ±2 K, N2 ±0.002) cited only to `control.Local`. |
+| 6 | Decisions | PASS with note | D1–D9 each with the alternative. The B-steady figure appears as −31.26/−31.3 (best multistart, §2.1) and −30.7 (from-base point, §2.5, D3); one value with its start should be named in both places. |
+
+**WS1 verdict: PASS with notes.** Fix: (i) Jensen 2003 table/page for the feed composition and a published source (or
+[ASUMSI]) for the System 27 composition; (ii) year and page for Verheyleweghen & Jäschke and for the disturbance
+magnitudes; (iii) one B-steady number (−31.26 best point; −30.67 from the base) used consistently in §2.1, §2.5 and D3.
+
+#### WS2e · drums, separators, accumulator (`equipment/40-td1` … `52-sr-drum`, `equipment/tools/ws2e/`)
+
+| Item | Check | Result | Evidence |
+|---|---|---|---|
+| 1a | `cases.py` from a clean process | PASS | 147 s; `runs/cases.json` equal within 1e-6 (`out/rerun_WS2e.txt`). |
+| 1b | `drum.py` (13 folders) | FAIL (stale outputs) | 6 s; 10 of 13 `steps.json` equal, but `44-pr-acc`, `50-lr-drum`, `52-sr-drum` differ in `dof.mv` and `dof.holdup_without_ss_effect` (stored 1, code 0: the floating drums have no valve of their own), and 7 READMEs (44, 47–52) differ in text (suction-drum pressure gain sentence, vessel height, J_unit paragraph). The committed results predate the last change to `drum.py`/`readme.py` (f8c093a). `ss_dof` = 0 in both. |
+| 2 | Closure of every case (mass, component, energy, incl. separator reading (a)) (`verify/ws2e_check.py`) | PASS with note | Max 9.8e-7 kg/s (td3), 7.0e-5 mol/s (td3, on 8,440 mol/s), 7.9e-8 MW (sr-drum). WS2e.md states "mass ≤ 4e-8 kg/s, energy ≤ 7e-8 MW": true for the nominal separators, not over all seven cases (`out/WS2e/ws2e_check.json`). |
+| 3 | Phase and feasibility checks | PASS | 5/5 cases feasible in every unit; suction drums dry with superheat 10.000 K in every case; head subcooling ≥ 0.153 K (pr-acc, 2 m static head) > 0; lr-drum and sr-drum two-phase at entry. |
+| 4 | J of the re-solved cases vs stored case results | PASS | ΔJ < 1e-6 USD/h except feed −10 % +0.149 USD/h (stated in WS2e.md); 0 negative losses, 0 base-J mismatches; J below J*: Tsw 9 and feed −5 % (disturbances). |
+| 5 | Closing tables and sources (20 sampled) | PASS with note | 13–20 rows per README, statuses Confirmed / Partial / Not yet ([ASUMSI]). Sources checked in context: Havtil 2024 p. 9–10 (25-VD-114, 3.1 barg); US 6,253,574 B1 col. 4–5; Jensen & Skogestad 2009 IECR 48, 6652–6659; Skogestad 2003 JPC 13, 291–309; Skogestad 2006 IECR 45, 7817–7822. Seawater cited as "thinkstep (2020) p. 51": WS6 established the report year 2017. |
+| 6 | Decisions | PASS | Each with the alternative (WS2e.md, Decisions). |
+
+**WS2e verdict: PASS with notes, after one fix.** Fix: (i) rerun `python3 -I equipment/tools/ws2e/drum.py` and commit
+the 13 `steps.json` and READMEs so that the stored files match the code; (ii) state the closure bounds over all cases
+(9.8e-7 kg/s, 7.9e-8 MW) or say "nominal"; (iii) thinkstep 2017, not 2020, in the closing tables.
+
+#### WS5 · plant emulator (`model/emulator/`, `WS5.md`)
+
+Load during the reruns (1-min average, 4 vCPU shared with other jobs): 5.9–7.1 (`out/WS5/load_r3.log`, bench header
+`load_before` 5.96).
+
+| Item | Check | Result | Evidence |
+|---|---|---|---|
+| 1 | `compare.py`, `steps.py`, `bench_jetson.sh 5 60`, `pytest`, `soak.py` from a clean process | PASS | 287 / 37 / 31 / 21 / 63 s. `compare.json` and `steps.json`: every difference is a wall-clock field (`cases[i].s`, `run_s`); bench files differ only in timings and load. 12 tests pass. Soak: 2 h simulated in 62.9 s, 0 non-finite outputs, 0 NaN restores, 0 fallback steps (inputs clipped 30,000, states clipped 9,561 times: the open-loop excursions to the clip limits) (`out/rerun_WS5.txt`, `out/WS5/rerun_*.log`). |
+| 2a | Claim: mode I within 0.001 K / 0.006 bar | PASS with note | `compare.json` mode I: T_LNG −0.0011 K (WS5.md prints +0.000), Tng1–3 ≤ 0.0007 K, pressures ≤ 0.0058 bar. The bound covers T_LNG, Tng and pressures only: superheats are within 0.26 K (sh2), PR1.T2 0.26 K, PR.Tmix 0.16 K, as §2.1 lists. |
+| 2b | Claim: case-set cost error ≤ 0.28 % (fixed geometry) | PASS with note | 11 cases, max 45.4 USD/h = 0.280 % (feed −10 %), rms 20.6. 4 of the 11 v10 references (Tsw 10.5, Tsw 9, Tsw 9 with feed ±10 %) carry `v10_valid: false` (the PR-condenser flag known from WS6 Tsw 9); the table should say so. |
+| 2c | Claim: 101–116× real time at dt 0.1 s | PASS | Rerun at load 6: dt 0.1 s, substep 0.05 s, step 0.91 ms, RTF median 110.3 (best 115.2); substep 0.1 s 192.9; dt 0.01 s 19.3 (20× fails, as stated). |
+| 2d | Claim: Jetson 48–68× from Geekbench ratios | PASS with note | Arithmetic holds: (1,407–1,625)/(778–808) = 1.74–2.09; 101/2.09 = 48, 116/1.74 = 67. It is an estimate from cited single-core scores ([ASUMSI] stated), not a measurement; the Geekbench entries were not reopened here. `bench_jetson.sh` measures on the board. |
+| 2e | Claim: S03 fails against `dynamics.json`, explained | PASS | `steps.json`: sh1 t63 2.7 s vs τ 19.1 s (tau_ratio 0.16), same pattern for sh2–sh4, tc1; §2.3 explains it (distributed walls vs one lumped lag) and names the decision needed (reference τ from the emulator). |
+| 3 | `step(u, d, faults)` contract | PASS | `emu.py:640` `step(self, u=None, d=None, faults=None)` returns measured y; partial dicts hold; faults bias / noise / freeze / cut / stuck as `interface.md`; `test_signals_listed_in_interface_exist` and `test_faults` pass. |
+| 4 | `interface.md` against `hardware/desain.md` §6 | PASS with note | AI1–AI4 (T_LNG, sh4, pr.Ph, motor.lr) and their ranges (−165…−145 °C, 0…30 K, 15…30 bar, 0…40 MW; `data/calibration.json`), AO1 W_SR1, AO2 FF-1 and the 27-float D1 match. Differences for the board owner: D2 13 floats + 1 free (desain 14); desain cites D1 as "17 + 14 = 31 signals" for 27 floats; desain §5 model step 10 ms against dt 0.1 s; F1 "putus RS-485" is an I/O-layer fault, not an emulator input. |
+| 5 | Warm seawater | FAIL (round-2 adjudication) | §2.2 and §3 still say no feasible v10 point above 6 °C; `verify/warm.py` solves Tsw 15 (fixed geometry 18,832.73; feed −5 % 17,620.85) and Tsw 12.5 with the WS6 start rule. |
+| 6 | Base, losses, sources, Decisions | PASS with note | 0 negative losses, 0 base-J mismatches, 37 closure fields within tolerance. Sources: Peng & Robinson 1976, Skogestad 2003, Geekbench entries with URL; buffer volume, split gain, cooler lag [ASUMSI]. Decisions each with the alternative. |
+
+**WS5 verdict: PASS with notes.** Fix: (i) the reference set adds the warm cases solved with the WS6 start rule
+(at least Tsw 15 °C = seawater 9 °C with fixed geometry, 18,832.73 USD/h; also Tsw 15 with feed −5 % and Tsw 12.5),
+and §2.2 / §3 drop the infeasibility statement; (ii) mark the four `v10_valid: false` references in the case-set
+table; (iii) state the mode-I bound per signal group (T_LNG/Tng ≤ 0.0011 K, pressures ≤ 0.006 bar, superheats ≤ 0.26 K).
+The bench's speed claim and the step contract stand.
+
 ## Decisions
 
 - Tolerance of the bound checks · 1e-6 in model units · IPOPT's bound relaxation (1e-10 relative) leaves active
@@ -190,3 +254,11 @@ disturbance. **WS5's reference set should add the warm cases** (Tsw 15 fixed geo
   or [ASUMSI]; a repository file is neither.
 - Seawater source · FAIL although the quote is cited with URL and page in REPORT-handover · the task asks for the
   source in `context/papers/` or `context/research/`, and the quote could not be checked against the document here.
+- WS1 long reruns · multistart (≈ 20 min), grid (≈ 37 min) not rerun; two multistart starts re-solved independently
+  and the stored grid files read · the two starts reproduce J and composition exactly, and the rerun of `opt Bhold`
+  reaches the same point from the base · a full rerun would only repeat the same optimiser.
+- WS2e stale outputs · item FAIL, verdict PASS with notes after the fix · the numbers (closure, J, feasibility,
+  vessel sizes) are reproduced; only the DOF bookkeeping of three floating drums and README text lag the code ·
+  if the regenerated files changed a number, the verdict would have been FAIL.
+- WS5 rerun differences · wall-clock and load fields are not counted as differences · they change with every run on a
+  shared machine; all model outputs are identical.

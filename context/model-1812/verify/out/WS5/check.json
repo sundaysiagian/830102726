@@ -1,0 +1,2379 @@
+{
+ "ws": "WS5",
+ "time": "2026-12-18 18:40:53",
+ "results_paths": [
+  "model/emulator"
+ ],
+ "md_paths": [
+  "context/model-1812/WS5.md",
+  "model/emulator"
+ ],
+ "tol": {
+  "loss": 0.001,
+  "J": 0.01,
+  "energy_MW": 0.001,
+  "rel": 1e-05,
+  "kW": 1.0,
+  "violation": 1e-06
+ },
+ "rerun": [
+  {
+   "cmd": "python3 -I model/emulator/compare.py",
+   "rc": 0,
+   "seconds": 287.0,
+   "outputs": [
+    {
+     "file": "model/emulator/results/compare.json",
+     "ndiff": 31,
+     "first": [
+      [
+       "/cases[0]/s",
+       8.593117475509644,
+       8.536892890930176
+      ],
+      [
+       "/cases[1]/s",
+       9.181554317474365,
+       8.533457517623901
+      ],
+      [
+       "/cases[2]/s",
+       9.435060501098633,
+       8.92409372329712
+      ],
+      [
+       "/cases[3]/s",
+       9.133989810943604,
+       8.8130521774292
+      ],
+      [
+       "/cases[4]/s",
+       8.606186389923096,
+       8.512399911880493
+      ],
+      [
+       "/cases[5]/s",
+       8.872759342193604,
+       8.901803255081177
+      ],
+      [
+       "/cases[6]/s",
+       9.237529277801514,
+       8.86538553237915
+      ],
+      [
+       "/cases[7]/s",
+       9.321168899536133,
+       9.363325357437134
+      ],
+      [
+       "/cases[8]/s",
+       9.303600788116455,
+       9.510005950927734
+      ],
+      [
+       "/cases[9]/s",
+       10.612895250320435,
+       11.405880689620972
+      ],
+      [
+       "/cases[10]/s",
+       11.01508903503418,
+       11.352692604064941
+      ],
+      [
+       "/cases[11]/s",
+       10.73040246963501,
+       11.332649230957031
+      ],
+      [
+       "/cases[12]/s",
+       9.542903423309326,
+       9.82023310661316
+      ],
+      [
+       "/cases[13]/s",
+       10.643170595169067,
+       10.282765865325928
+      ],
+      [
+       "/cases[14]/s",
+       9.970513820648193,
+       9.83485746383667
+      ],
+      [
+       "/cases[15]/s",
+       9.746759176254272,
+       9.098228931427002
+      ],
+      [
+       "/cases[16]/s",
+       9.824995040893555,
+       9.469545602798462
+      ],
+      [
+       "/cases[17]/s",
+       9.41556453704834,
+       9.393895149230957
+      ],
+      [
+       "/cases[18]/s",
+       9.050168752670288,
+       8.723760843276978
+      ],
+      [
+       "/cases[19]/s",
+       9.486265897750854,
+       9.428274393081665
+      ]
+     ],
+     "ok": false
+    }
+   ],
+   "ok": false,
+   "tail": " 1.326, 'LR.T2': 1.005, 'SR1.T2': 1.204, 'PR1.T2': 2.748, 'PR2.T2': 1.015, 'SR2.T2': 0.007, 'motor.pr': 0.0, 'motor.lr': 0.0, 'motor.sr': 0.0} 162.37642573710764 0.009531390205928756\noptimum, fixed geometry 11 {'T_LNG': 0.183, 'Tng1': 0.051, 'Tng2': 0.066, 'Tng3': 0.091, 'sh1': 0.451, 'sh2': 0.467, 'sh3': 0.297, 'sh4': 0.653, 'pr.Pm': 0.012, 'pr.Pl': 0.009, 'lr.Pl': 0.007, 'sr.Pm': 0.001, 'sr.Pl': 0.02, 'PR.Tmix': 0.315, 'LR.T2': 0.252, 'SR1.T2': 0.587, 'PR1.T2': 0.449, 'PR2.T2': 0.245, 'SR2.T2': 0.006, 'motor.pr': 0.0, 'motor.lr': 0.0, 'motor.sr': 0.0} 45.41040958973463 0.0027985432016817365\n"
+  },
+  {
+   "cmd": "python3 -I model/emulator/steps.py",
+   "rc": 0,
+   "seconds": 36.6,
+   "outputs": [
+    {
+     "file": "model/emulator/results/steps.json",
+     "ndiff": 1,
+     "first": [
+      [
+       "/run_s",
+       36.51718473434448,
+       37.16314363479614
+      ]
+     ],
+     "ok": false
+    }
+   ],
+   "ok": false,
+   "tail": " 0.05  t10 0.5 t63 1.5 t90 2.5\nsh4 k -0.01613 (v10 -0.01407)  tau 10.50 (v10 133.93)  theta 0.00 (v10 0.30)  rms 0.03  t10 1.0 t63 10.5 t90 40.0\ntc1 k -4.63e-07 (v10 -3.703e-07)  tau 19.00 (v10 133.93)  theta 6.00 (v10 3.97)  rms 0.03  t10 8.0 t63 25.0 t90 45.0\npc1 k 0.07772 (v10 0.09903)  tau 9.38 (v10 1.19)  theta 0.00 (v10 0.36)  rms 0.08  t10 1.8 t63 6.5 t90 31.0\npc2 k 0.03082 (v10 0.01542)  tau 0.86 (v10 0.92)  theta 0.75 (v10 0.28)  rms 0.58  t10 0.7000000000000001 t63 1.5 t90 1.8\npc3 k 0.02665 (v10 0.01237)  tau 4.54 (v10 0.99)  theta 3.56 (v10 0.30)  rms 0.05  t10 3.1 t63 8.1 t90 11.3\n"
+  },
+  {
+   "cmd": "bash model/emulator/bench_jetson.sh 5 60",
+   "rc": 0,
+   "seconds": 31.1,
+   "outputs": [
+    {
+     "file": "model/emulator/results/bench_vm.json",
+     "ndiff": 51,
+     "first": [
+      [
+       "/info/load_after[0]",
+       6.39453125,
+       1.41796875
+      ],
+      [
+       "/info/load_after[1]",
+       5.9794921875,
+       2.2744140625
+      ],
+      [
+       "/info/load_after[2]",
+       3.98486328125,
+       3.396484375
+      ],
+      [
+       "/info/load_before[0]",
+       5.95703125,
+       1.6923828125
+      ],
+      [
+       "/info/load_before[1]",
+       5.87109375,
+       2.41064453125
+      ],
+      [
+       "/info/load_before[2]",
+       3.89599609375,
+       3.4765625
+      ],
+      [
+       "/rows[0]/fallback_ms_median",
+       0.015308290166672123,
+       0.015049308833416337
+      ],
+      [
+       "/rows[0]/fallback_rtf_median",
+       653.240818610241,
+       664.4823433881186
+      ],
+      [
+       "/rows[0]/load[0]",
+       6.18896484375,
+       1.49462890625
+      ],
+      [
+       "/rows[0]/load[1]",
+       5.92724609375,
+       2.318359375
+      ],
+      [
+       "/rows[0]/load[2]",
+       3.9462890625,
+       3.4228515625
+      ],
+      [
+       "/rows[0]/ms_best",
+       0.5070181618333247,
+       0.506125231500088
+      ],
+      [
+       "/rows[0]/ms_median",
+       0.5193446403333345,
+       0.6403898014999261
+      ],
+      [
+       "/rows[0]/rtf_best",
+       19.723159351611876,
+       19.757955892381272
+      ],
+      [
+       "/rows[0]/rtf_median",
+       19.255036489029006,
+       15.615489154539814
+      ],
+      [
+       "/rows[1]/fallback_ms_median",
+       0.015553591666635686,
+       0.015323993333519564
+      ],
+      [
+       "/rows[1]/fallback_rtf_median",
+       3214.691569102716,
+       3262.857070723886
+      ],
+      [
+       "/rows[1]/load[0]",
+       6.25439453125,
+       1.45458984375
+      ],
+      [
+       "/rows[1]/load[1]",
+       5.9453125,
+       2.29638671875
+      ],
+      [
+       "/rows[1]/load[2]",
+       3.962890625,
+       3.40966796875
+      ]
+     ],
+     "ok": false
+    },
+    {
+     "file": "model/emulator/results/bench_vm_h01.json",
+     "ndiff": 24,
+     "first": [
+      [
+       "/info/load_after[0]",
+       6.443359375,
+       1.625
+      ],
+      [
+       "/info/load_after[1]",
+       5.99658203125,
+       2.30322265625
+      ],
+      [
+       "/info/load_after[2]",
+       4.00146484375,
+       3.39990234375
+      ],
+      [
+       "/info/load_before[0]",
+       6.39453125,
+       1.41796875
+      ],
+      [
+       "/info/load_before[1]",
+       5.9794921875,
+       2.2744140625
+      ],
+      [
+       "/info/load_before[2]",
+       3.98486328125,
+       3.396484375
+      ],
+      [
+       "/rows[0]/fallback_ms_median",
+       0.01588589833337058,
+       0.015815253333736717
+      ],
+      [
+       "/rows[0]/fallback_rtf_median",
+       6294.891097844674,
+       6323.009685003428
+      ],
+      [
+       "/rows[0]/load[0]",
+       6.443359375,
+       1.625
+      ],
+      [
+       "/rows[0]/load[1]",
+       5.99658203125,
+       2.30322265625
+      ],
+      [
+       "/rows[0]/load[2]",
+       4.00146484375,
+       3.39990234375
+      ],
+      [
+       "/rows[0]/ms_best",
+       0.5087474383333301,
+       0.5107850149988735
+      ],
+      [
+       "/rows[0]/ms_median",
+       0.5184168800000558,
+       0.5189145299997714
+      ],
+      [
+       "/rows[0]/rtf_best",
+       196.56118628843146,
+       195.7770824584988
+      ],
+      [
+       "/rows[0]/rtf_median",
+       192.8949535747934,
+       192.7099632381542
+      ],
+      [
+       "/rows[1]/fallback_ms_median",
+       0.015489209999941522,
+       0.016471649999706035
+      ],
+      [
+       "/rows[1]/fallback_rtf_median",
+       12912.214373796667,
+       12142.074412919736
+      ],
+      [
+       "/rows[1]/load[0]",
+       6.443359375,
+       1.625
+      ],
+      [
+       "/rows[1]/load[1]",
+       5.99658203125,
+       2.30322265625
+      ],
+      [
+       "/rows[1]/load[2]",
+       4.00146484375,
+       3.39990234375
+      ]
+     ],
+     "ok": false
+    }
+   ],
+   "ok": false,
+   "tail": "28712\n# written results/bench_vm.json\n# substep 0.1 s (accuracy: superheats within 0.1 K of a 0.01 s substep)\n# {\"cpu\": \"Intel(R) Xeon(R) Processor @ 2.30GHz\", \"board\": \"vm\", \"machine\": \"x86_64\", \"python\": \"3.13.18\", \"numpy\": \"2.4.6\", \"ncpu\": 4, \"ncell\": 20, \"load_before\": [6.39453125, 5.9794921875, 3.98486328125], \"h\": 0.1}\ndt 0.100 s  step 0.518 ms (best 0.509)  RTF median 192.9 best 196.6  10x PASS  20x PASS  | fallback 0.016 ms RTF 6295\ndt 0.200 s  step 0.864 ms (best 0.861)  RTF median 231.4 best 232.2  10x PASS  20x PASS  | fallback 0.015 ms RTF 12912\n# written results/bench_vm_h01.json\n"
+  },
+  {
+   "cmd": "python3 -m pytest -q -p no:cacheprovider model/emulator/tests",
+   "rc": 0,
+   "seconds": 21.5,
+   "outputs": [],
+   "ok": true,
+   "tail": "............                                                             [100%]\n12 passed in 20.93s\n"
+  },
+  {
+   "cmd": "python3 -I model/emulator/soak.py",
+   "rc": 0,
+   "seconds": 63.1,
+   "outputs": [],
+   "ok": true,
+   "tail": "{\"sim_h\": 2, \"wall_s\": 62.9, \"nonfinite_outputs\": 0, \"flags\": {\"nan_restores\": 0, \"halvings\": 0, \"input_clipped\": 30000, \"state_clipped\": 9561, \"fallback_steps\": 0, \"window_clipped\": 0, \"adaptive_splits\": 0}, \"fallback\": false, \"ranges\": {\"T_LNG\": [-161.24, -118.78], \"sh1\": [-6.27, 21.37], \"sh4\": [6.72, 32.1], \"pr.Ph\": [22.99, 30.12], \"sr.Pl\": [0.5, 3.04]}}\n"
+  }
+ ],
+ "json": {
+  "files": 13,
+  "negative_loss": [],
+  "base_J_mismatch": [],
+  "J_below_Jstar": [
+   [
+    "model/emulator/data/v10_geo.json",
+    "/cases[0]/J",
+    17926.55186793841,
+    -293.4002455352129
+   ],
+   [
+    "model/emulator/data/v10_geo.json",
+    "/cases[1]/J",
+    17640.935373122167,
+    -579.016740351457
+   ],
+   [
+    "model/emulator/data/v10_geo.json",
+    "/cases[4]/J",
+    17556.283497549295,
+    -663.6686159243291
+   ],
+   [
+    "model/emulator/data/v10_geo.json",
+    "/cases[11]/J",
+    18135.556692848346,
+    -84.39542062527835
+   ],
+   [
+    "model/emulator/data/v10_geo.json",
+    "/cases[13]/J",
+    18218.964113616938,
+    -0.9879998566866561
+   ],
+   [
+    "model/emulator/data/v10_opt.json",
+    "/cases[0]/J",
+    17926.470941300442,
+    -293.48117217318213
+   ],
+   [
+    "model/emulator/data/v10_opt.json",
+    "/cases[1]/J",
+    17640.77221939959,
+    -579.1798940740337
+   ],
+   [
+    "model/emulator/data/v10_opt.json",
+    "/cases[4]/J",
+    17035.964558045853,
+    -1183.9875554277714
+   ],
+   [
+    "model/emulator/data/v10_opt.json",
+    "/cases[12]/J",
+    18123.32152366416,
+    -96.63058980946516
+   ],
+   [
+    "model/emulator/data/v10_opt.json",
+    "/cases[14]/J",
+    18218.267441916938,
+    -1.6846715566862258
+   ]
+  ],
+  "closure_fields": [
+   [
+    "model/emulator/data/calibration.json",
+    "/calibration/residual",
+    7.111682660049863e-09,
+    0.001,
+    true
+   ],
+   [
+    "model/emulator/data/v10_cases.json",
+    "/cases[0]/residual",
+    1.261704213612676e-06,
+    0.001,
+    true
+   ],
+   [
+    "model/emulator/data/v10_cases.json",
+    "/cases[5]/residual",
+    2.176658853159097e-10,
+    0.001,
+    true
+   ],
+   [
+    "model/emulator/data/v10_cases.json",
+    "/cases[8]/residual",
+    1.2789769243681803e-13,
+    0.001,
+    true
+   ],
+   [
+    "model/emulator/data/v10_cases.json",
+    "/cases[10]/residual",
+    1.1723955140041653e-13,
+    0.001,
+    true
+   ],
+   [
+    "model/emulator/data/v10_cases.json",
+    "/cases[11]/residual",
+    1.1368683772161603e-13,
+    0.001,
+    true
+   ],
+   [
+    "model/emulator/data/v10_cases.json",
+    "/cases[13]/residual",
+    7.421618875014246e-12,
+    0.001,
+    true
+   ],
+   [
+    "model/emulator/results/compare.json",
+    "/cases[0]/residual",
+    1.0695790864390721e-08,
+    0.001,
+    true
+   ],
+   [
+    "model/emulator/results/compare.json",
+    "/cases[1]/residual",
+    2.8278715212762488e-12,
+    0.001,
+    true
+   ],
+   [
+    "model/emulator/results/compare.json",
+    "/cases[2]/residual",
+    1.718256246368128e-10,
+    0.001,
+    true
+   ],
+   [
+    "model/emulator/results/compare.json",
+    "/cases[3]/residual",
+    5.3917391838322485e-08,
+    0.001,
+    true
+   ],
+   [
+    "model/emulator/results/compare.json",
+    "/cases[4]/residual",
+    5.707630593401603e-12,
+    0.001,
+    true
+   ],
+   [
+    "model/emulator/results/compare.json",
+    "/cases[5]/residual",
+    7.643036240073237e-11,
+    0.001,
+    true
+   ],
+   [
+    "model/emulator/results/compare.json",
+    "/cases[6]/residual",
+    3.720570889859684e-09,
+    0.001,
+    true
+   ],
+   [
+    "model/emulator/results/compare.json",
+    "/cases[7]/residual",
+    4.300440214373862e-10,
+    0.001,
+    true
+   ],
+   [
+    "model/emulator/results/compare.json",
+    "/cases[8]/residual",
+    3.087558335765852e-08,
+    0.001,
+    true
+   ],
+   [
+    "model/emulator/results/compare.json",
+    "/cases[9]/residual",
+    5.558172654184822e-07,
+    0.001,
+    true
+   ],
+   [
+    "model/emulator/results/compare.json",
+    "/cases[10]/residual",
+    3.869926091725783e-07,
+    0.001,
+    true
+   ],
+   [
+    "model/emulator/results/compare.json",
+    "/cases[11]/residual",
+    2.6981526441534847e-12,
+    0.001,
+    true
+   ],
+   [
+    "model/emulator/results/compare.json",
+    "/cases[12]/residual",
+    3.4924596548080444e-10,
+    0.001,
+    true
+   ],
+   [
+    "model/emulator/results/compare.json",
+    "/cases[13]/residual",
+    8.084080422290633e-11,
+    0.001,
+    true
+   ],
+   [
+    "model/emulator/results/compare.json",
+    "/cases[14]/residual",
+    4.732792194073017e-07,
+    0.001,
+    true
+   ],
+   [
+    "model/emulator/results/compare.json",
+    "/cases[15]/residual",
+    5.443782397333901e-10,
+    0.001,
+    true
+   ],
+   [
+    "model/emulator/results/compare.json",
+    "/cases[16]/residual",
+    6.695017873425968e-10,
+    0.001,
+    true
+   ],
+   [
+    "model/emulator/results/compare.json",
+    "/cases[17]/residual",
+    6.626040243430769e-11,
+    0.001,
+    true
+   ],
+   [
+    "model/emulator/results/compare.json",
+    "/cases[18]/residual",
+    2.2767800702140014e-07,
+    0.001,
+    true
+   ],
+   [
+    "model/emulator/results/compare.json",
+    "/cases[19]/residual",
+    1.7239119894106802e-09,
+    0.001,
+    true
+   ],
+   [
+    "model/emulator/results/compare.json",
+    "/cases[20]/residual",
+    2.1073869339609944e-08,
+    0.001,
+    true
+   ],
+   [
+    "model/emulator/results/compare.json",
+    "/cases[21]/residual",
+    6.719655762672726e-08,
+    0.001,
+    true
+   ],
+   [
+    "model/emulator/results/compare.json",
+    "/cases[22]/residual",
+    7.694944545942683e-07,
+    0.001,
+    true
+   ],
+   [
+    "model/emulator/results/compare.json",
+    "/cases[23]/residual",
+    3.557410486214672e-10,
+    0.001,
+    true
+   ],
+   [
+    "model/emulator/results/compare.json",
+    "/cases[24]/residual",
+    1.400963872925848e-12,
+    0.001,
+    true
+   ],
+   [
+    "model/emulator/results/compare.json",
+    "/cases[25]/residual",
+    4.3673751549692077e-10,
+    0.001,
+    true
+   ],
+   [
+    "model/emulator/results/compare.json",
+    "/cases[26]/residual",
+    2.5562485461705364e-10,
+    0.001,
+    true
+   ],
+   [
+    "model/emulator/results/compare.json",
+    "/cases[27]/residual",
+    2.526923726351437e-10,
+    0.001,
+    true
+   ],
+   [
+    "model/emulator/results/compare.json",
+    "/cases[28]/residual",
+    9.556625247114857e-07,
+    0.001,
+    true
+   ],
+   [
+    "model/emulator/results/compare.json",
+    "/cases[29]/residual",
+    3.5283534577391725e-12,
+    0.001,
+    true
+   ]
+  ],
+  "closure_fail": [],
+  "unreadable": []
+ },
+ "markdown_unsourced": [
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 3,
+   "numbers": [
+    "25"
+   ],
+   "text": "A dynamic emulator of Hammerfest LNG System 25 (PR, LR, SR) that runs on the plant board in a fixed step, takes"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 12,
+   "numbers": [
+    "18,219.95 USD",
+    "139.519 MW"
+   ],
+   "text": "(J 18,219.95 USD/h, W 139.519 MW). No v10 file is written."
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 26,
+   "numbers": [
+    "0.5 bar",
+    "0.5 bar"
+   ],
+   "text": "| PR condenser | accumulator delivers liquid at \u2264 bubble point at Ph \u2212 0.5 bar (the v10 `pr.cond` condition); the discharge pressure cannot fall below the bubbl"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 33,
+   "numbers": [
+    "0.1",
+    "0.05"
+   ],
+   "text": "Integration: fixed step dt (default 0.1 s), explicit Euler substeps h \u2264 0.05 s; a substep that moves a wall by more"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 34,
+   "numbers": [
+    "2 K",
+    "5 %"
+   ],
+   "text": "than 2 K or an inventory by more than 5 % is split in two, up to three levels."
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 38,
+   "numbers": [
+    "100",
+    "310 K",
+    "0.5 K",
+    "0.5 bar",
+    "0.1 bar"
+   ],
+   "text": "T grid 100\u2013310 K, 0.5 K; P rows 0.5 bar (hot side) and 0.1 bar (cold side, with dew and bubble points); vapour"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 45,
+   "numbers": [
+    "0.0008",
+    "0.004",
+    "0.0025",
+    "0.010"
+   ],
+   "text": "| hot.ng | 0.0008 / 0.004 | 0.0025 / 0.010 |"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 46,
+   "numbers": [
+    "0.009",
+    "0.010",
+    "0.39",
+    "2.15"
+   ],
+   "text": "| hot.pr | 0.009 / 0.010 | 0.39 / 2.15 |"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 47,
+   "numbers": [
+    "0.051",
+    "0.057",
+    "0.10",
+    "0.54"
+   ],
+   "text": "| hot.lr | 0.051 / 0.057 | 0.10 / 0.54 |"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 48,
+   "numbers": [
+    "0.002",
+    "0.001",
+    "0.05",
+    "0.17"
+   ],
+   "text": "| hot.sr | 0.002 / 0.001 | 0.05 / 0.17 |"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 49,
+   "numbers": [
+    "0.007",
+    "0.008",
+    "0.37",
+    "1.90"
+   ],
+   "text": "| cold.prMP | 0.007 / 0.008 | 0.37 / 1.90 |"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 50,
+   "numbers": [
+    "0.027",
+    "0.045",
+    "0.37",
+    "1.45"
+   ],
+   "text": "| cold.prLP | 0.027 / 0.045 | 0.37 / 1.45 |"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 51,
+   "numbers": [
+    "0.016",
+    "0.050",
+    "0.10",
+    "0.57"
+   ],
+   "text": "| cold.lr | 0.016 / 0.050 | 0.10 / 0.57 |"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 52,
+   "numbers": [
+    "0.027",
+    "0.014",
+    "0.03",
+    "0.11"
+   ],
+   "text": "| cold.sr | 0.027 / 0.014 | 0.03 / 0.11 |"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 61,
+   "numbers": [
+    "1.000",
+    "0.992",
+    "0.979",
+    "0.987",
+    "1.052"
+   ],
+   "text": "within 3e-4 K. UA against v10 mode I: NGPC-MP 1.000, RPC-MP 0.992, NGPC-LP 0.979, RPC-LP 0.987, LCHX 1.052,"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 62,
+   "numbers": [
+    "1.060"
+   ],
+   "text": "SCHX 1.060 (the cell discretisation of the composite curves against the 6-interval v10 sections)."
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 66,
+   "numbers": [
+    "10.83",
+    "5.16"
+   ],
+   "text": "v10 lets every exchanger take any UA \u2264 plant UA; at mode I RPC-MP and RPC-LP are below it (10.83 and 5.16 against"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 67,
+   "numbers": [
+    "11.42",
+    "6.18 MW",
+    "9.93",
+    "11.42"
+   ],
+   "text": "11.42 and 6.18 MW/K) and their UA moves from case to case (RPC-MP 9.93\u201311.42). The emulator has one geometry. The"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 76,
+   "numbers": [
+    "0.000 K",
+    "0.001 K",
+    "0.08",
+    "0.26",
+    "0.05",
+    "0.01 K"
+   ],
+   "text": "T_LNG +0.000 K, Tng1\u20133 \u2264 0.001 K, sh1 +0.08, sh2 +0.26, sh3 +0.05, sh4 +0.01 K, pr.Pm +0.005, pr.Pl +0.006,"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 77,
+   "numbers": [
+    "0.001",
+    "\u22120.001",
+    "0.000 bar",
+    "0.16",
+    "0.26",
+    "0.04"
+   ],
+   "text": "lr.Pl +0.001, sr.Pm \u22120.001, sr.Pl 0.000 bar, Ph exact, PR.Tmix +0.16, PR1.T2 +0.26, LR.T2 +0.04, SR1.T2 +0.01 K,"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 78,
+   "numbers": [
+    "1.7 mol",
+    "211.0",
+    "210.9"
+   ],
+   "text": "valve flows within 1.7 mol/s, J identical (same W). Cooler duties 211.0/19.8/22.6/17.2 MW (v10 210.9/19.8/22.6/17.2)."
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 79,
+   "numbers": [
+    "300",
+    "0.001 K",
+    "0.03 K",
+    "0.26 K",
+    "0.08 MW"
+   ],
+   "text": "At constant inputs over 300 s: T_LNG within 0.001 K, superheats within 0.03 K. sh2 +0.26 K comes from a 0.08 MW"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 90,
+   "numbers": [
+    "11",
+    "0.18 K",
+    "0.09 K",
+    "0.65 K",
+    "0.02 bar",
+    "45.4 USD"
+   ],
+   "text": "| v10 optimum, fixed geometry | 11 | \u2264 0.18 K | \u2264 0.09 K | \u2264 0.65 K | \u2264 0.02 bar | 45.4 USD/h | 0.28 % | 20.6 USD/h |"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 91,
+   "numbers": [
+    "12",
+    "0.55 K",
+    "0.45 K",
+    "2.98 K",
+    "0.04 bar",
+    "162 USD"
+   ],
+   "text": "| v10 optimum, UA free | 12 | \u2264 0.55 K | \u2264 0.45 K | \u2264 2.98 K | \u2264 0.04 bar | 162 USD/h | 0.95 % | 82 USD/h |"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 93,
+   "numbers": [
+    "4.5 \u00b0C",
+    "\u22128.3",
+    "0.05",
+    "3 \u00b0C",
+    "\u221210.7",
+    "0.06"
+   ],
+   "text": "Fixed geometry per case (\u0394J USD/h, %): seawater 4.5 \u00b0C \u22128.3 (0.05), 3 \u00b0C \u221210.7 (0.06); feed \u22125 % +45.4 (0.26),"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 94,
+   "numbers": [
+    "\u221210 %",
+    "45.4",
+    "0.28",
+    "5 %",
+    "0.9",
+    "0.01"
+   ],
+   "text": "\u221210 % +45.4 (0.28), +5 % +0.9 (0.01); 3 \u00b0C & feed \u221210 % +8.0 (0.05), 3 \u00b0C & feed +10 % \u221216.0 (0.08); Tfeed \u22125 K"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 95,
+   "numbers": [
+    "\u22122.5",
+    "5 K",
+    "0.0",
+    "\u22120.005",
+    "2.4",
+    "0.005"
+   ],
+   "text": "\u22122.5, +5 K 0.0; N2 \u22120.005 +2.4, +0.005 \u22124.6. S01 TA (\u2264 1 %) holds on every case; S01 Ideal (\u2264 0.1 %) on 9 of 11"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 96,
+   "numbers": [
+    "\u22120.55",
+    "0.65 K",
+    "0.17 K"
+   ],
+   "text": "(the two reduced-feed cases, with sh4 \u22120.55/\u22120.65 K and T_LNG +0.17 K, miss it). With free UA the spread is the"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 99,
+   "numbers": [
+    "6 \u00b0C",
+    "0.5 K"
+   ],
+   "text": "Not in the set: seawater above 6 \u00b0C. v10 returns `Infeasible_Problem_Detected` at Tsw +0.5 K with every MV free,"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 101,
+   "numbers": [
+    "12",
+    "12"
+   ],
+   "text": "I has 12 active constraints for 12 MVs, so warmer cooling water leaves no feasible point at mode I feed. The"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 102,
+   "numbers": [
+    "2.5"
+   ],
+   "text": "emulator runs there (2.5)."
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 111,
+   "numbers": [
+    "\u22120.0160",
+    "\u22120.0146",
+    "1.09",
+    "0.7",
+    "2.7",
+    "12.2"
+   ],
+   "text": "| sh1 \u2190 F.pr1 (K per mol/s) | \u22120.0160 | \u22120.0146 | 1.09 | 0.7 / 2.7 / 12.2 | 19.1 / 0.58 |"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 112,
+   "numbers": [
+    "\u22120.0345",
+    "\u22120.0327",
+    "1.06",
+    "0.5",
+    "1.7",
+    "15.9"
+   ],
+   "text": "| sh2 \u2190 F.pr2 | \u22120.0345 | \u22120.0327 | 1.06 | 0.5 / 1.7 / 15.9 | 23.8 / 0.36 |"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 113,
+   "numbers": [
+    "\u22120.0253",
+    "\u22120.0260",
+    "0.97",
+    "0.5",
+    "1.5",
+    "2.5"
+   ],
+   "text": "| sh3 \u2190 F.lr | \u22120.0253 | \u22120.0260 | 0.97 | 0.5 / 1.5 / 2.5 | 56.9 / 0.28 |"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 114,
+   "numbers": [
+    "\u22120.0164",
+    "\u22120.0141",
+    "1.16",
+    "1.0",
+    "10.5",
+    "40"
+   ],
+   "text": "| sh4 \u2190 F.sr | \u22120.0164 | \u22120.0141 | 1.16 | 1.0 / 10.5 / 40 | 133.9 / 0.30 |"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 115,
+   "numbers": [
+    "\u22120.451",
+    "\u22120.370",
+    "1.22",
+    "25",
+    "45",
+    "133.9"
+   ],
+   "text": "| tc1: T_LNG \u2190 W_SR1 (K/MW) | \u22120.451 | \u22120.370 | 1.22 | 8 / 25 / 45 | 133.9 / 3.97 |"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 116,
+   "numbers": [
+    "0.078",
+    "0.2",
+    "0.099",
+    "0.79",
+    "1.8",
+    "6.5"
+   ],
+   "text": "| pc1: pr.Pl \u2190 Ph.pr (bar/bar) | 0.078 (step +0.2) | 0.099 | 0.79 | 1.8 / 6.5 / 31 | 1.19 / 0.36 |"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 117,
+   "numbers": [
+    "\u22120.003",
+    "0.031",
+    "0.015",
+    "0.7",
+    "1.5",
+    "1.8"
+   ],
+   "text": "| pc2: lr.Pl \u2190 Ph.lr | \u22120.003 (steady) / 0.031 (step) | 0.015 | \u2014 | 0.7 / 1.5 / 1.8 | 0.92 / 0.28 |"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 118,
+   "numbers": [
+    "0.0099",
+    "0.0124",
+    "0.80",
+    "3.1",
+    "8.1",
+    "11.3"
+   ],
+   "text": "| pc3: sr.Pl \u2190 Ph.sr | 0.0099 | 0.0124 | 0.80 | 3.1 / 8.1 / 11.3 | 0.99 / 0.30 |"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 120,
+   "numbers": [
+    "16 %",
+    "22 %",
+    "\u221220 %"
+   ],
+   "text": "Gains: sh1\u2013sh4 within \u22123/+16 %, tc1 +22 %, pc1/pc3 \u221220 %; S03 does not apply to gains. Mode I sits on the PR"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 121,
+   "numbers": [
+    "1.1",
+    "0.10"
+   ],
+   "text": "condensation limit, so Ph.pr cannot move down (floor of 1.1): the pc1 steady gain is one-sided (+0.10 upward)."
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 122,
+   "numbers": [
+    "0.015",
+    "\u22120.003"
+   ],
+   "text": "pc2 has a steady gain near zero in both models (v10 +0.015, emulator \u22120.003) and a sign change with the slow"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 123,
+   "numbers": [
+    "0.03",
+    "0.07",
+    "10",
+    "10"
+   ],
+   "text": "thermal response (0.03\u20130.07 within 10 s); pc2/pc3 are tuned on the 10 s response."
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 131,
+   "numbers": [
+    "90 %",
+    "40",
+    "5 %",
+    "800"
+   ],
+   "text": "(sh4: 90 % at 40 s, still 5 % moving to 800 s). The bench should take its S03 reference \u03c4 from the emulator"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 137,
+   "numbers": [
+    "2.30",
+    "3.13"
+   ],
+   "text": "This machine: Intel Xeon (KVM guest, 4 vCPU, 2.30 GHz nominal, AVX-512 + AMX: Sapphire Rapids class), Python 3.13,"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 138,
+   "numbers": [
+    "2.4",
+    "60"
+   ],
+   "text": "numpy 2.4, one thread. 5 runs of 60 s simulated each, inputs moving."
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 140,
+   "numbers": [
+    "10",
+    "20"
+   ],
+   "text": "| dt | substep | load avg | step median (best) | RTF median (best) | 10x | 20x |"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 142,
+   "numbers": [
+    "0.01",
+    "0.01",
+    "1.7",
+    "0.64",
+    "0.51",
+    "15.6"
+   ],
+   "text": "| 0.01 s | 0.01 s | 1.7 | 0.64 ms (0.51) | 15.6 (19.8) | pass | fail |"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 143,
+   "numbers": [
+    "0.05",
+    "0.05",
+    "1.7",
+    "0.50",
+    "0.50",
+    "99.5"
+   ],
+   "text": "| 0.05 s | 0.05 s | 1.7 | 0.50 ms (0.50) | 99.5 (100.2) | pass | pass |"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 144,
+   "numbers": [
+    "0.1",
+    "0.05",
+    "1.7",
+    "0.86",
+    "0.86",
+    "116"
+   ],
+   "text": "| **0.1 s** | 0.05 s | 1.7 | 0.86 ms (0.86) | **116 (117)** | pass | pass |"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 145,
+   "numbers": [
+    "0.1",
+    "0.05",
+    "5.0",
+    "0.99",
+    "0.95",
+    "101"
+   ],
+   "text": "| 0.1 s | 0.05 s | 5.0 | 0.99 ms (0.95) | 101 (105) | pass | pass |"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 146,
+   "numbers": [
+    "0.1",
+    "0.1",
+    "1.7",
+    "0.52",
+    "0.51",
+    "193"
+   ],
+   "text": "| 0.1 s | 0.1 s | 1.7 | 0.52 ms (0.51) | 193 (196) | pass | pass |"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 147,
+   "numbers": [
+    "0.5",
+    "0.05",
+    "1.7",
+    "3.64",
+    "3.63",
+    "137"
+   ],
+   "text": "| 0.5 s | 0.05 s | 1.7 | 3.64 ms (3.63) | 137 (138) | pass | pass |"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 148,
+   "numbers": [
+    "0.1",
+    "1.7",
+    "0.015",
+    "6500"
+   ],
+   "text": "| fallback, 0.1 s | \u2014 | 1.7 | 0.015 ms | 6500 | pass | pass |"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 150,
+   "numbers": [
+    "0.1",
+    "0.05",
+    "0.10 K",
+    "0.002 K",
+    "0.01",
+    "0.05"
+   ],
+   "text": "Substep 0.1 s instead of 0.05 s: superheats within 0.10 K, T_LNG within 0.002 K of a 0.01 s substep (0.05 s:"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 151,
+   "numbers": [
+    "0.04 K",
+    "0.2",
+    "0.23 K"
+   ],
+   "text": "0.04 K); 0.2 s: 0.23 K."
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 156,
+   "numbers": [
+    "0.1",
+    "0.05",
+    "0.1"
+   ],
+   "text": "| Board | GB6 single-core | ratio to here | RTF dt 0.1 s, h 0.05 s | h 0.1 s | fallback |"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 158,
+   "numbers": [
+    "1.73",
+    "778",
+    "808",
+    "1.7",
+    "2.1",
+    "48"
+   ],
+   "text": "| Jetson Orin Nano Super, 6\u00d7 A78AE 1.73 GHz | 778\u2013808 | 1.7\u20132.1 | 48\u201368: passes 20x, margin \u2265 2.4 | 92\u2013114 | > 3000 |"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 159,
+   "numbers": [
+    "1.2",
+    "92",
+    "100",
+    "14",
+    "18",
+    "5.7"
+   ],
+   "text": "| Raspberry Pi 3B, 4\u00d7 A53 1.2 GHz | 92\u2013100 | 14\u201318 | 5.7\u20138.3: fails 10x | 11\u201314: passes 10x, fails 20x | \u2248 370 |"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 161,
+   "numbers": [
+    "808"
+   ],
+   "text": "Sources: Jetson Orin Nano Engineering Reference Developer Kit Super, GB6 808 (browser.geekbench.com/v6/cpu/10022139)"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 162,
+   "numbers": [
+    "778",
+    "1.2",
+    "100",
+    "12",
+    "92"
+   ],
+   "text": "and 778 (/v6/cpu/13369516); Raspberry Pi 3 Model B Rev 1.2, GB6 100 (Debian 12, aarch64, /v6/cpu/9350525) and 92"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 163,
+   "numbers": [
+    "1407",
+    "1625"
+   ],
+   "text": "(/v6/cpu/4079790); Sapphire Rapids QEMU guests 1407 (/v6/cpu/12645854) and 1625 (/v6/cpu/13305984). The numpy"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 164,
+   "numbers": [
+    "20",
+    "400"
+   ],
+   "text": "per-call overhead dominates (arrays of 20\u2013400 entries), which tracks single-core integer speed; an in-order A53 may"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 168,
+   "numbers": [
+    "10",
+    "0.1",
+    "0.1"
+   ],
+   "text": "(fails 10x on the median); dt 0.1 s equals the scan period and the D1/D2 frame period and its hold delay (\u2264 0.1 s)"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 169,
+   "numbers": [
+    "0.28",
+    "0.1"
+   ],
+   "text": "is below the smallest closed-loop delay (sh3 0.28 s), so the emulator runs at dt 0.1 s and the I/O layer holds"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 174,
+   "numbers": [
+    "65"
+   ],
+   "text": "Guards: input NaN/None ignored (last valid command holds), inputs clipped to ranges, train shaft limits 65/32/65 MW"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 179,
+   "numbers": [
+    "12",
+    "24",
+    "300"
+   ],
+   "text": "Evidence: `python3 -m pytest -q model/emulator/tests` (12 tests, 24 s: mode I, Newton, 300 s drift, bad inputs,"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 180,
+   "numbers": [
+    "600"
+   ],
+   "text": "every fault type, NaN injection and forced failures \u2192 fallback, three disturbance corners \u00d7 600 s, make-up moves"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 181,
+   "numbers": [
+    "12",
+    "3.10.20"
+   ],
+   "text": "composition, Pl loop tracking, fallback gain, interface coverage, step time); the same 12 pass with Python 3.10.20 +"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 182,
+   "numbers": [
+    "1.21.5",
+    "22.04"
+   ],
+   "text": "numpy 1.21.5 (the JetPack 6 / Ubuntu 22.04 numpy). `soak.py`: 2 h simulated, open loop, random commands and"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 183,
+   "numbers": [
+    "40",
+    "60 %",
+    "10 %",
+    "5 %",
+    "9 \u00b0C",
+    "10 %"
+   ],
+   "text": "disturbances every 5 min (valves 40\u201360 %, powers \u00b110 %, Pl set points \u00b15 %, seawater 3\u20139 \u00b0C, feed \u00b110 %, Tfeed"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 184,
+   "numbers": [
+    "17 \u00b0C",
+    "0.01",
+    "100 %",
+    "10",
+    "72,000",
+    "72"
+   ],
+   "text": "7\u201317 \u00b0C, N2 \u00b10.01, FF-1 0\u2013100 %), stuck SR valve and sensor noise in alternate 10 min blocks: 72,000 steps in 72 s,"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 185,
+   "numbers": [
+    "\u2212161",
+    "\u2212119 \u00b0C"
+   ],
+   "text": "0 non-finite outputs, 0 NaN restores, 0 fallback steps, while the open-loop plant went to T_LNG \u2212161\u2026\u2212119 \u00b0C and"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 186,
+   "numbers": [
+    "0.5 bar"
+   ],
+   "text": "sr.Pl to its 0.5 bar floor."
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 188,
+   "numbers": [
+    "3 \u00b0C"
+   ],
+   "text": "Seawater scenario open loop (`run.py --scenario seawater`, mode I commands): at 3 \u00b0C the PR suction loop holds Pl,"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 189,
+   "numbers": [
+    "25.3 bar",
+    "\u22120.4 K",
+    "9 \u00b0C"
+   ],
+   "text": "Ph.pr rises to 25.3 bar, sh1 falls to \u22120.4 K (wet PR suction without the superheat loops); at 9 \u00b0C Ph.pr floats to"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 190,
+   "numbers": [
+    "25.55 bar",
+    "3.18 bar",
+    "\u2212154.3 \u00b0C"
+   ],
+   "text": "the condensing pressure 25.55 bar, pc1 saturates, Pl.pr rises to 3.18 bar and T_LNG drifts warm (\u2212154.3 \u00b0C after"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 191,
+   "numbers": [
+    "10"
+   ],
+   "text": "10 min). The controller has to act; the emulator shows the constraint."
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 196,
+   "numbers": [
+    "15"
+   ],
+   "text": "from the hand-over state. Speed 15 \u00b5s per step. Case-set error (J at matched T_LNG through the tc1 gain): seawater,"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 197,
+   "numbers": [
+    "0.32 %",
+    "59 USD",
+    "10 %",
+    "1.1",
+    "2.8 %",
+    "579 USD"
+   ],
+   "text": "Tfeed and N2 cases \u2264 0.32 % (59 USD/h); feed \u00b15\u201310 % 1.1\u20132.8 % (up to 579 USD/h, T_LNG up to 1.6 K). Meets S01 TA"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 200,
+   "numbers": [
+    "48",
+    "68"
+   ],
+   "text": "**The bench uses the emulator** (`emu.py`, dt 0.1 s, substep 0.05 s): S01 TA on the whole case set, 48\u201368x on the"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 202,
+   "numbers": [
+    "0.1",
+    "11",
+    "14"
+   ],
+   "text": "emulator with substep 0.1 s at 11\u201314x, TA only)."
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 206,
+   "numbers": [
+    "6 \u00b0C"
+   ],
+   "text": "- Seawater above 6 \u00b0C has no v10 reference point (mode I is a fully constrained vertex). A v10 point at reduced"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 212,
+   "numbers": [
+    "17",
+    "10"
+   ],
+   "text": "proposes 17 SOC + 10 limit/cost signals and flags the remaining outputs as additions."
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 227,
+   "numbers": [
+    "0.05 K",
+    "1.8 K",
+    "5 K",
+    "3 \u00b0C"
+   ],
+   "text": "| Precooler split | integral loop to equal hot outlets | the common boundary temperature of v10; Tng1 errors \u2264 0.05 K | fixed split: Tng1 errors 1\u20131.8 K at Tfee"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 231,
+   "numbers": [
+    "48",
+    "68",
+    "0.1"
+   ],
+   "text": "| Bench model | emulator on the Jetson; fallback as backup | S01 TA on the whole set and 48\u201368x | Pi 3B: fallback or substep 0.1 s (TA speed only) |"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 246,
+   "numbers": [
+    "12",
+    "24"
+   ],
+   "text": "python3 -m pytest -q model/emulator/tests                       # 12 tests, 24 s"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 247,
+   "numbers": [
+    "72"
+   ],
+   "text": "python3 -I model/emulator/soak.py                               # 2 h simulated, 72 s"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 248,
+   "numbers": [
+    "900"
+   ],
+   "text": "python3 -I model/emulator/run.py --scenario seawater --t 900    # scenarios: base seawater feed feedT n2 makeup faults"
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 252,
+   "numbers": [
+    "1976",
+    "15",
+    "59",
+    "64"
+   ],
+   "text": "- Peng, D.-Y., Robinson, D.B. (1976). A new two-constant equation of state. Ind. Eng. Chem. Fundam. 15(1), 59\u201364."
+  },
+  {
+   "file": "context/model-1812/WS5.md",
+   "line": 253,
+   "numbers": [
+    "2003",
+    "13"
+   ],
+   "text": "- Skogestad, S. (2003). Simple analytic rules for model reduction and PID controller tuning. J. Process Control 13,"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 12,
+   "numbers": [
+    "0.1"
+   ],
+   "text": "Time base: fixed step `dt` (default 0.1 s, the controller scan and the D1/D2 frame rate), split into explicit"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 23,
+   "numbers": [
+    "100",
+    "100 %"
+   ],
+   "text": "| `ff.FF-1` | % | 0\u2013100 | 0 | AO2 | 0\u2013100 % | FF-1 ratio valve (NG make-up into LR) |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 24,
+   "numbers": [
+    "65",
+    "14.63"
+   ],
+   "text": "| `W.PR1` | MW shaft | 0\u201365 | 14.63 | D2 | float32 | PR casing 1 power (SOC handle) |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 25,
+   "numbers": [
+    "65",
+    "40.86"
+   ],
+   "text": "| `W.PR2` | MW shaft | 0\u201365 | 40.86 | D2 | float32 | PR casing 2 power |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 26,
+   "numbers": [
+    "32",
+    "32.00"
+   ],
+   "text": "| `W.LR` | MW shaft | 0\u201332 | 32.00 | D2 | float32 | LR compressor power |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 27,
+   "numbers": [
+    "65",
+    "11.49"
+   ],
+   "text": "| `W.SR2` | MW shaft | 0\u201365 | 11.49 | D2 | float32 | SR HP casing power |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 28,
+   "numbers": [
+    "100",
+    "50"
+   ],
+   "text": "| `v.pr1` | % | 0\u2013100 | 50 | D2 | float32 | PR MP expansion valve (MV of sh1) |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 29,
+   "numbers": [
+    "100",
+    "50"
+   ],
+   "text": "| `v.pr2` | % | 0\u2013100 | 50 | D2 | float32 | PR LP expansion valve (sh2) |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 30,
+   "numbers": [
+    "100",
+    "50"
+   ],
+   "text": "| `v.lr` | % | 0\u2013100 | 50 | D2 | float32 | LR expansion valve (sh3) |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 31,
+   "numbers": [
+    "100",
+    "50"
+   ],
+   "text": "| `v.sr` | % | 0\u2013100 | 50 | D2 | float32 | SR expansion valve (sh4) |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 32,
+   "numbers": [
+    "1.6",
+    "4.9",
+    "2.914"
+   ],
+   "text": "| `sp.pc1` | bar | 1.6\u20134.9 | 2.914 | D2 | float32 | set point of field loop pc1 (PR suction pressure) |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 33,
+   "numbers": [
+    "1.3",
+    "4.4",
+    "2.064"
+   ],
+   "text": "| `sp.pc2` | bar | 1.3\u20134.4 | 2.064 | D2 | float32 | set point of pc2 (LR suction pressure) |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 34,
+   "numbers": [
+    "1.3",
+    "4.4",
+    "2.126"
+   ],
+   "text": "| `sp.pc3` | bar | 1.3\u20134.4 | 2.126 | D2 | float32 | set point of pc3 (SR suction pressure) |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 35,
+   "numbers": [
+    "100"
+   ],
+   "text": "| `ff.FF-2` | % | 0\u2013100 | 0 | D2 | float32 | FF-2 ratio valve (LNG make-up into SR) |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 36,
+   "numbers": [
+    "100",
+    "27"
+   ],
+   "text": "| `ff.FF-3` | % | 0\u2013100 | 0 | D2 | float32 | FF-3 ratio valve (System 27 make-up into PR) |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 37,
+   "numbers": [
+    "15",
+    "30",
+    "23.98"
+   ],
+   "text": "| `Ph.pr` | bar | 15\u201330 | 23.98 | \u2014 | \u2014 | discharge pressure set point, used only with `pc_cv='Ph'` |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 38,
+   "numbers": [
+    "12",
+    "26",
+    "20.44"
+   ],
+   "text": "| `Ph.lr` | bar | 12\u201326 | 20.44 | \u2014 | \u2014 | idem LR |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 39,
+   "numbers": [
+    "40",
+    "62",
+    "60.00"
+   ],
+   "text": "| `Ph.sr` | bar | 40\u201362 | 60.00 | \u2014 | \u2014 | idem SR |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 41,
+   "numbers": [
+    "13",
+    "14",
+    "14"
+   ],
+   "text": "D2 carries 13 of its 14 floats with the commands above; the 14th is free (proposed: controller heartbeat counter)."
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 42,
+   "numbers": [
+    "65",
+    "32",
+    "65 MW"
+   ],
+   "text": "Power commands above a train rating are scaled down together (PR 65, LR 32, SR 65 MW shaft; /0.97 electric)."
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 56,
+   "numbers": [
+    "0.7",
+    "1.2",
+    "10327.5 mol"
+   ],
+   "text": "| `feed` | \u2013 | 0.7\u20131.2 | 1 | feed flow / mode I feed (10327.5 mol/s) |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 57,
+   "numbers": [
+    "20",
+    "12"
+   ],
+   "text": "| `Tfeed` | \u00b0C | 5\u201320 | 12 | feed gas temperature at the NGPC-MP inlet |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 58,
+   "numbers": [
+    "0.01"
+   ],
+   "text": "| `N2shift` | mole fraction | \u00b10.01 | 0 | feed N2 up, C1 down by the same amount |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 67,
+   "numbers": [
+    "\u2212155.00",
+    "3.97"
+   ],
+   "text": "| `T_LNG` | \u00b0C | \u2212155.00 | AI1 | LNG at the SCHX outlet (delay 3.97 s) |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 68,
+   "numbers": [
+    "10.01",
+    "0.30"
+   ],
+   "text": "| `sh4` | K | 10.01 | AI2 | SR suction superheat (delay 0.30 s) |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 69,
+   "numbers": [
+    "23.98"
+   ],
+   "text": "| `pr.Ph` | bar | 23.98 | AI3 | PR discharge pressure |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 70,
+   "numbers": [
+    "32.99"
+   ],
+   "text": "| `motor.lr` | MW electric | 32.99 | AI4 | LR motor power |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 71,
+   "numbers": [
+    "\u221219.67"
+   ],
+   "text": "| `Tng1` | \u00b0C | \u221219.67 | D1 (SOC) | NG after the MP precooler |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 72,
+   "numbers": [
+    "\u221252.33"
+   ],
+   "text": "| `Tng2` | \u00b0C | \u221252.33 | D1 (SOC) | NG after the LP precooler |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 73,
+   "numbers": [
+    "\u221285.40"
+   ],
+   "text": "| `Tng3` | \u00b0C | \u221285.40 | D1 (SOC) | NG after the LCHX |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 74,
+   "numbers": [
+    "8.56"
+   ],
+   "text": "| `pr.Pm` | bar | 8.56 | D1 (SOC) | PR MP suction (MP drum) |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 75,
+   "numbers": [
+    "2.914",
+    "0.36"
+   ],
+   "text": "| `pr.Pl` | bar | 2.914 | D1 (SOC) | PR LP suction (delay 0.36 s) |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 76,
+   "numbers": [
+    "20.44"
+   ],
+   "text": "| `lr.Ph` | bar | 20.44 | D1 (SOC) | LR discharge |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 77,
+   "numbers": [
+    "2.064",
+    "0.28"
+   ],
+   "text": "| `lr.Pl` | bar | 2.064 | D1 (SOC) | LR suction (delay 0.28 s) |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 78,
+   "numbers": [
+    "60.00"
+   ],
+   "text": "| `sr.Ph` | bar | 60.00 | D1 (SOC) | SR discharge |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 79,
+   "numbers": [
+    "30.82"
+   ],
+   "text": "| `sr.Pm` | bar | 30.82 | D1 (SOC) | SR interstage |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 80,
+   "numbers": [
+    "2.126",
+    "0.30"
+   ],
+   "text": "| `sr.Pl` | bar | 2.126 | D1 (SOC) | SR suction (delay 0.30 s) |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 81,
+   "numbers": [
+    "9528"
+   ],
+   "text": "| `F.pr1` | mol/s | 9528 | D1 (SOC) | PR MP valve flow |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 82,
+   "numbers": [
+    "5446"
+   ],
+   "text": "| `F.pr2` | mol/s | 5446 | D1 (SOC) | PR LP valve flow |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 83,
+   "numbers": [
+    "5605"
+   ],
+   "text": "| `F.lr` | mol/s | 5605 | D1 (SOC) | LR valve flow |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 84,
+   "numbers": [
+    "6110"
+   ],
+   "text": "| `F.sr` | mol/s | 6110 | D1 (SOC) | SR valve flow |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 85,
+   "numbers": [
+    "281.57"
+   ],
+   "text": "| `PR.Tmix` | K | 281.57 | D1 (SOC) | PR casing 2 inlet after mixing |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 86,
+   "numbers": [
+    "343.62"
+   ],
+   "text": "| `LR.T2` | K | 343.62 | D1 (SOC) | LR discharge temperature |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 87,
+   "numbers": [
+    "366.62"
+   ],
+   "text": "| `SR1.T2` | K | 366.62 | D1 (SOC) | SR LP casing discharge temperature |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 88,
+   "numbers": [
+    "10.02",
+    "0.58"
+   ],
+   "text": "| `sh1` | K | 10.02 | D1 | PR MP superheat (delay 0.58 s) |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 89,
+   "numbers": [
+    "10.30",
+    "0.36"
+   ],
+   "text": "| `sh2` | K | 10.30 | D1 | PR LP superheat (delay 0.36 s) |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 90,
+   "numbers": [
+    "10.06",
+    "0.28"
+   ],
+   "text": "| `sh3` | K | 10.06 | D1 | LR superheat (delay 0.28 s) |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 91,
+   "numbers": [
+    "57.20",
+    "65"
+   ],
+   "text": "| `motor.pr` | MW electric | 57.20 | D1 | PR motor (rating 65/0.97) |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 92,
+   "numbers": [
+    "53.64",
+    "65"
+   ],
+   "text": "| `motor.sr` | MW electric | 53.64 | D1 | SR motor (rating 65/0.97) |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 93,
+   "numbers": [
+    "0.00"
+   ],
+   "text": "| `pr.cond_margin` | K | 0.00 | D1 | PR bubble point at Ph minus cooler outlet (\u2265 0: total condensation) |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 94,
+   "numbers": [
+    "2.79"
+   ],
+   "text": "| `minDT` | K | 2.79 | D1 | smallest hot\u2013cold node difference over the six exchangers |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 95,
+   "numbers": [
+    "139.52"
+   ],
+   "text": "| `W_total` | MW shaft | 139.52 | D1 | total shaft power |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 96,
+   "numbers": [
+    "18219.95"
+   ],
+   "text": "| `J` | USD/h | 18219.95 | D1 | operating cost, v10 `plant.costs` |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 97,
+   "numbers": [
+    "12.0"
+   ],
+   "text": "| `Tsw` | \u00b0C | 12.0 | D1 | cooler outlet temperature |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 98,
+   "numbers": [
+    "2.79"
+   ],
+   "text": "| `SCHX.dTN` | K | 2.79 | addition | warm-end difference of the SCHX |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 99,
+   "numbers": [
+    "10327.5"
+   ],
+   "text": "| `F.ng` | mol/s | 10327.5 | addition | feed flow |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 101,
+   "numbers": [
+    "12"
+   ],
+   "text": "| `T.feed` | \u00b0C | 12 | addition | feed temperature (scenario) |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 105,
+   "numbers": [
+    "0.000"
+   ],
+   "text": "| `x.pr.C1` | mole fraction | 0.000 | addition | PR methane |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 106,
+   "numbers": [
+    "0.091"
+   ],
+   "text": "| `x.lr.C1` | mole fraction | 0.091 | addition | LR methane |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 107,
+   "numbers": [
+    "0.649"
+   ],
+   "text": "| `x.sr.C1` | mole fraction | 0.649 | addition | SR methane |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 108,
+   "numbers": [
+    "0.074"
+   ],
+   "text": "| `x.sr.N2` | mole fraction | 0.074 | addition | SR nitrogen |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 109,
+   "numbers": [
+    "210.96"
+   ],
+   "text": "| `Q.pr.cond` | MW | 210.96 | addition | PR desuperheater + condenser duty |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 110,
+   "numbers": [
+    "19.78"
+   ],
+   "text": "| `Q.lr.cool` | MW | 19.78 | addition | LR aftercooler |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 111,
+   "numbers": [
+    "22.62"
+   ],
+   "text": "| `Q.sr.ic` | MW | 22.62 | addition | SR intercooler |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 112,
+   "numbers": [
+    "17.21"
+   ],
+   "text": "| `Q.sr.ac` | MW | 17.21 | addition | SR aftercooler |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 113,
+   "numbers": [
+    "\u221226.52"
+   ],
+   "text": "| `Tv.pr1` | \u00b0C | \u221226.52 | addition | PR MP valve outlet |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 114,
+   "numbers": [
+    "\u221257.54"
+   ],
+   "text": "| `Tv.pr2` | \u00b0C | \u221257.54 | addition | PR LP valve outlet |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 115,
+   "numbers": [
+    "\u221293.51"
+   ],
+   "text": "| `Tv.lr` | \u00b0C | \u221293.51 | addition | LR valve outlet |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 116,
+   "numbers": [
+    "\u2212158.99"
+   ],
+   "text": "| `Tv.sr` | \u00b0C | \u2212158.99 | addition | SR valve outlet |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 117,
+   "numbers": [
+    "5446"
+   ],
+   "text": "| `F.PR1` | mol/s | 5446 | addition | PR casing 1 flow |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 118,
+   "numbers": [
+    "14975"
+   ],
+   "text": "| `F.PR2` | mol/s | 14975 | addition | PR casing 2 flow |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 119,
+   "numbers": [
+    "5605"
+   ],
+   "text": "| `F.LR` | mol/s | 5605 | addition | LR compressor flow |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 120,
+   "numbers": [
+    "6110"
+   ],
+   "text": "| `F.SR1` | mol/s | 6110 | addition | SR LP casing flow |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 121,
+   "numbers": [
+    "6110"
+   ],
+   "text": "| `F.SR2` | mol/s | 6110 | addition | SR HP casing flow |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 122,
+   "numbers": [
+    "298.29"
+   ],
+   "text": "| `PR1.T2` | K | 298.29 | addition | PR casing 1 discharge |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 123,
+   "numbers": [
+    "341.46"
+   ],
+   "text": "| `PR2.T2` | K | 341.46 | addition | PR casing 2 discharge |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 124,
+   "numbers": [
+    "340.53"
+   ],
+   "text": "| `SR2.T2` | K | 340.53 | addition | SR HP casing discharge |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 128,
+   "numbers": [
+    "23.98"
+   ],
+   "text": "| `pc1.out` | bar | 23.98 | addition | output of field loop pc1 (PR discharge set point) |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 129,
+   "numbers": [
+    "20.44"
+   ],
+   "text": "| `pc2.out` | bar | 20.44 | addition | idem pc2 |"
+  },
+  {
+   "file": "model/emulator/interface.md",
+   "line": 130,
+   "numbers": [
+    "60.00"
+   ],
+   "text": "| `pc3.out` | bar | 60.00 | addition | idem pc3 |"
+  }
+ ],
+ "fail": [
+  "python3 -I model/emulator/compare.py",
+  "python3 -I model/emulator/steps.py",
+  "bash model/emulator/bench_jetson.sh 5 60"
+ ],
+ "verdict": "FAIL"
+}

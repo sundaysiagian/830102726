@@ -1,0 +1,1711 @@
+{
+ "ws": "WS1",
+ "time": "2026-12-18 18:33:15",
+ "results_paths": [
+  "model/v10/results/ws1"
+ ],
+ "md_paths": [
+  "context/model-1812/WS1.md"
+ ],
+ "tol": {
+  "loss": 0.001,
+  "J": 0.01,
+  "energy_MW": 0.001,
+  "rel": 1e-05,
+  "kW": 1.0,
+  "violation": 1e-06
+ },
+ "json": {
+  "files": 12,
+  "negative_loss": [],
+  "base_J_mismatch": [
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/J_fixed",
+    18220.064015521028,
+    0.11190204740341869
+   ]
+  ],
+  "J_below_Jstar": [
+   [
+    "model/v10/results/ws1/composition_states.json",
+    "/loops/pr/cases/B/J",
+    18189.27898657202,
+    -30.67312690160543
+   ],
+   [
+    "model/v10/results/ws1/composition_states.json",
+    "/loops/pr/cases/Bhold/J",
+    18056.69888675035,
+    -163.25322672327457
+   ],
+   [
+    "model/v10/results/ws1/composition_states.json",
+    "/loops/lr/cases/B/J",
+    18189.27898657202,
+    -30.67312690160543
+   ],
+   [
+    "model/v10/results/ws1/composition_states.json",
+    "/loops/lr/cases/Bhold/J",
+    18056.69888675035,
+    -163.25322672327457
+   ],
+   [
+    "model/v10/results/ws1/composition_states.json",
+    "/loops/sr/cases/B/J",
+    18189.27898657202,
+    -30.67312690160543
+   ],
+   [
+    "model/v10/results/ws1/composition_states.json",
+    "/loops/sr/cases/Bhold/J",
+    18056.69888675035,
+    -163.25322672327457
+   ],
+   [
+    "model/v10/results/ws1/grid_Bhold.json",
+    "/rows[0]/J",
+    18218.777253842032,
+    -1.1748596315919713
+   ],
+   [
+    "model/v10/results/ws1/grid_Bhold.json",
+    "/rows[2]/J",
+    18056.807621529966,
+    -163.14449194365807
+   ],
+   [
+    "model/v10/results/ws1/grid_Bhold.json",
+    "/rows[4]/J",
+    18056.822190563547,
+    -163.12992291007686
+   ],
+   [
+    "model/v10/results/ws1/grid_Bhold.json",
+    "/rows[5]/J",
+    18057.223252696356,
+    -162.72886077726798
+   ],
+   [
+    "model/v10/results/ws1/grid_Bhold.json",
+    "/rows[10]/J",
+    18057.482601638312,
+    -162.469511835312
+   ],
+   [
+    "model/v10/results/ws1/grid_Bhold.json",
+    "/rows[11]/J",
+    18058.33174240456,
+    -161.62037106906428
+   ],
+   [
+    "model/v10/results/ws1/grid_Bhold.json",
+    "/rows[14]/J",
+    18062.300967043095,
+    -157.65114643052948
+   ],
+   [
+    "model/v10/results/ws1/grid_Bhold.json",
+    "/rows[16]/J",
+    18066.2860829512,
+    -153.666030522425
+   ],
+   [
+    "model/v10/results/ws1/grid_Bhold.json",
+    "/rows[17]/J",
+    18076.674085438986,
+    -143.27802803463783
+   ],
+   [
+    "model/v10/results/ws1/gridfine_Bhold.json",
+    "/rows[0]/J",
+    18094.81878241574,
+    -125.13333105788479
+   ],
+   [
+    "model/v10/results/ws1/gridfine_Bhold.json",
+    "/rows[1]/J",
+    18134.827375294924,
+    -85.12473817869977
+   ],
+   [
+    "model/v10/results/ws1/gridfine_Bhold.json",
+    "/rows[2]/J",
+    18056.706003430067,
+    -163.24611004355756
+   ],
+   [
+    "model/v10/results/ws1/gridfine_Bhold.json",
+    "/rows[3]/J",
+    18056.726887258494,
+    -163.22522621513053
+   ],
+   [
+    "model/v10/results/ws1/gridfine_Bhold.json",
+    "/rows[5]/J",
+    18056.728716961938,
+    -163.2233965116866
+   ],
+   [
+    "model/v10/results/ws1/gridfine_Bhold.json",
+    "/rows[6]/J",
+    18059.311034764007,
+    -160.64107870961743
+   ],
+   [
+    "model/v10/results/ws1/gridfine_Bhold.json",
+    "/rows[7]/J",
+    18062.059604430633,
+    -157.89250904299115
+   ],
+   [
+    "model/v10/results/ws1/gridfine_Bhold.json",
+    "/rows[8]/J",
+    18057.265635873442,
+    -162.68647760018212
+   ],
+   [
+    "model/v10/results/ws1/gridfine_Bhold.json",
+    "/rows[10]/J",
+    18056.884303968793,
+    -163.06780950483153
+   ],
+   [
+    "model/v10/results/ws1/gridfine_Bhold.json",
+    "/rows[11]/J",
+    18057.08004812897,
+    -162.8720653446544
+   ],
+   [
+    "model/v10/results/ws1/gridfine_Bhold.json",
+    "/rows[12]/J",
+    18060.916113695253,
+    -159.03599977837075
+   ],
+   [
+    "model/v10/results/ws1/gridfine_Bhold.json",
+    "/rows[13]/J",
+    18065.776310501282,
+    -154.17580297234235
+   ],
+   [
+    "model/v10/results/ws1/gridfine_Bhold.json",
+    "/rows[14]/J",
+    18057.95349570138,
+    -161.99861777224578
+   ],
+   [
+    "model/v10/results/ws1/gridfine_Bhold.json",
+    "/rows[15]/J",
+    18059.31083399792,
+    -160.64127947570523
+   ],
+   [
+    "model/v10/results/ws1/gridfine_Bhold.json",
+    "/rows[16]/J",
+    18058.974777316773,
+    -160.97733615685138
+   ],
+   [
+    "model/v10/results/ws1/gridfine_Bhold.json",
+    "/rows[17]/J",
+    18061.36661071657,
+    -158.5855027570542
+   ],
+   [
+    "model/v10/results/ws1/gridfine_Bhold.json",
+    "/rows[18]/J",
+    18059.947109779525,
+    -160.0050036940993
+   ],
+   [
+    "model/v10/results/ws1/gridfine_Bhold.json",
+    "/rows[19]/J",
+    18065.03704992825,
+    -154.9150635453734
+   ],
+   [
+    "model/v10/results/ws1/gridfine_Bhold.json",
+    "/rows[23]/J",
+    18073.865961358322,
+    -146.08615211530196
+   ],
+   [
+    "model/v10/results/ws1/gridfine_Bhold.json",
+    "/rows[24]/J",
+    18061.694647716773,
+    -158.25746575685116
+   ],
+   [
+    "model/v10/results/ws1/multistart_B.json",
+    "/runs[0]/J",
+    18189.278986564088,
+    -30.673126909536222
+   ],
+   [
+    "model/v10/results/ws1/multistart_B.json",
+    "/runs[1]/J",
+    18189.278992611136,
+    -30.67312086248785
+   ],
+   [
+    "model/v10/results/ws1/multistart_B.json",
+    "/runs[2]/J",
+    18188.69341294375,
+    -31.25870052987375
+   ],
+   [
+    "model/v10/results/ws1/multistart_B.json",
+    "/runs[3]/J",
+    18189.27899261112,
+    -30.6731208625024
+   ],
+   [
+    "model/v10/results/ws1/multistart_B.json",
+    "/runs[5]/J",
+    18189.27898657188,
+    -30.67312690174367
+   ],
+   [
+    "model/v10/results/ws1/multistart_B.json",
+    "/runs[6]/J",
+    18188.693412943754,
+    -31.25870052987011
+   ],
+   [
+    "model/v10/results/ws1/multistart_B.json",
+    "/best/J",
+    18188.69341294375,
+    -31.25870052987375
+   ],
+   [
+    "model/v10/results/ws1/multistart_Bhold.json",
+    "/runs[0]/J",
+    18056.69888674978,
+    -163.25322672384573
+   ],
+   [
+    "model/v10/results/ws1/multistart_Bhold.json",
+    "/runs[1]/J",
+    18056.698886750397,
+    -163.25322672322727
+   ],
+   [
+    "model/v10/results/ws1/multistart_Bhold.json",
+    "/runs[2]/J",
+    18056.698886750048,
+    -163.25322672357652
+   ],
+   [
+    "model/v10/results/ws1/multistart_Bhold.json",
+    "/runs[3]/J",
+    18056.69888691088,
+    -163.2532265627451
+   ],
+   [
+    "model/v10/results/ws1/multistart_Bhold.json",
+    "/runs[5]/J",
+    18056.698886750368,
+    -163.25322672325638
+   ],
+   [
+    "model/v10/results/ws1/multistart_Bhold.json",
+    "/runs[6]/J",
+    18056.698886744103,
+    -163.25322672952097
+   ],
+   [
+    "model/v10/results/ws1/multistart_Bhold.json",
+    "/best/J",
+    18056.698886744103,
+    -163.25322672952097
+   ],
+   [
+    "model/v10/results/ws1/opt_B.json",
+    "/hist[1]/J",
+    18189.764022642325,
+    -30.188090831299633
+   ],
+   [
+    "model/v10/results/ws1/opt_B.json",
+    "/hist[2]/J",
+    18189.278986565023,
+    -30.67312690860126
+   ],
+   [
+    "model/v10/results/ws1/opt_B.json",
+    "/hist[3]/J",
+    18189.27898657202,
+    -30.67312690160543
+   ],
+   [
+    "model/v10/results/ws1/opt_B.json",
+    "/optimum/J",
+    18189.27898657202,
+    -30.67312690160543
+   ],
+   [
+    "model/v10/results/ws1/opt_Bhold.json",
+    "/hist[0]/J",
+    18095.11835834763,
+    -124.83375512599378
+   ],
+   [
+    "model/v10/results/ws1/opt_Bhold.json",
+    "/hist[1]/J",
+    18058.857647431163,
+    -161.09446604246114
+   ],
+   [
+    "model/v10/results/ws1/opt_Bhold.json",
+    "/hist[2]/J",
+    18056.69888675039,
+    -163.25322672323455
+   ],
+   [
+    "model/v10/results/ws1/opt_Bhold.json",
+    "/hist[3]/J",
+    18056.69888675035,
+    -163.25322672327457
+   ],
+   [
+    "model/v10/results/ws1/opt_Bhold.json",
+    "/optimum/J",
+    18056.69888675035,
+    -163.25322672327457
+   ],
+   [
+    "model/v10/results/ws1/seawater_Bhold.json",
+    "/rows[0]/hold/J",
+    17530.135024376727,
+    -689.8170890968977
+   ],
+   [
+    "model/v10/results/ws1/seawater_Bhold.json",
+    "/rows[0]/free/J",
+    17519.29585396767,
+    -700.656259505955
+   ],
+   [
+    "model/v10/results/ws1/seawater_Bhold.json",
+    "/rows[0]/base_composition/J",
+    17640.882199817424,
+    -579.0699136561998
+   ],
+   [
+    "model/v10/results/ws1/seawater_Bhold.json",
+    "/rows[2]/hold/J",
+    17347.66694816175,
+    -872.2851653118742
+   ],
+   [
+    "model/v10/results/ws1/seawater_Bhold.json",
+    "/rows[2]/free/J",
+    17338.025260079157,
+    -881.9268533944669
+   ],
+   [
+    "model/v10/results/ws1/seawater_Bhold.json",
+    "/rows[2]/base_composition/J",
+    17502.446001858516,
+    -717.5061116151082
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[35]/J",
+    18219.201100167644,
+    -0.7510133059804502
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[37]/J",
+    18215.810005699885,
+    -4.1421077737395535
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[38]/J",
+    18211.70985098253,
+    -8.242262491094152
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[39]/J",
+    18203.989469012322,
+    -15.962644461302261
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[40]/J",
+    18190.614963762673,
+    -29.337149710951053
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/optimum_with_vent/J",
+    18186.391528273387,
+    -33.560585200237256
+   ],
+   [
+    "model/v10/results/ws1/soc_Bhold.json",
+    "/J",
+    18056.698886910388,
+    -163.25322656323624
+   ]
+  ],
+  "closure_fields": [
+   [
+    "model/v10/results/ws1/multistart_B.json",
+    "/runs[0]/dW_kW",
+    0.06008404213275753,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/multistart_B.json",
+    "/runs[1]/dW_kW",
+    0.06049226180948608,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/multistart_B.json",
+    "/runs[2]/dW_kW",
+    0.023662614495378875,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/multistart_B.json",
+    "/runs[3]/dW_kW",
+    0.06049226087156967,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/multistart_B.json",
+    "/runs[5]/dW_kW",
+    0.060078178989897424,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/multistart_B.json",
+    "/runs[6]/dW_kW",
+    0.0236660153802859,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/multistart_B.json",
+    "/best/dW_kW",
+    0.023662614495378875,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/multistart_Bhold.json",
+    "/runs[0]/dW_kW",
+    0.010801344274113944,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/multistart_Bhold.json",
+    "/runs[1]/dW_kW",
+    0.010813214061045073,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/multistart_Bhold.json",
+    "/runs[2]/dW_kW",
+    0.01080147220022809,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/multistart_Bhold.json",
+    "/runs[3]/dW_kW",
+    0.01076703713920324,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/multistart_Bhold.json",
+    "/runs[5]/dW_kW",
+    0.010796036434612688,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/multistart_Bhold.json",
+    "/runs[6]/dW_kW",
+    0.0107953113399617,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/multistart_Bhold.json",
+    "/best/dW_kW",
+    0.0107953113399617,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/opt_A.json",
+    "/fixed_with_guard/dW_kW",
+    -0.17792982063724594,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/opt_A.json",
+    "/optimum/dW_kW",
+    -0.16531972110556126,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/opt_B.json",
+    "/fixed_with_guard/dW_kW",
+    -0.17792982063724594,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/opt_B.json",
+    "/optimum/dW_kW",
+    0.06008064616480624,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/opt_Bhold.json",
+    "/fixed_with_guard/dW_kW",
+    -0.17792982063724594,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/opt_Bhold.json",
+    "/optimum/dW_kW",
+    0.010796033677706873,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/seawater_Bhold.json",
+    "/rows[0]/hold/dW_kW",
+    0.12170932205890495,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/seawater_Bhold.json",
+    "/rows[0]/free/dW_kW",
+    0.04304442299485345,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/seawater_Bhold.json",
+    "/rows[0]/base_composition/dW_kW",
+    -0.10196027361075721,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/seawater_Bhold.json",
+    "/rows[1]/hold/dW_kW",
+    0.10011957752453782,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/seawater_Bhold.json",
+    "/rows[1]/free/dW_kW",
+    0.06008844087546095,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/seawater_Bhold.json",
+    "/rows[1]/base_composition/dW_kW",
+    0.23157671145668246,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/seawater_Bhold.json",
+    "/rows[2]/hold/dW_kW",
+    -0.04131677397367639,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/seawater_Bhold.json",
+    "/rows[2]/free/dW_kW",
+    0.13334042429846704,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/seawater_Bhold.json",
+    "/rows[2]/base_composition/dW_kW",
+    0.10297294761585363,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/seawater_Bhold.json",
+    "/rows[3]/free/dW_kW",
+    0.2528757548247995,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/seawater_Bhold.json",
+    "/rows[3]/base_composition/dW_kW",
+    0.07806667119325539,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[0]/dW_kW",
+    -0.12374420117566842,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[1]/dW_kW",
+    0.15667364152704977,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[2]/dW_kW",
+    0.06340172896557306,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[3]/dW_kW",
+    0.04179236202617176,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[4]/dW_kW",
+    -0.0005025752329856914,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[5]/dW_kW",
+    -0.011353921848922255,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[6]/dW_kW",
+    0.04622365045747756,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[8]/dW_kW",
+    -0.06327430813257706,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[9]/dW_kW",
+    0.023138851560133844,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[10]/dW_kW",
+    0.0023095964536423708,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[11]/dW_kW",
+    -0.0006174870179620484,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[12]/dW_kW",
+    -0.019100882042266676,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[13]/dW_kW",
+    -0.018216453185004866,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[14]/dW_kW",
+    0.1484244919822686,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[15]/dW_kW",
+    -0.028599153836239566,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[16]/dW_kW",
+    0.04025557160503013,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[17]/dW_kW",
+    0.0664305425175371,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[18]/dW_kW",
+    -0.10325035114533421,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[19]/dW_kW",
+    0.11195219195769823,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[20]/dW_kW",
+    0.017542919835022985,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[21]/dW_kW",
+    -0.03834468998320517,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[22]/dW_kW",
+    0.06435516107217154,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[23]/dW_kW",
+    -0.0008055954481278604,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[24]/dW_kW",
+    -0.11256527082537104,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[25]/dW_kW",
+    0.09752750119673692,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[26]/dW_kW",
+    0.17857244893093593,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[27]/dW_kW",
+    0.09275939595454474,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[30]/dW_kW",
+    -0.0012154493163052393,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[32]/dW_kW",
+    0.03571014622139046,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[33]/dW_kW",
+    -0.14338105376054955,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[34]/dW_kW",
+    0.26984583374201065,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[35]/dW_kW",
+    0.09930841761729425,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[37]/dW_kW",
+    0.24202052972555066,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[38]/dW_kW",
+    0.018376276017306736,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[39]/dW_kW",
+    -0.05235862107610956,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[40]/dW_kW",
+    -0.07864284089009743,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/rows[41]/dW_kW",
+    -0.049418849755511474,
+    1.0,
+    true
+   ],
+   [
+    "model/v10/results/ws1/sectionsA.json",
+    "/optimum_with_vent/dW_kW",
+    -0.03535525218012481,
+    1.0,
+    true
+   ]
+  ],
+  "closure_fail": [],
+  "unreadable": []
+ },
+ "markdown_unsourced": [
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 21,
+   "numbers": [
+    "\u221285.40 \u00b0C",
+    "60.5 bar"
+   ],
+   "text": "| FF-2 | liquefied NG at the SCHX inlet (S07 \u2192 S08) | \u221285.40 \u00b0C, 60.5 bar, L | SR before the SCHX (S55) | as FF-1 |"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 22,
+   "numbers": [
+    "27"
+   ],
+   "text": "| FF-3 | System 27 stream (S33) | not known (stream map D7) | PR LP vapour header (S31) | 0/0.9636/0.0286/0.0078 (`basis.S27`) |"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 62,
+   "numbers": [
+    "0.11 USD",
+    "18,220.06",
+    "18,219.95"
+   ],
+   "text": "At the base composition this costs 0.11 USD/h (18,220.06 against 18,219.95). Every \u0394J below is given against both."
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 65,
+   "numbers": [
+    "0.02"
+   ],
+   "text": "from the site flash plus the stored regime, guards by the rules of `regime.py`), with the compositions in \u00b10.02"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 66,
+   "numbers": [
+    "0.04"
+   ],
+   "text": "(growing to 0.04 while on the boundary) and every operating DOF free. A stage is accepted only if the site flash"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 67,
+   "numbers": [
+    "1 kW"
+   ],
+   "text": "agrees, the PR is liquid at the condenser, and the model power equals the site power within 1 kW. Then a binding"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 69,
+   "numbers": [
+    "0.02 USD"
+   ],
+   "text": "is valid and cheaper (LESSONS 13). The optimiser stops at |\u0394J| < 0.02 USD/h with no composition on the trust region."
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 75,
+   "numbers": [
+    "18,219.95",
+    "18,220.06"
+   ],
+   "text": "| Case | Sources, mode | J* (USD/h) | \u0394J vs v10 18,219.95 | \u0394J vs fixed, same guard 18,220.06 | File |"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 88,
+   "numbers": [
+    "\u221226.5 \u00b0C",
+    "8.76 bar"
+   ],
+   "text": "**Case A with a light-end vent.** The vapour at the valve outlets is PR 0/0/0.923/0.077 (\u221226.5 \u00b0C, 8.76 bar), LR"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 89,
+   "numbers": [
+    "\u221293.5 \u00b0C",
+    "2.26 bar",
+    "0.614",
+    "\u2212159.0 \u00b0C",
+    "2.33 bar"
+   ],
+   "text": "0/0.669/0.330/0.001 (\u221293.5 \u00b0C, 2.26 bar), and SR 0.614/0.386/0.0003/0 (\u2212159.0 \u00b0C, 2.33 bar). PR and LR vents still"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 90,
+   "numbers": [
+    "10.2",
+    "0.38",
+    "0.1 %",
+    "61 %",
+    "1.7 USD"
+   ],
+   "text": "raise J (+10.2 and +0.38 per 0.1 %). The SR vent removes mostly N2 (61 % of the vapour) and lowers J by about 1.7 USD/h"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 91,
+   "numbers": [
+    "0.1 %",
+    "0.02",
+    "\u221229.4 USD",
+    "2.55 %"
+   ],
+   "text": "per 0.1 % up to \u03c6 \u2248 0.02 (\u221229.4 USD/h). The optimum with the vent column free is SR vent exchange 2.55 % of the"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 92,
+   "numbers": [
+    "0.0743",
+    "0.0591",
+    "\u221233.7 USD"
+   ],
+   "text": "inventory. SR goes from 0.0743/0.6488/0.2769/0 to 0.0591/0.6631/0.2776/0.0002, \u0394J \u221233.7 USD/h, and SR low pressure"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 93,
+   "numbers": [
+    "2 bar",
+    "16"
+   ],
+   "text": "reaches its 2 bar limit (new active constraint). The 16 Dec reading \"no outlet reverses the direction\" holds for C1,"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 96,
+   "numbers": [
+    "\u2212163.253 USD",
+    "0.01 USD"
+   ],
+   "text": "**Case B hold** reproduces the separate composition study (equipment/06, joint \u2212163.253 USD/h) to 0.01 USD/h, with the"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 97,
+   "numbers": [
+    "0.0747"
+   ],
+   "text": "same composition (PR 0/0/0.6423/0.3577; LR 0/0.0667/0.8829/0.0504; SR 0.0747/0.6138/0.3116/0). Here it is solved"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 98,
+   "numbers": [
+    "138.269 MW",
+    "\u22121.250 MW"
+   ],
+   "text": "simultaneously in one NLP, with the make-up balance as constraints. W 138.269 MW (\u22121.250 MW). Exchanged fractions \u03b8:"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 99,
+   "numbers": [
+    "0.242,   0.026",
+    "0.050",
+    "0.004",
+    "0.13"
+   ],
+   "text": "LR C2 0.242, C3 0.026; SR C2 0.050, N2 0.004. PR is on the C2\u2013C3 line: 0.13 inventories of pure C3. No NG make-up"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 105,
+   "numbers": [
+    "\u221231.3 USD",
+    "\u2212163"
+   ],
+   "text": "The steady optimum is \u221231.3 USD/h. The trace-free hold optimum is \u2212163. So the long-run make-up through FF-1/FF-2"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 106,
+   "numbers": [
+    "130 USD",
+    "18,189.28"
+   ],
+   "text": "gives up about 130 USD/h of the composition gain. From the base, the staged run stopped at 18,189.28 with two binding"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 107,
+   "numbers": [
+    "18,263.6"
+   ],
+   "text": "guards (RPC-LP.sr6 V!, RPC-LP.lr7 L!); their release converged to a worse point (18,263.6). The best multistart point"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 108,
+   "numbers": [
+    "18,188.69",
+    "0.0011",
+    "0.0779"
+   ],
+   "text": "(18,188.69) has no binding guard: PR 0/0/0.6639/0.3361, LR 0.0011/0.0584/0.8738/0.0667, SR 0.0779/0.6115/0.3057/0.0049."
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 112,
+   "numbers": [
+    "\u2212155 \u00b0C",
+    "60 bar"
+   ],
+   "text": "- Fixed / case A: Tng4 (LNG \u2212155 \u00b0C), sr.Ph (60 bar), 4 superheats, NGPC-MP.UA, NGPC-LP.UA, LCHX.UA, SCHX.UA, lr.motor,"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 113,
+   "numbers": [
+    "12"
+   ],
+   "text": "PR condenser (pr.b0 guard \u2261 pr.cond): 12, as v10. Plus the make-up weights FF-1/2/3 at zero."
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 116,
+   "numbers": [
+    "2 bar"
+   ],
+   "text": "pressures to the 2 bar floor."
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 117,
+   "numbers": [
+    "15"
+   ],
+   "text": "- Case B steady (best point): the same 15; FF-3 at zero, FF-1 and FF-2 in use."
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 118,
+   "numbers": [
+    "12"
+   ],
+   "text": "- Case A + vent: the 12 plus sr.Pl."
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 139,
+   "numbers": [
+    "0.02"
+   ],
+   "text": "Energy and product effect of the make-up flows: the steady flows are 0.02\u20131 mol/s against circulations of"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 140,
+   "numbers": [
+    "5,600",
+    "15,000 mol",
+    "10,328 mol"
+   ],
+   "text": "5,600\u201315,000 mol/s and a feed of 10,328 mol/s (< 1e-4). They are not added to the energy balance (Decision D4)."
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 144,
+   "numbers": [
+    "\u2212163.253",
+    "0.01 USD",
+    "10.343"
+   ],
+   "text": "- Reproduction: B hold equals the equipment/06 joint optimum (\u2212163.253) to 0.01 USD/h. The FF-3 derivative is +10.343"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 145,
+   "numbers": [
+    "0.1 %",
+    "06",
+    "10.343",
+    "0.93",
+    "06",
+    "0.825"
+   ],
+   "text": "per 0.1 % (06: 10.343). FF-1 is +0.93 (06: 0.825) and FF-2 +1.29 (06: 1.153). equipment/06 dropped the components"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 149,
+   "numbers": [
+    "0.04",
+    "1812",
+    "18,056.6989 USD"
+   ],
+   "text": "steady optimum and random compositions \u00b10.04 (seed 1812). 6 of 7 starts end valid at 18,056.6989 USD/h; they spread by"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 155,
+   "numbers": [
+    "0.007 USD",
+    "0.0025"
+   ],
+   "text": "Every one lies above the optimum: the smallest rise is +0.007 USD/h (PR C3 +0.0025; the PR C2/C3 direction is the"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 156,
+   "numbers": [
+    "0.12",
+    "0.01",
+    "38 USD",
+    "0.0025",
+    "20"
+   ],
+   "text": "flattest, +0.12 at \u00b10.01). The steepest is PR toward FF-3 (+38 USD/h per 0.0025). 20 points ended at the IPOPT"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 160,
+   "numbers": [
+    "18,189.279",
+    "18,188.69"
+   ],
+   "text": "four at 18,189.279 (the guarded point), and one random start found no accepted stage. Reported: 18,188.69."
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 165,
+   "numbers": [
+    "\u2212163.25"
+   ],
+   "text": "- Simultaneous against per-loop: equipment/06 reached \u2212163.25 by trust-region continuation in composition with the"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 167,
+   "numbers": [
+    "\u2212135.7",
+    "16"
+   ],
+   "text": "at \u2212135.7 (16 Dec note in `composition_run.opt`). Here one NLP with the make-up balance reaches the same point from the"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 170,
+   "numbers": [
+    "\u2212163.37",
+    "\u2212163.25"
+   ],
+   "text": "is why \u0394J is \u2212163.37 against the same-guard fixed point and \u2212163.25 against v10."
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 181,
+   "numbers": [
+    "3 %",
+    "3 K"
+   ],
+   "text": "dependent-row removal and trace-component handling). Disturbances as `control.Local`: feed \u00b13 %, TswOut \u00b13 K (the"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 182,
+   "numbers": [
+    "2 K",
+    "0.002"
+   ],
+   "text": "seawater range 3/6/9 \u00b0C), feed temperature \u00b12 K, feed N2 \u00b10.002. Noise at benchmark level (Verheyleweghen & J\u00e4schke, as"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 183,
+   "numbers": [
+    "1 K",
+    "0.2 bar",
+    "1 bar",
+    "1 %",
+    "2 K",
+    "0.002 mol"
+   ],
+   "text": "`soc_region.py`): 1 K, 0.2 bar low side, 1 bar high side, 1 % flow; warm-end \u0394T \u221a2 K. Composition analyser 0.002 mole"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 190,
+   "numbers": [
+    "1.68",
+    "26,869"
+   ],
+   "text": "- Juu eigenvalues 1.68 \u2026 26,869 (positive definite). Reduced gradient at the optimum 4e-6."
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 197,
+   "numbers": [
+    "42",
+    "0.87",
+    "0.46",
+    "0.00",
+    "0.01",
+    "0.02"
+   ],
+   "text": "| H over all 42 candidates (exact local) | combination | 0.87 | 0.46 | 0.00 / 0.01 / 0.02 / 0.05 |"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 198,
+   "numbers": [
+    "20",
+    "326.8",
+    "323.9",
+    "0.69",
+    "0.18",
+    "0.08"
+   ],
+   "text": "| H over fast + warm-end \u0394T only (20) | none | 326.8 | 323.9 | 0.69 / 0.18 / 0.08 / 0.02 (rest: noise) |"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 199,
+   "numbers": [
+    "356.7",
+    "342.5",
+    "325.7",
+    "14.3",
+    "0.66",
+    "5.1"
+   ],
+   "text": "| constant make-up ratios + H(fast) | pr.w.C3, lr.w.C2, lr.w.C3, sr.w.C2, sr.w.N2 | 356.7 | 342.5 | 325.7 / 14.3 / 0.66 / 5.1 |"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 200,
+   "numbers": [
+    "831.0",
+    "814.2",
+    "325.7",
+    "14.3",
+    "0.66",
+    "5.1"
+   ],
+   "text": "| analyser compositions + H(fast) | pr.xC3, lr.xC1, lr.xC3, sr.xN2, sr.xC2 | 831.0 | 814.2 | 325.7 / 14.3 / 0.66 / 5.1 |"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 201,
+   "numbers": [
+    "19.0",
+    "14.3",
+    "2.43",
+    "13.6",
+    "0.37",
+    "0.09"
+   ],
+   "text": "| pressure + analysers + H(fast) | sr.Pm, pr.xC2, lr.xC1, lr.xC3, sr.xC1 | 19.0 | 14.3 | 2.43 / 13.6 / 0.37 / 0.09 |"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 202,
+   "numbers": [
+    "26.3",
+    "18.0",
+    "2.64",
+    "15.7",
+    "0.73",
+    "0.09"
+   ],
+   "text": "| warm-end \u0394T + analysers + H(fast) | NGPC-LP.dTwarm, pr.xC2, lr.xC1, lr.xC3, sr.xC1 | 26.3 | 18.0 | 2.64 / 15.7 / 0.73 / 0.09 |"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 203,
+   "numbers": [
+    "1.95",
+    "9.70",
+    "5.00",
+    "3.73",
+    "2.97",
+    "0.36"
+   ],
+   "text": "| best 6 single measurements (exhaustive, 1.95e6 sets) | F.pr1, PR.Tmix, SR1.T2, lr.w.C2, lr.w.C3, sr.w.C2 | 9.70 | 5.00 | 3.73 / 2.97 / 0.36 / 0.11 |"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 204,
+   "numbers": [
+    "9.83",
+    "5.00",
+    "3.73",
+    "2.97",
+    "0.36",
+    "0.11"
+   ],
+   "text": "| second best | F.pr1, PR.Tmix, SR1.T2, lr.w.inventory, lr.w.C3, sr.w.C2 | 9.83 | 5.00 | 3.73 / 2.97 / 0.36 / 0.11 |"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 205,
+   "numbers": [
+    "9.95",
+    "5.02",
+    "3.76",
+    "2.97",
+    "0.36",
+    "0.09"
+   ],
+   "text": "| third best | F.pr1, PR.Tmix, SR1.T2, lr.w.C2, lr.w.C3, sr.xC1 | 9.95 | 5.02 | 3.76 / 2.97 / 0.36 / 0.09 |"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 207,
+   "numbers": [
+    "17"
+   ],
+   "text": "Every loss is \u2265 0 (Juu positive definite; the losses are quadratic forms). The candidates are 17 fast measurements"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 208,
+   "numbers": [
+    "11"
+   ],
+   "text": "(as `control.Local`), 6 warm-end \u0394T, 11 analyser mole fractions (pr C1/C2/C3, lr N2/C1/C2/C3, sr N2/C1/C2/C3) and"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 221,
+   "numbers": [
+    "3 \u00b0C",
+    "17,519.30",
+    "17,530.14",
+    "10.84",
+    "17,640.88",
+    "121.6"
+   ],
+   "text": "| seawater 3 \u00b0C (Tsw 9) | 17,519.30 | 17,530.14 | 10.84 | 17,640.88 | 121.6 |"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 222,
+   "numbers": [
+    "9 \u00b0C",
+    "15",
+    "18,609.53",
+    "18,614.53",
+    "5.00",
+    "18,832.17"
+   ],
+   "text": "| seawater 9 \u00b0C (Tsw 15) | 18,609.53 | 18,614.53 | 5.00 | 18,832.17 | 222.6 |"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 223,
+   "numbers": [
+    "3 %",
+    "17,338.03",
+    "17,347.67",
+    "9.64",
+    "17,502.45",
+    "164.4"
+   ],
+   "text": "| feed \u22123 % | 17,338.03 | 17,347.67 | 9.64 | 17,502.45 | 164.4 |"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 226,
+   "numbers": [
+    "3 \u00b0C",
+    "0.286",
+    "9 \u00b0C"
+   ],
+   "text": "All losses are \u2265 0. Re-optimised at d, the PR moves back toward C2 at 3 \u00b0C (C3 0.286) and further to C3 at 9 \u00b0C (C3"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 227,
+   "numbers": [
+    "0.369",
+    "0.1",
+    "3 %",
+    "0.005"
+   ],
+   "text": "0.369, on the +0.1 box). At feed +3 % the LR gets lighter through FF-1 (w 0.005, NG): the P&ID ratio control has an"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 229,
+   "numbers": [
+    "11.4",
+    "25.2 USD",
+    "3 K"
+   ],
+   "text": "11.4 and 25.2 USD/h for seawater \u00b13 K with the composition held. It moved in both directions inside a box, whereas"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 232,
+   "numbers": [
+    "3 %"
+   ],
+   "text": "Feed +3 % with the composition held is reached by continuation from the re-optimised composition toward x*(0)"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 233,
+   "numbers": [
+    "25 %",
+    "1.17 USD",
+    "50 %",
+    "2.90",
+    "75 %",
+    "5.10"
+   ],
+   "text": "(`ws1_run.py feed3`). At 25 % of the way J is +1.17 USD/h, at 50 % +2.90, both valid. At 75 % J is +5.10 with a phase"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 234,
+   "numbers": [
+    "100 %"
+   ],
+   "text": "mismatch, and at 100 % IPOPT finds no step. These continuation points use pr.cond for the fixed composition, so they"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 235,
+   "numbers": [
+    "0.1 USD"
+   ],
+   "text": "can differ from the guard by about 0.1 USD/h. Holding the composition at x*(0) thus costs at least 5 USD/h at feed"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 236,
+   "numbers": [
+    "3 %"
+   ],
+   "text": "+3 %, and may leave no valid operating point there."
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 240,
+   "numbers": [
+    "11 USD",
+    "3 \u00b0C",
+    "9 \u00b0C",
+    "14.3"
+   ],
+   "text": "about 11 USD/h (nonlinear, 3 \u00b0C) and 5 USD/h (9 \u00b0C), close to the linear 14.3. Against feed changes the linear loss"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 241,
+   "numbers": [
+    "326"
+   ],
+   "text": "is large (326), because with lr.motor, lr.Pl, sr.Pl and five UA limits active, only one fast DOF is left. A feed"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 242,
+   "numbers": [
+    "3 %",
+    "9.6"
+   ],
+   "text": "increase is then absorbed by the composition or not at all. Nonlinearly, feed \u22123 % costs only 9.6: the active set"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 243,
+   "numbers": [
+    "3 %"
+   ],
+   "text": "changes, so the linear number does not apply on that side. Feed +3 % costs at least 5 and may have no valid point."
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 249,
+   "numbers": [
+    "9.7 USD",
+    "5.0 USD",
+    "0.87"
+   ],
+   "text": "slow MVs. L_avg 9.7 USD/h, L_worst 5.0 USD/h, against 0.87 for the full combination."
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 266,
+   "numbers": [
+    "18,189.28"
+   ],
+   "text": "carries the run from the base (18,189.28)."
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 276,
+   "numbers": [
+    "1 kW",
+    "0.01 USD"
+   ],
+   "text": "| D4 | Make-up flows not in the energy balance | flows < 1e-4 of the circulations | below the closure tolerance of v10 (1 kW) | an explicit stream would add < 0"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 287,
+   "numbers": [
+    "18,188.69",
+    "18,189.28"
+   ],
+   "text": "`opt B` can therefore end at either B-steady local optimum (18,188.69 or 18,189.28)."
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 293,
+   "numbers": [
+    "10"
+   ],
+   "text": "python3 -I ws1_run.py opt B            # ~10 min"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 294,
+   "numbers": [
+    "25"
+   ],
+   "text": "python3 -I ws1_run.py sectionsA        # ~25 min"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 297,
+   "numbers": [
+    "20"
+   ],
+   "text": "python3 -I ws1_run.py multistart Bhold # ~20 min"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 298,
+   "numbers": [
+    "25"
+   ],
+   "text": "python3 -I ws1_run.py grid Bhold       # ~25 min"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 299,
+   "numbers": [
+    "12"
+   ],
+   "text": "python3 -I ws1_run.py gridfine Bhold   # ~12 min"
+  },
+  {
+   "file": "context/model-1812/WS1.md",
+   "line": 302,
+   "numbers": [
+    "25"
+   ],
+   "text": "python3 -I ws1_run.py multistart B     # ~25 min"
+  }
+ ],
+ "fail": [
+  "base J differs ['model/v10/results/ws1/sectionsA.json', '/J_fixed', 18220.064015521028, 0.11190204740341869]"
+ ],
+ "verdict": "FAIL"
+}

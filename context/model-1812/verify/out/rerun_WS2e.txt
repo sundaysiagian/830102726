@@ -1,0 +1,47 @@
+WS2e: 14 result paths, 14 JSON files, 14 Markdown paths
+  rerun ok   rc=0 146.9 s  python3 -I equipment/tools/ws2e/cases.py
+      equipment/tools/ws2e/runs/cases.json: same
+  rerun FAIL rc=0 6.2 s  python3 -I equipment/tools/ws2e/drum.py
+      equipment/40-td1/results/steps.json: same
+      equipment/41-td2/results/steps.json: same
+      equipment/42-td3/results/steps.json: same
+      equipment/43-td4/results/steps.json: same
+      equipment/44-pr-acc/results/steps.json: 2 differences, e.g. [['/dof/holdup_without_ss_effect', 0, 1], ['/dof/mv', 0, 1]]
+      equipment/45-pr-aux1/results/steps.json: same
+      equipment/46-pr-aux2/results/steps.json: same
+      equipment/47-pr-sd-mp/results/steps.json: same
+      equipment/48-pr-sd-lp/results/steps.json: same
+      equipment/49-lr-sd/results/steps.json: same
+      equipment/50-lr-drum/results/steps.json: 2 differences, e.g. [['/dof/holdup_without_ss_effect', 0, 1], ['/dof/mv', 0, 1]]
+      equipment/51-sr-sd/results/steps.json: same
+      equipment/52-sr-drum/results/steps.json: 2 differences, e.g. [['/dof/holdup_without_ss_effect', 0, 1], ['/dof/mv', 0, 1]]
+      equipment/40-td1/README.md: same
+      equipment/41-td2/README.md: same
+      equipment/42-td3/README.md: same
+      equipment/43-td4/README.md: same
+      equipment/44-pr-acc/README.md: 1 differences, e.g. [['bytes', 'differ', '']]
+      equipment/45-pr-aux1/README.md: same
+      equipment/46-pr-aux2/README.md: same
+      equipment/47-pr-sd-mp/README.md: 1 differences, e.g. [['bytes', 'differ', '']]
+      equipment/48-pr-sd-lp/README.md: 1 differences, e.g. [['bytes', 'differ', '']]
+      equipment/49-lr-sd/README.md: 1 differences, e.g. [['bytes', 'differ', '']]
+      equipment/50-lr-drum/README.md: 1 differences, e.g. [['bytes', 'differ', '']]
+      equipment/51-sr-sd/README.md: 1 differences, e.g. [['bytes', 'differ', '']]
+      equipment/52-sr-drum/README.md: 1 differences, e.g. [['bytes', 'differ', '']]
+  negative losses: 0   base-J mismatches: 0   J below J*: 2 (review)   closure fields: 0, failing 0
+    J_below_Jstar: ['equipment/tools/ws2e/runs/cases.json', '/Tsw9/J', 17640.77221939959, -579.1798940740337]
+    J_below_Jstar: ['equipment/tools/ws2e/runs/cases.json', '/feed-5/J', 17035.149272420822, -1184.8028410528023]
+  Markdown lines with numbers and no source marker (heuristic): 400
+    context/model-1812/WS2e.md:3  ['12', '25']  | Moves the 3 Oct goal through Pak Risvan's 12 steps per equipment by ID/tag: the thirteen v
+    context/model-1812/WS2e.md:12  ['40', '43']  | | 40–43 | td1–td4 | PR drum after the level valves lv1–lv4 | merged with the exchanger col
+    context/model-1812/WS2e.md:13  ['44']  | | 44 | pr-acc | PR receiver after the condensers | mass balance only; pr.cond active | `eq
+    context/model-1812/WS2e.md:15  ['47', '48']  | | 47–48 | pr-sd-mp/lp | PR suction knock-out drums | no equations | `equipment/47-pr-sd-mp
+    context/model-1812/WS2e.md:16  ['49']  | | 49 | lr-sd | LR suction knock-out drum | no equations | `equipment/49-lr-sd/` |
+    context/model-1812/WS2e.md:17  ['50']  | | 50 | lr-drum | LR separator after lr-jt | two-phase stream to the shell (D6) | `equipmen
+    context/model-1812/WS2e.md:18  ['51']  | | 51 | sr-sd | SR suction knock-out drum | no equations | `equipment/51-sr-sd/` |
+    context/model-1812/WS2e.md:41  ['80 %', '0.12', '0.07']  | drums L/D 3, diameter from the liquid or from 80 % of the Souders–Brown velocity (K 0.12 m
+    context/model-1812/WS2e.md:46  ['11', '10 %']  | - Steps 9–11: feasibility over Tsw 9/12/15 °C and feed ±10 % with the vessel fixed at its 
+    context/model-1812/WS2e.md:49  ['−10 %', '0.149 USD']  | feed −10 % (+0.149 USD/h, solved directly instead of by continuation; same active set as s
+    context/model-1812/WS2e.md:59  ['−26.52 °C', '8.761 bar', '1,089 mol', '5.19 %', '22 m³', '4.5']  | | td1 | S22 −26.52 °C, 8.761 bar a, 1,089 mol/s, β 5.19 % | D 3.29 m (vapour), V_N 22 m³ |
+    context/model-1812/WS2e.md:60  ['−57.50 °C', '3.109 bar', '1,254 mol', '3.39 %', '24 m³']  | | td2 | S23 −57.50 °C, 3.109 bar a, 1,254 mol/s, β 3.39 % | D 4.40 m, V_N 24 m³ | pass | l
+FAIL -> context/model-1812/verify/out/WS2e/check.json

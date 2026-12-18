@@ -164,7 +164,47 @@
  ],
  "WS2c": [],
  "WS2d": [],
- "WS2e": [],
+ "WS2e": [
+  {
+   "cmd": "python3 -I equipment/tools/ws2e/cases.py",
+   "outputs": [
+    "equipment/tools/ws2e/runs/cases.json"
+   ],
+   "timeout": 900
+  },
+  {
+   "cmd": "python3 -I equipment/tools/ws2e/drum.py",
+   "outputs": [
+    "equipment/40-td1/results/steps.json",
+    "equipment/41-td2/results/steps.json",
+    "equipment/42-td3/results/steps.json",
+    "equipment/43-td4/results/steps.json",
+    "equipment/44-pr-acc/results/steps.json",
+    "equipment/45-pr-aux1/results/steps.json",
+    "equipment/46-pr-aux2/results/steps.json",
+    "equipment/47-pr-sd-mp/results/steps.json",
+    "equipment/48-pr-sd-lp/results/steps.json",
+    "equipment/49-lr-sd/results/steps.json",
+    "equipment/50-lr-drum/results/steps.json",
+    "equipment/51-sr-sd/results/steps.json",
+    "equipment/52-sr-drum/results/steps.json",
+    "equipment/40-td1/README.md",
+    "equipment/41-td2/README.md",
+    "equipment/42-td3/README.md",
+    "equipment/43-td4/README.md",
+    "equipment/44-pr-acc/README.md",
+    "equipment/45-pr-aux1/README.md",
+    "equipment/46-pr-aux2/README.md",
+    "equipment/47-pr-sd-mp/README.md",
+    "equipment/48-pr-sd-lp/README.md",
+    "equipment/49-lr-sd/README.md",
+    "equipment/50-lr-drum/README.md",
+    "equipment/51-sr-sd/README.md",
+    "equipment/52-sr-drum/README.md"
+   ],
+   "timeout": 600
+  }
+ ],
  "WS3": [],
  "WS4": [],
  "WS5": [
