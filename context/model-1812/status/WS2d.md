@@ -1,0 +1,1 @@
+_18 Dec 23:35 UTC_ Step 12 in all READMEs 25-31 with closing tables. Best valid CVs: SH:sr 179.3, SH:lr 26.7, SH:pr1 23.0, F.pr2 111.6 USD/h worst loss. SOC open: 25-sr-exp (socexp unfinished), sr.Ph, F.NGPC-LP, SH:pr2, F.pr1; expander feed -5/-10 open. Write-up complete.

@@ -1,0 +1,2 @@
+31 [-0.0, -0.0, -0.04, -0.0] ok True J 18219.129 src start3 n_acc 6 spread 0.0 dJ_stored -0.0 Jfix 18219.129 47
+32 [-0.0, -0.0, -0.0, -4e-05] ok True J 18219.938 src start3 n_acc 6 spread 0.0 dJ_stored -0.0 Jfix 18219.938 66

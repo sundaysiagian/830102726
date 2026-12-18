@@ -1,0 +1,43 @@
+{
+  "method": "Feed +3 % with the composition held at x*(0): continuation in 4 equal composition steps from the composition\nre-optimised at feed +3 % (seawater_<tag>.json) to x*(0), every operating DOF free (composition.solve_rel, pr.cond\nfor the fixed composition).",
+  "command": "cd model/v10 && python3 -I ws1_run.py feed3 Bhold",
+  "J_free": 18798.563882944865,
+  "steps": [
+    {
+      "fraction": 0.25,
+      "ok": true,
+      "valid": true,
+      "J": 18799.734499328093,
+      "status": "Solve_Succeeded",
+      "mismatch": [],
+      "loss": 1.1706163832277525
+    },
+    {
+      "fraction": 0.5,
+      "ok": true,
+      "valid": true,
+      "J": 18801.46507540498,
+      "status": "Solve_Succeeded",
+      "mismatch": [],
+      "loss": 2.901192460114544
+    },
+    {
+      "fraction": 0.75,
+      "ok": true,
+      "valid": false,
+      "J": 18803.660224191906,
+      "status": "Solve_Succeeded",
+      "mismatch": [],
+      "loss": 5.096341247040982
+    },
+    {
+      "fraction": 1.0,
+      "ok": false,
+      "valid": false,
+      "J": null,
+      "status": "Error_In_Step_Computation",
+      "mismatch": null,
+      "loss": null
+    }
+  ]
+}

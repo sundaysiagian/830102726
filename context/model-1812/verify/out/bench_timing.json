@@ -1,0 +1,9 @@
+{
+ "continuation_s": 50.4,
+ "vh2015_orig": {
+  "cmd": "python3 -I /home/user/830102726/optim/vh2015/run.py",
+  "rc": 1,
+  "seconds": 0.1,
+  "tail": "Traceback (most recent call last):\n  File \"/home/user/830102726/optim/vh2015/run.py\", line 5, in <module>\n    from model import NAMES, IDX, U0, X0, residuals\nModuleNotFoundError: No module named 'model'\n"
+ }
+}

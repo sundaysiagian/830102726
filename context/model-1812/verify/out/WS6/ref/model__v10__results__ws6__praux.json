@@ -1,0 +1,34 @@
+{
+ "method": "WS6 item 2: size of the PR service load that the redrawn P&ID sends to Systems 26/27 (line \"PR ke sistem 26/27\",\nread as the duty behind pr-aux1/pr-aux2 in reading R2), first-order cost on v10.\n\nJensen (2003), Table E.5 (Statoil stream data, kg/h): PR liquid through NG1A(3) 1 606 918 and NG1B(3) 551 308;\nPR evaporating in NG1A(1) 969 466 (MP level) and NG1B(1) 505 572 (LP level). The PR drawn off at the MP\ntemperature level is 1 606 918 - 551 308 = 1 055 610 kg/h, of which 969 466 boil in NG1A: 86 144 kg/h leave the\nprecooler at the MP level; at the LP level 551 308 - 505 572 = 45 736 kg/h. Together 131 880 kg/h (8.2 %).\n\nEstimate [ASUMSI]: that PR boils in the side users at the MP and LP pressure and returns to the matching\nsuction as vapour in the state of the v10 suction, so it costs the v10 specific compression work of its level:\nMP vapour w_HP = W_PR2 / (F_pr1 + F_pr2); LP vapour w_LP + w_HP with w_LP = W_PR1 / F_pr2. Pressures, efficiency and\nthe rest of the plant stay at the regime optimum; the cost follows J/W of the optimum (fixed production,\nCONTEXT 10: dJ/J = dW/W). The subcooling of the extra liquid in pc-ref is not counted.\n\n    cd model/v10 && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -I ws6_praux.py\nResults: results/ws6/praux.json.\n",
+ "W_MW": {
+  "PR1": 14.632362710393968,
+  "PR2": 40.855944735799596,
+  "LR": 32.00000000290322,
+  "SR1": 40.54350661821183,
+  "SR2": 11.486784928178219
+ },
+ "F_mol_s": {
+  "pr1": 9529.40390065035,
+  "pr2": 5447.048766121507,
+  "lr": 5605.1787527830675,
+  "sr": 6110.327398779665
+ },
+ "M_pr": 33.836083905876265,
+ "kg_h": {
+  "MP": 86144,
+  "LP": 45736
+ },
+ "mol_s": {
+  "MP": 707.2003059057669,
+  "LP": 375.470296142577
+ },
+ "w_hp_MJ_per_mol": 0.002728012143118936,
+ "w_lp_MJ_per_mol": 0.0026862918506258817,
+ "dW_MW": 3.9621613460656624,
+ "J_per_MW": 130.5915644555964,
+ "dJ": 517.4248488082065,
+ "fraction_of_PR_liquid": 0.08207014919242923,
+ "pr_motor_MWe_base": 57.204440666178925,
+ "pr_motor_MWe_with_load": 61.28914308480333,
+ "pr_motor_limit_MWe": 67.01030927835052
+}

@@ -1,0 +1,546 @@
+{
+ "constants": [
+  {
+   "file": "plant.py",
+   "name": "RATED (motor ratings, MW shaft)",
+   "value": "65 / 32 / 65",
+   "citation": "Siemens Energy 2020 (S15, page 1 of the copy); IEC 60034-1 cl. 5.5.3 for the shaft reading",
+   "kind": "external"
+  },
+  {
+   "file": "plant.py",
+   "name": "MOTOR (motor efficiency)",
+   "value": "0.97",
+   "citation": "[41] = HANDOFF.md / model/v09 (repo); docs/plant.md l.66 \"[41, ASUMSI]\"",
+   "kind": "asumsi"
+  },
+  {
+   "file": "plant.py",
+   "name": "ETA (isentropic efficiency)",
+   "value": "0.82",
+   "citation": "docs/07.md \"[ASUMSI agar konsisten dengan 39]\"; [39] = model/v09 README (repo)",
+   "kind": "asumsi"
+  },
+  {
+   "file": "plant.py",
+   "name": "GT (gas-turbine efficiency, LHV)",
+   "value": "0.42",
+   "citation": "[23] TEP10 Sn\u00f8hvit power-supply slides, scribd mirror, quote \"Thermal efficiency - 42%\"; docs/plant.md \"[23, ASUMSI]\"; context/project.md still says 0.40",
+   "kind": "external"
+  },
+  {
+   "file": "plant.py",
+   "name": "FUEL (fuel gas price)",
+   "value": "9 USD/MMBtu",
+   "citation": "[35] = context/project.md (repo, no external source); not marked [ASUMSI] in docs/plant.md l.66",
+   "kind": "repo"
+  },
+  {
+   "file": "plant.py",
+   "name": "CO2 price: EUA x USD/EUR",
+   "value": "86.69 EUR/t x 1.10",
+   "citation": "[35] = context/project.md (repo); docs/plant.md: \"Harga EUA merupakan skenario proyek\" (no [ASUMSI], no market source/date)",
+   "kind": "repo"
+  },
+  {
+   "file": "plant.py",
+   "name": "HHV/LHV ratio in costs()",
+   "value": "1.109",
+   "citation": "[35] = context/project.md (repo); no external source",
+   "kind": "repo"
+  },
+  {
+   "file": "plant.py",
+   "name": "CO2 emission factor",
+   "value": "0.05306 t/MMBtu HHV",
+   "citation": "[24] US EPA GHG Emission Factors Hub 2024, Table 1 (\"Natural Gas 0.001026 53.06\")",
+   "kind": "external"
+  },
+  {
+   "file": "plant.py",
+   "name": "HHV per component",
+   "value": "890.6 / 1560.7 / 2219.2 kJ/mol",
+   "citation": "[38] = src/thermo.js (repo); REPORT-handover: \"Inherited provenance is incomplete\"",
+   "kind": "repo"
+  },
+  {
+   "file": "plant.py",
+   "name": "PRICE (LNG product price, mode II)",
+   "value": "9 USD/MMBtu",
+   "citation": "docs/plant.md l.68 \"[ASUMSI paritas]\"",
+   "kind": "asumsi"
+  },
+  {
+   "file": "plant.py",
+   "name": "FLOOR (minimum approach)",
+   "value": "2 K",
+   "citation": "[21] DTU ECOS LNG paper p.10; docs/plant.md C4 \"[21, ASUMSI]\"",
+   "kind": "external"
+  },
+  {
+   "file": "plant.py / mfc",
+   "name": "superheat at every evaporator outlet",
+   "value": "10 K",
+   "citation": "[1] Jensen & Skogestad 2006 \u00a72 (J&S assumption, used for Hammerfest)",
+   "kind": "external"
+  },
+  {
+   "file": "plant.py",
+   "name": "pr.cond: PR liquid at Tsw and Ph - 0.5 bar",
+   "value": "0.5 bar",
+   "citation": "[1] J&S 2006 p.1570 seawater-cooler drop; REPORT-handover \"inherited ... drops\"",
+   "kind": "external"
+  },
+  {
+   "file": "study.py",
+   "name": "UA limits = 1.08 x restoration point",
+   "value": "1.08",
+   "citation": "docs/plant.md l.27 \"[ASUMSI cadangan]\"",
+   "kind": "asumsi"
+  },
+  {
+   "file": "basis.py",
+   "name": "JS case (J&S 2006 states)",
+   "value": "Table 1 values",
+   "citation": "[1] J&S 2006 Table 1; docs/benchmark.md l.28",
+   "kind": "external"
+  },
+  {
+   "file": "basis.py",
+   "name": "JZ mass compositions NG/PR/LR/SR",
+   "value": "3/90/5/2; 0/0/65/35; 0/5/90/5; 10/50/40/0",
+   "citation": "[2] Jensen 2003 App. E Table E.1; four-component projection [ASUMSI] (docs/benchmark.md l.72)",
+   "kind": "external"
+  },
+  {
+   "file": "basis.py",
+   "name": "FN feed",
+   "value": "627,101 kg/h",
+   "citation": "[2] Jensen 2003 App. E",
+   "kind": "external"
+  },
+  {
+   "file": "basis.py",
+   "name": "S27 = feed without N2",
+   "value": "-",
+   "citation": "comment \"[ASUMSI: NRU removes N2 only]\"",
+   "kind": "asumsi"
+  },
+  {
+   "file": "basis.py",
+   "name": "j03()/design() pressures and temperatures (seed)",
+   "value": "PR 26/8.2/3, LR 20/2.3, SR 44/15/2.35 bar; -20/-51/-78 C",
+   "citation": "docs/benchmark.md l.72 \"[2,5,39, ASUMSI untuk nilai penghubung]\" for j03; design() values: no citation (numerical seed only)",
+   "kind": "asumsi"
+  },
+  {
+   "file": "basis.py / mode I",
+   "name": "Tsw = 12 C (refrigerant outlet of every seawater cooler)",
+   "value": "12 C",
+   "citation": "docs/plant.md: Statoil 12 C basis [J03]; \"air laut ... enam kelvin lebih rendah [ASUMSI]\"",
+   "kind": "asumsi"
+  }
+ ],
+ "equipment01": [
+  {
+   "no": 1,
+   "quantity": "Komposisi gas N_2/CH_4/C_2H_6/C_3H_8",
+   "value": "2,75 / 88,8 / 5,7 / 2,75 % mol",
+   "status": "Sebagian",
+   "source": "Jensen & Skogestad (2006, hlm. 1569). Nilai model mereka, bukan pengukuran Hammerfest.",
+   "finding": "ok"
+  },
+  {
+   "no": 2,
+   "quantity": "Laju gas",
+   "value": "1000 mol/s",
+   "status": "Sebagian",
+   "source": "Jensen & Skogestad (2006, hlm. 1569), laju nominal model.",
+   "finding": "ok"
+  },
+  {
+   "no": 3,
+   "quantity": "Tekanan gas keluar",
+   "value": "61,5 bar",
+   "status": "Sebagian",
+   "source": "Jensen & Skogestad (2006, hlm. 1569): tekanan umpan setelah pretreatment. Kami pakai sebagai tekanan keluar cooler.",
+   "finding": "ok"
+  },
+  {
+   "no": 4,
+   "quantity": "Delta P gas",
+   "value": "0,5 bar",
+   "status": "Sebagian",
+   "source": "Jensen & Skogestad (2006, hlm. 1570), untuk SW cooler di jalur refrigeran. Pengaruh ke Q 0,55 %.",
+   "finding": "ok"
+  },
+  {
+   "no": 5,
+   "quantity": "Suhu gas masuk",
+   "value": "40 \u00b0C",
+   "status": "Belum",
+   "source": "Tidak ada sumber. Diuji sebagai disturbance 35--45 \u00b0C.",
+   "finding": "asumsi-unmarked"
+  },
+  {
+   "no": 6,
+   "quantity": "Suhu gas keluar (desain)",
+   "value": "13 \u00b0C",
+   "status": "Terkonfirmasi",
+   "source": "Statoil (2001). Jensen & Skogestad memakai 11 \u00b0C.",
+   "finding": "author-year, no page"
+  },
+  {
+   "no": 7,
+   "quantity": "Suhu air laut masuk",
+   "value": "5 \u00b0C",
+   "status": "Terkonfirmasi",
+   "source": "OGJ (2007), intake di kedalaman 80 m.",
+   "finding": "author-year, no page"
+  },
+  {
+   "no": 8,
+   "quantity": "Suhu air laut, kasus dingin",
+   "value": "4 \u00b0C",
+   "status": "Terkonfirmasi",
+   "source": "Rian dkk. (2006).",
+   "finding": "author-year, no page"
+  },
+  {
+   "no": 9,
+   "quantity": "c_p air laut",
+   "value": "3995 J/kg\u00b7K",
+   "status": "Terkonfirmasi",
+   "source": "Sharqawy dkk. (2010), lewat CoolProp.",
+   "finding": "author-year, no page"
+  },
+  {
+   "no": 10,
+   "quantity": "Steady state, lumped, counter-current",
+   "value": "--",
+   "status": "Sebagian",
+   "source": "Struktur dari Seborg dkk. (Tabel 2.1) dan Verheyleweghen (2015, \u00a73.1.2). LMTD vs 2000 segmen: UA beda 0,5 %. Arah aliran alat asli belum diketahui.",
+   "finding": "ok"
+  },
+  {
+   "no": 11,
+   "quantity": "Persamaan keadaan gas",
+   "value": "Peng--Robinson",
+   "status": "Terkonfirmasi",
+   "source": "Dicek ke GERG-2008: Delta h beda 0,04 %.",
+   "finding": "check"
+  },
+  {
+   "no": 12,
+   "quantity": "Satu fasa",
+   "value": "cricondentherm -46 \u00b0C",
+   "status": "Terkonfirmasi",
+   "source": "CoolProp, GERG-2008.",
+   "finding": "check"
+  },
+  {
+   "no": 13,
+   "quantity": "Tanpa heat loss",
+   "value": "--",
+   "status": "Belum",
+   "source": "Asumsi model. Cooler bekerja di 5--40 \u00b0C, dekat suhu lingkungan.",
+   "finding": "asumsi-unmarked"
+  },
+  {
+   "no": 14,
+   "quantity": "U dan A konstan",
+   "value": "--",
+   "status": "Belum",
+   "source": "Asumsi model. Fouling diuji sebagai UA -10 %.",
+   "finding": "asumsi-unmarked"
+  },
+  {
+   "no": 15,
+   "quantity": "Kenaikan suhu air laut desain",
+   "value": "8,6 K",
+   "status": "Belum",
+   "source": "Pilihan kami. Untuk 5--10 K, UA bergeser 75--84 kW/K.",
+   "finding": "asumsi-unmarked"
+  },
+  {
+   "no": 16,
+   "quantity": "UA",
+   "value": "80,9 kW/K",
+   "status": "Belum",
+   "source": "Dihitung dari no. 5, 6, dan 15.",
+   "finding": "derived"
+  },
+  {
+   "no": 17,
+   "quantity": "Rentang disturbance",
+   "value": "air laut 4--8 \u00b0C, gas 35--45 \u00b0C, laju 90--110 %, UA -10 %",
+   "status": "Belum",
+   "source": "Pilihan kami.",
+   "finding": "asumsi-unmarked"
+  },
+  {
+   "no": 18,
+   "quantity": "Head pompa air laut",
+   "value": "55 m",
+   "status": "Sebagian",
+   "source": "Coyle & Patel (2005): 50--60 m untuk kilang LNG secara umum.",
+   "finding": "author-year, no page"
+  },
+  {
+   "no": 19,
+   "quantity": "Efisiensi pompa",
+   "value": "0,75",
+   "status": "Sebagian",
+   "source": "Data Hammerfest (43 000 m^3/jam, lima pompa 2,7 MW) memberi 0,6--0,8.",
+   "finding": "check"
+  },
+  {
+   "no": 20,
+   "quantity": "k_plant",
+   "value": "6,99 kW/K",
+   "status": "Sebagian",
+   "source": "Dari model kilang kami (umpan 9 to 17 \u00b0C). Dicek kasar dengan COP 6,7 dan Brodal dkk. (2019).",
+   "finding": "author-year, no page"
+  },
+  {
+   "no": 21,
+   "quantity": "C1: T_so maksimum",
+   "value": "15 \u00b0C",
+   "status": "Terkonfirmasi",
+   "source": "SFT (2004), kondisi 3.4.",
+   "finding": "ok"
+  },
+  {
+   "no": 22,
+   "quantity": "Suhu refrigeran di ujung hangat NG precooler (C2)",
+   "value": "7,59 \u00b0C",
+   "status": "Sebagian",
+   "source": "Titik embun PR pada 6,45 bar + superheat 10 K (Jensen & Skogestad 2006). Tekanan 6,45 bar dari model kami.",
+   "finding": "author-year, no page"
+  },
+  {
+   "no": 23,
+   "quantity": "Pinch minimum (C2)",
+   "value": "3 K",
+   "status": "Sebagian",
+   "source": "Brodal dkk. (2019, Tabel 4); ALPEMA 1--3 K. Untuk heat exchanger lain.",
+   "finding": "ok"
+  },
+  {
+   "no": 24,
+   "quantity": "Kecepatan air laut di tube (C3)",
+   "value": "1,5--4,9 m/s",
+   "status": "Sebagian",
+   "source": "IOGP S-614 untuk titanium. Material titanium belum dipastikan.",
+   "finding": "check"
+  },
+  {
+   "no": 25,
+   "quantity": "Kecepatan desain -> batas \u1e41 (C3)",
+   "value": "2,5 m/s -> 21,8--71,2 kg/s",
+   "status": "Belum",
+   "source": "Pilihan kami.",
+   "finding": "asumsi-unmarked"
+  },
+  {
+   "no": 26,
+   "quantity": "Error sensor untuk back-off",
+   "value": "pm0,5 K",
+   "status": "Belum",
+   "source": "Pilihan kami.",
+   "finding": "asumsi-unmarked"
+  }
+ ],
+ "arithmetic": {
+  "W_MW": 139.5185989954868,
+  "fuel_MMBtu_h": 1295.8945931101002,
+  "tCO2_h": 68.76016711042192,
+  "J_by_hand": 18219.952113473628,
+  "J_costs": 18219.952113473628,
+  "J_star": 18219.952113473624,
+  "ok": true,
+  "sensitivity_USD_h": {
+   "fuel price +1 USD/MMBtu": 1295.8945931101002,
+   "EUA +1 EUR/t": 75.63618382146412,
+   "GT efficiency 0.40 instead of 0.42": 910.9976056736782,
+   "motor efficiency 0.96 instead of 0.97": 189.79116784868498
+  }
+ },
+ "unsourced_constants": [
+  {
+   "file": "plant.py",
+   "name": "FUEL (fuel gas price)",
+   "value": "9 USD/MMBtu",
+   "citation": "[35] = context/project.md (repo, no external source); not marked [ASUMSI] in docs/plant.md l.66",
+   "kind": "repo"
+  },
+  {
+   "file": "plant.py",
+   "name": "CO2 price: EUA x USD/EUR",
+   "value": "86.69 EUR/t x 1.10",
+   "citation": "[35] = context/project.md (repo); docs/plant.md: \"Harga EUA merupakan skenario proyek\" (no [ASUMSI], no market source/date)",
+   "kind": "repo"
+  },
+  {
+   "file": "plant.py",
+   "name": "HHV/LHV ratio in costs()",
+   "value": "1.109",
+   "citation": "[35] = context/project.md (repo); no external source",
+   "kind": "repo"
+  },
+  {
+   "file": "plant.py",
+   "name": "HHV per component",
+   "value": "890.6 / 1560.7 / 2219.2 kJ/mol",
+   "citation": "[38] = src/thermo.js (repo); REPORT-handover: \"Inherited provenance is incomplete\"",
+   "kind": "repo"
+  }
+ ],
+ "equipment01_findings": [
+  {
+   "no": 5,
+   "quantity": "Suhu gas masuk",
+   "value": "40 \u00b0C",
+   "status": "Belum",
+   "source": "Tidak ada sumber. Diuji sebagai disturbance 35--45 \u00b0C.",
+   "finding": "asumsi-unmarked"
+  },
+  {
+   "no": 6,
+   "quantity": "Suhu gas keluar (desain)",
+   "value": "13 \u00b0C",
+   "status": "Terkonfirmasi",
+   "source": "Statoil (2001). Jensen & Skogestad memakai 11 \u00b0C.",
+   "finding": "author-year, no page"
+  },
+  {
+   "no": 7,
+   "quantity": "Suhu air laut masuk",
+   "value": "5 \u00b0C",
+   "status": "Terkonfirmasi",
+   "source": "OGJ (2007), intake di kedalaman 80 m.",
+   "finding": "author-year, no page"
+  },
+  {
+   "no": 8,
+   "quantity": "Suhu air laut, kasus dingin",
+   "value": "4 \u00b0C",
+   "status": "Terkonfirmasi",
+   "source": "Rian dkk. (2006).",
+   "finding": "author-year, no page"
+  },
+  {
+   "no": 9,
+   "quantity": "c_p air laut",
+   "value": "3995 J/kg\u00b7K",
+   "status": "Terkonfirmasi",
+   "source": "Sharqawy dkk. (2010), lewat CoolProp.",
+   "finding": "author-year, no page"
+  },
+  {
+   "no": 11,
+   "quantity": "Persamaan keadaan gas",
+   "value": "Peng--Robinson",
+   "status": "Terkonfirmasi",
+   "source": "Dicek ke GERG-2008: Delta h beda 0,04 %.",
+   "finding": "check"
+  },
+  {
+   "no": 12,
+   "quantity": "Satu fasa",
+   "value": "cricondentherm -46 \u00b0C",
+   "status": "Terkonfirmasi",
+   "source": "CoolProp, GERG-2008.",
+   "finding": "check"
+  },
+  {
+   "no": 13,
+   "quantity": "Tanpa heat loss",
+   "value": "--",
+   "status": "Belum",
+   "source": "Asumsi model. Cooler bekerja di 5--40 \u00b0C, dekat suhu lingkungan.",
+   "finding": "asumsi-unmarked"
+  },
+  {
+   "no": 14,
+   "quantity": "U dan A konstan",
+   "value": "--",
+   "status": "Belum",
+   "source": "Asumsi model. Fouling diuji sebagai UA -10 %.",
+   "finding": "asumsi-unmarked"
+  },
+  {
+   "no": 15,
+   "quantity": "Kenaikan suhu air laut desain",
+   "value": "8,6 K",
+   "status": "Belum",
+   "source": "Pilihan kami. Untuk 5--10 K, UA bergeser 75--84 kW/K.",
+   "finding": "asumsi-unmarked"
+  },
+  {
+   "no": 17,
+   "quantity": "Rentang disturbance",
+   "value": "air laut 4--8 \u00b0C, gas 35--45 \u00b0C, laju 90--110 %, UA -10 %",
+   "status": "Belum",
+   "source": "Pilihan kami.",
+   "finding": "asumsi-unmarked"
+  },
+  {
+   "no": 18,
+   "quantity": "Head pompa air laut",
+   "value": "55 m",
+   "status": "Sebagian",
+   "source": "Coyle & Patel (2005): 50--60 m untuk kilang LNG secara umum.",
+   "finding": "author-year, no page"
+  },
+  {
+   "no": 19,
+   "quantity": "Efisiensi pompa",
+   "value": "0,75",
+   "status": "Sebagian",
+   "source": "Data Hammerfest (43 000 m^3/jam, lima pompa 2,7 MW) memberi 0,6--0,8.",
+   "finding": "check"
+  },
+  {
+   "no": 20,
+   "quantity": "k_plant",
+   "value": "6,99 kW/K",
+   "status": "Sebagian",
+   "source": "Dari model kilang kami (umpan 9 to 17 \u00b0C). Dicek kasar dengan COP 6,7 dan Brodal dkk. (2019).",
+   "finding": "author-year, no page"
+  },
+  {
+   "no": 22,
+   "quantity": "Suhu refrigeran di ujung hangat NG precooler (C2)",
+   "value": "7,59 \u00b0C",
+   "status": "Sebagian",
+   "source": "Titik embun PR pada 6,45 bar + superheat 10 K (Jensen & Skogestad 2006). Tekanan 6,45 bar dari model kami.",
+   "finding": "author-year, no page"
+  },
+  {
+   "no": 24,
+   "quantity": "Kecepatan air laut di tube (C3)",
+   "value": "1,5--4,9 m/s",
+   "status": "Sebagian",
+   "source": "IOGP S-614 untuk titanium. Material titanium belum dipastikan.",
+   "finding": "check"
+  },
+  {
+   "no": 25,
+   "quantity": "Kecepatan desain -> batas \u1e41 (C3)",
+   "value": "2,5 m/s -> 21,8--71,2 kg/s",
+   "status": "Belum",
+   "source": "Pilihan kami.",
+   "finding": "asumsi-unmarked"
+  },
+  {
+   "no": 26,
+   "quantity": "Error sensor untuk back-off",
+   "value": "pm0,5 K",
+   "status": "Belum",
+   "source": "Pilihan kami.",
+   "finding": "asumsi-unmarked"
+  }
+ ],
+ "pass": false
+}

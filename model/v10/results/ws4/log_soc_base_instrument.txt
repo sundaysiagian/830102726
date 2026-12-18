@@ -1,0 +1,5 @@
+[  46 s]   struct rep 0 tight {} extra [] ok True J 18219.95
+[ 114 s] region 0 it 0 failed 7 of 30 {'RPC-MP.UA': 0.5236, 'RPC-MP.ordh5': 0.4932, 'sr.Pl': 0.0056, 'sr.motor': 0.3484} mean 343.5 max 945.9
+[ 129 s]   struct rep 13 tight {} extra [] ok True J 18047.82
+[ 136 s] region 13 it 0 failed 0 of 3 {} mean 315.7 max 821.5
+[ 136 s] SUMMARY {"tested": 33, "feasible": 26, "failed": 7, "mean": 340.3369628061646, "worst": 945.852786604235, "minimum": 8.286040667517227, "failed_cases": {"6": ["RPC-MP.UA"], "7": ["RPC-MP.UA"], "10": ["RPC-MP.ordh5", "RPC-MP.UA"], "11": ["RPC-MP.ordh5", "RPC-MP.UA"], "17": ["sr.Pl"], "19": ["sr.Pl"], "21": ["sr.motor"]}, "soc_json_23": {"tested": 23, "feasible": 21, "mean": 370.37902354633377, "worst": 945.852786604235}}

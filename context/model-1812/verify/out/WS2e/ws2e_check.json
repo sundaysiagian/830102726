@@ -1,0 +1,301 @@
+[
+ {
+  "unit": "40-td1",
+  "n_cases": 7,
+  "res_mass_kg_s": 1.162433618446812e-07,
+  "res_comp_mol_s": 8.287351647595642e-06,
+  "res_energy_MW": 2.1673738956451417e-11,
+  "feas_ok": "5/5",
+  "phase": [],
+  "min_superheat_K": null,
+  "min_head_subcooling_K": 0.35528066368351574,
+  "max_dJ_vs_stored": 0.1487916503847373,
+  "dJ_by_case": {
+   "feed-10": 0.148792
+  },
+  "ss_dof": 0,
+  "closing_rows": 20,
+  "status": {
+   "Partial": 11,
+   "Confirmed": 2,
+   "Not yet": 7
+  },
+  "asumsi_in_readme": 14
+ },
+ {
+  "unit": "41-td2",
+  "n_cases": 7,
+  "res_mass_kg_s": 5.652589607052505e-09,
+  "res_comp_mol_s": 4.0298994008480804e-07,
+  "res_energy_MW": 1.5188008546829223e-11,
+  "feas_ok": "5/5",
+  "phase": [],
+  "min_superheat_K": null,
+  "min_head_subcooling_K": 0.8958842626925616,
+  "max_dJ_vs_stored": 0.1487916503847373,
+  "dJ_by_case": {
+   "feed-10": 0.148792
+  },
+  "ss_dof": 0,
+  "closing_rows": 20,
+  "status": {
+   "Partial": 11,
+   "Confirmed": 2,
+   "Not yet": 7
+  },
+  "asumsi_in_readme": 14
+ },
+ {
+  "unit": "42-td3",
+  "n_cases": 7,
+  "res_mass_kg_s": 9.811157651711256e-07,
+  "res_comp_mol_s": 6.994680006755516e-05,
+  "res_energy_MW": 1.634061336517334e-10,
+  "feas_ok": "5/5",
+  "phase": [],
+  "min_superheat_K": null,
+  "min_head_subcooling_K": 0.35528066368351574,
+  "max_dJ_vs_stored": 0.1487916503847373,
+  "dJ_by_case": {
+   "feed-10": 0.148792
+  },
+  "ss_dof": 0,
+  "closing_rows": 20,
+  "status": {
+   "Partial": 11,
+   "Confirmed": 2,
+   "Not yet": 7
+  },
+  "asumsi_in_readme": 14
+ },
+ {
+  "unit": "43-td4",
+  "n_cases": 7,
+  "res_mass_kg_s": 1.8688544514589012e-08,
+  "res_comp_mol_s": 1.3323624443728477e-06,
+  "res_energy_MW": 5.130469799041748e-11,
+  "feas_ok": "5/5",
+  "phase": [],
+  "min_superheat_K": null,
+  "min_head_subcooling_K": 0.8958842626925616,
+  "max_dJ_vs_stored": 0.1487916503847373,
+  "dJ_by_case": {
+   "feed-10": 0.148792
+  },
+  "ss_dof": 0,
+  "closing_rows": 20,
+  "status": {
+   "Partial": 11,
+   "Confirmed": 2,
+   "Not yet": 7
+  },
+  "asumsi_in_readme": 14
+ },
+ {
+  "unit": "44-pr-acc",
+  "n_cases": 7,
+  "res_mass_kg_s": 0.0,
+  "res_comp_mol_s": 0.0,
+  "res_energy_MW": 0.0,
+  "feas_ok": "5/5",
+  "phase": [],
+  "min_superheat_K": null,
+  "min_head_subcooling_K": 0.1532669220647449,
+  "max_dJ_vs_stored": 0.1487916503847373,
+  "dJ_by_case": {
+   "feed-10": 0.148792
+  },
+  "ss_dof": 0,
+  "closing_rows": 17,
+  "status": {
+   "Partial": 9,
+   "Confirmed": 1,
+   "Not yet": 7
+  },
+  "asumsi_in_readme": 14
+ },
+ {
+  "unit": "45-pr-aux1",
+  "n_cases": 7,
+  "res_mass_kg_s": 0.0,
+  "res_comp_mol_s": 0.0,
+  "res_energy_MW": 0.0,
+  "feas_ok": "5/5",
+  "phase": [],
+  "min_superheat_K": null,
+  "min_head_subcooling_K": 0.35528066368351574,
+  "max_dJ_vs_stored": 0.1487916503847373,
+  "dJ_by_case": {
+   "feed-10": 0.148792
+  },
+  "ss_dof": 0,
+  "closing_rows": 18,
+  "status": {
+   "Not yet": 10,
+   "Partial": 7,
+   "Confirmed": 1
+  },
+  "asumsi_in_readme": 18
+ },
+ {
+  "unit": "46-pr-aux2",
+  "n_cases": 7,
+  "res_mass_kg_s": 0.0,
+  "res_comp_mol_s": 0.0,
+  "res_energy_MW": 0.0,
+  "feas_ok": "5/5",
+  "phase": [],
+  "min_superheat_K": null,
+  "min_head_subcooling_K": 0.8958842626925616,
+  "max_dJ_vs_stored": 0.1487916503847373,
+  "dJ_by_case": {
+   "feed-10": 0.148792
+  },
+  "ss_dof": 0,
+  "closing_rows": 18,
+  "status": {
+   "Not yet": 10,
+   "Partial": 7,
+   "Confirmed": 1
+  },
+  "asumsi_in_readme": 18
+ },
+ {
+  "unit": "47-pr-sd-mp",
+  "n_cases": 7,
+  "res_mass_kg_s": 0.0,
+  "res_comp_mol_s": 0.0,
+  "res_energy_MW": 0.0,
+  "feas_ok": "5/5",
+  "phase": [],
+  "min_superheat_K": 9.99999999992366,
+  "min_head_subcooling_K": null,
+  "max_dJ_vs_stored": 0.1487916503847373,
+  "dJ_by_case": {
+   "feed-10": 0.148792
+  },
+  "ss_dof": 0,
+  "closing_rows": 13,
+  "status": {
+   "Partial": 7,
+   "Not yet": 5,
+   "Confirmed": 1
+  },
+  "asumsi_in_readme": 12
+ },
+ {
+  "unit": "48-pr-sd-lp",
+  "n_cases": 7,
+  "res_mass_kg_s": 0.0,
+  "res_comp_mol_s": 0.0,
+  "res_energy_MW": 0.0,
+  "feas_ok": "5/5",
+  "phase": [],
+  "min_superheat_K": 9.99999999979579,
+  "min_head_subcooling_K": null,
+  "max_dJ_vs_stored": 0.1487916503847373,
+  "dJ_by_case": {
+   "feed-10": 0.148792
+  },
+  "ss_dof": 0,
+  "closing_rows": 13,
+  "status": {
+   "Partial": 7,
+   "Not yet": 5,
+   "Confirmed": 1
+  },
+  "asumsi_in_readme": 12
+ },
+ {
+  "unit": "49-lr-sd",
+  "n_cases": 7,
+  "res_mass_kg_s": 0.0,
+  "res_comp_mol_s": 0.0,
+  "res_energy_MW": 0.0,
+  "feas_ok": "5/5",
+  "phase": [],
+  "min_superheat_K": 9.999999999870084,
+  "min_head_subcooling_K": null,
+  "max_dJ_vs_stored": 0.1487916503847373,
+  "dJ_by_case": {
+   "feed-10": 0.148792
+  },
+  "ss_dof": 0,
+  "closing_rows": 13,
+  "status": {
+   "Partial": 7,
+   "Not yet": 5,
+   "Confirmed": 1
+  },
+  "asumsi_in_readme": 12
+ },
+ {
+  "unit": "50-lr-drum",
+  "n_cases": 7,
+  "res_mass_kg_s": 4.509222344495356e-08,
+  "res_comp_mol_s": 3.045948687940836e-06,
+  "res_energy_MW": 1.4901161193847656e-14,
+  "feas_ok": "5/5",
+  "phase": [],
+  "min_superheat_K": null,
+  "min_head_subcooling_K": 1.340990060585682,
+  "max_dJ_vs_stored": 0.1487916503847373,
+  "dJ_by_case": {
+   "feed-10": 0.148792
+  },
+  "ss_dof": 0,
+  "closing_rows": 17,
+  "status": {
+   "Partial": 9,
+   "Confirmed": 1,
+   "Not yet": 7
+  },
+  "asumsi_in_readme": 14
+ },
+ {
+  "unit": "51-sr-sd",
+  "n_cases": 7,
+  "res_mass_kg_s": 0.0,
+  "res_comp_mol_s": 0.0,
+  "res_energy_MW": 0.0,
+  "feas_ok": "5/5",
+  "phase": [],
+  "min_superheat_K": 9.999999999248843,
+  "min_head_subcooling_K": null,
+  "max_dJ_vs_stored": 0.1487916503847373,
+  "dJ_by_case": {
+   "feed-10": 0.148792
+  },
+  "ss_dof": 0,
+  "closing_rows": 13,
+  "status": {
+   "Partial": 7,
+   "Not yet": 5,
+   "Confirmed": 1
+  },
+  "asumsi_in_readme": 12
+ },
+ {
+  "unit": "52-sr-drum",
+  "n_cases": 7,
+  "res_mass_kg_s": 4.179726238362491e-08,
+  "res_comp_mol_s": 8.713830908391174e-06,
+  "res_energy_MW": 7.871650159358978e-08,
+  "feas_ok": "5/5",
+  "phase": [],
+  "min_superheat_K": null,
+  "min_head_subcooling_K": 0.8329792205568083,
+  "max_dJ_vs_stored": 0.1487916503847373,
+  "dJ_by_case": {
+   "feed-10": 0.148792
+  },
+  "ss_dof": 0,
+  "closing_rows": 18,
+  "status": {
+   "Partial": 10,
+   "Confirmed": 1,
+   "Not yet": 7
+  },
+  "asumsi_in_readme": 14
+ }
+]

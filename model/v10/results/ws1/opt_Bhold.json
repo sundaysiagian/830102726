@@ -1,0 +1,542 @@
+{
+  "method": "WS1 runs (see ws1_core.py for the formulation). From model/v10:\n    python3 -I ws1_run.py opt A|B|Bhold    composition-free plant optimum: A (P&ID sources, hold), B (steady), Bhold\n    python3 -I ws1_run.py sectionsA        case A: J* along each make-up direction and each light-end vent direction\n    python3 -I ws1_run.py multistart B     >= 5 starts from random feasible compositions\n    python3 -I ws1_run.py grid B           grid sections through the case-B optimum in the composition directions\n    python3 -I ws1_run.py states           results/ws1/composition_states.json (inputs of the plant emulator)\nResults: results/ws1/<task>.json, each with a 'method' field and the command.\nTrust-region continuation: stage = v10 rebuilt at the current point with the compositions inside a box of\n+-dz (and +-0.1 of the base), every operating DOF free; accepted stages move the point; stops when J changes by\nless than tol USD/h with no composition on the trust-region boundary.\nRatio controls FF-1/2/3 and refrigerant composition inside the v10 plant optimisation (WS1, 18 Dec 2026).\n\nLoop k (PR, LR, SR) holds an inventory M_k (mol) of composition x_k and circulates F_k (mol/s, the wild flow of its\nratio control). Make-up enters through single valves, one per source j, flow m_kj >= 0, ratio R_kj = m_kj / F_k:\n  P&ID sources: FF-1 precooled NG at the LCHX inlet (S04/S05) -> LR (enters S42); FF-2 liquefied NG at the SCHX inlet\n                (S07/S08) -> SR (enters S55); FF-3 System 27 stream (S33, v10 feed without N2, basis.S27) -> PR LP header (S31).\n  case B adds   pure C2 and C3 (fractionation, System 26) to PR and LR, pure C2 and N2 to SR        [ASUMSI].\nOutflows: an equal withdrawal b_k at the loop composition (vapour at a compressor discharge to the fuel-gas header)\n[ASUMSI], plus the inventory loss L_k at the loop composition (compressor seals, vents) [ASUMSI]. Constant\ninventory: sum_j m_kj = b_k + L_k. Component balance:\n\n    M_k dx_k/dt = sum_j m_kj (z_j - x_k)\n\nSteady state with L_k > 0 (mode 'steady'):  x_k = sum_j w_kj z_j,  w_kj = m_kj / sum_j m_kj >= 0,  sum_j w_kj = 1,\ni.e. x_k lies in the convex hull of the sources, independent of L_k and of b_k; the ratios fix where x sits, their\nsum only sets how fast it gets there (t63 = M / sum_j m_kj). With one source per loop (case A) the only steady state\nwith make-up is x = z (the loop becomes NG), outside the +-0.1 box: case A has no steady state with R > 0.\nHeld with R = 0 after a move (loss neglected over the horizon; mode 'hold'): x_k = x0_k + sum_j theta_kj (z_j - x0_k),\ntheta >= 0, sum theta <= 1, written as weights with the base inventory x0_k as one more 'source'.\n\nBoth are written into the v10 NLP: the refrigerant compositions are decision variables (mfc option allcomp: every\ncomponent a variable, so make-up can bring a component the loop does not hold), each within +-0.1 mole fraction of\nthe base (CONTEXT 14.5), the weights w_kj are new variables, and the balance x_k = sum_j w_kj z_j is one equation per\ncomponent that some column brings, less one (the last follows from sum z = 1 and sum w = 1); a component that no\ncolumn brings is held at exactly zero, one that a column brings has a floor of 1e-9 (keeps x ln x defined). The PR condensation limit pr.cond is a pressure computed for\na fixed composition; with the PR composition free it is replaced by the in-model guard 'PR condenser outlet liquid'\n(pr.b0 = L!, margin 0.001 K), the same condition written for the composition inside the stage (as composition.optimise).\nThe model is rebuilt at every accepted stage (phase kinds from the site flash at the stage point plus the stored\nregime; guards by the rules of regime.py), with a trust region on the compositions. Every build starts from the\nregime optimum results/mode_I_released.json (LESSONS 13-15). Peng-Robinson (choose('PR') in composition.py).\n",
+  "command": "cd model/v10 && python3 -I ws1_run.py opt Bhold",
+  "case": "B",
+  "mode": "hold",
+  "sources": {
+    "pr": {
+      "FF-3": [
+        0.0,
+        0.9636459057524289,
+        0.02856315388828854,
+        0.007790940359282543
+      ],
+      "C2": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "C3": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "lr": {
+      "FF-1": [
+        0.018063176247770128,
+        0.9462393999163806,
+        0.0280472126054122,
+        0.007650211230436956
+      ],
+      "C2": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "C3": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "sr": {
+      "FF-2": [
+        0.018063176247770128,
+        0.9462393999163806,
+        0.0280472126054122,
+        0.007650211230436956
+      ],
+      "C2": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "N2": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "X0": {
+    "pr": [
+      0.0,
+      0.0,
+      0.7314328557258163,
+      0.26856714427418366
+    ],
+    "lr": [
+      0.0,
+      0.09117922718032957,
+      0.8756480729174446,
+      0.03317269990222588
+    ],
+    "sr": [
+      0.07430866123096012,
+      0.6487764762159282,
+      0.27691486255311165,
+      0.0
+    ]
+  },
+  "J_v10_fixed": 18219.952113473624,
+  "fixed_with_guard": {
+    "ok": true,
+    "valid": true,
+    "status": "Solve_Succeeded",
+    "J": 18220.064015521028,
+    "W_MW": 139.51945588121194,
+    "z": {
+      "pr": [
+        0.0,
+        0.0,
+        0.7314328557258163,
+        0.26856714427418366
+      ],
+      "lr": [
+        0.0,
+        0.09117922718032957,
+        0.8756480729174446,
+        0.03317269990222588
+      ],
+      "sr": [
+        0.07430866123096012,
+        0.6487764762159282,
+        0.27691486255311165,
+        0.0
+      ]
+    },
+    "P": {
+      "pr": {
+        "Ph": 23.979190844638094,
+        "Pm": 8.561162245856968,
+        "Pl": 2.9085240241389725
+      },
+      "lr": {
+        "Ph": 20.43946095669168,
+        "Pl": 2.0630165903610354
+      },
+      "sr": {
+        "Ph": 60.000000004680324,
+        "Pm": 30.818275075771776,
+        "Pl": 2.126101845322231
+      }
+    },
+    "Tng": [
+      -19.672036968879354,
+      -52.32988424069623,
+      -85.39894649056203,
+      -154.9999999882263
+    ],
+    "F": {
+      "pr1": 9529.396962153978,
+      "pr2": 5447.046614392748,
+      "lr": 5605.1772678602665,
+      "sr": 6110.331268208695
+    },
+    "motors": [
+      57.20530157700752,
+      32.98969072464251,
+      53.63949829753754
+    ],
+    "minDT": 2.8080695143409002,
+    "dW_kW": -0.17792982063724594,
+    "prLiq": "L",
+    "mismatch": [],
+    "extra": {
+      "pr.b0": "L!"
+    },
+    "w": {},
+    "released": null,
+    "active": [
+      "Tng4+",
+      "sr.Ph+",
+      "pr.b0.valid-",
+      "pr1.superheat-",
+      "pr2.superheat-",
+      "lr.superheat-",
+      "sr.superheat-",
+      "NGPC-MP.UA+",
+      "NGPC-LP.UA+",
+      "LCHX.UA+",
+      "SCHX.UA+",
+      "lr.motor+"
+    ],
+    "x": {
+      "Tng1": 253.47796303112062,
+      "Tng2": 220.82011575930375,
+      "Tng3": 187.75105350943795,
+      "Tng4": 118.15000001177368,
+      "pr.Ph": 23.979190844638094,
+      "pr.Pm": 8.561162245856968,
+      "pr.Pl": 2.9085240241389725,
+      "lr.Ph": 20.43946095669168,
+      "lr.Pl": 2.0630165903610354,
+      "sr.Ph": 60.000000004680324,
+      "sr.Pm": 30.818275075771776,
+      "sr.Pl": 2.126101845322231,
+      "F.pr1": 9529.396962153978,
+      "F.pr2": 5447.046614392748,
+      "F.lr": 5605.1772678602665,
+      "F.sr": 6110.331268208695,
+      "PR.Tmix": 281.4494286519041,
+      "LR.T2": 343.5722531421281,
+      "SR1.T2": 366.6135533177376
+    }
+  },
+  "hist": [
+    {
+      "J": 18095.11835834763,
+      "W_MW": 138.56268920417375,
+      "z": {
+        "pr": [
+          0.0,
+          9.013024658191907e-10,
+          0.711432855667766,
+          0.28856714343093154
+        ],
+        "lr": [
+          9.022503508651012e-10,
+          0.07534763144000929,
+          0.883577433836412,
+          0.04107493382132841
+        ],
+        "sr": [
+          0.06894230686031856,
+          0.6338332498201484,
+          0.2969148626490784,
+          0.00030958067045469827
+        ]
+      },
+      "valid": true,
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      },
+      "w": {
+        "pr": {
+          "FF-3": 9.353046180541186e-10,
+          "C2": 0.7114328556410507,
+          "C3": 0.2885671434236446
+        },
+        "lr": {
+          "inventory": 0.826367874632349,
+          "FF-1": 4.994970643529444e-08,
+          "C2": 0.15996999549276103,
+          "C3": 0.013662079925183614
+        },
+        "sr": {
+          "inventory": 0.9179460950287605,
+          "FF-2": 0.04046694413126481,
+          "C2": 0.0415869609274827,
+          "N2": -8.750803560737511e-11
+        }
+      },
+      "it": 0,
+      "box": 0.02,
+      "binding": [
+        "pr.C2",
+        "pr.C3",
+        "sr.C2"
+      ]
+    },
+    {
+      "J": 18058.857647431163,
+      "W_MW": 138.28502417222757,
+      "z": {
+        "pr": [
+          0.0,
+          9.007820861370508e-10,
+          0.6814328557311833,
+          0.31856714336803477
+        ],
+        "lr": [
+          9.013654213210615e-10,
+          0.06622278356242844,
+          0.8824630681442441,
+          0.05131414739196199
+        ],
+        "sr": [
+          0.07489229663749224,
+          0.612757303904695,
+          0.31235039855728747,
+          9.005253628086081e-10
+        ]
+      },
+      "valid": true,
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      },
+      "w": {
+        "pr": {
+          "FF-3": 9.347646067501392e-10,
+          "C2": 0.6814328557044834,
+          "C3": 0.3185671433607519
+        },
+        "lr": {
+          "inventory": 0.7262919240742557,
+          "FF-1": 4.9900715630360625e-08,
+          "C2": 0.24648694305354313,
+          "C3": 0.027221082971485573
+        },
+        "sr": {
+          "inventory": 0.9444812119182988,
+          "FF-2": 1.1771248563247623e-07,
+          "C2": 0.05080951027342827,
+          "N2": 0.0047091600957873325
+        }
+      },
+      "it": 1,
+      "box": 0.03,
+      "binding": [
+        "pr.C2",
+        "pr.C3"
+      ]
+    },
+    {
+      "J": 18056.69888675039,
+      "W_MW": 138.26849354339427,
+      "z": {
+        "pr": [
+          0.0,
+          9.00675719773047e-10,
+          0.6423074067048369,
+          0.3576925923944874
+        ],
+        "lr": [
+          9.013763441740119e-10,
+          0.06670424558130253,
+          0.8828703481148662,
+          0.05042540540245501
+        ],
+        "sr": [
+          0.07466041419023443,
+          0.6137775009331975,
+          0.31156208397605306,
+          9.00515033231739e-10
+        ]
+      },
+      "valid": true,
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      },
+      "w": {
+        "pr": {
+          "FF-3": 9.34654227654074e-10,
+          "C2": 0.6423074066781401,
+          "C3": 0.3576925923872056
+        },
+        "lr": {
+          "inventory": 0.7315723155975321,
+          "FF-1": 4.9901320333143816e-08,
+          "C2": 0.24227045836254163,
+          "C3": 0.026157176138606054
+        },
+        "sr": {
+          "inventory": 0.9460537057851406,
+          "FF-2": 1.1771111365888308e-07,
+          "C2": 0.04958574876923032,
+          "N2": 0.004360427734515412
+        }
+      },
+      "it": 2,
+      "box": 0.04,
+      "binding": []
+    },
+    {
+      "J": 18056.69888675035,
+      "W_MW": 138.268493543394,
+      "z": {
+        "pr": [
+          0.0,
+          9.006757199810655e-10,
+          0.6423073971861352,
+          0.35769260191318913
+        ],
+        "lr": [
+          9.013763444548687e-10,
+          0.06670424568918071,
+          0.8828703481770828,
+          0.05042540523236022
+        ],
+        "sr": [
+          0.0746604141418361,
+          0.6137775011472673,
+          0.3115620838103816,
+          9.005150332164028e-10
+        ]
+      },
+      "valid": true,
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      },
+      "w": {
+        "pr": {
+          "FF-3": 9.346542278699401e-10,
+          "C2": 0.6423073971594384,
+          "C3": 0.3576926019059073
+        },
+        "lr": {
+          "inventory": 0.731572316780676,
+          "FF-1": 4.99013203486924e-08,
+          "C2": 0.24227045738874053,
+          "C3": 0.026157175929263095
+        },
+        "sr": {
+          "inventory": 0.946053706115092,
+          "FF-2": 1.177111190474708e-07,
+          "C2": 0.04958574851219025,
+          "N2": 0.004360427661598733
+        }
+      },
+      "it": 3,
+      "box": 0.04,
+      "binding": []
+    }
+  ],
+  "optimum": {
+    "ok": true,
+    "valid": true,
+    "status": "Solve_Succeeded",
+    "J": 18056.69888675035,
+    "W_MW": 138.268493543394,
+    "z": {
+      "pr": [
+        0.0,
+        9.006757199810655e-10,
+        0.6423073971861352,
+        0.35769260191318913
+      ],
+      "lr": [
+        9.013763444548687e-10,
+        0.06670424568918071,
+        0.8828703481770828,
+        0.05042540523236022
+      ],
+      "sr": [
+        0.0746604141418361,
+        0.6137775011472673,
+        0.3115620838103816,
+        9.005150332164028e-10
+      ]
+    },
+    "P": {
+      "pr": {
+        "Ph": 21.616069911468934,
+        "Pm": 7.971709444422399,
+        "Pl": 2.7710187761167413
+      },
+      "lr": {
+        "Ph": 20.589941152004744,
+        "Pl": 1.9999999998911178
+      },
+      "sr": {
+        "Ph": 60.00000000023346,
+        "Pm": 30.064963674999785,
+        "Pl": 1.9999999998211488
+      }
+    },
+    "Tng": [
+      -17.22043750230617,
+      -49.76444865466249,
+      -82.4221011650109,
+      -154.99999998821937
+    ],
+    "F": {
+      "pr1": 8760.769061157745,
+      "pr2": 5101.169849827991,
+      "lr": 5459.750198621192,
+      "sr": 6407.982272861524
+    },
+    "motors": [
+      52.04656143435479,
+      32.98969072441683,
+      57.50858654575827
+    ],
+    "minDT": 3.2771150407845084,
+    "dW_kW": 0.010796033677706873,
+    "prLiq": "L",
+    "mismatch": [],
+    "extra": {
+      "pr.b0": "L!",
+      "RPC-MP.lr5": "2P",
+      "RPC-LP.lr6": "L!"
+    },
+    "w": {
+      "pr": {
+        "FF-3": 9.346542278699401e-10,
+        "C2": 0.6423073971594384,
+        "C3": 0.3576926019059073
+      },
+      "lr": {
+        "inventory": 0.731572316780676,
+        "FF-1": 4.99013203486924e-08,
+        "C2": 0.24227045738874053,
+        "C3": 0.026157175929263095
+      },
+      "sr": {
+        "inventory": 0.946053706115092,
+        "FF-2": 1.177111190474708e-07,
+        "C2": 0.04958574851219025,
+        "N2": 0.004360427661598733
+      }
+    },
+    "released": null,
+    "active": [
+      "Tng4+",
+      "lr.Pl-",
+      "sr.Ph+",
+      "sr.Pl-",
+      "pr.b0.valid-",
+      "pr1.superheat-",
+      "pr2.superheat-",
+      "lr.superheat-",
+      "sr.superheat-",
+      "NGPC-MP.UA+",
+      "RPC-MP.UA+",
+      "NGPC-LP.UA+",
+      "LCHX.UA+",
+      "SCHX.UA+",
+      "lr.motor+",
+      "pr.w.FF-3=0",
+      "lr.w.FF-1=0"
+    ],
+    "x": {
+      "Tng1": 255.9295624976938,
+      "Tng2": 223.3855513453375,
+      "Tng3": 190.72789883498908,
+      "Tng4": 118.1500000117806,
+      "pr.Ph": 21.616069911468934,
+      "pr.Pm": 7.971709444422399,
+      "pr.Pl": 2.7710187761167413,
+      "lr.Ph": 20.589941152004744,
+      "lr.Pl": 1.9999999998911178,
+      "sr.Ph": 60.00000000023346,
+      "sr.Pm": 30.064963674999785,
+      "sr.Pl": 1.9999999998211488,
+      "F.pr1": 8760.769061157745,
+      "F.pr2": 5101.169849827991,
+      "F.lr": 5459.750198621192,
+      "F.sr": 6407.982272861524,
+      "PR.Tmix": 283.8967258665442,
+      "LR.T2": 346.81001494401005,
+      "SR1.T2": 368.36494168386287
+    }
+  },
+  "seconds": 168.492229942,
+  "dJ_vs_v10": -163.25322672327457,
+  "dJ_vs_fixed_same_guard": -163.36512877067798
+}

@@ -1,0 +1,77 @@
+{
+ "feed+5": {
+  "nominal": {
+   "Tng2": 220.82011476957058,
+   "Tng3": 187.75103161891695,
+   "F.lr": 5885.437690422221,
+   "F.sr": 6415.843768718648,
+   "lr.Ph": 20.439438091910134,
+   "sr.Ph": 60.00000000468038
+  },
+  "infeasible": {
+   "LR": {
+    "status": "Infeasible_Problem_Detected",
+    "violated": [
+     [
+      "LCHX.c2.cubicL",
+      6.119505384291662e-05
+     ],
+     [
+      "LCHX.c1.cubicL",
+      4.747722053172838e-05
+     ],
+     [
+      "lr.dew.cubicL",
+      2.5466904158412884e-05
+     ]
+    ],
+    "feasible_when_released": {
+     "lr.motor": {
+      "status": "Solve_Succeeded",
+      "J": 4430.334534338012,
+      "value": 34.9743508248741,
+      "bounds": [
+       0.0,
+       32.98969072164949
+      ],
+      "value_at_optimum": 32.989690724722706
+     }
+    }
+   }
+  }
+ },
+ "_method": "WS3: why a subsystem with its interfaces held at the mode I nominal is infeasible at a disturbed case.\n\nFor the subsystem that IPOPT reports infeasible, the constraints violated at its end point are listed, and the\nsubsystem is re-solved with the binding machine/exchanger limits released one at a time (motor, UA, superheat,\ncondenser), to find which limit makes the held interface values unreachable and by how much.\nRun: cd model/v10 && OMP_NUM_THREADS=1 python3 -I ws3_diag.py feed+5 feed-5\n",
+ "feed-5": {
+  "nominal": {
+   "Tng2": 220.82011476957058,
+   "Tng3": 187.75103161891695,
+   "F.lr": 5324.919815143914,
+   "F.sr": 5804.8110288406815,
+   "lr.Ph": 20.439438091910134,
+   "sr.Ph": 60.00000000468038
+  },
+  "infeasible": {
+   "PR": {
+    "status": "Infeasible_Problem_Detected",
+    "violated": [
+     [
+      "RPC-MP.pr5.cubic",
+      0.00014287179291781922
+     ]
+    ],
+    "feasible_when_released": {
+     "pr.motor": {
+      "status": "Solve_Succeeded",
+      "J": 12576.526046738216,
+      "value": 99.2827586060639,
+      "bounds": [
+       0.0,
+       67.01030927835052
+      ],
+      "value_at_optimum": 51.131162443912125
+     }
+    }
+   }
+  }
+ }
+}

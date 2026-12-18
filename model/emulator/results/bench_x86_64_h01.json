@@ -1,0 +1,80 @@
+{
+ "info": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "board": "vm",
+  "machine": "x86_64",
+  "python": "3.13.18",
+  "numpy": "2.4.6",
+  "ncpu": 4,
+  "ncell": 20,
+  "load_before": [
+   3.6787109375,
+   4.48974609375,
+   4.6455078125
+  ],
+  "h": 0.1,
+  "load_after": [
+   3.70458984375,
+   4.4814453125,
+   4.6416015625
+  ]
+ },
+ "rows": [
+  {
+   "dt": 0.1,
+   "steps": 600,
+   "substeps": 1,
+   "h": 0.1,
+   "ms_best": 0.4820365583342815,
+   "ms_median": 0.5138263966667485,
+   "rtf_best": 207.4531449348127,
+   "rtf_median": 194.61826143754314,
+   "pass_TA": true,
+   "pass_Ideal": true,
+   "fallback_ms_median": 0.015417053332384969,
+   "fallback_rtf_median": 6486.323802872279,
+   "flags": {
+    "nan_restores": 0,
+    "halvings": 0,
+    "input_clipped": 0,
+    "state_clipped": 0,
+    "fallback_steps": 0,
+    "window_clipped": 0,
+    "adaptive_splits": 0
+   },
+   "load": [
+    3.70458984375,
+    4.4814453125,
+    4.6416015625
+   ]
+  },
+  {
+   "dt": 0.2,
+   "steps": 300,
+   "substeps": 2,
+   "h": 0.1,
+   "ms_best": 0.7998273233321622,
+   "ms_median": 0.8137617366658864,
+   "rtf_best": 250.05397310857,
+   "rtf_median": 245.77218488968578,
+   "pass_TA": true,
+   "pass_Ideal": true,
+   "fallback_ms_median": 0.015370559998094297,
+   "fallback_rtf_median": 13011.88766217996,
+   "flags": {
+    "nan_restores": 0,
+    "halvings": 0,
+    "input_clipped": 0,
+    "state_clipped": 0,
+    "fallback_steps": 0,
+    "window_clipped": 0,
+    "adaptive_splits": 0
+   },
+   "load": [
+    3.70458984375,
+    4.4814453125,
+    4.6416015625
+   ]
+  }
+ ]
+}

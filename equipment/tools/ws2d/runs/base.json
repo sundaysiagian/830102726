@@ -1,0 +1,237 @@
+{
+ "method": "Plant-side runs of model v10 for the let-down devices (equipment 25-31): the SR liquid expander 25-CT-101 and its\nJT bypass 25-PV-1282B, the LR JT valve, and the four PR level valves lv1-lv4.\n\n    cd <repo> && OMP_NUM_THREADS=1 python3 -I equipment/tools/ws2d/v10runs.py <task>\n    tasks: base | prices | dist | expander | soc | socexp     (results: equipment/tools/ws2d/runs/<task>.json)\n\nEvery run starts from the corrected mode I optimum (model/v10/results/mode_I_released.json through loops.start(),\nPeng-Robinson: composition.choose('PR')). Each point is the plant NLP of that start, warm-started, checked with the\nsite flash (valid = phases agree, PR liquid at the condenser outlet, model power = site power within 1 kW). A point\nthat is not valid on the fast path, with only plain variables (or flows given as a ratio to the feed) held, is\nsolved again by rebuilding v10 at its operating point (loops.solve_free); for seawater cases the rebuild start has\nits PR discharge pressure raised to the condensing limit + 0.02 bar when it lies below it (warm-case start rule,\nmodel/v10/ws6_sens.py). Nothing is written to model/v10/results.\n\nValve flows. v10 has one valve per PR level (valves pr1, pr2) and splits each level between the NG precooler core\n(branch variable F.NGPC-MP / F.NGPC-LP, set by that core's duty) and the refrigerant precooler core (F.pr1 - F.NGPC-MP,\nF.pr2 - F.NGPC-LP). The four level valves lv1-lv4 carry these four branch flows.\n\nHolds. 'F.x' a v10 variable; 'R:F.x' the flow as a ratio to the feed (held as F.x = R * feed of the case);\n'D:a|b' the difference a - b of two variables (an extra equality row); 'SH:c' the superheat row c.superheat of\ncold stream c held at a value (bounds of the row; rebuild: p['shmin'][c]).\n\nExpander. In the v10 basis the SR lets down through the bypass (isenthalpic valve sr). With the expander in line a\nfraction phi of F.sr passes the expander: the SR let-down equation 'sr.valve' (h_out - h_in) / 1e3 = 0 becomes\n(h_out - h_in) / 1e3 = -phi w / 1e3, w = eta (h_in - h_s(P_out)) the specific work of the expander at its inlet state\n(T_ng4, P_SR,h - 2.5 bar) and outlet pressure (P_SR,l + 0.2 bar), Peng-Robinson (site thermo.js expand). w is\nupdated from the solved state and the plant re-solved until it moves by less than 0.01 J/mol. The site check runs\nwith the site model's SR expander at the same effective efficiency (phi eta), so the audit compares like with like.\nThe recovered power phi F.sr w eta_gen is credited at the electricity value of the power island.\n",
+ "J": 18219.952113473624,
+ "FN": 10327.52619554377,
+ "point": {
+  "src": "base",
+  "valid": true,
+  "J": 18219.952113473624,
+  "status": "base",
+  "x": {
+   "F.NGPC-LP": 1253.8616913807168,
+   "F.NGPC-MP": 1089.2973088563042,
+   "F.lr": 5605.1787527830675,
+   "F.pr1": 9529.40390065035,
+   "F.pr2": 5447.048766121507,
+   "F.sr": 6110.327398779665,
+   "Tng1": 253.47795070903246,
+   "Tng2": 220.82011476957058,
+   "Tng3": 187.75103161891695,
+   "Tng4": 118.15000001177368,
+   "feed": 10327.52619554377,
+   "lr.Ph": 20.439438091910134,
+   "lr.Pl": 2.0630152786468265,
+   "lr.Tdew": 202.775479393017,
+   "lr.Tout": 212.77547939379883,
+   "lr.Tv": 179.66664424834605,
+   "pr.Ph": 23.978678185934665,
+   "pr.Pl": 2.9085239457485645,
+   "pr.Pm": 8.561158685659647,
+   "pr1.Tdew": 261.8181144344336,
+   "pr1.Tout": 271.81811443483974,
+   "pr1.Tv": 246.6300649614471,
+   "pr2.Tdew": 231.93251960553494,
+   "pr2.Tout": 241.9325196058519,
+   "pr2.Tv": 215.65423540938644,
+   "sr.Ph": 60.00000000468038,
+   "sr.Pl": 2.126100492681299,
+   "sr.Pm": 30.81826991093064,
+   "sr.Tdew": 174.94297353246338,
+   "sr.Tout": 184.94297353182122,
+   "sr.Tv": 114.1831987630318
+  },
+  "W": {
+   "PR1": 14.632362710393968,
+   "PR2": 40.855944735799596,
+   "LR": 32.00000000290322,
+   "SR1": 40.54350661821183,
+   "SR2": 11.486784928178219
+  },
+  "W_MW": 139.51859899548685,
+  "valves": {
+   "pr1": {
+    "T1": 253.47795070903246,
+    "P1": 22.978678185934665,
+    "P2": 8.761158685659646,
+    "T2": 246.6300649614471,
+    "F": 9529.40390065035,
+    "superheat": 10.000000000406146
+   },
+   "pr2": {
+    "T1": 220.82011476957058,
+    "P1": 22.478678185934665,
+    "P2": 3.1085239457485647,
+    "T2": 215.65423540938644,
+    "F": 5447.048766121507,
+    "superheat": 10.000000000316959
+   },
+   "lr": {
+    "T1": 187.75103161891695,
+    "P1": 18.439438091910134,
+    "P2": 2.2630152786468267,
+    "T2": 179.66664424834605,
+    "F": 5605.1787527830675,
+    "superheat": 10.000000000781824
+   },
+   "sr": {
+    "T1": 118.15000001177368,
+    "P1": 57.50000000468038,
+    "P2": 2.326100492681299,
+    "T2": 114.1831987630318,
+    "F": 6110.327398779665,
+    "superheat": 9.99999999935784
+   }
+  },
+  "branches": {
+   "lv1": 1089.2973088563042,
+   "lv3": 8440.106591794045,
+   "lv2": 1253.8616913807168,
+   "lv4": 4193.18707474079
+  }
+ },
+ "shadow": {
+  "Tng4+": {
+   "dJ_dlimit": -242.124092265272,
+   "limit": 118.14999999999998,
+   "value": 118.15000000021021
+  },
+  "sr.Ph+": {
+   "dJ_dlimit": -7.577946727450856,
+   "limit": 60.0,
+   "value": 59.99999963582219
+  },
+  "pr1.superheat-": {
+   "dJ_dlimit": 7.111475515733199,
+   "limit": 10.0,
+   "value": 10.00000039404324
+  },
+  "pr2.superheat-": {
+   "dJ_dlimit": 7.593116716479794,
+   "limit": 10.0,
+   "value": 10.000000368968784
+  },
+  "lr.superheat-": {
+   "dJ_dlimit": 5.612212070363033,
+   "limit": 10.0,
+   "value": 10.000000500175815
+  },
+  "sr.superheat-": {
+   "dJ_dlimit": 27.946019691987605,
+   "limit": 10.0,
+   "value": 10.000000099540529
+  },
+  "NGPC-MP.UA+": {
+   "dJ_dlimit": -1239.923335739274,
+   "limit": 0.0,
+   "value": -2.1658279614200637e-09
+  },
+  "NGPC-LP.UA+": {
+   "dJ_dlimit": -565.4374402028106,
+   "limit": 0.0,
+   "value": -4.867435787758723e-09
+  },
+  "LCHX.UA+": {
+   "dJ_dlimit": -79.3794675788338,
+   "limit": 0.0,
+   "value": -3.524386826825321e-08
+  },
+  "SCHX.UA+": {
+   "dJ_dlimit": -163.15261897672508,
+   "limit": 0.0,
+   "value": -1.7099198501568935e-08
+  },
+  "lr.motor+": {
+   "dJ_dlimit": -32.6834394552586,
+   "limit": 32.98969072164949,
+   "value": 32.98969063891424
+  },
+  "pr.cond-": {
+   "dJ_dlimit": 218.280217852823,
+   "limit": 23.97867818828672,
+   "value": 23.978678198759315
+  }
+ },
+ "CE": 130.59156445559643,
+ "CE_e": 126.67381752192853,
+ "eta": 0.82,
+ "p": {
+  "ng": {
+   "z": [
+    0.018063176247770128,
+    0.9462393999163806,
+    0.0280472126054122,
+    0.007650211230436956
+   ],
+   "F": 10327.52619554377,
+   "T": 12,
+   "P": 62
+  },
+  "Tsw": 12,
+  "Tng": [
+   -19.672049290967493,
+   -52.32988523042937,
+   -85.39896838108308,
+   -154.9999999882263
+  ],
+  "pr": {
+   "z": [
+    0.0,
+    0.0,
+    0.7314328557258163,
+    0.26856714427418366
+   ],
+   "Ph": 23.978678185934665,
+   "Pm": 8.561158685659649,
+   "Pl": 2.9085239457485663
+  },
+  "lr": {
+   "z": [
+    0.0,
+    0.09117922718032957,
+    0.8756480729174446,
+    0.03317269990222588
+   ],
+   "Ph": 20.43943809191011,
+   "Pl": 2.063015278646827
+  },
+  "sr": {
+   "z": [
+    0.07430866123096012,
+    0.6487764762159282,
+    0.27691486255311165,
+    0.0
+   ],
+   "Ph": 60.00000000468038,
+   "Pm": 30.81826991093059,
+   "Pl": 2.126100492681297
+  },
+  "dTsup": {
+   "pr1": 10.000000000406146,
+   "pr2": 10.000000000316987,
+   "lr": 10.000000000781824,
+   "sr": 9.999999999357811
+  },
+  "eta": 0.82,
+  "dPhot": 0.5,
+  "dPcold": 0.2,
+  "dPsw": 0.5,
+  "condensePR": false,
+  "lngExpander": false,
+  "etaExp": 0.8,
+  "Pflash": 1.3,
+  "product": "schx",
+  "srExpander": false,
+  "makeup": {
+   "pr": 0,
+   "lr": 0,
+   "sr": 0
+  },
+  "zS27": [
+   0,
+   0.9636459057524289,
+   0.02856315388828854,
+   0.007790940359282543
+  ],
+  "split": true
+ }
+}

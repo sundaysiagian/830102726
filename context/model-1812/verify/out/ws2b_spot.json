@@ -1,0 +1,132 @@
+{
+ "method": "Spot check of three WS2b plant points (equipment/tools/ws2b/runs/*.json), re-solved here without v10runs.py.\n\n    cd /home/user/830102726 && python3 -I context/model-1812/verify/ws2b_spot.py      (about 3-5 min)\n\nPoints: eta 0.90 (eta.json, continuation 0.86 -> 0.90, every step rebuilt with loops.solve_free), pr.Pm held at\nmode I + 0.25 bar (prices.json k = +1, held through loops.with_fix + fix=), feed +10 % (dist.json). Each starts\nfrom results/mode_I_released.json. Writes out/ws2b_spot.json only.\n",
+ "J0": 18219.952113473624,
+ "rows": [
+  {
+   "tag": "eta0.90",
+   "ok": true,
+   "valid": true,
+   "J": 16492.853723334254,
+   "W_MW": 126.29340794015936,
+   "motors": [
+    48.834123673589175,
+    32.98969072438089,
+    48.37557523106019
+   ],
+   "active": [
+    "LCHX.UA+",
+    "NGPC-LP.UA+",
+    "NGPC-MP.UA+",
+    "SCHX.UA+",
+    "Tng4+",
+    "lr.motor+",
+    "lr.superheat-",
+    "pr.cond-",
+    "pr1.superheat-",
+    "pr2.superheat-",
+    "sr.Ph+",
+    "sr.superheat-"
+   ],
+   "stored": {
+    "J": 16492.853723334254,
+    "W_MW": 126.29340794015936,
+    "active": [
+     "Tng4+",
+     "sr.Ph+",
+     "pr1.superheat-",
+     "pr2.superheat-",
+     "lr.superheat-",
+     "sr.superheat-",
+     "NGPC-MP.UA+",
+     "NGPC-LP.UA+",
+     "LCHX.UA+",
+     "SCHX.UA+",
+     "lr.motor+",
+     "pr.cond-"
+    ]
+   },
+   "dJ_vs_stored": 0.0,
+   "dW_MW_vs_stored": 0.0
+  },
+  {
+   "tag": "pr.Pm+0.25",
+   "ok": true,
+   "valid": true,
+   "J": 18223.740878143395,
+   "W_MW": 139.5476113186454,
+   "motors": [
+    56.96315563537055,
+    32.98969072468292,
+    53.91067046329232
+   ],
+   "active": [
+    "LCHX.UA+",
+    "NGPC-LP.UA+",
+    "NGPC-MP.UA+",
+    "SCHX.UA+",
+    "Tng4+",
+    "lr.motor+",
+    "lr.superheat-",
+    "pr.cond-",
+    "pr1.superheat-",
+    "pr2.superheat-",
+    "sr.Ph+",
+    "sr.superheat-"
+   ],
+   "stored": {
+    "J": 18223.74087813988,
+    "W_MW": 139.54761131861852,
+    "src": "fast"
+   },
+   "dJ_vs_stored": 3.5142875276505947e-09,
+   "dW_MW_vs_stored": 2.688693712116219e-11
+  },
+  {
+   "tag": "feed+10",
+   "ok": true,
+   "valid": true,
+   "J": 20833.408297474576,
+   "W_MW": 159.53104156707096,
+   "motors": [
+    67.01030928482271,
+    32.98969072485523,
+    64.4649912965808
+   ],
+   "active": [
+    "LCHX.UA+",
+    "NGPC-LP.UA+",
+    "NGPC-MP.UA+",
+    "SCHX.UA+",
+    "Tng4+",
+    "lr.motor+",
+    "lr.superheat-",
+    "pr.cond-",
+    "pr.motor+",
+    "pr1.superheat-",
+    "pr2.superheat-",
+    "sr.Ph+"
+   ],
+   "stored": {
+    "J": 20833.408297474547,
+    "W_MW": 159.5310415670707,
+    "active": [
+     "Tng4+",
+     "sr.Ph+",
+     "pr1.superheat-",
+     "pr2.superheat-",
+     "lr.superheat-",
+     "NGPC-MP.UA+",
+     "NGPC-LP.UA+",
+     "LCHX.UA+",
+     "SCHX.UA+",
+     "pr.motor+",
+     "lr.motor+",
+     "pr.cond-"
+    ],
+    "src": "fast"
+   },
+   "dJ_vs_stored": 2.9103830456733704e-11,
+   "dW_MW_vs_stored": 2.5579538487363607e-13
+  }
+ ]
+}

@@ -1,0 +1,2090 @@
+{
+ "modeI": {
+  "d": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "Tsw_C": 12,
+  "feed_mol_s": 10327.52619554377,
+  "J_central": 18219.952113473624,
+  "J_plant_check": 18219.952113473624,
+  "Jk": {
+   "PR": 7246.304878391537,
+   "LR": 4178.930062958222,
+   "SR": 6794.717172123869
+  },
+  "W_MW": {
+   "PR": 55.48830744619356,
+   "LR": 32.00000000290322,
+   "SR": 52.030291546390046
+  },
+  "sum_Jk": 18219.952113473628,
+  "active": [
+   "Tng4+",
+   "sr.Ph+",
+   "pr1.superheat-",
+   "pr2.superheat-",
+   "lr.superheat-",
+   "sr.superheat-",
+   "NGPC-MP.UA+",
+   "NGPC-LP.UA+",
+   "LCHX.UA+",
+   "SCHX.UA+",
+   "lr.motor+",
+   "pr.cond-"
+  ],
+  "valid": true,
+  "ybar_opt": {
+   "Tng2": 220.82011476957058,
+   "Tng3": 187.75103161891695,
+   "F.lr": 5605.1787527830675,
+   "F.sr": 6110.327398779665,
+   "lr.Ph": 20.439438091910134,
+   "sr.Ph": 60.00000000468038
+  },
+  "Yk": {
+   "PR": [
+    "Tng2",
+    "F.lr",
+    "F.sr",
+    "lr.Ph",
+    "sr.Ph"
+   ],
+   "LR": [
+    "Tng2",
+    "Tng3",
+    "F.lr",
+    "F.sr",
+    "lr.Ph",
+    "sr.Ph"
+   ],
+   "SR": [
+    "Tng3",
+    "F.sr",
+    "sr.Ph"
+   ]
+  },
+  "Dk": {
+   "PR": [
+    "lr.b2",
+    "ng.b2",
+    "sr.b2"
+   ],
+   "LR": [
+    "lr.b2",
+    "ng.b2",
+    "ng.b3",
+    "sr.b2",
+    "sr.b3"
+   ],
+   "SR": [
+    "ng.b3",
+    "sr.b3"
+   ]
+  },
+  "groups": [
+   "LR",
+   "PR",
+   "SR"
+  ],
+  "sizes": {
+   "LR": 169,
+   "PR": 465,
+   "SR": 124
+  },
+  "sum_minus_J": 3.637978807091713e-12,
+  "held_at_optimum": {
+   "sub": {
+    "PR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 4.680380527588568e-09,
+     "J": 7246.304878391544,
+     "y": {
+      "Tng2": 220.82011476957058,
+      "F.lr": 5605.1787527830675,
+      "F.sr": 6110.327398779665,
+      "lr.Ph": 20.439438091910134,
+      "sr.Ph": 60.00000000468038
+     },
+     "iters": 19,
+     "price": {
+      "Tng2": -260.2028858553467,
+      "F.lr": 0.6057096115779637,
+      "F.sr": 0.34050621287119515,
+      "lr.Ph": -131.54666502549006,
+      "sr.Ph": 21.657363579437526
+     },
+     "seconds": 2.9
+    },
+    "LR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 4.680380527588568e-09,
+     "J": 4178.930062957471,
+     "y": {
+      "Tng2": 220.82011476957058,
+      "Tng3": 187.75103161891695,
+      "F.lr": 5605.1787527830675,
+      "F.sr": 6110.327398779665,
+      "lr.Ph": 20.439438091910134,
+      "sr.Ph": 60.00000000468038
+     },
+     "iters": 35,
+     "price": {
+      "Tng2": 201.72758350741827,
+      "Tng3": -220.72979014585826,
+      "F.lr": -0.40997887871990013,
+      "F.sr": 0.38440668525261756,
+      "lr.Ph": 110.91358775173653,
+      "sr.Ph": -39.32077819646122
+     },
+     "seconds": 1.3
+    },
+    "SR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 1.1777288477787806e-08,
+     "J": 6794.71717212241,
+     "y": {
+      "Tng3": 187.75103161891695,
+      "F.sr": 6110.327398779665,
+      "sr.Ph": 60.00000000468038
+     },
+     "iters": 17,
+     "price": {
+      "Tng3": 189.28381729147395,
+      "F.sr": -0.33502078334352686,
+      "sr.Ph": 46.6920038910521
+     },
+     "seconds": 0.8
+    }
+   },
+   "ok": true,
+   "J_sep": 18219.952113471423,
+   "assembled": {
+    "J": 18219.952113471423,
+    "violation": 1.1777288477787806e-08,
+    "valid": true,
+    "Jk": {
+     "PR": 7246.304878391544,
+     "LR": 4178.930062957471,
+     "SR": 6794.71717212241
+    },
+    "active": [
+     "Tng4+",
+     "sr.Ph+",
+     "pr1.superheat-",
+     "pr2.superheat-",
+     "lr.superheat-",
+     "sr.superheat-",
+     "NGPC-MP.UA+",
+     "NGPC-LP.UA+",
+     "LCHX.UA+",
+     "SCHX.UA+",
+     "lr.motor+",
+     "pr.cond-"
+    ]
+   },
+   "boundary_copy_spread": 6.008304964666422e-12,
+   "gap": -2.2009771782904863e-09
+  },
+  "groupings": {
+   "PR | LR+SR": {
+    "components": [
+     "LR+SR",
+     "PR"
+    ],
+    "sizes": [
+     465,
+     302
+    ],
+    "interface": [
+     "Tng2",
+     "F.lr",
+     "F.sr",
+     "lr.Ph",
+     "sr.Ph"
+    ]
+   },
+   "PR+LR | SR": {
+    "components": [
+     "LR+PR",
+     "SR"
+    ],
+    "sizes": [
+     648,
+     124
+    ],
+    "interface": [
+     "Tng3",
+     "F.sr",
+     "sr.Ph"
+    ]
+   },
+   "PR | LR | SR": {
+    "components": [
+     "LR",
+     "PR",
+     "SR"
+    ],
+    "sizes": [
+     169,
+     465,
+     124
+    ],
+    "interface": [
+     "Tng2",
+     "Tng3",
+     "F.lr",
+     "F.sr",
+     "lr.Ph",
+     "sr.Ph"
+    ]
+   }
+  },
+  "seconds": 29.0,
+  "done": true
+ },
+ "_method": "WS3 driver: plant cost as a sum of loop-subsystem costs (steps 1-4). Uses ws3_core.Decomp.\n\n  python3 -I ws3_run.py cases            # steps 1-2: sum check, separate optima, groupings, all cases\n  python3 -I ws3_run.py admm <case>      # step 3: price-coordinated (ADMM) decomposition at one case\n  python3 -I ws3_run.py prices           # step 4: interface prices (multipliers and finite differences)\n\nCases: modeI, tsw9, tsw15 (cooler outlet Tsw 9 / 15 C = seawater 3 / 9 C), feed+5, feed-5.\nEvery case model is built from the mode I regime optimum (results/mode_I_released.json) at the disturbed point,\nwith the warm-case start rule (PR discharge raised to plant.pr_limit + 0.02 bar when below it, ws6_sens.case).\nOutput: results/ws3/<name>.json (never an existing v10 results file).\n",
+ "_command": "cd model/v10 && OMP_NUM_THREADS=1 python3 -I ws3_run.py cases",
+ "tsw9": {
+  "d": [
+   0,
+   -3.0,
+   0,
+   0
+  ],
+  "Tsw_C": 9.0,
+  "feed_mol_s": 10327.52619554377,
+  "J_central": 17640.77221939959,
+  "J_plant_check": 17640.77221939959,
+  "Jk": {
+   "PR": 6721.698007950732,
+   "LR": 4178.930062941501,
+   "SR": 6740.144148507359
+  },
+  "W_MW": {
+   "PR": 51.47115003922198,
+   "LR": 32.00000000277518,
+   "SR": 51.61240066772562
+  },
+  "sum_Jk": 17640.772219399594,
+  "active": [
+   "Tng4+",
+   "sr.Ph+",
+   "pr1.superheat-",
+   "pr2.superheat-",
+   "lr.superheat-",
+   "sr.superheat-",
+   "NGPC-MP.UA+",
+   "NGPC-LP.UA+",
+   "LCHX.UA+",
+   "SCHX.UA+",
+   "lr.motor+",
+   "pr.cond-"
+  ],
+  "valid": true,
+  "ybar_opt": {
+   "Tng2": 221.06837205489458,
+   "Tng3": 187.50243996701633,
+   "F.lr": 5667.415933974072,
+   "F.sr": 6066.639401805941,
+   "lr.Ph": 19.888242569705014,
+   "sr.Ph": 60.00000000418078
+  },
+  "Yk": {
+   "PR": [
+    "Tng2",
+    "F.lr",
+    "F.sr",
+    "lr.Ph",
+    "sr.Ph"
+   ],
+   "LR": [
+    "Tng2",
+    "Tng3",
+    "F.lr",
+    "F.sr",
+    "lr.Ph",
+    "sr.Ph"
+   ],
+   "SR": [
+    "Tng3",
+    "F.sr",
+    "sr.Ph"
+   ]
+  },
+  "Dk": {
+   "PR": [
+    "lr.b2",
+    "ng.b2",
+    "sr.b2"
+   ],
+   "LR": [
+    "lr.b2",
+    "ng.b2",
+    "ng.b3",
+    "sr.b2",
+    "sr.b3"
+   ],
+   "SR": [
+    "ng.b3",
+    "sr.b3"
+   ]
+  },
+  "groups": [
+   "LR",
+   "PR",
+   "SR"
+  ],
+  "sizes": {
+   "LR": 169,
+   "PR": 473,
+   "SR": 124
+  },
+  "sum_minus_J": 3.637978807091713e-12,
+  "held_at_optimum": {
+   "sub": {
+    "PR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 4.180776613793569e-09,
+     "J": 6721.698008007386,
+     "y": {
+      "Tng2": 221.06837205489458,
+      "F.lr": 5667.415933974072,
+      "F.sr": 6066.639401805941,
+      "lr.Ph": 19.888242569705014,
+      "sr.Ph": 60.00000000418078
+     },
+     "iters": 18,
+     "price": {
+      "Tng2": -245.0329706543501,
+      "F.lr": 0.5639197390755225,
+      "F.sr": 0.3111259445758278,
+      "lr.Ph": -131.11944698582846,
+      "sr.Ph": 18.178044750535193
+     },
+     "seconds": 5.1
+    },
+    "LR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 4.180776613793569e-09,
+     "J": 4178.930062936671,
+     "y": {
+      "Tng2": 221.06837205489458,
+      "Tng3": 187.50243996701633,
+      "F.lr": 5667.415933974072,
+      "F.sr": 6066.639401805941,
+      "lr.Ph": 19.888242569705014,
+      "sr.Ph": 60.00000000418078
+     },
+     "iters": 72,
+     "price": {
+      "Tng2": 231.76612102535762,
+      "Tng3": -253.6822840147342,
+      "F.lr": -0.4865612189584392,
+      "F.sr": 0.44990849115297055,
+      "lr.Ph": 131.37048897767525,
+      "sr.Ph": -46.14532593649292
+     },
+     "seconds": 2.6
+    },
+    "SR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 1.1776720043599198e-08,
+     "J": 6740.144148508157,
+     "y": {
+      "Tng3": 187.50243996701633,
+      "F.sr": 6066.639401805941,
+      "sr.Ph": 60.00000000418078
+     },
+     "iters": 18,
+     "price": {
+      "Tng3": 198.26408364274275,
+      "F.sr": -0.4121936023577061,
+      "sr.Ph": 43.96817390039942
+     },
+     "seconds": 1.3
+    }
+   },
+   "ok": true,
+   "J_sep": 17640.772219452214,
+   "assembled": {
+    "J": 17640.772219452214,
+    "violation": 1.1776720043599198e-08,
+    "valid": true,
+    "Jk": {
+     "PR": 6721.698008007386,
+     "LR": 4178.930062936671,
+     "SR": 6740.144148508157
+    },
+    "active": [
+     "Tng4+",
+     "sr.Ph+",
+     "pr1.superheat-",
+     "pr2.superheat-",
+     "lr.superheat-",
+     "sr.superheat-",
+     "NGPC-MP.UA+",
+     "NGPC-LP.UA+",
+     "LCHX.UA+",
+     "SCHX.UA+",
+     "lr.motor+",
+     "pr.cond-"
+    ]
+   },
+   "boundary_copy_spread": 1.4210854715202004e-13,
+   "gap": 5.262336344458163e-08
+  },
+  "held_at_nominal": {
+   "sub": {
+    "PR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 4.680380527588568e-09,
+     "J": 6692.272691028857,
+     "y": {
+      "Tng2": 220.82011476957058,
+      "F.lr": 5605.1787527830675,
+      "F.sr": 6110.327398779665,
+      "lr.Ph": 20.439438091910134,
+      "sr.Ph": 60.00000000468038
+     },
+     "iters": 10,
+     "price": {
+      "Tng2": -248.14074732761915,
+      "F.lr": 0.5547076590357148,
+      "F.sr": 0.31520997683299673,
+      "lr.Ph": -121.27457726325937,
+      "sr.Ph": 25.743834487233165
+     },
+     "seconds": 0.2
+    },
+    "LR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 4.680380527588568e-09,
+     "J": 4178.930062968723,
+     "y": {
+      "Tng2": 220.82011476957058,
+      "Tng3": 187.75103161891695,
+      "F.lr": 5605.1787527830675,
+      "F.sr": 6110.327398779665,
+      "lr.Ph": 20.439438091910134,
+      "sr.Ph": 60.00000000468038
+     },
+     "iters": 18,
+     "price": {
+      "Tng2": 716.617487157305,
+      "Tng3": -849.7916766497724,
+      "F.lr": -0.7947052159293002,
+      "F.sr": 1.4053050558247444,
+      "lr.Ph": 493.1308578038112,
+      "sr.Ph": -100.18164660931505
+     },
+     "seconds": 0.2
+    },
+    "SR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 1.1774147878895747e-08,
+     "J": 6771.947417900826,
+     "y": {
+      "Tng3": 187.75103161891695,
+      "F.sr": 6110.327398779665,
+      "sr.Ph": 60.00000000468038
+     },
+     "iters": 9,
+     "price": {
+      "Tng3": 182.39346246498326,
+      "F.sr": -0.29849012381360457,
+      "sr.Ph": 46.422021385552625
+     },
+     "seconds": 0.1
+    }
+   },
+   "ok": true,
+   "J_sep": 17643.150171898407,
+   "assembled": {
+    "J": 17643.150171898404,
+    "violation": 1.1774147878895747e-08,
+    "valid": true,
+    "Jk": {
+     "PR": 6692.272691028857,
+     "LR": 4178.930062968723,
+     "SR": 6771.947417900826
+    },
+    "active": [
+     "Tng4+",
+     "sr.Ph+",
+     "pr1.superheat-",
+     "pr2.superheat-",
+     "lr.superheat-",
+     "sr.superheat-",
+     "NGPC-MP.UA+",
+     "NGPC-LP.UA+",
+     "LCHX.UA+",
+     "SCHX.UA+",
+     "lr.motor+",
+     "pr.cond-"
+    ]
+   },
+   "boundary_copy_spread": 6.467049118441537e-13,
+   "ybar": {
+    "Tng2": 220.82011476957058,
+    "Tng3": 187.75103161891695,
+    "F.lr": 5605.1787527830675,
+    "F.sr": 6110.327398779665,
+    "lr.Ph": 20.439438091910134,
+    "sr.Ph": 60.00000000468038
+   },
+   "gap": 2.3779524988167395,
+   "plant_with_Y_held": {
+    "status": "Solve_Succeeded",
+    "ok": true,
+    "J": 17643.15017208691
+   }
+  },
+  "groupings_held_at_nominal": {
+   "PR | LR+SR": {
+    "components": [
+     "LR+SR",
+     "PR"
+    ],
+    "interface": [
+     "Tng2",
+     "F.lr",
+     "F.sr",
+     "lr.Ph",
+     "sr.Ph"
+    ],
+    "J": 17643.150172271744,
+    "status": "Solve_Succeeded",
+    "gap": 2.3779528721534007
+   },
+   "PR+LR | SR": {
+    "components": [
+     "LR+PR",
+     "SR"
+    ],
+    "interface": [
+     "Tng3",
+     "F.sr",
+     "sr.Ph"
+    ],
+    "J": 17641.320647758916,
+    "status": "Solve_Succeeded",
+    "gap": 0.5484283593250439
+   },
+   "PR | LR | SR": {
+    "components": [
+     "LR",
+     "PR",
+     "SR"
+    ],
+    "interface": [
+     "Tng2",
+     "Tng3",
+     "F.lr",
+     "F.sr",
+     "lr.Ph",
+     "sr.Ph"
+    ],
+    "J": 17643.150171838,
+    "status": "Solve_Succeeded",
+    "gap": 2.3779524384081014
+   }
+  },
+  "seconds": 62.8,
+  "done": true,
+  "held_at_nominal_path": {
+   "sub": {
+    "PR": {
+     "reached": 1.0,
+     "result": {
+      "status": "Solve_Succeeded",
+      "ok": true,
+      "violation": 4.680380527588568e-09,
+      "J": 6692.272690994142,
+      "y": {
+       "Tng2": 220.82011476957058,
+       "F.lr": 5605.1787527830675,
+       "F.sr": 6110.327398779665,
+       "lr.Ph": 20.439438091910134,
+       "sr.Ph": 60.00000000468038
+      },
+      "iters": 9,
+      "price": {
+       "Tng2": -248.1407473323214,
+       "F.lr": 0.5547076590183054,
+       "F.sr": 0.3152099768286963,
+       "lr.Ph": -121.27457725229075,
+       "sr.Ph": 20.479727258719272
+      }
+     }
+    },
+    "LR": {
+     "reached": null,
+     "failed_at": 0.1,
+     "status": "Infeasible_Problem_Detected",
+     "result": null
+    },
+    "SR": {
+     "reached": 1.0,
+     "result": {
+      "status": "Solve_Succeeded",
+      "ok": true,
+      "violation": 1.177369313154486e-08,
+      "J": 6771.947417900819,
+      "y": {
+       "Tng3": 187.75103161891695,
+       "F.sr": 6110.327398779665,
+       "sr.Ph": 60.00000000468038
+      },
+      "iters": 9,
+      "price": {
+       "Tng3": 186.13211688051936,
+       "F.sr": -0.31964082439902136,
+       "sr.Ph": 46.39796480537939
+      }
+     }
+    }
+   },
+   "ok": false,
+   "J_sep": null
+  },
+  "groupings_held_at_nominal_path": {
+   "PR | LR+SR": {
+    "J": 19350.3244056684,
+    "status": "Infeasible_Problem_Detected",
+    "reached": null,
+    "gap": null
+   },
+   "PR+LR | SR": {
+    "J": 17641.32064775916,
+    "status": "Solve_Succeeded",
+    "reached": 1.0,
+    "gap": 0.5484283595687884
+   },
+   "PR | LR | SR": {
+    "J": 18896.43824856398,
+    "status": "Infeasible_Problem_Detected",
+    "reached": null,
+    "gap": null
+   }
+  },
+  "held_at_nominal_rebuilt": {
+   "PR | LR+SR": {
+    "ok": true,
+    "valid": true,
+    "status": "Solve_Succeeded",
+    "J": 17643.15017231641,
+    "gap": 2.3779529168205045,
+    "active": null
+   },
+   "PR+LR | SR": {
+    "ok": true,
+    "valid": false,
+    "status": "Solve_Succeeded",
+    "J": 17641.320647758483,
+    "gap": 0.5484283588921244,
+    "active": null
+   },
+   "PR | LR | SR": {
+    "ok": true,
+    "valid": true,
+    "status": "Solve_Succeeded",
+    "J": 17643.150204768295,
+    "gap": 2.3779853687046852,
+    "active": null
+   }
+  }
+ },
+ "tsw15": {
+  "d": [
+   0,
+   3.0,
+   0,
+   0
+  ],
+  "Tsw_C": 15.0,
+  "feed_mol_s": 10327.52619554377,
+  "J_central": 18832.059459761243,
+  "J_plant_check": 18832.059459761243,
+  "Jk": {
+   "PR": 7802.711141095884,
+   "LR": 4178.930062957278,
+   "SR": 6850.418255708087
+  },
+  "W_MW": {
+   "PR": 59.74896750508684,
+   "LR": 32.000000002895995,
+   "SR": 52.45682050188898
+  },
+  "sum_Jk": 18832.05945976125,
+  "active": [
+   "Tng4+",
+   "sr.Ph+",
+   "pr1.superheat-",
+   "pr2.superheat-",
+   "lr.superheat-",
+   "sr.superheat-",
+   "NGPC-MP.UA+",
+   "NGPC-LP.UA+",
+   "LCHX.UA+",
+   "SCHX.UA+",
+   "lr.motor+",
+   "pr.cond-"
+  ],
+  "valid": true,
+  "ybar_opt": {
+   "Tng2": 220.56114013428342,
+   "Tng3": 188.00594599425085,
+   "F.lr": 5540.312855708389,
+   "F.sr": 6155.657195610017,
+   "lr.Ph": 21.036053876888538,
+   "sr.Ph": 60.00000000492669
+  },
+  "Yk": {
+   "PR": [
+    "Tng2",
+    "F.lr",
+    "F.sr",
+    "lr.Ph",
+    "sr.Ph"
+   ],
+   "LR": [
+    "Tng2",
+    "Tng3",
+    "F.lr",
+    "F.sr",
+    "lr.Ph",
+    "sr.Ph"
+   ],
+   "SR": [
+    "Tng3",
+    "F.sr",
+    "sr.Ph"
+   ]
+  },
+  "Dk": {
+   "PR": [
+    "lr.b2",
+    "ng.b2",
+    "sr.b2"
+   ],
+   "LR": [
+    "lr.b2",
+    "ng.b2",
+    "ng.b3",
+    "sr.b2",
+    "sr.b3"
+   ],
+   "SR": [
+    "ng.b3",
+    "sr.b3"
+   ]
+  },
+  "groups": [
+   "LR",
+   "PR",
+   "SR"
+  ],
+  "sizes": {
+   "LR": 169,
+   "PR": 465,
+   "SR": 124
+  },
+  "sum_minus_J": 7.275957614183426e-12,
+  "held_at_optimum": {
+   "sub": {
+    "PR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 4.926690166939807e-09,
+     "J": 7802.711141182533,
+     "y": {
+      "Tng2": 220.56114013428342,
+      "F.lr": 5540.312855708389,
+      "F.sr": 6155.657195610017,
+      "lr.Ph": 21.036053876888538,
+      "sr.Ph": 60.00000000492669
+     },
+     "iters": 18,
+     "price": {
+      "Tng2": -276.38312423183794,
+      "F.lr": 0.6496299983663536,
+      "F.sr": 0.37217829845738576,
+      "lr.Ph": -131.79378260744238,
+      "sr.Ph": 24.89681546412546
+     },
+     "seconds": 4.8
+    },
+    "LR": {
+     "status": "Error_In_Step_Computation",
+     "ok": false,
+     "violation": 4.926690166939807e-09,
+     "J": 4178.930062975015,
+     "y": {
+      "Tng2": 220.56114013428342,
+      "Tng3": 188.00594599425085,
+      "F.lr": 5540.312855708389,
+      "F.sr": 6155.657195610017,
+      "lr.Ph": 21.036053876888538,
+      "sr.Ph": 60.00000000492669
+     },
+     "iters": 8,
+     "price": {
+      "Tng2": 57644117294.99247,
+      "Tng3": -71468240059.03998,
+      "F.lr": -26265148.339277074,
+      "F.sr": 112778257.82432303,
+      "lr.Ph": 43063546893.64793,
+      "sr.Ph": -4110275928.7340603
+     },
+     "seconds": 1.6
+    },
+    "SR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 1.1785999731728225e-08,
+     "J": 6850.4182557069735,
+     "y": {
+      "Tng3": 188.00594599425085,
+      "F.sr": 6155.657195610017,
+      "sr.Ph": 60.00000000492669
+     },
+     "iters": 17,
+     "price": {
+      "Tng3": 181.8519044574565,
+      "F.sr": -0.26742233850245933,
+      "sr.Ph": 49.07958069211382
+     },
+     "seconds": 0.7
+    }
+   },
+   "ok": false,
+   "J_sep": null,
+   "assembled": {
+    "J": 18832.05945986452,
+    "violation": 1.1785999731728225e-08,
+    "valid": true,
+    "Jk": {
+     "PR": 7802.711141182533,
+     "LR": 4178.930062975015,
+     "SR": 6850.4182557069735
+    },
+    "active": [
+     "Tng4+",
+     "sr.Ph+",
+     "pr1.superheat-",
+     "pr2.superheat-",
+     "lr.superheat-",
+     "sr.superheat-",
+     "NGPC-MP.UA+",
+     "NGPC-LP.UA+",
+     "LCHX.UA+",
+     "SCHX.UA+",
+     "lr.motor+",
+     "pr.cond-"
+    ]
+   },
+   "boundary_copy_spread": 4.547473508864641e-13
+  },
+  "held_at_nominal": {
+   "sub": {
+    "PR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 4.680380527588568e-09,
+     "J": 7839.23194003283,
+     "y": {
+      "Tng2": 220.82011476957058,
+      "F.lr": 5605.1787527830675,
+      "F.sr": 6110.327398779665,
+      "lr.Ph": 20.439438091910134,
+      "sr.Ph": 60.00000000468038
+     },
+     "iters": 13,
+     "price": {
+      "Tng2": -272.8926578689977,
+      "F.lr": 0.6605156735945696,
+      "F.sr": 0.36766474633657253,
+      "lr.Ph": -143.01642414324388,
+      "sr.Ph": 22.90420481075343
+     },
+     "seconds": 0.1
+    },
+    "LR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 4.680380527588568e-09,
+     "J": 4178.93006296587,
+     "y": {
+      "Tng2": 220.82011476957058,
+      "Tng3": 187.75103161891695,
+      "F.lr": 5605.1787527830675,
+      "F.sr": 6110.327398779665,
+      "lr.Ph": 20.439438091910134,
+      "sr.Ph": 60.00000000468038
+     },
+     "iters": 131,
+     "price": {
+      "Tng2": 222.5115116728479,
+      "Tng3": -238.63790598001654,
+      "F.lr": -0.5009227406331668,
+      "F.sr": 0.4210871249064913,
+      "lr.Ph": 115.04529780044403,
+      "sr.Ph": -43.97101780581926
+     },
+     "seconds": 0.8
+    },
+    "SR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 1.177721742351423e-08,
+     "J": 6816.70826520728,
+     "y": {
+      "Tng3": 187.75103161891695,
+      "F.sr": 6110.327398779665,
+      "sr.Ph": 60.00000000468038
+     },
+     "iters": 19,
+     "price": {
+      "Tng3": 191.43751246577972,
+      "F.sr": -0.34488299478867995,
+      "sr.Ph": 46.98944115876458
+     },
+     "seconds": 0.1
+    }
+   },
+   "ok": true,
+   "J_sep": 18834.87026820598,
+   "assembled": {
+    "J": 18834.870268205977,
+    "violation": 1.177721742351423e-08,
+    "valid": true,
+    "Jk": {
+     "PR": 7839.23194003283,
+     "LR": 4178.93006296587,
+     "SR": 6816.70826520728
+    },
+    "active": [
+     "Tng4+",
+     "sr.Ph+",
+     "pr1.superheat-",
+     "pr2.superheat-",
+     "lr.superheat-",
+     "sr.superheat-",
+     "NGPC-MP.UA+",
+     "NGPC-LP.UA+",
+     "LCHX.UA+",
+     "SCHX.UA+",
+     "lr.motor+",
+     "pr.cond-"
+    ]
+   },
+   "boundary_copy_spread": 2.842170943040401e-14,
+   "ybar": {
+    "Tng2": 220.82011476957058,
+    "Tng3": 187.75103161891695,
+    "F.lr": 5605.1787527830675,
+    "F.sr": 6110.327398779665,
+    "lr.Ph": 20.439438091910134,
+    "sr.Ph": 60.00000000468038
+   },
+   "gap": 2.8108084447376314,
+   "plant_with_Y_held": {
+    "status": "Solve_Succeeded",
+    "ok": true,
+    "J": 18834.870268180537
+   }
+  },
+  "groupings_held_at_nominal": {
+   "PR | LR+SR": {
+    "components": [
+     "LR+SR",
+     "PR"
+    ],
+    "interface": [
+     "Tng2",
+     "F.lr",
+     "F.sr",
+     "lr.Ph",
+     "sr.Ph"
+    ],
+    "J": 18834.870268201437,
+    "status": "Solve_Succeeded",
+    "gap": 2.810808440193796
+   },
+   "PR+LR | SR": {
+    "components": [
+     "LR+PR",
+     "SR"
+    ],
+    "interface": [
+     "Tng3",
+     "F.sr",
+     "sr.Ph"
+    ],
+    "J": 18832.658194610347,
+    "status": "Solve_Succeeded",
+    "gap": 0.5987348491034936
+   },
+   "PR | LR | SR": {
+    "components": [
+     "LR",
+     "PR",
+     "SR"
+    ],
+    "interface": [
+     "Tng2",
+     "Tng3",
+     "F.lr",
+     "F.sr",
+     "lr.Ph",
+     "sr.Ph"
+    ],
+    "J": 18834.870268394232,
+    "status": "Solve_Succeeded",
+    "gap": 2.8108086329884827
+   }
+  },
+  "seconds": 69.8,
+  "done": true,
+  "held_at_nominal_path": {
+   "sub": {
+    "PR": {
+     "reached": 1.0,
+     "result": {
+      "status": "Solve_Succeeded",
+      "ok": true,
+      "violation": 4.680380527588568e-09,
+      "J": 7839.23194003425,
+      "y": {
+       "Tng2": 220.82011476957058,
+       "F.lr": 5605.1787527830675,
+       "F.sr": 6110.327398779665,
+       "lr.Ph": 20.439438091910134,
+       "sr.Ph": 60.00000000468038
+      },
+      "iters": 11,
+      "price": {
+       "Tng2": -272.8926578667803,
+       "F.lr": 0.6605156735971844,
+       "F.sr": 0.36766474633566976,
+       "lr.Ph": -143.01642414401587,
+       "sr.Ph": 23.119736429026023
+      }
+     }
+    },
+    "LR": {
+     "reached": null,
+     "failed_at": 0.1,
+     "status": "Infeasible_Problem_Detected",
+     "result": null
+    },
+    "SR": {
+     "reached": 1.0,
+     "result": {
+      "status": "Solve_Succeeded",
+      "ok": true,
+      "violation": 1.1777501640608534e-08,
+      "J": 6816.70826520716,
+      "y": {
+       "Tng3": 187.75103161891695,
+       "F.sr": 6110.327398779665,
+       "sr.Ph": 60.00000000468038
+      },
+      "iters": 11,
+      "price": {
+       "Tng3": 192.54578628143204,
+       "F.sr": -0.35115283549530774,
+       "sr.Ph": 46.982309909135545
+      }
+     }
+    }
+   },
+   "ok": false,
+   "J_sep": null
+  },
+  "groupings_held_at_nominal_path": {
+   "PR | LR+SR": {
+    "J": 19574.298097515726,
+    "status": "Infeasible_Problem_Detected",
+    "reached": null,
+    "gap": null
+   },
+   "PR+LR | SR": {
+    "J": 18832.65819461037,
+    "status": "Solve_Succeeded",
+    "reached": 1.0,
+    "gap": 0.5987348491253215
+   },
+   "PR | LR | SR": {
+    "J": 19482.64487590787,
+    "status": "Infeasible_Problem_Detected",
+    "reached": null,
+    "gap": null
+   }
+  },
+  "held_at_nominal_rebuilt": {
+   "PR | LR+SR": {
+    "ok": true,
+    "valid": true,
+    "status": "Solve_Succeeded",
+    "J": 18834.870268693085,
+    "gap": 2.8108089318411658,
+    "active": null
+   },
+   "PR+LR | SR": {
+    "ok": true,
+    "valid": true,
+    "status": "Solve_Succeeded",
+    "J": 18832.65819461037,
+    "gap": 0.5987348491253215,
+    "active": null
+   },
+   "PR | LR | SR": {
+    "ok": true,
+    "valid": true,
+    "status": "Solve_Succeeded",
+    "J": 18834.87026819233,
+    "gap": 2.810808431087935,
+    "active": null
+   }
+  }
+ },
+ "feed+5": {
+  "d": [
+   0.05,
+   0,
+   0,
+   0
+  ],
+  "Tsw_C": 12,
+  "feed_mol_s": 10843.90250532096,
+  "J_central": 19461.697844500974,
+  "J_plant_check": 19461.697844500974,
+  "Jk": {
+   "PR": 8053.902160846488,
+   "LR": 4178.930062968378,
+   "SR": 7228.865620686106
+  },
+  "W_MW": {
+   "PR": 61.67245330447791,
+   "LR": 32.00000000298099,
+   "SR": 55.35476698530597
+  },
+  "sum_Jk": 19461.697844500974,
+  "active": [
+   "Tng4+",
+   "sr.Ph+",
+   "pr1.superheat-",
+   "pr2.superheat-",
+   "lr.superheat-",
+   "sr.superheat-",
+   "NGPC-MP.UA+",
+   "NGPC-LP.UA+",
+   "LCHX.UA+",
+   "SCHX.UA+",
+   "lr.motor+",
+   "pr.cond-"
+  ],
+  "valid": true,
+  "ybar_opt": {
+   "Tng2": 219.61544249978144,
+   "Tng3": 187.8854718304677,
+   "F.lr": 5659.691020617443,
+   "F.sr": 6451.340691932421,
+   "lr.Ph": 19.724998814644913,
+   "sr.Ph": 60.00000000514577
+  },
+  "Yk": {
+   "PR": [
+    "Tng2",
+    "F.lr",
+    "F.sr",
+    "lr.Ph",
+    "sr.Ph"
+   ],
+   "LR": [
+    "Tng2",
+    "Tng3",
+    "F.lr",
+    "F.sr",
+    "lr.Ph",
+    "sr.Ph"
+   ],
+   "SR": [
+    "Tng3",
+    "F.sr",
+    "sr.Ph"
+   ]
+  },
+  "Dk": {
+   "PR": [
+    "lr.b2",
+    "ng.b2",
+    "sr.b2"
+   ],
+   "LR": [
+    "lr.b2",
+    "ng.b2",
+    "ng.b3",
+    "sr.b2",
+    "sr.b3"
+   ],
+   "SR": [
+    "ng.b3",
+    "sr.b3"
+   ]
+  },
+  "groups": [
+   "LR",
+   "PR",
+   "SR"
+  ],
+  "sizes": {
+   "LR": 169,
+   "PR": 465,
+   "SR": 124
+  },
+  "sum_minus_J": 0.0,
+  "held_at_optimum": {
+   "sub": {
+    "PR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 5.145771808656718e-09,
+     "J": 8053.902160846468,
+     "y": {
+      "Tng2": 219.61544249978144,
+      "F.lr": 5659.691020617443,
+      "F.sr": 6451.340691932421,
+      "lr.Ph": 19.724998814644913,
+      "sr.Ph": 60.00000000514577
+     },
+     "iters": 16,
+     "price": {
+      "Tng2": -292.688999532112,
+      "F.lr": 0.6494556791060981,
+      "F.sr": 0.36783163939943764,
+      "lr.Ph": -147.33505477342874,
+      "sr.Ph": 27.13485191834357
+     },
+     "seconds": 6.5
+    },
+    "LR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 5.145771808656718e-09,
+     "J": 4178.930062978999,
+     "y": {
+      "Tng2": 219.61544249978144,
+      "Tng3": 187.8854718304677,
+      "F.lr": 5659.691020617443,
+      "F.sr": 6451.340691932421,
+      "lr.Ph": 19.724998814644913,
+      "sr.Ph": 60.00000000514577
+     },
+     "iters": 56,
+     "price": {
+      "Tng2": 857.7197612358702,
+      "Tng3": -1007.9459515879705,
+      "F.lr": -0.8137893691360643,
+      "F.sr": 1.5120705094261444,
+      "lr.Ph": 603.3719689610564,
+      "sr.Ph": -96.98537647772021
+     },
+     "seconds": 3.0
+    },
+    "SR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 1.1785374454120756e-08,
+     "J": 7228.865620682761,
+     "y": {
+      "Tng3": 187.8854718304677,
+      "F.sr": 6451.340691932421,
+      "sr.Ph": 60.00000000514577
+     },
+     "iters": 18,
+     "price": {
+      "Tng3": 178.53076657206816,
+      "F.sr": -0.18108355440369212,
+      "sr.Ph": 53.271770544867536
+     },
+     "seconds": 1.6
+    }
+   },
+   "ok": true,
+   "J_sep": 19461.697844508228,
+   "assembled": {
+    "J": 19461.697844508228,
+    "violation": 1.1785374454120756e-08,
+    "valid": true,
+    "Jk": {
+     "PR": 8053.902160846468,
+     "LR": 4178.930062978999,
+     "SR": 7228.865620682761
+    },
+    "active": [
+     "Tng4+",
+     "sr.Ph+",
+     "pr1.superheat-",
+     "pr2.superheat-",
+     "lr.superheat-",
+     "sr.superheat-",
+     "NGPC-MP.UA+",
+     "NGPC-LP.UA+",
+     "LCHX.UA+",
+     "SCHX.UA+",
+     "lr.motor+",
+     "pr.cond-"
+    ]
+   },
+   "boundary_copy_spread": 1.887379141862766e-15,
+   "gap": 7.254129741340876e-09
+  },
+  "held_at_nominal": {
+   "sub": {
+    "PR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 4.680380527588568e-09,
+     "J": 7736.93366362671,
+     "y": {
+      "Tng2": 220.82011476957058,
+      "F.lr": 5885.437690422221,
+      "F.sr": 6415.843768718648,
+      "lr.Ph": 20.439438091910134,
+      "sr.Ph": 60.00000000468038
+     },
+     "iters": 12,
+     "price": {
+      "Tng2": -279.0603032810874,
+      "F.lr": 0.6168126983617249,
+      "F.sr": 0.3456892437471978,
+      "lr.Ph": -140.97200783337976,
+      "sr.Ph": 22.61114438408555
+     },
+     "seconds": 0.3
+    },
+    "LR": {
+     "status": "Infeasible_Problem_Detected",
+     "ok": false,
+     "violation": 6.119504897399093e-05,
+     "J": 4178.930062341068,
+     "y": {
+      "Tng2": 220.82011476957058,
+      "Tng3": 187.75103161891695,
+      "F.lr": 5885.437690422221,
+      "F.sr": 6415.843768718648,
+      "lr.Ph": 20.439438091910134,
+      "sr.Ph": 60.00000000468037
+     },
+     "iters": 78,
+     "price": {
+      "Tng2": 45.9064889800601,
+      "Tng3": -74.10446863724002,
+      "F.lr": 0.24408740942025828,
+      "F.sr": 0.10526751356748151,
+      "lr.Ph": 81.83519425156496,
+      "sr.Ph": 367.94504616949166
+     },
+     "seconds": 1.1
+    },
+    "SR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 1.1774318409152329e-08,
+     "J": 7230.983149933275,
+     "y": {
+      "Tng3": 187.75103161891695,
+      "F.sr": 6415.843768718648,
+      "sr.Ph": 60.00000000468038
+     },
+     "iters": 11,
+     "price": {
+      "Tng3": 546.6635017634514,
+      "F.sr": -2.1908256206463994,
+      "sr.Ph": 50.616451965144584
+     },
+     "seconds": 0.1
+    }
+   },
+   "ok": false,
+   "J_sep": null,
+   "assembled": {
+    "J": 19146.846875901047,
+    "violation": 6.119504897399093e-05,
+    "valid": false,
+    "Jk": {
+     "PR": 7736.93366362671,
+     "LR": 4178.930062341068,
+     "SR": 7230.983149933275
+    },
+    "active": [
+     "Tng4+",
+     "sr.Ph+",
+     "pr1.superheat-",
+     "pr2.superheat-",
+     "lr.superheat-",
+     "NGPC-MP.UA+",
+     "NGPC-LP.UA+",
+     "LCHX.UA+",
+     "SCHX.UA+",
+     "lr.motor+",
+     "pr.cond-"
+    ]
+   },
+   "boundary_copy_spread": 5.457752305648711e-13,
+   "ybar": {
+    "Tng2": 220.82011476957058,
+    "Tng3": 187.75103161891695,
+    "F.lr": 5885.437690422221,
+    "F.sr": 6415.843768718648,
+    "lr.Ph": 20.439438091910134,
+    "sr.Ph": 60.00000000468038
+   },
+   "plant_with_Y_held": {
+    "status": "Maximum_Iterations_Exceeded",
+    "ok": false,
+    "J": 18773.713565817034
+   }
+  },
+  "groupings_held_at_nominal": {
+   "PR | LR+SR": {
+    "components": [
+     "LR+SR",
+     "PR"
+    ],
+    "interface": [
+     "Tng2",
+     "F.lr",
+     "F.sr",
+     "lr.Ph",
+     "sr.Ph"
+    ],
+    "J": 19954.260193179427,
+    "status": "Infeasible_Problem_Detected",
+    "gap": null
+   },
+   "PR+LR | SR": {
+    "components": [
+     "LR+PR",
+     "SR"
+    ],
+    "interface": [
+     "Tng3",
+     "F.sr",
+     "sr.Ph"
+    ],
+    "J": 19474.347144113042,
+    "status": "Solve_Succeeded",
+    "gap": 12.649299612068717
+   },
+   "PR | LR | SR": {
+    "components": [
+     "LR",
+     "PR",
+     "SR"
+    ],
+    "interface": [
+     "Tng2",
+     "Tng3",
+     "F.lr",
+     "F.sr",
+     "lr.Ph",
+     "sr.Ph"
+    ],
+    "J": 18773.713565817034,
+    "status": "Maximum_Iterations_Exceeded",
+    "gap": null
+   }
+  },
+  "seconds": 160.5,
+  "done": true,
+  "held_at_nominal_path": {
+   "sub": {
+    "PR": {
+     "reached": 1.0,
+     "result": {
+      "status": "Solve_Succeeded",
+      "ok": true,
+      "violation": 4.680380527588568e-09,
+      "J": 7736.933663626223,
+      "y": {
+       "Tng2": 220.82011476957058,
+       "F.lr": 5885.437690422221,
+       "F.sr": 6415.843768718648,
+       "lr.Ph": 20.439438091910134,
+       "sr.Ph": 60.00000000468038
+      },
+      "iters": 12,
+      "price": {
+       "Tng2": -279.06030327940886,
+       "F.lr": 0.6168126983626772,
+       "F.sr": 0.34568924374625143,
+       "lr.Ph": -140.97200783372008,
+       "sr.Ph": 22.61114438387679
+      }
+     }
+    },
+    "LR": {
+     "reached": null,
+     "failed_at": 0.1,
+     "status": "Infeasible_Problem_Detected",
+     "result": null
+    },
+    "SR": {
+     "reached": 1.0,
+     "result": {
+      "status": "Solve_Succeeded",
+      "ok": true,
+      "violation": 1.1788586107286392e-08,
+      "J": 7230.98314992244,
+      "y": {
+       "Tng3": 187.75103161891695,
+       "F.sr": 6415.843768718648,
+       "sr.Ph": 60.00000000468038
+      },
+      "iters": 9,
+      "price": {
+       "Tng3": 546.6635017935407,
+       "F.sr": -2.190825620734728,
+       "sr.Ph": 46.52317261358367
+      }
+     }
+    }
+   },
+   "ok": false,
+   "J_sep": null
+  },
+  "groupings_held_at_nominal_path": {
+   "PR | LR+SR": {
+    "J": 19747.870664841554,
+    "status": "Infeasible_Problem_Detected",
+    "reached": null,
+    "gap": null
+   },
+   "PR+LR | SR": {
+    "J": 19474.347144113057,
+    "status": "Solve_Succeeded",
+    "reached": 1.0,
+    "gap": 12.649299612083269
+   },
+   "PR | LR | SR": {
+    "J": 19716.243544759407,
+    "status": "Infeasible_Problem_Detected",
+    "reached": null,
+    "gap": null
+   }
+  },
+  "held_at_nominal_rebuilt": {
+   "PR | LR+SR": {
+    "ok": false,
+    "valid": false,
+    "status": "Maximum_Iterations_Exceeded",
+    "J": null,
+    "gap": null,
+    "active": null
+   },
+   "PR+LR | SR": {
+    "ok": true,
+    "valid": true,
+    "status": "Solve_Succeeded",
+    "J": 19474.347144113,
+    "gap": 12.649299612025061,
+    "active": null
+   },
+   "PR | LR | SR": {
+    "ok": false,
+    "valid": false,
+    "status": "Infeasible_Problem_Detected",
+    "J": null,
+    "gap": null,
+    "active": null
+   }
+  }
+ },
+ "feed-5": {
+  "d": [
+   -0.05,
+   0,
+   0,
+   0
+  ],
+  "Tsw_C": 12,
+  "feed_mol_s": 9811.149885766581,
+  "J_central": 17035.149272420822,
+  "J_plant_check": 17035.149272420822,
+  "Jk": {
+   "PR": 6476.979541104196,
+   "LR": 4178.930062937985,
+   "SR": 6379.239668378645
+  },
+  "W_MW": {
+   "PR": 49.597227570594654,
+   "LR": 32.00000000274826,
+   "SR": 48.84878816615836
+  },
+  "sum_Jk": 17035.149272420826,
+  "active": [
+   "Tng4+",
+   "sr.Ph+",
+   "pr1.superheat-",
+   "pr2.superheat-",
+   "lr.superheat-",
+   "sr.superheat-",
+   "NGPC-MP.UA+",
+   "NGPC-LP.UA+",
+   "LCHX.UA+",
+   "SCHX.UA+",
+   "lr.motor+",
+   "pr.cond-"
+  ],
+  "valid": true,
+  "ybar_opt": {
+   "Tng2": 222.1776616222689,
+   "Tng3": 187.66465069308782,
+   "F.lr": 5550.267550026469,
+   "F.sr": 5781.356830287518,
+   "lr.Ph": 21.237622064425235,
+   "sr.Ph": 60.00000000346833
+  },
+  "Yk": {
+   "PR": [
+    "Tng2",
+    "F.lr",
+    "F.sr",
+    "lr.Ph",
+    "sr.Ph"
+   ],
+   "LR": [
+    "Tng2",
+    "Tng3",
+    "F.lr",
+    "F.sr",
+    "lr.Ph",
+    "sr.Ph"
+   ],
+   "SR": [
+    "Tng3",
+    "F.sr",
+    "sr.Ph"
+   ]
+  },
+  "Dk": {
+   "PR": [
+    "lr.b2",
+    "ng.b2",
+    "sr.b2"
+   ],
+   "LR": [
+    "lr.b2",
+    "ng.b2",
+    "ng.b3",
+    "sr.b2",
+    "sr.b3"
+   ],
+   "SR": [
+    "ng.b3",
+    "sr.b3"
+   ]
+  },
+  "groups": [
+   "LR",
+   "PR",
+   "SR"
+  ],
+  "sizes": {
+   "LR": 169,
+   "PR": 471,
+   "SR": 124
+  },
+  "sum_minus_J": 3.637978807091713e-12,
+  "held_at_optimum": {
+   "sub": {
+    "PR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 3.4683296235016314e-09,
+     "J": 6476.979541103956,
+     "y": {
+      "Tng2": 222.1776616222689,
+      "F.lr": 5550.267550026469,
+      "F.sr": 5781.356830287518,
+      "lr.Ph": 21.237622064425235,
+      "sr.Ph": 60.00000000346833
+     },
+     "iters": 21,
+     "price": {
+      "Tng2": -230.51251055735025,
+      "F.lr": 0.5618810210689964,
+      "F.sr": 0.3127390759658373,
+      "lr.Ph": -116.81208704693367,
+      "sr.Ph": 16.72729678677065
+     },
+     "seconds": 6.6
+    },
+    "LR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 3.4683296235016314e-09,
+     "J": 4178.930062940666,
+     "y": {
+      "Tng2": 222.1776616222689,
+      "Tng3": 187.66465069308782,
+      "F.lr": 5550.267550026469,
+      "F.sr": 5781.356830287518,
+      "lr.Ph": 21.237622064425235,
+      "sr.Ph": 60.00000000346833
+     },
+     "iters": 47,
+     "price": {
+      "Tng2": 230.77604426835728,
+      "Tng3": -253.08171919201956,
+      "F.lr": -0.5308215383137289,
+      "F.sr": 0.4902327462107004,
+      "lr.Ph": 121.44916417728007,
+      "sr.Ph": -48.23578075830388
+     },
+     "seconds": 3.6
+    },
+    "SR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 1.177046726752451e-08,
+     "J": 6379.239668378314,
+     "y": {
+      "Tng3": 187.66465069308782,
+      "F.sr": 5781.356830287518,
+      "sr.Ph": 60.00000000346833
+     },
+     "iters": 18,
+     "price": {
+      "Tng3": 204.72254723910564,
+      "F.sr": -0.5299968507040208,
+      "sr.Ph": 40.65492038436158
+     },
+     "seconds": 1.9
+    }
+   },
+   "ok": true,
+   "J_sep": 17035.149272422936,
+   "assembled": {
+    "J": 17035.149272422932,
+    "violation": 1.177046726752451e-08,
+    "valid": true,
+    "Jk": {
+     "PR": 6476.979541103956,
+     "LR": 4178.930062940666,
+     "SR": 6379.239668378314
+    },
+    "active": [
+     "Tng4+",
+     "sr.Ph+",
+     "pr1.superheat-",
+     "pr2.superheat-",
+     "lr.superheat-",
+     "sr.superheat-",
+     "NGPC-MP.UA+",
+     "NGPC-LP.UA+",
+     "LCHX.UA+",
+     "SCHX.UA+",
+     "lr.motor+",
+     "pr.cond-"
+    ]
+   },
+   "boundary_copy_spread": 8.526512829121202e-14,
+   "gap": 2.1136656869202852e-09
+  },
+  "held_at_nominal": {
+   "sub": {
+    "PR": {
+     "status": "Infeasible_Problem_Detected",
+     "ok": false,
+     "violation": 0.00014287179291815576,
+     "J": 8488.451574608313,
+     "y": {
+      "Tng2": 220.82011476957058,
+      "F.lr": 5324.919815143914,
+      "F.sr": 5804.8110288406815,
+      "lr.Ph": 20.439438091910134,
+      "sr.Ph": 60.00000000468038
+     },
+     "iters": 368,
+     "price": {
+      "Tng2": -64.64341637973351,
+      "F.lr": -0.2013843338842855,
+      "F.sr": 0.14699850002921364,
+      "lr.Ph": -302.50512688952523,
+      "sr.Ph": 392.8697767217351
+     },
+     "seconds": 10.9
+    },
+    "LR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 4.680380527588568e-09,
+     "J": 3969.9835595797,
+     "y": {
+      "Tng2": 220.82011476957058,
+      "Tng3": 187.75103161891695,
+      "F.lr": 5324.919815143914,
+      "F.sr": 5804.8110288406815,
+      "lr.Ph": 20.439438091910134,
+      "sr.Ph": 60.00000000468038
+     },
+     "iters": 12,
+     "price": {
+      "Tng2": -1020.410550028696,
+      "Tng3": 681.2878624307762,
+      "F.lr": 6.799335533384955,
+      "F.sr": -1.76957654724702,
+      "lr.Ph": 95.90013390980873,
+      "sr.Ph": 228.44546536999565
+     },
+     "seconds": 0.2
+    },
+    "SR": {
+     "status": "Solve_Succeeded",
+     "ok": true,
+     "violation": 4.680380527588568e-09,
+     "J": 6407.220670500488,
+     "y": {
+      "Tng3": 187.75103161891695,
+      "F.sr": 5804.8110288406815,
+      "sr.Ph": 60.00000000468038
+     },
+     "iters": 12,
+     "price": {
+      "Tng3": -212.12219529403583,
+      "F.sr": 1.9795750364415627,
+      "sr.Ph": 47.17256206863141
+     },
+     "seconds": 0.1
+    }
+   },
+   "ok": false,
+   "J_sep": null,
+   "assembled": {
+    "J": 18865.655804688504,
+    "violation": 0.00014287179291815576,
+    "valid": true,
+    "Jk": {
+     "PR": 8488.451574608313,
+     "LR": 3969.9835595797,
+     "SR": 6407.220670500488
+    },
+    "active": [
+     "sr.Ph+",
+     "lr.superheat-",
+     "sr.superheat-",
+     "RPC-LP.sr5.valid-",
+     "SCHX.UA+",
+     "pr.motor+",
+     "pr.cond-"
+    ]
+   },
+   "boundary_copy_spread": 8.481236546398208e-13,
+   "ybar": {
+    "Tng2": 220.82011476957058,
+    "Tng3": 187.75103161891695,
+    "F.lr": 5324.919815143914,
+    "F.sr": 5804.8110288406815,
+    "lr.Ph": 20.439438091910134,
+    "sr.Ph": 60.00000000468038
+   },
+   "plant_with_Y_held": {
+    "status": "Infeasible_Problem_Detected",
+    "ok": false,
+    "J": 19136.06510440236
+   }
+  },
+  "groupings_held_at_nominal": {
+   "PR | LR+SR": {
+    "components": [
+     "LR+SR",
+     "PR"
+    ],
+    "interface": [
+     "Tng2",
+     "F.lr",
+     "F.sr",
+     "lr.Ph",
+     "sr.Ph"
+    ],
+    "J": 18933.361665987104,
+    "status": "Maximum_Iterations_Exceeded",
+    "gap": null
+   },
+   "PR+LR | SR": {
+    "components": [
+     "LR+PR",
+     "SR"
+    ],
+    "interface": [
+     "Tng3",
+     "F.sr",
+     "sr.Ph"
+    ],
+    "J": 17060.311122518353,
+    "status": "Solve_Succeeded",
+    "gap": 25.161850097530987
+   },
+   "PR | LR | SR": {
+    "components": [
+     "LR",
+     "PR",
+     "SR"
+    ],
+    "interface": [
+     "Tng2",
+     "Tng3",
+     "F.lr",
+     "F.sr",
+     "lr.Ph",
+     "sr.Ph"
+    ],
+    "J": 19136.06510440236,
+    "status": "Infeasible_Problem_Detected",
+    "gap": null
+   }
+  },
+  "seconds": 216.3,
+  "done": true,
+  "held_at_nominal_path": {
+   "sub": {
+    "PR": {
+     "reached": 0.6,
+     "failed_at": 0.7,
+     "status": "Infeasible_Problem_Detected",
+     "result": {
+      "status": "Solve_Succeeded",
+      "ok": true,
+      "violation": 4.195563008124736e-09,
+      "J": 7266.911004679761,
+      "y": {
+       "Tng2": 221.3631335106499,
+       "F.lr": 5415.058909096936,
+       "F.sr": 5795.429349419416,
+       "lr.Ph": 20.758711680916175,
+       "sr.Ph": 60.00000000419556
+      },
+      "iters": 16,
+      "price": {
+       "Tng2": -2409.9289640771226,
+       "F.lr": -5.991718039116966,
+       "F.sr": 5.069354571338573,
+       "lr.Ph": -9923.457204393959,
+       "sr.Ph": 489.00994922038035
+      }
+     }
+    },
+    "LR": {
+     "reached": 1.0,
+     "result": {
+      "status": "Solve_Succeeded",
+      "ok": true,
+      "violation": 4.680380527588568e-09,
+      "J": 3969.9835595797076,
+      "y": {
+       "Tng2": 220.82011476957058,
+       "Tng3": 187.75103161891695,
+       "F.lr": 5324.919815143914,
+       "F.sr": 5804.8110288406815,
+       "lr.Ph": 20.439438091910134,
+       "sr.Ph": 60.00000000468038
+      },
+      "iters": 11,
+      "price": {
+       "Tng2": -1020.41055002923,
+       "Tng3": 681.2878624311602,
+       "F.lr": 6.799335533388167,
+       "F.sr": -1.7695765472479659,
+       "lr.Ph": 95.90013390980843,
+       "sr.Ph": 228.44546537010845
+      }
+     }
+    },
+    "SR": {
+     "reached": 1.0,
+     "result": {
+      "status": "Solve_Succeeded",
+      "ok": true,
+      "violation": 4.680380527588568e-09,
+      "J": 6407.2206705004,
+      "y": {
+       "Tng3": 187.75103161891695,
+       "F.sr": 5804.8110288406815,
+       "sr.Ph": 60.00000000468038
+      },
+      "iters": 12,
+      "price": {
+       "Tng3": -212.12219529480168,
+       "F.sr": 1.9795750364460432,
+       "sr.Ph": 47.17256206864961
+      }
+     }
+    }
+   },
+   "ok": false,
+   "J_sep": null
+  },
+  "groupings_held_at_nominal_path": {
+   "PR | LR+SR": {
+    "J": 19065.788460908137,
+    "status": "Infeasible_Problem_Detected",
+    "reached": 0.6,
+    "gap": null
+   },
+   "PR+LR | SR": {
+    "J": 17060.31112252877,
+    "status": "Solve_Succeeded",
+    "reached": 1.0,
+    "gap": 25.16185010794652
+   },
+   "PR | LR | SR": {
+    "J": 18950.51306018566,
+    "status": "Maximum_Iterations_Exceeded",
+    "reached": 0.6,
+    "gap": null
+   }
+  },
+  "held_at_nominal_rebuilt": {
+   "PR | LR+SR": {
+    "ok": true,
+    "valid": true,
+    "status": "Solve_Succeeded",
+    "J": 17128.36236690788,
+    "gap": 93.2130944870587,
+    "active": null
+   },
+   "PR+LR | SR": {
+    "ok": true,
+    "valid": true,
+    "status": "Solve_Succeeded",
+    "J": 17060.311122515348,
+    "gap": 25.161850094526017,
+    "active": null
+   },
+   "PR | LR | SR": {
+    "ok": true,
+    "valid": true,
+    "status": "Solve_Succeeded",
+    "J": 17147.582420560495,
+    "gap": 112.433148139673,
+    "active": null
+   }
+  }
+ }
+}

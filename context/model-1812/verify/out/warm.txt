@@ -1,0 +1,10 @@
+{'Tsw': 12.5, 'feed': 0.0, 'geometry': 'free', 'start_rule': False, 'ok': False, 'status': 'Maximum_Iterations_Exceeded', 'J': None, 'valid': None, 'good': None, 'seconds': 112.3}
+{'Tsw': 12.5, 'feed': 0.0, 'geometry': 'free', 'start_rule': True, 'ok': True, 'status': 'Solve_Succeeded', 'J': 18319.58310904374, 'valid': True, 'good': True, 'seconds': 21.4}
+{'Tsw': 12.5, 'feed': 0.0, 'geometry': 'fixed', 'start_rule': False, 'ok': False, 'status': 'Infeasible_Problem_Detected', 'J': None, 'valid': None, 'good': None, 'seconds': 164.3}
+{'Tsw': 12.5, 'feed': 0.0, 'geometry': 'fixed', 'start_rule': True, 'ok': True, 'status': 'Solve_Succeeded', 'J': 18319.586400919616, 'valid': True, 'good': True, 'seconds': 24.0}
+{'Tsw': 15.0, 'feed': 0.0, 'geometry': 'free', 'start_rule': False, 'ok': False, 'status': 'Infeasible_Problem_Detected', 'J': None, 'valid': None, 'good': None, 'seconds': 54.3}
+{'Tsw': 15.0, 'feed': 0.0, 'geometry': 'free', 'start_rule': True, 'ok': True, 'status': 'Solve_Succeeded', 'J': 18832.059459761243, 'valid': True, 'good': True, 'seconds': 23.8}
+{'Tsw': 15.0, 'feed': 0.0, 'geometry': 'fixed', 'start_rule': False, 'ok': False, 'status': 'Infeasible_Problem_Detected', 'J': None, 'valid': None, 'good': None, 'seconds': 112.0}
+{'Tsw': 15.0, 'feed': 0.0, 'geometry': 'fixed', 'start_rule': True, 'ok': True, 'status': 'Solve_Succeeded', 'J': 18832.725903190374, 'valid': True, 'good': True, 'seconds': 19.8}
+{'Tsw': 15.0, 'feed': -0.05, 'geometry': 'fixed', 'start_rule': False, 'ok': False, 'status': 'Infeasible_Problem_Detected', 'J': None, 'valid': None, 'good': None, 'seconds': 151.1}
+{'Tsw': 15.0, 'feed': -0.05, 'geometry': 'fixed', 'start_rule': True, 'ok': True, 'status': 'Solve_Succeeded', 'J': 17620.85290476961, 'valid': True, 'good': True, 'seconds': 63.3}

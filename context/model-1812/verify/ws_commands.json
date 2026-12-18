@@ -1,0 +1,267 @@
+{
+ "_doc": "Commands a verifier round reruns with check_ws.py <WS> --rerun. Fill each list from the workstream's final answer: cmd (from the repo root), outputs (files the command writes, repo-relative), optional timeout (s), rtol, atol.",
+ "baseline": [
+  {
+   "cmd": "python3 -I context/model-1812/verify/baseline.py",
+   "outputs": [
+    "context/model-1812/verify/out/baseline_modeI.json"
+   ],
+   "timeout": 300
+  },
+  {
+   "cmd": "python3 -I context/model-1812/verify/closure.py",
+   "outputs": [
+    "context/model-1812/verify/out/closure_modeI.json"
+   ],
+   "timeout": 60
+  }
+ ],
+ "WS1": [
+  {
+   "cmd": "cd model/v10 && python3 -I ws1_run.py opt A",
+   "outputs": [
+    "model/v10/results/ws1/opt_A.json"
+   ],
+   "timeout": 1200
+  },
+  {
+   "cmd": "cd model/v10 && python3 -I ws1_run.py opt Bhold",
+   "outputs": [
+    "model/v10/results/ws1/opt_Bhold.json"
+   ],
+   "timeout": 1200
+  },
+  {
+   "cmd": "cd model/v10 && python3 -I ws1_run.py opt B",
+   "outputs": [
+    "model/v10/results/ws1/opt_B.json"
+   ],
+   "timeout": 2400
+  },
+  {
+   "cmd": "cd model/v10 && python3 -I ws1_run.py states",
+   "outputs": [
+    "model/v10/results/ws1/composition_states.json"
+   ],
+   "timeout": 300
+  },
+  {
+   "cmd": "cd model/v10 && python3 -I ws1_soc.py Bhold",
+   "outputs": [
+    "model/v10/results/ws1/soc_Bhold.json"
+   ],
+   "timeout": 1200
+  },
+  {
+   "cmd": "cd model/v10 && python3 -I ws1_run.py multistart Bhold",
+   "outputs": [
+    "model/v10/results/ws1/multistart_Bhold.json"
+   ],
+   "timeout": 3000
+  },
+  {
+   "cmd": "cd model/v10 && python3 -I ws1_run.py grid Bhold",
+   "outputs": [
+    "model/v10/results/ws1/grid_Bhold.json"
+   ],
+   "timeout": 3000
+  },
+  {
+   "cmd": "cd model/v10 && python3 -I ws1_run.py seawater Bhold",
+   "outputs": [
+    "model/v10/results/ws1/seawater_Bhold.json"
+   ],
+   "timeout": 3600
+  },
+  {
+   "cmd": "cd model/v10 && python3 -I ws1_run.py feed3 Bhold",
+   "outputs": [
+    "model/v10/results/ws1/feed3_Bhold.json"
+   ],
+   "timeout": 1200
+  }
+ ],
+ "WS2a": [
+  {
+   "cmd": "python3 -I equipment/10-ff1/code/run.py",
+   "outputs": [
+    "equipment/10-ff1/results/steps.json",
+    "equipment/10-ff1/README.md",
+    "equipment/10-ff1/results/fig_steps.png"
+   ],
+   "timeout": 600
+  },
+  {
+   "cmd": "python3 -I equipment/11-ff2/code/run.py",
+   "outputs": [
+    "equipment/11-ff2/results/steps.json",
+    "equipment/11-ff2/README.md",
+    "equipment/11-ff2/results/fig_steps.png"
+   ],
+   "timeout": 600
+  },
+  {
+   "cmd": "python3 -I equipment/12-ff3/code/run.py",
+   "outputs": [
+    "equipment/12-ff3/results/steps.json",
+    "equipment/12-ff3/README.md",
+    "equipment/12-ff3/results/fig_steps.png"
+   ],
+   "timeout": 600
+  }
+ ],
+ "WS2b": [
+  {
+   "cmd": "python3 -I equipment/13-pr-k1/code/run.py",
+   "outputs": [
+    "equipment/13-pr-k1/results/steps.json",
+    "equipment/13-pr-k1/README.md",
+    "equipment/13-pr-k1/results/fig_step9.png"
+   ],
+   "timeout": 900
+  },
+  {
+   "cmd": "python3 -I equipment/14-pr-k2/code/run.py",
+   "outputs": [
+    "equipment/14-pr-k2/results/steps.json",
+    "equipment/14-pr-k2/README.md",
+    "equipment/14-pr-k2/results/fig_step9.png"
+   ],
+   "timeout": 900
+  },
+  {
+   "cmd": "python3 -I equipment/15-lr-k/code/run.py",
+   "outputs": [
+    "equipment/15-lr-k/results/steps.json",
+    "equipment/15-lr-k/README.md",
+    "equipment/15-lr-k/results/fig_step9.png"
+   ],
+   "timeout": 900
+  },
+  {
+   "cmd": "python3 -I equipment/16-sr-k1/code/run.py",
+   "outputs": [
+    "equipment/16-sr-k1/results/steps.json",
+    "equipment/16-sr-k1/README.md",
+    "equipment/16-sr-k1/results/fig_step9.png"
+   ],
+   "timeout": 900
+  },
+  {
+   "cmd": "python3 -I equipment/17-sr-k2/code/run.py",
+   "outputs": [
+    "equipment/17-sr-k2/results/steps.json",
+    "equipment/17-sr-k2/README.md",
+    "equipment/17-sr-k2/results/fig_step9.png"
+   ],
+   "timeout": 900
+  },
+  {
+   "cmd": "python3 -I equipment/tools/ws2b/summary.py > context/model-1812/verify/out/WS2b/summary.md",
+   "outputs": [],
+   "timeout": 120
+  }
+ ],
+ "WS2c": [],
+ "WS2d": [],
+ "WS2e": [
+  {
+   "cmd": "python3 -I equipment/tools/ws2e/cases.py",
+   "outputs": [
+    "equipment/tools/ws2e/runs/cases.json"
+   ],
+   "timeout": 900
+  },
+  {
+   "cmd": "python3 -I equipment/tools/ws2e/drum.py",
+   "outputs": [
+    "equipment/40-td1/results/steps.json",
+    "equipment/41-td2/results/steps.json",
+    "equipment/42-td3/results/steps.json",
+    "equipment/43-td4/results/steps.json",
+    "equipment/44-pr-acc/results/steps.json",
+    "equipment/45-pr-aux1/results/steps.json",
+    "equipment/46-pr-aux2/results/steps.json",
+    "equipment/47-pr-sd-mp/results/steps.json",
+    "equipment/48-pr-sd-lp/results/steps.json",
+    "equipment/49-lr-sd/results/steps.json",
+    "equipment/50-lr-drum/results/steps.json",
+    "equipment/51-sr-sd/results/steps.json",
+    "equipment/52-sr-drum/results/steps.json",
+    "equipment/40-td1/README.md",
+    "equipment/41-td2/README.md",
+    "equipment/42-td3/README.md",
+    "equipment/43-td4/README.md",
+    "equipment/44-pr-acc/README.md",
+    "equipment/45-pr-aux1/README.md",
+    "equipment/46-pr-aux2/README.md",
+    "equipment/47-pr-sd-mp/README.md",
+    "equipment/48-pr-sd-lp/README.md",
+    "equipment/49-lr-sd/README.md",
+    "equipment/50-lr-drum/README.md",
+    "equipment/51-sr-sd/README.md",
+    "equipment/52-sr-drum/README.md"
+   ],
+   "timeout": 600
+  }
+ ],
+ "WS3": [],
+ "WS4": [],
+ "WS5": [
+  {
+   "cmd": "python3 -I model/emulator/compare.py",
+   "outputs": [
+    "model/emulator/results/compare.json"
+   ],
+   "timeout": 1200
+  },
+  {
+   "cmd": "python3 -I model/emulator/steps.py",
+   "outputs": [
+    "model/emulator/results/steps.json"
+   ],
+   "timeout": 900
+  },
+  {
+   "cmd": "bash model/emulator/bench_jetson.sh 5 60",
+   "outputs": [
+    "model/emulator/results/bench_vm.json",
+    "model/emulator/results/bench_vm_h01.json"
+   ],
+   "timeout": 900
+  },
+  {
+   "cmd": "python3 -m pytest -q -p no:cacheprovider model/emulator/tests",
+   "outputs": [],
+   "timeout": 600
+  },
+  {
+   "cmd": "python3 -I model/emulator/soak.py",
+   "outputs": [],
+   "timeout": 900
+  }
+ ],
+ "WS6": [
+  {
+   "cmd": "cd model/v10 && python3 -I ws6_sens.py",
+   "outputs": [
+    "model/v10/results/ws6/sens.json"
+   ],
+   "timeout": 1200
+  },
+  {
+   "cmd": "cd model/v10 && python3 -I ws6_srscan.py",
+   "outputs": [
+    "model/v10/results/ws6/srscan.json"
+   ],
+   "timeout": 1200
+  },
+  {
+   "cmd": "cd model/v10 && python3 -I ws6_praux.py",
+   "outputs": [
+    "model/v10/results/ws6/praux.json"
+   ],
+   "timeout": 600
+  }
+ ]
+}

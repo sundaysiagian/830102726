@@ -1,0 +1,547 @@
+{
+  "method": "WS1 runs (see ws1_core.py for the formulation). From model/v10:\n    python3 -I ws1_run.py opt A|B          composition-free plant optimum, case A (P&ID sources, mode hold) or B (steady)\n    python3 -I ws1_run.py sectionsA        case A: J* along each make-up direction and each light-end vent direction\n    python3 -I ws1_run.py multistart B     >= 5 starts from random feasible compositions\n    python3 -I ws1_run.py grid B           grid sections through the case-B optimum in the composition directions\n    python3 -I ws1_run.py states           results/ws1/composition_states.json (inputs of the plant emulator)\nResults: results/ws1/<task>.json, each with a 'method' field and the command.\nTrust-region continuation: stage = v10 rebuilt at the current point with the compositions inside a box of\n+-dz (and +-0.1 of the base), every operating DOF free; accepted stages move the point; stops when J changes by\nless than tol USD/h with no composition on the trust-region boundary.\nRatio controls FF-1/2/3 and refrigerant composition inside the v10 plant optimisation (WS1, 18 Dec 2026).\n\nLoop k (PR, LR, SR) holds an inventory M_k (mol) of composition x_k and circulates F_k (mol/s, the wild flow of its\nratio control). Make-up enters through single valves, one per source j, flow m_kj >= 0, ratio R_kj = m_kj / F_k:\n  P&ID sources: FF-1 precooled NG at the LCHX inlet (S04/S05) -> LR (enters S42); FF-2 liquefied NG at the SCHX inlet\n                (S07/S08) -> SR (enters S55); FF-3 System 27 stream (S33, v10 feed without N2, basis.S27) -> PR LP header (S31).\n  case B adds   pure C2 and C3 (fractionation, System 26) to PR and LR, pure C2 and N2 to SR        [ASUMSI].\nOutflows: an equal withdrawal b_k at the loop composition (vapour at a compressor discharge to the fuel-gas header)\n[ASUMSI], plus the inventory loss L_k at the loop composition (compressor seals, vents) [ASUMSI]. Constant\ninventory: sum_j m_kj = b_k + L_k. Component balance:\n\n    M_k dx_k/dt = sum_j m_kj (z_j - x_k)\n\nSteady state with L_k > 0 (mode 'steady'):  x_k = sum_j w_kj z_j,  w_kj = m_kj / sum_j m_kj >= 0,  sum_j w_kj = 1,\ni.e. x_k lies in the convex hull of the sources, independent of L_k and of b_k; the ratios fix where x sits, their\nsum only sets how fast it gets there (t63 = M / sum_j m_kj). With one source per loop (case A) the only steady state\nwith make-up is x = z (the loop becomes NG), outside the +-0.1 box: case A has no steady state with R > 0.\nHeld with R = 0 after a move (loss neglected over the horizon; mode 'hold'): x_k = x0_k + sum_j theta_kj (z_j - x0_k),\ntheta >= 0, sum theta <= 1, written as weights with the base inventory x0_k as one more 'source'.\n\nBoth are written into the v10 NLP: the refrigerant compositions are decision variables (mfc option allcomp: every\ncomponent a variable, so make-up can bring a component the loop does not hold), each within +-0.1 mole fraction of\nthe base (CONTEXT 14.5), the weights w_kj are new variables, and the balance x_k = sum_j w_kj z_j is one equation per\ncomponent that some column brings, less one (the last follows from sum z = 1 and sum w = 1); a component that no\ncolumn brings is held at exactly zero, one that a column brings has a floor of 1e-9 (keeps x ln x defined). The PR condensation limit pr.cond is a pressure computed for\na fixed composition; with the PR composition free it is replaced by the in-model guard 'PR condenser outlet liquid'\n(pr.b0 = L!, margin 0.001 K), the same condition written for the composition inside the stage (as composition.optimise).\nThe model is rebuilt at every accepted stage (phase kinds from the site flash at the stage point plus the stored\nregime; guards by the rules of regime.py), with a trust region on the compositions. Every build starts from the\nregime optimum results/mode_I_released.json (LESSONS 13-15). Peng-Robinson (choose('PR') in composition.py).\n",
+  "command": "cd model/v10 && python3 -I ws1_run.py opt B",
+  "case": "B",
+  "mode": "steady",
+  "sources": {
+    "pr": {
+      "FF-3": [
+        0.0,
+        0.9636459057524289,
+        0.02856315388828854,
+        0.007790940359282543
+      ],
+      "C2": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "C3": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "lr": {
+      "FF-1": [
+        0.018063176247770128,
+        0.9462393999163806,
+        0.0280472126054122,
+        0.007650211230436956
+      ],
+      "C2": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "C3": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "sr": {
+      "FF-2": [
+        0.018063176247770128,
+        0.9462393999163806,
+        0.0280472126054122,
+        0.007650211230436956
+      ],
+      "C2": [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "N2": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "X0": {
+    "pr": [
+      0.0,
+      0.0,
+      0.7314328557258163,
+      0.26856714427418366
+    ],
+    "lr": [
+      0.0,
+      0.09117922718032957,
+      0.8756480729174446,
+      0.03317269990222588
+    ],
+    "sr": [
+      0.07430866123096012,
+      0.6487764762159282,
+      0.27691486255311165,
+      0.0
+    ]
+  },
+  "J_v10_fixed": 18219.952113473624,
+  "fixed_with_guard": {
+    "ok": true,
+    "valid": true,
+    "status": "Solve_Succeeded",
+    "J": 18220.064015521028,
+    "W_MW": 139.51945588121194,
+    "z": {
+      "pr": [
+        0.0,
+        0.0,
+        0.7314328557258163,
+        0.26856714427418366
+      ],
+      "lr": [
+        0.0,
+        0.09117922718032957,
+        0.8756480729174446,
+        0.03317269990222588
+      ],
+      "sr": [
+        0.07430866123096012,
+        0.6487764762159282,
+        0.27691486255311165,
+        0.0
+      ]
+    },
+    "P": {
+      "pr": {
+        "Ph": 23.979190844638094,
+        "Pm": 8.561162245856968,
+        "Pl": 2.9085240241389725
+      },
+      "lr": {
+        "Ph": 20.43946095669168,
+        "Pl": 2.0630165903610354
+      },
+      "sr": {
+        "Ph": 60.000000004680324,
+        "Pm": 30.818275075771776,
+        "Pl": 2.126101845322231
+      }
+    },
+    "Tng": [
+      -19.672036968879354,
+      -52.32988424069623,
+      -85.39894649056203,
+      -154.9999999882263
+    ],
+    "F": {
+      "pr1": 9529.396962153978,
+      "pr2": 5447.046614392748,
+      "lr": 5605.1772678602665,
+      "sr": 6110.331268208695
+    },
+    "motors": [
+      57.20530157700752,
+      32.98969072464251,
+      53.63949829753754
+    ],
+    "minDT": 2.8080695143409002,
+    "dW_kW": -0.17792982063724594,
+    "prLiq": "L",
+    "mismatch": [],
+    "extra": {
+      "pr.b0": "L!"
+    },
+    "w": {},
+    "released": null,
+    "active": [
+      "Tng4+",
+      "sr.Ph+",
+      "pr.b0.valid-",
+      "pr1.superheat-",
+      "pr2.superheat-",
+      "lr.superheat-",
+      "sr.superheat-",
+      "NGPC-MP.UA+",
+      "NGPC-LP.UA+",
+      "LCHX.UA+",
+      "SCHX.UA+",
+      "lr.motor+"
+    ],
+    "x": {
+      "Tng1": 253.47796303112062,
+      "Tng2": 220.82011575930375,
+      "Tng3": 187.75105350943795,
+      "Tng4": 118.15000001177368,
+      "pr.Ph": 23.979190844638094,
+      "pr.Pm": 8.561162245856968,
+      "pr.Pl": 2.9085240241389725,
+      "lr.Ph": 20.43946095669168,
+      "lr.Pl": 2.0630165903610354,
+      "sr.Ph": 60.000000004680324,
+      "sr.Pm": 30.818275075771776,
+      "sr.Pl": 2.126101845322231,
+      "F.pr1": 9529.396962153978,
+      "F.pr2": 5447.046614392748,
+      "F.lr": 5605.1772678602665,
+      "F.sr": 6110.331268208695,
+      "PR.Tmix": 281.4494286519041,
+      "LR.T2": 343.5722531421281,
+      "SR1.T2": 366.6135533177376
+    }
+  },
+  "hist": [
+    {
+      "J": 18222.128238100348,
+      "W_MW": 139.53526258808404,
+      "z": {
+        "pr": [
+          0.0,
+          9.009021846186783e-10,
+          0.711432855670475,
+          0.28856714342862283
+        ],
+        "lr": [
+          0.0013587712836282218,
+          0.07117922708652634,
+          0.8742893016679236,
+          0.053172699961921886
+        ],
+        "sr": [
+          0.07070478489020185,
+          0.6287764761616458,
+          0.29543517039267736,
+          0.005083568555475115
+        ]
+      },
+      "valid": true,
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!"
+      },
+      "w": {
+        "pr": {
+          "FF-3": 9.348892360158378e-10,
+          "C2": 0.7114328556437717,
+          "C3": 0.288567143421339
+        },
+        "lr": {
+          "FF-1": 0.07522327551866521,
+          "C2": 0.872179498466576,
+          "C3": 0.05259722601475869
+        },
+        "sr": {
+          "FF-2": 0.6645004173544358,
+          "C2": 0.2767977859107524,
+          "N2": 0.058701796734811865
+        }
+      },
+      "it": 0,
+      "box": 0.02,
+      "binding": [
+        "pr.C2",
+        "pr.C3",
+        "lr.C1",
+        "lr.C3",
+        "sr.C1"
+      ]
+    },
+    {
+      "J": 18189.764022642325,
+      "W_MW": 139.2874348237645,
+      "z": {
+        "pr": [
+          0.0,
+          9.00004945450479e-10,
+          0.6814328559176355,
+          0.31856714318235957
+        ],
+        "lr": [
+          0.001094687915393104,
+          0.05734522112550149,
+          0.8774855317368935,
+          0.06407455922221193
+        ],
+        "sr": [
+          0.07716064476495833,
+          0.6126256698596381,
+          0.30526069379628695,
+          0.0049529915791165875
+        ]
+      },
+      "valid": true,
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!",
+        "RPC-LP.lr7": "L!",
+        "LCHX.sr5": "2P",
+        "RPC-LP.sr6": "V!"
+      },
+      "w": {
+        "pr": {
+          "FF-3": 9.339581479856357e-10,
+          "C2": 0.6814328558909587,
+          "C3": 0.31856714317508317
+        },
+        "lr": {
+          "FF-1": 0.06060329038356372,
+          "C2": 0.8757857783669182,
+          "C3": 0.06361093124951815
+        },
+        "sr": {
+          "FF-2": 0.6474320028459774,
+          "C2": 0.28710203076491797,
+          "N2": 0.06546596638910464
+        }
+      },
+      "it": 1,
+      "box": 0.03,
+      "binding": [
+        "pr.C2",
+        "pr.C3"
+      ]
+    },
+    {
+      "J": 18189.278986565023,
+      "W_MW": 139.28372067821974,
+      "z": {
+        "pr": [
+          0.0,
+          9.002347210644089e-10,
+          0.6637841577709597,
+          0.33621584132880555
+        ],
+        "lr": [
+          0.0010965794708621235,
+          0.057444310249549345,
+          0.877758784244483,
+          0.06370032603510557
+        ],
+        "sr": [
+          0.07709842394640205,
+          0.6129612904593271,
+          0.3049845805702467,
+          0.004955705024024081
+        ]
+      },
+      "valid": true,
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!",
+        "RPC-LP.lr7": "L!",
+        "LCHX.sr5": "2P",
+        "RPC-LP.sr6": "V!"
+      },
+      "w": {
+        "pr": {
+          "FF-3": 9.341965920163301e-10,
+          "C2": 0.663784157744276,
+          "C3": 0.33621584132152754
+        },
+        "lr": {
+          "FF-1": 0.06070800925709256,
+          "C2": 0.876056093801998,
+          "C3": 0.06323589694090956
+        },
+        "sr": {
+          "FF-2": 0.6477866917330801,
+          "C2": 0.28681596950425237,
+          "N2": 0.0653973387626675
+        }
+      },
+      "it": 2,
+      "box": 0.04,
+      "binding": []
+    },
+    {
+      "J": 18189.27898657202,
+      "W_MW": 139.2837206782733,
+      "z": {
+        "pr": [
+          0.0,
+          9.007252231314874e-10,
+          0.663784157627653,
+          0.33621584147162176
+        ],
+        "lr": [
+          0.0010965794708784726,
+          0.0574443102504058,
+          0.8777587842463792,
+          0.0637003260323365
+        ],
+        "sr": [
+          0.07709842394589561,
+          0.6129612904619912,
+          0.30498458056806754,
+          0.0049557050240456955
+        ]
+      },
+      "valid": true,
+      "extra": {
+        "pr.b0": "L!",
+        "RPC-MP.lr5": "2P",
+        "RPC-LP.lr6": "L!",
+        "RPC-LP.lr7": "L!",
+        "LCHX.sr5": "2P",
+        "RPC-LP.sr6": "V!"
+      },
+      "w": {
+        "pr": {
+          "FF-3": 9.347055985550915e-10,
+          "C2": 0.6637841576009548,
+          "C3": 0.3362158414643397
+        },
+        "lr": {
+          "FF-1": 0.06070800925799767,
+          "C2": 0.8760560938038688,
+          "C3": 0.0632358969381334
+        },
+        "sr": {
+          "FF-2": 0.6477866917358955,
+          "C2": 0.2868159695019943,
+          "N2": 0.0653973387621102
+        }
+      },
+      "it": 3,
+      "box": 0.04,
+      "binding": []
+    }
+  ],
+  "optimum": {
+    "ok": true,
+    "valid": true,
+    "status": "Solve_Succeeded",
+    "J": 18189.27898657202,
+    "W_MW": 139.2837206782733,
+    "z": {
+      "pr": [
+        0.0,
+        9.007252231314874e-10,
+        0.663784157627653,
+        0.33621584147162176
+      ],
+      "lr": [
+        0.0010965794708784726,
+        0.0574443102504058,
+        0.8777587842463792,
+        0.0637003260323365
+      ],
+      "sr": [
+        0.07709842394589561,
+        0.6129612904619912,
+        0.30498458056806754,
+        0.0049557050240456955
+      ]
+    },
+    "P": {
+      "pr": {
+        "Ph": 22.17357684289785,
+        "Pm": 8.605368595241908,
+        "Pl": 3.0337551159358154
+      },
+      "lr": {
+        "Ph": 20.865444096091903,
+        "Pl": 1.9999999998799105
+      },
+      "sr": {
+        "Ph": 59.999999988990965,
+        "Pm": 29.206931712807364,
+        "Pl": 1.9999999998163767
+      }
+    },
+    "Tng": [
+      -15.97498518249887,
+      -48.73014402607856,
+      -80.61710048456564,
+      -154.9999999882188
+    ],
+    "F": {
+      "pr1": 8797.647549186544,
+      "pr2": 5104.963361136007,
+      "lr": 5393.349598477216,
+      "sr": 6682.247027002696
+    },
+    "motors": [
+      49.84001306707735,
+      32.98969072424671,
+      60.76176082545256
+    ],
+    "minDT": 3.3357547470042164,
+    "dW_kW": 0.06008064616480624,
+    "prLiq": "L",
+    "mismatch": [],
+    "extra": {
+      "pr.b0": "L!",
+      "RPC-MP.lr5": "2P",
+      "RPC-LP.lr6": "L!",
+      "RPC-LP.lr7": "L!",
+      "LCHX.sr5": "2P",
+      "RPC-LP.sr6": "V!"
+    },
+    "w": {
+      "pr": {
+        "FF-3": 9.347055985550915e-10,
+        "C2": 0.6637841576009548,
+        "C3": 0.3362158414643397
+      },
+      "lr": {
+        "FF-1": 0.06070800925799767,
+        "C2": 0.8760560938038688,
+        "C3": 0.0632358969381334
+      },
+      "sr": {
+        "FF-2": 0.6477866917358955,
+        "C2": 0.2868159695019943,
+        "N2": 0.0653973387621102
+      }
+    },
+    "released": null,
+    "active": [
+      "Tng4+",
+      "lr.Pl-",
+      "sr.Ph+",
+      "sr.Pl-",
+      "pr.b0.valid-",
+      "pr1.superheat-",
+      "pr2.superheat-",
+      "lr.superheat-",
+      "sr.superheat-",
+      "NGPC-MP.UA+",
+      "RPC-MP.UA+",
+      "NGPC-LP.UA+",
+      "RPC-LP.sr6.valid-",
+      "RPC-LP.lr7.valid-",
+      "LCHX.UA+",
+      "SCHX.UA+",
+      "lr.motor+",
+      "pr.w.FF-3=0"
+    ],
+    "x": {
+      "Tng1": 257.1750148175011,
+      "Tng2": 224.41985597392141,
+      "Tng3": 192.53289951543434,
+      "Tng4": 118.15000001178117,
+      "pr.Ph": 22.17357684289785,
+      "pr.Pm": 8.605368595241908,
+      "pr.Pl": 3.0337551159358154,
+      "lr.Ph": 20.865444096091903,
+      "lr.Pl": 1.9999999998799105,
+      "sr.Ph": 59.999999988990965,
+      "sr.Pm": 29.206931712807364,
+      "sr.Pl": 1.9999999998163767,
+      "F.pr1": 8797.647549186544,
+      "F.pr2": 5104.963361136007,
+      "F.lr": 5393.349598477216,
+      "F.sr": 6682.247027002696,
+      "PR.Tmix": 285.036003062808,
+      "LR.T2": 348.88308464476944,
+      "SR1.T2": 370.7138125884005
+    }
+  },
+  "seconds": 305.28694931999985,
+  "dJ_vs_v10": -30.67312690160543,
+  "dJ_vs_fixed_same_guard": -30.785028949008847
+}

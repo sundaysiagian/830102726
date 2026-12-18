@@ -1,0 +1,879 @@
+{
+ "source": "equipment/00-plant-map/stream_map.json",
+ "tol": {
+  "mol_rel": 1e-06,
+  "energy_MW": 0.001,
+  "state_T_K": 0.001,
+  "state_P_bar": 0.0001,
+  "flow_rel": 1e-05
+ },
+ "units": [
+  {
+   "unit": "feed-sw",
+   "kind": "swcooler",
+   "throughput_mol_s": 10327.52619554377,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_res_kg_s": 0.0,
+   "work_MW": 0,
+   "heat_out_MW": 12.736948588241466,
+   "energy_res_MW": 0.0,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "pc-ng",
+   "kind": "pfhe",
+   "throughput_mol_s": 22998.208222079826,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_res_kg_s": 0.0,
+   "work_MW": 0,
+   "heat_out_MW": 0.0,
+   "energy_res_MW": 0.0,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "pc-ref",
+   "kind": "pfhe",
+   "throughput_mol_s": 56487.739887639815,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_res_kg_s": 0.0,
+   "work_MW": 0,
+   "heat_out_MW": 0.0,
+   "energy_res_MW": 0.0,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "td1",
+   "kind": "drum+channel",
+   "throughput_mol_s": 1089.2967977323265,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_res_kg_s": 0.0,
+   "work_MW": 0,
+   "heat_out_MW": -15.370566478863642,
+   "energy_res_MW": 0.0,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "td2",
+   "kind": "drum+channel",
+   "throughput_mol_s": 1253.8590332599579,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_res_kg_s": 0.0,
+   "work_MW": 0,
+   "heat_out_MW": -19.881344318009287,
+   "energy_res_MW": 3.552713678800501e-15,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "td3",
+   "kind": "drum+channel",
+   "throughput_mol_s": 8440.095560806703,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_res_kg_s": 0.0,
+   "work_MW": 0,
+   "heat_out_MW": -119.09430944386176,
+   "energy_res_MW": 2.842170943040401e-14,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "td4",
+   "kind": "drum+channel",
+   "throughput_mol_s": 4193.175097809464,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_res_kg_s": 0.0,
+   "work_MW": 0,
+   "heat_out_MW": -66.48750433173159,
+   "energy_res_MW": 1.4210854715202004e-14,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "lv1",
+   "kind": "valve",
+   "throughput_mol_s": 1089.2967977323265,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_res_kg_s": 0.0,
+   "work_MW": 0,
+   "heat_out_MW": 0.0,
+   "energy_res_MW": 7.212228392745601e-06,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "lv2",
+   "kind": "valve",
+   "throughput_mol_s": 1253.8590332599579,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_res_kg_s": 0.0,
+   "work_MW": 0,
+   "heat_out_MW": 0.0,
+   "energy_res_MW": 4.2147397536609786e-05,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "lv3",
+   "kind": "valve",
+   "throughput_mol_s": 8440.095560806703,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_res_kg_s": 0.0,
+   "work_MW": 0,
+   "heat_out_MW": 0.0,
+   "energy_res_MW": 5.5881828506244346e-05,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "lv4",
+   "kind": "valve",
+   "throughput_mol_s": 4193.175097809464,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_res_kg_s": 0.0,
+   "work_MW": 0,
+   "heat_out_MW": 0.0,
+   "energy_res_MW": 0.00014094998966902495,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "pr-acc",
+   "kind": "drum",
+   "throughput_mol_s": 14976.426489608451,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_res_kg_s": 0.0,
+   "work_MW": 0,
+   "heat_out_MW": 0.0,
+   "energy_res_MW": 0.0,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "pr-c1",
+   "kind": "swcooler",
+   "throughput_mol_s": 14976.426489608451,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_res_kg_s": 0.0,
+   "work_MW": 0,
+   "heat_out_MW": 48.797362510251816,
+   "energy_res_MW": 0.0,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "pr-c2",
+   "kind": "swcooler",
+   "throughput_mol_s": 14976.426489608451,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_res_kg_s": 0.0,
+   "work_MW": 0,
+   "heat_out_MW": 162.07122269452753,
+   "energy_res_MW": 0.0,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "pr-sd-mp",
+   "kind": "drum",
+   "throughput_mol_s": 9529.39235853903,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_res_kg_s": 0.0,
+   "work_MW": 0,
+   "heat_out_MW": 0.0,
+   "energy_res_MW": 0.0,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "pr-sd-lp",
+   "kind": "drum",
+   "throughput_mol_s": 5447.034131069422,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_res_kg_s": 0.0,
+   "work_MW": 0,
+   "heat_out_MW": 0.0,
+   "energy_res_MW": 0.0,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "pr-k1",
+   "kind": "compressor",
+   "throughput_mol_s": 5447.034131069422,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_res_kg_s": 0.0,
+   "work_MW": 14.63231616508156,
+   "heat_out_MW": 0.0,
+   "energy_res_MW": -3.3785475395120557e-07,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "pr-k2",
+   "kind": "compressor",
+   "throughput_mol_s": 14976.426489608451,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    0.0,
+    1.214568378383175e-16,
+    0.0
+   ],
+   "mass_res_kg_s": 5.684341886080802e-14,
+   "work_MW": 40.855878851865775,
+   "heat_out_MW": 0.0,
+   "energy_res_MW": 2.4126034922744566e-05,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "lr-k",
+   "kind": "compressor",
+   "throughput_mol_s": 5605.177671953028,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_res_kg_s": 0.0,
+   "work_MW": 31.99998684459596,
+   "heat_out_MW": 0.0,
+   "energy_res_MW": 5.842007087863976e-06,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "lr-c",
+   "kind": "swcooler",
+   "throughput_mol_s": 5605.177671953028,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_res_kg_s": 0.0,
+   "work_MW": 0,
+   "heat_out_MW": 19.766279527046017,
+   "energy_res_MW": 0.0,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "lr-sd",
+   "kind": "drum",
+   "throughput_mol_s": 5605.177671953028,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_res_kg_s": 0.0,
+   "work_MW": 0,
+   "heat_out_MW": 0.0,
+   "energy_res_MW": 0.0,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "lchx",
+   "kind": "swhe",
+   "throughput_mol_s": 27648.20817166969,
+   "mol_res": 3.637978807091713e-12,
+   "mol_res_rel": 1.3158099738338356e-16,
+   "comp_res_rel": [
+    0.0,
+    -9.165090159343245e-11,
+    8.653871668309322e-11,
+    5.112215749635479e-12
+   ],
+   "mass_res_kg_s": 3.7524841900449246e-08,
+   "work_MW": 0,
+   "heat_out_MW": 0.0,
+   "energy_res_MW": -5.820766091346741e-14,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "lr-drum",
+   "kind": "drum",
+   "throughput_mol_s": 5605.177671953028,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    4.5207916810686805e-10,
+    -4.2686255348077695e-10,
+    -2.5216614626091127e-11
+   ],
+   "mass_res_kg_s": -3.7524785057030385e-08,
+   "work_MW": 0,
+   "heat_out_MW": 0.0,
+   "energy_res_MW": 1.4551915228366852e-14,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "lr-jt",
+   "kind": "valve",
+   "throughput_mol_s": 5605.177671953028,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_res_kg_s": 0.0,
+   "work_MW": 0,
+   "heat_out_MW": 0.0,
+   "energy_res_MW": 9.85235077678226e-06,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "sr-k1",
+   "kind": "compressor",
+   "throughput_mol_s": 6110.32663221986,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_res_kg_s": 0.0,
+   "work_MW": 40.54349580880108,
+   "heat_out_MW": 0.0,
+   "energy_res_MW": 6.7323810810648865e-06,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "sr-k2",
+   "kind": "compressor",
+   "throughput_mol_s": 6110.32663221986,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_res_kg_s": 0.0,
+   "work_MW": 11.486789620733719,
+   "heat_out_MW": 0.0,
+   "energy_res_MW": -7.326211408198446e-06,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "sr-ic",
+   "kind": "swcooler",
+   "throughput_mol_s": 6110.32663221986,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_res_kg_s": 0.0,
+   "work_MW": 0,
+   "heat_out_MW": 22.619239972186573,
+   "energy_res_MW": 0.0,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "sr-ac",
+   "kind": "swcooler",
+   "throughput_mol_s": 6110.32663221986,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_res_kg_s": 0.0,
+   "work_MW": 0,
+   "heat_out_MW": 17.210761505651206,
+   "energy_res_MW": 0.0,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "sr-sd",
+   "kind": "drum",
+   "throughput_mol_s": 6110.32663221986,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_res_kg_s": 0.0,
+   "work_MW": 0,
+   "heat_out_MW": 0.0,
+   "energy_res_MW": 0.0,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "schx",
+   "kind": "swhe",
+   "throughput_mol_s": 22548.17945998349,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    3.1397483269544693e-10,
+    -1.5310415536427216e-10,
+    -1.6087073783459832e-10,
+    0.0
+   ],
+   "mass_res_kg_s": 3.3868786886159796e-08,
+   "work_MW": 0,
+   "heat_out_MW": 0.0,
+   "energy_res_MW": 6.39292411506176e-08,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "sr-drum",
+   "kind": "drum",
+   "throughput_mol_s": 6110.32663221986,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    -1.1586223196909249e-09,
+    5.649809511049364e-10,
+    5.936413034660764e-10,
+    0.0
+   ],
+   "mass_res_kg_s": -3.386877267530508e-08,
+   "work_MW": 0,
+   "heat_out_MW": 0.0,
+   "energy_res_MW": -6.392922659870237e-08,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "sr-exp",
+   "kind": "expander",
+   "throughput_mol_s": 1.0,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_res_kg_s": 0.0,
+   "work_MW": 0,
+   "heat_out_MW": 0.0,
+   "energy_res_MW": 0.0,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "sr-byp",
+   "kind": "valve",
+   "throughput_mol_s": 6110.32663221986,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_res_kg_s": 0.0,
+   "work_MW": 0,
+   "heat_out_MW": 0.0,
+   "energy_res_MW": 6.033585683326237e-06,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "ff-1 + rv-1",
+   "kind": "ratio",
+   "throughput_mol_s": 1.0,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_res_kg_s": 0.0,
+   "work_MW": 0,
+   "heat_out_MW": 0.0,
+   "energy_res_MW": 0.0,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "ff-2 + rv-2",
+   "kind": "ratio",
+   "throughput_mol_s": 1.0,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_res_kg_s": 0.0,
+   "work_MW": 0,
+   "heat_out_MW": 0.0,
+   "energy_res_MW": 0.0,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "ff-3 + rv-27",
+   "kind": "ratio",
+   "throughput_mol_s": 1.0,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_res_kg_s": 0.0,
+   "work_MW": 0,
+   "heat_out_MW": 0.0,
+   "energy_res_MW": 0.0,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "split MP (titik bagi MP)",
+   "kind": "junction",
+   "throughput_mol_s": 14976.426489608451,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    0.0,
+    -1.214568378383175e-16,
+    0.0
+   ],
+   "mass_res_kg_s": -5.684341886080802e-14,
+   "work_MW": 0.0,
+   "heat_out_MW": 0.0,
+   "energy_res_MW": 0.0,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "split LP (titik bagi LP)",
+   "kind": "junction",
+   "throughput_mol_s": 5447.034131069422,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    0.0,
+    8.348531328133666e-17,
+    0.0
+   ],
+   "mass_res_kg_s": 0.0,
+   "work_MW": 0.0,
+   "heat_out_MW": 0.0,
+   "energy_res_MW": -1.4551915228366852e-14,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "header uap MP",
+   "kind": "junction",
+   "throughput_mol_s": 9529.39235853903,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mass_res_kg_s": 5.684341886080802e-14,
+   "work_MW": 0.0,
+   "heat_out_MW": 0.0,
+   "energy_res_MW": -3.637978807091713e-15,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "header uap LP",
+   "kind": "junction",
+   "throughput_mol_s": 5447.034131069422,
+   "mol_res": 0.0,
+   "mol_res_rel": 0.0,
+   "comp_res_rel": [
+    0.0,
+    0.0,
+    -8.348531328133666e-17,
+    0.0
+   ],
+   "mass_res_kg_s": 0.0,
+   "work_MW": 0.0,
+   "heat_out_MW": 0.0,
+   "energy_res_MW": 0.0,
+   "missing_H": [],
+   "ok": true
+  },
+  {
+   "unit": "take-off FF-1 on S04",
+   "kind": "take-off",
+   "branch_flow": 0.0,
+   "ok": true
+  },
+  {
+   "unit": "take-off FF-2 on S07",
+   "kind": "take-off",
+   "branch_flow": 0.0,
+   "ok": true
+  }
+ ],
+ "worst_mol_rel": 1.3158099738338356e-16,
+ "worst_comp_rel": 1.1586223196909249e-09,
+ "worst_energy_MW": 0.00014094998966902495,
+ "failing": [],
+ "motors": {
+  "pr-m": {
+   "card_shaft": 55.48819501694734,
+   "sum_W": 55.48819501694734,
+   "diff": 0.0,
+   "MWe": 57.204440666178925,
+   "MWe_check": 0.00011590643940451173,
+   "ok": true
+  },
+  "lr-m": {
+   "card_shaft": 31.99998684459596,
+   "sum_W": 31.99998684459596,
+   "diff": 0.0,
+   "MWe": 32.98969072464249,
+   "MWe_check": 1.3565265213344446e-05,
+   "ok": true
+  },
+  "sr-m": {
+   "card_shaft": 52.0302854295348,
+   "sum_W": 52.0302854295348,
+   "diff": 0.0,
+   "MWe": 53.63947582102067,
+   "MWe_check": 6.306036333114662e-06,
+   "ok": true
+  }
+ },
+ "plant": {
+  "W_MW": 139.51846729107808,
+  "Q_from_NG_MW": 130.94669003232258,
+  "Q_sw_MW": 270.46486620966317,
+  "residual_MW": 0.0002911137374894679,
+  "stored_balance": {
+   "Q_sea_refrigerant_coolers_MW": 270.46486620966317,
+   "W_MW": 139.51859899548683,
+   "Q_from_NG_MW": 130.94669003232258,
+   "residual_MW": -0.0004228181462337943
+  },
+  "ng_mol_res": 0.0,
+  "ng_comp_res": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "feed_sw_Q_MW": 12.736948588241466,
+  "ok": true,
+  "residual_rel_to_Qsw": 1.0763458543402744e-06
+ },
+ "loop_flows": {
+  "pr": [
+   1089.296798,
+   1253.859033,
+   4193.175098,
+   5447.034131,
+   8440.095561,
+   9529.392359,
+   14976.42649
+  ],
+  "lr": [
+   369.127114,
+   5236.050558,
+   5605.177672
+  ],
+  "sr": [
+   399.678639,
+   5710.647993,
+   6110.326632
+  ]
+ },
+ "vs_rerun": {
+  "states_compared": 57,
+  "state_diffs": [],
+  "flow_rel_diff": {
+   "sr": 0.0,
+   "lr": 0.0,
+   "pr2": 0.0,
+   "pr1": 0.0,
+   "pr": 0.0
+  },
+  "ok": true
+ },
+ "vs_verification": {
+  "verification_thermal_residual_MW": 0.00029111373760315473,
+  "verification_sw_MW": 270.4648662096631,
+  "stream_map_Qsw_MW": 270.46486620966317,
+  "dQsw": 5.684341886080802e-14,
+  "verification_W_diff_MW": 0.00013170440871590472,
+  "phase_pass": true,
+  "ok": true
+ },
+ "pass": true
+}

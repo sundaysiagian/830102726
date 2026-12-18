@@ -1,0 +1,335 @@
+{
+ "regenerated_equal": true,
+ "diff": [],
+ "checks": [
+  {
+   "label": "W mode_I",
+   "value": 139.51859899548683,
+   "text": "139.519 MW",
+   "source": "mode_I.W_MW",
+   "ok": true
+  },
+  {
+   "label": "W released",
+   "value": 139.5185989954868,
+   "text": "139.519 MW",
+   "source": "mode_I_released.r.W_MW",
+   "ok": true
+  },
+  {
+   "label": "J mode_I",
+   "value": 18219.952113473628,
+   "text": "18,219.95 USD/h",
+   "source": "mode_I.cost.I",
+   "ok": true
+  },
+  {
+   "label": "J released",
+   "value": 18219.952113473624,
+   "text": "18,219.95 USD/h",
+   "source": "mode_I_released.r.J",
+   "ok": true
+  },
+  {
+   "label": "W replay",
+   "value": 139.5184672910781,
+   "text": "replay 139.518 MW",
+   "source": "mode_I.Wsite",
+   "ok": true
+  },
+  {
+   "label": "fuel",
+   "value": 11663.051337990903,
+   "text": "fuel 11,663.05",
+   "source": "mode_I.cost",
+   "ok": true
+  },
+  {
+   "label": "carbon",
+   "value": 6556.900775482724,
+   "text": "carbon 6,556.90",
+   "source": "mode_I.cost",
+   "ok": true
+  },
+  {
+   "label": "pr.Ph released",
+   "value": 23.978678185934665,
+   "text": "Ph 23.98",
+   "source": "mode_I_released.r.P",
+   "ok": true
+  },
+  {
+   "label": "pr.Pm released",
+   "value": 8.561158685659649,
+   "text": "Pm 8.56",
+   "source": "mode_I_released.r.P",
+   "ok": true
+  },
+  {
+   "label": "pr.Pl released",
+   "value": 2.9085239457485663,
+   "text": "Pl 2.91",
+   "source": "mode_I_released.r.P",
+   "ok": true
+  },
+  {
+   "label": "lr.Ph released",
+   "value": 20.43943809191011,
+   "text": "Ph 20.44",
+   "source": "mode_I_released.r.P",
+   "ok": true
+  },
+  {
+   "label": "lr.Pl released",
+   "value": 2.063015278646827,
+   "text": "Pl 2.06",
+   "source": "mode_I_released.r.P",
+   "ok": true
+  },
+  {
+   "label": "sr.Ph released",
+   "value": 60.00000000468038,
+   "text": "Ph 60.00",
+   "source": "mode_I_released.r.P",
+   "ok": true
+  },
+  {
+   "label": "sr.Pm released",
+   "value": 30.81826991093059,
+   "text": "Pm 30.82",
+   "source": "mode_I_released.r.P",
+   "ok": true
+  },
+  {
+   "label": "sr.Pl released",
+   "value": 2.126100492681297,
+   "text": "Pl 2.13",
+   "source": "mode_I_released.r.P",
+   "ok": true
+  },
+  {
+   "label": "active set = mode_I.active",
+   "ok": true,
+   "text": [
+    "Tng4+",
+    "sr.Ph+",
+    "pr1.superheat-",
+    "pr2.superheat-",
+    "lr.superheat-",
+    "sr.superheat-",
+    "NGPC-MP.UA+",
+    "NGPC-LP.UA+",
+    "LCHX.UA+",
+    "SCHX.UA+",
+    "lr.motor+",
+    "pr.cond-"
+   ]
+  },
+  {
+   "label": "active set = mode_I_released.active",
+   "ok": true
+  },
+  {
+   "label": "active count",
+   "ok": true
+  },
+  {
+   "label": "free directions = soc.independent",
+   "ok": true
+  },
+  {
+   "label": "sentence \"Two of them (*.valid) are node guards\" matches the listed set",
+   "ok": false,
+   "text": "listed *.valid constraints: []; sentence present: True"
+  },
+  {
+   "label": "motor loads \u00a72 = mode_I.motors",
+   "ok": true
+  },
+  {
+   "label": "multistart",
+   "value": 30,
+   "text": "30/30 converged",
+   "source": "starts.json",
+   "ok": true
+  },
+  {
+   "label": "references passed",
+   "value": 23,
+   "text": "references passed: 23",
+   "source": "verification.json",
+   "ok": true
+  },
+  {
+   "label": "fixed-structure feasible",
+   "value": 17,
+   "text": "17 of 33 cases feasible",
+   "source": "soc.summary",
+   "ok": true
+  },
+  {
+   "label": "mean loss",
+   "value": 1.5960294436781088,
+   "text": "mean loss 1.60",
+   "source": "soc.summary",
+   "ok": true
+  },
+  {
+   "label": "max loss",
+   "value": 4.076427690997662,
+   "text": "maximum 4.08 USD/h",
+   "source": "soc.summary",
+   "ok": true
+  },
+  {
+   "label": "benchmark noise feasible",
+   "value": 23,
+   "text": "| benchmark | 23/23",
+   "source": "soc_robust",
+   "ok": true
+  },
+  {
+   "label": "benchmark both feasible",
+   "value": 5,
+   "text": "| 5/23 |",
+   "source": "soc_robust",
+   "ok": true
+  },
+  {
+   "label": "instrument noise feasible",
+   "value": 23,
+   "text": "| instrument | 23/23",
+   "source": "soc_robust",
+   "ok": true
+  },
+  {
+   "label": "instrument both feasible",
+   "value": 21,
+   "text": "| 21/23 |",
+   "source": "soc_robust",
+   "ok": true
+  },
+  {
+   "label": "shadow Tng4",
+   "value": 242.124092265272,
+   "text": "| Tng4 | 242.1 |",
+   "source": "soc_robust_benchmark",
+   "ok": true
+  },
+  {
+   "label": "shadow sr.Ph",
+   "value": 7.577946727450916,
+   "text": "| sr.Ph | 7.6 |",
+   "source": "soc_robust_benchmark",
+   "ok": true
+  },
+  {
+   "label": "shadow pr1.superheat",
+   "value": 7.111475515733072,
+   "text": "| pr1.superheat | 7.1 |",
+   "source": "soc_robust_benchmark",
+   "ok": true
+  },
+  {
+   "label": "shadow pr2.superheat",
+   "value": 7.593116716479795,
+   "text": "| pr2.superheat | 7.6 |",
+   "source": "soc_robust_benchmark",
+   "ok": true
+  },
+  {
+   "label": "shadow lr.superheat",
+   "value": 5.612212070363081,
+   "text": "| lr.superheat | 5.6 |",
+   "source": "soc_robust_benchmark",
+   "ok": true
+  },
+  {
+   "label": "shadow sr.superheat",
+   "value": 27.94601969198729,
+   "text": "| sr.superheat | 27.9 |",
+   "source": "soc_robust_benchmark",
+   "ok": true
+  },
+  {
+   "label": "shadow NGPC-MP.UA",
+   "value": 1239.9233357392702,
+   "text": "| NGPC-MP.UA | 1239.9 |",
+   "source": "soc_robust_benchmark",
+   "ok": true
+  },
+  {
+   "label": "shadow NGPC-LP.UA",
+   "value": 565.4374402028121,
+   "text": "| NGPC-LP.UA | 565.4 |",
+   "source": "soc_robust_benchmark",
+   "ok": true
+  },
+  {
+   "label": "shadow LCHX.UA",
+   "value": 79.37946757883391,
+   "text": "| LCHX.UA | 79.4 |",
+   "source": "soc_robust_benchmark",
+   "ok": true
+  },
+  {
+   "label": "shadow SCHX.UA",
+   "value": 163.15261897672482,
+   "text": "| SCHX.UA | 163.2 |",
+   "source": "soc_robust_benchmark",
+   "ok": true
+  },
+  {
+   "label": "shadow lr.motor",
+   "value": 32.68343945525901,
+   "text": "| lr.motor | 32.7 |",
+   "source": "soc_robust_benchmark",
+   "ok": true
+  },
+  {
+   "label": "shadow pr.cond",
+   "value": 218.280217852823,
+   "text": "| pr.cond | 218.3 |",
+   "source": "soc_robust_benchmark",
+   "ok": true
+  },
+  {
+   "label": "no negative loss < -0.001 USD/h in soc*.json",
+   "ok": true,
+   "text": [
+    [
+     "soc",
+     "/cases[0]/policies/H/loss",
+     -3.348000973346643e-05
+    ],
+    [
+     "soc",
+     "/cases[0]/policies/single/loss",
+     -3.348000973346643e-05
+    ],
+    [
+     "soc_region_benchmark",
+     "/cases[0]/policies/region/loss",
+     -1.88915291801095e-05
+    ]
+   ],
+   "count": 3
+  },
+  {
+   "label": "mode_I.json point = mode_I_released.json point (J within 0.01 USD/h)",
+   "ok": true,
+   "text": [
+    18219.952113473628,
+    18219.952113473624
+   ]
+  }
+ ],
+ "failing": [
+  {
+   "label": "sentence \"Two of them (*.valid) are node guards\" matches the listed set",
+   "ok": false,
+   "text": "listed *.valid constraints: []; sentence present: True"
+  }
+ ],
+ "pass": false
+}

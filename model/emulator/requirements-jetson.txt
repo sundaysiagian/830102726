@@ -1,0 +1,8 @@
+# Plant board runtime (Jetson Orin Nano Super, JetPack 6 / Ubuntu 22.04, Python 3.10, aarch64).
+# The emulator, the fallback and the bench need numpy only; no compiler, no GPU.
+# The Ubuntu 22.04 package python3-numpy (1.21.5) is enough: the tests pass with Python 3.10.20 + numpy 1.21.5 and
+# with Python 3.13 + numpy 2.4. numpy also has manylinux2014 aarch64 wheels for cp310 on PyPI (1.26.4, 2.2.6).
+numpy>=1.21,<3
+# Optional, only to regenerate data/v10_*.json from model/v10 or to run pytest on the board:
+#   casadi==3.8.2   (casadi-3.8.2-cp310-none-manylinux2014_aarch64.whl exists on PyPI)
+#   pytest

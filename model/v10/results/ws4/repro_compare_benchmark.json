@@ -1,0 +1,65 @@
+{
+  "command": "cd model/v10 && python3 -I ws4_repro.py benchmark",
+  "compare": {
+    "noise": {
+      "stored": {
+        "tested": 23,
+        "compared": 23,
+        "failed": 0,
+        "mean": 1.7761214167972945,
+        "maximum": 4.763645890139742,
+        "regime_flags": 3
+      },
+      "rerun": {
+        "tested": 23,
+        "compared": 23,
+        "failed": 0,
+        "mean": 1.776121416799667,
+        "maximum": 4.763645890139742,
+        "regime_flags": 3
+      },
+      "same_count": true,
+      "dmean": 2.3725466036239595e-12
+    },
+    "back-off": {
+      "stored": {
+        "tested": 23,
+        "compared": 18,
+        "failed": 5,
+        "mean": 528.0437132507268,
+        "maximum": 537.1748146512509,
+        "regime_flags": 16
+      },
+      "rerun": {
+        "tested": 23,
+        "compared": 18,
+        "failed": 5,
+        "mean": 528.0437132507187,
+        "maximum": 537.1748146512473,
+        "regime_flags": 16
+      },
+      "same_count": true,
+      "dmean": -8.071765478234738e-12
+    },
+    "both": {
+      "stored": {
+        "tested": 23,
+        "compared": 5,
+        "failed": 18,
+        "mean": 397.73754400543913,
+        "maximum": 566.4190703650165,
+        "regime_flags": 17
+      },
+      "rerun": {
+        "tested": 23,
+        "compared": 5,
+        "failed": 18,
+        "mean": 397.73754400543476,
+        "maximum": 566.4190703649583,
+        "regime_flags": 17
+      },
+      "same_count": true,
+      "dmean": -4.376943252282217e-12
+    }
+  }
+}
