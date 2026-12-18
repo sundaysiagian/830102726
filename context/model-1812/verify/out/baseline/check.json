@@ -1,6 +1,6 @@
 {
  "ws": "baseline",
- "time": "2026-12-18 08:33:45",
+ "time": "2026-12-18 08:37:26",
  "results_paths": [
   "model/v10/results/area.json",
   "model/v10/results/borders.json",
@@ -78,6 +78,38 @@
   "kW": 1.0,
   "violation": 1e-06
  },
+ "rerun": [
+  {
+   "cmd": "python3 -I context/model-1812/verify/baseline.py",
+   "rc": 0,
+   "seconds": 20.9,
+   "outputs": [
+    {
+     "file": "context/model-1812/verify/out/baseline_modeI.json",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    }
+   ],
+   "ok": true,
+   "tail": "70957306,\n   \"True\"\n  ],\n  \"UA_slack\": [\n   \"\\u2026\",\n   true\n  ],\n  \"phase_guards\": [\n   \"\\u2026\",\n   true\n  ],\n  \"bounds_violated_gt_1e-7\": [\n   \"\\u2026\",\n   true\n  ],\n  \"max_violation\": [\n   2.993004954987555e-09,\n   true\n  ]\n },\n \"closure\": {\n  \"residual_MW\": 0.00029111373760315473,\n  \"W_model_minus_site_kW\": 0.13170440871590472,\n  \"flow_diff_rel\": {\n   \"pr1\": 1.2112116792190208e-06,\n   \"pr2\": 2.6867927999586296e-06,\n   \"lr\": 1.928270792976998e-07,\n   \"sr\": 1.2545316333388682e-07\n  },\n  \"pass\": true\n }\n}\nwritten /home/user/830102726/context/model-1812/verify/out/baseline_modeI.json 20.2 s\n"
+  },
+  {
+   "cmd": "python3 -I context/model-1812/verify/closure.py",
+   "rc": 0,
+   "seconds": 0.1,
+   "outputs": [
+    {
+     "file": "context/model-1812/verify/out/closure_modeI.json",
+     "ndiff": 0,
+     "first": [],
+     "ok": true
+    }
+   ],
+   "ok": true,
+   "tail": "089.296798, 1253.859033, 4193.175098, 5447.034131, 8440.095561, 9529.392359, 14976.42649], 'lr': [369.127114, 5236.050558, 5605.177672], 'sr': [399.678639, 5710.647993, 6110.326632]}\nvs rerun {\"states_compared\": 57, \"state_diffs\": [], \"flow_rel_diff\": {\"sr\": 0.0, \"lr\": 0.0, \"pr2\": 0.0, \"pr1\": 0.0, \"pr\": 0.0}, \"ok\": true}\nvs verification {\"verification_thermal_residual_MW\": 0.00029111373760315473, \"verification_sw_MW\": 270.4648662096631, \"stream_map_Qsw_MW\": 270.46486620966317, \"dQsw\": 5.684341886080802e-14, \"verification_W_diff_MW\": 0.00013170440871590472, \"phase_pass\": true, \"ok\": true}\nPASS\n"
+  }
+ ],
  "json": {
   "files": 64,
   "negative_loss": [],

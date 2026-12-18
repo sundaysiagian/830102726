@@ -74,22 +74,27 @@ def verdict(ok):
 
 
 # ---------------------------------------------------------------------------------------------- comparison
-def compare(a, b, rtol=1e-6, atol=1e-9, path='', out=None, max_items=200):
+IGNORE = re.compile(r'^(seconds|elapsed\w*|time_s|wall\w*|timestamp|tail|log|cpu_s)$', re.I)
+
+
+def compare(a, b, rtol=1e-6, atol=1e-9, path='', out=None, max_items=200, ignore=IGNORE):
     """Recursive comparison of two JSON trees. Returns a list of [path, a, b] differences
-    (numbers: |a-b| > atol + rtol*|b|; strings/bools: unequal; keys missing on either side)."""
+    (numbers: |a-b| > atol + rtol*|b|; strings/bools: unequal; keys missing on either side).
+    Keys matching `ignore` (run times, logs) are skipped."""
     out = [] if out is None else out
     if len(out) >= max_items: return out
     if isinstance(a, dict) and isinstance(b, dict):
         for k in sorted(set(a) | set(b), key=str):
+            if ignore is not None and ignore.match(str(k)): continue
             if k not in a or k not in b:
                 out.append([f'{path}/{k}', 'missing' if k not in a else '…', 'missing' if k not in b else '…'])
             else:
-                compare(a[k], b[k], rtol, atol, f'{path}/{k}', out, max_items)
+                compare(a[k], b[k], rtol, atol, f'{path}/{k}', out, max_items, ignore)
     elif isinstance(a, list) and isinstance(b, list):
         if len(a) != len(b):
             out.append([f'{path}[len]', len(a), len(b)])
         for i, (x, y) in enumerate(zip(a, b)):
-            compare(x, y, rtol, atol, f'{path}[{i}]', out, max_items)
+            compare(x, y, rtol, atol, f'{path}[{i}]', out, max_items, ignore)
     elif isinstance(a, bool) or isinstance(b, bool) or a is None or b is None:
         if a != b: out.append([path, a, b])
     elif isinstance(a, (int, float)) and isinstance(b, (int, float)):

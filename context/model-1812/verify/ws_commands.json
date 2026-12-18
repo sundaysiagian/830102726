@@ -1,0 +1,8 @@
+{
+ "_doc": "Commands a verifier round reruns with check_ws.py <WS> --rerun. Fill each list from the workstream's final answer: cmd (from the repo root), outputs (files the command writes, repo-relative), optional timeout (s), rtol, atol.",
+ "baseline": [
+  {"cmd": "python3 -I context/model-1812/verify/baseline.py", "outputs": ["context/model-1812/verify/out/baseline_modeI.json"], "timeout": 300},
+  {"cmd": "python3 -I context/model-1812/verify/closure.py", "outputs": ["context/model-1812/verify/out/closure_modeI.json"], "timeout": 60}
+ ],
+ "WS1": [], "WS2a": [], "WS2b": [], "WS2c": [], "WS2d": [], "WS2e": [], "WS3": [], "WS4": [], "WS5": [], "WS6": []
+}

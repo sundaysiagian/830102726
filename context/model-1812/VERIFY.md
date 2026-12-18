@@ -24,7 +24,8 @@ only under `context/model-1812/verify/out/`; no file in `model/v10/results/` or 
 - (a) `--rerun`: each command listed for the workstream in `verify/ws_commands.json`
   (`{"WS1": [{"cmd": "...", "outputs": ["model/v10/results/ws1/x.json"], "timeout": 600, "rtol": 1e-6}]}`), or given
   with `--cmd`/`--out`, runs in a fresh shell; each output JSON is compared with its copy taken before the run
-  (relative tolerance `--rtol` 1e-6, absolute `--atol` 1e-8; differences listed by JSON path).
+  (relative tolerance `--rtol` 1e-6, absolute `--atol` 1e-8; differences listed by JSON path; run-time keys
+  `seconds`, `elapsed*`, `time_s`, `wall*`, `timestamp`, `tail`, `log`, `cpu_s` are skipped).
 - (b) Markdown lines that hold a number and no source marker nearby ([ASUMSI], author-year, [n], p./hlm./Table,
   a `results/*.json` link). Heuristic, report only; never a FAIL by itself.
 - (c) negative losses (key contains `loss`, value < −0.001 USD/h); base-optimum values (`J0`, `J_star`, `J_base`,
