@@ -221,7 +221,7 @@ def write(u):
     w('## Step 12. Self-optimising control\n')
     w(f'Candidates set the cycle-average make-up; each is tuned at the nominal point (R_sp = {f(st["R_sp"])}, m_sp = {f(st["m_sp"], 4)} mol/s, '
       f'analyser setpoint theta = {f(st["theta_sp"], 5)} on x_{st["key"]}). Every disturbance of Step 4 is combined with every loss case and with '
-      f'measurement errors of -1, 0, +1 times: flow 1 % of reading (the ratio uses two flows), GC 0.001 mol/mol, level 1 % of span '
+      f'measurement errors of -1, 0, +1 times: flow 1 % of reading (the ratio uses two flows; Verheyleweghen & Jäschke benchmark level), GC 0.001 mol/mol [ASUMSI], level 1 % of span [ASUMSI] '
       f'(span = twice the band); the inventory CV carries a back-off of one level error ({f(st["backoff_mol"], 0)} mol). '
       f'Loss = J_unit(policy) - J_unit(R*) for the cases that meet every constraint.\n')
     w('| CV | Feasible cases | Mean loss (USD/h) | Worst loss (USD/h) | Negative losses |')
@@ -309,8 +309,8 @@ def write(u):
         ('Composition bound', '+-0.1 mol/mol', A['dz_max'][1], A['dz_max'][2]),
         ('Composition rate limit', f'{AV["r_max_h"]} per h', A['r_max_h'][1], A['r_max_h'][2]),
         ('Source availability', f'{100 * AV["src_frac"]:.0f} % of the source stream', A['src_frac'][1], A['src_frac'][2]),
-        ('dJ* per 0.1 % theta (nominal)', f'{f(per, 3)} USD/h', 'Partial', 'v10 (equipment/06, composition_makeup.json), rebuilt models, PR; v10 costs (fuel 9 USD/MMBtu, eta_GT 0.42, CO2) carry their own status'),
-        ('Seawater cases', 'Tsw 9 / 12 / 15 degC', 'Partial', 'thinkstep (2020) p. 51, 3-9 degC; 6 K approach [ASUMSI] (PLAN 0, D1)'),
+        ('dJ* per 0.1 % theta (nominal, Step-7 fit slope)', f'{f(per, 3)} USD/h (v10 point at theta = 0.001: {f(next(q[1] for q in s7["nominal_points"] if abs(q[0] - 1e-3) < 1e-12), 3)} USD/h)', 'Partial', 'v10 (equipment/06, composition_makeup.json), rebuilt models, PR; v10 costs (fuel 9 USD/MMBtu, eta_GT 0.42, CO2) carry their own status'),
+        ('Seawater cases', 'Tsw 9 / 12 / 15 degC', 'Partial', 'thinkstep (2017) p. 51, 3-9 degC; 6 K approach [ASUMSI] (PLAN 0, D1)'),
         ('Flow / GC / level errors', '1 % / 0.001 / 1 % of span', 'Partial', A['noise_flow'][2] + '; GC and level [ASUMSI]'),
         ('GC dead time', f'{f(AV["gc_delay_s"], 0)} s', A['gc_delay_s'][1], A['gc_delay_s'][2]),
         ('Valve loop lag / dead time', f'{AV["tau_valve_s"]} s / {AV["theta_valve_s"]} s', 'Not yet', A['tau_valve_s'][2]),

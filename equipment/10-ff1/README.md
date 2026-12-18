@@ -159,7 +159,7 @@ Each optimum is compared with a 4,001-point grid over the valve range and a 2,00
 
 ## Step 12. Self-optimising control
 
-Candidates set the cycle-average make-up; each is tuned at the nominal point (R_sp = 2.49e-06, m_sp = 0.0140 mol/s, analyser setpoint theta = 0.00251 on x_C1). Every disturbance of Step 4 is combined with every loss case and with measurement errors of -1, 0, +1 times: flow 1 % of reading (the ratio uses two flows), GC 0.001 mol/mol, level 1 % of span (span = twice the band); the inventory CV carries a back-off of one level error (336 mol). Loss = J_unit(policy) - J_unit(R*) for the cases that meet every constraint.
+Candidates set the cycle-average make-up; each is tuned at the nominal point (R_sp = 2.49e-06, m_sp = 0.0140 mol/s, analyser setpoint theta = 0.00251 on x_C1). Every disturbance of Step 4 is combined with every loss case and with measurement errors of -1, 0, +1 times: flow 1 % of reading (the ratio uses two flows; Verheyleweghen & Jäschke benchmark level), GC 0.001 mol/mol [ASUMSI], level 1 % of span [ASUMSI] (span = twice the band); the inventory CV carries a back-off of one level error (336 mol). Loss = J_unit(policy) - J_unit(R*) for the cases that meet every constraint.
 
 | CV | Feasible cases | Mean loss (USD/h) | Worst loss (USD/h) | Negative losses |
 |---|---|---|---|---|
@@ -232,8 +232,8 @@ The ratio controls belong to the subsystem of the loop they feed (8 Dec). FF-1 p
 | 17 | Composition bound | +-0.1 mol/mol | Partial | Composition bound +-0.1 mole fraction around the base (CONTEXT 14.5; PLAN 0) |
 | 18 | Composition rate limit | 0.005 per h | Not yet | [ASUMSI] composition rate limit 0.005 mol/mol per hour: over the fast-layer settling time (about 10 min) the composition moves < 0.001; B100 rev 2 promises a rate limit without a value (course/notes/00_B100_digest.md) |
 | 19 | Source availability | 1 % of the source stream | Not yet | [ASUMSI] source availability: make-up at most 1 % of the source stream flow |
-| 20 | dJ* per 0.1 % theta (nominal) | 0.821 USD/h | Partial | v10 (equipment/06, composition_makeup.json), rebuilt models, PR; v10 costs (fuel 9 USD/MMBtu, eta_GT 0.42, CO2) carry their own status |
-| 21 | Seawater cases | Tsw 9 / 12 / 15 degC | Partial | thinkstep (2020) p. 51, 3-9 degC; 6 K approach [ASUMSI] (PLAN 0, D1) |
+| 20 | dJ* per 0.1 % theta (nominal, Step-7 fit slope) | 0.821 USD/h (v10 point at theta = 0.001: 0.825 USD/h) | Partial | v10 (equipment/06, composition_makeup.json), rebuilt models, PR; v10 costs (fuel 9 USD/MMBtu, eta_GT 0.42, CO2) carry their own status |
+| 21 | Seawater cases | Tsw 9 / 12 / 15 degC | Partial | thinkstep (2017) p. 51, 3-9 degC; 6 K approach [ASUMSI] (PLAN 0, D1) |
 | 22 | Flow / GC / level errors | 1 % / 0.001 / 1 % of span | Partial | Flow measurement error 1 % (Verheyleweghen & Jaeschke level, CONTEXT 5); GC and level [ASUMSI] |
 | 23 | GC dead time | 600 s | Not yet | [ASUMSI] analyser dead time: 5 min GC cycle + 5 min sample line |
 | 24 | Valve loop lag / dead time | 3.0 s / 1.0 s | Not yet | [ASUMSI] valve actuator + flow transmitter lag |
