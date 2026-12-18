@@ -24,7 +24,7 @@ _18 Dec 13:39 UTC_ Plant-run driver running (dist done: J* Tsw9/12/15 = 17640.8/
 
 ## WS2e
 
-not started
+_18 Dec 13:48 UTC_ Partial: plant states of 7 cases re-solved on v10 (J* matches stored ws6/ws2b case results, feed-10 within 0.15 USD/h); shared drum model equipment/tools/ws2e (flash, closures, holdup/vessel, feasibility, SIMC level/pressure loops); 13 folders generated. Next: review READMEs, WS2e.md.
 
 ## WS3
 
@@ -44,7 +44,7 @@ _18 Dec 08:46 UTC_ All six items written in context/model-1812/WS6.md with sourc
 
 ## WS7
 
-_18 Dec 13:36 UTC_ Round 2 running. WS2a PASS with notes (reproduces byte-identically; fit slope labelled as dJ*; Step-12 noise unsourced). WS1, WS2b reruns in progress; then WS2b spot check, warm-seawater adjudication, WS5, WS6.
+_18 Dec 13:45 UTC_ Round 2: WS2a and WS2b PASS with notes (byte-identical reruns, 3 WS2b plant points re-solved exactly). Warm-seawater adjudication: without the start rule v10 fails at Tsw 12.5/15 in both geometries; with it Tsw 12.5 solves (free 18,319.58, fixed RPC UA 18,319.59) and Tsw 15 free = 18,832.06 (= WS6). WS1 reruns: opt A/Bhold/B reproduce; rest running. Next: WS6, WS5, WS1 write-up.
 
 ## WS0
 

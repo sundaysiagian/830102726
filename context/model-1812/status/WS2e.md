@@ -1,0 +1,1 @@
+_18 Dec 13:48 UTC_ Partial: plant states of 7 cases re-solved on v10 (J* matches stored ws6/ws2b case results, feed-10 within 0.15 USD/h); shared drum model equipment/tools/ws2e (flash, closures, holdup/vessel, feasibility, SIMC level/pressure loops); 13 folders generated. Next: review READMEs, WS2e.md.
