@@ -1,0 +1,65 @@
+{
+  "command": "cd model/v10 && python3 -I ws4_repro.py instrument",
+  "compare": {
+    "noise": {
+      "stored": {
+        "tested": 23,
+        "compared": 23,
+        "failed": 0,
+        "mean": 0.19979666815640446,
+        "maximum": 0.6548583001203951,
+        "regime_flags": 0
+      },
+      "rerun": {
+        "tested": 23,
+        "compared": 23,
+        "failed": 0,
+        "mean": 0.1997966681526083,
+        "maximum": 0.6548583001203951,
+        "regime_flags": 0
+      },
+      "same_count": true,
+      "dmean": -3.796157832525182e-12
+    },
+    "back-off": {
+      "stored": {
+        "tested": 23,
+        "compared": 23,
+        "failed": 0,
+        "mean": 397.42060151113355,
+        "maximum": 432.42671638600586,
+        "regime_flags": 3
+      },
+      "rerun": {
+        "tested": 23,
+        "compared": 23,
+        "failed": 0,
+        "mean": 397.4206015111332,
+        "maximum": 432.42671638600586,
+        "regime_flags": 3
+      },
+      "same_count": true,
+      "dmean": -3.410605131648481e-13
+    },
+    "both": {
+      "stored": {
+        "tested": 23,
+        "compared": 21,
+        "failed": 2,
+        "mean": 370.3657670375592,
+        "maximum": 945.8527866006443,
+        "regime_flags": 11
+      },
+      "rerun": {
+        "tested": 23,
+        "compared": 21,
+        "failed": 2,
+        "mean": 370.36576703755696,
+        "maximum": 945.8527866006443,
+        "regime_flags": 11
+      },
+      "same_count": true,
+      "dmean": -2.2168933355715126e-12
+    }
+  }
+}

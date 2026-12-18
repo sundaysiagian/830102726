@@ -1,0 +1,29 @@
+region 0 it 0 failed 2 {'RPC-MP.UA': 0.0335, 'sr.motor': 0.3484}
+   case 0 {'noise': ('compared', 0.18, [], 0), 'back-off': ('compared', 391.24, [], 0), 'both': ('compared', 24.55, [], 0)}
+   case 1 {'noise': ('compared', 0.09, [], 0), 'back-off': ('compared', 413.85, [], 0), 'both': ('compared', 945.85, [], 3)}
+   case 2 {'noise': ('compared', 0.08, [], 0), 'back-off': ('compared', 405.49, [], 0), 'both': ('compared', 54.54, [], 0)}
+   case 3 {'noise': ('compared', 0.16, [], 0), 'back-off': ('compared', 391.07, [], 0), 'both': ('compared', 937.95, [], 4)}
+   case 4 {'noise': ('compared', 0.03, [], 0), 'back-off': ('compared', 393.02, [], 0), 'both': ('compared', 21.87, [], 0)}
+   case 7 {'noise': ('compared', 0.37, [], 0), 'back-off': ('compared', 391.79, [], 0), 'both': ('rejected', 941.35, ['RPC-MP.UA'], 4)}
+   case 8 {'noise': ('compared', 0.22, [], 0), 'back-off': ('compared', 389.53, [], 0), 'both': ('compared', 37.72, [], 0)}
+   case 14 {'noise': ('compared', 0.1, [], 0), 'back-off': ('compared', 386.17, [], 1), 'both': ('compared', 877.1, [], 4)}
+   case 21 {'noise': ('compared', 0.61, [], 0), 'back-off': ('compared', 428.07, [], 0), 'both': ('rejected', 1049.9, ['sr.motor'], 4)}
+   case 22 {'noise': ('compared', 0.65, [], 0), 'back-off': ('compared', 432.43, [], 0), 'both': ('compared', 34.89, [], 0)}
+   case 23 {'noise': ('compared', 0.2, [], 0), 'back-off': ('compared', 427.07, [], 0), 'both': ('compared', 32.3, [], 0)}
+   case 24 {'noise': ('compared', 0.11, [], 0), 'back-off': ('compared', 431.29, [], 0), 'both': ('compared', 22.82, [], 0)}
+   case 25 {'noise': ('compared', 0.15, [], 0), 'back-off': ('compared', 391.68, [], 0), 'both': ('compared', 16.91, [], 0)}
+   case 26 {'noise': ('compared', 0.32, [], 0), 'back-off': ('compared', 391.51, [], 0), 'both': ('compared', 61.32, [], 0)}
+   case 27 {'noise': ('compared', 0.04, [], 0), 'back-off': ('compared', 391.23, [], 0), 'both': ('compared', 938.61, [], 4)}
+   case 28 {'noise': ('compared', 0.08, [], 0), 'back-off': ('compared', 391.28, [], 0), 'both': ('compared', 898.36, [], 4)}
+   case 29 {'noise': ('compared', 0.05, [], 0), 'back-off': ('compared', 390.81, [], 0), 'both': ('compared', 49.77, [], 0)}
+   case 30 {'noise': ('compared', 0.2, [], 0), 'back-off': ('compared', 390.98, [], 0), 'both': ('compared', 931.23, [], 4)}
+   case 31 {'noise': ('compared', 0.58, [], 0), 'back-off': ('compared', 391.25, [], 0), 'both': ('compared', 20.52, [], 0)}
+   case 32 {'noise': ('compared', 0.01, [], 0), 'back-off': ('compared', 391.21, [], 0), 'both': ('compared', 924.52, [], 4)}
+region 0 prices [('Tng4', 242.1, 309.9), ('sr.Ph', 7.6, 0.2), ('pr1.superheat', 7.1, 3.6), ('pr2.superheat', 7.6, 3.8), ('lr.superheat', 5.6, 2.8), ('sr.superheat', 27.9, 14.0), ('NGPC-MP.UA', 1239.9, None), ('NGPC-LP.UA', 565.4, None), ('LCHX.UA', 79.4, None), ('SCHX.UA', 163.2, None), ('lr.motor', 32.7, 5.4), ('pr.cond', 218.3, 5.2)]
+region 13 it 0 failed 0 {}
+   case 13 {'noise': ('compared', 0.04, [], 0), 'back-off': ('compared', 374.03, [], 0), 'both': ('compared', 821.53, [], 3)}
+   case 15 {'noise': ('compared', 0.18, [], 0), 'back-off': ('compared', 376.8, [], 1), 'both': ('compared', 69.75, [], 0)}
+   case 16 {'noise': ('compared', 0.13, [], 0), 'back-off': ('compared', 378.89, [], 1), 'both': ('compared', 55.56, [], 1)}
+region 13 prices [('Tng4', 235.7, 301.7), ('sr.Ph', 6.8, 0.2), ('RPC-LP.sr5.vV', 3.3, None), ('pr1.superheat', 8.6, 4.3), ('pr2.superheat', 6.7, 3.3), ('lr.superheat', 4.6, 2.3), ('sr.superheat', 27.9, 13.9), ('NGPC-MP.UA', 1107.8, None), ('NGPC-LP.UA', 530.2, None), ('LCHX.UA', 75.9, None), ('SCHX.UA', 152.7, None), ('lr.motor', 30.5, 5.0), ('pr.cond', 203.5, 4.9)]
+{'noise': {'tested': 23, 'compared': 23, 'failed': 0, 'mean': 0.1997966681526083, 'maximum': 0.6548583001203951, 'regime_flags': 0}, 'back-off': {'tested': 23, 'compared': 23, 'failed': 0, 'mean': 397.4206015111332, 'maximum': 432.42671638600586, 'regime_flags': 3}, 'both': {'tested': 23, 'compared': 21, 'failed': 2, 'mean': 370.36576703755696, 'maximum': 945.8527866006443, 'regime_flags': 11}}
+COMPARE {"noise": {"stored": {"tested": 23, "compared": 23, "failed": 0, "mean": 0.19979666815640446, "maximum": 0.6548583001203951, "regime_flags": 0}, "rerun": {"tested": 23, "compared": 23, "failed": 0, "mean": 0.1997966681526083, "maximum": 0.6548583001203951, "regime_flags": 0}, "same_count": true, "dmean": -3.796157832525182e-12}, "back-off": {"stored": {"tested": 23, "compared": 23, "failed": 0, "mean": 397.42060151113355, "maximum": 432.42671638600586, "regime_flags": 3}, "rerun": {"tested": 23, "compared": 23, "failed": 0, "mean": 397.4206015111332, "maximum": 432.42671638600586, "regime_flags": 3}, "same_count": true, "dmean": -3.410605131648481e-13}, "both": {"stored": {"tested": 23, "compared": 21, "failed": 2, "mean": 370.3657670375592, "maximum": 945.8527866006443, "regime_flags": 11}, "rerun": {"tested": 23, "compared": 21, "failed": 2, "mean": 370.36576703755696, "maximum": 945.8527866006443, "regime_flags": 11}, "same_count": true, "dmean": -2.2168933355715126e-12}}
