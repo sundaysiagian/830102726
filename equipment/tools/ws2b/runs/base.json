@@ -1,0 +1,183 @@
+{
+ "method": "Plant-side runs of model v10 for the compressor casings (equipment 13-17): interface prices, disturbances,\nefficiency sensitivity and the loss of each casing's candidate controlled variables.\n\n    cd <repo> && OMP_NUM_THREADS=1 python3 -I equipment/tools/ws2b/v10runs.py <task> [...]\n    tasks: base | prices | dist | eta | soc | all\n\nEvery run starts from the corrected mode I optimum (model/v10/results/mode_I_released.json, loops.start(),\nPeng-Robinson via composition.choose('PR')). Each point is the plant NLP of that start point, warm-started and\nchecked with the site flash (valid = phases agree, PR liquid at the condenser outlet, model power = site power\nwithin 1 kW); a point that is not valid on the fast path is rebuilt at its operating point (loops.solve_free).\nNothing is written to model/v10/results; outputs go to equipment/tools/ws2b/runs/<task>.json.\n\nPrices (as optim/mfc/lossmap.py): one interface variable held at x* + k delta, every other operating variable of\nthe plant re-optimised, continuation outward from the optimum; J*(x) and every casing's state at each point.\nDisturbances: seawater 3 / 9 C (v10 Tsw 9 / 15 C, PLAN.md section 0), feed flow -10 / -5 / +5 / +10 %.\nSOC (steps 12): one candidate CV of one casing held at its nominal value (+- noise), every other plant variable\nre-optimised, under each disturbance; loss = J - J*(d).\n",
+ "J": 18219.952113473624,
+ "FN": 10327.52619554377,
+ "point": {
+  "src": "base",
+  "valid": true,
+  "J": 18219.952113473624,
+  "x": {
+   "F.lr": 5605.1787527830675,
+   "F.pr1": 9529.40390065035,
+   "F.pr2": 5447.048766121507,
+   "F.sr": 6110.327398779665,
+   "LR.T2": 343.57220272865,
+   "PR.Tmix": 281.4494103255834,
+   "PR1.T2": 298.0025472463454,
+   "PR2.T2": 341.3535253384075,
+   "SR1.T2": 366.61357207757777,
+   "SR2.T2": 340.5275403154577,
+   "Tng1": 253.47795070903246,
+   "Tng2": 220.82011476957058,
+   "Tng3": 187.75103161891695,
+   "Tng4": 118.15000001177368,
+   "TswOut": 285.15,
+   "lr.Ph": 20.439438091910134,
+   "lr.Pl": 2.0630152786468265,
+   "lr.Tdew": 202.775479393017,
+   "lr.Tout": 212.77547939379883,
+   "pr.Ph": 23.978678185934665,
+   "pr.Pl": 2.9085239457485645,
+   "pr.Pm": 8.561158685659647,
+   "pr1.Tdew": 261.8181144344336,
+   "pr1.Tout": 271.81811443483974,
+   "pr2.Tdew": 231.93251960553494,
+   "pr2.Tout": 241.9325196058519,
+   "sr.Ph": 60.00000000468038,
+   "sr.Pl": 2.126100492681299,
+   "sr.Pm": 30.81826991093064,
+   "sr.Tdew": 174.94297353246338,
+   "sr.Tout": 184.94297353182122
+  },
+  "units": {
+   "PR1": {
+    "T1": 241.9325196058519,
+    "P1": 2.9085239457485645,
+    "P2": 8.561158685659647,
+    "F": 5447.048766121507,
+    "T2": 298.0025472463454,
+    "W": 14.632362710393968,
+    "superheat": 10.000000000316959
+   },
+   "PR2": {
+    "T1": 281.4494103255834,
+    "P1": 8.561158685659647,
+    "P2": 23.978678185934665,
+    "F": 14976.452666771856,
+    "T2": 341.3535253384075,
+    "W": 40.855944735799596,
+    "superheat": 19.63129589114982,
+    "MPv": {
+     "T": 271.81811443483974,
+     "F": 9529.40390065035,
+     "superheat": 10.000000000406146
+    }
+   },
+   "LR": {
+    "T1": 212.77547939379883,
+    "P1": 2.0630152786468265,
+    "P2": 20.439438091910134,
+    "F": 5605.1787527830675,
+    "T2": 343.57220272865,
+    "W": 32.00000000290322,
+    "superheat": 10.000000000781824
+   },
+   "SR1": {
+    "T1": 184.94297353182122,
+    "P1": 2.126100492681299,
+    "P2": 30.81826991093064,
+    "F": 6110.327398779665,
+    "T2": 366.61357207757777,
+    "W": 40.54350661821183,
+    "superheat": 9.99999999935784
+   },
+   "SR2": {
+    "T1": 285.15,
+    "P1": 30.31826991093064,
+    "P2": 60.00000000468038,
+    "F": 6110.327398779665,
+    "T2": 340.5275403154577,
+    "W": 11.486784928178219,
+    "superheat": null
+   }
+  },
+  "motors_MWe": [
+   57.20444066617893,
+   32.98969072464249,
+   53.63947582102067
+  ],
+  "W": {
+   "PR1": 14.632362710393968,
+   "PR2": 40.855944735799596,
+   "LR": 32.00000000290322,
+   "SR1": 40.54350661821183,
+   "SR2": 11.486784928178219
+  },
+  "W_MW": 139.51859899548685
+ },
+ "shadow": {
+  "Tng4+": {
+   "dJ_dlimit": -242.124092265272,
+   "limit": 118.14999999999998,
+   "value": 118.15000000021021
+  },
+  "sr.Ph+": {
+   "dJ_dlimit": -7.577946727450856,
+   "limit": 60.0,
+   "value": 59.99999963582219
+  },
+  "pr1.superheat-": {
+   "dJ_dlimit": 7.111475515733199,
+   "limit": 10.0,
+   "value": 10.00000039404324
+  },
+  "pr2.superheat-": {
+   "dJ_dlimit": 7.593116716479794,
+   "limit": 10.0,
+   "value": 10.000000368968784
+  },
+  "lr.superheat-": {
+   "dJ_dlimit": 5.612212070363033,
+   "limit": 10.0,
+   "value": 10.000000500175815
+  },
+  "sr.superheat-": {
+   "dJ_dlimit": 27.946019691987605,
+   "limit": 10.0,
+   "value": 10.000000099540529
+  },
+  "NGPC-MP.UA+": {
+   "dJ_dlimit": -1239.923335739274,
+   "limit": 0.0,
+   "value": -2.1658279614200637e-09
+  },
+  "NGPC-LP.UA+": {
+   "dJ_dlimit": -565.4374402028106,
+   "limit": 0.0,
+   "value": -4.867435787758723e-09
+  },
+  "LCHX.UA+": {
+   "dJ_dlimit": -79.3794675788338,
+   "limit": 0.0,
+   "value": -3.524386826825321e-08
+  },
+  "SCHX.UA+": {
+   "dJ_dlimit": -163.15261897672508,
+   "limit": 0.0,
+   "value": -1.7099198501568935e-08
+  },
+  "lr.motor+": {
+   "dJ_dlimit": -32.6834394552586,
+   "limit": 32.98969072164949,
+   "value": 32.98969063891424
+  },
+  "pr.cond-": {
+   "dJ_dlimit": 218.280217852823,
+   "limit": 23.97867818828672,
+   "value": 23.978678198759315
+  }
+ },
+ "costs_per_MW": 130.59156445559643,
+ "motor": 0.97,
+ "rated_shaft": [
+  65.0,
+  32.0,
+  65.0
+ ],
+ "limit_MWe": [
+  67.01030927835052,
+  32.98969072164949,
+  67.01030927835052
+ ],
+ "eta": 0.82
+}
