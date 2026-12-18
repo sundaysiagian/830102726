@@ -330,7 +330,7 @@ def COMMON_ROWS(R, k):
         ['Speed range', '3,300–3,800 rpm (v10 point at 3,600 rpm)', 'Partial', SATE + ' "Normal operating speed"; placing v10 at 3,600 rpm is [ASUMSI]'],
         ['Discharge temperature limit', '150 °C', 'Not yet', '[ASUMSI] typical limit for seals and impeller material; not binding'],
         ['Suction superheat ≥ 10 K', '10 K', 'Partial', 'Jensen & Skogestad (2006), v10 constraint'],
-        ['Seawater range', '3 / 6 / 9 °C (v10 Tsw 9 / 12 / 15 °C)', 'Partial', 'thinkstep (2020) p. 51; 6 K cooler approach [ASUMSI] (PLAN §0)'],
+        ['Seawater range', '3 / 6 / 9 °C (v10 Tsw 9 / 12 / 15 °C)', 'Partial', 'thinkstep (2017) p. 51; 6 K cooler approach [ASUMSI] (PLAN §0)'],
         ['Measurement noise for SOC', 'flow 1 %, T 1 K, low-side P 0.2 bar, high-side P 1 bar, power 1 %', 'Partial',
          'Verheyleweghen & Jäschke benchmark levels (CONTEXT §5); power 1 % [ASUMSI]'],
         ['Suction volume for the dynamic model', f"{f(R['step12']['loops']['speed_suction_pressure']['V_s_m3'], 0)} m³", 'Not yet', '[ASUMSI] drum, header, vapour space'],

@@ -255,7 +255,7 @@
     {
      "case": "nominal",
      "noise": -0.2,
-     "valid": true,
+     "valid": false,
      "src": "fast",
      "status": "Solve_Succeeded",
      "J": 18394.52424114786,
@@ -330,7 +330,8 @@
       58.19680759087035,
       32.98969072465143,
       54.02523210354125
-     ]
+     ],
+     "outside_bounds": "held value 1.926 bar outside the v10 bounds 2-60 bar"
     },
     {
      "case": "Tsw9",
@@ -572,7 +573,8 @@
       53.82778125504804,
       32.98969072466063,
       53.75879287940858
-     ]
+     ],
+     "outside_bounds": "held value 1.926 bar outside the v10 bounds 2-60 bar"
     },
     {
      "case": "Tsw15",
@@ -739,7 +741,7 @@
     {
      "case": "Tsw15",
      "noise": -0.2,
-     "valid": true,
+     "valid": false,
      "src": "fast",
      "status": "Solve_Succeeded",
      "J": 19015.77503773821,
@@ -814,7 +816,8 @@
       62.809242546008264,
       32.989690724737486,
       54.317131830445256
-     ]
+     ],
+     "outside_bounds": "held value 1.926 bar outside the v10 bounds 2-60 bar"
     },
     {
      "case": "feed-10",
@@ -845,7 +848,7 @@
     {
      "case": "feed-10",
      "noise": -0.2,
-     "valid": null,
+     "valid": false,
      "src": "fast-case",
      "status": "Restoration_Failed",
      "J": null,
@@ -853,7 +856,8 @@
      "restart": null,
      "active": null,
      "units": null,
-     "motors_MWe": null
+     "motors_MWe": null,
+     "outside_bounds": "held value 1.926 bar outside the v10 bounds 2-60 bar"
     },
     {
      "case": "feed+10",
@@ -952,7 +956,7 @@
     {
      "case": "feed+10",
      "noise": -0.2,
-     "valid": true,
+     "valid": false,
      "src": "fast",
      "status": "Solve_Succeeded",
      "J": 21008.265108235377,
@@ -1027,7 +1031,8 @@
       67.01030928489249,
       32.98969072487451,
       65.84536187489111
-     ]
+     ],
+     "outside_bounds": "held value 1.926 bar outside the v10 bounds 2-60 bar"
     }
    ]
   },
@@ -6793,7 +6798,7 @@
     {
      "case": "nominal",
      "noise": 1.0,
-     "valid": true,
+     "valid": false,
      "src": "fast",
      "status": "Solve_Succeeded",
      "J": 18212.380745506558,
@@ -6868,7 +6873,8 @@
       56.88915126603849,
       32.98969072463259,
       53.89499463783197
-     ]
+     ],
+     "outside_bounds": "held value 61.000 bar outside the v10 bounds 2-60 bar"
     },
     {
      "case": "nominal",
@@ -7034,7 +7040,7 @@
     {
      "case": "Tsw9",
      "noise": 1.0,
-     "valid": true,
+     "valid": false,
      "src": "fast-case",
      "status": "Solve_Succeeded",
      "J": 17634.984759646846,
@@ -7109,7 +7115,8 @@
       52.7659300397016,
       32.989690724558095,
       53.46008382752818
-     ]
+     ],
+     "outside_bounds": "held value 61.000 bar outside the v10 bounds 2-60 bar"
     },
     {
      "case": "Tsw9",
@@ -7275,7 +7282,7 @@
     {
      "case": "Tsw15",
      "noise": 1.0,
-     "valid": true,
+     "valid": false,
      "src": "fast",
      "status": "Solve_Succeeded",
      "J": 18822.548923104216,
@@ -7350,7 +7357,8 @@
       61.26210311456124,
       32.98969072468532,
       54.33888805005423
-     ]
+     ],
+     "outside_bounds": "held value 61.000 bar outside the v10 bounds 2-60 bar"
     },
     {
      "case": "Tsw15",
@@ -7592,7 +7600,8 @@
       44.96604118794953,
       32.98969072370742,
       47.61498242282854
-     ]
+     ],
+     "outside_bounds": "held value 61.000 bar outside the v10 bounds 2-60 bar"
     },
     {
      "case": "feed-10",
@@ -7758,7 +7767,7 @@
     {
      "case": "feed+10",
      "noise": 1.0,
-     "valid": true,
+     "valid": false,
      "src": "fast",
      "status": "Solve_Succeeded",
      "J": 20799.76097091525,
@@ -7834,7 +7843,8 @@
       67.01030928479824,
       32.989690724849595,
       64.1993695034293
-     ]
+     ],
+     "outside_bounds": "held value 61.000 bar outside the v10 bounds 2-60 bar"
     },
     {
      "case": "feed+10",

@@ -21,15 +21,15 @@ Suction state: vapour, superheat 19.63 K above the dew point at 8.561 bar a (dew
 |---|---|---|---|---|---|---|---|---|
 | S11 | Discharge kompresor PR | pr-c1 | 68.20 | 23.979 | 14,976.4 | 506.7 | V | 14.52 |
 
-Closure on the stream map: mass 5.7e-14 kg/s; energy (F h out − Σ F h in − W) -0.090 kW. Shaft power 40.856 MW, motor electric power 42.120 MWe at η_motor 0.97.
+Closure on the stream map: mass 5.7e-14 kg/s; energy (F h out − Σ F h in − W) -0.090 kW. Shaft power 40.856 MW, motor electric power 42.120 MWe at η_motor 0.97 [ASUMSI].
 
 ## 3. Model
 
 Isentropic compression with a constant isentropic efficiency, Peng–Robinson (same equations as v10, `optim/mfc/mfc.py` `comp`):
 
-- s(T₂ₛ, P₂, z) = s(T₁, P₁, z); h₂ = h₁ + (h₂ₛ − h₁)/ηₛ; W = F (h₂ − h₁); P_e = W / 0.97;
+- s(T₂ₛ, P₂, z) = s(T₁, P₁, z); h₂ = h₁ + (h₂ₛ − h₁)/ηₛ; W = F (h₂ − h₁); P_e = W / 0.97 [ASUMSI];
 - suction volume Q₁ = F Z₁ R T₁ / P₁; polytropic head (Schultz 1962, correction factor 1) n = ln(P₂/P₁)/ln(v₁/v₂), H_p = n/(n−1)(P₂v₂ − P₁v₁)/M;
-- cost of electricity CE = 130.59 USD/h per MW shaft (plant.costs: fuel 9 USD/MMBtu, CO₂ 86.69 EUR/t × 1.10, η_GT 0.42, η_motor 0.97).
+- cost of electricity CE = 130.59 USD/h per MW shaft (plant.costs: fuel 9 USD/MMBtu [ASUMSI], CO₂ 86.69 EUR/t × 1.10, η_GT 0.42 NTNU TEP10 slides, η_motor 0.97 [ASUMSI]).
 
 | Quantity | This casing | v10 / source |
 |---|---|---|
@@ -219,7 +219,7 @@ Status: **Confirmed** = a source quote matches the number and its use; **Partial
 | 14 | Speed range | 3,300–3,800 rpm (v10 point at 3,600 rpm) | Partial | Bernocchi et al. (2007), Simulating Snøhvit Compressors: Part One, LNG Industry, Autumn 2007, Table 1 (context/papers/hammerfest-plant-sources.md) "Normal operating speed"; placing v10 at 3,600 rpm is [ASUMSI] |
 | 15 | Discharge temperature limit | 150 °C | Not yet | [ASUMSI] typical limit for seals and impeller material; not binding |
 | 16 | Suction superheat ≥ 10 K | 10 K | Partial | Jensen & Skogestad (2006), v10 constraint |
-| 17 | Seawater range | 3 / 6 / 9 °C (v10 Tsw 9 / 12 / 15 °C) | Partial | thinkstep (2020) p. 51; 6 K cooler approach [ASUMSI] (PLAN §0) |
+| 17 | Seawater range | 3 / 6 / 9 °C (v10 Tsw 9 / 12 / 15 °C) | Partial | thinkstep (2017) p. 51; 6 K cooler approach [ASUMSI] (PLAN §0) |
 | 18 | Measurement noise for SOC | flow 1 %, T 1 K, low-side P 0.2 bar, high-side P 1 bar, power 1 % | Partial | Verheyleweghen & Jäschke benchmark levels (CONTEXT §5); power 1 % [ASUMSI] |
 | 19 | Suction volume for the dynamic model | 150 m³ | Not yet | [ASUMSI] drum, header, vapour space |
 | 20 | Drive and transmitter delays; recycle valve; power dynamics | 1.0 + 0.5 s; τ 1.0 s, θ 0.3 s; τ 2.0 s, θ 0.5 s | Not yet | [ASUMSI] |

@@ -170,7 +170,7 @@
     {
      "case": "nominal",
      "noise": -0.2,
-     "valid": true,
+     "valid": false,
      "src": "fast",
      "status": "Solve_Succeeded",
      "J": 18348.346575599477,
@@ -244,7 +244,8 @@
       59.82106826489461,
       32.98969072464329,
       52.036431491819435
-     ]
+     ],
+     "outside_bounds": "held value 1.863 bar outside the v10 bounds 2-60 bar"
     },
     {
      "case": "Tsw9",
@@ -411,7 +412,7 @@
     {
      "case": "Tsw9",
      "noise": -0.2,
-     "valid": true,
+     "valid": false,
      "src": "fast-case",
      "status": "Solve_Succeeded",
      "J": 17763.580394578195,
@@ -485,7 +486,8 @@
       55.37917058071359,
       32.98969072456524,
       51.86201467272774
-     ]
+     ],
+     "outside_bounds": "held value 1.863 bar outside the v10 bounds 2-60 bar"
     },
     {
      "case": "Tsw15",
@@ -652,7 +654,7 @@
     {
      "case": "Tsw15",
      "noise": -0.2,
-     "valid": true,
+     "valid": false,
      "src": "fast",
      "status": "Solve_Succeeded",
      "J": 18967.400094554807,
@@ -726,7 +728,8 @@
       64.53949235733991,
       32.989690724697404,
       52.20499613200081
-     ]
+     ],
+     "outside_bounds": "held value 1.863 bar outside the v10 bounds 2-60 bar"
     },
     {
      "case": "feed-10",
@@ -892,7 +895,7 @@
     {
      "case": "feed-10",
      "noise": -0.2,
-     "valid": null,
+     "valid": false,
      "src": "fast-case",
      "status": "Error_In_Step_Computation",
      "J": null,
@@ -900,7 +903,8 @@
      "restart": null,
      "active": null,
      "units": null,
-     "motors_MWe": null
+     "motors_MWe": null,
+     "outside_bounds": "held value 1.863 bar outside the v10 bounds 2-60 bar"
     },
     {
      "case": "feed+10",
@@ -1000,7 +1004,7 @@
     {
      "case": "feed+10",
      "noise": -0.2,
-     "valid": null,
+     "valid": false,
      "src": "fast",
      "status": "Maximum_Iterations_Exceeded",
      "J": null,
@@ -1008,7 +1012,8 @@
      "restart": null,
      "active": null,
      "units": null,
-     "motors_MWe": null
+     "motors_MWe": null,
+     "outside_bounds": "held value 1.863 bar outside the v10 bounds 2-60 bar"
     }
    ]
   },

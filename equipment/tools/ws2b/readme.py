@@ -60,16 +60,16 @@ def write(k):
     s += table(['Stream', 'Name', 'To', 'T (°C)', 'P (bar a)', 'F (mol/s)', 'm (kg/s)', 'Phase', 'Q (m³/s)'], rows)
     c = b['closure']
     s += (f"Closure on the stream map: mass {c['mass_kg_s']:.1e} kg/s; energy (F h out − Σ F h in − W) {c['energy_MW'] * 1000:.3f} kW. "
-          f"Shaft power {f(v['W'], 3)} MW, motor electric power {f(m['Pe_MWe'], 3)} MWe at η_motor 0.97.\n\n")
+          f"Shaft power {f(v['W'], 3)} MW, motor electric power {f(m['Pe_MWe'], 3)} MWe at η_motor 0.97 [ASUMSI].\n\n")
     # step 3
     S3 = R['step3']
     mp = S3['map']
     s += '## 3. Model\n\n'
     s += ("Isentropic compression with a constant isentropic efficiency, Peng–Robinson (same equations as v10, `optim/mfc/mfc.py` `comp`):\n\n"
-          "- s(T₂ₛ, P₂, z) = s(T₁, P₁, z); h₂ = h₁ + (h₂ₛ − h₁)/ηₛ; W = F (h₂ − h₁); P_e = W / 0.97;\n"
+          "- s(T₂ₛ, P₂, z) = s(T₁, P₁, z); h₂ = h₁ + (h₂ₛ − h₁)/ηₛ; W = F (h₂ − h₁); P_e = W / 0.97 [ASUMSI];\n"
           "- suction volume Q₁ = F Z₁ R T₁ / P₁; polytropic head (Schultz 1962, correction factor 1) n = ln(P₂/P₁)/ln(v₁/v₂), "
           "H_p = n/(n−1)(P₂v₂ − P₁v₁)/M;\n"
-          "- cost of electricity CE = 130.59 USD/h per MW shaft (plant.costs: fuel 9 USD/MMBtu, CO₂ 86.69 EUR/t × 1.10, η_GT 0.42, η_motor 0.97).\n\n")
+          "- cost of electricity CE = 130.59 USD/h per MW shaft (plant.costs: fuel 9 USD/MMBtu [ASUMSI], CO₂ 86.69 EUR/t × 1.10, η_GT 0.42 NTNU TEP10 slides, η_motor 0.97 [ASUMSI]).\n\n")
     s += table(['Quantity', 'This casing', 'v10 / source'], [
         ['Shaft power W (MW)', f(m['W_MW'], 4), f(v['W'], 4) + ' (v10); model − v10 = ' + f(S3['W_model_minus_v10_kW'], 3) + ' kW'],
         ['Discharge T₂ (°C)', f(m['T2'] - K0, 2), f(v['T2'] - K0, 2) + ' (v10)'],
