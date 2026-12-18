@@ -290,6 +290,10 @@ def run(k):
     soc = []
     for cv, d in S.items():
         rows = [dict(r) for r in d['rows']]
+        for r in rows:
+            # a held pressure outside the v10 bounds 2-60 bar (SR discharge <= 60 bar) violates a plant limit: not a feasible point
+            if not any(ch in cv for ch in '/:+') and cv.split('.')[-1] in ('Ph', 'Pm', 'Pl') and r.get('noise') is not None and not (2.0 - 1e-6 <= d["c0"] + r["noise"] <= 60.0 + 1e-6):
+                r['loss'] = None; r['valid'] = False; r['status'] = 'beyond the 60 bar limit'
         for r in rows:          # IPOPT stopped at its acceptable tolerance: not counted as an optimum
             if r.get('status') == 'Solved_To_Acceptable_Level': r['loss'] = None; r['valid'] = False
             # LNG colder than -155 C is never optimal: a point without Tng4 at its bound is a poor local solution
@@ -307,16 +311,17 @@ def run(k):
             rr = [r for r in rows if r.get('noise') is not None and np.sign(r['noise']) == sg]
             side[sg] = (sum(1 for r in rr if r.get('loss') is None), len(rr))
         bo = None
+        LIMIT = {'W:LR': 1, 'sr.Ph': 1, 'pr.Ph': -1}      # CVs that sit on an active plant limit at the base (motor, 60 bar, pr.cond)
         for sg in (1, -1):
-            if side[sg][1] and side[sg][0] == side[sg][1] and side[-sg][0] < side[-sg][1]:
+            if LIMIT.get(cv) == sg:
                 cases = {}
                 for r in rows:
                     if r.get('loss') is None: continue
                     cases.setdefault(r['case'], {})[0 if r['noise'] == 0 else int(np.sign(r['noise']))] = r['loss']
-                per = {c: dict(at_backoff=v[-sg], extrapolated_2sigma=2 * v[-sg] - v[0]) for c, v in cases.items() if -sg in v and 0 in v}
-                if per:
-                    bo = dict(limit_side='upper' if sg > 0 else 'lower', per_case=per, worst_at_backoff=max(x['at_backoff'] for x in per.values()),
-                              worst_with_noise_extrapolated=max(x['extrapolated_2sigma'] for x in per.values()))
+                pcs = {c: dict(at_backoff=v[-sg], extrapolated_2sigma=2 * v[-sg] - v[0]) for c, v in cases.items() if -sg in v and 0 in v}
+                if pcs:
+                    bo = dict(limit_side='upper' if sg > 0 else 'lower', per_case=pcs, worst_at_backoff=max(x['at_backoff'] for x in pcs.values()),
+                              worst_with_noise_extrapolated=max(x['extrapolated_2sigma'] for x in pcs.values()))
         soc.append(dict(cv=cv, c0=d['c0'], sigma=d['sigma'], worst=max(L) if L else None, mean=float(np.mean(L)) if L else None, backoff=bo,
                         n_valid=len(L), n_total=len(rows), invalid=inval, negative=neg,
                         worst_noise_free=max([r['loss'] for r in rows if r.get('loss') is not None and r.get('noise') == 0] or [None]) if L else None,

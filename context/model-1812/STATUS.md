@@ -4,7 +4,7 @@ One section per workstream, written by its agent with `bin/status.py`.
 
 ## WS1
 
-_18 Dec 08:55 UTC_ Milestone 1 (commit dc9d1f3): FF-1/2/3 make-up balance inside the v10 NLP (compositions + make-up weights as variables, +-0.1 box, pr.cond -> pr.b0 guard). Case A (P&ID sources only, composition held after a move): J* free = J* fixed (18,220.06 with the same 0.001 K guard; v10 18,219.95), every make-up and light-end vent direction raises J (FF-3 +10.3, FF-1 +0.96, FF-2 ~+1 USD/h per 0.1 % exchange). Case B hold (C2/C3/N2 [ASUMSI]): 18,056.70, dJ -163.25 USD/h = equipment/06 joint optimum. Case B steady (continuous make-up against loss): -30.7 so far (NG make-up brings N2 into LR and C3 into SR), multistart pending. results/ws1/composition_states.json committed for WS5. Next: SOC with composition free, multistart, grid, seawater check.
+_18 Dec 09:52 UTC_ Milestone 2 (commit d08be00). Case B hold (C2/C3/N2 make-up [ASUMSI]): J* 18,056.70, dJ -163.25 USD/h vs v10 (= equipment/06 joint), 6/7 multistarts at 18,056.6989, 39 valid grid-section points all >= +0.007 USD/h. Case A (P&ID sources): dJ 0 (all FF directions raise J: FF-3 +10.3, FF-1 +0.93, FF-2 +1.29 USD/h per 0.1 %); with an SR light-end vent -33.7 USD/h (vent removes N2). Case B steady (continuous make-up; NG brings N2 into LR, C3 into SR): -30.7/-31.3. SOC with composition free at the B-hold optimum: k = 6 (5 composition, 1 fast; lr.Pl, sr.Pl, RPC-MP.UA newly active); full H 0.87 USD/h, best 6 single CVs [F.pr1, PR.Tmix, SR1.T2, lr.w.C2, lr.w.C3, sr.w.C2] 9.7; constant R nonlinear loss 10.8 / 5.0 (seawater 3 / 9 C), 9.6 (feed -3 %). composition_states.json updated. Next: feed +3 % check, B-steady multistart finish, write-up.
 
 ## WS2a
 

@@ -10,7 +10,9 @@ OGJ = "Mosbergvik (2007), Oil & Gas Journal 105(14): 127,000 kW for 4.3 Mtpa"
 
 
 def f(x, d=2):
-    return '—' if x is None else f'{x:,.{d}f}'
+    if x is None: return '—'
+    s = f'{x:,.{d}f}'
+    return s.lstrip('-') if not s.strip('-0.,') else s
 
 
 def soc_best(R):
@@ -254,7 +256,35 @@ def notes(k, R):
                  'SR1': "P_SR,m is a free direction of the plant; the unit optimum (with the inlet response) is the plant optimum.",
                  'SR2': "P_SR,h is set by the plant: the 60 bar limit is active."}[k]
     N['opt'] = opt_text(R, plant_set, k)
-    N['soc'] = soc_line()
+    C12 = {x['cv']: x for x in R['step12']['candidates']}
+
+    def cw(cv, key='worst'):
+        x = C12.get(cv); return None if x is None else x.get(key)
+    extra = {
+        'PR1': (f" For the PR train the casing's own candidates that stay valid include P_PR,m (also the MP evaporator pressure, a free "
+                f"direction): worst {f(cw('pr.Pm'), 1)} USD/h, set by feed −10 % where the optimal P_PR,m moves by about 1 bar."),
+        'PR2': (" P_PR,h is at the condensation limit pr.cond, and that limit moves with the seawater temperature (warmer seawater needs a "
+                f"higher condensing pressure): P_PR,h held at its nominal value is infeasible at seawater 9 °C and loses "
+                f"{f(C12.get('pr.Ph', {}).get('per_case_worst', {}).get('Tsw9'), 0)} USD/h at 3 °C. The active constraint itself is the CV: "
+                "keep the PR just fully condensed at the condenser outlet (subcooling or bubble-point margin at the accumulator, with the "
+                "back-off of its measurement error priced by pr.cond, 218 USD/h per bar), not a fixed pressure."),
+        'LR': (" The LR casing's DOF is used by the active motor limit in every case: the CV is the LR shaft power at its limit, held by "
+               f"the power limiter. Backed off by the 1 % power error (0.32 MW) it costs {f(C12.get('W:LR', {}).get('per_case_worst', {}).get('nominal'), 1)} USD/h "
+               f"at the base (v10 shadow price 32.7 USD/h per MWe × 0.33 MWe) and at most {f((C12.get('W:LR', {}).get('backoff') or {}).get('worst_at_backoff'), 1)} USD/h "
+               "over the cases (feed +10 %). Every other casing candidate is held with the motor limit still active in the plant, so it "
+               "uses one more plant DOF: LR.T2, the best of them, loses at most "
+               f"{f(cw('LR.T2'), 1)} USD/h (feed −10 %, where the held LR.T2 pulls the motor off its limit). The motor limit stays the "
+               "casing's CV; LR.T2 is a candidate only for a remaining plant DOF (WS4)."),
+        'SR1': (f" The SR1 discharge temperature (also the intercooler inlet) is the best casing CV (worst {f(cw('SR1.T2'), 2)} USD/h): SR1.T2 is "
+                f"one of the plant's free directions; P_SR,m is close ({f(cw('sr.Pm'), 2)} USD/h)."),
+        'SR2': (" P_SR,h is at its 60 bar limit in every case: the active constraint is the CV (discharge pressure controller), with the "
+                f"back-off of the 1 bar high-side error costing about 7.6 USD/h (v10 shadow price of sr.Ph); "
+                f"at the backed-off setpoint the worst loss over the cases is {f((C12.get('sr.Ph', {}).get('backoff') or {}).get('worst_at_backoff'), 1)} USD/h "
+                "at feed +10 %, where the PR and LR motors are both at their limits and the SR cycle carries the extra duty, so each bar "
+                "of SR discharge pressure is worth far more than at the base (a rebuilt solve gives the same point). "
+                "The SR flow ratio to the feed is evaluated on equipment 16 (same train flow)."),
+    }[k]
+    N['soc'] = soc_line(extra)
     N['rows'] = lambda R_: unit_rows(k, R_)
     return N
 

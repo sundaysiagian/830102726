@@ -15,7 +15,8 @@ K0 = 273.15
 def f(x, d=2):
     if x is None: return '—'
     if isinstance(x, str): return x
-    return f'{x:,.{d}f}'
+    s = f'{x:,.{d}f}'
+    return s.lstrip('-') if not s.strip('-0.,') else s
 
 
 def table(head, rows):

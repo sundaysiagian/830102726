@@ -116,7 +116,7 @@ class Plant:
     def value(self, name, z, ctx=None):
         return (ctx or self.ctx0).value(name, z)
 
-    def solve(self, d=(0., 0., 0., 0.), hold=None, x0=None, rebuild=True, ctx=None):
+    def solve(self, d=(0., 0., 0., 0.), hold=None, x0=None, rebuild=True, ctx=None, allow_beyond=False):
         """Plant optimum under disturbance d = (feed fraction, dTsw K, dTin K, N2 shift), with hold = {expr: value}.
         Fast path first; a variable-only hold that is not valid there is rebuilt at its operating point. With ctx
         (a model rebuilt at the disturbed point) the disturbance is already inside the model: d is used only for
@@ -128,6 +128,8 @@ class Plant:
         l, h = P.bounds(dd)
         a = P.nn
         for k_ in hold:                                   # plain variables: held through their bounds (no new solver)
+            if k_ in C.xn and not (P.lo[C.xn.index(k_)] - 1e-9 <= hold[k_] <= P.hi[C.xn.index(k_)] + 1e-9) and not allow_beyond:
+                return None, dict(src='skip', status='beyond the variable bound', ok=False, valid=False, d=list(d), hold=hold)
             if k_ in C.xn:
                 i = C.xn.index(k_); l[i] = h[i] = hold[k_]
         names = [k_ for k_ in hold if k_ not in C.xn]     # expressions: extra equality rows
@@ -201,7 +203,7 @@ def task_prices(PL, only=None):
         for sgn in (1, -1):
             zf = PL.P.x0
             for k in sorted([k for k in ks if k * sgn > 0], key=abs):
-                z, rec = PL.solve(hold={var: x0 + k * delta}, x0=zf)
+                z, rec = PL.solve(hold={var: x0 + k * delta}, x0=zf, allow_beyond=True)
                 rec = clean(rec); rec.update(k=k, v=x0 + k * delta)
                 rows.append(rec)
                 print('price', var, k, rec.get('src'), rec.get('valid'), round(rec.get('J', float('nan')), 3), flush=True)
@@ -359,6 +361,46 @@ def task_socfix(PL, only=None):
                     dump('socfix_' + fsoc.stem[4:] + ('_' + '_'.join(only) if only else ''), {u: res[u] for u in units})
 
 
+def task_recheck(PL, only=None):
+    """Third pass: a valid held point whose loss is far above its mirror point (same case, opposite noise), or a noise-free
+    point that costs more than both noisy points, may be a poor
+    local solution. Each such plain-variable hold is solved again by rebuilding v10; the lower objective is kept."""
+    D = dict(SOCD)
+    out = {}
+    for fsoc in sorted(OUT.glob('soc_*.json')) + sorted(OUT.glob('socfix_*.json')):
+        if 'recheck' in fsoc.name: continue
+        res = json.loads(fsoc.read_text())
+        for unit in res:
+            if unit == '_optimum' or (only and unit not in only): continue
+            for cv, dcv in res[unit].items():
+                out.setdefault(unit, {}).setdefault(cv, dcv)
+                out[unit][cv] = dcv          # socfix files come later and carry the rebuilt rows
+    opt = json.loads(sorted(OUT.glob('soc_*.json'))[0].read_text())['_optimum']
+    done = {}
+    for unit in out:
+        for cv, dcv in out[unit].items():
+            if cv not in PL.xn: continue
+            rows = dcv['rows']
+            for i, r in enumerate(rows):
+                if not r.get('valid') or r.get('loss') is None or r.get('noise') is None: continue
+                if r['noise']:
+                    mir = [q for q in rows if q['case'] == r['case'] and q.get('noise') == -r['noise'] and q.get('valid') and q.get('loss') is not None]
+                    if not mir or r['loss'] <= 3.0 * abs(mir[0]['loss']) + 5.0: continue
+                else:            # the nominal hold should not cost more than both noisy holds
+                    nb = [q['loss'] for q in rows if q['case'] == r['case'] and q.get('noise') and q.get('valid') and q.get('loss') is not None]
+                    if len(nb) < 2 or r['loss'] <= min(nb) + 5.0: continue
+                key = (cv, r['case'], round(dcv['c0'] + r['noise'], 9))
+                if key not in done:
+                    done[key] = PL.solve(d=D[r['case']], hold={cv: dcv['c0'] + r['noise']}, rebuild=True)[1]
+                rec = done[key]
+                print('recheck', unit, cv, r['case'], r['noise'], r['loss'], rec.get('valid'), rec.get('J'), flush=True)
+                if rec.get('valid') and rec.get('status') != 'Solved_To_Acceptable_Level' and rec['J'] < r['J'] - 1e-6:
+                    rows[i] = dict(case=r['case'], noise=r['noise'], valid=True, src=rec.get('src'), status=rec.get('status'),
+                                   J=rec['J'], loss=rec['J'] - opt[r['case']]['J'], restart='recheck', active=rec.get('active'),
+                                   units=rec.get('units'), motors_MWe=rec.get('motors_MWe'), first_pass_loss=r['loss'])
+                dump('socfix_zz_recheck' + ('_' + '_'.join(only) if only else ''), out)
+
+
 if __name__ == '__main__':
     t0 = time.perf_counter()
     task = sys.argv[1]
@@ -366,7 +408,7 @@ if __name__ == '__main__':
     PL = Plant()
     print('plant ready', round(time.perf_counter() - t0, 1), 's', PL.J0, flush=True)
     if task == 'all' and not only: only = list(CVS)
-    for t in (['base', 'prices', 'dist', 'eta', 'soc', 'socfix'] if task == 'all' else [task]):
+    for t in (['base', 'prices', 'dist', 'eta', 'soc', 'socfix', 'recheck'] if task == 'all' else [task]):
         dict(base=task_base, prices=lambda P: task_prices(P, only), dist=task_dist, eta=task_eta, soc=lambda P: task_soc(P, only),
-             socfix=lambda P: task_socfix(P, only))[t](PL)
+             socfix=lambda P: task_socfix(P, only), recheck=lambda P: task_recheck(P, only))[t](PL)
         print('done', t, round(time.perf_counter() - t0, 1), 's', flush=True)

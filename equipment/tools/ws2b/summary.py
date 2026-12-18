@@ -7,7 +7,9 @@ from steps import UNIT, ROOT
 
 
 def f(x, d=2):
-    return '—' if x is None else f'{x:,.{d}f}'
+    if x is None: return '—'
+    s = f'{x:,.{d}f}'
+    return s.lstrip('-') if not s.strip('-0.,') else s
 
 
 rows = []
@@ -25,8 +27,8 @@ for k, U in UNIT.items():
                  f(a.get('P2'), 3) + ' (' + (', '.join(a.get('active', [])) or 'interior') + f", {f(T.get('fixed_inlet', {}).get('plant_cost_of_unit_optimum_USD_h'), 1)} USD/h)",
                  f(ir.get('P2'), 4) + ' vs ' + f(v['P2'], 4) + (' (' + ', '.join(ir.get('active', [])) + ')' if ir.get('active') else ''),
                  (f"{best['cv']}: {f(best['worst'], 2)}" if best else '—') +
-                 ('; at a limit: ' + ', '.join(f"{x['cv']} {f(x['backoff']['worst_with_noise_extrapolated'], 2)}" for x in bo) if bo else '')])
+                 ('; at a limit, backed off one noise step: ' + ', '.join(f"{x['cv']} {f(x['backoff']['worst_at_backoff'], 1)} (base {f(x['backoff']['per_case']['nominal']['at_backoff'], 1)})" for x in bo) if bo else '')])
 head = ['Casing', 'W (MW)', 'H_p (kJ/kg)', 'Q₁ (m³/s)', 'N (rpm) / surge margin (%) [map ASUMSI]', 'Plant J*(P₂): slope / curvature',
-        'Unit optimum, fixed inlet (active, plant cost)', 'Unit optimum with inlet response vs plant (bar a)', 'Best CV: worst loss (USD/h)']
+        'Unit optimum, fixed inlet (active, plant cost)', 'Unit optimum with inlet response vs plant (bar a)', 'Best CV: worst loss over the cases (USD/h)']
 print('| ' + ' | '.join(head) + ' |\n|' + '|'.join('---' for _ in head) + '|')
 for r in rows: print('| ' + ' | '.join(r) + ' |')
