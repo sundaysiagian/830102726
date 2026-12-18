@@ -692,6 +692,7 @@ templates in `course/templates/`):
 - **Open for Pak Risvan:** FF-3 "from System 27" content (A1); motor ratings shaft or electrical (A15); C2/C3 from
   System 26 and N2 from the air separation unit as refrigerant make-up; the outlet of each loop.
 - 17 Dec 2026: B200–B300 presented; supervisor feedback in context/feedback/2026-12-17-presentasi-b200-b300-catatan.md, summary in context/decisions.md (17 Dec)
+- 18 Dec 2026: product reframed as an SOC test bench (two boards, real signals); brief in context/decisions-2026-12-18-testbench.md; B200–B300 deck 18 Dec, submission 20 Dec
 
 ## 16. File map
 

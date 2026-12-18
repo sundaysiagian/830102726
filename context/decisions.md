@@ -392,3 +392,9 @@ Notes verbatim in `context/feedback/2026-12-17-presentasi-b200-b300-catatan.md`;
 - Separate Pak Risvan's research (simulation) from the team's prototype.
 - Slides: B100 recap at most 5 slides (problem formulation, needs, constraint analysis, solution alternatives).
   Diagrams: data on the arrows, systems in the boxes.
+
+## 18 Dec 2026 — the capstone product becomes an SOC test bench
+- GOY, after the 17 Dec notes: the product is a two-board hardware test bench (plant board with a reduced System 25 model,
+  controller board running the SOC structure with FF-1/2/3) that measures how much SOC saving survives on real controller
+  hardware. Model v10 and the robust SOC are inputs (Pak Risvan's research side), not the product; not changed for B200–B300.
+- Full brief and reasons: `context/decisions-2026-12-18-testbench.md`. Pak Risvan's validation of the reframing: pending.
