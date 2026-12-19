@@ -210,3 +210,21 @@ Asked by GOY: every spec about the hardware comes first, the model specs last. B
 | S43 | S28 |
 | S44 | S29 |
 | S45 | S30 |
+
+## Draft 25 (19 Dec)
+
+GOY's language round, plus a council check of whether the plan is feasible.
+- Language: every slide and speaker note was rewritten against `GAYA-BAHASA.md` (GOY's rules and a glossary), the humanizer-id skill, and the Bahasa Indonesia audit of draft 24. Common technical nouns stay in English (noise, overshoot, steady-state error, logic analyzer, frame, ground, datasheet, enclosure, board, link), with no calques. "langkah", "kesetiaan model", "Ulangan", "mentah" and "pemangku kepentingan" are all gone. WhatsApp, meeting and team-note sources now read "Catatan bimbingan". The space before % is removed throughout. Three reader passes were run (first-year, final-year EE, PhD), with about 130 findings applied.
+- Title slide: "B200 dan B300" only; the draft number and the description lines are removed.
+- "Terpilih" is green (OK) on slides 5, 17 and 24.
+- Level 0 and level 1 (slides 16 and 18) now share one frame: the same inputs, outputs and system box, with level 1 opening the box. All arrows meet the box. The code is in `diag.py`.
+- Parts that can be bought locally, from the council plus a Tokopedia check:
+  - MCP4728 (import only) is replaced by 6× MCP4725 (4 on the board kilang across I2C buses 1 and 0, 2 on the ESP32). CONV, ERRB (adds a VDD-reference drift line), REFS[16] and PINS are updated.
+  - The op-amp is MCP6002/LMV358 from Jaya Plaza; LM358 is not allowed.
+  - Real prices are used for ADS1115, MAX3485, OLED and microSD. The logic analyzer is borrowed from the lab, and the spare ESP32 is bought only if a board fails.
+  - Cash total Rp1.412.480 (cap Rp1,5 juta).
+  - New slide 60, Lampiran O "Tempat membeli komponen", gives shop links T1–T11, with Jaya Plaza for the rest.
+  - Two new risks: the dynamic model from v10 slips (trigger: end of L3), and I2C I/O eats the S01 budget.
+- The website `src/hil.js` uses "panel depan", and the panel labels read NOISE and VALVE MACET. The deck images are re-rendered.
+- The council transcript, HTML report and BOM link research are in `council/`.
+- Open points for the team (these are facts, so they were not edited): the open-circuit pull-down reads 0 V, which is inside the range (slides 50–51); slide 25 says 2,0 mV but its table gives 3,24 mV; thermal is ≤ 10 K vs ≈ 18 K without the fan (slides 46 and 52); 147,9 vs 281,4 USD/jam (slides 38 and 40); the 11 ms latency vs the averaging window (slide 43); ref [25] for HIL prices; and the council items needing a decision: Δt 10 ms vs 50–100 ms, RS-485 vs UART, and ~15–20 must-pass specs.

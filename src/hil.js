@@ -1,4 +1,4 @@
-/* Alat uji HIL: kotak, pelat depan, ventilasi. One geometry table drives the 3D view, the drawings and the checks. mm everywhere. */
+/* Alat uji HIL: kotak, panel depan, ventilasi. One geometry table drives the 3D view, the drawings and the checks. mm everywhere. */
 (function () {
   'use strict';
   const A = '[ASUMSI]';
@@ -13,11 +13,11 @@
     { id: 'jetson', name: 'Jetson Orin Nano Super Dev Kit', role: 'M2 papan kilang', x: 137, y: 85, z: IN.z0 + STAND, dx: 100, dy: 79, dz: 21, col: 0x2f3b33, src: 'ukuran 100 × 79 × 21 mm [29]; dudukan 6 mm ' + A, ex: [0, 45, 0] },
     { id: 'esp32', name: 'ESP32-DevKitC V4', role: 'M3 papan pengendali', x: 15, y: 150, z: IN.z0 + STAND, dx: 54.4, dy: 27.9, dz: 13, col: 0x22324a, src: '54,4 × 27,9 mm, tinggi dengan soket 13 mm ' + A, ex: [0, 35, 0] },
     { id: 'm4', name: 'PCB M4 rantai sinyal (ADC/DAC)', role: 'placeholder 100 cm², sisi masuk udara', x: 8, y: 34, z: IN.z0 + STAND, dx: 100, dy: 100, dz: 16, col: 0x5f8f5a, pcb: true, src: '100 × 100 mm = 100 cm² [BOM]; tinggi komponen 16 mm ' + A, ex: [0, 28, 0] },
-    { id: 'm5', name: 'PCB M5 panel gangguan', role: 'placeholder 100 cm², tegak di belakang pelat depan', x: 55, y: 15, z: 4, dx: 140, dy: 12, dz: 71.4, col: 0x5f8f5a, pcb: true, src: '140 × 71,4 mm = 100 cm² [BOM]; tebal dengan komponen 12 mm ' + A, ex: [0, 0, 45] }
+    { id: 'm5', name: 'PCB M5 panel gangguan', role: 'placeholder 100 cm², tegak di belakang panel depan', x: 55, y: 15, z: 4, dx: 140, dy: 12, dz: 71.4, col: 0x5f8f5a, pcb: true, src: '140 × 71,4 mm = 100 cm² [BOM]; tebal dengan komponen 12 mm ' + A, ex: [0, 0, 45] }
   ];
   const P = Object.fromEntries(PARTS.map(p => [p.id, p]));
 
-  // Front panel (pelat depan): x from the left edge, z from the bottom edge, seen from the front.
+  // Front panel (panel depan): x from the left edge, z from the bottom edge, seen from the front.
   const OLED = { w: 26, h: 15, mod: 27, mh: 11.5, mhd: 2.2 }; // window, module, M2 hole offset, hole Ø (all [ASUMSI])
   const FP = [
     { id: 'D1', k: 'oled', x: 27.5, z: 60, t: 'LAYAR KILANG', en: 'OLED 0.96" (M2)' },
@@ -30,8 +30,8 @@
     { id: 'T2', k: 'tog', x: 86, z: 60, d: 6.2, t: 'PUTUS AI2', en: 'open circuit' },
     { id: 'T3', k: 'tog', x: 102, z: 60, d: 6.2, t: 'PUTUS AI3', en: 'open circuit' },
     { id: 'T4', k: 'tog', x: 118, z: 60, d: 6.2, t: 'PUTUS AI4', en: 'open circuit' },
-    { id: 'T5', k: 'tog', x: 142, z: 60, d: 6.2, t: 'DERAU', en: 'noise' },
-    { id: 'T6', k: 'tog', x: 158, z: 60, d: 6.2, t: 'KATUP MACET', en: 'stuck valve' },
+    { id: 'T5', k: 'tog', x: 142, z: 60, d: 6.2, t: 'NOISE', en: 'noise' },
+    { id: 'T6', k: 'tog', x: 158, z: 60, d: 6.2, t: 'VALVE MACET', en: 'stuck valve' },
     { id: 'T7', k: 'tog', x: 174, z: 60, d: 6.2, t: 'PUTUS RS-485', en: 'RS-485 disconnect' },
     { id: 'R1', k: 'rot', x: 88, z: 24, d: 9.5, t: 'BIAS', en: 'rotary 5 posisi, ±150 mV' },
     { id: 'R2', k: 'rot', x: 132, z: 24, d: 9.5, t: 'SALURAN', en: 'channel selector AI1–AI4' },
@@ -70,7 +70,7 @@
   const ventArea = s => Object.values(VENTS).filter(v => v.side === s).reduce((a, v) => a + v.pts.length, 0) * holeA;
   const ventN = s => Object.values(VENTS).filter(v => v.side === s).reduce((a, v) => a + v.pts.length, 0);
 
-  const MASS = [['Jetson Orin Nano Super Dev Kit dengan pendingin', 250], ['ESP32-DevKitC', 10], ['2 PCB rantai sinyal dan panel', 80], ['Modul ADC, DAC, RS-485, OLED', 40], ['Sakelar, tombol, LED, konektor', 130], ['Kotak ABS 250 × 190 × 80 mm dan pelat depan', 500], ['Kabel dan dudukan', 100]];
+  const MASS = [['Jetson Orin Nano Super Dev Kit dengan pendingin', 250], ['ESP32-DevKitC', 10], ['2 PCB rantai sinyal dan panel', 80], ['Modul ADC, DAC, RS-485, OLED', 40], ['Sakelar, tombol, LED, konektor', 130], ['Kotak ABS 250 × 190 × 80 mm dan panel depan', 500], ['Kabel dan dudukan', 100]];
 
   // ---------- derived numbers ----------
   const f = (v, d = 1) => (+v).toFixed(d).replace('.', ',');
@@ -128,7 +128,7 @@
 
   // ---------- drawings ----------
   function drawFront(el) {
-    const W = B.W, H = B.H, svg = sheet(el, W, H, [22, 8, 26, 22], 'Templat bor pelat depan'); defs(svg);
+    const W = B.W, H = B.H, svg = sheet(el, W, H, [22, 8, 26, 22], 'Templat bor panel depan'); defs(svg);
     const Y = z => H - z; const g = s('g', {}, svg);
     s('rect', { x: 0, y: 0, width: W, height: H, class: 'outl' }, g);
     s('line', { x1: 0, x2: W, y1: Y(IN.z1), y2: Y(IN.z1), class: 'hid' }, g);
@@ -155,8 +155,8 @@
     xs.forEach(x => { s('line', { x1: x, x2: x, y1: H + 2, y2: H + 6, class: 'tick' }, g); s('text', { x: x, y: H + 11, class: 'ord', 'text-anchor': 'end', transform: `rotate(-90 ${x} ${H + 11})` }, g, f(x, 1).replace(',0', '')); });
     const zs = [...new Set(FP.map(o => o.z))].sort((a, b) => a - b);
     zs.forEach(z => { s('line', { x1: -2, x2: -6, y1: Y(z), y2: Y(z), class: 'tick' }, g); s('text', { x: -7, y: Y(z) + 1, class: 'ord', 'text-anchor': 'end' }, g, String(z)); });
-    s('text', { x: 0, y: -14, class: 'ttl' }, g, 'Pelat depan (front panel), dilihat dari depan · datum (0,0) kiri-bawah · mm');
-    s('text', { x: 0, y: -8, class: 'lbl' }, g, 'Koordinat X dari tepi kiri, Z dari tepi bawah kotak (tanpa kaki). Pusat ke pusat. Ukuran lubang bertanda [ASUMSI] di tabel.');
+    s('text', { x: 0, y: -14, class: 'ttl' }, g, 'Panel depan, dilihat dari depan · datum (0,0) kiri-bawah · mm');
+    s('text', { x: 0, y: -8, class: 'lbl' }, g, 'Koordinat X dari tepi kiri, Z dari tepi bawah enclosure (tanpa kaki). Pusat ke pusat. Ukuran lubang bertanda [ASUMSI] di tabel.');
   }
   function holeTable(el) {
     const rows = FP.map(o => `<tr><td>${o.id}</td><td>${o.t} <span class="muted">(${o.en})</span></td><td class="num">${f(o.x).replace(',0', '')}</td><td class="num">${o.z}</td><td>${KIND[o.k]}</td><td><span class="chip part">ASUMSI</span></td></tr>`).join('');
@@ -168,7 +168,7 @@
     s('rect', { x: 0, y: 0, width: W, height: D, class: 'outl' }, g);
     s('rect', { x: IN.x0, y: Y(IN.y1), width: IN.x1 - IN.x0, height: IN.y1 - IN.y0, class: 'inner' }, g);
     s('rect', { x: IN.x0, y: Y(IN.y0 + DEPTH_FP), width: IN.x1 - IN.x0, height: DEPTH_FP, fill: 'url(#hatch)', class: 'keep' }, g);
-    s('text', { x: 200, y: Y(IN.y0 + DEPTH_FP) + 4.5, class: 'lbl' }, g, 'pelat depan, dalam 25 ' + A);
+    s('text', { x: 200, y: Y(IN.y0 + DEPTH_FP) + 4.5, class: 'lbl' }, g, 'panel depan, dalam 25 ' + A);
     FEET.forEach(([x, y]) => s('circle', { cx: x, cy: Y(y), r: 10, class: 'hid' }, g));
     VENTS.floor.pts.forEach(([x, y]) => s('circle', { cx: x, cy: Y(y), r: HOLE / 2, class: 'vin' }, g));
     const J = P.jetson;
@@ -195,7 +195,7 @@
     dimH(g, 0, W, D + 16, '250'); dimV(g, -12, 0, D, '190');
     s('text', { x: 0, y: -14, class: 'ttl' }, g, 'Tata letak dalam, tampak atas (top internal layout) · belakang di atas, depan di bawah · mm');
     s('text', { x: 0, y: -8.5, class: 'lbl' }, g, 'Biru: lubang masuk di lantai. Merah putus-putus: lubang keluar di tutup. Garis putus hijau: zona 20 mm di sekitar papan kilang.');
-    s('text', { x: W / 2, y: D + 22, class: 'lbl', 'text-anchor': 'middle' }, g, 'pelat depan (front panel)');
+    s('text', { x: W / 2, y: D + 22, class: 'lbl', 'text-anchor': 'middle' }, g, 'panel depan');
   }
   function drawSide(el) {
     const D = B.D, H = B.H, svg = sheet(el, D, H, [24, 40, 26, 24], 'Potongan samping A–A'); defs(svg);
@@ -295,9 +295,9 @@
       ['Jarak PCB M4 ke papan kilang', '≥ 20 mm', `${f(C.gapM4, 0)} mm`, C.gapM4 >= 20 ? ok : bad('kurang')],
       ['Jarak PCB M5 (sisi komponen) ke papan kilang', '≥ 20 mm', `${f(C.gapM5, 0)} mm`, C.gapM5 >= 20 ? ok : bad('kurang')],
       ['Jarak ESP32 ke papan kilang', 'tidak ditetapkan', `${f(C.gapESP, 0)} mm`, ok],
-      ['Jarak PCB M4 ke komponen pelat depan', '≥ 5 mm ' + A, `${f(C.gapM4FP, 0)} mm`, C.gapM4FP >= 5 ? ok : bad('kurang')],
+      ['Jarak PCB M4 ke komponen panel depan', '≥ 5 mm ' + A, `${f(C.gapM4FP, 0)} mm`, C.gapM4FP >= 5 ? ok : bad('kurang')],
       ['Ruang kabel di belakang papan kilang', '≥ 20 mm ' + A, `${f(C.rearCable, 0)} mm`, C.rearCable >= 20 ? ok : bad('kurang')],
-      ['Jarak tepi ke tepi antarlubang pelat depan', '≥ 5 mm ' + A, `${f(C.minFP, 1)} mm terkecil`, C.minFP >= 5 ? ok : bad('kurang')],
+      ['Jarak tepi ke tepi antarlubang panel depan', '≥ 5 mm ' + A, `${f(C.minFP, 1)} mm terkecil`, C.minFP >= 5 ? ok : bad('kurang')],
       ['Jarak J3 ke J4 (dinding kanan), tepi ke tepi', '≥ 15 mm untuk jari ' + A, `${f(C.rightGap, 0)} mm`, C.rightGap >= 15 ? ok : bad('kurang')],
       ['Jarak J1 ke J2 (dinding belakang), tepi ke tepi', '≥ 15 mm ' + A, `${f(C.rearGap, 1)} mm`, C.rearGap >= 15 ? ok : bad('kurang')],
       ['Jarak konektor ke lubang ventilasi', '≥ 5 mm ' + A, `${f(C.connToVent, 1)} mm`, C.connToVent >= 5 ? ok : bad('kurang')],
@@ -321,7 +321,7 @@
       ['Barrel jack 19 V: diameter ulir panel', 'Ø11'],
       ['USB-C panel mount: potongan dan jarak sekrup', '10 × 4, sekrup Ø3,2 di ±12,5'],
       ['Konektor analog 12 pin dan RS-485 4 pin: diameter ulir, kunci, kedalaman badan', 'Ø20 dan Ø12; dalam 30 dan 25'],
-      ['Kedalaman komponen pelat depan di balik pelat', '25 mm'],
+      ['Kedalaman komponen panel depan di balik pelat', '25 mm'],
       ['Dudukan (standoff) dan tebal ABS kotak jadi', '6 mm; 3 mm'],
       ['Ukuran luar kotak ABS jadi (bila memakai kotak siap beli)', '250 × 190 × 80']
     ];
@@ -331,7 +331,7 @@
       <ol class="tight">
         <li><b>Ukuran kotak 250 × 190 × 80 mm.</b> Angka ini dipakai di tabel daya dan termal serta di perhitungan luas permukaan: 2(0,25·0,19 + 0,25·0,08 + 0,19·0,08) = ${f(T.Aw, 3)} m². Label "tampak atas, 350 × 250 mm" pada sketsa Lampiran H adalah batas S31 TA (350 × 250 × 120), bukan ukuran kotak. Semua gambar di sini memakai 250 × 190 × 80.</li>
         <li><b>Tinggi bebas di atas papan kilang.</b> 80 − 21 = 59 mm dihitung dari tinggi luar. Dengan lantai 3 mm, dudukan 6 mm ${A}, dan tutup 3 mm, ruang bebas nyata ${f(C.headroom, 0)} mm. Keduanya jauh di atas syarat 15 mm.</li>
-        <li><b>Letak PCB M5.</b> Di posisi sketsa (depan-kanan, di depan papan kilang), PCB datar hanya punya kedalaman ${P.jetson.y - 20 - (IN.y0 + DEPTH_FP)} mm di antara komponen pelat depan dan zona 20 mm, jadi 100 cm² tidak muat bersama M4. M5 berdiri tegak di belakang sakelar panel gangguan, yang memang terpasang padanya.</li>
+        <li><b>Letak PCB M5.</b> Di posisi sketsa (depan-kanan, di depan papan kilang), PCB datar hanya punya kedalaman ${P.jetson.y - 20 - (IN.y0 + DEPTH_FP)} mm di antara komponen panel depan dan zona 20 mm, jadi 100 cm² tidak muat bersama M4. M5 berdiri tegak di belakang sakelar panel gangguan, yang memang terpasang padanya.</li>
         <li><b>Termal.</b> ${f(T.Vneed * 3600, 1)} m³/jam untuk ΔT 10 K tidak tercapai oleh tarikan cerobong alami setinggi kotak (≈ ${f(T.Qnat10 * 3600, 1)} m³/jam, C<sub>d</sub> 0,6 ${A}). Tanpa aliran paksa, keseimbangan dinding + lubang memberi ≈ ${f(T.dTnat, 0)} K, di atas S36 TA 15 K. Kipas papan kilang harus mendorong udara lewat lubang tutup; arahnya diperiksa dengan uji benang atau asap saat uji S36.</li>
         <li><b>Penugasan 7 LED</b> (DAYA, INIT, MANUAL, AUTO, BACKUP, FAULT, GANGGUAN) mengikuti keadaan mesin keadaan M3.5; LED GANGGUAN menyala bila ada sakelar panel gangguan yang aktif ${A}.</li>
       </ol>
@@ -414,9 +414,9 @@
       }
       m.traverse(c => { if (c.isMesh) { c.userData = { kind: 'part', id: o.id }; pick.push(c); } });
       panel.add(m);
-      info3[o.id] = { name: `${o.id} ${o.t}`, role: `pelat depan, ${o.en}`, size: KIND[o.k], pos: `X ${o.x}, Z ${o.z} dari kiri-bawah pelat depan`, src: 'ukuran lubang ' + A, at: v3(o.x, -2, o.z + (o.k === 'oled' ? 9 : 8)), grp: 'panel' };
+      info3[o.id] = { name: `${o.id} ${o.t}`, role: `panel depan, ${o.en}`, size: KIND[o.k], pos: `X ${o.x}, Z ${o.z} dari kiri-bawah panel depan`, src: 'ukuran lubang ' + A, at: v3(o.x, -2, o.z + (o.k === 'oled' ? 9 : 8)), grp: 'panel' };
     });
-    const pi = { name: 'Pelat depan (front panel)', role: 'ABS 3 mm, 250 × 77 mm; zona kilang, panel gangguan, pengendali', size: '250 × 3 × 77', pos: 'y = 0…3', src: '[B300 3.7]', at: v3(125, -2, 80), grp: 'panel' };
+    const pi = { name: 'Panel depan (front panel)', role: 'ABS 3 mm, 250 × 77 mm; zona kilang, panel gangguan, pengendali', size: '250 × 3 × 77', pos: 'y = 0…3', src: '[B300 3.7]', at: v3(125, -2, 80), grp: 'panel' };
     pmesh.userData = { kind: 'part', id: 'panel' }; pick.push(pmesh); info3.panel = pi;
     // lid
     const lid = G('lid', [0, 80, 0]); const lidMat = ABS(0xdcd8d0); lidMat.transparent = true;
@@ -452,7 +452,7 @@
       const m = box(g, p.x, p.y, p.z, p.dx, p.dy, p.dz, mat); m.userData = { kind: 'part', id: p.id }; pick.push(m);
       info3[p.id] = { name: p.name, role: p.role, size: `${f(p.dx).replace(',0', '')} × ${f(p.dy).replace(',0', '')} × ${f(p.dz).replace(',0', '')}`, pos: `(${p.x}, ${p.y}, ${p.z})`, src: p.src, at: v3(p.x + p.dx / 2, p.y + p.dy / 2, p.z + p.dz + 6), grp: p.id };
     });
-    info3.esp32.role += '; OLED kedua papan terpasang di pelat depan, kabel I2C';
+    info3.esp32.role += '; OLED kedua papan terpasang di panel depan, kabel I2C';
     // standoffs
     [[P.jetson, 6], [P.m4, 5], [P.esp32, 4]].forEach(([p, k]) => [[k, k], [p.dx - k, k], [k, p.dy - k], [p.dx - k, p.dy - k]].forEach(([a, b]) => { const m = new T.Mesh(new T.CylinderGeometry(2.5, 2.5, STAND, 10), ABS(0xb9a46a)); m.position.copy(v3(p.x + a, p.y + b, IN.z0 + STAND / 2)); groups[p.id].add(m); }));
     // clearance zones
@@ -475,7 +475,7 @@
     // labels
     const ov = root.querySelector('#hillabels');
     const LBL = ['jetson', 'esp32', 'm4', 'm5', 'panel', 'lid', 'D1', 'D2', 'R1', 'T1', 'J1', 'J2', 'J3', 'J4'];
-    const short = { jetson: 'M2 Jetson', esp32: 'M3 ESP32', m4: 'M4 PCB', m5: 'M5 PCB', panel: 'Pelat depan', lid: 'Tutup', D1: 'OLED kilang', D2: 'OLED pengendali', R1: 'Bias 5 posisi', T1: 'Putus AI1–AI4', J1: '19 V DC', J2: '5 V USB-C', J3: 'Analog 12 kawat', J4: 'RS-485' };
+    const short = { jetson: 'M2 Jetson', esp32: 'M3 ESP32', m4: 'M4 PCB', m5: 'M5 PCB', panel: 'Panel depan', lid: 'Tutup', D1: 'OLED kilang', D2: 'OLED pengendali', R1: 'Bias 5 posisi', T1: 'Putus AI1–AI4', J1: '19 V DC', J2: '5 V USB-C', J3: 'Analog 12 kawat', J4: 'RS-485' };
     const lbl = {}; LBL.forEach(id => { const b = document.createElement('button'); b.type = 'button'; b.className = 'hlbl'; b.textContent = short[id]; b.addEventListener('click', () => select(id)); ov.appendChild(b); lbl[id] = b; });
     let sel = null; const occ = new T.Raycaster(); const shellM = base.children.filter(m => m.isMesh && !m.isInstancedMesh);
     function select(id) {

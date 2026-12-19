@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat
 sys.path.insert(0, os.path.join(ROOT, 'context', 'b200-b300', 'deck18')); sys.path.insert(0, os.path.join(ROOT, 'hardware', 'build'))
 from lib import *
 from data import *
-DRAFT = int(sys.argv[1]) if len(sys.argv) > 1 else 22
+DRAFT = int(sys.argv[1]) if len(sys.argv) > 1 else 25
 
 prs = Presentation(os.path.join(ROOT, 'submissions', 'b200-b300-draf-06.pptx'))
 ids_ = prs.slides._sldIdLst
@@ -28,8 +28,8 @@ W = crit_weights()
 SUB, CONT, TOT, UNIT = bom_totals()
 CP = cpm()
 
-for part in ('p1.py', 'p2.py', 'p3.py'):
+for part in ('diag.py', 'p1.py', 'p2.py', 'p3.py'):
     exec(open(os.path.join(HERE, part), encoding='utf-8').read())
 
-out = os.path.join(ROOT, 'submissions', f'b200-b300-draf-{DRAFT}.pptx')
+out = os.environ.get('OUT') or os.path.join(ROOT, 'submissions', f'b200-b300-draf-{DRAFT}.pptx')
 prs.save(out); print('saved', out, len(prs.slides))
