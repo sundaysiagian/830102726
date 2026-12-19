@@ -22,7 +22,7 @@ open(os.path.join(root,'rencana-uji.md'),'w',encoding='utf-8').write("\n".join(o
 t = ["# Ketertelusuran B100 → B200 → B300 → B500", "",
  "Rantai: masalah P → tujuan O → kebutuhan N → fungsi F (B100 rev 2 [1]) → spesifikasi (hardware/spesifikasi.md) →",
  "elemen desain (hardware/desain.md) → uji (hardware/rencana-uji.md). Batasan B100 (kas, tegangan rendah, tanpa data kilang)",
- "menurunkan spesifikasi fisik S36–S41.", "",
+ "menurunkan spesifikasi fisik S30–S36.", "",
  "| P | O | N | F | Spesifikasi | Elemen desain | Uji B500 |", "|---|---|---|---|---|---|---|"]
 for p, oo, nn, f in B100:
     k = nn.split()[0]

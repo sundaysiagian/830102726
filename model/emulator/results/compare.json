@@ -1,5 +1,5 @@
 {
- "method": "Steady-state check of the emulator against the v10 case set (acceptance 1, specs S01/S02).",
+ "method": "Steady-state check of the emulator against the v10 case set (acceptance 1, specs S37/S38 in register R2).",
  "cases": [
   {
    "tag": "base",

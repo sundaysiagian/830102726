@@ -137,3 +137,68 @@ Slide numbers in the mapping tables refer to the 57-slide build that was mapped.
 | Rahardian: offline version, consistent numbering | `b200-b300-draf-22.pdf`; subbab numbers in order (4.1, 4.2, 4.3) |
 | Rahardian: eye contact, do not rush or interrupt in Q&A | speaker notes of slide 1 |
 | Rahardian: logbook complete | line on slide 55; the logbook itself is the team's to complete |
+
+## Draft 24 (19 Dec): register R2, hardware specs first, model specs last
+
+Asked by GOY: every spec about the hardware comes first, the model specs last. Built with
+`python3 context/b200-b300/deck21/gen.py 24` (the draft 23 enclosure slide and slide 51 fixes are now in the generator).
+
+- Model specs (S37–S45): model fidelity, time constants and step (old S01–S03), the three results read only from the
+  model's true-value log (old S19 steady error, S20 limit violations, S24 gas rate), and the process-disturbance ranges (old S28–S30).
+- Old S04 (compute time per model step vs step length) stays with the hardware: it is the plant board's real-time margin,
+  measured with a test pin and the logic analyser, and it is the board's knock-out criterion. It is now S01.
+- Groups: A timing, B signal channels, C control performance, D signal-fault injection, E operation and logging,
+  F physical (hardware); G plant model, H performance read in the model, I process disturbances (model).
+- Every reference was renumbered from one map: register, traceability (slide 33 and hardware/traceability.md),
+  verification plan and Lampiran F, rationale (Lampiran E), tradeoff matrix (Lampiran D), selection matrices (K1–K6, B0–B6),
+  WBS, DFMEA, module table, hardware/*.md and .csv, the website page #hil (S30–S36), model/emulator/compare.py.
+  Ranges that split under the new order are written out (e.g. S35 "memenuhi S01–S34, S37–S45").
+- Slide 51 sketch is drawn at 250 × 190 mm with the layout of slide 52; headroom note reads 47 mm inside (59 mm from the outer height).
+
+| R2 (draft 24) | R1 (drafts 21–23) |
+|---|---|
+| S01 | S04 |
+| S02 | S05 |
+| S03 | S06 |
+| S04 | S07 |
+| S05 | S08 |
+| S06 | S09 |
+| S07 | S10 |
+| S08 | S11 |
+| S09 | S12 |
+| S10 | S13 |
+| S11 | S14 |
+| S12 | S15 |
+| S13 | S16 |
+| S14 | S17 |
+| S15 | S18 |
+| S16 | S21 |
+| S17 | S22 |
+| S18 | S23 |
+| S19 | S25 |
+| S20 | S26 |
+| S21 | S27 |
+| S22 | S31 |
+| S23 | S32 |
+| S24 | S33 |
+| S25 | S34 |
+| S26 | S35 |
+| S27 | S36 |
+| S28 | S37 |
+| S29 | S38 |
+| S30 | S39 |
+| S31 | S40 |
+| S32 | S41 |
+| S33 | S42 |
+| S34 | S43 |
+| S35 | S44 |
+| S36 | S45 |
+| S37 | S01 |
+| S38 | S02 |
+| S39 | S03 |
+| S40 | S19 |
+| S41 | S20 |
+| S42 | S24 |
+| S43 | S28 |
+| S44 | S29 |
+| S45 | S30 |

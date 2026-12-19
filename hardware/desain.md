@@ -28,7 +28,7 @@ Satu kotak, "test bench SOC" (`fig/level0.png`).
 
 | Modul | Isi | Perangkat |
 |---|---|---|
-| M2 Papan kilang | model dinamik mendekati ideal (`model/emulator`, langkah tetap: y = step(u, d, gangguan)), tunaknya sama dengan v10 dan responsnya dengan dynamics.json; dipacu 1:1 waktu nyata, waktu hitung ≤ 10 % langkah (S04); loop dasar tekanan pc1–pc3; skenario; injeksi derau dan katup macet; hitung kerugian; berkas dan halaman ponsel; kalibrasi saluran | Jetson Orin Nano Super Developer Kit |
+| M2 Papan kilang | model dinamik mendekati ideal (`model/emulator`, langkah tetap: y = step(u, d, gangguan)), tunaknya sama dengan v10 dan responsnya dengan dynamics.json; dipacu 1:1 waktu nyata, waktu hitung ≤ 10 % langkah (S01); loop dasar tekanan pc1–pc3; skenario; injeksi derau dan katup macet; hitung kerugian; berkas dan halaman ponsel; kalibrasi saluran | Jetson Orin Nano Super Developer Kit |
 | M4 Rantai sinyal | DAC 12 bit → penyangga → panel → kabel 1 m → filter RC (10 kΩ, 1 µF, fc ≈ 16 Hz) → ADC 16 bit; RS-485 dua arah | PCB tim |
 | M3 Papan pengendali | siklus kendali (bagian 3) | ESP32-DevKitC V4 |
 | M5 Panel gangguan | 4 sakelar putus analog, kenop bias + pemilih saluran (penjumlah op-amp), sakelar derau, katup macet, putus RS-485 | PCB tim |
@@ -91,7 +91,7 @@ Di BACKUP pengendali menahan perintah sah terakhir (B100 Tabel 8 [1]).
 | D3 | Konfigurasi (H, c_s, daerah, batas, PI, rasio, hash) | kilang → pengendali | RS-485 | ≤ 4 kB, sekali muat | sesuai perlu | [3] |
 | D4 | Log pengendali (mode, daerah, peristiwa) | pengendali → kilang | RS-485 | 64 B per bingkai | 1 Hz | [10] |
 | F1 | Sakelar gangguan (putus ×4, derau, katup macet, putus RS-485) | panel → kedua papan | digital | biner 3,3 V | saat uji | [3] |
-| F2 | Sakelar putar bias 5 posisi + pemilih saluran | panel → AI1–AI4 | analog | −5, −2,5, 0, +2,5, +5 % rentang (±150 mV) | saat uji | S27 |
+| F2 | Sakelar putar bias 5 posisi + pemilih saluran | panel → AI1–AI4 | analog | −5, −2,5, 0, +2,5, +5 % rentang (±150 mV) | saat uji | S21 |
 
 Ukuran bingkai D1: 27 × 4 B + 12 B (kepala, nomor urut, umur data, CRC-16) = 120 B, yaitu 2,6 ms pada 460,8 kbaud (10 bit per bait). D2: 68 B, 1,5 ms. Keduanya < 5 % periode pindai 100 ms.
 
@@ -127,9 +127,9 @@ Pin strapping ESP32 (GPIO0, 2, 5, 12, 15) tidak dipakai. Ketiga perangkat I2C di
 | Transceiver RS-485 ×2 (3,3 V) | 0,050 | 0,200 | [ASUMSI] |
 | Penyangga dan panel gangguan (3,3 V) | 0,050 | 0,100 | [ASUMSI] |
 | LED ×7 (termasuk LED daya) (3,3 V) | 0,120 | 0,230 | 7 × 10 mA × 3,3 V [ASUMSI] |
-| **Total** | **10,6** | **26,2** | batas S36: TA ≤ 15 W, Ideal ≤ 10 W |
+| **Total** | **10,6** | **26,2** | batas S30: TA ≤ 30 W, Ideal ≤ 20 W |
 
-Catu: adaptor 19 V 45 W bawaan papan kilang [29] dan adaptor 5 V 2 A untuk pengendali, keduanya di luar kotak (S42). Maksimum 26,2 W memenuhi S39 TA ≤ 30 W; S39 Ideal ≤ 20 W hanya pada mode 15 W papan kilang bila S04 tetap lulus.
+Catu: adaptor 19 V 45 W bawaan papan kilang [29] dan adaptor 5 V 2 A untuk pengendali, keduanya di luar kotak (S33). Maksimum 26,2 W memenuhi S30 TA ≤ 30 W; S30 Ideal ≤ 20 W hanya pada mode 15 W papan kilang bila S01 tetap lulus.
 
 ## 9. Ukuran dan massa
 
@@ -144,7 +144,7 @@ Catu: adaptor 19 V 45 W bawaan papan kilang [29] dan adaptor 5 V 2 A untuk penge
 | Kabel dan dudukan | 100 |
 | **Total** | **1110** [ASUMSI, ditimbang di B400] |
 
-Kotak 250 × 190 × 80 mm [ASUMSI] memuat papan kilang 100 × 79 × 21 mm [29]: memenuhi S37 TA dan Ideal. Massa ≈ 1,1 kg [ASUMSI]: memenuhi S38 TA dan Ideal. Gambar pelat depan: `fig/kotak.png`.
+Kotak 250 × 190 × 80 mm [ASUMSI] memuat papan kilang 100 × 79 × 21 mm [29]: memenuhi S31 TA. Massa ≈ 1,1 kg [ASUMSI]: memenuhi S32 TA dan Ideal. Gambar pelat depan: `fig/kotak.png`.
 
 ## 10. Daftar bahan (BOM)
 

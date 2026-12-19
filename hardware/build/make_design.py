@@ -14,11 +14,11 @@ o += ("\nPin strapping ESP32 (GPIO0, 2, 5, 12, 15) tidak dipakai. Ketiga perangk
 t = sum(p[1] for p in POWER); m = sum(p[2] for p in POWER)
 o += "\n## 8. Anggaran daya\n\n| Bagian | Tipikal (W) | Maksimum (W) | Sumber |\n|---|---|---|---|\n"
 o += "".join(f"| {a} ({r}) | {n(b,3)} | {n(c,3)} | {d} |\n" for a, b, c, r, d in POWER)
-o += f"| **Total** | **{n(t,1)}** | **{n(m,1)}** | batas S36: TA ≤ 15 W, Ideal ≤ 10 W |\n"
-o += "\nCatu: adaptor 19 V 45 W bawaan papan kilang [29] dan adaptor 5 V 2 A untuk pengendali, keduanya di luar kotak (S42). Maksimum 26,2 W memenuhi S39 TA ≤ 30 W; S39 Ideal ≤ 20 W hanya pada mode 15 W papan kilang bila S04 tetap lulus.\n"
+o += f"| **Total** | **{n(t,1)}** | **{n(m,1)}** | batas S30: TA ≤ 30 W, Ideal ≤ 20 W |\n"
+o += "\nCatu: adaptor 19 V 45 W bawaan papan kilang [29] dan adaptor 5 V 2 A untuk pengendali, keduanya di luar kotak (S33). Maksimum 26,2 W memenuhi S30 TA ≤ 30 W; S30 Ideal ≤ 20 W hanya pada mode 15 W papan kilang bila S01 tetap lulus.\n"
 o += "\n## 9. Ukuran dan massa\n\n| Bagian | Massa (g) |\n|---|---|\n" + "".join(f"| {a} | {b} |\n" for a, b in MASS)
 o += f"| **Total** | **{sum(b for _, b in MASS)}** [ASUMSI, ditimbang di B400] |\n"
-o += ("\nKotak 250 × 190 × 80 mm [ASUMSI] memuat papan kilang 100 × 79 × 21 mm [29]: memenuhi S37 TA dan Ideal. Massa ≈ 1,1 kg [ASUMSI]: memenuhi S38 TA dan Ideal."
+o += ("\nKotak 250 × 190 × 80 mm [ASUMSI] memuat papan kilang 100 × 79 × 21 mm [29]: memenuhi S31 TA. Massa ≈ 1,1 kg [ASUMSI]: memenuhi S32 TA dan Ideal."
       " Gambar pelat depan: `fig/kotak.png`.\n")
 tot = sum(q * p for _, _, q, p, _, _, _ in BOM)
 o += "\n## 10. Daftar bahan (BOM)\n\n| Butir | Kategori | Jumlah | Harga satuan | Subtotal | Waktu tunggu | Sumber |\n|---|---|---|---|---|---|---|\n"

@@ -3320,13 +3320,13 @@ body { font-size: 0.9375rem; line-height: 1.5; }
     const C = checks(), T = C.th, ok = '<span class="chip ok">memenuhi</span>', part = (t) => `<span class="chip part">${t}</span>`, bad = (t) => `<span class="chip bad">${t}</span>`;
     const outer = `${B.W} × ${B.D} × ${B.H} (+ kaki ${B.feet} = ${B.H + B.feet})`;
     const S = [
-      ['S39', 'Daya listrik total di semua masukan DC', '≤ 30 W (≤ 20 W)', '26,2 W maks., 10,6 W tipikal', ok + ' TA', 'Ideal hanya pada mode 15 W papan kilang'],
-      ['S40', 'Ukuran luar p × l × t', '≤ 350 × 250 × 120 (≤ 300 × 200 × 80)', outer, ok + ' TA', B.H + B.feet > 80 ? 'Ideal: badan 80 mm memenuhi, dengan kaki 90 mm melebihi 80' : ''],
-      ['S41', 'Massa tanpa adaptor', '≤ 2,5 kg (≤ 1,5 kg)', `≈ ${f(C.mass / 1000, 2)} kg`, ok + ' TA dan Ideal', 'anggaran massa di bawah; ditimbang di B400'],
-      ['S42', 'Masukan catu DC dari luar kotak', '≤ 2 (1)', '2: J1 19 V barrel, J2 5 V USB-C', ok + ' TA', 'beda jenis konektor, tidak dapat tertukar'],
-      ['S43', 'Tegangan tertinggi di dalam kotak', '≤ 20 V DC', '19 V ± 5 % = 19,95 V', ok, 'hanya rel 19 V, 5 V, 3,3 V; adaptor di luar kotak'],
-      ['S44', 'Rentang suhu ruang operasi', '20–30 °C (15–35 °C)', 'uji fungsi di kedua ujung', part('diuji B500'), 'termometer ruang + log'],
-      ['S45', 'Kenaikan suhu udara di dalam kotak, daya maks.', '≤ 15 K (≤ 10 K)', `tertutup ≈ ${f(T.closed, 0)} K; konveksi alami lewat lubang ≈ ${f(T.dTnat, 0)} K`, bad('bergantung kipas'), `ΔT 10 K butuh ${f(T.Vneed * 3600, 1)} m³/jam; tarikan cerobong alami hanya ≈ ${f(T.Qnat10 * 3600, 1)} m³/jam pada ΔT 10 K`]
+      ['S30', 'Daya listrik total di semua masukan DC', '≤ 30 W (≤ 20 W)', '26,2 W maks., 10,6 W tipikal', ok + ' TA', 'Ideal hanya pada mode 15 W papan kilang'],
+      ['S31', 'Ukuran luar p × l × t', '≤ 350 × 250 × 120 (≤ 300 × 200 × 80)', outer, ok + ' TA', B.H + B.feet > 80 ? 'Ideal: badan 80 mm memenuhi, dengan kaki 90 mm melebihi 80' : ''],
+      ['S32', 'Massa tanpa adaptor', '≤ 2,5 kg (≤ 1,5 kg)', `≈ ${f(C.mass / 1000, 2)} kg`, ok + ' TA dan Ideal', 'anggaran massa di bawah; ditimbang di B400'],
+      ['S33', 'Masukan catu DC dari luar kotak', '≤ 2 (1)', '2: J1 19 V barrel, J2 5 V USB-C', ok + ' TA', 'beda jenis konektor, tidak dapat tertukar'],
+      ['S34', 'Tegangan tertinggi di dalam kotak', '≤ 20 V DC', '19 V ± 5 % = 19,95 V', ok, 'hanya rel 19 V, 5 V, 3,3 V; adaptor di luar kotak'],
+      ['S35', 'Rentang suhu ruang operasi', '20–30 °C (15–35 °C)', 'uji fungsi di kedua ujung', part('diuji B500'), 'termometer ruang + log'],
+      ['S36', 'Kenaikan suhu udara di dalam kotak, daya maks.', '≤ 15 K (≤ 10 K)', `tertutup ≈ ${f(T.closed, 0)} K; konveksi alami lewat lubang ≈ ${f(T.dTnat, 0)} K`, bad('bergantung kipas'), `ΔT 10 K butuh ${f(T.Vneed * 3600, 1)} m³/jam; tarikan cerobong alami hanya ≈ ${f(T.Qnat10 * 3600, 1)} m³/jam pada ΔT 10 K`]
     ];
     const K = [
       ['Tebal dinding, lantai, tutup', '3 mm ABS', '3 mm', ok],
@@ -3369,13 +3369,13 @@ body { font-size: 0.9375rem; line-height: 1.5; }
     el.innerHTML = `
       <h2>Catatan sumber</h2>
       <ol class="tight">
-        <li><b>Ukuran kotak 250 × 190 × 80 mm.</b> Angka ini dipakai di tabel daya dan termal serta di perhitungan luas permukaan: 2(0,25·0,19 + 0,25·0,08 + 0,19·0,08) = ${f(T.Aw, 3)} m². Label "tampak atas, 350 × 250 mm" pada sketsa Lampiran H adalah batas S40 TA (350 × 250 × 120), bukan ukuran kotak. Semua gambar di sini memakai 250 × 190 × 80.</li>
+        <li><b>Ukuran kotak 250 × 190 × 80 mm.</b> Angka ini dipakai di tabel daya dan termal serta di perhitungan luas permukaan: 2(0,25·0,19 + 0,25·0,08 + 0,19·0,08) = ${f(T.Aw, 3)} m². Label "tampak atas, 350 × 250 mm" pada sketsa Lampiran H adalah batas S31 TA (350 × 250 × 120), bukan ukuran kotak. Semua gambar di sini memakai 250 × 190 × 80.</li>
         <li><b>Tinggi bebas di atas papan kilang.</b> 80 − 21 = 59 mm dihitung dari tinggi luar. Dengan lantai 3 mm, dudukan 6 mm ${A}, dan tutup 3 mm, ruang bebas nyata ${f(C.headroom, 0)} mm. Keduanya jauh di atas syarat 15 mm.</li>
         <li><b>Letak PCB M5.</b> Di posisi sketsa (depan-kanan, di depan papan kilang), PCB datar hanya punya kedalaman ${P.jetson.y - 20 - (IN.y0 + DEPTH_FP)} mm di antara komponen pelat depan dan zona 20 mm, jadi 100 cm² tidak muat bersama M4. M5 berdiri tegak di belakang sakelar panel gangguan, yang memang terpasang padanya.</li>
-        <li><b>Termal.</b> ${f(T.Vneed * 3600, 1)} m³/jam untuk ΔT 10 K tidak tercapai oleh tarikan cerobong alami setinggi kotak (≈ ${f(T.Qnat10 * 3600, 1)} m³/jam, C<sub>d</sub> 0,6 ${A}). Tanpa aliran paksa, keseimbangan dinding + lubang memberi ≈ ${f(T.dTnat, 0)} K, di atas S45 TA 15 K. Kipas papan kilang harus mendorong udara lewat lubang tutup; arahnya diperiksa dengan uji benang atau asap saat uji S45.</li>
+        <li><b>Termal.</b> ${f(T.Vneed * 3600, 1)} m³/jam untuk ΔT 10 K tidak tercapai oleh tarikan cerobong alami setinggi kotak (≈ ${f(T.Qnat10 * 3600, 1)} m³/jam, C<sub>d</sub> 0,6 ${A}). Tanpa aliran paksa, keseimbangan dinding + lubang memberi ≈ ${f(T.dTnat, 0)} K, di atas S36 TA 15 K. Kipas papan kilang harus mendorong udara lewat lubang tutup; arahnya diperiksa dengan uji benang atau asap saat uji S36.</li>
         <li><b>Penugasan 7 LED</b> (DAYA, INIT, MANUAL, AUTO, BACKUP, FAULT, GANGGUAN) mengikuti keadaan mesin keadaan M3.5; LED GANGGUAN menyala bila ada sakelar panel gangguan yang aktif ${A}.</li>
       </ol>
-      <h2>Spesifikasi S39–S45</h2>
+      <h2>Spesifikasi S30–S36</h2>
       <table class="tbl dense"><thead><tr><th>ID</th><th>Besaran</th><th>TA (Ideal)</th><th>Desain</th><th>Status</th><th>Catatan</th></tr></thead><tbody>${S.map(tr).join('')}</tbody></table>
       <h2>Ruang bebas dan jarak</h2>
       <table class="tbl dense"><thead><tr><th>Pemeriksaan</th><th>Syarat</th><th>Nilai</th><th>Status</th></tr></thead><tbody>${K.map(tr).join('')}</tbody></table>
@@ -3386,7 +3386,7 @@ body { font-size: 0.9375rem; line-height: 1.5; }
         <div><h2>Ukur dengan jangka sorong sebelum mengebor</h2>
           <table class="tbl dense"><thead><tr><th>Yang diukur</th><th>Nilai di gambar ${A}</th></tr></thead><tbody>${cal.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table></div>
       </div>
-      <p class="caption">Sumber: B200 S39–S45, B300 subbab 3.7 dan Lampiran H, daftar bahan, [29] NVIDIA Jetson Orin Nano Developer Kit. Perhitungan termal memakai h = 5,5 W/m²K, ρ udara Bandung 1,09 kg/m³, c<sub>p</sub> 1005 J/kgK, udara ruang 25 °C, tinggi cerobong 80 mm ${A}.</p>`;
+      <p class="caption">Sumber: B200 S30–S36, B300 subbab 3.7 dan Lampiran H, daftar bahan, [29] NVIDIA Jetson Orin Nano Developer Kit. Perhitungan termal memakai h = 5,5 W/m²K, ρ udara Bandung 1,09 kg/m³, c<sub>p</sub> 1005 J/kgK, udara ruang 25 °C, tinggi cerobong 80 mm ${A}.</p>`;
   }
 
   // ---------- 3D ----------

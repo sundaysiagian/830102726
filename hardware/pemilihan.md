@@ -10,12 +10,12 @@ dicek lebih dulu; alternatif yang gagal tidak diberi skor.
 
 | Kode | Kriteria | Spesifikasi yang dilayani | Bobot |
 |---|---|---|---|
-| K1 | Efek sinyal nyata dapat diukur | S10, S11, S12, S13, S14, S15, S16, S25, S26, S27 | 0,20 |
-| K2 | Ketepatan waktu | S05, S06, S07, S08, S09, S21, S33 | 0,16 |
-| K3 | Kesetiaan model dan skenario | S01, S02, S03, S04, S24, S28, S29, S30 | 0,28 |
-| K4 | Pengoperasian mandiri dan rekaman | S31, S32, S34, S35, S36, S37, S38 | 0,09 |
-| K5 | Fisik, daya, keselamatan | S39, S40, S41, S42, S43, S44, S45 | 0,13 |
-| K6 | Kinerja kendali di perangkat | S17, S18, S19, S20, S22, S23 | 0,14 |
+| K1 | Efek sinyal nyata dapat diukur | S07, S08, S09, S10, S11, S12, S13, S19, S20, S21 | 0,20 |
+| K2 | Ketepatan waktu | S02, S03, S04, S05, S06, S16, S24 | 0,16 |
+| K3 | Kesetiaan model dan skenario | S37, S38, S39, S01, S42, S43, S44, S45 | 0,28 |
+| K4 | Pengoperasian mandiri dan rekaman | S22, S23, S25, S26, S27, S28, S29 | 0,09 |
+| K5 | Fisik, daya, keselamatan | S30, S31, S32, S33, S34, S35, S36 | 0,13 |
+| K6 | Kinerja kendali di perangkat | S14, S15, S40, S41, S17, S18 | 0,14 |
 
 Syarat gugur:
 
@@ -40,9 +40,9 @@ dinormalkan ulang: A2 3,49; A3 4,11; A5 3,78.
 
 ## 3. Papan kilang
 
-Syarat gugur: S04, waktu hitung tiap langkah ≤ 10 % panjang langkah (model dipacu 1:1 waktu nyata).
+Syarat gugur: S01, waktu hitung tiap langkah ≤ 10 % panjang langkah (model dipacu 1:1 waktu nyata).
 
-| Papan | S04 | B0 | B1 | B2 | B3 | B4 | B5 | B6 | Skor | Dasar |
+| Papan | S01 | B0 | B1 | B2 | B3 | B4 | B5 | B6 | Skor | Dasar |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Bobot | | 0,24 | 0,29 | 0,06 | 0,04 | 0,08 | 0,23 | 0,06 | | |
 | Jetson Orin Nano Super Dev Kit (milik tim) | bersyarat: diukur di PoC | 5 | 5 | 2 | 3 | 5 | 4 | 3 | 4,38 | 6 inti 1,7 GHz, 7–25 W [20]; 100 × 79 mm [29]; nyala ≤ 60 s [ASUMSI] |
@@ -51,8 +51,8 @@ Syarat gugur: S04, waktu hitung tiap langkah ≤ 10 % panjang langkah (model dip
 
 Kriteria: B0 Kesetiaan model dinamik penuh; B1 Waktu langkah/pindai; B2 Daya; B3 Waktu nyala; B4 Berkas konfigurasi, rekaman, ponsel; B5 I/O: I2C, UART, GPIO; B6 Ukuran. Angka B2, B3, B6: daya maks.: 5 ≤ 1 W, 4 ≤ 5 W, 3 ≤ 15 W, 2 ≤ 25 W, 1 > 25 W; nyala: 5 ≤ 5 s, 4 ≤ 30 s, 3 ≤ 60 s, 2 ≤ 120 s, 1 > 120 s; luas papan: 5 ≤ 20 cm², 4 ≤ 50 cm², 3 ≤ 80 cm², 2 ≤ 120 cm², 1 > 120 cm².
 
-**Hasil: Jetson Orin Nano Super Developer Kit sebagai papan kilang (M2), bersyarat sampai S04 diukur di PoC.**
-Raspberry Pi 3B dipakai hanya bila lulus S04. Daya Jetson (7–25 W [20]) masuk dalam S39 TA ≤ 30 W.
+**Hasil: Jetson Orin Nano Super Developer Kit sebagai papan kilang (M2), bersyarat sampai S01 diukur di PoC.**
+Raspberry Pi 3B dipakai hanya bila lulus S01. Daya Jetson (7–25 W [20]) masuk dalam S30 TA ≤ 30 W.
 
 ## 4. Papan pengendali
 
@@ -65,18 +65,18 @@ Raspberry Pi 3B dipakai hanya bila lulus S04. Daya Jetson (7–25 W [20]) masuk 
 
 **Hasil: ESP32-DevKitC V4 WROOM-32D sebagai papan pengendali (M3).**
 
-## 5. Konverter terhadap S10 dan S11 (kolom TA)
+## 5. Konverter terhadap S07 dan S08 (kolom TA)
 
 | Pilihan | Lembar data | Hasil |
 |---|---|---|
-| ADC internal ESP32, 12 bit | ±60 mV pada 150–2.450 mV setelah kalibrasi (≈ 2,6 %) [17] | gagal S10 |
-| ADC luar 12 bit (ADS1015) | langkah 2 mV pada ±4,096 V = 0,067 % rentang | gagal S11 |
+| ADC internal ESP32, 12 bit | ±60 mV pada 150–2.450 mV setelah kalibrasi (≈ 2,6 %) [17] | gagal S07 |
+| ADC luar 12 bit (ADS1015) | langkah 2 mV pada ±4,096 V = 0,067 % rentang | gagal S08 |
 | ADC luar 16 bit, 4 masukan (ADS1115) | galat penguatan 0,15 % maks., INL 1 LSB, 0,125 mV/kode [15] | lulus |
-| DAC internal ESP32, 8 bit | langkah 13 mV = 0,43 % rentang [17] | gagal S11 |
+| DAC internal ESP32, 8 bit | langkah 13 mV = 0,43 % rentang [17] | gagal S08 |
 | DAC PWM + filter RC | riak dan tunda filter bertukar; perlu filter orde 2 | hampir |
 | DAC luar 12 bit, 4 keluaran (MCP4728) | ±1,25 % maks. sebelum kalibrasi; 1 mV/kode [16] | lulus setelah kalibrasi 11 titik |
 
-Galat penguatan DAC MCP4728 (±1,25 %) melewati S10 sebelum kalibrasi; tiap saluran dikalibrasi 11 titik per sesi.
+Galat penguatan DAC MCP4728 (±1,25 %) melewati S07 sebelum kalibrasi; tiap saluran dikalibrasi 11 titik per sesi.
 Galat sisa setelah kalibrasi adalah salah satu efek perangkat keras yang diukur alat uji.
 
 ## 6. Jenis sinyal

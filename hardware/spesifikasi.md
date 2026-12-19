@@ -28,90 +28,95 @@ Istilah:
 
 ## Register spesifikasi
 
-### A. Model kilang yang dijalankan alat uji
+### A. Waktu alat uji dan sistem kendali
 
 | ID | Besaran | TA | Ideal | Cara uji (prosedur; alat; lulus) | Sumber | Asal B100 |
 |---|---|---|---|---|---|---|
-| S01 | Galat nilai tunak CV dan MV model kilang terhadap v10 pada gangguan yang sama (galat terbesar) | ≤ 5 % rentang | ≤ 1 % rentang | 10 titik gangguan sah dari S28–S30; bandingkan nilai tunak model dengan v10; log model 10 Hz + berkas v10 + skrip; lulus bila 10 dari 10 titik di bawah batas | v10 [9]; batas [ASUMSI] | N1 |
-| S02 | Konstanta waktu tiap loop model terhadap model loop acuan | ±20 % | ±5 % | uji langkah terbuka pada 8 loop; cocokkan orde-1 + tunda; log model + skrip identifikasi; lulus bila 8 dari 8 loop di dalam batas | acuan τ 0,92–133,9 s, θ 0,28–3,97 s [9]; batas [ASUMSI] | N1 |
-| S03 | Langkah waktu model kilang | ≤ 10 ms | ≤ 1 ms | catat cap waktu tiap langkah selama 1 jam; konvergensi: ulang dengan langkah 5 dan 2,5 ms, selisih CV ≤ 0,5 % rentang; pin uji + penganalisis logika; lulus bila persentil 99 di bawah batas | turunan dari S05 dan θ terkecil 0,28 s [9] | N3 |
-| S04 | Waktu hitung tiap langkah model terhadap panjang langkah (model berjalan 1:1 waktu nyata) | ≤ 10 % | ≤ 5 % | jalankan 1 jam waktu kilang pada beban penuh (log, Wi-Fi, injeksi aktif); ukur waktu hitung tiap langkah; pin uji + penganalisis logika; lulus bila persentil 99 di bawah batas | keputusan tim 18 Des. [3]; syarat gugur papan kilang | N3 |
+| S01 | Waktu hitung tiap langkah model terhadap panjang langkah (model berjalan 1:1 waktu nyata) | ≤ 10 % | ≤ 5 % | jalankan 1 jam waktu kilang pada beban penuh (log, Wi-Fi, injeksi aktif); ukur waktu hitung tiap langkah; pin uji + penganalisis logika; lulus bila persentil 99 di bawah batas | keputusan tim 18 Des. [3]; syarat gugur papan kilang | N3 |
+| S02 | Periode pindai nominal loop kendali (lapisan PI) | 100 ms | 50 ms | ukur selang antarpindai selama 1 jam; pin uji + penganalisis logika; lulus bila rerata dalam ±1 % nominal | θ terkecil 0,28 s [9]; Ts/2 = 0,05 s menambah 18 % θ [14] | N3 |
+| S03 | Jitter periode pindai (persentil 99 |Ts − nominal|) | ≤ 10 ms | ≤ 1 ms | data S02; penganalisis logika 24 MHz [24]; lulus bila persentil 99 di bawah batas | [ASUMSI] | N3 |
+| S04 | Periode lapisan setpoint (c = Hy) dan kendali rasio | 1 s | 1 s | ukur selang pembaruan setpoint selama 1 jam; penganalisis logika; lulus bila rerata dalam ±1 %, jitter seperti S03 | τc lapisan atas ≥ 10 s, Ts = τc/10 [10] | N1 |
+| S05 | Latensi dari bingkai ukur sah diterima sampai perintah keluar | ≤ 100 ms | ≤ 20 ms | beda cap waktu bingkai ukur terakhir dan perintah pertama, 1 jam; penganalisis logika; lulus bila maksimum di bawah batas | B100 SP3 [1] | N3 |
+| S06 | Waktu masuk BACKUP, dihitung dari awal kondisi data tidak sah | ≤ 300 ms | ≤ 250 ms | putus kabel, bingkai rusak, bingkai terlambat; 30 kali tiap jenis; penganalisis logika; lulus bila semua di bawah batas | B100 SP5 [1] | N4 |
 
-### B. Waktu sistem kendali
-
-| ID | Besaran | TA | Ideal | Cara uji (prosedur; alat; lulus) | Sumber | Asal B100 |
-|---|---|---|---|---|---|---|
-| S05 | Periode pindai nominal loop kendali (lapisan PI) | 100 ms | 50 ms | ukur selang antarpindai selama 1 jam; pin uji + penganalisis logika; lulus bila rerata dalam ±1 % nominal | θ terkecil 0,28 s [9]; Ts/2 = 0,05 s menambah 18 % θ [14] | N3 |
-| S06 | Jitter periode pindai (persentil 99 |Ts − nominal|) | ≤ 10 ms | ≤ 1 ms | data S05; penganalisis logika 24 MHz [24]; lulus bila persentil 99 di bawah batas | [ASUMSI] | N3 |
-| S07 | Periode lapisan setpoint (c = Hy) dan kendali rasio | 1 s | 1 s | ukur selang pembaruan setpoint selama 1 jam; penganalisis logika; lulus bila rerata dalam ±1 %, jitter seperti S06 | τc lapisan atas ≥ 10 s, Ts = τc/10 [10] | N1 |
-| S08 | Latensi dari bingkai ukur sah diterima sampai perintah keluar | ≤ 100 ms | ≤ 20 ms | beda cap waktu bingkai ukur terakhir dan perintah pertama, 1 jam; penganalisis logika; lulus bila maksimum di bawah batas | B100 SP3 [1] | N3 |
-| S09 | Waktu masuk BACKUP, dihitung dari awal kondisi data tidak sah | ≤ 300 ms | ≤ 250 ms | putus kabel, bingkai rusak, bingkai terlambat; 30 kali tiap jenis; penganalisis logika; lulus bila semua di bawah batas | B100 SP5 [1] | N4 |
-
-### C. Saluran sinyal
+### B. Saluran sinyal
 
 | ID | Besaran | TA | Ideal | Cara uji (prosedur; alat; lulus) | Sumber | Asal B100 |
 |---|---|---|---|---|---|---|
-| S10 | Galat total saluran ukur analog setelah kalibrasi | ≤ 1 % rentang | ≤ 0,1 % rentang | 11 titik 0–100 % rentang tiap saluran; bandingkan nilai kirim dan nilai baca; multimeter 4½ digit + log; lulus bila semua titik di bawah batas | Ideal: kelas pemancar industri 0,04 % [25]; TA [ASUMSI] | N2 |
-| S11 | Langkah terkecil yang terbaca di saluran ukur analog | ≤ 0,05 % rentang | ≤ 0,002 % rentang | naikkan nilai kirim satu kode; catat perubahan terkecil yang terbaca; log kode ADC 10 Hz + skrip; lulus bila perubahan terbaca ≤ batas | DAC 1 mV/kode [16], ADC 0,125 mV/kode [15] | N2 |
-| S12 | Jumlah sinyal ukur yang melewati konversi analog fisik | ≥ 4 | ≥ 14 | uji tiap saluran dengan prosedur S10; daftar sinyal + log; lulus bila jumlah yang lulus S10 ≥ batas | Ideal: semua 14 sinyal batas [10] | N2 |
-| S13 | Jumlah sinyal perintah yang melewati konversi analog fisik | ≥ 2 | ≥ 16 | uji tiap saluran dengan prosedur S16; daftar sinyal + log; lulus bila jumlah yang lulus S16 ≥ batas | Ideal: semua ≈ 16 setpoint [10] | N3 |
-| S14 | Jumlah sinyal ukur yang sampai ke pengendali (analog + digital) | 31 | 31 | periksa isi tiap bingkai terhadap daftar sinyal; log + skrip; lulus bila 31 dari 31 | 17 pengukuran SOC + 14 sinyal batas [10] | N1 |
-| S15 | Data ukur atau perintah hilang atau rusak tanpa injeksi gangguan | ≤ 0,1 % | ≤ 0,01 % | hitung urutan dan CRC ≥ 36.000 bingkai (1 jam, 10 Hz); log + skrip; lulus bila di bawah batas | [ASUMSI] | N3 |
-| S16 | Galat total saluran perintah analog setelah kalibrasi | ≤ 1 % rentang | ≤ 0,1 % rentang | 11 titik 0–100 % tiap saluran perintah; multimeter 4½ digit + log; lulus bila semua titik di bawah batas | = S10 [ASUMSI] | N3 |
+| S07 | Galat total saluran ukur analog setelah kalibrasi | ≤ 1 % rentang | ≤ 0,1 % rentang | 11 titik 0–100 % rentang tiap saluran; bandingkan nilai kirim dan nilai baca; multimeter 4½ digit + log; lulus bila semua titik di bawah batas | Ideal: kelas pemancar industri 0,04 % [25]; TA [ASUMSI] | N2 |
+| S08 | Langkah terkecil yang terbaca di saluran ukur analog | ≤ 0,05 % rentang | ≤ 0,002 % rentang | naikkan nilai kirim satu kode; catat perubahan terkecil yang terbaca; log kode ADC 10 Hz + skrip; lulus bila perubahan terbaca ≤ batas | DAC 1 mV/kode [16], ADC 0,125 mV/kode [15] | N2 |
+| S09 | Jumlah sinyal ukur yang melewati konversi analog fisik | ≥ 4 | ≥ 14 | uji tiap saluran dengan prosedur S07; daftar sinyal + log; lulus bila jumlah yang lulus S07 ≥ batas | Ideal: semua 14 sinyal batas [10] | N2 |
+| S10 | Jumlah sinyal perintah yang melewati konversi analog fisik | ≥ 2 | ≥ 16 | uji tiap saluran dengan prosedur S13; daftar sinyal + log; lulus bila jumlah yang lulus S13 ≥ batas | Ideal: semua ≈ 16 setpoint [10] | N3 |
+| S11 | Jumlah sinyal ukur yang sampai ke pengendali (analog + digital) | 31 | 31 | periksa isi tiap bingkai terhadap daftar sinyal; log + skrip; lulus bila 31 dari 31 | 17 pengukuran SOC + 14 sinyal batas [10] | N1 |
+| S12 | Data ukur atau perintah hilang atau rusak tanpa injeksi gangguan | ≤ 0,1 % | ≤ 0,01 % | hitung urutan dan CRC ≥ 36.000 bingkai (1 jam, 10 Hz); log + skrip; lulus bila di bawah batas | [ASUMSI] | N3 |
+| S13 | Galat total saluran perintah analog setelah kalibrasi | ≤ 1 % rentang | ≤ 0,1 % rentang | 11 titik 0–100 % tiap saluran perintah; multimeter 4½ digit + log; lulus bila semua titik di bawah batas | = S07 [ASUMSI] | N3 |
 
-### D. Kinerja sistem kendali
-
-| ID | Besaran | TA | Ideal | Cara uji (prosedur; alat; lulus) | Sumber | Asal B100 |
-|---|---|---|---|---|---|---|
-| S17 | Lewatan (overshoot) CV pada langkah setpoint 5 % rentang, tiap loop | ≤ 15 % | ≤ 5 % | langkah setpoint 5 % rentang pada 5 loop suhu, 3 ulangan; log CV 10 Hz + skrip; lulus bila semua loop di bawah batas | Ideal: [3]; TA [ASUMSI] | N2 |
-| S18 | Waktu tunak 2 % di alat uji terhadap simulasi acuan dengan PI yang sama | ≤ 120 % | ≤ 105 % | langkah yang sama dengan S17 di alat uji dan di simulasi acuan; log CV + skrip; lulus bila semua loop di bawah batas | [ASUMSI] | N1 |
-| S19 | Galat tunak CV (nilai sebenarnya di model) | ≤ 1 % rentang | ≤ 0,1 % rentang | rerata 60 s setelah tunak, tiap loop; log nilai sebenarnya + skrip; lulus bila semua loop di bawah batas | = S10 [12] | N1 |
-| S20 | Sampel nilai sebenarnya yang melewati batas proses, tanpa injeksi gangguan sinyal | 0 | 0 | periksa tiap sampel 10 Hz terhadap batas, 3 skenario × 30 menit; log model + skrip; lulus bila nol sampel | B100 SP2, syarat gugur [1] | N2 |
-| S21 | Waktu pindah daerah operasi setelah syaratnya terpenuhi | ≤ 3 s | ≤ 1 s | skenario yang melintasi batas daerah R1–R2, 10 kali; log mode dan daerah; lulus bila 10 dari 10 di bawah batas | daerah R1/R2 [9]; batas [3] | N2 |
-| S22 | Pindah daerah tanpa sebab (karena derau) per jam, diamati ≥ 8 jam | ≤ 1 | 0 | 8 jam pada titik dekat batas daerah, derau ukur nominal; log daerah 10 Hz + skrip; lulus bila di bawah batas | [ASUMSI] | N2 |
-| S23 | Lonjakan perintah saat pindah AUTO ↔ MANUAL | ≤ 1 % rentang | ≤ 0,1 % rentang | 30 kali pindah mode tiap arah; log perintah 10 Hz + skrip; lulus bila semua di bawah batas | B100 SP5 [1]; TA [ASUMSI] | N4 |
-| S24 | Laju gas tercapai terhadap laju maksimum layak model, saat permintaan melebihi laju itu | ≥ 95 % | ≥ 99 % | permintaan 110 % nominal (uji beban lebih, ditetapkan tim di B100) pada air laut 8–9 °C; 3 kali; log model; lulus bila laju tercapai ≥ batas dan S20 = 0 | laju maksimum layak ≈ 107,8 % pada 9 °C [9 borders.json]; 110 % dari B100 A4 [1] | N2 |
-
-### E. Injeksi gangguan sinyal
+### C. Kinerja sistem kendali
 
 | ID | Besaran | TA | Ideal | Cara uji (prosedur; alat; lulus) | Sumber | Asal B100 |
 |---|---|---|---|---|---|---|
-| S25 | Jenis gangguan sinyal yang dapat disuntikkan saat uji berjalan (bias, derau, putus, katup macet) | ≥ 4 | ≥ 6 | suntikkan tiap jenis satu kali dan periksa jejaknya di log; log peristiwa + daftar periksa; lulus bila semua jenis tercatat | TA: [3]; Ideal + nilai beku dan tunda [ASUMSI] | N2 |
-| S26 | Ketepatan bias yang disuntikkan | ±1 % rentang | ±0,1 % rentang | 5 nilai bias; bandingkan nilai setel dan beda bacaan; multimeter + log; lulus bila semua di dalam batas | = S10 [ASUMSI] | N2 |
-| S27 | Rentang bias yang dapat disuntikkan | ±5 % rentang | ±10 % rentang | setel ke kedua ujung, ukur; multimeter; lulus bila kedua ujung tercapai tanpa saturasi | TA: Monev ±5 % [1]; Ideal [ASUMSI] | N2 |
+| S14 | Lewatan (overshoot) CV pada langkah setpoint 5 % rentang, tiap loop | ≤ 15 % | ≤ 5 % | langkah setpoint 5 % rentang pada 5 loop suhu, 3 ulangan; log CV 10 Hz + skrip; lulus bila semua loop di bawah batas | Ideal: [3]; TA [ASUMSI] | N2 |
+| S15 | Waktu tunak 2 % di alat uji terhadap simulasi acuan dengan PI yang sama | ≤ 120 % | ≤ 105 % | langkah yang sama dengan S14 di alat uji dan di simulasi acuan; log CV + skrip; lulus bila semua loop di bawah batas | [ASUMSI] | N1 |
+| S16 | Waktu pindah daerah operasi setelah syaratnya terpenuhi | ≤ 3 s | ≤ 1 s | skenario yang melintasi batas daerah R1–R2, 10 kali; log mode dan daerah; lulus bila 10 dari 10 di bawah batas | daerah R1/R2 [9]; batas [3] | N2 |
+| S17 | Pindah daerah tanpa sebab (karena derau) per jam, diamati ≥ 8 jam | ≤ 1 | 0 | 8 jam pada titik dekat batas daerah, derau ukur nominal; log daerah 10 Hz + skrip; lulus bila di bawah batas | [ASUMSI] | N2 |
+| S18 | Lonjakan perintah saat pindah AUTO ↔ MANUAL | ≤ 1 % rentang | ≤ 0,1 % rentang | 30 kali pindah mode tiap arah; log perintah 10 Hz + skrip; lulus bila semua di bawah batas | B100 SP5 [1]; TA [ASUMSI] | N4 |
 
-### F. Gangguan proses (bukan variabel kendali)
-
-| ID | Besaran | TA | Ideal | Cara uji (prosedur; alat; lulus) | Sumber | Asal B100 |
-|---|---|---|---|---|---|---|
-| S28 | Rentang suhu air laut yang dapat dijalankan | 6–9 °C | 3–9 °C | skenario pada kedua ujung dan tengah rentang; log model 10 Hz + skrip; lulus bila kinerja kendali terhitung pada semua titik | Hammerfest 3–9 °C [21]; 3 °C tanpa optimum acuan sah di v10 [9] | N1 |
-| S29 | Rentang laju gas masuk terhadap nominal | 100–103 % | 90–110 % | skenario pada kedua ujung rentang; log model 10 Hz + skrip; lulus bila kinerja kendali terhitung pada semua titik | himpunan D ±3 %, −3 % tanpa acuan sah [9]; Ideal B100 A4 [1] | N1 |
-| S30 | Rentang fraksi nitrogen gas masuk | ±0,002 | ±0,005 | skenario pada kedua ujung rentang; log model 10 Hz + skrip; lulus bila kinerja kendali terhitung | TA: himpunan D [9]; Ideal [ASUMSI] | N1 |
-
-### G. Pengoperasian dan rekaman
+### D. Injeksi gangguan sinyal
 
 | ID | Besaran | TA | Ideal | Cara uji (prosedur; alat; lulus) | Sumber | Asal B100 |
 |---|---|---|---|---|---|---|
-| S31 | Waktu memuat konfigurasi struktur kendali baru, tanpa memprogram ulang | ≤ 5 menit | ≤ 1 menit | muat berkas baru; ukur sampai uji pertama berjalan, 5 kali; stopwatch; lulus bila 5 dari 5 di bawah batas | [3] | N5 |
-| S32 | Waktu nyala sampai siap uji (kedua layar menampilkan INIT selesai), tanpa komputer luar | ≤ 120 s | ≤ 60 s | nyalakan dari mati, 10 kali; stopwatch; lulus bila 10 dari 10 di bawah batas | [3]; waktu boot papan kilang [ASUMSI] | N4 |
-| S33 | Waktu pembaruan tampilan status | ≤ 1 s | ≤ 0,2 s | ubah mode; ukur jeda ke tampilan, 30 kali; penganalisis logika; lulus bila semua di bawah batas | B100 SP4 [1] | N4 |
-| S34 | Medan wajib yang ada di rekaman tiap uji (hash konfigurasi, skenario, CV/MV 10 Hz, peristiwa, indeks kinerja) | 5 dari 5 | 5 dari 5 | audit isi log tiap uji terhadap 5 medan wajib; skrip audit log; lulus bila 5 dari 5 pada semua uji | B100 SP6 [1] | N5 |
-| S35 | Keterulangan CV tunak antar 3 ulangan (selisih terbesar terhadap rerata) | ≤ 1 % rentang | ≤ 0,1 % rentang | ulangi 3 skenario 3 kali dengan seed derau tercatat; log + skrip; lulus bila semua di bawah batas | B100 SP6 [1]; batas [ASUMSI] | N5 |
-| S36 | Galat hitung indeks kinerja di alat uji terhadap hitung ulang dari log | ≤ 1 % | ≤ 0,1 % | hitung ulang galat tunak, lewatan, dan J dari log dengan skrip terpisah; log + skrip; lulus bila semua uji di bawah batas | [ASUMSI] | N5 |
-| S37 | Waktu pasang dari kotak tertutup sampai mode AUTO tampil, oleh orang di luar tim | ≤ 15 menit | ≤ 5 menit | 3 orang di luar tim mengikuti kartu petunjuk; stopwatch; lulus bila 3 dari 3 di bawah batas | [ASUMSI] | N4 |
-| S38 | Operasi kontinu tanpa FAULT, reset, atau kehilangan log | ≥ 8 jam | ≥ 24 jam | satu sesi kontinu pada skenario berganti, log suhu papan 1 Hz; log + skrip; lulus bila nol kejadian | [ASUMSI] | N5 |
+| S19 | Jenis gangguan sinyal yang dapat disuntikkan saat uji berjalan (bias, derau, putus, katup macet) | ≥ 4 | ≥ 6 | suntikkan tiap jenis satu kali dan periksa jejaknya di log; log peristiwa + daftar periksa; lulus bila semua jenis tercatat | TA: [3]; Ideal + nilai beku dan tunda [ASUMSI] | N2 |
+| S20 | Ketepatan bias yang disuntikkan | ±1 % rentang | ±0,1 % rentang | 5 nilai bias; bandingkan nilai setel dan beda bacaan; multimeter + log; lulus bila semua di dalam batas | = S07 [ASUMSI] | N2 |
+| S21 | Rentang bias yang dapat disuntikkan | ±5 % rentang | ±10 % rentang | setel ke kedua ujung, ukur; multimeter; lulus bila kedua ujung tercapai tanpa saturasi | TA: Monev ±5 % [1]; Ideal [ASUMSI] | N2 |
 
-### H. Fisik, daya, dan lingkungan
+### E. Pengoperasian dan rekaman
 
 | ID | Besaran | TA | Ideal | Cara uji (prosedur; alat; lulus) | Sumber | Asal B100 |
 |---|---|---|---|---|---|---|
-| S39 | Daya listrik total, dijumlah di semua masukan DC | ≤ 30 W | ≤ 20 W | ukur V × I tiap masukan DC saat boot, uji penuh, dan Wi-Fi aktif, 1 jam; meter daya DC; lulus bila maksimum di bawah batas | keputusan tim 18 Des. [3]; papan kilang 7–25 W [20] | Batasan |
-| S40 | Ukuran luar (p × l × t) | ≤ 350 × 250 × 120 mm | ≤ 300 × 200 × 80 mm | ukur kotak tertutup; jangka sorong; lulus bila ketiga sisi di bawah batas | [ASUMSI] | Batasan |
-| S41 | Massa tanpa adaptor | ≤ 2,5 kg | ≤ 1,5 kg | timbang; timbangan digital; lulus bila di bawah batas | [ASUMSI] | Batasan |
-| S42 | Jumlah masukan catu DC dari luar kotak | ≤ 2 | 1 | inspeksi + multimeter; inspeksi; lulus bila jumlah ≤ batas, alat berjalan 1 jam | B100 batasan tegangan rendah [1] | Batasan |
-| S43 | Tegangan tertinggi di dalam kotak | ≤ 20 V DC | ≤ 20 V DC | ukur semua titik di dalam kotak; multimeter; lulus bila semua ≤ batas | tegangan ekstra-rendah (ELV ≤ 120 V DC) [27]; B100 tegangan rendah [1] | Batasan |
-| S44 | Rentang suhu ruang operasi yang memenuhi S01–S43 (tanpa embun) | 20–30 °C | 15–35 °C | uji fungsi singkat pada kedua ujung rentang; termometer ruang + log; lulus bila fungsi lulus pada kedua ujung | [ASUMSI] | N5 |
-| S45 | Kenaikan suhu udara di dalam kotak pada daya maksimum | ≤ 15 K | ≤ 10 K | 1 jam pada mode daya tertinggi, kotak tertutup; termokopel + log suhu papan; lulus bila di bawah batas | perhitungan termal [30]; batas [ASUMSI] | N5 |
+| S22 | Waktu memuat konfigurasi struktur kendali baru, tanpa memprogram ulang | ≤ 5 menit | ≤ 1 menit | muat berkas baru; ukur sampai uji pertama berjalan, 5 kali; stopwatch; lulus bila 5 dari 5 di bawah batas | [3] | N5 |
+| S23 | Waktu nyala sampai siap uji (kedua layar menampilkan INIT selesai), tanpa komputer luar | ≤ 120 s | ≤ 60 s | nyalakan dari mati, 10 kali; stopwatch; lulus bila 10 dari 10 di bawah batas | [3]; waktu boot papan kilang [ASUMSI] | N4 |
+| S24 | Waktu pembaruan tampilan status | ≤ 1 s | ≤ 0,2 s | ubah mode; ukur jeda ke tampilan, 30 kali; penganalisis logika; lulus bila semua di bawah batas | B100 SP4 [1] | N4 |
+| S25 | Medan wajib yang ada di rekaman tiap uji (hash konfigurasi, skenario, CV/MV 10 Hz, peristiwa, indeks kinerja) | 5 dari 5 | 5 dari 5 | audit isi log tiap uji terhadap 5 medan wajib; skrip audit log; lulus bila 5 dari 5 pada semua uji | B100 SP6 [1] | N5 |
+| S26 | Keterulangan CV tunak antar 3 ulangan (selisih terbesar terhadap rerata) | ≤ 1 % rentang | ≤ 0,1 % rentang | ulangi 3 skenario 3 kali dengan seed derau tercatat; log + skrip; lulus bila semua di bawah batas | B100 SP6 [1]; batas [ASUMSI] | N5 |
+| S27 | Galat hitung indeks kinerja di alat uji terhadap hitung ulang dari log | ≤ 1 % | ≤ 0,1 % | hitung ulang galat tunak, lewatan, dan J dari log dengan skrip terpisah; log + skrip; lulus bila semua uji di bawah batas | [ASUMSI] | N5 |
+| S28 | Waktu pasang dari kotak tertutup sampai mode AUTO tampil, oleh orang di luar tim | ≤ 15 menit | ≤ 5 menit | 3 orang di luar tim mengikuti kartu petunjuk; stopwatch; lulus bila 3 dari 3 di bawah batas | [ASUMSI] | N4 |
+| S29 | Operasi kontinu tanpa FAULT, reset, atau kehilangan log | ≥ 8 jam | ≥ 24 jam | satu sesi kontinu pada skenario berganti, log suhu papan 1 Hz; log + skrip; lulus bila nol kejadian | [ASUMSI] | N5 |
+
+### F. Fisik, daya, dan lingkungan
+
+| ID | Besaran | TA | Ideal | Cara uji (prosedur; alat; lulus) | Sumber | Asal B100 |
+|---|---|---|---|---|---|---|
+| S30 | Daya listrik total, dijumlah di semua masukan DC | ≤ 30 W | ≤ 20 W | ukur V × I tiap masukan DC saat boot, uji penuh, dan Wi-Fi aktif, 1 jam; meter daya DC; lulus bila maksimum di bawah batas | keputusan tim 18 Des. [3]; papan kilang 7–25 W [20] | Batasan |
+| S31 | Ukuran luar (p × l × t) | ≤ 350 × 250 × 120 mm | ≤ 300 × 200 × 80 mm | ukur kotak tertutup; jangka sorong; lulus bila ketiga sisi di bawah batas | [ASUMSI] | Batasan |
+| S32 | Massa tanpa adaptor | ≤ 2,5 kg | ≤ 1,5 kg | timbang; timbangan digital; lulus bila di bawah batas | [ASUMSI] | Batasan |
+| S33 | Jumlah masukan catu DC dari luar kotak | ≤ 2 | 1 | inspeksi + multimeter; inspeksi; lulus bila jumlah ≤ batas, alat berjalan 1 jam | B100 batasan tegangan rendah [1] | Batasan |
+| S34 | Tegangan tertinggi di dalam kotak | ≤ 20 V DC | ≤ 20 V DC | ukur semua titik di dalam kotak; multimeter; lulus bila semua ≤ batas | tegangan ekstra-rendah (ELV ≤ 120 V DC) [27]; B100 tegangan rendah [1] | Batasan |
+| S35 | Rentang suhu ruang operasi yang memenuhi S01–S34, S37–S45 (tanpa embun) | 20–30 °C | 15–35 °C | uji fungsi singkat pada kedua ujung rentang; termometer ruang + log; lulus bila fungsi lulus pada kedua ujung | [ASUMSI] | N5 |
+| S36 | Kenaikan suhu udara di dalam kotak pada daya maksimum | ≤ 15 K | ≤ 10 K | 1 jam pada mode daya tertinggi, kotak tertutup; termokopel + log suhu papan; lulus bila di bawah batas | perhitungan termal [30]; batas [ASUMSI] | N5 |
+
+### G. Model kilang yang dijalankan alat uji
+
+| ID | Besaran | TA | Ideal | Cara uji (prosedur; alat; lulus) | Sumber | Asal B100 |
+|---|---|---|---|---|---|---|
+| S37 | Galat nilai tunak CV dan MV model kilang terhadap v10 pada gangguan yang sama (galat terbesar) | ≤ 5 % rentang | ≤ 1 % rentang | 10 titik gangguan sah dari S43–S45; bandingkan nilai tunak model dengan v10; log model 10 Hz + berkas v10 + skrip; lulus bila 10 dari 10 titik di bawah batas | v10 [9]; batas [ASUMSI] | N1 |
+| S38 | Konstanta waktu tiap loop model terhadap model loop acuan | ±20 % | ±5 % | uji langkah terbuka pada 8 loop; cocokkan orde-1 + tunda; log model + skrip identifikasi; lulus bila 8 dari 8 loop di dalam batas | acuan τ 0,92–133,9 s, θ 0,28–3,97 s [9]; batas [ASUMSI] | N1 |
+| S39 | Langkah waktu model kilang | ≤ 10 ms | ≤ 1 ms | catat cap waktu tiap langkah selama 1 jam; konvergensi: ulang dengan langkah 5 dan 2,5 ms, selisih CV ≤ 0,5 % rentang; pin uji + penganalisis logika; lulus bila persentil 99 di bawah batas | turunan dari S02 dan θ terkecil 0,28 s [9] | N3 |
+
+### H. Kinerja yang dibaca dari model kilang
+
+| ID | Besaran | TA | Ideal | Cara uji (prosedur; alat; lulus) | Sumber | Asal B100 |
+|---|---|---|---|---|---|---|
+| S40 | Galat tunak CV (nilai sebenarnya di model) | ≤ 1 % rentang | ≤ 0,1 % rentang | rerata 60 s setelah tunak, tiap loop; log nilai sebenarnya + skrip; lulus bila semua loop di bawah batas | = S07 [12] | N1 |
+| S41 | Sampel nilai sebenarnya yang melewati batas proses, tanpa injeksi gangguan sinyal | 0 | 0 | periksa tiap sampel 10 Hz terhadap batas, 3 skenario × 30 menit; log model + skrip; lulus bila nol sampel | B100 SP2, syarat gugur [1] | N2 |
+| S42 | Laju gas tercapai terhadap laju maksimum layak model, saat permintaan melebihi laju itu | ≥ 95 % | ≥ 99 % | permintaan 110 % nominal (uji beban lebih, ditetapkan tim di B100) pada air laut 8–9 °C; 3 kali; log model; lulus bila laju tercapai ≥ batas dan S41 = 0 | laju maksimum layak ≈ 107,8 % pada 9 °C [9 borders.json]; 110 % dari B100 A4 [1] | N2 |
+
+### I. Gangguan proses (bukan variabel kendali)
+
+| ID | Besaran | TA | Ideal | Cara uji (prosedur; alat; lulus) | Sumber | Asal B100 |
+|---|---|---|---|---|---|---|
+| S43 | Rentang suhu air laut yang dapat dijalankan | 6–9 °C | 3–9 °C | skenario pada kedua ujung dan tengah rentang; log model 10 Hz + skrip; lulus bila kinerja kendali terhitung pada semua titik | Hammerfest 3–9 °C [21]; 3 °C tanpa optimum acuan sah di v10 [9] | N1 |
+| S44 | Rentang laju gas masuk terhadap nominal | 100–103 % | 90–110 % | skenario pada kedua ujung rentang; log model 10 Hz + skrip; lulus bila kinerja kendali terhitung pada semua titik | himpunan D ±3 %, −3 % tanpa acuan sah [9]; Ideal B100 A4 [1] | N1 |
+| S45 | Rentang fraksi nitrogen gas masuk | ±0,002 | ±0,005 | skenario pada kedua ujung rentang; log model 10 Hz + skrip; lulus bila kinerja kendali terhitung | TA: himpunan D [9]; Ideal [ASUMSI] | N1 |
 
 ## Perkiraan dampak (bukan spesifikasi)
 
