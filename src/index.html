@@ -25,6 +25,13 @@
     <li><a href="#plant" data-nav="plant">Kilang: P&amp;ID, aliran, alat</a></li>
     <li><a href="#model" data-nav="model">Termodinamika dan model</a></li>
     <li><a href="#method" data-nav="method">Metode, optimasi, kendali</a></li>
+    <li><a href="#hil" data-nav="hil">Alat uji HIL: kotak</a>
+      <ul class="subnav">
+        <li><a href="#hil" data-navsub="hil">Tampilan 3D</a></li>
+        <li><a href="#hilgambar" data-navsub="hilgambar">Gambar berukuran</a></li>
+        <li><a href="#hilcek" data-navsub="hilcek">Spesifikasi dan ukur</a></li>
+      </ul>
+    </li>
     <li><a href="#plan" data-nav="plan">Rencana</a></li>
     <li><a href="#sources" data-nav="sources">Sumber</a></li>
   </ul>
@@ -320,6 +327,54 @@
   <p class="lead">Rekayasa proses lebih dulu, lalu kendali. Tanggal mengikuti jadwal Pedoman TA. Tanggal minggu ke-1 adalah asumsi.</p>
   <div class="toolbar" id="ganttbar"></div>
   <div id="gantt" class="figure wide"></div>
+</div>
+</section>
+
+<section class="page" id="page-hil" data-page="hil" hidden>
+  <h1>Kotak alat uji HIL</h1>
+  <p class="lead">Satu kotak ABS 250 × 190 × 80 mm memuat papan kilang (Jetson Orin Nano Super), papan pengendali (ESP32-DevKitC V4), dan dua PCB rantai sinyal dan panel gangguan. Udara masuk dari bawah di sisi PCB dan keluar dari atas di sisi papan kilang. PCB ditampilkan sebagai kotak batas saja.</p>
+  <div class="tabs" role="tablist" aria-label="Tampilan kotak">
+    <a href="#hil" role="tab" data-hiltab="hil">Tampilan 3D</a>
+    <a href="#hilgambar" role="tab" data-hiltab="hilgambar">Gambar berukuran</a>
+    <a href="#hilcek" role="tab" data-hiltab="hilcek">Spesifikasi dan ukur</a>
+  </div>
+<div class="part" id="sec-hil">
+  <div class="hilbench">
+    <div class="hilview">
+      <div id="hil3d" class="hil3d"><div id="hillabels" class="hillabels"></div></div>
+      <p id="hil3dmsg" class="loading">Memuat pratinjau 3D…</p>
+      <div class="hilviews"><span class="muted">Pandangan</span>
+        <button class="btn sm" data-view="iso">Isometrik</button><button class="btn sm" data-view="depan">Depan</button><button class="btn sm" data-view="atas">Atas</button><button class="btn sm" data-view="kanan">Kanan</button><button class="btn sm" data-view="belakang">Belakang</button>
+      </div>
+      <p class="caption">Seret untuk memutar, gulir atau cubit untuk memperbesar. Klik bagian atau labelnya untuk melihat ukuran dan sumbernya.</p>
+    </div>
+    <div class="hilside">
+      <div class="field"><label for="hillid">Opasitas tutup</label><div class="fieldrow"><input type="range" id="hillid" min="0" max="100" step="1" value="45"><output class="measured" id="hillidv">45 %</output></div></div>
+      <div class="field"><label for="hilex">Tampilan urai (exploded)</label><div class="fieldrow"><input type="range" id="hilex" min="0" max="100" step="1" value="0"><button class="btn sm" id="hilexbtn" type="button">Urai / rakit</button></div></div>
+      <div class="field check"><input type="checkbox" id="hilshowlbl" checked><label for="hilshowlbl">Label</label></div>
+      <div class="field check"><input type="checkbox" id="hilair" checked><label for="hilair">Aliran udara (biru masuk, merah keluar)</label></div>
+      <div class="field check"><input type="checkbox" id="hilclr" checked><label for="hilclr">Zona bebas: 15 mm di atas kipas, 20 mm di sekitar papan kilang</label></div>
+      <div id="hilinfo" class="panel hilinfo"></div>
+      <div class="readings">
+        <div class="reading"><span class="rl">Ukuran luar</span><span class="rv measured">250 × 190 × 80</span><span class="ru">mm</span></div>
+        <div class="reading"><span class="rl">Dengan kaki karet</span><span class="rv measured">90</span><span class="ru">mm</span></div>
+        <div class="reading"><span class="rl">Dinding ABS, IP20</span><span class="rv measured">3</span><span class="ru">mm</span></div>
+        <div class="reading"><span class="rl">Lubang masuk / keluar, Ø5</span><span class="rv measured">35,3 / 35,3</span><span class="ru">cm²</span></div>
+        <div class="reading"><span class="rl">Massa</span><span class="rv measured">≈ 1,11</span><span class="ru">kg</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="part" id="sec-hilgambar" hidden>
+  <p class="caption">Semua ukuran dalam mm, skala sebenarnya. Tombol unduh menyimpan SVG berukuran fisik (1:1) untuk dicetak sebagai templat bor pada skala cetak 100 %.</p>
+  <div class="dwgbox"><div class="dwgbar"><h2>Templat bor pelat depan</h2><button class="btn sm" data-dl="dwgfront" type="button">Unduh SVG 1:1</button></div><div id="dwgfront" class="figure"></div></div>
+  <div id="dwgholes"></div>
+  <div class="dwgbox"><div class="dwgbar"><h2>Tata letak dalam, tampak atas</h2><button class="btn sm" data-dl="dwgtop" type="button">Unduh SVG 1:1</button></div><div id="dwgtop" class="figure"></div></div>
+  <div class="dwgbox"><div class="dwgbar"><h2>Potongan samping dan aliran udara</h2><button class="btn sm" data-dl="dwgside" type="button">Unduh SVG 1:1</button></div><div id="dwgside" class="figure"></div></div>
+  <div class="dwgbox"><div class="dwgbar"><h2>Dinding belakang dan kanan: konektor dan ventilasi</h2><button class="btn sm" data-dl="dwgwalls" type="button">Unduh SVG 1:1</button></div><div id="dwgwalls" class="figure"></div></div>
+</div>
+<div class="part" id="sec-hilcek" hidden>
+  <div id="hilchecks"></div>
 </div>
 </section>
 

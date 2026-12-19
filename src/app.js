@@ -39,8 +39,8 @@
   }
 
   // ---------------- routing ----------------
-  const pages = ['overview', 'plant', 'model', 'method', 'plan', 'sources'];
-  const PARTS = { overview: ['goal', 'problem'], plant: ['plant', 'streams', 'equipment'], model: ['phase', 'model'], method: ['method', 'optimize', 'control'], plan: ['plan'], sources: ['sources'] };
+  const pages = ['overview', 'plant', 'model', 'method', 'hil', 'plan', 'sources'];
+  const PARTS = { overview: ['goal', 'problem'], plant: ['plant', 'streams', 'equipment'], model: ['phase', 'model'], method: ['method', 'optimize', 'control'], hil: ['hil', 'hilgambar', 'hilcek'], plan: ['plan'], sources: ['sources'] };
   const ALIAS = {}; for (const [pg, parts] of Object.entries(PARTS)) parts.forEach(pt => { ALIAS[pt] = pg; });
   const rendered = {};
   function route() {
@@ -53,6 +53,7 @@
     else if (key === 'equipment' && sub) R.equipment(sub);
     if (key === 'plant' && sub) highlightEq(sub);
     $('#sidenav').classList.remove('open'); $('#menubtn').setAttribute('aria-expanded', 'false');
+    if (page === 'hil') { window.HIL.tab(part || 'hil'); window.scrollTo(0, 0); return; }
     const target = part && part !== PARTS[page][0] ? document.getElementById('sec-' + part) : null;
     if (target) requestAnimationFrame(() => target.scrollIntoView({ block: 'start' })); else window.scrollTo(0, 0);
   }

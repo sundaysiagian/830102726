@@ -532,12 +532,47 @@ body { font-size: 0.9375rem; line-height: 1.5; }
 @keyframes cw-puff { 0% { transform: translate(0, 0) scale(.6); opacity: .6; } 100% { transform: translate(30px, -50px) scale(1.8); opacity: 0; } }
 @keyframes cw-flk { to { transform: scaleY(.8); } }
 .bar.s-sr { fill: var(--s-sr); } .bar.s-pr { fill: var(--s-pr); } .key.s-accent { background: var(--color-cool); }
+
+
+.sidenav .subnav { margin: var(--space-3xs) 0 var(--space-2xs) var(--space-sm); padding-left: var(--space-xs); border-left: var(--rule-hair) solid var(--color-rule); gap: 0; }
+.sidenav .subnav a { font-size: var(--text-xs); padding: 3px 10px; color: var(--color-muted); }
+.sidenav .subnav a[aria-current] { color: var(--color-ink); font-weight: 500; }
+.tabs { display: flex; gap: var(--space-3xs); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.tabs a { padding: var(--space-xs) var(--space-md); text-decoration: none; font-size: var(--text-sm); color: var(--color-ink-2); border: var(--rule-hair) solid transparent; border-bottom: none; border-radius: var(--radius-pill) var(--radius-pill) 0 0; margin-bottom: -1px; }
+.tabs a[aria-selected="true"] { background: var(--color-paper); border-color: var(--color-rule); color: var(--color-ink); font-weight: 500; }
+.hilbench { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: var(--space-lg); align-items: start; }
+.hil3d { position: relative; width: 100%; aspect-ratio: 16 / 10; border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); overflow: hidden; background: #f4f2ee; touch-action: none; }
+.hil3d canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+.hil3d canvas:active { cursor: grabbing; }
+.hillabels { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.hlbl { position: absolute; left: 0; top: 0; pointer-events: auto; font: 500 11px/1.2 var(--font-body); padding: 2px 6px; border-radius: 4px; border: var(--rule-hair) solid var(--color-rule-2); background: oklch(99% 0.004 85 / 0.92); color: var(--color-ink); cursor: pointer; white-space: nowrap; }
+.hlbl.behind { opacity: 0.35; }
+.hlbl:hover, .hlbl.on { border-color: var(--color-accent); background: var(--color-accent-soft); }
+.hilviews { display: flex; flex-wrap: wrap; gap: var(--space-2xs); align-items: center; margin-top: var(--space-xs); font-size: var(--text-sm); }
+.btn.sm { min-height: 28px; padding: 2px var(--space-sm); font-size: var(--text-sm); }
+.hilside { display: grid; gap: var(--space-sm); }
+.hilinfo h3 { margin: 0; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 2px var(--space-sm); margin: var(--space-xs) 0 0; font-size: var(--text-sm); }
+.kv dt { color: var(--color-muted); }
+.kv dd { margin: 0; color: var(--color-ink); }
+.dwgbox { border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); padding: var(--space-sm) var(--space-md); background: #fff; }
+.dwgbar { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); }
+.dwgbar h2 { margin: 0; font-size: var(--text-md); }
+.dwg { width: 100%; height: auto; display: block; max-width: 1000px; }
+#dwgtop .dwg { max-width: 760px; }
+#dwgside .dwg { max-width: 820px; }
+.tbl.dense td, .tbl.dense th { padding-top: 3px; padding-bottom: 3px; font-size: var(--text-sm); }
+#page-hil .part > * + * { margin-top: var(--space-md); }
+@media (max-width: 60rem) { .hilbench { grid-template-columns: minmax(0, 1fr); } .hil3d { aspect-ratio: 4 / 3; } }
+#hilchecks > h2, .hilpair h2 { margin-top: var(--space-lg); }
+.hilpair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: var(--space-xl); }
+@media (max-width: 75rem) { .hilpair { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
 <header class="topbar">
   <a class="brand" href="#overview" aria-label="TA2627.01.038 LNG Control, halaman awal">
-    <img src="data:image/png;base64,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" alt="Logo ITB" width="28" height="38">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACtCAYAAAB4DHcjAAAtBUlEQVR42u19d3RU1fb/PrdMSQUSqoBIlZYAAQEXPBHQh1ggsBBUWKI0pfkFC6CIygMRFOnFh/hUBCK9iERRwYhKDxLphNCkxYoIKTOzf/9kn9+5d+5M7szcSQbIXesswsyde0/ZZ59dP5shIpRdt+4llU1BGQGUXWUEUHaVEUDZVUYAZVcZAZRdZQRQdpURQNlVRgBlVxkBlF1lBFB2WXnl5uZiGQHcotfXX3+NlStXBsYYyrKMjDG8ZQjg3Llz+P7779/SXqdOnToxxhj/vyzLnBhWrlxZenODiGFto0aNQlVVEQCwTZs2KH4HAAgAqKoqhrsfkdC6dOmCNGZqjDG02Wxot9tLZQ7C/gJafEmSkDHGB1mjRg2UJIlPxNy5c296Ipg1axYqioIAgIsWLUJFUVCSJM08PPDAAyU6D2E/AgoLC0GSJPB4PBAdHc0/r1ChAng8Hs4OO3ToAAAADRo0wOjoaJqom+5yu90AADBw4EBWWFjI1q1bB7Is8++/+eYbGDx4MN6wR0CRcIOHDx/mlFyhQgVkjGGPHj28jgC73Y5xcXGIiHDfffehqqrIGEPGGD788MM3FVc4dOgQ54b672bPns25gN1ux6eeegpvuCOABkft0KFDAQ1ClmUuEwAARkdH31QEsG3bNpL+Dcd17Ngx/r0kSXj27Fm84Y4Aj8fDW2xsbEC/dblcTFEUKCwsBMYYHDly5KZi/z/99BNIkqQ5CsWrXr16zOPxMFVVwePxQM2aNW+sI6BGjRqcehMSEoKm3r1794aV8i9cuIA5OTlhe4cRixe1HofDgWa4KWMMy5UrhxF9BOTm5mo6+P3332NaWpolnU5ISEDGGDZs2NCySejZsyfXSCRJwm+//dayZ584cYI/14jNq6qKkiThRx99VOw7U1JS0G63+zwuIkoGAACUZRnffPNNyzo7cuRIPpGqqmJGRkbQz16/fj3GxcXxhSdZw263oyzLKMsyKoqCGzZsCPodp0+f1qhzpO7R96tXr0aaJ7PPVBQFo6KisEmTJhixBEAD9SXdBtuaN2+uWaju3bsH/OyZM2dqdqQooIr/J3ZL4+jXrx8Gq99LkoTTpk3ji01EQH936NDB9LNvu+02n9wkYghAnDhVVfHixYtotVahqiqeOnXK9HPr1aun2YU0+SLrp/5WqFBBcy/dBwDYv39/DIRbMcZw1apVKMoC4vOCsXgqiqIxoEUcARALlWUZbTabpR3dtGkTLly4EDdt2mTquc888wwyxrgaqW+7du1CURgjdrxs2TLN4pOFjj4bPXp0se8fN24cv/+7775DcQGJ0+zYsQOD2QQAgJMnT8aIlQG2bt2K27dvLzWdPTMzkwtMxM5pAWn3HzhwAEWi1bPWCxcuaO6n54mcwawdQ9yxy5YtQ4fDgW3btjX8/eHDh/Hee+/F2267De+++27s2LGj5r6oqCgEAHzkkUcQb0RfQCitadOmfPL/85//GE7AY489xheOMaY5i30tnMgVjL5TVRUrVaqER44cQQBAm82GiqKg3W7HMWPGYHFEoDf2ZGVlaX7z0ksvaYiV/rbZbBoilGUZa9asiQCAPXv2xIjWApxOpyn9NtDjhXaz0bOfffZZr8VHROjduzc/Bvydq0Zn65AhQzgRjR8/HhERvv76aw0n6Nu3L5qRXSpXroy+3g0AGBsby8dHn1G/RW4CAJiamhqZBFCpUiXNbpsxY4alQqC4wOJ3vXv3RqfTySesQoUKqBdMjVSu48ePoz8OQISnKArKsoyXL1/m98TGxqLNZkNVVXHUqFHFEoGiKPjyyy/z+2JiYjSyBvlAfLWKFSvyY+jBBx+MTAKw2Wwa3Xr+/PmWdTQ5Odlwoc6fP48AgDSh4nf9+vUrViUlVuvrnkuXLnGOor8nISGBE/zGjRt9vqNv375Ihp99+/bx+ypXruyTO/mynrZo0cLLkRZRRwCx00CMHKHaHkQdWyQM4hb+VC6RtfojEhIW9d+VK1fOlGCYkJDgZRDas2cP/y2x9Xnz5vEjafDgwSUqTFv+wPXr16OiKDhhwgRcuXKlxtK2fPlyFNm6aB3TT2atWrUMd8rkyZP57u3du7fmu2nTpiGdsf5UUlp8f/p1UlISd00nJyejLwNYfHw8Fsch9UdY3bp1UVVVlGUZVVVFh8PBjxySY25IAnjjjTe4IENsUhSeRMlXPDaICDZv3ozTpk3TWOr0ghR9brTAonq3f/9+LM50XdwO9scpoqOjTVvpqF//+te/+L1Vq1b1UlVtNhtKksSFzxuKAE6dOsU9XQMHDuQLOHfuXFyyZAnKsoxOp5OHfokslM5cmgwynOh36Oeff853k9Pp9KneSZKEO3fuLPYIKM7CRn3ypd1QX8yYjmlMrVq1woULF3qpqq+99hrfMKImEBMTgzcEAbz44ouaHdGwYUPNBBdFvqIo2Ij/F822vowvTz/9NP/cyGUs6tTFLYYZ34U/W4JISBUrVix2kc6fP6/R+cnQRMGgR48e1fgmVqxYgYqiWG5dDRsBUMenTp2K4gSJ3jBRSGzevLlmYmkyT506hV27djXcoaQzK4rCzbq+FuzSpUtYnJ4eyhEQCMFRGzNmjObIE3/XoEEDztnIxb59+3ZkjGlUyYglAFocMYxJHODatWs1A05KStL8X68XGy2QKEds3boVjY4g4iCi6Vdsr7/+OmexiqJ4CZJGBGWk3Vy8eBGjoqKK1Saobd68mT+L1FDR62cklCqKgg6Hg4+5OLtBqYaE0QPz8/N9fi9eYiQsAIAkSdC/f38AANizZw8WERX//ujRo0i/YYxBhw4dmPj769evgyRJ4Ha7weVyQdOmTZlRP3799VcecuZyuWDr1q1+w9sUReGRvOJVuXJlZvS50bV//37s2rUrSJIEjDEoKCgARGQAAM899xz+8ssv8Mgjj4DH4+F9Zoyhy+UCSZIAEZmiKHDlyhXIzMzEiAsJO3XqFBfali9fzqlUFJ6WLl3qxQFEive1259//nlERNixYwc/FozO7sOHD6MZ/V7vEvYnCNI5raqqJspZbw8ozs1L/Sauo3f26DkMjf2NN97QWCFJQLQykcaSh5w+fVozQBLiRLeqJEkaJwepPSRJ64UdmoTExER+HopBHMUFpxh9P2zYMDEvj0cE+SKCuLg4v0TyzTffmNImRK3j4MGDhuPcs2cPjhw5klsgf/rpJ37fkiVLuH2DZCCrjG6WEMC+fftQpHLGGI98IaqtVq0a7tq1CxMSEtDpdOKJEycQEaF79+6G4d+0MBQU+eabb/q14a9Zs0bjCk5LS8NVq1bhihUrUIy5VxSFp6j17t1bI3mLJmJftgtRVRUDYcR7icskJibikiVL0J+wqOdGemJaunQpyrKMlSpVQkSEAwcOmLJhlLgQ6HQ6Q/YF7N+/Hzt27KgxENlsNi4IiTtc/Ntms/HF07tW9YvXrl07Tf/69+9vuOiiW9mIIPTRPmKf9VFIZA31xSlED+T06dNRPB4YYxpj2Nq1a9HhcPD3TpkyBSOCAGjSA4l5E/3j4gRSEIS4cL6auDiijKD3JPpKRNVbLnXp25pEDdFta+TP90VE4j3Dhg0znJ/U1FTOWUTinTZtGr8/IyOD97V69eqWxAsyq7CC165di48++ihJuczs7xRFQbfbzfMH6V9RO/B4PFxrcLvdwBijMx9cLhf/P/0rSZJGkgcAUFWV5yoWSZwsNjYW8/PzuVZACRlutxscDgdcv34dJk2aBKqqAmMMJEmC/Px8iImJgYSEBBg1ahTk5uaCzWaDgoICWLhwIURFRREYBMTFxcHw4cN5P+g9u3fvhpSUFM0cZWdnY/369TVjX7BgATzzzDMMAOCNN97AiRMnAiJybcHhcKDL5QKXy8UiIjGEdpOZGD5y6og7n3aMqqrYp08fXLBgAaanp2N6ejqOHz9eI1hu2bIFv/zyS96++uorL91/8+bNuGnTJtyyZQtOmjSJC53R0dF8Z0ZFRaGqqpieno7Hjh3DYI8+f+nd6enpGgunoih4/Phxw/vnzJmD8fHxGiGvc+fOyBjDlJQULzuBGAdR6s4gUer3d19aWhqXdh0OB2e7DRs29GnA+eyzzzih3H777UEP+uzZsxp2feTIEQyV6P2d73oVVIwI8nVf+/btvY6VpKQkNNJ4Is4dTEKPrySL+Ph4dDqdPBwKALBOnTrFDmT16tX8jF+zZg1a0U8x2icUAjBrDSSp3ygo1V/cYoMGDdAorMyKPAzLk0MHDRoEDocDevToQenQ/LLZbHjlyhVwuVzw999/gyzLgIjsxIkTps4wOuNdLlfI/WzatClUrFiRWTFmUeYwkTzLSNZhjIEvrCBEZGQtPHbsGFCQC1kIZVkGt9sdcv8tJ4CFCxeywsJCkGUZGjduDD/99BOSsOdyuSA6OhoKCwuhVq1aUFhYGIiwyAUkXxN++PBhjImJQVVV8eDBg5iVlYV6IhTMs4bvJqMWGVvo76Kz3ifoQ6BE4HA4ICYmBhRFAX+AUUQETqcTXC4XOBwOAADYtm1bZGME0dkYHx/vlaVz//33B8y6du3apVELjZJI9NG01GrXrm3qfRMmTPAy7hCr7tatGxbHqgMdk91u54IoWQON7lu8eLFGNW3WrBlGnDewuNArGoC/QEp/7eeff+a6uC9buJEBiIIqRH3ajPdPb2/w5V72lw1spnXq1IlvEOrvxx9/jJ988okmaor+bt26NUakO9ioJSYmanbiihUrgu78wYMH+UT4ipvLyMjwirMXiaE4TAKn06kx5vgKPaNWpUoV1KeZBdPGjBnjFUKntySWL19ek3do2SYNV9GoadOm4auvvsoFtlWrVkFqamrQQsvly5excuXKJExCRkYGtG7d2vB569atw5MnT8Lp06dBlmXweDxw5coV+OCDD/y+f8aMGeh2u6FLly7QpEmTYvsaHx+PV69eBcYYJCUlwb59+0ISysiWQAYnRVHA6XTC4sWLoVevXiwsCxWOnS8GdjocDtPJnWaNLvpY+9JqooxgVe7ezp07uW1EURTs1avXjRESRq1atWoaIUqPIBJKGzp0qCmff0kSgNW4CGLCrXgMRGxqGLWNGzdyymWMhQXV4vLly1xYUlXVUuIKtKWkpKDZ6OJQ8yOjoqLCh2dk1VFSvXp10WoHWVlZlp9ZFStWZGQMKiwshIoVK5Ya4ldmZiYPWUtKSgrbe+Li4iAvLy/ywaKbNWvGCgoKQJZl+P3338PW4Xnz5mksg0WhYCV25ebmImMMySilKAocOnQIKFH19OnTlvWHMYZ//PGHJRa/EhMCyYL2888/W8K2srKyvNQ5Uc0ryVSqc+fOeUX26gNAxECVc+fOBd23Jk2aYExMTNjzLS1/YN26dfkEUNhXMDiBK1eu5LZv0ZVKjhTGGI8UqlmzZokQAcUuiguvqiqZiX22zz77LKD+tWnTplgXc0QbgmihVFXFJUuWmB7E/PnzkdLNjeLtZFnG/v37Y69evVAEpTRyl1q982k8esCGgQMHImk++v6K+QeqqqLdbvcLpZORkaEx/pQEXnD4MGiLdiljrFgo+FdeeUUTCiVGEDscDp/mzypVqmi4g9VmUsp21sf2NWrUCP0lnE6YMAF79uzpZdETiUGf2PL8889rAmLCKfmXuC9AVVWfbFofUUtRO/PmzTM1AZ07d9acu1aemWlpaTwOn57fuHHjgGBgKfpI38eYmBh0Op2aSGPRAXXTFIzQR86S0DZ69GgvezcABCU8LliwwCuI1CiRI1Cjkx63x5/xiQS2t99+G42QwxARsrOzNVB0+uONAmJvqoohlNVDue/6KFr6/+7du4Me+Lp16zQWQrMhWr5a9+7dNVHCZrx9dN/Ro0cN8Qz84RTRPaHMwQ0BEyeGbZMP3FcMYCCNUrT0ruBgUqgmTJigwQcyk21M0DR6Ijl69KjfLB5R5jEjK93QBPDpp596oYVY8dxvv/0WZVnWwNMXl9dvNshTzOP35+zZt28fJ0A9YdhsNq9oXrHFxsbyRA9JkvDzzz+/+Y6AFStWaFhzjRo1LIeSE7F6RowYwblAICnVpM9TlI5+p/ozfimKgkOGDEE9hJ6ZM33Hjh1c2FQUpUSPghIpkyLq9p9++qllgzty5IghlFsgKCBGR5TeukjIXoMGDUIjSDkiQv3CBZLDd+HCBU0W0k1BAOnp6RqWv3jxYrRawwAAr+okokHFrDAompyNZAfSVHzF9ul/Q/WBApFDxND3knJ3l4i/XJZl/O9//2vpgMaOHcvdz/5sC2Z9BV999ZXG3PzLL79ofvfFF194JW8iIkycONEwt4HcxYHCu5w4cUKTRn/DEgBhAOkFNKuJSw8iLQag+sML9qXGUfKlEWEZ7UxfwqYvkEkz7ccff+R9f/311/GGI4CPPvoorKzshRde4NK5aC8Xo2iPHj0akCZAjp6+fftiixYtMC4uDleuXIlGkcn33HMPUrg2AGCtWrU0982aNStkT+XcuXNL5CgImx/ASlXPqNWvX19j/CHIGT3wlNk+ENd499130Z8AR+88ePCgT7SS6OhoVFXVyygUzDyaAZWOKAIgVmqz2fCrr74K+xkmOp3Msmd/qtzJkyeRws987UDRvK3PziUQSKtcuaQahqvMnaUPIyAos+CJVsfOoY8KHmZ/rzfk5Obm+oV2MfqcTN4//PCDJeMn51i4uKnlglmkROwGygFI6Lpw4YLm/jNnzhiOSY9z6M/2b9U4wmEqtpT10zm6dOnSG44AyNfvLxTM4XB4FYQSz2dy6RoVhvQFCGGmNWrUKGzl4yx5yMWLFzWIlqE8K5AIIisJwKzHT7/DAQAzMzMxMzPT7yKFOi9m0ttKjQAo6IESG4N9zltvvRUyYocRVzJ7BMiy7DfjSHRlkxFKX3zSFzBGqMcCvXvmzJmRlxwqJoCGKtEHWnLezK42k5q2fv16lGUZ//3vfxve26tXLy+/w9ixY/G5557joWL+imYBAK5evTrosX355ZcBmbZLlADIhHrvvfdiqCoPqWFWaQb+Ss6Jbffu3T6PsJ49eyJjzFC1E51BxW2S5s2bh3wMWAkTawkBEBsM1W5NUT3Z2dk+n9OjR4+AaggHapCi871Vq1ao18ONJj49PZ3bPGbPnm1KfghljgjU0so0cUsMFVboqbRQvkq9iAJY/fr1Tb1r9+7dAYEpZWVlcTZLJdtkWca6det61S6maOHo6Gi888470cz4QjUOffHFFyjLcuQghLRv356Xbgu1rBlNthF179mzBwlOJVAXKwlnZhBCEBEef/xxHsZFHERfEubJJ5/URAtZrZGYsXxGBEBEhQoVMD8/H/Ly8kLOX5NlGT0eD5w/fx6qVq3KjPLkFEUBRAS3283Bk0wgeCEBTAWCqFlEbByZjOaJ0EkJwdRsP2h8Zu8vrl9ibYFSSw7966+/4Nq1a5bkKBJ0mj+0rNjYWEhISICzZ8+afu6pU6egsLAQPB6PXzQuo/d5PB4WExPDkckkSdIsPsG82Ww2/Pnnn30++/z582gVEouiKAAAsHfvXix1AiiSASxLVGWMeVUSEa/ff/+dXbp0iVWvXt009desWZOJfZQkCYvKy5glcubxeNi3334Ld999NyQmJkLlypUhNjYWJEkCVVWhsLAQkpOTQVVV3LVrl9ezq1WrxhRFAUmSKDcg6EvEHo4IAnC73ZCYmGhJZ9xuN5gtwxLIdeTIEVILgTEGd9xxB/jD/TO62rVrx7777juWm5vLzp8/z65cucJcLhcrKChg7du35xysTZs2hpzG5XLRkRHyJimyC5Q+AaiqCogI1atXt2T3AwAUFBRYTgC1a9dmGRkZINYcysvLA0mS8L333guZlWZkZDBEZGvXruVo5UWakWazSJIEcXFxIb2rTp06AADw+uuvly4+QIcOHXjUixUgUCSth8Pvffz4cS8sf6fTqUnGrFixIq5fvx6tNECJEUH0XivwiUn1LlU1MCUlxVLXL9nUiQAGDBiAtWrVKrZMu1lDFQlrVLNn8eLFmnRvMXexdu3a2L9/f7TCOkron2Qu9pdhFKhfoFQJgII+GWPYsmVL0yicZDUUDTuiMaldu3aaVOpg8fBr1qzJn9m4cWOfMKz6fEIwqP5RuXLloOBtJUniJW6t5AARQQCtW7fmSRS+UqaNagmI+XuEI2xU1oX+jo2NDWigEydO5Nm3UVFReObMGcPfJycn8/dQRtCxY8cwJydH4+GjjB2Rk+jrDvlqt99+u5f3MBTYGEogsTLeMugfJicn846YcXKQFU8fV0/WNDAo1gQAvGqYmRYfH88hZfRx/dQSEhK84GD1UUBi++GHHzA2NtYLB0iWZVPcSRwLY8wrfTzQlp2djYG4ucMGE0dw64qiwIEDB0wZMIoIQfM5IYuJ2Ps2m41LzU6n01R/YmJi8K+//oLp06eDy+Vi1apV07woLS0NbTYb/vnnn7wiqNPpBLfbzapUqeLTrtC2bVt25coVhohsxowZ4HA4gPD6f//992KNSwRVW1QBlBtyQlFpSWUudZQwccf6u+/YsWNeQAgklImoGIwxXh8vJSWFs3J/z87IyCjWT04CGEn+1apVC2n3FEHB8ZzHzMxMPHjwIB44cACffPJJnDZtGu7evRsTExO9xkyp7GBQl1CvqRi9e+TIkfx7X8dbiTmDisu/i46O9qqvJ571NIEkCIJBcWl/xLVt2zYOHOUr3UtM+AQAS0PVwUe5OBEmX7+w+nJ0+t+LUPW+CMCqekGWEIC/zorCnVhDjwRBEq7oHjGPvmXLln4zZWvXro2MMRwwYIDX97m5ufycpmeEmqRR3Ph9LaQetl4Ugv0Vn/Q1bvK+WuURVEI9Qsg7duDAAUxKSuJnaVFyJL3Ir+2+X79+uHTpUrjnnnv4Z+RkMrJ59+7dG3NycuD555+Ht99+W/PsnTt3Yps2bbjF74UXXvC6x0oY1ytXrmgcWiTH0BlNcs+dd94J9913H1kJuUm4yLPH5aB33nnHq3aiXmai55a6DFClShVOvQ899BDqtQRJkrB8+fLFUuqAAQMQAHD48OFYnL7bokULBADcsmWL13NTU1M5h2GM4bZt28Ianl6+fHlLkzZ27tzJn/d///d/ftHIQjWQWVYwQlVVdLvd4HQ64Z9//uE7bd++fdiqVStwOp3QrVs3XjiCMaYpspSXlwcbNmwARVG8ikjpfd+tWrXC/fv3w8aNG6FLly6ae//1r3/hjh07wO12g6IokJ+fHz583f/PAfDvv/8GAICqVavC1KlToV+/fkzkVIwxSEtL45+lpqaizWYDWZZh6tSpUKNGDSbGHpC2YBS7cPToUUxKSgKPxwOZmZmmilqEHSsY/JRk8SXtGtXl9fd7MWZw5MiRXvfdddddPEJn8uTJJZaUYrPZvKKH6tWrhyIEHjWym+jrEuvv8xdlNGPGDMszrywFgTDyFciyjFlZWVhcrQEjtkeTdOjQIZRlGR9//HGfYBCMMUvUIrOtWbNmXhZDfQFq8XOR8LOzs70IJysrC3NycvwKgfRsKzGELQsJZ4xpFpDOajNAzpcvXzbc3Wb04tLKRSyO64mf7d+/HxVFwaFDh6IeIcxXfqH+882bN3NiCSX5xnIC+PLLL3nYtIiI1aVLF27KPXXqlMY0e/78eY35lQaWlpaGZo8XIr6YmJigUEFPnjwZkjpFO1zv3fNFrEafVa1a1TD33wj4irgCOZciKjFEPNtHjx6Nop1fBFyk/EGRa4jYgfrJJNb54YcfGqZnx8XFBR2LIPbBX0ZPcb83E7W7a9cu7nAyArjMzMxE0WoqSZIX5hDhF1jN7Sx5CIVs04ReuHABmzRpwhf24Ycf9tvptm3bGiZW+tqhH374ITLGsEuXLhiqGTs6Ojoox0rr1q15n5s3b47r16/3cjKJxi7RMCS60kUDUWJiouE82O12/rkVhbMtJ4Djx49rLG92ux1btGiBkiRpABx9tTNnznhl31StWhVlWcYff/wRw3Hui3EAZt27RseAoigaHGRZlnHQoEEa7UaSJHziiSc0/2eMYb9+/ZCyfUSroJgcM3v2bE4oycnJkYsPQNi/IhGQr91sbr5YWcNXAki7du1QURRLJP5XXnnFVN6gryZmCBv1dezYsfjKK694fT5+/HgMVNZgjIUFcsdyvVhv26bjQa8KibtBf25+/PHHKEkSXrx40VCYevrppyMCgEKMZ5BlmQNMWZ3dbLPZwoYhbGnp2A0bNmCPHj24v5qsWvXr14dp06ZxGzdl6pCv/KGHHgKbzQbDhg2Dd999l9GZrM9+ady4MR4/fhxOnjwJgeQGhPNas2YN9uzZk8c7BJJ9VFxGkyzL3Hdw7dq1G6N07OOPP66x+pmJ6CH/OmMMp0yZgpIk4fLly7GkUDJCbVSwggCdQnkW2U9EzyEdNYmJiZF9BIjWOVJ7zKhYVapU4fEAFCCqj51bt25d2DHzQmkzZ87UqLU7duzAYOZNtC7q4fXp6LQUbd3qM0tfFYTOyJiYGG4TEGUB+k6UG4zMoCQMzZkzJyIJgCBu9GpgIAgr4m937tzpBT6tJ4aIIICcnByvoAdadP3n+mAJ0RYusj19GNj+/fs5d5g/f36xA8/Ozsb4+HiNwSmQEmxiJK94nJnRPMaOHWs4TgDAZs2aYYcOHbBRo0ZIAawisURFRWG5cuXw+++/9/meV199VZPUUqoEEBMTo5kkKuzcpk0bTce2b9+ukfzJI0amTXEijPzr06dP5+8w0gxEe4I+elfPRv1J6gT3QkRo5LE0CzbhdDpRBHk02hAioLUkSaYLTFIBDitkoqB/2KBBA431T1GUYotEihNAn509e9YwPs5I+PM3+WlpaZoYvF69eqE+NI3sDUZgTbRziXuJ8PYPPvig5mgbM2aMqUmvWrWqYRFJkai6du0a1AIuWrSIP69y5cpY4gRAOyQ2Nta05Dt9+nS+EGIOoD5YUmRvr732WrHnHi2srxoBWVlZfmsLnjlzRsOJ/HnozNQheOCBBwyDRGVZxlmzZlkmw1BxSrvdbugvCRsB6AW6YAhH9GnT4unLxopEIUrGjz76KA4YMABHjBhheH+fPn00fTp06BCv8esrcZMxhvfcc4/PpAt90KZR0Kfe7i9+H64i12RsCxY9LOAfZGZmagYXKOXNnz+fyw3i5BJQ8//+9z8Ny9QLiXpZQW9dNCLK7t27oyzLeOzYMQ0L1k+iWOhBdGClpqZyDrJkyRKvSuF6DiQShCzLPsEjrWiTJk3im2fBggUYdgKoUaMGX5RgfdOjRo3ik0dp5nq2m5WVhevXr8eoqChNeLfoNKG/09PT+W8fe+wxTjz33nuv1/FBRRvJ1kAEcffdd6OIeG7EecRq6LfffjuPzjES8pYtW4YlbY7Wo52HhQDEXRhKpmvDhg01IVTBdN6oVapUCQEA33vvPRSzkkQWqddaxCwbQv4UBU6SusNR+sbq/IQSIQCrwrBycnK4xdCK5/nC98/OzkZJknDs2LGIiNC1a1eN4Uk8MnzF44VajjacLT4+nh99vtLgLUkOHT9+PFJSgz9EL7NXrVq12LVr11j58uW9kkaDuRITExklZohXVFQUeDweyMvLAwCAjh078sQKCiPXJ3Ma4RdZ6Tiz8tqyZQtPQNm2bVv4nEFi0Ic/VO3SbATtKtYkrlChgmb3UkEpMUSbvpsyZYoXFyEgaTNJLqXR9uzZwzlaoGpmUFE0ABC2GjahtjfffFMT60fCpt6BIlr69GHWotHHbrdzmSDUkvThagcOHODrEigBBMXHKbsnEq+tW7fyPvbs2RN69+4Nsix7gUtSPAIiQrVq1fjnVN2UwCLz8vLYsmXLwOPxQFJSUkSOWTyaAsYPDAZwCSKkJpDZaF2yXZw9exb1hh39/bSTxEjd0sw/MKtWEzcLtCZB0GlgVuL6W00ARpkzjDFN8qk+Z19vldTD1ofTmmeF3BMVFYWSJIVXCxCl61ChTsJ1uVwuyM/PJ4MPx9VVFIWDLIqsUq99TJ48GRhjUK9ePf7ZyZMn0Zd2EAmX2+2Ga9eugcfjgZSUFBa2I0DMf9u1a1dE7oYTJ07wIJO2bdtiq1atDO37tKONEjb0UHbkf7eynpGVzel0Bl1OJiAOEB8fz/F2CwsLI3I3zJkzBxhjcPXqVejbty9069YNVFU13L0ulwuuX78ODodDBGFCj8cDbrcbcnJyABHZZ599Bi6XC5o1axZx47Xb7Xj9+nUAAHjqqafCGxQ6e/ZsDdRqJO4G2u36GHpFUTQygN6foBd0Rf8CxRtYXRDSqnyMUATzgDjAiBEjmKIoHLE6Ui+32w2dOnViRpBtAAC9evVC4gqkDqampiIAwOjRo8Hj8UDVqlU1v83Ly4s4GUBRFLx27RogIjzyyCMlExYuOoO++eabEt8RZ8+exb1792KgpVnEsjHt27f3Qi3T+wOMZAYr8/JDbXfeeScaFbIMuzNo3Lhx3AUazgn57rvv8JNPPsFPPvlEEx8gBlxIkoRr167V9OH999/nuv2qVauQcuvEBRYhazt37uxlDiY3Mr2TBEJ9TcO1a9fihg0bNMEgonq5adMmr/5Z0T744AONm9tM/qWlEUEi1Ft0dLSlA1y4cCGWK1fOZ0QxvVuc6NjYWH5mf/31114RyqInb+vWrZyACGiBFprcvURcgwYNQgookSSJj3XmzJmGIV++cAOhqMz8O++8E1S+gNg6deqkCawN1TgV1I+WLVvGAxAkScIXX3wxpE5MnDgRk5OTNXF7hBIqho4bYe6J2MLjxo1DYu8ifuDLL7+MkiTh0KFDsV69el5sMy4ujk/quHHjDCOTjRZYH5wiRiqJjjPxXopBmDBhQkB4RpmZmRyzWIxGmjp1aulEBVevXl0zqECDJebMmYMDBw5EseysEVq4JEm4aNEiNGOdFPPoRZ2d4gREAhNr8F6+fNkrRl8foCKimYo7nAJPxLZmzRpcunQpxsXFaY4QfegajbVSpUo4fPhwHDFiBD777LM4ePBgHDJkCA4YMACHDBnCuS39nvrhb15KJC9g0aJFmqBHSZKwSZMmuH37dq+O/fjjjzh06FCsU6eOV/yevmgDAODcuXMDM2nquMRdd92FYlCoKD+MGzfO69np6eleEbxGeQlgshStvs2aNQslSUIRTENfsEJfU0HkdHquEzGpYcuXLzc894zYn1GwJ2MMo6Ki+CBDsTDq2WNycjI2adJEk6DhD2DxpZde0uQGiNxFlmW02Wx+oeUDae+++64mV0A/Z/pzHgDwiSee8Pnu1NRULBUCuHTpEl66dAmjo6O9UsKMQrbFgRIHaNGihWUUTVBrokROLHTYsGEYiEdRTDSxotKHmWIQ4rFEx5cZodyIq5VKdvDw4cM1Kpt+IlVVxSpVquBzzz0XsS7lG6VZUT0kaIAIxhgePHgQGjVqxKDsKtHryJEj2LRpU3C5XNybGWwp2aAJgGrhlitXDv7444+IIoLt27djfn6+oTk40OuHH37A/Px8KCwsBIfDAV27doV//vnHaD7A7XbDpk2bIDU1FRwOB2zcuBFkWYb8/HxwOp3cgZafnw92ux3cbje4XC647777/PZz8+bNGBsbCx06dOBBrC6XCwhzuMhMXbIE0LJlS9y7dy+PDZg/fz7ExsZCnz59gupIUXInp2iXywW//fYbjBw5kn9GfSXomaIADr0gqPFVECyNLMtw//33Q//+/eHRRx/12cfly5fjkCFD4Nq1axpQa/H5YmhcEci16VA6it4lSHkiHBEinj6jy2azQUFBAf899UkE3g62eHfQBNCnTx/89NNPvWriUCerVq0KI0eOBMK5EUOryaH04osvagIzGGOcramqqinUrA/g8NVv8XuRoKjYMxHFW2+9BS+88AKftP79++Py5ct5iVdfDi/qj7hgVPPY7XZz/H+xH7Rj9QRJiyy+i34n9lv/TsYYdO/eHdasWcOcTifm5+eXPAcgb5RYD1ffUSIO8R1EEIWFhXzg4mSIf/srnGDEgo3eJe5ikVCLUqogLy+P2Ww2HgMg7mzGGC/QIC4w7V6j/pNfvlGjRvDHH3/Ar7/+CosXL9Z8T/criqIZK/WdxkxgWowxaNq0KfTp0wfGjBnjF1K/RAnAZrNh0Y5hOTk52KBBA01dAP3iiQsqcgxxR9jtdk394BkzZkD58uUhOjpaU1xakiTNO+joWbFiBRKnWb16NWzYsMFnYgdxCFmWORt3OBxAxLBgwQJISEiAHj16RKSgW758efzzzz+hYcOGcOjQoZIngNjYWLx27Ro888wzMG/ePE0HcnNzkUqcERXLsgwFBQWgKArccccdJQr1du7cOczOzoYFCxbAypUrNYRI/WOMwaBBg2DhwoU3hGZDgnhxJXksjQcQ2z333IOSJGlQwm+U9thjjyFjDGNjY5Exhp07d76hxlCpUiVuVo6IghEDBw68IQ07AIBNmza9ofpO0DOMMezbt29omMmhhnaVK1cOr169SqrbDWcUSkhIwN9+++2G6PfFixeRQtUEzSqkvlsCFasoCpJwtnv3bmjZsmWZdTCA68CBAyjmXJBm4XK5YN++fTB48GAupJLdI+Sz30oC6NixI27bto13zu12w+effw5OpxM6dOhw0xBDTk4OXrp0CRARrl69CoWFhVyDePjhh7nubrPZID8/n2s2RiqqXvUzMmL5UoVtNhscOHAAGjRoUPpVw4xSlMEHJp7e92/mPvH/vp4hViURnzl79mykZM9g2pYtW1CEetM/31fJVyOPp+gaNwp305eZFesfgoB5KFZXjUis4JSUFB72ZBQbZ3XTB0qArjwtfaeqKrZq1QpXrFjhdwLnzp3LF4/ArPTeTV+xfxQGpq8aZnS/Hg9YHz+hxyfSF+aMSLh48apTpw6ePHnSr13cH+vT286N+kmfq6qqOSNJHqHPyRRLJuaCggI4c+YM1KhRQ8NCa9eujadOndK8U2+8Ev+eMmUKxMTE8HwDMjZJkgSqqkLnzp1h48aNoCgKPyroud9//z0sX74cJEmCmTNngs1m46ZvugoLC6FLly5Qv379sB2jYSMAujZt2oTdunXTODx8mVD1jhH9+ccYg6VLl4Ldbuc4+vQsOo/Xr18PH3/8saZeAT1bTGkrErKYaNUsLCz0WmRFUWDNmjXw4IMP3pyCbUnqr2JVsNzcXLx8+TKaiXgJte3btw8nTZqkOZrozD137hxWrFhRw37tdrthraKbsYWdA0Tadfr0aaxduzZ4PB5QVZV76/Ly8kBRFPjll1+gUqVKt4wae8sRgHgRdmBUVBTUrVsX9u3bd8vZL25pAmjcuDEePnwYFEWBgoKCW9J4dUsTAABAjRo18OzZs7es5fKWJ4Bb/ZLKpqCMAMquMgIou8oIoOwqI4Cyq4wAyq5b7Pp/QFCUhHcVEX4AAAAASUVORK5CYII=" alt="Logo ITB" width="28" height="38">
     <span class="brandtext"><b>TA2627.01.038</b><span>LNG Control</span></span>
   </a>
   <button class="btn menu" id="menubtn" aria-expanded="false" aria-controls="sidenav">Menu</button>
@@ -549,6 +584,13 @@ body { font-size: 0.9375rem; line-height: 1.5; }
     <li><a href="#plant" data-nav="plant">Kilang: P&amp;ID, aliran, alat</a></li>
     <li><a href="#model" data-nav="model">Termodinamika dan model</a></li>
     <li><a href="#method" data-nav="method">Metode, optimasi, kendali</a></li>
+    <li><a href="#hil" data-nav="hil">Alat uji HIL: kotak</a>
+      <ul class="subnav">
+        <li><a href="#hil" data-navsub="hil">Tampilan 3D</a></li>
+        <li><a href="#hilgambar" data-navsub="hilgambar">Gambar berukuran</a></li>
+        <li><a href="#hilcek" data-navsub="hilcek">Spesifikasi dan ukur</a></li>
+      </ul>
+    </li>
     <li><a href="#plan" data-nav="plan">Rencana</a></li>
     <li><a href="#sources" data-nav="sources">Sumber</a></li>
   </ul>
@@ -844,6 +886,54 @@ body { font-size: 0.9375rem; line-height: 1.5; }
   <p class="lead">Rekayasa proses lebih dulu, lalu kendali. Tanggal mengikuti jadwal Pedoman TA. Tanggal minggu ke-1 adalah asumsi.</p>
   <div class="toolbar" id="ganttbar"></div>
   <div id="gantt" class="figure wide"></div>
+</div>
+</section>
+
+<section class="page" id="page-hil" data-page="hil" hidden>
+  <h1>Kotak alat uji HIL</h1>
+  <p class="lead">Satu kotak ABS 250 × 190 × 80 mm memuat papan kilang (Jetson Orin Nano Super), papan pengendali (ESP32-DevKitC V4), dan dua PCB rantai sinyal dan panel gangguan. Udara masuk dari bawah di sisi PCB dan keluar dari atas di sisi papan kilang. PCB ditampilkan sebagai kotak batas saja.</p>
+  <div class="tabs" role="tablist" aria-label="Tampilan kotak">
+    <a href="#hil" role="tab" data-hiltab="hil">Tampilan 3D</a>
+    <a href="#hilgambar" role="tab" data-hiltab="hilgambar">Gambar berukuran</a>
+    <a href="#hilcek" role="tab" data-hiltab="hilcek">Spesifikasi dan ukur</a>
+  </div>
+<div class="part" id="sec-hil">
+  <div class="hilbench">
+    <div class="hilview">
+      <div id="hil3d" class="hil3d"><div id="hillabels" class="hillabels"></div></div>
+      <p id="hil3dmsg" class="loading">Memuat pratinjau 3D…</p>
+      <div class="hilviews"><span class="muted">Pandangan</span>
+        <button class="btn sm" data-view="iso">Isometrik</button><button class="btn sm" data-view="depan">Depan</button><button class="btn sm" data-view="atas">Atas</button><button class="btn sm" data-view="kanan">Kanan</button><button class="btn sm" data-view="belakang">Belakang</button>
+      </div>
+      <p class="caption">Seret untuk memutar, gulir atau cubit untuk memperbesar. Klik bagian atau labelnya untuk melihat ukuran dan sumbernya.</p>
+    </div>
+    <div class="hilside">
+      <div class="field"><label for="hillid">Opasitas tutup</label><div class="fieldrow"><input type="range" id="hillid" min="0" max="100" step="1" value="45"><output class="measured" id="hillidv">45 %</output></div></div>
+      <div class="field"><label for="hilex">Tampilan urai (exploded)</label><div class="fieldrow"><input type="range" id="hilex" min="0" max="100" step="1" value="0"><button class="btn sm" id="hilexbtn" type="button">Urai / rakit</button></div></div>
+      <div class="field check"><input type="checkbox" id="hilshowlbl" checked><label for="hilshowlbl">Label</label></div>
+      <div class="field check"><input type="checkbox" id="hilair" checked><label for="hilair">Aliran udara (biru masuk, merah keluar)</label></div>
+      <div class="field check"><input type="checkbox" id="hilclr" checked><label for="hilclr">Zona bebas: 15 mm di atas kipas, 20 mm di sekitar papan kilang</label></div>
+      <div id="hilinfo" class="panel hilinfo"></div>
+      <div class="readings">
+        <div class="reading"><span class="rl">Ukuran luar</span><span class="rv measured">250 × 190 × 80</span><span class="ru">mm</span></div>
+        <div class="reading"><span class="rl">Dengan kaki karet</span><span class="rv measured">90</span><span class="ru">mm</span></div>
+        <div class="reading"><span class="rl">Dinding ABS, IP20</span><span class="rv measured">3</span><span class="ru">mm</span></div>
+        <div class="reading"><span class="rl">Lubang masuk / keluar, Ø5</span><span class="rv measured">35,3 / 35,3</span><span class="ru">cm²</span></div>
+        <div class="reading"><span class="rl">Massa</span><span class="rv measured">≈ 1,11</span><span class="ru">kg</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="part" id="sec-hilgambar" hidden>
+  <p class="caption">Semua ukuran dalam mm, skala sebenarnya. Tombol unduh menyimpan SVG berukuran fisik (1:1) untuk dicetak sebagai templat bor pada skala cetak 100 %.</p>
+  <div class="dwgbox"><div class="dwgbar"><h2>Templat bor pelat depan</h2><button class="btn sm" data-dl="dwgfront" type="button">Unduh SVG 1:1</button></div><div id="dwgfront" class="figure"></div></div>
+  <div id="dwgholes"></div>
+  <div class="dwgbox"><div class="dwgbar"><h2>Tata letak dalam, tampak atas</h2><button class="btn sm" data-dl="dwgtop" type="button">Unduh SVG 1:1</button></div><div id="dwgtop" class="figure"></div></div>
+  <div class="dwgbox"><div class="dwgbar"><h2>Potongan samping dan aliran udara</h2><button class="btn sm" data-dl="dwgside" type="button">Unduh SVG 1:1</button></div><div id="dwgside" class="figure"></div></div>
+  <div class="dwgbox"><div class="dwgbar"><h2>Dinding belakang dan kanan: konektor dan ventilasi</h2><button class="btn sm" data-dl="dwgwalls" type="button">Unduh SVG 1:1</button></div><div id="dwgwalls" class="figure"></div></div>
+</div>
+<div class="part" id="sec-hilcek" hidden>
+  <div id="hilchecks"></div>
 </div>
 </section>
 
@@ -2948,6 +3038,557 @@ body { font-size: 0.9375rem; line-height: 1.5; }
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 
+/* Alat uji HIL: kotak, pelat depan, ventilasi. One geometry table drives the 3D view, the drawings and the checks. mm everywhere. */
+(function () {
+  'use strict';
+  const A = '[ASUMSI]';
+  // Box: x = left→right seen from the front, y = front→rear, z = bottom→top (feet below z = 0).
+  const B = { W: 250, D: 190, H: 80, t: 3, lid: 3, feet: 10 };
+  const IN = { x0: 3, x1: 247, y0: 3, y1: 187, z0: 3, z1: 77 };
+  const STAND = 6; // standoff height [ASUMSI]
+  const HOLE = 5, PITCH = 8;
+
+  // Internal blocks (plain bounding boxes; no PCB detail).
+  const PARTS = [
+    { id: 'jetson', name: 'Jetson Orin Nano Super Dev Kit', role: 'M2 papan kilang', x: 137, y: 85, z: IN.z0 + STAND, dx: 100, dy: 79, dz: 21, col: 0x2f3b33, src: 'ukuran 100 × 79 × 21 mm [29]; dudukan 6 mm ' + A, ex: [0, 45, 0] },
+    { id: 'esp32', name: 'ESP32-DevKitC V4', role: 'M3 papan pengendali', x: 15, y: 150, z: IN.z0 + STAND, dx: 54.4, dy: 27.9, dz: 13, col: 0x22324a, src: '54,4 × 27,9 mm, tinggi dengan soket 13 mm ' + A, ex: [0, 35, 0] },
+    { id: 'm4', name: 'PCB M4 rantai sinyal (ADC/DAC)', role: 'placeholder 100 cm², sisi masuk udara', x: 8, y: 34, z: IN.z0 + STAND, dx: 100, dy: 100, dz: 16, col: 0x5f8f5a, pcb: true, src: '100 × 100 mm = 100 cm² [BOM]; tinggi komponen 16 mm ' + A, ex: [0, 28, 0] },
+    { id: 'm5', name: 'PCB M5 panel gangguan', role: 'placeholder 100 cm², tegak di belakang pelat depan', x: 55, y: 15, z: 4, dx: 140, dy: 12, dz: 71.4, col: 0x5f8f5a, pcb: true, src: '140 × 71,4 mm = 100 cm² [BOM]; tebal dengan komponen 12 mm ' + A, ex: [0, 0, 45] }
+  ];
+  const P = Object.fromEntries(PARTS.map(p => [p.id, p]));
+
+  // Front panel (pelat depan): x from the left edge, z from the bottom edge, seen from the front.
+  const OLED = { w: 26, h: 15, mod: 27, mh: 11.5, mhd: 2.2 }; // window, module, M2 hole offset, hole Ø (all [ASUMSI])
+  const FP = [
+    { id: 'D1', k: 'oled', x: 27.5, z: 60, t: 'LAYAR KILANG', en: 'OLED 0.96" (M2)' },
+    { id: 'D2', k: 'oled', x: 222.5, z: 60, t: 'LAYAR PENGENDALI', en: 'OLED 0.96" (M3)' },
+    { id: 'S1', k: 'pwr', x: 38, z: 36, d: 12, t: 'DAYA', en: 'main power switch' },
+    { id: 'L1', k: 'led', x: 14, z: 36, d: 5, t: 'DAYA', en: 'power LED', c: 0x2fa84f },
+    { id: 'B1', k: 'btn', x: 15, z: 14, d: 12, t: 'MULAI', en: 'start', c: 0x2f8f4f },
+    { id: 'B2', k: 'btn', x: 40, z: 14, d: 12, t: 'BERHENTI', en: 'stop', c: 0xc0392b },
+    { id: 'T1', k: 'tog', x: 70, z: 60, d: 6.2, t: 'PUTUS AI1', en: 'open circuit' },
+    { id: 'T2', k: 'tog', x: 86, z: 60, d: 6.2, t: 'PUTUS AI2', en: 'open circuit' },
+    { id: 'T3', k: 'tog', x: 102, z: 60, d: 6.2, t: 'PUTUS AI3', en: 'open circuit' },
+    { id: 'T4', k: 'tog', x: 118, z: 60, d: 6.2, t: 'PUTUS AI4', en: 'open circuit' },
+    { id: 'T5', k: 'tog', x: 142, z: 60, d: 6.2, t: 'DERAU', en: 'noise' },
+    { id: 'T6', k: 'tog', x: 158, z: 60, d: 6.2, t: 'KATUP MACET', en: 'stuck valve' },
+    { id: 'T7', k: 'tog', x: 174, z: 60, d: 6.2, t: 'PUTUS RS-485', en: 'RS-485 disconnect' },
+    { id: 'R1', k: 'rot', x: 88, z: 24, d: 9.5, t: 'BIAS', en: 'rotary 5 posisi, ±150 mV' },
+    { id: 'R2', k: 'rot', x: 132, z: 24, d: 9.5, t: 'SALURAN', en: 'channel selector AI1–AI4' },
+    { id: 'L2', k: 'led', x: 205, z: 42, d: 5, t: 'INIT', en: 'status', c: 0xe0b100 },
+    { id: 'L3', k: 'led', x: 222, z: 42, d: 5, t: 'MANUAL', en: 'status', c: 0xf2f2f2 },
+    { id: 'L4', k: 'led', x: 239, z: 42, d: 5, t: 'AUTO', en: 'status', c: 0x2fa84f },
+    { id: 'L5', k: 'led', x: 205, z: 28, d: 5, t: 'BACKUP', en: 'status', c: 0xe67e22 },
+    { id: 'L6', k: 'led', x: 222, z: 28, d: 5, t: 'FAULT', en: 'status', c: 0xd62c1a },
+    { id: 'L7', k: 'led', x: 239, z: 28, d: 5, t: 'GANGGUAN', en: 'fault injection active', c: 0x3b7dd8 },
+    { id: 'B3', k: 'btn', x: 210, z: 14, d: 12, t: 'MODE', en: 'mode', c: 0x7f8c8d },
+    { id: 'B4', k: 'btn', x: 235, z: 14, d: 12, t: 'PILIH', en: 'select', c: 0x7f8c8d }
+  ];
+  const KIND = { oled: 'jendela OLED 26 × 15 + 4 × Ø2,2 (M2)', pwr: 'Ø12 toggle', led: 'Ø5 LED 5 mm', btn: 'Ø12 tombol tekan', tog: 'Ø6,2 toggle mini', rot: 'Ø9,5 sakelar putar' };
+  const ZONES = [{ x0: 3, x1: 52, t: 'KILANG (plant)' }, { x0: 55, x1: 195, t: 'PANEL GANGGUAN (fault panel)' }, { x0: 198, x1: 247, t: 'PENGENDALI (controller)' }];
+  const DEPTH_FP = 25; // deepest front-panel part behind the panel [ASUMSI]
+
+  // Wall connectors. Rear: u = x. Right: u = y.
+  const CONN = [
+    { id: 'J1', wall: 'rear', x: 210, z: 30, d: 11, depth: 15, t: '19 V DC masuk', en: 'barrel jack 5,5/2,5, ke M2', col: 0x222222 },
+    { id: 'J2', wall: 'rear', x: 60, z: 30, w: 10, h: 4, sh: 12.5, shd: 3.2, depth: 15, t: '5 V DC masuk', en: 'USB-C panel mount, ke M3', col: 0x555555 },
+    { id: 'J3', wall: 'right', y: 45, z: 52, d: 20, depth: 30, t: 'ANALOG 12 kawat', en: '6 sinyal + 6 kawat balik, bundar berkunci', col: 0x8a8f96 },
+    { id: 'J4', wall: 'right', y: 78, z: 52, d: 12, depth: 25, t: 'RS-485', en: 'bundar berkunci 4 pin', col: 0x8a8f96 }
+  ];
+  const FEET = [[15, 15], [235, 15], [15, 175], [235, 175]];
+
+  // Vent arrays (Ø5, pitch 8). Each entry: surface, list of points.
+  const grid = (a0, na, b0, nb) => { const o = []; for (let i = 0; i < na; i++) for (let j = 0; j < nb; j++) o.push([a0 + i * PITCH, b0 + j * PITCH]); return o; };
+  const VENTS = {
+    floor: { side: 'in', pts: grid(116, 16, 34, 7), t: 'lantai', pat: '16 × 7' },        // x, y
+    left: { side: 'in', pts: grid(34, 17, 10, 2), t: 'dinding kiri, bawah', pat: '17 × 2' }, // y, z
+    right: { side: 'in', pts: grid(34, 17, 10, 2), t: 'dinding kanan, bawah', pat: '17 × 2' },
+    lid: { side: 'out', pts: grid(139, 13, 89, 10), t: 'tutup, di atas papan kilang', pat: '13 × 10' }, // x, y
+    rear: { side: 'out', pts: grid(29, 25, 62, 2), t: 'dinding belakang, atas', pat: '25 × 2' }    // x, z
+  };
+  const holeA = Math.PI * (HOLE / 2) ** 2;
+  const ventArea = s => Object.values(VENTS).filter(v => v.side === s).reduce((a, v) => a + v.pts.length, 0) * holeA;
+  const ventN = s => Object.values(VENTS).filter(v => v.side === s).reduce((a, v) => a + v.pts.length, 0);
+
+  const MASS = [['Jetson Orin Nano Super Dev Kit dengan pendingin', 250], ['ESP32-DevKitC', 10], ['2 PCB rantai sinyal dan panel', 80], ['Modul ADC, DAC, RS-485, OLED', 40], ['Sakelar, tombol, LED, konektor', 130], ['Kotak ABS 250 × 190 × 80 mm dan pelat depan', 500], ['Kabel dan dudukan', 100]];
+
+  // ---------- derived numbers ----------
+  const f = (v, d = 1) => (+v).toFixed(d).replace('.', ',');
+  const rectGap = (a, b) => { const dx = Math.max(a.x - (b.x + b.dx), b.x - (a.x + a.dx), 0), dy = Math.max(a.y - (b.y + b.dy), b.y - (a.y + a.dy), 0); return Math.hypot(dx, dy); };
+  function thermal() {
+    const P = 26.2, Aw = 2 * (0.25 * 0.19 + 0.25 * 0.08 + 0.19 * 0.08), h = 5.5, rho = 1.09, c = 1005, g = 9.81, T = 298.15, Hs = (B.H) / 1000, Cd = 0.6;
+    const Av = ventArea('in') / 1e6;
+    const Vneed = P / (rho * c * 10);
+    const Q = dT => Cd * Av * Math.sqrt(g * Hs * dT / T); // two equal openings in series
+    let lo = 0, hi = 60; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; (h * Aw * m + rho * c * Q(m) * m > P) ? hi = m : lo = m; }
+    return { P, Aw, closed: P / (h * Aw), Vneed, vel: Vneed / Av, Qnat10: Q(10), dTnat: lo };
+  }
+  function checks() {
+    const J = P.jetson, th = thermal();
+    const headroom = IN.z1 - (J.z + J.dz), deck59 = B.H - J.dz;
+    const fpDepth = IN.y0 + DEPTH_FP;
+    const fp = FP.filter(o => o.k !== 'oled');
+    let minFP = 1e9;
+    for (let i = 0; i < fp.length; i++) for (let j = i + 1; j < fp.length; j++) { const a = fp[i], b = fp[j]; minFP = Math.min(minFP, Math.hypot(a.x - b.x, a.z - b.z) - a.d / 2 - b.d / 2); }
+    const r = CONN.filter(c => c.wall === 'right'), rr = CONN.filter(c => c.wall === 'rear');
+    const rightGap = Math.abs(r[0].y - r[1].y) - r[0].d / 2 - r[1].d / 2;
+    const rearGap = Math.abs(rr[0].x - rr[1].x) - rr[0].d / 2 - (rr[1].w / 2 + rr[1].sh);
+    const connToVent = Math.min(...r.map(c => c.z - c.d / 2 - (Math.max(...VENTS.right.pts.map(p => p[1])) + HOLE / 2)));
+    return { th, headroom, deck59, fpDepth, minFP, rightGap, rearGap, connToVent,
+      gapM4: rectGap(J, P.m4), gapM5: J.y - (P.m5.y + P.m5.dy), gapESP: rectGap(J, P.esp32), gapM4FP: P.m4.y - fpDepth, rearCable: IN.y1 - (J.y + J.dy),
+      web: PITCH - HOLE, mass: MASS.reduce((a, m) => a + m[1], 0),
+      shell: (2 * (B.W * B.D + B.W * B.H + B.D * B.H) * B.t - (ventN('in') + ventN('out')) * holeA * B.t) / 1000 * 1.05 };
+  }
+
+  // ---------- SVG helpers ----------
+  const NS = 'http://www.w3.org/2000/svg';
+  function s(tag, attrs, parent, text) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text !== undefined) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+  function sheet(el, w, h, m, title) {
+    const svg = s('svg', { viewBox: `${-m[3]} ${-m[0]} ${w + m[1] + m[3]} ${h + m[0] + m[2]}`, class: 'dwg', role: 'img', 'aria-label': title, 'data-w': w + m[1] + m[3], 'data-h': h + m[0] + m[2] });
+    s('style', {}, svg, DWG_CSS.replace(/(^|\})([^{]+)\{/g, (m, a, sel) => a + sel.split(',').map(x => '.dwg ' + x).join(',') + '{'));
+    el.innerHTML = ''; el.appendChild(svg); return svg;
+  }
+  function dimH(g, x0, x1, y, txt, off = 0) { // horizontal dimension at drawing-y
+    s('line', { x1: x0, x2: x1, y1: y, y2: y, class: 'dim', 'marker-start': 'url(#arr)', 'marker-end': 'url(#arr)' }, g);
+    s('text', { x: (x0 + x1) / 2 + off, y: y - 1.5, class: 'dimt', 'text-anchor': 'middle' }, g, txt);
+  }
+  function dimV(g, x, y0, y1, txt) {
+    s('line', { x1: x, x2: x, y1: y0, y2: y1, class: 'dim', 'marker-start': 'url(#arr)', 'marker-end': 'url(#arr)' }, g);
+    s('text', { x: x - 1.5, y: (y0 + y1) / 2, class: 'dimt', 'text-anchor': 'middle', transform: `rotate(-90 ${x - 1.5} ${(y0 + y1) / 2})` }, g, txt);
+  }
+  function defs(svg) {
+    const d = s('defs', {}, svg);
+    const mk = s('marker', { id: 'arr', viewBox: '0 0 6 6', refX: 3, refY: 3, markerWidth: 4, markerHeight: 4, orient: 'auto-start-reverse' }, d); s('path', { d: 'M0,0L6,3L0,6z', class: 'arrh' }, mk);
+    const fi = s('marker', { id: 'flowin', viewBox: '0 0 6 6', refX: 3, refY: 3, markerWidth: 3.5, markerHeight: 3.5, orient: 'auto' }, d); s('path', { d: 'M0,0L6,3L0,6z', class: 'fin' }, fi);
+    const fo = s('marker', { id: 'flowout', viewBox: '0 0 6 6', refX: 3, refY: 3, markerWidth: 3.5, markerHeight: 3.5, orient: 'auto' }, d); s('path', { d: 'M0,0L6,3L0,6z', class: 'fout' }, fo);
+    const ht = s('pattern', { id: 'hatch', width: 3, height: 3, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, d); s('line', { x1: 0, y1: 0, x2: 0, y2: 3, class: 'hatchl' }, ht);
+  }
+  const cross = (g, x, y, r) => { s('line', { x1: x - r - 1.5, x2: x + r + 1.5, y1: y, y2: y, class: 'cl' }, g); s('line', { x1: x, x2: x, y1: y - r - 1.5, y2: y + r + 1.5, class: 'cl' }, g); };
+  function datum(g, x, y) { s('circle', { cx: x, cy: y, r: 1.6, class: 'datum' }, g); s('text', { x: x - 2, y: y + 5.5, class: 'lbl', 'text-anchor': 'end' }, g, '(0,0)'); }
+
+  // ---------- drawings ----------
+  function drawFront(el) {
+    const W = B.W, H = B.H, svg = sheet(el, W, H, [22, 8, 26, 22], 'Templat bor pelat depan'); defs(svg);
+    const Y = z => H - z; const g = s('g', {}, svg);
+    s('rect', { x: 0, y: 0, width: W, height: H, class: 'outl' }, g);
+    s('line', { x1: 0, x2: W, y1: Y(IN.z1), y2: Y(IN.z1), class: 'hid' }, g);
+    s('text', { x: W - 1, y: Y(IN.z1) - 1, class: 'lbl', 'text-anchor': 'end' }, g, 'tepi tutup, z = 77');
+    ZONES.forEach(zn => { s('rect', { x: zn.x0, y: Y(76), width: zn.x1 - zn.x0, height: 73, class: 'zone' }, g); s('text', { x: (zn.x0 + zn.x1) / 2, y: Y(74.5) + 1, class: 'zonet', 'text-anchor': 'middle' }, g, zn.t); });
+    FP.forEach(o => {
+      if (o.k === 'oled') {
+        s('rect', { x: o.x - OLED.w / 2, y: Y(o.z + OLED.h / 2), width: OLED.w, height: OLED.h, class: 'cut' }, g);
+        s('rect', { x: o.x - OLED.mod / 2, y: Y(o.z + OLED.mod / 2), width: OLED.mod, height: OLED.mod, class: 'hid' }, g);
+        [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => s('circle', { cx: o.x + a * OLED.mh, cy: Y(o.z + b * OLED.mh), r: OLED.mhd / 2, class: 'cut' }, g));
+        cross(g, o.x, Y(o.z), 3);
+        s('text', { x: o.x, y: Y(o.z) + 1.2, class: 'idt', 'text-anchor': 'middle' }, g, o.id);
+      } else {
+        s('circle', { cx: o.x, cy: Y(o.z), r: o.d / 2, class: 'cut' }, g); cross(g, o.x, Y(o.z), o.d / 2);
+        s('text', { x: o.x + o.d / 2 + 0.8, y: Y(o.z) - o.d / 2 - 0.3, class: 'idt' }, g, o.id);
+        s('text', { x: o.x, y: Y(o.z) + o.d / 2 + 3.2, class: 'lbl', 'text-anchor': 'middle' }, g, o.t);
+      }
+    });
+    datum(g, 0, H);
+    dimH(g, 0, W, H + 18, '250');
+    dimV(g, -12, 0, H, '80');
+    // ordinate ticks along the bottom for each x used
+    const xs = [...new Set(FP.map(o => o.x))].sort((a, b) => a - b);
+    xs.forEach(x => { s('line', { x1: x, x2: x, y1: H + 2, y2: H + 6, class: 'tick' }, g); s('text', { x: x, y: H + 11, class: 'ord', 'text-anchor': 'end', transform: `rotate(-90 ${x} ${H + 11})` }, g, f(x, 1).replace(',0', '')); });
+    const zs = [...new Set(FP.map(o => o.z))].sort((a, b) => a - b);
+    zs.forEach(z => { s('line', { x1: -2, x2: -6, y1: Y(z), y2: Y(z), class: 'tick' }, g); s('text', { x: -7, y: Y(z) + 1, class: 'ord', 'text-anchor': 'end' }, g, String(z)); });
+    s('text', { x: 0, y: -14, class: 'ttl' }, g, 'Pelat depan (front panel), dilihat dari depan · datum (0,0) kiri-bawah · mm');
+    s('text', { x: 0, y: -8, class: 'lbl' }, g, 'Koordinat X dari tepi kiri, Z dari tepi bawah kotak (tanpa kaki). Pusat ke pusat. Ukuran lubang bertanda [ASUMSI] di tabel.');
+  }
+  function holeTable(el) {
+    const rows = FP.map(o => `<tr><td>${o.id}</td><td>${o.t} <span class="muted">(${o.en})</span></td><td class="num">${f(o.x).replace(',0', '')}</td><td class="num">${o.z}</td><td>${KIND[o.k]}</td><td><span class="chip part">ASUMSI</span></td></tr>`).join('');
+    el.innerHTML = `<table class="tbl dense"><thead><tr><th>ID</th><th>Fungsi</th><th class="num">X</th><th class="num">Z</th><th>Lubang</th><th>Ukuran lubang</th></tr></thead><tbody>${rows}</tbody></table>`;
+  }
+  function drawTop(el) {
+    const W = B.W, D = B.D, svg = sheet(el, W, D, [22, 34, 24, 26], 'Tata letak dalam, tampak atas'); defs(svg);
+    const Y = y => D - y; const g = s('g', {}, svg);
+    s('rect', { x: 0, y: 0, width: W, height: D, class: 'outl' }, g);
+    s('rect', { x: IN.x0, y: Y(IN.y1), width: IN.x1 - IN.x0, height: IN.y1 - IN.y0, class: 'inner' }, g);
+    s('rect', { x: IN.x0, y: Y(IN.y0 + DEPTH_FP), width: IN.x1 - IN.x0, height: DEPTH_FP, fill: 'url(#hatch)', class: 'keep' }, g);
+    s('text', { x: 200, y: Y(IN.y0 + DEPTH_FP) + 4.5, class: 'lbl' }, g, 'pelat depan, dalam 25 ' + A);
+    FEET.forEach(([x, y]) => s('circle', { cx: x, cy: Y(y), r: 10, class: 'hid' }, g));
+    VENTS.floor.pts.forEach(([x, y]) => s('circle', { cx: x, cy: Y(y), r: HOLE / 2, class: 'vin' }, g));
+    const J = P.jetson;
+    { const x0 = Math.max(IN.x0, J.x - 20), x1 = Math.min(IN.x1, J.x + J.dx + 20), y0 = Math.max(IN.y0, J.y - 20), y1 = Math.min(IN.y1, J.y + J.dy + 20); s('rect', { x: x0, y: Y(y1), width: x1 - x0, height: y1 - y0, class: 'keepout' }, g); }
+    PARTS.forEach(p => {
+      s('rect', { x: p.x, y: Y(p.y + p.dy), width: p.dx, height: p.dy, class: p.pcb ? 'pcb' : 'board' }, g);
+      const lx = p.x + p.dx / 2, ly = Y(p.y + p.dy / 2);
+      if (p.id === 'm5') s('text', { x: p.x + p.dx / 2, y: Y(p.y + p.dy) - 1.5, class: 'blbl', 'text-anchor': 'middle' }, g, 'M5 panel gangguan (tegak) 140 × 12');
+      else { s('text', { x: lx, y: ly - 1, class: 'blbl', 'text-anchor': 'middle' }, g, p.id === 'jetson' ? 'M2 Jetson Orin Nano' : p.id === 'esp32' ? 'M3 ESP32' : 'M4 rantai sinyal'); s('text', { x: lx, y: ly + 4, class: 'lbl', 'text-anchor': 'middle' }, g, `${f(p.dx).replace(',0', '')} × ${f(p.dy).replace(',0', '')} @ (${p.x}, ${p.y})`); }
+    });
+    VENTS.lid.pts.forEach(([x, y]) => s('circle', { cx: x, cy: Y(y), r: HOLE / 2, class: 'vout' }, g));
+    // connectors on walls
+    CONN.forEach(c => {
+      if (c.wall === 'rear') { const w = c.d || c.w; s('rect', { x: c.x - w / 2, y: Y(B.D) - 1, width: w, height: 1 + c.depth, class: 'conn' }, g); s('text', { x: c.x, y: -3, class: 'lbl', 'text-anchor': 'middle' }, g, `${c.id} ${c.t}`); }
+      else { s('rect', { x: B.W - c.depth, y: Y(c.y + c.d / 2), width: c.depth + 1, height: c.d, class: 'conn' }, g); s('text', { x: B.W + 3, y: Y(c.y) + 1, class: 'lbl' }, g, c.id); }
+    });
+    const C = checks();
+    dimH(g, P.m4.x + P.m4.dx, J.x, Y(120), f(C.gapM4, 0));
+    dimV(g, 205, Y(P.m5.y + P.m5.dy), Y(J.y), f(C.gapM5, 0));
+    dimV(g, 100, Y(IN.y0 + DEPTH_FP), Y(P.m4.y), '');
+    s('text', { x: 101.5, y: Y(31) + 1, class: 'dimt' }, g, f(C.gapM4FP, 0));
+    dimV(g, 230, Y(J.y + J.dy), Y(IN.y1), f(C.rearCable, 0));
+    datum(g, 0, D);
+    dimH(g, 0, W, D + 16, '250'); dimV(g, -12, 0, D, '190');
+    s('text', { x: 0, y: -14, class: 'ttl' }, g, 'Tata letak dalam, tampak atas (top internal layout) · belakang di atas, depan di bawah · mm');
+    s('text', { x: 0, y: -8.5, class: 'lbl' }, g, 'Biru: lubang masuk di lantai. Merah putus-putus: lubang keluar di tutup. Garis putus hijau: zona 20 mm di sekitar papan kilang.');
+    s('text', { x: W / 2, y: D + 22, class: 'lbl', 'text-anchor': 'middle' }, g, 'pelat depan (front panel)');
+  }
+  function drawSide(el) {
+    const D = B.D, H = B.H, svg = sheet(el, D, H, [24, 40, 26, 24], 'Potongan samping A–A'); defs(svg);
+    const Y = z => H - z; const g = s('g', {}, svg);
+    // walls in section (x = 187)
+    const sec = (x, z, w, h) => s('rect', { x, y: Y(z + h), width: w, height: h, class: 'sect' }, g);
+    sec(0, 0, B.t, IN.z1); sec(B.D - B.t, 0, B.t, IN.z1); // front, rear
+    // floor with holes at x = 188 column
+    const floorYs = VENTS.floor.pts.filter(p => p[0] === 188).map(p => p[1]).sort((a, b) => a - b);
+    let y0 = B.t; floorYs.forEach(y => { sec(y0, 0, y - HOLE / 2 - y0, B.t); y0 = y + HOLE / 2; }); sec(y0, 0, B.D - B.t - y0, B.t);
+    const lidYs = VENTS.lid.pts.filter(p => p[0] === 187).map(p => p[1]).sort((a, b) => a - b);
+    let l0 = 0; lidYs.forEach(y => { sec(l0, IN.z1, y - HOLE / 2 - l0, B.lid); l0 = y + HOLE / 2; }); sec(l0, IN.z1, B.D - l0, B.lid);
+    // rear wall holes as gaps: overdraw white
+    [...new Set(VENTS.rear.pts.map(p => p[1]))].forEach(z => s('rect', { x: B.D - B.t - 0.2, y: Y(z + HOLE / 2), width: B.t + 0.4, height: HOLE, class: 'gap' }, g));
+    // far (left) wall holes seen through the section
+    VENTS.left.pts.forEach(([y, z]) => s('circle', { cx: y, cy: Y(z), r: HOLE / 2, class: 'vin' }, g));
+    FEET.filter(p => p[0] === 235).forEach(([, y]) => s('rect', { x: y - 10, y: Y(0), width: 20, height: B.feet, class: 'foot' }, g));
+    const J = P.jetson, M5 = P.m5;
+    s('rect', { x: J.y, y: Y(J.z + J.dz), width: J.dy, height: J.dz, class: 'board' }, g);
+    s('text', { x: J.y + J.dy / 2, y: Y(J.z + J.dz / 2) + 1.5, class: 'blbl light', 'text-anchor': 'middle' }, g, 'M2 papan kilang 79 × 21');
+    [J.y + 6, J.y + J.dy - 6].forEach(y => s('rect', { x: y - 2, y: Y(J.z), width: 4, height: STAND, class: 'stand' }, g));
+    s('rect', { x: J.y, y: Y(J.z + J.dz + 15), width: J.dy, height: 15, class: 'clear' }, g);
+    s('text', { x: J.y + J.dy / 2, y: Y(J.z + J.dz + 7.5) + 1.3, class: 'lbl', 'text-anchor': 'middle' }, g, '≥ 15 mm bebas di atas kipas');
+    s('rect', { x: M5.y, y: Y(M5.z + M5.dz), width: M5.dy, height: M5.dz, class: 'pcb' }, g);
+    s('text', { x: M5.y + M5.dy / 2, y: Y(40), class: 'blbl', 'text-anchor': 'middle', transform: `rotate(-90 ${M5.y + M5.dy / 2} ${Y(40)})` }, g, 'M5 tegak');
+    const C = checks();
+    dimV(g, J.y + J.dy + 8, Y(IN.z1), Y(J.z + J.dz), f(C.headroom, 0));
+    dimV(g, B.D + 8, Y(IN.z1), Y(IN.z0), '74 dalam');
+    dimV(g, B.D + 22, 0, Y(0), '80');
+    dimV(g, -10, Y(0), Y(-B.feet), '10');
+    dimV(g, J.y - 6, Y(J.z), Y(IN.z0), '6');
+    s('text', { x: J.y + J.dy + 11, y: Y(40), class: 'lbl' }, g, '80 − 21 = 59');
+    s('text', { x: J.y + J.dy + 11, y: Y(40) + 3, class: 'lbl' }, g, 'dari tinggi luar');
+    // airflow
+    const flow = (d, cls) => s('path', { d, class: cls, 'marker-end': cls === 'flin' ? 'url(#flowin)' : 'url(#flowout)' }, g);
+    flow(`M60,${Y(-9)} L60,${Y(2)}`, 'flin'); flow(`M76,${Y(-9)} L76,${Y(2)}`, 'flin');
+    flow(`M70,${Y(6)} C 90,${Y(20)} 110,${Y(45)} 125,${Y(70)}`, 'flin');
+    flow(`M125,${Y(70)} L125,${Y(92)}`, 'flout'); flow(`M150,${Y(70)} L150,${Y(92)}`, 'flout');
+    flow(`M175,${Y(66)} L${B.D + 6},${Y(66)}`, 'flout');
+    s('text', { x: 40, y: Y(-B.feet) + 6, class: 'lbl' }, g, 'masuk: lantai + dinding samping bawah');
+    s('text', { x: 120, y: Y(92) - 2, class: 'lbl' }, g, 'keluar: tutup + dinding belakang atas');
+    datum(g, 0, H);
+    dimH(g, 0, D, H + 20, '190');
+    s('text', { x: 0, y: -16, class: 'ttl' }, g, 'Potongan A–A di x = 187 (melalui papan kilang), dilihat dari kanan · depan di kiri · mm');
+    s('text', { x: 0, y: -10, class: 'lbl' }, g, 'Tebal dinding, lantai, dan tutup 3 mm (ABS). Lingkaran biru: lubang masuk di dinding kiri di balik potongan.');
+  }
+  function drawWalls(el) {
+    // rear wall seen from behind (u = 250 − x), right wall seen from the right (u = y), lid from above (x, y)
+    const svg = sheet(el, 250 + 20 + 190, 80, [22, 6, 22, 16], 'Templat dinding belakang dan kanan'); defs(svg);
+    const H = B.H, Y = z => H - z, g = s('g', {}, svg);
+    // rear
+    s('rect', { x: 0, y: 0, width: 250, height: H, class: 'outl' }, g);
+    VENTS.rear.pts.forEach(([x, z]) => s('circle', { cx: 250 - x, cy: Y(z), r: HOLE / 2, class: 'vout' }, g));
+    CONN.filter(c => c.wall === 'rear').forEach(c => {
+      const u = 250 - c.x;
+      if (c.d) { s('circle', { cx: u, cy: Y(c.z), r: c.d / 2, class: 'cut' }, g); cross(g, u, Y(c.z), c.d / 2); }
+      else { s('rect', { x: u - c.w / 2, y: Y(c.z + c.h / 2), width: c.w, height: c.h, class: 'cut' }, g); [-1, 1].forEach(k => s('circle', { cx: u + k * c.sh, cy: Y(c.z), r: c.shd / 2, class: 'cut' }, g)); cross(g, u, Y(c.z), 3); }
+      s('text', { x: u, y: Y(c.z) + 11, class: 'lbl', 'text-anchor': 'middle' }, g, `${c.id} ${c.t} (${f(u).replace(',0', '')}, ${c.z})`);
+    });
+    s('text', { x: 125, y: Y(66) - 8, class: 'lbl', 'text-anchor': 'middle' }, g, 'keluar 25 × 2, Ø5, pitch 8; u = 29…221, z = 62 dan 70');
+    datum(g, 0, H); dimH(g, 0, 250, H + 14, '250');
+    s('text', { x: 0, y: -14, class: 'ttl' }, g, 'Dinding belakang, dilihat dari belakang · u = 250 − x');
+    // right
+    const o = 270; s('rect', { x: o, y: 0, width: 190, height: H, class: 'outl' }, g);
+    VENTS.right.pts.forEach(([y, z]) => s('circle', { cx: o + y, cy: Y(z), r: HOLE / 2, class: 'vin' }, g));
+    CONN.filter(c => c.wall === 'right').forEach(c => { s('circle', { cx: o + c.y, cy: Y(c.z), r: c.d / 2, class: 'cut' }, g); cross(g, o + c.y, Y(c.z), c.d / 2); s('text', { x: o + c.y, y: Y(c.z) - c.d / 2 - 2, class: 'lbl', 'text-anchor': 'middle' }, g, `${c.id} ${c.t} (${c.y}, ${c.z})`); });
+    s('text', { x: o + 98, y: Y(26), class: 'lbl', 'text-anchor': 'middle' }, g, 'masuk 17 × 2, Ø5, pitch 8; u = 34…162, z = 10 dan 18 (kiri sama)');
+    datum(g, o, H); dimH(g, o, o + 190, H + 14, '190');
+    s('text', { x: o, y: -14, class: 'ttl' }, g, 'Dinding kanan, dilihat dari kanan · u = y, depan di kiri');
+    s('text', { x: 0, y: -8, class: 'lbl' }, g, 'Tutup: keluar 13 × 10, Ø5, pitch 8, x = 139…235, y = 89…161 (tampak atas). Lantai: masuk 16 × 7, x = 116…236, y = 34…82.');
+  }
+
+  function download(el, name) {
+    const svg = el.querySelector('svg'); if (!svg) return;
+    const c = svg.cloneNode(true); c.setAttribute('xmlns', NS); c.setAttribute('width', c.dataset.w + 'mm'); c.setAttribute('height', c.dataset.h + 'mm');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([c.outerHTML], { type: 'image/svg+xml' })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  const DWG_CSS = `.outl{fill:#fff;stroke:#111;stroke-width:.5}.inner{fill:none;stroke:#111;stroke-width:.25}.hid{fill:none;stroke:#777;stroke-width:.2;stroke-dasharray:1.2 .8}.zone{fill:none;stroke:#bbb;stroke-width:.2;stroke-dasharray:2 1}.zonet{font:2.2px sans-serif;fill:#888}.cut{fill:#fff;stroke:#111;stroke-width:.35}.cl{stroke:#c33;stroke-width:.12}.idt{font:2.4px sans-serif;fill:#c33}.lbl{font:2.3px sans-serif;fill:#333}.ttl{font:3.2px sans-serif;fill:#111}.ord{font:2.2px sans-serif;fill:#333}.tick{stroke:#333;stroke-width:.15}.dim{stroke:#333;stroke-width:.18}.dimt{font:2.6px sans-serif;fill:#111}.arrh{fill:#333}.datum{fill:#c33}.vin{fill:none;stroke:#2b6cb0;stroke-width:.25}.vout{fill:none;stroke:#c0392b;stroke-width:.25;stroke-dasharray:.8 .5}.board{fill:#b9c2bb;stroke:#111;stroke-width:.3}.pcb{fill:#cfe3c9;stroke:#3d6b38;stroke-width:.3}.blbl{font:2.8px sans-serif;fill:#111}.blbl.light{fill:#111}.keep{stroke:none}.hatchl{stroke:#bbb;stroke-width:.3}.keepout{fill:none;stroke:#2f8f4f;stroke-width:.25;stroke-dasharray:1.5 1}.conn{fill:#999;stroke:#333;stroke-width:.2}.sect{fill:#999;stroke:#333;stroke-width:.15}.gap{fill:#fff}.foot{fill:#333}.stand{fill:#888}.clear{fill:#dff0e0;stroke:#2f8f4f;stroke-width:.2;stroke-dasharray:1 .6}.flin,.flout{fill:none;stroke-width:.6}.flin{stroke:#2b6cb0}.flout{stroke:#c0392b}.fin{fill:#2b6cb0}.fout{fill:#c0392b}`;
+
+  // ---------- checks tab ----------
+  function renderChecks(el) {
+    const C = checks(), T = C.th, ok = '<span class="chip ok">memenuhi</span>', part = (t) => `<span class="chip part">${t}</span>`, bad = (t) => `<span class="chip bad">${t}</span>`;
+    const outer = `${B.W} × ${B.D} × ${B.H} (+ kaki ${B.feet} = ${B.H + B.feet})`;
+    const S = [
+      ['S39', 'Daya listrik total di semua masukan DC', '≤ 30 W (≤ 20 W)', '26,2 W maks., 10,6 W tipikal', ok + ' TA', 'Ideal hanya pada mode 15 W papan kilang'],
+      ['S40', 'Ukuran luar p × l × t', '≤ 350 × 250 × 120 (≤ 300 × 200 × 80)', outer, ok + ' TA', B.H + B.feet > 80 ? 'Ideal: badan 80 mm memenuhi, dengan kaki 90 mm melebihi 80' : ''],
+      ['S41', 'Massa tanpa adaptor', '≤ 2,5 kg (≤ 1,5 kg)', `≈ ${f(C.mass / 1000, 2)} kg`, ok + ' TA dan Ideal', 'anggaran massa di bawah; ditimbang di B400'],
+      ['S42', 'Masukan catu DC dari luar kotak', '≤ 2 (1)', '2: J1 19 V barrel, J2 5 V USB-C', ok + ' TA', 'beda jenis konektor, tidak dapat tertukar'],
+      ['S43', 'Tegangan tertinggi di dalam kotak', '≤ 20 V DC', '19 V ± 5 % = 19,95 V', ok, 'hanya rel 19 V, 5 V, 3,3 V; adaptor di luar kotak'],
+      ['S44', 'Rentang suhu ruang operasi', '20–30 °C (15–35 °C)', 'uji fungsi di kedua ujung', part('diuji B500'), 'termometer ruang + log'],
+      ['S45', 'Kenaikan suhu udara di dalam kotak, daya maks.', '≤ 15 K (≤ 10 K)', `tertutup ≈ ${f(T.closed, 0)} K; konveksi alami lewat lubang ≈ ${f(T.dTnat, 0)} K`, bad('bergantung kipas'), `ΔT 10 K butuh ${f(T.Vneed * 3600, 1)} m³/jam; tarikan cerobong alami hanya ≈ ${f(T.Qnat10 * 3600, 1)} m³/jam pada ΔT 10 K`]
+    ];
+    const K = [
+      ['Tebal dinding, lantai, tutup', '3 mm ABS', '3 mm', ok],
+      ['Tinggi bebas di atas papan kilang', '≥ 15 mm di atas kipas', `${f(C.headroom, 0)} mm (lantai 3 + dudukan 6 + papan 21; tutup 3)`, ok],
+      ['Tinggi bebas versi salindia (80 − 21)', 'pembanding', `${f(C.deck59, 0)} mm, belum dikurangi lantai, dudukan, tutup`, part('lihat catatan 2')],
+      ['Jarak PCB M4 ke papan kilang', '≥ 20 mm', `${f(C.gapM4, 0)} mm`, C.gapM4 >= 20 ? ok : bad('kurang')],
+      ['Jarak PCB M5 (sisi komponen) ke papan kilang', '≥ 20 mm', `${f(C.gapM5, 0)} mm`, C.gapM5 >= 20 ? ok : bad('kurang')],
+      ['Jarak ESP32 ke papan kilang', 'tidak ditetapkan', `${f(C.gapESP, 0)} mm`, ok],
+      ['Jarak PCB M4 ke komponen pelat depan', '≥ 5 mm ' + A, `${f(C.gapM4FP, 0)} mm`, C.gapM4FP >= 5 ? ok : bad('kurang')],
+      ['Ruang kabel di belakang papan kilang', '≥ 20 mm ' + A, `${f(C.rearCable, 0)} mm`, C.rearCable >= 20 ? ok : bad('kurang')],
+      ['Jarak tepi ke tepi antarlubang pelat depan', '≥ 5 mm ' + A, `${f(C.minFP, 1)} mm terkecil`, C.minFP >= 5 ? ok : bad('kurang')],
+      ['Jarak J3 ke J4 (dinding kanan), tepi ke tepi', '≥ 15 mm untuk jari ' + A, `${f(C.rightGap, 0)} mm`, C.rightGap >= 15 ? ok : bad('kurang')],
+      ['Jarak J1 ke J2 (dinding belakang), tepi ke tepi', '≥ 15 mm ' + A, `${f(C.rearGap, 1)} mm`, C.rearGap >= 15 ? ok : bad('kurang')],
+      ['Jarak konektor ke lubang ventilasi', '≥ 5 mm ' + A, `${f(C.connToVent, 1)} mm`, C.connToVent >= 5 ? ok : bad('kurang')],
+      ['Lubang masuk (lantai 112 + samping 2 × 34)', '≈ 35 cm²', `${ventN('in')} × Ø5 = ${f(ventArea('in') / 100, 1)} cm²`, ok],
+      ['Lubang keluar (tutup 130 + belakang 50)', '≈ 35 cm²', `${ventN('out')} × Ø5 = ${f(ventArea('out') / 100, 1)} cm²`, ok],
+      ['Lebar sekat antarlubang (pitch 8 − Ø5)', '≥ tebal dinding ' + A, `${C.web} mm`, ok],
+      ['Kecepatan udara di lubang pada 8,6 m³/jam', 'informasi', `${f(T.vel, 2)} m/s`, ok],
+      ['Proteksi sentuh IP20', 'jari Ø12,5 tidak masuk', 'lubang terbesar di dinding Ø20 berisi konektor; ventilasi Ø5', ok],
+      ['Kaki karet', '≥ 10 mm', '4 × Ø20 × 10 ' + A, ok]
+    ];
+    const tr = r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`;
+    const cal = [
+      ['Papan kilang: tinggi total dengan kipas, pola lubang dudukan, letak port', 'ukuran 100 × 79 × 21 mm bersumber [29]; pola lubang belum'],
+      ['ESP32-DevKitC V4: panjang, lebar, tinggi dengan soket, letak USB', 'cara pasang di soket header'],
+      ['OLED 0,96": ukuran modul, area kaca, jarak lubang M2', 'jendela 26 × 15, lubang ±11,5 mm'],
+      ['Tombol tekan: diameter bushing dan mur', 'Ø12'],
+      ['Toggle mini: diameter bushing, tab anti-putar', 'Ø6,2'],
+      ['Sakelar putar 5 posisi dan pemilih saluran: bushing, pin penahan, diameter kenop', 'Ø9,5, kenop Ø20'],
+      ['LED 5 mm atau dudukan LED', 'Ø5'],
+      ['Sakelar daya utama', 'Ø12'],
+      ['Barrel jack 19 V: diameter ulir panel', 'Ø11'],
+      ['USB-C panel mount: potongan dan jarak sekrup', '10 × 4, sekrup Ø3,2 di ±12,5'],
+      ['Konektor analog 12 pin dan RS-485 4 pin: diameter ulir, kunci, kedalaman badan', 'Ø20 dan Ø12; dalam 30 dan 25'],
+      ['Kedalaman komponen pelat depan di balik pelat', '25 mm'],
+      ['Dudukan (standoff) dan tebal ABS kotak jadi', '6 mm; 3 mm'],
+      ['Ukuran luar kotak ABS jadi (bila memakai kotak siap beli)', '250 × 190 × 80']
+    ];
+    const M = MASS.map(([a, b]) => `<tr><td>${a}</td><td class="num">${b}</td></tr>`).join('');
+    el.innerHTML = `
+      <h2>Catatan sumber</h2>
+      <ol class="tight">
+        <li><b>Ukuran kotak 250 × 190 × 80 mm.</b> Angka ini dipakai di tabel daya dan termal serta di perhitungan luas permukaan: 2(0,25·0,19 + 0,25·0,08 + 0,19·0,08) = ${f(T.Aw, 3)} m². Label "tampak atas, 350 × 250 mm" pada sketsa Lampiran H adalah batas S40 TA (350 × 250 × 120), bukan ukuran kotak. Semua gambar di sini memakai 250 × 190 × 80.</li>
+        <li><b>Tinggi bebas di atas papan kilang.</b> 80 − 21 = 59 mm dihitung dari tinggi luar. Dengan lantai 3 mm, dudukan 6 mm ${A}, dan tutup 3 mm, ruang bebas nyata ${f(C.headroom, 0)} mm. Keduanya jauh di atas syarat 15 mm.</li>
+        <li><b>Letak PCB M5.</b> Di posisi sketsa (depan-kanan, di depan papan kilang), PCB datar hanya punya kedalaman ${P.jetson.y - 20 - (IN.y0 + DEPTH_FP)} mm di antara komponen pelat depan dan zona 20 mm, jadi 100 cm² tidak muat bersama M4. M5 berdiri tegak di belakang sakelar panel gangguan, yang memang terpasang padanya.</li>
+        <li><b>Termal.</b> ${f(T.Vneed * 3600, 1)} m³/jam untuk ΔT 10 K tidak tercapai oleh tarikan cerobong alami setinggi kotak (≈ ${f(T.Qnat10 * 3600, 1)} m³/jam, C<sub>d</sub> 0,6 ${A}). Tanpa aliran paksa, keseimbangan dinding + lubang memberi ≈ ${f(T.dTnat, 0)} K, di atas S45 TA 15 K. Kipas papan kilang harus mendorong udara lewat lubang tutup; arahnya diperiksa dengan uji benang atau asap saat uji S45.</li>
+        <li><b>Penugasan 7 LED</b> (DAYA, INIT, MANUAL, AUTO, BACKUP, FAULT, GANGGUAN) mengikuti keadaan mesin keadaan M3.5; LED GANGGUAN menyala bila ada sakelar panel gangguan yang aktif ${A}.</li>
+      </ol>
+      <h2>Spesifikasi S39–S45</h2>
+      <table class="tbl dense"><thead><tr><th>ID</th><th>Besaran</th><th>TA (Ideal)</th><th>Desain</th><th>Status</th><th>Catatan</th></tr></thead><tbody>${S.map(tr).join('')}</tbody></table>
+      <h2>Ruang bebas dan jarak</h2>
+      <table class="tbl dense"><thead><tr><th>Pemeriksaan</th><th>Syarat</th><th>Nilai</th><th>Status</th></tr></thead><tbody>${K.map(tr).join('')}</tbody></table>
+      <div class="hilpair">
+        <div><h2>Anggaran massa</h2>
+          <table class="tbl dense"><thead><tr><th>Bagian</th><th class="num">g</th></tr></thead><tbody>${M}<tr><td><b>Total</b> ${A}</td><td class="num"><b>${f(C.mass, 0)}</b></td></tr></tbody></table>
+          <p class="caption">Cek kotak: luas luar ${f(T.Aw * 1e4, 0)} cm² × 3 mm × 1,05 g/cm³ (ABS ${A}) dikurangi ${ventN('in') + ventN('out')} lubang = ${f(C.shell, 0)} g, sesuai anggaran 500 g.</p></div>
+        <div><h2>Ukur dengan jangka sorong sebelum mengebor</h2>
+          <table class="tbl dense"><thead><tr><th>Yang diukur</th><th>Nilai di gambar ${A}</th></tr></thead><tbody>${cal.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table></div>
+      </div>
+      <p class="caption">Sumber: B200 S39–S45, B300 subbab 3.7 dan Lampiran H, daftar bahan, [29] NVIDIA Jetson Orin Nano Developer Kit. Perhitungan termal memakai h = 5,5 W/m²K, ρ udara Bandung 1,09 kg/m³, c<sub>p</sub> 1005 J/kgK, udara ruang 25 °C, tinggi cerobong 80 mm ${A}.</p>`;
+  }
+
+  // ---------- 3D ----------
+  const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js';
+  let V = null;
+  async function render3D(root) {
+    if (V) { V.resize(); return; }
+    const host = root.querySelector('#hil3d'), info = root.querySelector('#hilinfo'), msg = root.querySelector('#hil3dmsg');
+    let T;
+    try { T = await import(THREE_URL); } catch (e) { msg.hidden = false; msg.textContent = 'Pratinjau 3D memuat Three.js dari cdn.jsdelivr.net dan koneksi itu gagal. Gambar berukuran dan tabel tetap tersedia.'; return; }
+    msg.hidden = true;
+    const scene = new T.Scene(); scene.background = new T.Color(0xf4f2ee);
+    const cam = new T.PerspectiveCamera(32, 1, 1, 5000);
+    const ren = new T.WebGLRenderer({ antialias: true }); ren.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    host.appendChild(ren.domElement);
+    scene.add(new T.HemisphereLight(0xffffff, 0xb8b2a8, 1.6));
+    const dl = new T.DirectionalLight(0xffffff, 1.6); dl.position.set(300, 500, 400); scene.add(dl);
+    const dl2 = new T.DirectionalLight(0xffffff, 0.5); dl2.position.set(-300, 200, -300); scene.add(dl2);
+    const v3 = (x, y, z) => new T.Vector3(x - B.W / 2, z - B.H / 2, B.D / 2 - y);
+    const ABS = c => new T.MeshStandardMaterial({ color: c, roughness: 0.92, metalness: 0 });
+    const edgeM = new T.LineBasicMaterial({ color: 0x5a5650, transparent: true, opacity: 0.55 });
+    const groups = {}; const G = (id, ex) => { const g = new T.Group(); g.userData.ex = ex || [0, 0, 0]; scene.add(g); groups[id] = g; return g; };
+    const box = (g, x, y, z, dx, dy, dz, mat, edges = true) => { const m = new T.Mesh(new T.BoxGeometry(dx, dz, dy), mat); m.position.copy(v3(x + dx / 2, y + dy / 2, z + dz / 2)); g.add(m); if (edges) { const e = new T.LineSegments(new T.EdgesGeometry(m.geometry), edgeM); e.position.copy(m.position); g.add(e); } return m; };
+    const pick = []; const info3 = {};
+    // shell
+    const shellMat = ABS(0xd8d4cc), wallMat = ABS(0xd2cec6);
+    const base = G('base');
+    box(base, 0, 0, 0, B.W, B.D, B.t, shellMat);
+    box(base, 0, 0, 0, B.t, B.D, IN.z1, wallMat); box(base, B.W - B.t, 0, 0, B.t, B.D, IN.z1, wallMat); box(base, 0, B.D - B.t, 0, B.W, B.t, IN.z1, wallMat);
+    FEET.forEach(([x, y]) => { const m = new T.Mesh(new T.CylinderGeometry(10, 10, B.feet, 28), ABS(0x2b2b2b)); m.position.copy(v3(x, y, -B.feet / 2)); base.add(m); });
+    // front panel with printed labels
+    const panel = G('panel', [0, 0, 70]);
+    const cv = document.createElement('canvas'), PX = 8; cv.width = B.W * PX; cv.height = IN.z1 * PX; const cx = cv.getContext('2d');
+    cx.fillStyle = '#d9d5cd'; cx.fillRect(0, 0, cv.width, cv.height);
+    cx.strokeStyle = '#a8a39a'; cx.lineWidth = 3; ZONES.forEach(z => { cx.strokeRect(z.x0 * PX, 2 * PX, (z.x1 - z.x0) * PX, (IN.z1 - 4) * PX); });
+    cx.fillStyle = '#4a463f'; cx.textAlign = 'center'; cx.font = `500 ${2.6 * PX}px sans-serif`;
+    ZONES.forEach(z => cx.fillText(z.t.split(' (')[0], (z.x0 + z.x1) / 2 * PX, (IN.z1 - 4.6) * PX));
+    cx.font = `${2.3 * PX}px sans-serif`; cx.fillStyle = '#2d2a25';
+    FP.forEach(o => { if (o.k !== 'oled') cx.fillText(o.t, o.x * PX, (IN.z1 - (o.z - (o.k === 'rot' ? 13 : o.d / 2 + 3.4))) * PX); });
+    cx.font = `${1.9 * PX}px sans-serif`; cx.fillStyle = '#6b665d'; cx.fillText('Konsep, bukan data kilang. Tidak untuk keputusan operasi.', 125 * PX, (IN.z1 - 3.2) * PX);
+    const tex = new T.CanvasTexture(cv); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 4;
+    const pm = [wallMat, wallMat, wallMat, wallMat, new T.MeshStandardMaterial({ map: tex, roughness: 0.9 }), wallMat];
+    const pmesh = new T.Mesh(new T.BoxGeometry(B.W, IN.z1, B.t), pm); pmesh.position.copy(v3(B.W / 2, B.t / 2, IN.z1 / 2)); panel.add(pmesh);
+    const pe = new T.LineSegments(new T.EdgesGeometry(pmesh.geometry), edgeM); pe.position.copy(pmesh.position); panel.add(pe);
+    const front = (x, z, d = 0) => v3(x, -d, z);
+    const cyl = (r, h, c, seg = 24) => { const m = new T.Mesh(new T.CylinderGeometry(r, r, h, seg), ABS(c)); m.rotation.x = Math.PI / 2; return m; };
+    FP.forEach(o => {
+      let m;
+      if (o.k === 'oled') {
+        const oc = document.createElement('canvas'); oc.width = 256; oc.height = 148; const c2 = oc.getContext('2d'); c2.fillStyle = '#05070c'; c2.fillRect(0, 0, 256, 148); c2.fillStyle = '#7fd6ff'; c2.font = '22px monospace'; c2.fillText(o.id === 'D1' ? 'KILANG  t=0' : 'MODE AUTO', 14, 40); c2.fillText(o.id === 'D1' ? 'J 18259' : 'FF-1 0.62', 14, 80); c2.fillText(o.id === 'D1' ? 'AI1 2.41 V' : 'AO2 1.86 V', 14, 120);
+        const ot = new T.CanvasTexture(oc); ot.colorSpace = T.SRGBColorSpace;
+        m = new T.Mesh(new T.PlaneGeometry(OLED.w, OLED.h), new T.MeshBasicMaterial({ map: ot })); m.position.copy(front(o.x, o.z, 0.25));
+        const mod = box(panel, o.x - OLED.mod / 2, B.t, o.z - OLED.mod / 2, OLED.mod, 4, OLED.mod, ABS(0x1f4f8a));
+        mod.userData = { kind: 'part', id: o.id }; pick.push(mod);
+      } else if (o.k === 'btn') { m = cyl(o.d / 2 - 0.5, 7, o.c); m.position.copy(front(o.x, o.z, 3.5)); const r = cyl(o.d / 2 + 1, 2, 0x333333); r.position.copy(front(o.x, o.z, 1)); panel.add(r); }
+      else if (o.k === 'led') { m = new T.Mesh(new T.SphereGeometry(2.5, 16, 12), new T.MeshStandardMaterial({ color: o.c, emissive: o.c, emissiveIntensity: 0.35, roughness: 0.4 })); m.position.copy(front(o.x, o.z, 0.8)); }
+      else if (o.k === 'tog' || o.k === 'pwr') {
+        m = new T.Group(); const bu = cyl(o.d / 2 + 0.6, 6, 0xb0b0b0); bu.position.z = 3; m.add(bu);
+        const lv = new T.Mesh(new T.CylinderGeometry(o.k === 'pwr' ? 1.6 : 1, o.k === 'pwr' ? 1.6 : 1, o.k === 'pwr' ? 16 : 12, 12), ABS(0xe0e0e0)); lv.rotation.x = Math.PI / 2 - 0.45; lv.position.set(0, 2.6, 9); m.add(lv);
+        m.position.copy(front(o.x, o.z, 0));
+      } else if (o.k === 'rot') {
+        m = new T.Group(); const k = cyl(10, 14, 0x1d1d1d, 32); k.position.z = 7; m.add(k);
+        const ptr = new T.Mesh(new T.BoxGeometry(1.4, 7, 0.6), ABS(0xffffff)); ptr.position.set(0, 4.5, 14.2); m.add(ptr);
+        m.position.copy(front(o.x, o.z, 0));
+      }
+      m.traverse(c => { if (c.isMesh) { c.userData = { kind: 'part', id: o.id }; pick.push(c); } });
+      panel.add(m);
+      info3[o.id] = { name: `${o.id} ${o.t}`, role: `pelat depan, ${o.en}`, size: KIND[o.k], pos: `X ${o.x}, Z ${o.z} dari kiri-bawah pelat depan`, src: 'ukuran lubang ' + A, at: v3(o.x, -2, o.z + (o.k === 'oled' ? 9 : 8)), grp: 'panel' };
+    });
+    const pi = { name: 'Pelat depan (front panel)', role: 'ABS 3 mm, 250 × 77 mm; zona kilang, panel gangguan, pengendali', size: '250 × 3 × 77', pos: 'y = 0…3', src: '[B300 3.7]', at: v3(125, -2, 80), grp: 'panel' };
+    pmesh.userData = { kind: 'part', id: 'panel' }; pick.push(pmesh); info3.panel = pi;
+    // lid
+    const lid = G('lid', [0, 80, 0]); const lidMat = ABS(0xdcd8d0); lidMat.transparent = true;
+    const lidMesh = box(lid, 0, 0, IN.z1, B.W, B.D, B.lid, lidMat); lidMesh.userData = { kind: 'part', id: 'lid' }; pick.push(lidMesh);
+    info3.lid = { name: 'Tutup (lid)', role: 'ABS 3 mm, lubang keluar 13 × 10 di atas papan kilang', size: '250 × 190 × 3', pos: 'z = 77…80', src: 'IP20 [33]', at: v3(60, 95, 82), grp: 'lid' };
+    // vent discs
+    const holeMat = new T.MeshBasicMaterial({ color: 0x1c1a17, side: T.DoubleSide, transparent: true });
+    const lidHoleMat = holeMat.clone();
+    const disc = new T.CircleGeometry(HOLE / 2, 18);
+    const inst = (g, pts, place, mat) => { const im = new T.InstancedMesh(disc, mat, pts.length); const o = new T.Object3D(); pts.forEach((p, i) => { place(o, p); o.updateMatrix(); im.setMatrixAt(i, o.matrix); }); g.add(im); return im; };
+    inst(base, VENTS.floor.pts, (o, [x, y]) => { o.position.copy(v3(x, y, -0.1)); o.rotation.set(Math.PI / 2, 0, 0); }, holeMat);
+    inst(base, VENTS.floor.pts, (o, [x, y]) => { o.position.copy(v3(x, y, B.t + 0.1)); o.rotation.set(-Math.PI / 2, 0, 0); }, holeMat);
+    inst(base, VENTS.left.pts, (o, [y, z]) => { o.position.copy(v3(-0.1, y, z)); o.rotation.set(0, -Math.PI / 2, 0); }, holeMat);
+    inst(base, VENTS.right.pts, (o, [y, z]) => { o.position.copy(v3(B.W + 0.1, y, z)); o.rotation.set(0, Math.PI / 2, 0); }, holeMat);
+    inst(base, VENTS.rear.pts, (o, [x, z]) => { o.position.copy(v3(x, B.D + 0.1, z)); o.rotation.set(0, Math.PI, 0); }, holeMat);
+    inst(lid, VENTS.lid.pts, (o, [x, y]) => { o.position.copy(v3(x, y, B.H + 0.1)); o.rotation.set(-Math.PI / 2, 0, 0); }, lidHoleMat);
+    // connectors
+    CONN.forEach(c => {
+      const g = new T.Group(); let m;
+      if (c.d) { m = new T.Mesh(new T.CylinderGeometry(c.d / 2 + 1.5, c.d / 2 + 1.5, 9, 28), ABS(c.col)); const n = new T.Mesh(new T.CylinderGeometry(c.d / 2 - 1, c.d / 2 - 1, 10, 6), ABS(0x666666)); g.add(n); }
+      else { m = new T.Mesh(new T.BoxGeometry(c.w + 2 * c.sh + 6, 4, c.h + 6), ABS(c.col)); m.rotation.x = 0; }
+      g.add(m);
+      if (c.wall === 'rear') { g.rotation.x = Math.PI / 2; g.position.copy(v3(c.x, B.D + 4, c.z)); }
+      else { g.rotation.z = Math.PI / 2; g.position.copy(v3(B.W + 4, c.y, c.z)); }
+      g.traverse(x => { if (x.isMesh) { x.userData = { kind: 'part', id: c.id }; pick.push(x); } });
+      base.add(g);
+      info3[c.id] = { name: `${c.id} ${c.t}`, role: c.en, size: c.d ? `lubang Ø${f(c.d).replace(',0', '')}` : `potongan ${c.w} × ${c.h} + 2 × Ø${f(c.shd)}`, pos: c.wall === 'rear' ? `dinding belakang, x ${c.x}, z ${c.z}` : `dinding kanan, y ${c.y}, z ${c.z}`, src: 'ukuran ' + A, at: c.wall === 'rear' ? v3(c.x, B.D + 12, c.z + 10) : v3(B.W + 12, c.y, c.z + 14), grp: 'base' };
+    });
+    // internal blocks
+    PARTS.forEach(p => {
+      const g = G(p.id, p.ex);
+      const mat = p.pcb ? new T.MeshStandardMaterial({ color: p.col, roughness: 0.7, transparent: true, opacity: 0.85 }) : ABS(p.col);
+      const m = box(g, p.x, p.y, p.z, p.dx, p.dy, p.dz, mat); m.userData = { kind: 'part', id: p.id }; pick.push(m);
+      info3[p.id] = { name: p.name, role: p.role, size: `${f(p.dx).replace(',0', '')} × ${f(p.dy).replace(',0', '')} × ${f(p.dz).replace(',0', '')}`, pos: `(${p.x}, ${p.y}, ${p.z})`, src: p.src, at: v3(p.x + p.dx / 2, p.y + p.dy / 2, p.z + p.dz + 6), grp: p.id };
+    });
+    info3.esp32.role += '; OLED kedua papan terpasang di pelat depan, kabel I2C';
+    // standoffs
+    [[P.jetson, 6], [P.m4, 5], [P.esp32, 4]].forEach(([p, k]) => [[k, k], [p.dx - k, k], [k, p.dy - k], [p.dx - k, p.dy - k]].forEach(([a, b]) => { const m = new T.Mesh(new T.CylinderGeometry(2.5, 2.5, STAND, 10), ABS(0xb9a46a)); m.position.copy(v3(p.x + a, p.y + b, IN.z0 + STAND / 2)); groups[p.id].add(m); }));
+    // clearance zones
+    const clr = new T.Group(); scene.add(clr);
+    const J = P.jetson;
+    const zone = new T.Mesh(new T.BoxGeometry(J.dx, 15, J.dy), new T.MeshBasicMaterial({ color: 0x2f8f4f, transparent: true, opacity: 0.14, depthWrite: false }));
+    zone.position.copy(v3(J.x + J.dx / 2, J.y + J.dy / 2, J.z + J.dz + 7.5)); clr.add(zone);
+    const ze = new T.LineSegments(new T.EdgesGeometry(zone.geometry), new T.LineBasicMaterial({ color: 0x2f8f4f })); ze.position.copy(zone.position); clr.add(ze);
+    const ko = [[J.x - 20, J.y - 20], [J.x + J.dx + 20, J.y - 20], [J.x + J.dx + 20, J.y + J.dy + 20], [J.x - 20, J.y + J.dy + 20]].map(([x, y]) => v3(Math.max(IN.x0, Math.min(IN.x1, x)), Math.max(IN.y0, Math.min(IN.y1, y)), IN.z0 + 0.5));
+    clr.add(new T.LineLoop(new T.BufferGeometry().setFromPoints(ko), new T.LineDashedMaterial({ color: 0x2f8f4f, dashSize: 4, gapSize: 3 }))); clr.children[clr.children.length - 1].computeLineDistances();
+    // airflow
+    const air = new T.Group(); scene.add(air);
+    const arrow = (from, dir, col, len = 34) => air.add(new T.ArrowHelper(dir.clone().normalize(), from, len, col, 8, 5));
+    const up = new T.Vector3(0, 1, 0), BLUE = 0x2b6cb0, RED = 0xc0392b;
+    [[140, 45], [190, 45], [230, 75], [160, 75]].forEach(([x, y]) => arrow(v3(x, y, -B.feet - 30), up, BLUE, 30));
+    [[60], [130]].forEach(([y]) => { arrow(v3(-40, y, 14), new T.Vector3(1, 0, 0), BLUE); arrow(v3(B.W + 40, y, 14), new T.Vector3(-1, 0, 0), BLUE); });
+    [[150, 100], [200, 100], [170, 150], [225, 150]].forEach(([x, y]) => arrow(v3(x, y, B.H + 4), up, RED, 30));
+    [[60], [125], [190]].forEach(([x]) => arrow(v3(x, B.D + 4, 66), new T.Vector3(0, 0, -1), RED, 30));
+
+    // labels
+    const ov = root.querySelector('#hillabels');
+    const LBL = ['jetson', 'esp32', 'm4', 'm5', 'panel', 'lid', 'D1', 'D2', 'R1', 'T1', 'J1', 'J2', 'J3', 'J4'];
+    const short = { jetson: 'M2 Jetson', esp32: 'M3 ESP32', m4: 'M4 PCB', m5: 'M5 PCB', panel: 'Pelat depan', lid: 'Tutup', D1: 'OLED kilang', D2: 'OLED pengendali', R1: 'Bias 5 posisi', T1: 'Putus AI1–AI4', J1: '19 V DC', J2: '5 V USB-C', J3: 'Analog 12 kawat', J4: 'RS-485' };
+    const lbl = {}; LBL.forEach(id => { const b = document.createElement('button'); b.type = 'button'; b.className = 'hlbl'; b.textContent = short[id]; b.addEventListener('click', () => select(id)); ov.appendChild(b); lbl[id] = b; });
+    let sel = null; const occ = new T.Raycaster(); const shellM = base.children.filter(m => m.isMesh && !m.isInstancedMesh);
+    function select(id) {
+      sel = id; const d = info3[id];
+      info.innerHTML = d ? `<h3>${d.name}</h3><dl class="kv"><dt>Fungsi</dt><dd>${d.role}</dd><dt>Ukuran (mm)</dt><dd class="measured">${d.size}</dd><dt>Posisi (mm)</dt><dd class="measured">${d.pos}</dd><dt>Sumber</dt><dd>${d.src}</dd></dl>` : '';
+      Object.entries(lbl).forEach(([k, b]) => b.classList.toggle('on', k === id));
+      pick.forEach(m => { const e = m.material && m.material.emissive; if (!e) return; if (m.userData.e0 === undefined) m.userData.e0 = e.getHex(); e.setHex(m.userData.id === id ? 0x6a4b00 : m.userData.e0); });
+      draw();
+    }
+    // controls
+    const st = { th: 0.72, ph: 1.0, r: 540, tgt: new T.Vector3(0, -5, 0), lidOp: 0.45, ex: 0 };
+    function place() { cam.position.set(st.tgt.x + st.r * Math.sin(st.ph) * Math.sin(st.th), st.tgt.y + st.r * Math.cos(st.ph), st.tgt.z + st.r * Math.sin(st.ph) * Math.cos(st.th)); cam.lookAt(st.tgt); }
+    function apply() {
+      for (const g of Object.values(groups)) { const [a, b, c] = g.userData.ex; g.position.set(a * st.ex, b * st.ex, c * st.ex); }
+      clr.position.copy(groups.jetson.position);
+      lidMat.opacity = st.lidOp; lidMat.depthWrite = st.lidOp > 0.98; lidHoleMat.opacity = Math.max(0.15, st.lidOp); lidMesh.visible = st.lidOp > 0.02;
+    }
+    let raf = 0; function draw() { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; place(); apply(); ren.render(scene, cam); labels(); }); }
+    function labels() {
+      const w = host.clientWidth, h = host.clientHeight, show = root.querySelector('#hilshowlbl').checked;
+      LBL.forEach(id => { const d = info3[id], b = lbl[id]; if (!d || !show) { b.hidden = true; return; } const p = d.at.clone().add(groups[d.grp] ? groups[d.grp].position : new T.Vector3()); p.project(cam); const wp = d.at.clone().add(groups[d.grp] ? groups[d.grp].position : new T.Vector3()); const dist = cam.position.distanceTo(wp); occ.set(cam.position, wp.clone().sub(cam.position).normalize()); const hit = occ.intersectObjects(pick.concat(shellM).filter(m => m.visible && !(m === lidMesh && st.lidOp < 0.6)), false)[0]; b.classList.toggle('behind', !!hit && hit.distance < dist - 4 && hit.object.userData.id !== id); b.hidden = p.z > 1; b.style.transform = `translate(${(p.x + 1) / 2 * w}px, ${(1 - p.y) / 2 * h}px) translate(-50%, -100%)`; });
+    }
+    function resize() { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; ren.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); draw(); }
+    const ptrs = new Map(); let moved = 0, pinch0 = 0;
+    ren.domElement.addEventListener('pointerdown', e => { ren.domElement.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a[0] - b[0], a[1] - b[1]); } });
+    ren.domElement.addEventListener('pointermove', e => {
+      if (!ptrs.has(e.pointerId)) return; const [px, py] = ptrs.get(e.pointerId); const dx = e.clientX - px, dy = e.clientY - py; ptrs.set(e.pointerId, [e.clientX, e.clientY]); moved += Math.abs(dx) + Math.abs(dy);
+      if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch0) st.r = Math.max(250, Math.min(1600, st.r * pinch0 / d)); pinch0 = d; }
+      else { st.th -= dx * 0.008; st.ph = Math.max(0.08, Math.min(Math.PI - 0.08, st.ph - dy * 0.008)); }
+      draw();
+    });
+    const up_ = e => { ptrs.delete(e.pointerId); pinch0 = 0; if (moved < 4 && e.type === 'pointerup') clickPick(e); };
+    ren.domElement.addEventListener('pointerup', up_); ren.domElement.addEventListener('pointercancel', up_);
+    ren.domElement.addEventListener('wheel', e => { e.preventDefault(); st.r = Math.max(250, Math.min(1600, st.r * Math.exp(e.deltaY * 0.001))); draw(); }, { passive: false });
+    const rc = new T.Raycaster();
+    function clickPick(e) {
+      const r = ren.domElement.getBoundingClientRect(); rc.setFromCamera(new T.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1), cam);
+      const hits = rc.intersectObjects(pick.filter(m => m.visible && !(m === lidMesh && st.lidOp < 0.6)), false);
+      if (hits.length) select(hits[0].object.userData.id);
+    }
+    root.querySelector('#hillid').addEventListener('input', e => { st.lidOp = +e.target.value / 100; root.querySelector('#hillidv').textContent = e.target.value + ' %'; draw(); });
+    root.querySelector('#hilex').addEventListener('input', e => { st.ex = +e.target.value / 100; draw(); });
+    root.querySelector('#hilexbtn').addEventListener('click', () => { const t0 = performance.now(), a = st.ex, b = st.ex > 0.5 ? 0 : 1; const sl = root.querySelector('#hilex'); (function step(t) { const k = Math.min(1, (t - t0) / 500); st.ex = a + (b - a) * (1 - Math.pow(1 - k, 3)); sl.value = Math.round(st.ex * 100); draw(); if (k < 1) requestAnimationFrame(step); })(t0); });
+    root.querySelector('#hilair').addEventListener('change', e => { air.visible = e.target.checked; draw(); });
+    root.querySelector('#hilclr').addEventListener('change', e => { clr.visible = e.target.checked; draw(); });
+    root.querySelector('#hilshowlbl').addEventListener('change', draw);
+    const VIEWS = { iso: [0.72, 1.0], depan: [0, Math.PI / 2], atas: [0, 0.08], kanan: [Math.PI / 2, Math.PI / 2], belakang: [Math.PI, 1.15] };
+    root.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => { const [t, p] = VIEWS[b.dataset.view]; st.th = t; st.ph = p; st.r = b.dataset.view === 'iso' ? 540 : 470; draw(); }));
+    new ResizeObserver(resize).observe(host);
+    V = { resize, select }; resize(); select('jetson');
+  }
+
+  // ---------- public ----------
+  let drawn = false;
+  window.HIL = {
+    tab(name) {
+      const root = document.getElementById('page-hil');
+      const map = { hil: 'sec-hil', hilgambar: 'sec-hilgambar', hilcek: 'sec-hilcek' };
+      Object.entries(map).forEach(([k, id]) => { document.getElementById(id).hidden = k !== name; });
+      root.querySelectorAll('[data-hiltab]').forEach(a => a.setAttribute('aria-selected', String(a.dataset.hiltab === name)));
+      document.querySelectorAll('[data-navsub]').forEach(a => { if (a.dataset.navsub === name) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      if (name === 'hil') render3D(root);
+      if (name === 'hilgambar' && !drawn) {
+        drawn = true;
+        drawFront(document.getElementById('dwgfront')); holeTable(document.getElementById('dwgholes')); drawTop(document.getElementById('dwgtop')); drawSide(document.getElementById('dwgside')); drawWalls(document.getElementById('dwgwalls'));
+        root.querySelectorAll('[data-dl]').forEach(b => b.addEventListener('click', () => download(document.getElementById(b.dataset.dl), b.dataset.dl.replace('dwg', 'kotak-') + '-1to1.svg')));
+      }
+      if (name === 'hilcek' && !document.getElementById('hilchecks').innerHTML) renderChecks(document.getElementById('hilchecks'));
+    },
+    checks, thermal, VENTS, FP, PARTS, CONN, B
+  };
+})();
+
 /* LNG Control explainer: routing, live model, pages. */
 (function () {
   'use strict';
@@ -2989,8 +3630,8 @@ body { font-size: 0.9375rem; line-height: 1.5; }
   }
 
   // ---------------- routing ----------------
-  const pages = ['overview', 'plant', 'model', 'method', 'plan', 'sources'];
-  const PARTS = { overview: ['goal', 'problem'], plant: ['plant', 'streams', 'equipment'], model: ['phase', 'model'], method: ['method', 'optimize', 'control'], plan: ['plan'], sources: ['sources'] };
+  const pages = ['overview', 'plant', 'model', 'method', 'hil', 'plan', 'sources'];
+  const PARTS = { overview: ['goal', 'problem'], plant: ['plant', 'streams', 'equipment'], model: ['phase', 'model'], method: ['method', 'optimize', 'control'], hil: ['hil', 'hilgambar', 'hilcek'], plan: ['plan'], sources: ['sources'] };
   const ALIAS = {}; for (const [pg, parts] of Object.entries(PARTS)) parts.forEach(pt => { ALIAS[pt] = pg; });
   const rendered = {};
   function route() {
@@ -3003,6 +3644,7 @@ body { font-size: 0.9375rem; line-height: 1.5; }
     else if (key === 'equipment' && sub) R.equipment(sub);
     if (key === 'plant' && sub) highlightEq(sub);
     $('#sidenav').classList.remove('open'); $('#menubtn').setAttribute('aria-expanded', 'false');
+    if (page === 'hil') { window.HIL.tab(part || 'hil'); window.scrollTo(0, 0); return; }
     const target = part && part !== PARTS[page][0] ? document.getElementById('sec-' + part) : null;
     if (target) requestAnimationFrame(() => target.scrollIntoView({ block: 'start' })); else window.scrollTo(0, 0);
   }
