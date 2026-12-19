@@ -43,7 +43,7 @@ Istilah:
 
 | ID | Besaran | TA | Ideal | Cara uji (prosedur; alat; lulus) | Sumber | Asal B100 |
 |---|---|---|---|---|---|---|
-| S07 | Error total saluran ukur analog setelah kalibrasi | ≤ 1% rentang | ≤ 0,1% rentang | 11 titik 0–100% rentang tiap saluran; bandingkan nilai kirim dan nilai baca; multimeter 4½ digit + log; lulus bila semua titik di bawah batas | Ideal: setara transmitter industri 0,04% [25]; TA [ASUMSI] | N2 |
+| S07 | Error total saluran ukur analog setelah kalibrasi | ≤ 1% rentang | ≤ 0,1% rentang | 11 titik 0–100% rentang tiap saluran; bandingkan nilai kirim dan nilai baca; multimeter 4½ digit + log; lulus bila semua titik di bawah batas | Ideal: setingkat akurasi acuan transmitter tekanan industri, 0,04% [25]; TA [ASUMSI] | N2 |
 | S08 | Perubahan terkecil yang terbaca (resolusi) saluran ukur analog | ≤ 0,05% rentang | ≤ 0,002% rentang | naikkan nilai kirim satu kode; catat perubahan terkecil yang terbaca; log kode ADC 10 Hz + skrip; lulus bila perubahan terbaca ≤ batas | DAC 0,81 mV/kode [16], ADC 0,125 mV/kode [15] | N2 |
 | S09 | Jumlah sinyal ukur yang melewati konversi analog fisik | ≥ 4 | ≥ 14 | uji tiap saluran dengan prosedur S07; daftar sinyal + log; lulus bila jumlah yang lulus S07 ≥ batas | Ideal: semua 14 sinyal batas [10] | N2 |
 | S10 | Jumlah sinyal perintah yang melewati konversi analog fisik | ≥ 2 | ≥ 16 | uji tiap saluran dengan prosedur S13; daftar sinyal + log; lulus bila jumlah yang lulus S13 ≥ batas | Ideal: semua ≈ 16 setpoint [10] | N3 |
@@ -100,7 +100,7 @@ Istilah:
 |---|---|---|---|---|---|---|
 | S37 | Error terbesar nilai steady-state CV dan MV model kilang dibanding v10, pada gangguan yang sama | ≤ 5% rentang | ≤ 1% rentang | 10 titik gangguan valid dari S43–S45; bandingkan nilai steady state model dengan v10; log model 10 Hz + file v10 + skrip; lulus bila 10 dari 10 titik di bawah batas | v10 [9]; batas [ASUMSI] | N1 |
 | S38 | Selisih konstanta waktu tiap loop di model kilang dibanding model acuannya | ±20% | ±5% | uji step loop terbuka pada 8 loop; cocokkan ke model orde-1 + tunda; log model + skrip identifikasi; lulus bila 8 dari 8 loop di dalam batas | acuan τ 0,92–133,9 s, θ 0,28–3,97 s [9]; batas [ASUMSI] | N1 |
-| S39 | Periode hitung model kilang (Δt) | ≤ 10 ms | ≤ 1 ms | catat timestamp tiap Δt selama 1 jam; konvergensi: ulangi dengan Δt 5 dan 2,5 ms, selisih CV ≤ 0,5% rentang; pin uji + logic analyzer; lulus bila persentil 99 di bawah batas | turunan dari S02 dan θ terkecil 0,28 s [9] | N3 |
+| S39 | Periode hitung model kilang (Δt) | ≤ 50 ms | ≤ 10 ms | catat timestamp tiap Δt selama 1 jam; konvergensi: ulangi dengan Δt 25 dan 12,5 ms, selisih CV ≤ 0,5% rentang; pin uji + logic analyzer; lulus bila persentil 99 di bawah batas | turunan dari S02 dan θ terkecil 0,28 s [9] | N3 |
 
 ### H. Kinerja di model kilang
 
@@ -127,8 +127,8 @@ dan tidak diuji sebagai spesifikasi.
 |---|---|---|
 | Biaya terendah nominal J* | 18.219,95 USD/jam | [9] |
 | Rugi SOC karena noise ukur, error instrumen | rerata 0,20, maksimum 0,65 USD/jam | [9] soc_robust_design |
-| Rugi karena jarak aman (back-off), error instrumen, T_LNG 0,4 K | maksimum 147,9 USD/jam (0,81%) | [9] |
-| Rugi total, tanda error acak, T_LNG 0,4 K | maksimum 281,4 USD/jam (1,54%) | [9], decisions 16 Des. |
+| Rugi karena jarak aman (back-off) saja, error instrumen, T_LNG 0,4 K | maksimum 147,9 USD/jam (0,81%) | [9] |
+| Rugi back-off + error ukur acak, T_LNG 0,4 K | maksimum 281,4 USD/jam (1,54%) | [9], decisions 16 Des. |
 | Rugi total, tanda error acak, T_LNG 0,6 K | maksimum 417,2 USD/jam (2,29%) | [9], decisions 16 Des. |
 | Selisih komposisi refrigeran optimum bersama | 163,25 USD/jam (0,90%) | [9], equipment/06 |
 

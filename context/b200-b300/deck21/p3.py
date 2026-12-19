@@ -26,7 +26,7 @@ def ids(k): return ", ".join(sp[0] for sp in SPECS if sp[9] == k)
 rows = [["B100 P → O → N → F", "Spesifikasi (B200)", "Elemen desain (B300)", "Implementasi (B400)", "Uji (B500)"],
     ["P1 → O1 → N1 → F1 penyesuaian operasi", ids("N1"), "M2.1, M2.3, M2.6, M3.2, M3.7", "file model M2, firmware M3", "T-S14–15, T-S37, T-S40, T-S43–45"],
     ["P2 → O2 → N2 → F2 pembatasan operasi", ids("N2"), "M4, M5, M3.3–M3.4", "PCB M4/M5, panel", "T-S07–09, T-S16–21, T-S41–42"],
-    ["P3 → O3 → N3 → F3 pembaruan perintah", ids("N3"), "siklus 100 ms/1 s, M2 dihitung tiap 10 ms, D1–D2", "firmware M3, M2", "T-S01–S03, T-S05, T-S10, T-S12–S13, T-S39"],
+    ["P3 → O3 → N3 → F3 pembaruan perintah", ids("N3"), "siklus 100 ms/1 s, M2 dihitung tiap 50 ms, D1–D2", "firmware M3, M2", "T-S01–S03, T-S05, T-S10, T-S12–S13, T-S39"],
     ["P4 → O4 → N4 → F4 status dan mode", ids("N4"), "M3.5 mode, layar dan LED, M1", "firmware M3.5, panel depan", "T-S06, T-S18, T-S23–24, T-S28"],
     ["P5 → O5 → N5 → F5 perekaman hasil", ids("N5"), "M2.5 file, M3.6 log, M4.5 kalibrasi", "kartu memori, skrip", "T-S22, T-S25–27, T-S29"],
     ["Batasan B100 (daya, tegangan, ukuran, massa)", ids("Batasan"), "M6 daya, M1 enclosure, BOM", "enclosure, catu daya", "T-S30–S34"]]
@@ -102,7 +102,7 @@ note(s, "Tiap risiko proyek punya pemicu, mitigasi, dan PIC. Bahaya dari produkn
 
 # ---------- 36. Estimated impact (discussion)
 s = F("Dampak", "Pembahasan (bukan spesifikasi)", "Perkiraan dampak", "[9]; keputusan tim 16 Des.; 8.000 jam/tahun [ASUMSI]")
-stats = [("0,65", "USD/jam", "rugi terburuk SOC, hanya noise ukur"), ("281,4", "USD/jam", "rugi terburuk, error ukur acak, T_LNG 0,4 K (1,54% J*)"),
+stats = [("0,65", "USD/jam", "rugi terburuk SOC, hanya noise ukur"), ("281,4", "USD/jam", "rugi terburuk, back-off + error ukur acak, T_LNG 0,4 K (1,54% J*)"),
          ("417,2", "USD/jam", "rugi terburuk yang sama pada T_LNG 0,6 K (2,29% J*)")]
 for i, (v_, u, l) in enumerate(stats):
     x = 0.78 + i * 4.05
@@ -134,7 +134,8 @@ table(s, 0.78, 1.78, 11.95, [["Besaran", "Nilai", "File"],
     ["Batasan aktif / derajat kebebasan tersisa", "12 / 4", "STATUS.md"], ["Kasus gangguan yang punya optimum acuan (domain valid)", "23 dari 33; 10 lainnya tidak punya optimum layak (rugi = N/A)", "soc_robust_design.json"],
     ["Daerah operasi", "R1: 20 kasus, 4 derajat kebebasan (4 CV SOC); R2: 3 kasus, 3", "soc_robust_design.json"], ["Pengukuran untuk c = Hy", "17", "soc_robust_design.json"],
     ["Rugi SOC, hanya noise ukur (23 kasus)", "rerata 0,20; maks. 0,65 USD/jam", "soc_robust_design.json"],
-    ["Rugi back-off (error instrumen, T_LNG 0,4 K)", "maks. 147,9 USD/jam (0,81%)", "soc_robust_design.json"],
+    ["Rugi back-off saja (error instrumen, T_LNG 0,4 K)", "maks. 147,9 USD/jam (0,81%)", "soc_robust_design.json"],
+    ["Rugi back-off + error ukur acak (T_LNG 0,4 K)", "maks. 281,4 USD/jam (1,54%)", "soc_robust_design.json"],
     ["Konstanta waktu dan waktu tunda loop", "τ 0,92–133,9 s; θ 0,28–3,97 s (11 loop)", "dynamics.json"],
     ["Kapasitas pada air laut 9 °C", "≈ 107,8%; motor PR mencapai batas mulai 104,0%", "borders.json"]],
     [4.6, 4.6, 2.75], size=11, rowh=0.42)
@@ -172,9 +173,9 @@ note(s, "Slide ini menunjukkan asal tiap alternatif, ide yang gugur beserta alas
 # D. Tradeoff matrix
 s = F("Lampiran", "Lampiran D", "Matriks tradeoff spesifikasi", "[31] Bab 3; [32] Bab 4")
 table(s, 0.78, 1.78, 11.95, [["Pasangan", "Arah", "Akibat", "Keputusan"],
-    ["S39 Δt ↓ ↔ S30 daya ↑", "−", "Δt lebih kecil butuh CPU lebih besar", "Δt 10 ms; mode daya dipilih saat PoC"],
+    ["S39 Δt ↓ ↔ S30 daya ↑", "−", "Δt lebih kecil butuh CPU lebih besar", "Δt 50 ms; mode daya dipilih saat PoC"],
     ["S01 cadangan waktu ↑ ↔ S37 akurasi model ↑", "−", "model lebih rinci, hitungan lebih lambat", "model dengan Δt tetap; S37 TA 5%"],
-    ["S07 error ↓ ↔ S05 latensi ↓", "−", "merata-ratakan lebih banyak sampel menambah tunda", "6 sampel, filter 10 ms, latensi 11 ms"],
+    ["S07 error ↓ ↔ S05 latensi ↓", "−", "merata-ratakan lebih banyak sampel menambah tunda", "6 sampel, filter 10 ms; latensi S05 11 ms, tunda jalur ukur ≈ 0,13 s"],
     ["Filter fc ↓ ↔ noise ↓ ↔ tunda ↑", "−", "fc kecil meredam noise tetapi menambah tunda", "fc 15,9 Hz, τ 10 ms"],
     ["S21 rentang bias ↑ ↔ S20 akurasi bias ↓", "−", "rentang lebar butuh sakelar dengan resolusi lebih halus", "5 posisi, ±5%"],
     ["S02 siklus scan ↓ ↔ S05 latensi ↓", "+", "siklus scan lebih cepat juga menurunkan latensi", "100 ms, dipicu frame"],
@@ -208,8 +209,8 @@ note(s, "DFMEA ini membahas kegagalan pada desain alat itu sendiri. Jangan dicam
 s = F("Lampiran", "Lampiran H", "Diagram blok M4/M5, tata letak, dan termal", "[15], [16], [30] Bab 5–6")
 bullets(s, 0.78, 1.8, 6.0, 3.0, ["Saluran ukur: MCP4725, satu modul per sinyal (0x60/0x61, referensi VDD 3,3 V) → op-amp rail-to-rail sebagai voltage follower → konektor → kabel twisted pair 1 m → R 1 kΩ / C 10 µF → ADS1115 (0x48, ±4,096 V, 250 SPS)",
     "Saluran perintah: arah sebaliknya; DAC di board pengendali, ADC di board kilang",
-    "Kabel putus (open circuit): sakelar seri + resistor pull-down 100 kΩ, sehingga kabel putus terbaca di luar rentang kerja sinyal",
-    "Bias: sakelar putar 5 posisi dengan pembagi resistor tetap, dijumlahkan di buffer (tanpa potensiometer)",
+    "Kabel putus (open circuit): sakelar seri + resistor pull-up 100 kΩ ke 3,3 V di masukan ADC; kabel putus terbaca ≈ 3,3 V, di atas rentang kerja 0–3,0 V. Pembagi 1 kΩ / 100 kΩ linear, jadi efeknya hilang saat kalibrasi",
+    "Bias: sakelar putar 5 posisi dengan pembagi resistor tetap, ditambahkan oleh penguat penjumlah op-amp non-inverting setelah DAC (tanpa potensiometer); tanpa catu negatif, bias negatif diuji pada titik operasi ≥ 0,15 V",
     "PCB dua lapis: lapisan bawah ground plane; bagian analog dan digital dipisah; kapasitor 100 nF di tiap IC; jalur I2C/UART dijauhkan dari input analog",
     "Grounding: star ground (satu titik) di PCB sisi pengendali; ground 19 V dan 5 V hanya bertemu di titik itu; kedua adaptor tidak membentuk ground loop"], size=9, spacing=2)
 # top-view layout sketch, enclosure 250 x 190 mm (rear at the top), positions from src/hil.js
@@ -238,7 +239,7 @@ if DRAFT >= 23:
         pic = s.shapes.add_picture(os.path.join(IMG, f_), I(x_), I(1.72), I(w_), I(h_)); pic.line.color.rgb = RGBColor(0xD5, 0xDC, 0xE1); pic.line.width = Pt(0.5)
     B_ = lambda a, b: [(a, {'bold': True, 'color': NAVY}), b]
     text(s, 0.78, 1.72 + h3 + 0.14, w3, 1.0, [B_("Exploded view. ", "Tutup, panel depan, dan board dilepas; PCB digambar sebagai kotak sederhana saja. Biru = udara masuk, merah = keluar; kotak hijau = ruang bebas 15 mm di atas kipas."),
-        B_("Konektor berkunci, jenisnya berbeda-beda. ", "Belakang: J1 19 V DC barrel (M2), J2 5 V USB-C (M3). Kanan: J3 analog 12 kawat (6 sinyal + 6 return), J4 RS-485 terpisah.")], size=10, color=MUTED, spacing=5)
+        B_("Konektor berkunci, jenisnya berbeda-beda. ", "Belakang: J1 19 V DC barrel (M2), J2 5 V USB-C (M3). Kanan: J3 analog 12 kawat (6 sinyal + 6 return), J4 UART 4 pin (TX, RX, 2 × GND) terpisah.")], size=10, color=MUTED, spacing=5)
     text(s, xf, 1.72 + hf + 0.18, wf, 2.4, [B_("Ukuran. ", "250 × 190 × 80 mm + kaki karet 10 mm, ABS 3 mm, IP20 (S31 TA ≤ 350 × 250 × 120). Massa ≈ 1,11 kg (S32 ≤ 2,5 kg)."),
         B_("Tata letak. ", "Board kilang di belakang-kanan (sisi udara keluar). PCB M4 100 × 100 mm datar di depan-kiri, 29 mm dari board kilang. PCB M5 140 × 71 mm tegak di belakang sakelar panel gangguan, 58 mm dari board kilang. ESP32 di belakang-kiri."),
         B_("Ruang bebas. ", "47 mm dari atas board kilang ke tutup (lantai 3 + dudukan 6 + board 21; tutup 3). Dari tinggi luar: 80 − 21 = 59 mm. Syarat ≥ 15 mm."),
@@ -247,7 +248,7 @@ if DRAFT >= 23:
     note(s, "Bentuk fisik alat: enclosure 250 × 190 × 80 mm, tata letak di dalamnya, dan panel depan berlubang dengan datum di kiri-bawah. Gambar 3D, templat bor, dan tabel cek ukuran ada di situs, halaman Alat uji HIL.")
 
 # I. Real plants, benchmark
-s = F("Lampiran", "Lampiran I", "Alur data di kilang sungguhan, dan pembanding", "[3], [25]")
+s = F("Lampiran", "Lampiran I", "Alur data di kilang sungguhan, dan pembanding", "[3]; harga pembanding [ASUMSI]")
 for i, (a, b) in enumerate([("Instrumen lapangan", "Board kilang"), ("Pengendali DCS", "Board pengendali"), ("Layar operator dan historian", "Layar, ponsel, log")]):
     y = 1.85 + i * 0.75
     box(s, 0.78, y, 3.6, 0.58, a, None, tsize=12, fill=WHITE)
@@ -257,8 +258,8 @@ text(s, 9.8, 1.9, 2.93, 2.6, "Transmitter di lapangan mengirim sinyal 4–20 mA,
 table(s, 0.78, 4.2, 11.95, [["Pembanding", "I/O analog fisik", "Menjalankan struktur SOC", "Keterbatasan untuk masalah ini", "Sumber"],
     ["Simulasi software-in-the-loop di PC", "tidak", "ya", "error ADC, kabel, dan jitter tidak ikut", "[3], [9]"],
     ["Studi SOC kilang LNG (simulasi)", "tidak", "ya", "komposisi refrigeran tetap; tanpa perangkat kendali fisik", "[11], [28]"],
-    ["Rig HIL komersial (dSPACE, Speedgoat, OPAL-RT)", "ya, kelas industri", "ya, dengan pemrograman", "di luar anggaran tunai; harga tidak dipublikasikan", "[25]"],
-    ["PLC + simulator FAT", "ya", "terbatas (c = Hy, daerah)", "gugur G2 (anggaran)", "[25]"], ["Alat uji ini", "4 ukur + 2 perintah", "ya (file D3)", "prototipe TA, saluran terbatas", "S09, S10"]],
+    ["Rig HIL komersial (dSPACE, Speedgoat, OPAL-RT)", "ya, kelas industri", "ya, dengan pemrograman", "di luar anggaran tunai; harga tidak dipublikasikan", "[ASUMSI]"],
+    ["PLC + simulator FAT", "ya", "terbatas (c = Hy, daerah)", "gugur G2 (anggaran)", "[ASUMSI]"], ["Alat uji ini", "4 ukur + 2 perintah", "ya (file D3)", "prototipe TA, saluran terbatas", "S09, S10"]],
     [3.3, 1.7, 2.2, 3.85, 0.9], size=10, rowh=0.34)
 text(s, 0.78, 6.45, 11.95, 0.4, "Kesimpulan: dari pembanding yang kami periksa, tidak ada yang menguji struktur SOC kilang MFC pada perangkat kendali fisik dengan anggaran setingkat TA. Ini sebatas hasil penelusuran kami, bukan klaim kebaruan.", size=10, color=MUTED)
 note(s, "Pembanding ini hanya konteks. Angka kolom TA tidak dinaikkan ke kelas industri (Catatan bimbingan 17 Des.).")
@@ -297,14 +298,14 @@ s = F("Lampiran", "Lampiran K", "Antarmuka komunikasi digital (ICD ringkas)", "[
 table(s, 0.78, 1.78, 11.95, [["Field", "Ukuran", "Isi"], ["Awal frame", "2 B", "0xAA 0x55"], ["Nomor urut", "1 B", "0–255, berputar; nomor yang melompat atau terulang = tidak valid"],
     ["Jenis", "1 B", "D1 ukur, D2 perintah, D3 konfigurasi, D4 log"], ["Panjang", "1 B", "jumlah byte data"], ["Data", "≤ 112 B", "float32 little-endian, urutan sesuai daftar sinyal; D3 dipotong per 112 B"],
     ["CRC", "2 B", "CRC-16/CCITT (polinomial 0x1021, awal 0xFFFF)"]], [1.6, 1.2, 9.15], size=11, rowh=0.4)
-text(s, 0.78, 4.8, 11.95, 2.0, ["Lapisan fisik: RS-485 half-duplex, 460,8 kbaud 8N1; DE aktif 1 bit sebelum mengirim; kabel twisted pair 1 m; bias fail-safe; tanpa terminasi karena panjang gelombang ≈ 650 m ≫ 1 m.",
-    "Waktu: D1 120 B = 2,6 ms, D2 68 B = 1,5 ms, beban bus ≈ 4% pada 10 Hz. Frame berumur > 200 ms dianggap kedaluwarsa. Pemetaan 31 sinyal ukur (17 masuk ke H) dan ≈ 16 perintah mengikuti daftar sinyal; versi ICD dicatat di hash D3."], size=11)
+text(s, 0.78, 4.8, 11.95, 2.0, ["Lapisan fisik: UART TTL 3,3 V, full duplex (TX dan RX terpisah), 460,8 kbaud 8N1; kabel twisted pair 1 m, tiap jalur berpasangan dengan GND; tanpa transceiver karena kabel hanya 1 m dan kedua board berbagi star ground. Untuk kabel panjang di luar meja kerja, RS-485 adalah pilihan Ideal.",
+    "Waktu: D1 120 B = 2,6 ms, D2 68 B = 1,5 ms, beban tiap arah ≈ 3% pada 10 Hz. Frame berumur > 200 ms dianggap kedaluwarsa. Pemetaan 31 sinyal ukur (17 masuk ke H) dan ≈ 16 perintah mengikuti daftar sinyal; versi ICD dicatat di hash D3."], size=11)
 note(s, "ICD ini cukup rinci sehingga dua orang bisa menulis software di kedua sisi secara terpisah.")
 
 # L. Document history, supervision, approval, licences
 s = F("Lampiran", "Lampiran L", "Riwayat dokumen, bimbingan, persetujuan, dan lisensi", "[1], [4] subbab 4.1, 6.1; Catatan bimbingan")
 table(s, 0.78, 1.78, 6.1, [["Draf", "Tanggal", "Isi"], ["06", "17 Des. 2026", "deck yang dipresentasikan"], ["07–08", "18 Des. 2026", "produk menjadi alat uji; board kilang"],
-    ["09–21", "18–19 Des. 2026", "ditinjau terhadap 13 acuan desain"], [str(DRAFT), "20 Des. 2026", "dokumen ini"]], [0.8, 1.5, 3.8], size=10, rowh=0.36)
+    ["09–25", "18–19 Des. 2026", "ditinjau terhadap 13 acuan desain; bahasa; komponen lokal"], [str(DRAFT), "20 Des. 2026", "dokumen ini"]], [0.8, 1.5, 3.8], size=10, rowh=0.36)
 table(s, 0.78, 3.75, 6.1, [["Tanggal", "Dokumen", "Dengan", "Hasil"], ["27 Nov. 2026", "B200", "pembimbing industri", "lingkup P&ID dan model"], ["28 Nov. 2026", "B200", "pembimbing industri", "batas produk, System 27"],
     ["4 Des. 2026", "B200/B300", "pembimbing industri", "air laut sebagai gangguan; format per peralatan"], ["17 Des. 2026", "B200/B300", "pembimbing akademik dan dosen", "presentasi; Catatan bimbingan 17 Des."]], [1.15, 0.95, 1.7, 2.3], size=9, rowh=0.34)
 text(s, 0.78, 5.7, 6.1, 1.2, ["Bentuk produk di B100 rev. 2 (model virtual + pengendali fisik) berubah di B300 menjadi dua embedded board, sehingga perlu B100 rev. 3.",

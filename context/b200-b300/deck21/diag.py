@@ -62,14 +62,14 @@ def diag_l1(s):
     # modules
     M2 = (3.65, 2.4, 1.75, 2.35); M4 = (5.75, 2.85, 1.75, 1.5); M3 = (7.85, 2.4, 1.6, 2.35)
     M5 = (5.75, 4.95, 1.75, 0.6); M6 = (3.65, 5.65, 1.45, 0.55)
-    box(s, *M2, "M2 Board model kilang", ["model dinamik, Δt 10 ms", "loop tekanan pc1–pc3", "skenario, noise, valve macet", "indeks kinerja"], size=8, tsize=10)
+    box(s, *M2, "M2 Board model kilang", ["model dinamik, Δt 50 ms", "loop tekanan pc1–pc3", "skenario, noise, valve macet", "indeks kinerja"], size=8, tsize=10)
     box(s, *M4, "M4 Rantai sinyal", ["AI1–4: DAC → buffer → kabel twisted pair 1 m → filter RC → ADC", "AO1–2: arah sebaliknya"], size=8, tsize=10, fill=HI, edge=RED, tcolor=RED)
-    box(s, *M3, "M3 Board pengendali", ["validasi, kalibrasi", "c = Hy, PI 5 loop", "pembatas, mode", "rasio FF-1/2/3, log"], size=8, tsize=10)
+    box(s, *M3, "M3 Board pengendali", ["validasi, kalibrasi", "c = Hy (1 s), PI 5 loop", "pembatas, mode", "rasio FF-1/2/3, log"], size=8, tsize=10)
     box(s, *M5, "M5 Panel gangguan", ["bias, kabel putus, noise, valve macet"], size=8, tsize=10)
     box(s, *M6, "M6 Daya", ["19 V → M2; 5 V → M3"], size=8, tsize=10)
     # digital link above M4; analog path through M4
     arrow(s, 5.42, 2.5, 7.83, 2.5, None, both=True)
-    text(s, 5.45, 2.52, 2.4, 0.32, ["link digital RS-485: D1 ukur, D2 perintah,", "D3 konfigurasi, D4 log"], size=7, spacing=0)
+    text(s, 5.45, 2.52, 2.4, 0.32, ["link digital UART: D1 ukur, D2 perintah,", "D3 konfigurasi, D4 log"], size=7, spacing=0)
     arrow(s, 5.42, 3.3, 5.73, 3.3, None); arrow(s, 7.52, 3.3, 7.83, 3.3, None)
     arrow(s, 7.83, 3.95, 7.52, 3.95, None); arrow(s, 5.73, 3.95, 5.42, 3.95, None)
     # M5 injects into the middle of the signal path, and sends the noise and stuck-valve flags to M2

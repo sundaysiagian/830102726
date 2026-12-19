@@ -6,7 +6,7 @@ menurunkan spesifikasi fisik S30–S36.
 
 | P | O | N | F | Spesifikasi | Elemen desain | Uji B500 |
 |---|---|---|---|---|---|---|
-| P1 | O1 | N1 Kinerja ekonomi | F1 Penyesuaian operasi | S04 Periode lapisan setpoint (c = Hy) dan kendali rasio | M3 siklus 100 ms/1 s; M2 Δt 10 ms | T-S04 |
+| P1 | O1 | N1 Kinerja ekonomi | F1 Penyesuaian operasi | S04 Periode lapisan setpoint (c = Hy) dan kendali rasio | M3 siklus 100 ms/1 s; M2 Δt 50 ms | T-S04 |
 | P1 | O1 | N1 Kinerja ekonomi | F1 Penyesuaian operasi | S11 Jumlah sinyal ukur yang sampai ke pengendali (analog + digital) | M4 rantai sinyal; M3.1 kalibrasi | T-S11 |
 | P1 | O1 | N1 Kinerja ekonomi | F1 Penyesuaian operasi | S15 Settling time 2% di alat uji, dibanding simulasi acuan dengan PI yang sama | M3.2–M3.5 | T-S15 |
 | P1 | O1 | N1 Kinerja ekonomi | F1 Penyesuaian operasi | S37 Error terbesar nilai steady-state CV dan MV model kilang dibanding v10, pada gangguan yang sama | M2.1 model dinamik | T-S37 |
@@ -26,10 +26,10 @@ menurunkan spesifikasi fisik S30–S36.
 | P2 | O2 | N2 Pemenuhan batas proses (gugur) | F2 Pembatasan operasi | S21 Rentang bias yang dapat disuntikkan | M5 panel gangguan; M2.4 injeksi | T-S21 |
 | P2 | O2 | N2 Pemenuhan batas proses (gugur) | F2 Pembatasan operasi | S41 Sampel nilai proses di model yang melewati batas proses, tanpa injeksi gangguan sinyal | M3.2–M3.5; M2.1 model dinamik | T-S41 |
 | P2 | O2 | N2 Pemenuhan batas proses (gugur) | F2 Pembatasan operasi | S42 Laju gas yang tercapai dibanding kapasitas maksimum model, saat permintaan melebihi kapasitas itu | M3.3 selektor kapasitas, M2.3 skenario | T-S42 |
-| P3 | O3 | N3 Perintah tepat waktu (gugur) | F3 Pembaruan perintah | S01 Waktu hitung model sebagai persen dari Δt (model berjalan real-time 1:1) | M2.1 model dinamik; M2 Δt 10 ms | T-S01 |
-| P3 | O3 | N3 Perintah tepat waktu (gugur) | F3 Pembaruan perintah | S02 Periode scan nominal loop kendali (lapisan PI) | M3 siklus 100 ms/1 s; M2 Δt 10 ms | T-S02 |
-| P3 | O3 | N3 Perintah tepat waktu (gugur) | F3 Pembaruan perintah | S03 Jitter periode scan (persentil 99 |Ts − nominal|) | M3 siklus 100 ms/1 s; M2 Δt 10 ms | T-S03 |
-| P3 | O3 | N3 Perintah tepat waktu (gugur) | F3 Pembaruan perintah | S05 Latensi sejak frame ukur valid diterima sampai perintah keluar | M3 siklus 100 ms/1 s; M2 Δt 10 ms | T-S05 |
+| P3 | O3 | N3 Perintah tepat waktu (gugur) | F3 Pembaruan perintah | S01 Waktu hitung model sebagai persen dari Δt (model berjalan real-time 1:1) | M2.1 model dinamik; M2 Δt 50 ms | T-S01 |
+| P3 | O3 | N3 Perintah tepat waktu (gugur) | F3 Pembaruan perintah | S02 Periode scan nominal loop kendali (lapisan PI) | M3 siklus 100 ms/1 s; M2 Δt 50 ms | T-S02 |
+| P3 | O3 | N3 Perintah tepat waktu (gugur) | F3 Pembaruan perintah | S03 Jitter periode scan (persentil 99 |Ts − nominal|) | M3 siklus 100 ms/1 s; M2 Δt 50 ms | T-S03 |
+| P3 | O3 | N3 Perintah tepat waktu (gugur) | F3 Pembaruan perintah | S05 Latensi sejak frame ukur valid diterima sampai perintah keluar | M3 siklus 100 ms/1 s; M2 Δt 50 ms | T-S05 |
 | P3 | O3 | N3 Perintah tepat waktu (gugur) | F3 Pembaruan perintah | S10 Jumlah sinyal perintah yang melewati konversi analog fisik | M4 rantai sinyal; M3.1 kalibrasi | T-S10 |
 | P3 | O3 | N3 Perintah tepat waktu (gugur) | F3 Pembaruan perintah | S12 Data ukur atau perintah hilang atau rusak tanpa injeksi gangguan | M4 rantai sinyal; M3.1 kalibrasi | T-S12 |
 | P3 | O3 | N3 Perintah tepat waktu (gugur) | F3 Pembaruan perintah | S13 Error total saluran perintah analog setelah kalibrasi | M4 rantai sinyal; M3.1 kalibrasi | T-S13 |

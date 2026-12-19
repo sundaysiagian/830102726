@@ -29,9 +29,9 @@ Satu blok, "test bench SOC" (`fig/level0.png`).
 | Modul | Isi | Perangkat |
 |---|---|---|
 | M2 Board kilang | model dinamik mendekati ideal (`model/emulator`, Δt tetap: y = step(u, d, gangguan)); steady state-nya sama dengan v10 dan responsnya sama dengan dynamics.json; berjalan real-time 1:1, waktu hitung ≤ 10% Δt (S01); loop dasar tekanan pc1–pc3; skenario; injeksi noise dan valve macet; hitung kerugian; file dan dashboard web di ponsel; kalibrasi saluran | Jetson Orin Nano Super Developer Kit |
-| M4 Rantai sinyal | DAC 12 bit → buffer → panel → kabel 1 m → filter RC (10 kΩ, 1 µF, fc ≈ 16 Hz) → ADC 16 bit; RS-485 dua arah | PCB tim |
+| M4 Rantai sinyal | DAC 12 bit → buffer → panel → kabel 1 m → filter RC (1 kΩ, 10 µF, fc ≈ 16 Hz) → ADC 16 bit; link UART 3,3 V dua arah | PCB tim |
 | M3 Board pengendali | siklus kendali (bagian 3) | ESP32-DevKitC V4 |
-| M5 Panel gangguan | 4 sakelar putus analog, kenop bias + pemilih saluran (penjumlah op-amp), sakelar noise, valve macet, RS-485 putus | PCB tim |
+| M5 Panel gangguan | 4 sakelar putus analog, sakelar putar bias 5 posisi + pemilih saluran (penjumlah op-amp), sakelar noise, valve macet, UART putus | PCB tim |
 | M6 Daya | adaptor 19 V 45 W bawaan board kilang + adaptor 5 V untuk pengendali, keduanya di luar enclosure | — |
 
 Data pada panah (laju dan satuan): AI1–AI4 0–3,0 V, 10 Hz; AO1–AO2 0–3,0 V; D1 120 B, 10 Hz; D2 68 B, 10 Hz; D3 ≤ 4 kB sekali muat;
@@ -72,6 +72,9 @@ Di BACKUP pengendali menahan perintah valid terakhir (B100 Tabel 8 [1]).
 - Loop cepat 100 ms: tunda terkecil loop yang ditutup pengendali θ = 0,28 s (sh3) [9]. Dengan SIMC τc = θ [14],
   sampling menambah tunda ≈ Ts/2 = 50 ms, yaitu 18% θ. Ts 50 ms (Ideal) menurunkannya ke 9%.
 - Lapisan SOC dan rasio 1 s: τc lapisan atas ≥ 10 s, Ts = τc/10 [10].
-- Periode hitung model Δt = 10 ms: sepersepuluh periode scan, sehingga model tidak menambah tunda yang berarti.
-- ADC: 860 sampel/s [15] bergiliran di 4 saluran (≈ 4,7 ms per putaran). Pengendali merata-rata 5 putaran (≈ 23 ms)
-  sebelum tiap scan; filter RC fc ≈ 16 Hz menahan alias. Tambahan tunda ≈ 12 + 10 ms, jauh di bawah θ.
+- Periode hitung model Δt = 50 ms: separuh periode scan dan ≤ θ terkecil/5 (S39). Model menambah tunda rata-rata Δt/2 = 25 ms.
+- ADC: 250 sampel/s [15] bergiliran di 4 saluran (62,5 sampel/s per saluran). Pengendali merata-rata 6 sampel (≈ 96 ms)
+  sebelum tiap scan; filter RC fc ≈ 16 Hz menahan alias.
+- Tunda jalur ukur total ≈ RC 10 + rata-rata 48 + model Δt/2 25 + scan Ts/2 50 ≈ 133 ms, yaitu ≈ 47% θ terkecil (0,28 s).
+  Angka ini tidak kecil: PI disetel dengan SIMC memakai θ_eff = θ + 0,13 s. Latensi S05 (frame valid → perintah, ≈ 11 ms)
+  hanya satu bagian dari tunda itu.

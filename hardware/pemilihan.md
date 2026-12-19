@@ -71,11 +71,11 @@ Raspberry Pi 3B dipakai hanya bila lulus S01. Daya Jetson (7–25 W [20]) masuk 
 |---|---|---|
 | ADC internal ESP32, 12 bit | ±60 mV pada 150–2.450 mV setelah kalibrasi (≈ 2,6%) [17] | gagal S07 |
 | ADC luar 12 bit (ADS1015) | resolusi 2 mV pada ±4,096 V = 0,067% rentang | gagal S08 |
-| ADC luar 16 bit, 4 masukan (ADS1115) | gain error 0,15% maks., INL 1 LSB, 0,125 mV/kode [15] | lulus |
+| ADC luar 16 bit, 4 masukan (ADS1115) | gain error 0,15% maks., INL 1 LSB, 0,125 mV/kode [15] | lulus (hitungan) |
 | DAC internal ESP32, 8 bit | resolusi 13 mV = 0,43% rentang [17] | gagal S08 |
 | DAC PWM + filter RC | ripple kecil berarti tunda filter besar; perlu filter orde 2 | hampir |
 | DAC luar 12 bit, 4 keluaran (MCP4728) | tidak dijual di toko Indonesia; harus impor | gugur (harus impor) |
-| DAC luar 12 bit, 1 keluaran per modul (MCP4725) | ±2% maks. sebelum kalibrasi; 0,81 mV/kode; referensi = VDD 3,3 V [16] | lulus setelah kalibrasi 11 titik |
+| DAC luar 12 bit, 1 keluaran per modul (MCP4725) | ±2% maks. sebelum kalibrasi 11 titik; 0,81 mV/kode; referensi = VDD 3,3 V [16] | lulus (hitungan) |
 
 Gain error DAC MCP4725 (±2% maks.) melewati batas S07 sebelum kalibrasi; MCP4728 gugur karena hanya bisa dibeli lewat impor; tiap saluran dikalibrasi 11 titik per sesi.
 Error sisa setelah kalibrasi adalah salah satu efek perangkat keras yang diukur alat uji.

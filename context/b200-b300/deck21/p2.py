@@ -22,7 +22,7 @@ v = list(W); v[0] *= 0.5; t_ = sum(v); v = [x / t_ for x in v]
 a3h = wsum(v, ARCH[2][3]); a5h = wsum(v, ARCH[4][3])
 text(s, 6.95, 4.75, 5.78, 2.2, [[("Terpilih A3 (" + dec(wsum(W, ARCH[2][3])) + "). ", {'bold': True, 'color': OK}),
      "A5 (hanya link digital, " + dec(wsum(W, ARCH[4][3])) + ") tidak bisa menampilkan error konversi analog. A4 (PLC) realistis, tetapi gugur di G2."],
-     f"Analisis sensitivitas: tiap bobot diubah ±20% → A3 tetap teratas; bobot K1 dipotong setengah → A3 {dec(a3h)}, A5 {dec(a5h)}; tanpa K1, A3 = A5 = 4,00. Jadi keunggulan A3 seluruhnya datang dari efek sinyal analog fisik, dan efek itulah yang ingin diuji alat ini.",
+     f"Analisis sensitivitas: tiap bobot diubah ±20% → A3 tetap teratas; bobot K1 dipotong setengah → A3 {dec(a3h)}, A5 {dec(a5h)}; tanpa K1, A3 = A5 = 4,00. Jadi keunggulan A3 atas A5 seluruhnya datang dari efek sinyal analog fisik, dan efek itulah yang ingin diuji alat ini.",
      "Skor dinormalkan (jumlah = 1): " + ", ".join(f"{a[0]} {dec(wsum(W, a[3]) / sum(wsum(W, b[3]) for b in ARCH if all(b[2])))}" for a in ARCH if all(a[2])) + "."], size=11)
 note(s, "Bobotnya tidak kami pilih sesuka hati. Bobot kebutuhan dari AHP di B100 (CR 0,002) dibagi ke tiap kriteria sesuai baris spesifikasi yang dicakupnya (HoQ, Lampiran B). "
         "Bobot ditetapkan sebelum alternatif dinilai. A1 dan A4 gugur syarat, jadi tidak diberi skor. Asal-usul alternatif (SCAMPER), morfologi, serta kelebihan dan kekurangannya ada di Lampiran C.")
@@ -84,12 +84,12 @@ note(s, "DFD level 2 untuk M3. Penyimpan data (D3 dan log) digambar sebagai gari
 # ---------- 21. M2, M4, M5, M6 decomposition + M2 flowchart
 s = F("Desain", "B300, Subbab 3.2", "Dekomposisi M2, M4, M5, M6 dan diagram alir M2", "[15], [16], [30], hardware/desain.md")
 bullets(s, 0.78, 1.8, 5.6, 5.1, [
-    [("M2 board kilang: ", {'bold': True}), "M2.1 perhitungan model x[k+1] = f(x[k], u, d), Δt = 10 ms; M2.2 loop tekanan pc1–pc3; M2.3 skenario gangguan proses (S43–S45); M2.4 injeksi noise dan valve macet; M2.5 file, log, dashboard web di ponsel; M2.6 indeks kinerja (steady-state error, overshoot, J − J*)."],
+    [("M2 board kilang: ", {'bold': True}), "M2.1 perhitungan model x[k+1] = f(x[k], u, d), Δt = 50 ms; M2.2 loop tekanan pc1–pc3; M2.3 skenario gangguan proses (S43–S45); M2.4 injeksi noise dan valve macet; M2.5 file, log, dashboard web di ponsel; M2.6 indeks kinerja (steady-state error, overshoot, J − J*)."],
     [("M4 rantai sinyal: ", {'bold': True}), "M4.1 konversi D/A 12 bit; M4.2 buffer op-amp; M4.3 filter RC, H(s) = 1/(1 + sRC), R = 1 kΩ, C = 10 µF, fc = 15,9 Hz; M4.4 konversi A/D 16 bit, 250 SPS, 4 kanal bergiliran; M4.5 kalibrasi 11 titik."],
     [("M5 panel gangguan: ", {'bold': True}), "M5.1 sakelar pemutus AI1–AI4; M5.2 sakelar putar bias 5 posisi (pembagi tegangan resistor tetap); M5.3 noise; M5.4 valve macet; posisi sakelar tampil di layar dan tercatat di log."],
     [("M6 daya: ", {'bold': True}), "M6.1 masukan 19 V dan 5 V (konektor beda jenis); M6.2 distribusi 3,3 V; M6.3 sakelar utama, polyfuse 5 V, LED daya."],
     "M4 dan M6 tidak punya mode atau logika keadaan, jadi perilakunya cukup dinyatakan lewat S07–S13 dan S30–S34, tanpa state diagram."], size=11)
-fl = [("Mulai", MSO_SHAPE.ROUNDED_RECTANGLE), ("Muat model + D3; cek hash", MSO_SHAPE.RECTANGLE), ("Tunggu tick 10 ms", MSO_SHAPE.RECTANGLE),
+fl = [("Mulai", MSO_SHAPE.ROUNDED_RECTANGLE), ("Muat model + D3; cek hash", MSO_SHAPE.RECTANGLE), ("Tunggu tick 50 ms", MSO_SHAPE.RECTANGLE),
       ("Baca AO1–2 dan D2", MSO_SHAPE.RECTANGLE), ("Hitung model, injeksi M5", MSO_SHAPE.RECTANGLE), ("Tulis AI1–4; tiap 100 ms kirim D1", MSO_SHAPE.RECTANGLE),
       ("Log; tombol berhenti?", MSO_SHAPE.DIAMOND)]
 for i, (t, sh) in enumerate(fl):
@@ -105,7 +105,7 @@ text(s, 6.6, yd - 0.3, 0.6, 0.3, "tidak", size=9, color=MUTED)
 arrow(s, 10.92, yd + 0.25, 11.5, yd + 0.25, None)
 box(s, 11.5, yd, 1.2, 0.5, "Selesai", None, tsize=10, fill=WHITE)
 text(s, 10.95, yd - 0.05, 0.6, 0.3, "ya", size=9, color=MUTED)
-text(s, 11.0, 1.8, 1.75, 1.8, ["Perhitungan melewati tenggat 10 ms → kejadian dicatat; 3 kali berturut-turut → FAULT"], size=9, color=MUTED)
+text(s, 11.0, 1.8, 1.75, 1.8, ["Perhitungan melewati tenggat 50 ms → kejadian dicatat; 3 kali berturut-turut → FAULT"], size=9, color=MUTED)
 note(s, "Dekomposisi level 2 dibuat untuk semua modul, tidak hanya M3. Diagram alir M2 memakai simbol terminal, proses, dan keputusan. "
         "Filter RC: fc 15,9 Hz berada di bawah frekuensi Nyquist per kanal, 31 Hz (250 SPS dibagi 4 kanal), dan di atas lebar pita sinyal kilang (≈ 0,2 Hz untuk τ ≥ 0,92 s).")
 
@@ -137,7 +137,7 @@ note(s, "Titik awal digambar sebagai lingkaran penuh. BACKUP dibatasi 10 s, sete
 # ---------- 22b. Behaviour in time: one 100 ms control cycle (sequence / timing)
 s = F("Desain", "B300, Subbab 3.3 (lanjutan)", "Urutan kejadian dalam satu siklus kendali 100 ms", "[15], [16], [30] Bab 6; anggaran S05 di slide 25")
 gx, gy, sc_ = 3.0, 2.05, 0.45   # x of t = 0, top lane, inch per ms (0–20 ms ditampilkan)
-lanes = [("M2 Board kilang", "model dihitung tiap 10 ms"), ("M4 Rantai sinyal", "DAC → kabel → RC → ADC"), ("Link RS-485", "frame D1 dan D2"), ("M3 Board pengendali", "tick 100 ms"), ("M5 Panel gangguan", "kapan saja")]
+lanes = [("M2 Board kilang", "model dihitung tiap 50 ms"), ("M4 Rantai sinyal", "DAC → kabel → RC → ADC"), ("Link UART", "frame D1 dan D2"), ("M3 Board pengendali", "tick 100 ms"), ("M5 Panel gangguan", "kapan saja")]
 lh_ = 0.72
 for i, (a, b) in enumerate(lanes):
     y = gy + i * lh_
@@ -150,8 +150,7 @@ def bar(lane, t0, t1, label, col=NAVY):
     y = gy + lane * lh_ + 0.14
     r_ = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, I(gx + t0 * sc_), I(y), I(max(0.05, (t1 - t0) * sc_)), I(0.3)); r_.fill.solid(); r_.fill.fore_color.rgb = col; r_.line.fill.background()
     text(s, gx + t0 * sc_, y + 0.31, max(1.2, (t1 - t0) * sc_ + 0.6), 0.25, label, size=8, color=INK)
-for k in (0, 10, 20):
-    if k < 20: bar(0, k, k + 1.0, f"hitung ≤ 1 ms (S01)" if k == 0 else "hitung")
+bar(0, 0, 5.0, "hitung ≤ 5 ms (S01); hitungan berikutnya di t = 50 ms")
 bar(1, 0, 20, "konstanta waktu filter RC τ = 10 ms; ADC 250 SPS, 4 kanal bergiliran", BLUE)
 t_ = 0.0; ev = []
 for nm, d in LATB: ev.append((t_, t_ + d, nm)); t_ += d
@@ -164,7 +163,7 @@ for j, (a, b, nm) in enumerate(ev):
 arrow(s, gx + 2.6 * sc_, gy + 2 * lh_ + 0.44, gx + 2.6 * sc_, gy + 3 * lh_ + 0.12, None)
 arrow(s, gx + 9.6 * sc_, gy + 3 * lh_ + 0.12, gx + 9.6 * sc_, gy + 2 * lh_ + 0.44, None)
 bar(4, 4.0, 4.6, "sakelar putus/bias: efek di sampel ADC berikutnya")
-text(s, 0.78, 5.85, 11.95, 1.0, [f"Data valid sampai perintah keluar: {sum(d for _, d in LATB):.1f}".replace(".", ",") + f" ms (anggaran S05 ≤ 100 ms). Setelah itu M3 menunggu tick berikutnya; M2 tetap menghitung tiap 10 ms.",
+text(s, 0.78, 5.85, 11.95, 1.0, [f"Data valid sampai perintah keluar: {sum(d for _, d in LATB):.1f}".replace(".", ",") + f" ms (anggaran S05 ≤ 100 ms). Setelah itu M3 menunggu tick berikutnya; M2 tetap menghitung tiap 50 ms.",
     "Umur frame diperiksa tiap 10 ms (batas 200 ms): bila dua frame hilang → BACKUP dalam ≤ 220 ms (S06 ≤ 300 ms); 10 s di BACKUP → FAULT (slide 22)."], size=11)
 note(s, "Ini model perilaku kedua setelah state diagram: urutan kejadian dalam satu siklus 100 ms, dengan sumbu waktu 0–20 ms. Angkanya dari anggaran latensi (slide 25). "
         "Kalau ditanya 'Kenapa 100 ms?': konstanta waktu loop yang paling kecil ≈ 0,92 s, jadi dalam satu konstanta waktu ada ≥ 9 siklus scan.")
@@ -185,7 +184,7 @@ text(s, 0.78, 5.6, 6.85, 1.4, ["S01 = cadangan waktu hitung (syarat gugur). Jets
     "B2, B3, B6 dinilai dari angka: " + "; ".join(BRUBRIC.values()) + ". Bobot dari baris spesifikasi tiap kriteria (Lampiran B). Bobot B0 dipotong setengah: Jetson tetap teratas. Skala 1–5 untuk B0, B1, B4, B5 sama dengan slide 17."], size=9, color=MUTED)
 text(s, 7.9, 1.75, 4.83, 0.3, "Konverter terhadap S07 dan S08 (TA)", size=13, bold=True, color=NAVY)
 table(s, 7.9, 2.07, 4.83, [["Pilihan", "Datasheet", "Hasil"]] + [list(c) for c in CONV], [1.45, 2.4, 0.98], size=9, rowh=0.38, hi_rows=(3, 7))
-text(s, 7.9, 5.25, 4.83, 1.7, [[("Terpilih: ", {'bold': True, 'color': OK}), "Jetson Orin Nano Super (kilang, bersyarat S01), ESP32-DevKitC V4 (pengendali), ADC 16 bit ADS1115 di sisi penerima, DAC 12 bit MCP4725 (satu modul per sinyal) di sisi pengirim. MCP4728 gugur karena hanya bisa dibeli lewat impor. Error yang tersisa setelah kalibrasi justru bagian dari efek yang diukur alat uji."]], size=11)
+text(s, 7.9, 5.45, 4.83, 1.55, [[("Terpilih: ", {'bold': True, 'color': OK}), "Jetson Orin Nano Super (kilang, bersyarat S01), ESP32-DevKitC V4 (pengendali), ADC 16 bit ADS1115 di sisi penerima, DAC 12 bit MCP4725 (satu modul per sinyal) di sisi pengirim. MCP4728 gugur karena hanya bisa dibeli lewat impor. Error yang tersisa setelah kalibrasi justru bagian dari efek yang diukur alat uji."]], size=11)
 note(s, "Board yang gugur syarat tidak diberi skor. Skor daya, waktu nyala, dan ukuran dihitung dari angka di datasheet dengan rubrik tertulis; waktu nyala board kilang masih asumsi. "
         "Untuk konverter: ADC 12 bit gagal di resolusi, DAC PWM nyaris lulus, DAC 8 bit gagal.")
 
@@ -195,13 +194,14 @@ eb = ERRB; tot_d = sum(e[2] for e in eb[:-1]); tot = sum(e[2] for e in eb)
 rows = [["Sumber error (saluran ukur, rentang 3,0 V)", "Dasar", "mV"]] + [[a, b, dec(c)] for a, b, c in eb] + \
        [["Jumlah kasus terburuk (desain / dengan multimeter)", f"{dec(tot_d/30, 3)}% / {dec(tot/30, 2)}% rentang", f"{dec(tot_d)} / {dec(tot)}"]]
 table(s, 0.78, 1.78, 7.1, rows, [3.6, 2.6, 0.9], size=9, rowh=0.32, hi_rows=(len(rows) - 1,), align_cols={2: R})
-text(s, 0.78, 5.6, 7.1, 1.4, ["S07 TA ≤ 1% = 30 mV: lulus dengan cadangan 8×. S07 Ideal ≤ 0,1% = 3 mV: desain 2,0 mV memenuhi, tetapi multimeter 4½ digit tidak cukup untuk membuktikannya (perlu 6½ digit).",
+text(s, 0.78, 5.6, 7.1, 1.4, [f"S07 TA ≤ 1% = 30 mV: desain {dec(tot_d)} mV, cadangan ≈ {30/tot_d:.0f}× (≈ {30/tot:.0f}× bila ketidakpastian multimeter ikut dihitung). S07 Ideal ≤ 0,1% = 3 mV belum tercapai: drift VDD sebagai referensi DAC paling besar; perlu referensi tegangan terpisah dan multimeter 6½ digit untuk membuktikannya.",
     "Tanpa kalibrasi, gain error DAC ±2% (60 mV) ditambah offset maks. 0,75% FSR (≈ 25 mV) [16] membuat S07 gagal. Karena itu kalibrasi 11 titik wajib dijalankan tiap alat dinyalakan (M4.5)."], size=10)
 lt = sum(x[1] for x in LATB)
 table(s, 8.15, 1.78, 4.58, [["Latensi S05 (frame valid → perintah)", "ms"]] + [[a, dec(b, 1)] for a, b in LATB] + [["Jumlah (TA ≤ 100 ms)", dec(lt, 1)]],
       [3.7, 0.88], size=9, rowh=0.3, hi_rows=(len(LATB) + 1,), align_cols={1: R})
 text(s, 8.15, 4.35, 4.58, 2.6, ["Siklus scan dipicu oleh frame D1 yang tiba tiap 100 ms, jadi data tidak perlu menunggu satu siklus scan penuh.",
     "S06: batas umur frame 200 ms diperiksa tiap 10 ms → BACKUP ≤ 220 ms (TA ≤ 300 ms).",
+    "Tunda jalur ukur total ≈ 0,13 s (RC 10 + rata-rata 48 + model Δt/2 25 + scan Ts/2 50 ms) ≈ 47% θ terkecil; PI disetel dengan θ_eff = θ + 0,13 s.",
     "Filter: τ = RC = 10 ms; ADC 250 SPS, 4 kanal → 62,5 S/s per kanal; rata-rata 6 sampel → 10 Hz.",
     "Konflik spesifikasi: S01 butuh mode daya tinggi board kilang (25 W), sedangkan S30 Ideal ≤ 20 W. Mode 15 W dipakai hanya bila S01 tetap lulus (diputuskan di PoC)."], size=10)
 note(s, "Anggaran dihitung dari datasheet; nilai berlabel asumsi akan diukur di PoC. Ketidakpastian alat ukur ikut dihitung. "
@@ -216,10 +216,10 @@ bullets(s, 8.95, 2.12, 3.78, 4.9, [
     "Frame: " + FRAME[0], FRAME[1], FRAME[2],
     "M6 → M2: 19 V ≤ 25 W (konektor barrel); M6 → M3: 5 V ≤ 1,3 W (USB); konektornya tidak bisa tertukar",
     "Tombol → M2/M3: biner, debounce 20 ms [ASUMSI]; layar OLED I2C, ≤ 1 s (S24)",
-    "Analog: 6 sinyal + 6 jalur return di satu konektor; RS-485 di konektor terpisah",
+    "Analog: 6 sinyal + 6 jalur return di satu konektor; UART di konektor terpisah",
     "M2 → akses jarak jauh: Wi-Fi, dashboard web read-only, dengan password, tren 1 Hz, unduh log",
     "Pin: Jetson header 40 pin (I2C 3/5, UART 8/10); ESP32 GPIO21/22, 17/16 [pinmux dipastikan B400]"], size=9, spacing=3)
-text(s, 0.78, 6.3, 7.9, 0.7, "Empat sinyal analog dipilih karena shadow price-nya paling tinggi di v10: T_LNG 242,1 USD/jam per K, tekanan discharge PR 218,3 per bar, superheat SR 27,9 per K, motor LR (batas aktif). Sinyal lain lewat RS-485.", size=10, color=MUTED)
+text(s, 0.78, 6.3, 7.9, 0.7, "Empat sinyal analog dipilih karena kerugiannya paling besar bila bacaan meleset 1% rentang (shadow price v10 × 1% rentang): T_LNG ≈ 48 USD/jam (242,1 per K × 0,2 K), tekanan discharge PR ≈ 33 (218,3 per bar × 0,15 bar), superheat SR ≈ 8 (27,9 per K × 0,3 K); daya motor LR karena batasnya aktif. Sinyal lain lewat UART.", size=10, color=MUTED)
 note(s, "Daftar sinyal lengkap dan format frame. ICD rinci (urutan field, polinomial CRC, batas waktu) ada di Lampiran K. Di diagram, data digambar pada panah dan sistem digambar sebagai kotak.")
 
 # ---------- 26. Power, thermal, size, mass, enclosure
@@ -252,7 +252,7 @@ rows += [["Total anggaran tunai", "", "", "", rp(TOT), "", f"sisa {rp(CASH_CAP -
 table(s, 0.78, 1.7, 11.95, rows, [4.1, 0.95, 0.4, 1.1, 1.1, 1.15, 3.15], size=8, rowh=0.22, hi_rows=(len(rows) - 1,), align_cols={2: C, 3: R, 4: R})
 text(s, 0.78, 6.1, 11.95, 0.3, f"Anggaran tunai = subtotal {rp(SUB)} + kontingensi {int(CONTINGENCY*100)}% {rp(CONT)} (komponen rusak, ongkos kirim) [ASUMSI]. Harga tanpa label dicek di Tokopedia 19 Des. 2026 (link di Lampiran O); [ASUMSI] = perkiraan tim, dicek di Jaya Plaza saat memesan (WBS 3.3).", size=9, color=MUTED)
 _ad = sum(q * p for a, _, q, p, _, _, _ in BOM if a.startswith(("Modul ADC", "Modul DAC"))); wi = TOT + _ad + round(_ad * CONTINGENCY)
-text(s, 0.78, 6.4, 11.95, 0.5, f"Bila harga ADC + DAC naik 2×: total {rp(wi)}, melewati batas; mitigasi: RS-485 diganti modul auto-direction 3,3 V yang lebih murah [ASUMSI]. Logic analyzer dipinjam dari lab dan ESP32 cadangan hanya dibeli bila board rusak. Bila harga PCB 2×: total {rp(TOT + 264000)}; mitigasi: M4 dan M5 digabung dalam satu PCB. Bila PCB baru tiba setelah 4 minggu (bukan 2): float jalur kritis habis (slide 34–35). Pemasok kedua ADC/DAC: distributor modul resmi [ASUMSI].", size=9, color=MUTED)
+text(s, 0.78, 6.4, 11.95, 0.5, f"Bila harga ADC + DAC naik 2×: total {rp(wi)}, {"melewati" if wi > CASH_CAP else "masih di bawah"} batas Rp1,5 juta; mitigasi bila melewati: op-amp, sakelar, dan konektor dibeli di Jaya Plaza [ASUMSI]. Logic analyzer dipinjam dari lab dan ESP32 cadangan hanya dibeli bila board rusak. Bila harga PCB 2×: total {rp(TOT + 264000)}; mitigasi: M4 dan M5 digabung dalam satu PCB. Bila PCB baru tiba setelah 4 minggu (bukan 2): float jalur kritis habis (slide 34–35). Pemasok kedua ADC/DAC: distributor modul resmi [ASUMSI].", size=9, color=MUTED)
 note(s, "Anggaran tunai = subtotal + dana kontingensi 10%. Board milik tim tercatat Rp0 di anggaran tunai, tetapi nilai gantinya tetap dihitung untuk biaya produksi per unit (slide 30). "
         "Harga berlabel asumsi dicek lagi saat memesan.")
 
@@ -264,7 +264,7 @@ cols = [("Keselamatan", ["Di dalam enclosure hanya ada 19 V, 5 V, dan 3,3 V DC; 
           "Burn-in test 24 jam sebelum verifikasi; S29 ≥ 8 jam hanya demonstrasi, bukan bukti statistik", "DFMEA 8 mode kegagalan; mode dengan S ≥ 8 tetap ditindaklanjuti meski RPN-nya rendah",
           "Diagram blok keandalan (seri) M2–M3–M4–M6, tanpa redundansi; ESP32 cadangan hanya suku cadang servis",
           "Derating ≤ 50% rating tegangan dan daya; kipas dan kartu memori diperiksa tiap 100 jam operasi [ASUMSI]"]),
-        ("Standar dan hukum", ["IEC 61140 (ELV, kelas III) dan IEC 60529 (IP20): dipakai sebagai acuan, tidak disertifikasi", "RS-485 (TIA/EIA-485-A), I2C (NXP UM10204), IEEE 802.11",
+        ("Standar dan hukum", ["IEC 61140 (ELV, kelas III) dan IEC 60529 (IP20): dipakai sebagai acuan, tidak disertifikasi", "UART TTL 3,3 V (tanpa standar lapisan fisik; kabel ≤ 1 m), I2C (NXP UM10204), IEEE 802.11",
           "Data kilang dari literatur publik dan model tim; topologi dari P&ID yang digambar ulang dengan izin pembimbing industri, tanpa data operasi", "Hasil alat uji tidak bersertifikat dan bukan dasar untuk keputusan operasi",
           "Etika pelaporan: nilai tanpa sumber diberi label [ASUMSI]; yang belum diukur ditulis \u201cbelum diukur\u201d"])]
 for k, (h, items) in enumerate(cols):
@@ -300,9 +300,9 @@ note(s, "Biaya dibagi menjadi NRE (keluar sekali) dan biaya per unit. Slide ini 
 s = F("Desain", "B300, Subbab 4.3", "Proof of Concept (PoC): rencana dan status", "[3], [20], [24]; WBS 2.1–2.3")
 table(s, 0.78, 1.78, 11.95, [["Yang dibuktikan", "Setup uji", "Kriteria lulus", "Kapan", "Status 20 Des."],
     ["Demonstrasi end-to-end: 1 loop tertutup (T_LNG)", "board kilang → DAC → kabel → ADC → board pengendali → perintah → board kilang", "loop berjalan 10 menit; kabel dicabut → BACKUP lalu FAULT; log bisa diunduh", "W1", "belum diukur"],
-    ["Model dinamik di board kilang (S01)", "Δt 10 ms, pin TP1 + logic analyzer", "waktu hitung ≤ 10% dari Δt pada beban penuh", "L2–L4", "belum diukur"],
+    ["Model dinamik di board kilang (S01)", "Δt 50 ms, pin TP1 + logic analyzer", "waktu hitung ≤ 10% dari Δt pada beban penuh", "L2–L4", "belum diukur"],
     ["Rantai sinyal 1 kanal (S07, S08)", "DAC → buffer → kabel 1 m → RC → ADC; multimeter, 11 titik", "error ≤ 1% rentang setelah kalibrasi", "L2–L3", "belum diukur"],
-    ["Link RS-485, frame D1 (S05, S12)", "2 transceiver, log 1 jam", "frame rusak ≤ 0,1%; D1 ≈ 2,6 ms", "L4", "belum diukur"],
+    ["Link UART, frame D1 (S05, S12)", "kabel twisted pair 1 m, log 1 jam", "frame rusak ≤ 0,1%; D1 ≈ 2,6 ms", "L4", "belum diukur"],
     ["Waktu nyala board kilang (S23)", "stopwatch, diulang 10 kali", "≤ 120 s", "L2", "belum diukur"]],
     [3.0, 3.6, 2.6, 0.85, 1.9], size=10, rowh=0.5, bold_cols=(0,), hi_rows=(1,))
 text(s, 0.78, 5.0, 11.95, 1.9, ["Prioritas PoC: menunjukkan alat uji bekerja sebagai satu sistem (baris pertama). Baris lain mengukur syarat-syaratnya.",

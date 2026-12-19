@@ -14,7 +14,7 @@ for sh in s.shapes:
     if sh.name == "Text 4": sh.width = I(11.5); sh.top = I(4.22)
     if sh.name == "Text 7": sh.width = I(12.0)
 note(s, "Judul: alat uji HIL. Kilangnya dimodelkan; perangkat keras yang kami rancang adalah sistem kendali dan rantai sinyalnya. "
-        "Paparan 20 menit: slide 2–8, 9–14 (sekilas), 15–19, 22–23, 25, 31, 34–36, 38–39; sisanya cadangan dan lampiran. "
+        "@@PLAN@@ "
         "Pertanyaan yang mungkin: 'SOC itu state of charge?' Jawab: self-optimizing control. "
         "Saat presentasi: bawa versi offline (pptx dan PDF di laptop dan flashdisk); tatap penguji, bukan layar; "
         "saat tanya jawab dengarkan pertanyaan sampai selesai, jeda sebentar, baru jawab; jangan memotong penanya.")
@@ -30,12 +30,12 @@ table(s, 0.78, 4.15, 11.95, [["5W1H", "Jawaban"],
     ["Siapa", "Perancang struktur kendali (peneliti kendali di industri, misalnya pembimbing industri kami)"],
     ["Apa", "Kinerja sistem kendali saat berjalan di perangkat kendali fisik, lengkap dengan noise, resolusi terbatas, waktu tunda, dan sensor gagal"],
     ["Kapan, di mana", "Saat struktur kendali masih dirancang, sebelum diterapkan ke DCS kilang Hammerfest; alat uji dipakai di meja lab"],
-    ["Mengapa (akar masalah)", "Efek perangkat belum pernah diukur. Di model v10, error ukur acak saja sudah menaikkan kerugian terburuk dari 0,65 menjadi 281,4 USD/jam (hasil model [9])"],
+    ["Mengapa (akar masalah)", "Efek perangkat belum diuji di perangkat fisik. Di model v10, kerugian terburuk naik dari 0,65 USD/jam (noise ukur saja) menjadi 281,4 USD/jam bila jarak aman (back-off) dan error ukur acak T_LNG 0,4 K dihitung bersama (hasil model [9])"],
     ["Bagaimana", "Sekarang: error perangkat hanya diasumsikan di simulasi. Ideal: kinerja kendali diukur di perangkat fisik dengan gangguan sinyal yang besarnya bisa diatur"]],
     [1.75, 10.2], size=12, rowh=0.38, bold_cols=(0,))
-note(s, "Masalah B100 tidak berubah. Yang dijawab produk TA adalah sisi perangkatnya: struktur kendali belum pernah dijalankan di perangkat fisik. "
+note(s, "Masalah B100 tidak berubah. Yang dijawab produk TA adalah sisi perangkatnya: struktur kendali belum pernah diuji di perangkat fisik. "
         "Angka 0,65 → 281,4 USD/jam adalah hasil model v10 tim (soc_robust_design.json), bukan data kilang. "
-        "Pertanyaan: 'Dari mana tahu efeknya besar?' Dari v10, dengan error ukur acak 0,4 K pada T_LNG.")
+        "Pertanyaan: 'Dari mana tahu efeknya besar?' Dari v10: back-off saja maks. 147,9 USD/jam; back-off ditambah error ukur acak 0,4 K pada T_LNG maks. 281,4 USD/jam.")
 
 # ---------- 3. B100: needs and stakeholders
 s = F("B100", "B100, Subbab 2.1.4 (rangkuman 2/4)", "Kebutuhan dan stakeholder", "[1] Tabel 4, A6; [4] subbab 5.4; Catatan bimbingan 3 Okt. 2026")
@@ -51,7 +51,7 @@ box(s, 0.78, 4.95, 6.2, 1.85, "Kutipan langsung pengguna (3 Okt. 2026)", ["\u201
     "Untuk alat uji: pertanyaan validasi sudah dikirim 18 Des. 2026, jawabannya belum ada."], size=11, tsize=12, align=L, fill=WHITE)
 table(s, 7.25, 1.78, 5.48, [["Stakeholder", "Kebutuhan utama", "Konflik"],
     ["Pengguna peneliti: Risvan Dirza, Ph.D.", "akurasi model, rekaman (N1, N5)", "akurasi vs. biaya board"],
-    ["Penilai: pembimbing akademik, Dosen Tim TA", "perangkat keras sungguhan, spesifikasi terukur", "lingkup vs. 32 minggu"],
+    ["Penilai: pembimbing akademik, Dosen Tim TA", "perangkat keras sungguhan, spesifikasi yang bisa diukur", "lingkup vs. 32 minggu"],
     ["Pengguna lain: pengajar, peneliti lab", "mudah dipasang, status jelas (N4)", "sederhana vs. jumlah saluran"],
     ["Pendana: tim dan Prodi (anggaran tunai ≤ Rp1,5 juta)", "biaya terkendali", "anggaran vs. realisme"],
     ["Bukan pengguna: operator kilang", "tidak untuk keputusan operasi", "berlabel prototipe konsep"]],
@@ -92,8 +92,8 @@ text(s, 0.78, 4.4, 6.7, 1.2, ["Kriteria: C1 economic loss 0,394; C2 data dan per
     "RTO = real-time optimization. Matriks perbandingan berpasangan ada di Lampiran B."], size=12, color=MUTED)
 box(s, 7.8, 1.85, 4.93, 2.6, "Bentuk produk (dipilih di B300)", ["B100: model virtual di komputer, pengendali fisik, board antarmuka.",
     "B300: lima arsitektur dibandingkan (slide 17). Yang terpilih: dua embedded board yang tersambung lewat sinyal analog."], size=13, align=L)
-text(s, 0.78, 5.75, 11.95, 1.0, "Alur pikirnya: masalah B100 (operasi menjauh dari optimum) → SOC sebagai jawaban → SOC belum terbukti di perangkat kendali fisik → alat uji ini mengisi celah itu. Metode kendali dipilih di B100; arsitektur perangkat dipilih di B300 (Pedoman 3.3.6).", size=13)
-note(s, "Ringkasan B100 selesai di sini (4 slide). SOC dipilih di B100. Di B300, bentuk produk B100 berubah menjadi dua embedded board; perubahan ini dicatat di Lampiran L.")
+text(s, 0.78, 5.75, 11.95, 1.0, "Alur pikirnya: masalah B100 (operasi menjauh dari optimum) → SOC sebagai jawaban → SOC belum diuji di perangkat kendali fisik → alat uji ini mengisi celah itu. Metode kendali dipilih di B100; arsitektur perangkat dipilih di B300 (Pedoman 3.3.6).", size=13)
+note(s, "Ringkasan B100 ada di 4 slide (2 di paparan utama, 2 di cadangan). SOC dipilih di B100. Di B300, bentuk produk B100 berubah menjadi dua embedded board; perubahan ini dicatat di Lampiran L.")
 
 # ---------- 6. Why a HIL test bench
 s = F("Produk", "Dasar bentuk produk", "Mengapa alat uji hardware-in-the-loop", "[2], [4], [5], [6]")
@@ -117,7 +117,7 @@ note(s, "Dasar bentuk produk: aturan TA dan masukan 17 Des. Bentuk HIL baru dipi
 
 # ---------- 7. Research vs prototype + usage scenario
 s = F("Produk", "Pemisahan riset dan prototipe", "Riset dan produk TA", "[3], [9], [10], [28]")
-box(s, 0.78, 1.85, 4.6, 3.2, "Riset (simulasi, pembimbing industri)", ["Model kilang v10: Peng-Robinson, CasADi + IPOPT", "12 tahap per peralatan",
+box(s, 0.78, 1.85, 4.6, 3.2, "Riset (simulasi tim, bersama pembimbing industri)", ["Model kilang v10: Peng-Robinson, CasADi + IPOPT", "12 tahap per peralatan",
     "SOC robust: 2 daerah, 17 pengukuran, matriks H [28]", "Kendali rasio FF-1/2/3 (rasio make-up refrigeran)"], size=12)
 box(s, 8.0, 1.85, 4.73, 3.2, "Produk TA: alat uji sistem kendali", ["Board kilang: model dinamik Δt tetap, diturunkan dari v10", "Rantai sinyal fisik dan panel gangguan",
     "Board pengendali: sistem kendali (PI, c = Hy, mode)", "Dirancang, dibangun, diuji di B400–B500", "Spesifikasi S01–S45"], size=12, fill=HI, edge=RED, tcolor=RED)
@@ -144,12 +144,27 @@ table(s, 6.95, 4.8, 5.78, [["Termasuk spesifikasi (sifat alat)", "Bukan spesifik
 note(s, "Kebutuhan dan tujuan ditulis untuk alat: menguji sistem kendali di perangkat fisik. Kerugian ekonomi bukan spesifikasi; hanya dibahas di akhir. "
         "Kolom TA berisi angka yang ditagih di B500; kolom Ideal berisi sasaran pembimbing industri.")
 
+# ---------- 8b. Must-pass specifications
+s = F("Spesifikasi", "B200, Subbab 2 (ringkasan register)", "Spesifikasi wajib lulus", "[1] Tabel 4 (Kano), batasan B100; register lengkap S01–S45 dan alasan tiap baris di cadangan dan Lampiran E")
+for k, (gname, why, LL) in enumerate(MUST_GROUPS):
+    x = 0.78 + k * 4.05
+    box(s, x, 1.75, 3.85, 1.15, f"{gname} ({len(LL)})", why, size=10, tsize=11, align=PP_ALIGN.LEFT, fill=WHITE)
+    table(s, x, 3.05, 3.85, [["ID", "Besaran", "TA"]] + [[i, MUST_SHORT[i], SP[i][3]] for i in LL], [0.5, 2.05, 1.3], size=9, rowh=0.3, bold_cols=(0,))
+text(s, 0.78, 5.9, 11.95, 0.5, [[(f"{len(MUST)} dari {len(SPECS)} spesifikasi wajib lulus. ", {'bold': True, 'color': NAVY}),
+    f"{len(SPECS) - len(MUST)} lainnya adalah spesifikasi kinerja: diuji dan dilaporkan sesuai prioritas. Hasil gagal di sana menjadi temuan tentang struktur kendali atau model, bukan alasan alat gugur."]], size=10)
+text(s, 0.78, 6.4, 11.95, 0.6, "Baris berwarna di register (cadangan) = wajib lulus. Contoh yang tidak wajib: S14–S18 (overshoot, settling time) mengukur sistem kendali yang diuji, bukan alatnya; S37–S38 (akurasi model) tidak menentukan, karena efek perangkat diukur sebagai selisih dua uji pada model yang sama.", size=9, color=MUTED)
+note(s, "Kriteria pemilihan ada tiga. (1) Syarat gugur Kano B100: N3 perintah tepat waktu (S01, S02, S05, S39) dan N2 batas proses (S41). "
+        "(2) Keabsahan hasil uji: kalau rantai sinyal (S07, S08, S13), integritas data (S12), injeksi gangguan (S19, S20), atau rekaman dan keterulangan (S25, S26) gagal, angka yang dikeluarkan alat tidak bisa dipakai. "
+        "(3) Batasan B100 dan keselamatan: S30–S34 dari batasan tegangan rendah dan portabilitas, S06 perilaku aman saat data hilang. "
+        "Kalau ditanya 'kenapa S03 jitter tidak wajib?': S03 diukur dari data yang sama dengan S02 dan dilaporkan, tetapi dampaknya sudah tertangkap oleh S05 dan tunda total. "
+        "Kalau ditanya 'kenapa kinerja kendali tidak wajib?': S14–S18 dan S40, S42 adalah sifat struktur kendali yang diuji; alat uji justru ada untuk mengukurnya.")
+
 # ---------- 9–14. Spec register
 groups = [("A",), ("B",), ("C", "D"), ("E",), ("F",), ("G", "H", "I")]
 TITLES = ["Waktu alat uji dan sistem kendali", "Saluran sinyal", "Kinerja sistem kendali dan injeksi gangguan sinyal", "Pengoperasian dan rekaman data",
           "Fisik, daya, dan lingkungan", "Model kilang, kinerja di model, dan gangguan proses"]
 NOTES = ["S01–S36 menyangkut perangkat keras alat uji; spesifikasi model kilang ada di akhir register (S37–S45, slide 14). S01 adalah cadangan waktu board kilang: model berjalan real-time (1:1), dan tiap periode hitung selesai dalam ≤ 10% dari panjang periode itu.",
-         "Error dan resolusi dihitung terhadap rentang sinyal. Batas TA 1% memberi ruang cadangan terhadap anggaran error desain 0,12% (slide 25).",
+         "Error dan resolusi dihitung terhadap rentang sinyal. Batas TA 1% memberi ruang cadangan terhadap anggaran error desain 0,11% (0,16% bila ketidakpastian multimeter ikut dihitung; slide 25).",
          "Overshoot, settling time, perpindahan daerah operasi, dan lonjakan perintah (bump) adalah spesifikasi sistem kendali di perangkat (Catatan bimbingan 17 Des.). Injeksi gangguan sinyal S19–S21 memakai panel gangguan M5.",
          "Rekaman memakai 5 field wajib; keterulangan dinyatakan dalam % rentang CV, bukan USD/jam.",
          "Ukuran, massa, daya, dan catu daya menjawab pertanyaan 'bendanya seperti apa, portabel atau tidak'. Alat ini portabel dan bisa dibawa satu orang.",
@@ -160,15 +175,15 @@ for k, gs in enumerate(groups):
         for sp in SPECS:
             if sp[1] == g: rows.append([sp[0], sp[2], sp[3], sp[4], sp[9].replace("Batasan", "bts"), sp[6]])
     s = F("Spesifikasi", f"B200, Subbab 2 (register {k+1}/6): " + ", ".join(f"{g} {GROUPS[g]}" for g in gs), TITLES[k],
-          "[1], [3], [9]; alasan dan sumber tiap baris di Lampiran E")
+          "[1], [3], [9]; alasan dan sumber tiap baris di Lampiran E; baris berwarna = wajib lulus")
     rh = 0.44 if len(rows) <= 9 else 0.4
-    table(s, 0.78, 1.78, 11.95, rows, [0.55, 5.3, 1.55, 1.55, 0.55, 2.45], size=12 if len(rows) <= 9 else 11, rowh=rh, bold_cols=(0,))
+    table(s, 0.78, 1.78, 11.95, rows, [0.55, 5.3, 1.55, 1.55, 0.55, 2.45], size=12 if len(rows) <= 9 else 11, rowh=rh, bold_cols=(0,), hi_rows=tuple(i for i, r in enumerate(rows) if r[0] in MUST))
     ytxt = 1.78 + rh * len(rows) + 0.15
     if k == 5:
         text(s, 0.78, ytxt, 11.95, 0.3, "Kelompok I adalah masukan skenario (gangguan), bukan CV atau MV; titik uji ditulis sebagai rentang. S40–S42 dibaca dari log nilai proses di model.", size=10, color=MUTED)
         text(s, 0.78, ytxt + 0.33, 11.95, 0.6, "Kapasitas maksimum (S42): laju gas tertinggi yang masih memenuhi semua batas proses di model, ≈ 107,8% dari nominal pada suhu air laut 9 °C [9]. Permintaan 110% adalah kondisi uji overload yang ditetapkan tim di B100 [1]; pengendali harus menurunkan laju gas ke ≥ 95% kapasitas maksimum tanpa melanggar batas (S41).", size=10, color=MUTED)
     elif k == 2:
-        text(s, 0.78, ytxt, 11.95, 0.3, "Loop pada S14–S15: 5 loop PI dengan CV c = Hy; CV yang melewati saluran analog: T_LNG, superheat SR, tekanan discharge PR, daya motor LR (batas). MV dan daftar lengkapnya di slide 26. Steady-state error CV dibaca di model (S40).", size=10, bold=True, color=NAVY)
+        text(s, 0.78, ytxt, 11.95, 0.3, "Loop pada S14–S15: 5 loop PI (superheat PR1, PR2, LR, SR dan T_LNG), setpoint-nya dari lapisan c = Hy tiap 1 s; CV yang melewati saluran analog: T_LNG, superheat SR, tekanan discharge PR, daya motor LR (batas). MV dan daftar lengkapnya di slide 26. Steady-state error CV dibaca di model (S40).", size=10, bold=True, color=NAVY)
     elif k == 0:
         text(s, 0.78, ytxt, 11.95, 0.6, "Kondisi uji umum: " + KONDISI + ". Satu baris = satu besaran = satu angka. Urutan register: perangkat keras S01–S36, model kilang S37–S45.", size=11, color=MUTED)
     elif k == 1:

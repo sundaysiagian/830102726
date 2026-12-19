@@ -32,7 +32,7 @@
     { id: 'T4', k: 'tog', x: 118, z: 60, d: 6.2, t: 'PUTUS AI4', en: 'open circuit' },
     { id: 'T5', k: 'tog', x: 142, z: 60, d: 6.2, t: 'NOISE', en: 'noise' },
     { id: 'T6', k: 'tog', x: 158, z: 60, d: 6.2, t: 'VALVE MACET', en: 'stuck valve' },
-    { id: 'T7', k: 'tog', x: 174, z: 60, d: 6.2, t: 'PUTUS RS-485', en: 'RS-485 disconnect' },
+    { id: 'T7', k: 'tog', x: 174, z: 60, d: 6.2, t: 'PUTUS UART', en: 'UART disconnect' },
     { id: 'R1', k: 'rot', x: 88, z: 24, d: 9.5, t: 'BIAS', en: 'rotary 5 posisi, ±150 mV' },
     { id: 'R2', k: 'rot', x: 132, z: 24, d: 9.5, t: 'SALURAN', en: 'channel selector AI1–AI4' },
     { id: 'L2', k: 'led', x: 205, z: 42, d: 5, t: 'INIT', en: 'status', c: 0xe0b100 },
@@ -53,7 +53,7 @@
     { id: 'J1', wall: 'rear', x: 210, z: 30, d: 11, depth: 15, t: '19 V DC masuk', en: 'barrel jack 5,5/2,5, ke M2', col: 0x222222 },
     { id: 'J2', wall: 'rear', x: 60, z: 30, w: 10, h: 4, sh: 12.5, shd: 3.2, depth: 15, t: '5 V DC masuk', en: 'USB-C panel mount, ke M3', col: 0x555555 },
     { id: 'J3', wall: 'right', y: 45, z: 52, d: 20, depth: 30, t: 'ANALOG 12 kawat', en: '6 sinyal + 6 kawat balik, bundar berkunci', col: 0x8a8f96 },
-    { id: 'J4', wall: 'right', y: 78, z: 52, d: 12, depth: 25, t: 'RS-485', en: 'bundar berkunci 4 pin', col: 0x8a8f96 }
+    { id: 'J4', wall: 'right', y: 78, z: 52, d: 12, depth: 25, t: 'UART', en: 'bundar berkunci 4 pin', col: 0x8a8f96 }
   ];
   const FEET = [[15, 15], [235, 15], [15, 175], [235, 175]];
 
@@ -70,7 +70,7 @@
   const ventArea = s => Object.values(VENTS).filter(v => v.side === s).reduce((a, v) => a + v.pts.length, 0) * holeA;
   const ventN = s => Object.values(VENTS).filter(v => v.side === s).reduce((a, v) => a + v.pts.length, 0);
 
-  const MASS = [['Jetson Orin Nano Super Dev Kit dengan pendingin', 250], ['ESP32-DevKitC', 10], ['2 PCB rantai sinyal dan panel', 80], ['Modul ADC, DAC, RS-485, OLED', 40], ['Sakelar, tombol, LED, konektor', 130], ['Kotak ABS 250 × 190 × 80 mm dan panel depan', 500], ['Kabel dan dudukan', 100]];
+  const MASS = [['Jetson Orin Nano Super Dev Kit dengan pendingin', 250], ['ESP32-DevKitC', 10], ['2 PCB rantai sinyal dan panel', 80], ['Modul ADC, DAC, OLED', 40], ['Sakelar, tombol, LED, konektor', 130], ['Kotak ABS 250 × 190 × 80 mm dan panel depan', 500], ['Kabel dan dudukan', 100]];
 
   // ---------- derived numbers ----------
   const f = (v, d = 1) => (+v).toFixed(d).replace('.', ',');
@@ -320,7 +320,7 @@
       ['Sakelar daya utama', 'Ø12'],
       ['Barrel jack 19 V: diameter ulir panel', 'Ø11'],
       ['USB-C panel mount: potongan dan jarak sekrup', '10 × 4, sekrup Ø3,2 di ±12,5'],
-      ['Konektor analog 12 pin dan RS-485 4 pin: diameter ulir, kunci, kedalaman badan', 'Ø20 dan Ø12; dalam 30 dan 25'],
+      ['Konektor analog 12 pin dan UART 4 pin: diameter ulir, kunci, kedalaman badan', 'Ø20 dan Ø12; dalam 30 dan 25'],
       ['Kedalaman komponen panel depan di balik pelat', '25 mm'],
       ['Dudukan (standoff) dan tebal ABS kotak jadi', '6 mm; 3 mm'],
       ['Ukuran luar kotak ABS jadi (bila memakai kotak siap beli)', '250 × 190 × 80']
@@ -475,7 +475,7 @@
     // labels
     const ov = root.querySelector('#hillabels');
     const LBL = ['jetson', 'esp32', 'm4', 'm5', 'panel', 'lid', 'D1', 'D2', 'R1', 'T1', 'J1', 'J2', 'J3', 'J4'];
-    const short = { jetson: 'M2 Jetson', esp32: 'M3 ESP32', m4: 'M4 PCB', m5: 'M5 PCB', panel: 'Panel depan', lid: 'Tutup', D1: 'OLED kilang', D2: 'OLED pengendali', R1: 'Bias 5 posisi', T1: 'Putus AI1–AI4', J1: '19 V DC', J2: '5 V USB-C', J3: 'Analog 12 kawat', J4: 'RS-485' };
+    const short = { jetson: 'M2 Jetson', esp32: 'M3 ESP32', m4: 'M4 PCB', m5: 'M5 PCB', panel: 'Panel depan', lid: 'Tutup', D1: 'OLED kilang', D2: 'OLED pengendali', R1: 'Bias 5 posisi', T1: 'Putus AI1–AI4', J1: '19 V DC', J2: '5 V USB-C', J3: 'Analog 12 kawat', J4: 'UART' };
     const lbl = {}; LBL.forEach(id => { const b = document.createElement('button'); b.type = 'button'; b.className = 'hlbl'; b.textContent = short[id]; b.addEventListener('click', () => select(id)); ov.appendChild(b); lbl[id] = b; });
     let sel = null; const occ = new T.Raycaster(); const shellM = base.children.filter(m => m.isMesh && !m.isInstancedMesh);
     function select(id) {

@@ -1,8 +1,8 @@
 
 ## 11. Enclosure dan panel depan (`fig/kotak.png`)
 
-- Kiri (sisi kilang): OLED kilang, tombol menu/pilih/kembali, panel gangguan (4 sakelar putus, kenop bias dan pemilih
-  saluran, sakelar noise, valve macet, RS-485 putus).
+- Kiri (sisi kilang): OLED kilang, tombol menu/pilih/kembali, panel gangguan (4 sakelar putus, sakelar putar bias dan pemilih
+  saluran, sakelar noise, valve macet, UART putus).
 - Kanan (sisi pengendali): OLED pengendali, tombol start/stop, mode, konfirmasi, LED AUTO/MANUAL/BACKUP.
 - Belakang: masukan 5 V USB-C, sakelar daya, test point TP1–TP4 (siklus model, scan, perintah, AI1), celah kartu memori.
 - Label tetap di enclosure: "Konsep, bukan data kilang. Tidak untuk keputusan operasi."
