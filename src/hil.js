@@ -487,7 +487,7 @@
     }
     // controls
     const st = { th: 0.72, ph: 1.0, r: 540, tgt: new T.Vector3(0, -5, 0), lidOp: 0.45, ex: 0 };
-    function place() { cam.position.set(st.tgt.x + st.r * Math.sin(st.ph) * Math.sin(st.th), st.tgt.y + st.r * Math.cos(st.ph), st.tgt.z + st.r * Math.sin(st.ph) * Math.cos(st.th)); cam.lookAt(st.tgt); }
+    function place() { const r = st.r * (1 + 0.4 * st.ex), ty = st.tgt.y + 25 * st.ex; cam.position.set(st.tgt.x + r * Math.sin(st.ph) * Math.sin(st.th), ty + r * Math.cos(st.ph), st.tgt.z + r * Math.sin(st.ph) * Math.cos(st.th)); cam.lookAt(st.tgt.x, ty, st.tgt.z); }
     function apply() {
       for (const g of Object.values(groups)) { const [a, b, c] = g.userData.ex; g.position.set(a * st.ex, b * st.ex, c * st.ex); }
       clr.position.copy(groups.jetson.position);
@@ -545,6 +545,7 @@
       }
       if (name === 'hilcek' && !document.getElementById('hilchecks').innerHTML) renderChecks(document.getElementById('hilchecks'));
     },
+    get view() { return V; },
     checks, thermal, VENTS, FP, PARTS, CONN, B
   };
 })();
