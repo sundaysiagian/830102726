@@ -138,6 +138,14 @@ Slide numbers in the mapping tables refer to the 57-slide build that was mapped.
 | Rahardian: eye contact, do not rush or interrupt in Q&A | speaker notes of slide 1 |
 | Rahardian: logbook complete | line on slide 55; the logbook itself is the team's to complete |
 
+## Draft 23 (19 Dec)
+
+- New slide 52, Lampiran H "Kotak, pelat depan, dan ventilasi": exploded 3D view and front-panel drill template from the website page `#hil` (`src/hil.js`), with size, layout, headroom, thermal, ventilation and connector notes. Slides 52–58 of draft 22 are now 53–59 (page numbers only; no cross-reference pointed past slide 38).
+- Slide 51: sketch label "tampak atas, 350 × 250 mm" corrected to 250 × 190 mm (350 × 250 is the S40 TA limit; the thermal area 0,165 m² uses 250 × 190 × 80). Last note points to slide 52.
+- Slide 27: "Perhitungan dan gambar kotak di Lampiran H (salindia 51–52)".
+- Layout choice made for the drawing: PCB M5 stands vertically behind the fault-panel switches, because a flat 100 cm² M5 does not fit in front of the plant board with the 20 mm gap and the front-panel depth.
+- Thermal flag: natural draft through the vents alone gives about 18 K (S45 TA 15 K); S45 relies on the plant board's fan. To be checked in the S45 test.
+
 ## Draft 24 (19 Dec): register R2, hardware specs first, model specs last
 
 Asked by GOY: every spec about the hardware comes first, the model specs last. Built with
