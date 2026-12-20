@@ -137,3 +137,102 @@ Slide numbers in the mapping tables refer to the 57-slide build that was mapped.
 | Rahardian: offline version, consistent numbering | `b200-b300-draf-22.pdf`; subbab numbers in order (4.1, 4.2, 4.3) |
 | Rahardian: eye contact, do not rush or interrupt in Q&A | speaker notes of slide 1 |
 | Rahardian: logbook complete | line on slide 55; the logbook itself is the team's to complete |
+
+## Draft 23 (19 Dec)
+
+- New slide 52, Lampiran H "Kotak, pelat depan, dan ventilasi": exploded 3D view and front-panel drill template from the website page `#hil` (`src/hil.js`), with size, layout, headroom, thermal, ventilation and connector notes. Slides 52–58 of draft 22 are now 53–59 (page numbers only; no cross-reference pointed past slide 38).
+- Slide 51: sketch label "tampak atas, 350 × 250 mm" corrected to 250 × 190 mm (350 × 250 is the S40 TA limit; the thermal area 0,165 m² uses 250 × 190 × 80). Last note points to slide 52.
+- Slide 27: "Perhitungan dan gambar kotak di Lampiran H (salindia 51–52)".
+- Layout choice made for the drawing: PCB M5 stands vertically behind the fault-panel switches, because a flat 100 cm² M5 does not fit in front of the plant board with the 20 mm gap and the front-panel depth.
+- Thermal flag: natural draft through the vents alone gives about 18 K (S45 TA 15 K); S45 relies on the plant board's fan. To be checked in the S45 test.
+
+## Draft 24 (19 Dec): register R2, hardware specs first, model specs last
+
+Asked by GOY: every spec about the hardware comes first, the model specs last. Built with
+`python3 context/b200-b300/deck21/gen.py 24` (the draft 23 enclosure slide and slide 51 fixes are now in the generator).
+
+- Model specs (S37–S45): model fidelity, time constants and step (old S01–S03), the three results read only from the
+  model's true-value log (old S19 steady error, S20 limit violations, S24 gas rate), and the process-disturbance ranges (old S28–S30).
+- Old S04 (compute time per model step vs step length) stays with the hardware: it is the plant board's real-time margin,
+  measured with a test pin and the logic analyser, and it is the board's knock-out criterion. It is now S01.
+- Groups: A timing, B signal channels, C control performance, D signal-fault injection, E operation and logging,
+  F physical (hardware); G plant model, H performance read in the model, I process disturbances (model).
+- Every reference was renumbered from one map: register, traceability (slide 33 and hardware/traceability.md),
+  verification plan and Lampiran F, rationale (Lampiran E), tradeoff matrix (Lampiran D), selection matrices (K1–K6, B0–B6),
+  WBS, DFMEA, module table, hardware/*.md and .csv, the website page #hil (S30–S36), model/emulator/compare.py.
+  Ranges that split under the new order are written out (e.g. S35 "memenuhi S01–S34, S37–S45").
+- Slide 51 sketch is drawn at 250 × 190 mm with the layout of slide 52; headroom note reads 47 mm inside (59 mm from the outer height).
+
+| R2 (draft 24) | R1 (drafts 21–23) |
+|---|---|
+| S01 | S04 |
+| S02 | S05 |
+| S03 | S06 |
+| S04 | S07 |
+| S05 | S08 |
+| S06 | S09 |
+| S07 | S10 |
+| S08 | S11 |
+| S09 | S12 |
+| S10 | S13 |
+| S11 | S14 |
+| S12 | S15 |
+| S13 | S16 |
+| S14 | S17 |
+| S15 | S18 |
+| S16 | S21 |
+| S17 | S22 |
+| S18 | S23 |
+| S19 | S25 |
+| S20 | S26 |
+| S21 | S27 |
+| S22 | S31 |
+| S23 | S32 |
+| S24 | S33 |
+| S25 | S34 |
+| S26 | S35 |
+| S27 | S36 |
+| S28 | S37 |
+| S29 | S38 |
+| S30 | S39 |
+| S31 | S40 |
+| S32 | S41 |
+| S33 | S42 |
+| S34 | S43 |
+| S35 | S44 |
+| S36 | S45 |
+| S37 | S01 |
+| S38 | S02 |
+| S39 | S03 |
+| S40 | S19 |
+| S41 | S20 |
+| S42 | S24 |
+| S43 | S28 |
+| S44 | S29 |
+| S45 | S30 |
+
+## Draft 25 (19 Dec)
+
+GOY's language round, plus a council check of whether the plan is feasible.
+- Language: every slide and speaker note was rewritten against `GAYA-BAHASA.md` (GOY's rules and a glossary), the humanizer-id skill, and the Bahasa Indonesia audit of draft 24. Common technical nouns stay in English (noise, overshoot, steady-state error, logic analyzer, frame, ground, datasheet, enclosure, board, link), with no calques. "langkah", "kesetiaan model", "Ulangan", "mentah" and "pemangku kepentingan" are all gone. WhatsApp, meeting and team-note sources now read "Catatan bimbingan". The space before % is removed throughout. Three reader passes were run (first-year, final-year EE, PhD), with about 130 findings applied.
+- Title slide: "B200 dan B300" only; the draft number and the description lines are removed.
+- "Terpilih" is green (OK) on slides 5, 17 and 24.
+- Level 0 and level 1 (slides 16 and 18) now share one frame: the same inputs, outputs and system box, with level 1 opening the box. All arrows meet the box. The code is in `diag.py`.
+- Parts that can be bought locally, from the council plus a Tokopedia check:
+  - MCP4728 (import only) is replaced by 6× MCP4725 (4 on the board kilang across I2C buses 1 and 0, 2 on the ESP32). CONV, ERRB (adds a VDD-reference drift line), REFS[16] and PINS are updated.
+  - The op-amp is MCP6002/LMV358 from Jaya Plaza; LM358 is not allowed.
+  - Real prices are used for ADS1115, MAX3485, OLED and microSD. The logic analyzer is borrowed from the lab, and the spare ESP32 is bought only if a board fails.
+  - Cash total Rp1.412.480 (cap Rp1,5 juta).
+  - New slide 60, Lampiran O "Tempat membeli komponen", gives shop links T1–T11, with Jaya Plaza for the rest.
+  - Two new risks: the dynamic model from v10 slips (trigger: end of L3), and I2C I/O eats the S01 budget.
+- The website `src/hil.js` uses "panel depan", and the panel labels read NOISE and VALVE MACET. The deck images are re-rendered.
+- The council transcript, HTML report and BOM link research are in `council/`.
+- Open points for the team (these are facts, so they were not edited): the open-circuit pull-down reads 0 V, which is inside the range (slides 50–51); slide 25 says 2,0 mV but its table gives 3,24 mV; thermal is ≤ 10 K vs ≈ 18 K without the fan (slides 46 and 52); 147,9 vs 281,4 USD/jam (slides 38 and 40); the 11 ms latency vs the averaging window (slide 43); ref [25] for HIL prices; and the council items needing a decision: Δt 10 ms vs 50–100 ms, RS-485 vs UART, and ~15–20 must-pass specs.
+
+## Draft 26 (19 Des. 2026)
+User answers: control cycle 50–100 ms; UART; fix all factual errors; 30-minute talk + 65-minute Q&A, nothing deleted, the rest moved to the appendix; 15–20 must-pass specs chosen by the team; every appendix reachable from a main slide.
+- Model Δt = 50 ms (S39 TA ≤ 50 ms, Ideal ≤ 10 ms; convergence at 25 / 12,5 ms; basis Δt ≤ Ts/2 and ≤ θmin/5). S01 deadline, flowchart, timing diagram, PoC, risks (fallback Δt 100 ms), traceability and design.md updated.
+- Board link: UART 3,3 V TTL, 460,8 kbaud 8N1, full duplex, 1 m twisted pair, J4 4-pin. MAX3485 row, T3 link, transceiver power and DE/RE pins dropped; cash total Rp1.247.500. Website (hil.js) labels follow.
+- Facts: 147,9 (back-off only) vs 281,4 USD/h (back-off + random measurement error) labelled; error budget 3,24 mV = 0,11% (0,16% with multimeter), TA margin ≈ 9× (≈ 6×), Ideal 3 mV not met; open-wire detection by 100 kΩ pull-up to 3,3 V (pull-down to 0 V sat inside the range); bias by a non-inverting summing amp, negative bias tested at ≥ 0,15 V; S36 vents only ≈ 18 K; measurement-path delay ≈ 0,13 s (47% θmin) stated and used as θ_eff; 5 PI loops named (4 superheat + T_LNG) under c = Hy at 1 s; A3 advantage "over A5"; signal choice normalised to 1% of range; [25] no longer cited for HIL/PLC prices; converter "lulus (hitungan)"; RC values in design.md 1 kΩ / 10 µF; ADC 250 SPS, 6 samples.
+- Must-pass: 19 of 45 (MUST_GROUPS in data.py): Kano knock-out N2/N3 (S01, S02, S05, S39, S41), validity of results (S07, S08, S13, S12, S19, S20, S25, S26), B100 limits and safety (S06, S30–S34). New main slide 7; must rows shaded in the register.
+- Structure (post.py): 19 main slides (30 min plan in slide-1 notes), slide 20 clickable index, C1–C21 slide cadangan (moved slides, labels kept with a "Cadangan Cn ·" prefix), Lampiran A–O. Every main slide has link chips to its appendices (coverage asserted in the generator); every appendix slide links back; the Lampiran tab opens the index. "slide N" references remapped.

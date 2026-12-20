@@ -77,9 +77,11 @@ See `CONTEXT.md` §15 (plan) and §11 (code base). The site's own model (`src/`)
 model (SRK default, fixed composition, J&S basis); it is not the thesis basis.
 
 ## Site notes (state of 28 Nov, still valid)
-- Six pages (keep it that way, add sections not pages): Goal and problem (#overview);
+- Seven pages (keep it that way, add sections not pages): Goal and problem (#overview);
   Plant: P&ID, stream map, every unit (#plant); Thermodynamics and model (#model);
-  Method, optimisation, control (#method); Plan (#plan); Sources (#sources).
+  Method, optimisation, control (#method);
+  HIL test-rig enclosure with a nav submenu: 3D view, drawings, checks (#hil, #hilgambar, #hilcek;
+  `src/hil.js`, Three.js r187 loaded from jsdelivr; one geometry table drives all three tabs); Plan (#plan); Sources (#sources).
   Old hashes (#goal, #streams, #equipment/x, #phase, #optimize, ...) are aliases that
   scroll to the matching section (`PARTS`/`ALIAS` in app.js).
 - `src/flowsheet.js` derives streams, units, separators, ratio controls, checks.

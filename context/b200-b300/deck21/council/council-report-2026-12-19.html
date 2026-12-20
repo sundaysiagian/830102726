@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Council report: B200–B300 plan viability</title>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:900px;margin:32px auto;padding:0 20px;color:#213744;line-height:1.5}
+h1{font-size:24px}h2{font-size:18px;margin-top:22px;color:#153752}.verdict{border:1px solid #d5dde3;border-radius:8px;padding:8px 20px;background:#f7f9fa}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid #d5dde3;padding:6px 8px;text-align:left}.go{color:#2e7d32;font-weight:600}.caution{color:#b45309;font-weight:600}
+details{border:1px solid #d5dde3;border-radius:6px;margin:8px 0;padding:6px 12px}summary{cursor:pointer;font-weight:600}p.li{margin:2px 0 2px 12px}footer{margin-top:30px;color:#6b7c87;font-size:13px}</style></head><body>
+<h1>Council report: can two undergrads build the B200–B300 plan with local parts?</h1>
+<div class="verdict"><h2>Where the Council Agrees</h2>
+<p class="li">- The parts list is not what could sink the project. The reduced dynamic plant model is. v10 is a steady-state EO model. Turning it into a stable fixed-step dynamic model with holdups and valve dynamics is research work, not a &quot;≈ 2 weeks&quot; reduction, and the PoC, PCB order and B400 all depend on it (A, C, E; all five reviewers ranked C strongest).</p>
+<p class="li">- 45 specs plus an 8 h endurance test in W7–W12, with Idulfitri in W8, is not credible. About 15–20 must-pass specs, with the rest marked &quot;if time&quot;, is realistic.</p>
+<p class="li">- Local modules cover the hardware. Only the MCP4728 and the MCP6002 are import-only, and both have local substitutes.</p>
+<p class="li">- At today&#x27;s prices the BOM is over the cap (≈ Rp1,70 juta) and has to be fixed before signing.</p>
+<h2>Where the Council Clashes</h2>
+<p class="li">- <b>Δt.</b> C and E: 10 ms has no physical basis, so go to 50–100 ms and S01 disappears. A: keep 10 ms and fall back to 20 ms by L3. It also affects S37–S39 and S06. This is a design decision, not a slide edit.</p>
+<p class="li">- <b>RS-485.</b> B and E: UART over 1 m is enough. That drops the &quot;putus RS-485&quot; fault scenario.</p>
+<p class="li">- <b>D</b> wanted to add a platform, a lab practical and a paper. Every reviewer rejected that as scope growth while the plan is over budget and late.</p>
+<h2>Blind Spots the Council Caught</h2>
+<p class="li">- A, B and C proposed the ESP32&#x27;s internal 8-bit DAC, which the plan itself rejected under S08 (13 mV, 0,43 %). It stays rejected.</p>
+<p class="li">- Moving from MCP4728 to MCP4725 changes the S07 error budget. The MCP4725 uses VDD as its reference, so supply tolerance and drift become a gain-error line.</p>
+<p class="li">- ADS1115 multiplexing (≈ 1,2 ms per conversion plus I2C time) can break the 1 ms compute budget on the Jetson even with a fast model.</p>
+<p class="li">- JLCPCB is itself an import (shipping, customs, 2–4 weeks with no float).</p>
+<p class="li">- Any cut means renumbering the spec register and tracing it again.</p>
+<h2>The Recommendation</h2>
+<p><b>Sign, with these changes, which are safe to make in the deck today:</b></p>
+<p class="li">1. <b>DAC:</b> replace 2× MCP4728 with <b>6× MCP4725 modules</b> (Akhishop, Rp21.000, total Rp126.000): 2 per Jetson I2C bus (pins 3/5 and 27/28, addresses 0x60/0x61) for the 4 measurements, and 2 on the ESP32 bus for the 2 commands. It stays 12-bit, so S08 still passes. Update the S07 budget table with MCP4725 datasheet values and a VDD-reference line, and keep the 11-point calibration.</p>
+<p class="li">2. <b>Op-amp:</b> &quot;MCP6002 or LMV358 (rail-to-rail), Jaya Plaza&quot;. Explicitly not LM358. Rp50.000 unchanged.</p>
+<p class="li">3. <b>ADS1115 ×2:</b> Rp25.000 → Rp50.000 (Jogjarobotika link).</p>
+<p class="li">4. <b>RS-485:</b> MAX3485 at the verified price, 2 × Rp74.990 = Rp150.000. A cheaper 3,3 V auto-flow module is an option once its price is checked.</p>
+<p class="li">5. <b>OLED</b> Rp70.000, <b>microSD</b> Rp88.000; other lines unchanged (box Rp250.000, &quot;Jaya Plaza / junction box&quot;).</p>
+<p class="li">6. <b>Logic analyzer:</b> borrowed from the lab (Rp0). <b>Spare ESP32:</b> deferred and bought from contingency only if a board fails (Rp0).</p>
+<p><b>New total:</b> subtotal ≈ Rp1.284.000 + 10 % contingency Rp128.400 = <b>Rp1.412.400</b>, leaving Rp87.600 under the cap. Buying the logic analyzer would exceed the cap, so the lab loan is required, not optional.</p>
+<p class="li">7. <b>Risk register:</b> add &quot;dynamic model reduction slips&quot; (P4, D5, owner Y; trigger: no timed step function by end of L3; action: Δt 20 ms the same day). Also add &quot;JLCPCB delivery &gt; 4 weeks&quot; (action: stripboard prototype for B400, or one combined M4/M5 PCB) and &quot;ADS1115 I/O breaks S01&quot;.</p>
+<p class="li">8. <b>Specs:</b> tag about 15–20 specs as must-pass for B400/B500 and label the rest &quot;if time&quot;. Do not delete or renumber them yet.</p>
+<p class="li">9. <b>Schedule note:</b> a laptop-first model PoC in January, before any Jetson timing work.</p>
+<p><b>Needs a team decision (not tomorrow):</b> Δt 10 ms vs 50–100 ms; RS-485 vs UART; cutting specs for real; dropping one or both PCBs; reducing the analog chain to 2+1 signals.</p>
+<h2>The One Thing to Do First</h2>
+<p>Before the signing, put the dynamic-model reduction on the slide as the critical-path risk, with Y named as owner, the end-of-L3 trigger, and the 20 ms fallback. This item, not the BOM, decides B400.</p></div>
+<h2>Where each advisor stood</h2><table><tr><th>Advisor</th><th>Position</th><th>Core point</th></tr><tr><td>The Contrarian</td><td class="caution">viable only after cuts</td><td>Plant model is the fatal risk; cut scope; JLCPCB is an import</td></tr><tr><td>The First Principles Thinker</td><td class="caution">viable only after cuts</td><td>Rebuild around the model; Δt 50–100 ms; shrink analog chain</td></tr><tr><td>The Expansionist</td><td class="go">viable as is, with tweaks</td><td>Viable; make &quot;local parts&quot; a selling point; add platform scope</td></tr><tr><td>The Outsider</td><td class="caution">viable only after cuts</td><td>Unclear proof of success; halve the scope</td></tr><tr><td>The Executor</td><td class="go">viable as is, with tweaks</td><td>Hardware is buildable; model and schedule are the risk; stripboard first</td></tr></table>
+<h2>Advisor responses</h2><details><summary>The Executor</summary><div><p>The hardware can be built. The schedule and the plant model are what could sink it. The parts are cheap modules,</p>
+<p>and the danger sits on the critical path. What to do Monday morning (L2):</p>
+<p>(1) Y runs the S01 timing test on the Jetson with the reduced fixed-step model. Reducing the CasADi/IPOPT steady-state</p>
+<p>model to a 10 ms fixed-step dynamic model is the real unknown, not the PoC. If there&#x27;s no timed step function by</p>
+<p>the end of L3, switch to Δt = 20 ms the same day. The Pi 3B fallback is a trap.</p>
+<p>(2) B builds the whole signal chain on stripboard with off-the-shelf modules: MCP4725 (Rp21.000), ADS1115 (Rp25.000),</p>
+<p>and a MAX485 TTL module (≈Rp10–15k), not the Rp75k MAX3485 board.</p>
+<p>Swaps:</p>
+<p class="li">- 4×MCP4725 on the Jetson, 2 per I2C bus. The 2 commands use the ESP32&#x27;s built-in DAC (8-bit); if a spec demands</p>
+<p>  12-bit, use MCP4725s on the ESP32&#x27;s second controller.</p>
+<p class="li">- Op-amp: power an LM358 from 5 V so a 0–3,0 V buffer works; LMV358 from Jaya Plaza is better if they have it.</p>
+<p class="li">- Box: a junction box, or laser-cut acrylic in Bandung.</p>
+<p>Cuts:</p>
+<p class="li">- Take the custom PCBs off the critical path: the stripboard build is the B400 prototype, and JLCPCB is an optional</p>
+<p>  upgrade after W7.</p>
+<p class="li">- Borrow the lab&#x27;s logic analyzer and drop the spare ESP32.</p>
+<p class="li">- 45 specs tested in W7–W11 with Idulfitri in W8 is not credible: pick about 15 must-pass specs and mark the rest</p>
+<p>  &quot;if time&quot;.</p>
+<p>Rule: if the first closed loop isn&#x27;t running by W2, stop adding features.</p></div></details><details><summary>The Outsider</summary><div><p>Reading this cold: what does the rig prove to someone who has never seen the plant model? A grader sees two dev</p>
+<p>boards, wires and a box, and nothing says which result shows it works: a plot of the CV under a fault, a loss number,</p>
+<p>a pass/fail?</p>
+<p>The hardest item is marked &quot;unverified&quot; (1 ms on the Jetson), and it&#x27;s tested after signing. Run a crude timing test</p>
+<p>this week, or say plainly that 20 ms on a Pi is acceptable.</p>
+<p>The parts problems are self-inflicted. The ESP32 has two 8-bit DACs, and PWM + RC is possible. Do you need a separate</p>
+<p>DAC chip at 10 Hz? RS-485 over 1 m inside one box looks like ceremony; use UART unless industrial realism is graded.</p>
+<p>45 specs and 2 PCBs in 32 weeks looks like someone who hasn&#x27;t built hardware yet. Cut to about 20 specs and use one</p>
+<p>PCB or perfboard. It can be done, but only cut down to about half.</p></div></details><details><summary>The Contrarian</summary><div><p>The parts list is not the fatal flaw. The plant model is.</p>
+<p>(1) v10 is steady-state EO. A fixed-step dynamic model with holdups, valve dynamics and stable integration is a</p>
+<p>research task, not a reduction. Y gets 3 weeks over the break. If it slips, the PoC, the PCB order and B400 all slip</p>
+<p>together. The risk register treats it as a timing check (S01).</p>
+<p>(2) Δt = 10 ms makes no physical sense: the time constants are minutes and the scan is 100 ms. Set Δt = 100 ms; then</p>
+<p>the Pi or the ESP32 passes, and the S01/S30 conflict goes away.</p>
+<p>(3) &quot;No imports&quot; contradicts JLCPCB (shipping, customs, 2–4 weeks with no float). Use one combined board, perfboard,</p>
+<p>or a local fab.</p>
+<p>(4) DAC: the ESP32&#x27;s built-in 8-bit DAC for the 2 commands, and 2×MCP4725 per Jetson I2C bus.</p>
+<p>(5) 45 specs plus 8 h endurance in W7–W12 with Idulfitri is unrealistic; cut to about 20.</p>
+<p>(6) The plan says 32 weeks but the WBS covers 20.</p>
+<p>(7) Already over the cap at today&#x27;s prices; borrowing a logic analyzer is not a contingency.</p>
+<p>Don&#x27;t sign until the dynamic model has an owner, a method and an earlier deadline.</p></div></details><details><summary>The Expansionist</summary><div><p>Viable, and the squeeze hides a better product.</p>
+<p>(1) Make &quot;local parts only&quot; a design rule and a selling point (&quot;built from parts sold in Bandung for under</p>
+<p>Rp1,5 juta&quot;). That makes it a copyable teaching testbed for process-control HIL in Indonesia.</p>
+<p>(2) Use the MCP4725 limit for modularity: one DAC module per signal, swappable, which gives a cleaner open-wire test.</p>
+<p>(3) Make the ESP32 controller plant-agnostic: c = Hy, PI and ratios loaded from a config table, so it becomes a</p>
+<p>platform. Add it as a stretch spec.</p>
+<p>(4) The compute-time PoC is a short paper in itself; log it carefully.</p>
+<p>(5) The fault panel is a ready-made lab practical. Offer it to the EL lab coordinator, which may bring free lab</p>
+<p>equipment, including the logic analyzer.</p></div></details><details><summary>The First Principles Thinker</summary><div><p>The BOM argument misses the real problem. The product must show that c = Hy SOC with FF-1/2/3 keeps the MFC plant</p>
+<p>near optimum under disturbances and a sensor fault; everything else serves that.</p>
+<p>(1) The critical path is the reduced dynamic model. &quot;≈ 2 weeks&quot; to reduce a steady-state EO PR model of a</p>
+<p>three-cycle cascade to a 10 ms fixed-step dynamic model is a thesis in itself. Spend the January PoC on this alone:</p>
+<p>on a laptop first, then on the Jetson. Ignore the analog chain until the model runs.</p>
+<p>(2) The 10 ms step is self-imposed. A 50–100 ms step removes S01 as a failure, removes the Jetson-or-Pi question, and</p>
+<p>maybe the 19 V supply too.</p>
+<p>(3) Right-size the analog chain: 2 measurements out and 1 command back, with MCP4725, ADS1115 and LMV358 from Jaya</p>
+<p>Plaza. Run the 27 other signals over UART/USB and drop the RS-485 modules.</p>
+<p>(4) The enclosure is off the critical path: a Jaya Plaza junction box with a printed panel.</p>
+<p>Viable once rebuilt around the model; not as currently drawn, hardware first.</p></div></details>
+<details><summary>Peer review highlights</summary><div><p>Map: A=Executor B=Outsider C=Contrarian D=Expansionist E=First Principles.</p>
+<p>All 5 reviewers picked C as the strongest response, and all 5 named D&#x27;s blind spot as the biggest (it adds scope while over budget and late, and ignores the model risk).</p>
+<p>Points that only came up in peer review:</p>
+<p class="li">- Signing is 20 Dec, tomorrow. Split the changes into slide edits for now and later work.</p>
+<p class="li">- The ESP32&#x27;s built-in 8-bit DAC was already rejected by the plan&#x27;s own S08 check (13 mV, 0,43 % of range). A, B and C</p>
+<p>  suggest a part that fails S08. Only the classic ESP32 has a DAC at all.</p>
+<p class="li">- After swapping to MCP4725/LMV358, the S07 error budget must be worked out again (different INL, offset and gain).</p>
+<p class="li">- The ADS1115 at 860 SPS is multiplexed. Conversions of about 1,2 ms each plus I2C use up the 1 ms budget on the Jetson; Linux</p>
+<p>  jitter makes this worse. S01 can fail on I/O even with a fast model.</p>
+<p class="li">- Δt 50–100 ms would force a recheck of S37–S39 and of the S06 frame-age logic.</p>
+<p class="li">- Dropping RS-485 removes the &quot;putus RS-485&quot; fault scenario.</p>
+<p class="li">- The common ground between the 19 V and 5 V supplies must be designed.</p>
+<p class="li">- Visit Jaya Plaza for physical quotes rather than assuming stock is there.</p>
+<p class="li">- Check that tool access (soldering station, oscilloscope) and spare modules are covered.</p>
+<p class="li">- Check that the cuts still meet the Pedoman TA / Washington Accord &quot;complex engineering problem&quot; bar.</p>
+<p class="li">- After any cut, someone has to renumber the register and trace it again.</p></div></details>
+<details><summary>The framed question</summary><div><p>FRAMED QUESTION FOR THE COUNCIL</p>
+<p>Is the B200–B300 plan (ITB EE capstone TA2627.01.038) actually viable for TWO electrical-engineering undergraduates</p>
+<p>based in Bandung (ITB) with Jakarta within reach? They have 32 weeks (EL4090 + EL4091, Jan.–Jun. 2027, including Monev</p>
+<p>deadlines at W7 and W14 and the semester break), and a cash cap of Rp1.500.000. The owner insists that every</p>
+<p>part be buyable in Indonesia without importing: no rare TI or Microchip parts that only DigiKey, LCSC or element14</p>
+<p>stock. Each part needs a real shop link, and &quot;Jaya Plaza&quot; (the Bandung electronics market) is the fallback.</p>
+<p>THE PRODUCT: a hardware-in-the-loop (HIL) test rig for self-optimizing control (SOC) of the Hammerfest LNG plant.</p>
+<p class="li">- M2 &quot;board kilang&quot; (plant board): an NVIDIA Jetson Orin Nano Super Dev Kit (team-owned) runs a fixed-step dynamic</p>
+<p>  model of the plant reduced from their CasADi/IPOPT v10 model. Δt is 10 ms. The board&#x27;s compute time must be</p>
+<p>  ≤ 10 % of Δt, and this is unverified; the PoC is planned for Jan. 2027. Fallback: a Raspberry Pi 3B, or a 20 ms Δt.</p>
+<p class="li">- M4 signal chain: 4 analog plant measurements through a 12-bit DAC, an op-amp buffer, 1 m of twisted pair, an RC</p>
+<p>  filter, and a 16-bit ADS1115 ADC. 2 analog commands come back the same way. An RS-485 link carries 27 further</p>
+<p>  signals at 10 Hz.</p>
+<p class="li">- M3 &quot;board pengendali&quot; (controller): an ESP32-DevKitC (team-owned) runs c = Hy, 5 PI loops, selectors and the</p>
+<p>  FF-1/2/3 ratio controls, with a 100 ms scan.</p>
+<p class="li">- M5 fault-injection panel: open-wire switches, a ±5 % bias rotary, noise and stuck-valve switches.</p>
+<p class="li">- M6 power: 19 V for the Jetson, 5 V for the ESP32. M1 is an ABS enclosure of 250×190×80 mm with OLEDs, LEDs and</p>
+<p>  buttons.</p>
+<p class="li">- The spec register has 45 specs: S01–S36 hardware, S37–S45 plant model. There are 2 custom PCBs (JLCPCB).</p>
+<p class="li">- WBS work is split between B (controls, HW, firmware) and Y (process model, plant board software).</p>
+<p>THE BOM CHECK, done today against Indonesian shops (summary of /tmp/agents/bom-links.md):</p>
+<p class="li">- MCP4728 4-channel DAC: NO Indonesian shop. MCP4725 single-channel modules are common, at Rp21.000 on Tokopedia,</p>
+<p>  with only 2 I2C addresses per bus. The Jetson has 2 I2C buses and the ESP32 has 2 I2C controllers.</p>
+<p class="li">- MCP6002 rail-to-rail op-amp: no Indonesian shop listing. LM358 is NOT acceptable at 3,3 V. LMV358 or MCP6002 may</p>
+<p>  be at Jaya Plaza.</p>
+<p class="li">- MAX3485 RS-485 module: available, but at Rp75.000–93.000, against Rp15.000 in the BOM.</p>
+<p class="li">- ABS box 250×190×80: that size isn&#x27;t listed (the largest found is 200×120×75). Jaya Plaza or a junction box.</p>
+<p class="li">- ADS1115 (TI) modules: widely stocked locally at Rp25.000. OLED, ESP32 spare, microSD, the 24 MHz logic analyzer</p>
+<p>  (Rp105.000), GX16 connectors and the DC jack are all available, with links.</p>
+<p class="li">- Budget: the BOM gives Rp1.453.500 including 10 % contingency, but real prices push it to ≈ Rp1,70 juta, over the</p>
+<p>  cap. Suggested cuts: borrow the lab&#x27;s logic analyzer, defer the spare ESP32, use a cheaper RS-485 module.</p>
+<p>STAKES: the supervisors sign B200/B300 on 20 Dec 2026. If the plan can&#x27;t be built by two undergrads with local parts</p>
+<p>and the cash, the capstone fails at B400/B500 (prototype and tests). The owner wants an honest verdict, and the</p>
+<p>specific changes to make: part swaps, scope cuts, and schedule risks.</p>
+<p>A longer excerpt of the plan slides (draft 24 text, slides 24–39: component selection, budgets, enclosure, BOM, WBS,</p>
+<p>Gantt, risks, impact) is in /tmp/agents/plan-excerpt.txt. Read it if you need detail (it&#x27;s about 30 kB).</p></div></details>
+<footer>Council run 19 Dec. 2026 on the B200–B300 plan (draft 24), before draft 25. Full transcript: council-transcript-2026-12-19.md.</footer></body></html>

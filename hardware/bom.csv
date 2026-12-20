@@ -1,21 +1,20 @@
 butir,kategori,jumlah,harga_satuan_rp,subtotal_rp,sumber,waktu_tunggu,jenis
 ESP32-DevKitC V4 WROOM-32D (pengendali),Elektronik,1,0,0,milik tim; nilai ganti Rp81.500 [23],ada,unit
-Jetson Orin Nano Super Developer Kit (papan kilang),Elektronik,1,0,0,milik tim; harga peluncuran US$249 [20],ada,unit
-Adaptor 19 V 45 W bawaan papan kilang,Daya,1,0,0,milik tim [29],ada,unit
-Modul ADC 16 bit 4 kanal ADS1115,Elektronik,2,35000,70000,estimasi toko daring [ASUMSI],2–3 hari,unit
-Modul DAC 12 bit 4 kanal MCP4728,Elektronik,2,65000,130000,estimasi toko daring [ASUMSI],2–3 hari,unit
-"Modul transceiver RS-485 3,3 V (MAX3485)",Elektronik,2,15000,30000,[ASUMSI],2–3 hari,unit
-"OLED 0,96 inci I2C (SSD1306)",Elektronik,2,30000,60000,[ASUMSI],2–3 hari,unit
-"Op-amp rail-to-rail MCP6002 (atau setara), resistor 1 kΩ, kapasitor 10 µF",Elektronik,1,50000,50000,[ASUMSI],2–3 hari,unit
-"PCB rantai sinyal + panel gangguan, 2 × 100 cm²",Elektronik,2,120000,240000,Rp1.200/cm² [22],2 minggu [ASUMSI],unit
-"Sakelar, sakelar putar bias, tombol, LED",Mekanik,1,120000,120000,[ASUMSI],2–3 hari,unit
-"Sakelar daya, LED daya, polyfuse 5 V",Daya,1,25000,25000,[ASUMSI],2–3 hari,unit
-"Konektor berkunci beda jenis (19 V, 5 V, analog, RS-485), kabel terpilin",Mekanik,1,55000,55000,[ASUMSI],2–3 hari,unit
-"Kotak ABS, pelat depan, dudukan, kabel",Mekanik,1,250000,250000,[ASUMSI],1 minggu,unit
-Adaptor 5 V 2 A untuk pengendali dan kabel USB,Daya,1,60000,60000,[ASUMSI],2–3 hari,unit
-Kartu microSD 32 GB,Elektronik,1,60000,60000,[ASUMSI],2–3 hari,unit
-Penganalisis logika 24 MHz 8 kanal,Alat uji,1,90000,90000,"[24], harga [ASUMSI]",2–3 hari,alat
-ESP32-DevKitC cadangan,Cadangan,1,81500,81500,Rp81.500 [23],2–3 hari,cadangan
-Subtotal,,,,1321500,,,
-Dana tak terduga 10 %,,,,132000,[ASUMSI],,
-Total kas,,,,1453500,,,
+Jetson Orin Nano Super Developer Kit (board kilang),Elektronik,1,0,0,milik tim; harga peluncuran US$249 [20],ada,unit
+Adaptor 19 V 45 W bawaan board kilang,Daya,1,0,0,milik tim [29],ada,unit
+Modul ADC 16 bit 4 kanal ADS1115,Elektronik,2,25000,50000,Tokopedia [T4],2–3 hari,unit
+"Modul DAC 12 bit MCP4725 (4 kilang, 2 pengendali)",Elektronik,6,21000,126000,Tokopedia [T2],2–3 hari,unit
+"OLED 0,96 inci I2C (SSD1306)",Elektronik,2,35000,70000,Tokopedia [T5],2–3 hari,unit
+"Op-amp MCP6002/LMV358 (bukan LM358), R 1 kΩ, C 10 µF",Elektronik,1,50000,50000,Jaya Plaza [ASUMSI],1 hari,unit
+"PCB rantai sinyal + panel gangguan, 2 × 100 cm²",Elektronik,2,120000,240000,Rp1.200/cm² [22],2 minggu,unit
+"Sakelar, sakelar putar bias, tombol, LED",Mekanik,1,120000,120000,Tokopedia [T10]; Jaya Plaza [ASUMSI],2–3 hari,unit
+"Sakelar daya, LED daya, polyfuse 5 V",Daya,1,25000,25000,Jaya Plaza [ASUMSI],2–3 hari,unit
+"Konektor berkunci beda jenis (19 V, 5 V, analog, UART), kabel twisted pair",Mekanik,1,55000,55000,Tokopedia [T6] [T7],2–3 hari,unit
+"Enclosure ABS ±250 × 190 × 80 mm, panel depan, dudukan",Mekanik,1,250000,250000,Jaya Plaza [ASUMSI],1 minggu,unit
+Adaptor 5 V 2 A untuk pengendali dan kabel USB,Daya,1,60000,60000,Tokopedia [T11] [ASUMSI],2–3 hari,unit
+Kartu microSD 32 GB,Elektronik,1,88000,88000,Tokopedia [T8],2–3 hari,unit
+Logic analyzer 24 MHz 8 kanal (pinjam lab),Alat uji,1,0,0,pinjam lab [24]; Tokopedia [T9],ada,alat
+ESP32-DevKitC cadangan (dibeli bila board rusak),Cadangan,1,0,0,Tokopedia Rp115.000 [T1],1 hari,cadangan
+Subtotal,,,,1134000,,,
+Dana kontingensi 10%,,,,113500,[ASUMSI],,
+Total anggaran tunai,,,,1247500,,,

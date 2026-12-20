@@ -1,11 +1,11 @@
-"""Steady-state check of the emulator against the v10 case set (acceptance 1, specs S01/S02).
+"""Steady-state check of the emulator against the v10 case set (acceptance 1, specs S37/S38, register R2).
 
 For every v10 steady state in data/v10_cases.json (base = mode I, fixed-MV 'simulator' cases) and data/v10_opt.json
 (re-optimised cases) the emulator gets the same inputs: shaft powers W, valve flows F (valve_mode 'flow', so the
 valve opening is the v10 flow), discharge pressures Ph (set points of the field loops pc1-pc3) and the disturbances
 (Tsea = Tsw - 6 K, feed, Tin, N2 shift). The emulator steady state is found by a pseudo-transient run followed by
 Newton (emu.steady_state). Reported: output errors, and for the re-optimised cases the J error when the emulator
-meets the same T_LNG with W_SR1 (the T_LNG loop handle), which is the cost error the bench would see (S01).
+meets the same T_LNG with W_SR1 (the T_LNG loop handle), which is the cost error the bench would see (S37).
 
     python3 -I model/emulator/compare.py            -> results/compare.json
 """
