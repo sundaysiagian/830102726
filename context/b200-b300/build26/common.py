@@ -25,10 +25,11 @@ WIDTH = 15.4  # usable text width, cm
 
 STUDENTS = [('Gregorius Yoga Robianto', 'Mahasiswa / 13223010'),
             ('Bennaya Jonathan Raja Partogi Siagian', 'Mahasiswa / 13223099')]
-APPROVERS = [('Risvan Dirza, Ph.D.', 'Pembimbing'),
-             ('Nur Ahmadi, Ph.D.', 'Pembimbing'),
-             ('Anggera Bayuwindra, Ph.D.', 'Pembimbing')]
-SIGN_CM = 1.6
+APPROVERS = [('Nur Ahmadi, Ph.D.', 'Pembimbing'),            # campus supervisors first, then industry
+             ('Anggera Bayuwindra, Ph.D.', 'Pembimbing'),
+             ('Risvan Dirza, Ph.D.', 'Pembimbing')]
+SIGNATURE = HERE / 'fig' / 'ttd_bennaya.png'   # Bennaya's own signature, used with his permission (20 Des. 2026)
+SIGN_CM = 1.5
 
 # ---------------------------------------------------------------- references
 REFS = {}
@@ -53,7 +54,7 @@ _RANGE = re.compile(r'\[(\d+)\]–\[(\d+)\]')
 
 def R(s):
     """Turn the deck's [n] citations into [@rn] markers that lib.cite renumbers by first appearance."""
-    s = s.replace(' sesuai catatan bimbingan 17 Des. [2]', '')
+    s = s.replace(' sesuai catatan bimbingan 17 Des. [2]', '').replace('Field wajib', 'Isian wajib').replace('field wajib', 'isian wajib')
     s = _RANGE.sub(lambda m: '[@' + ','.join(f'r{i}' for i in range(int(m.group(1)), int(m.group(2)) + 1)) + ']', s)
     s = _REF.sub(lambda m: f'[@r{m.group(1)}]', s)
     s = s.replace('keputusan tim 18 Des. [@r3]', 'keputusan desain [@r3]').replace('keputusan 18 Des. [@r3]', 'keputusan desain [@r3]')
@@ -108,7 +109,7 @@ def cover(b, kind, number, rev, fname, pages):
         anchor.addnext(r._tr)
         anchor = r._tr
     rows = list(t1.rows)  # now: 1-3 Y, 4-6 B, 7-9, 10-12, 13-15 the three supervisors (all "Disetujui Oleh")
-    groups = [(1, *STUDENTS[0], DATE, 0.9), (4, *STUDENTS[1], DATE, 0.9)] + \
+    groups = [(1, *STUDENTS[0], DATE, 0.8), (4, *STUDENTS[1], DATE, 1.1)] + \
              [(r, n, role, '', SIGN_CM) for r, (n, role) in zip((7, 10, 13), APPROVERS)]
     grid = [1200, 1150, 2850, 1650, 2410]
     for gc, w in zip(t1._tbl.tblGrid.findall(qn('w:gridCol')), grid + [10]):
@@ -136,6 +137,13 @@ def cover(b, kind, number, rev, fname, pages):
             for p in cell.paragraphs:
                 p.paragraph_format.space_after = 0
                 p.paragraph_format.space_before = 0
+    # Bennaya's signature in his "Tanda Tangan" cell
+    sc = rows[5].cells[4]
+    sp = sc.paragraphs[0]
+    for r_ in list(sp.runs):
+        r_._r.getparent().remove(r_._r)
+    sp.paragraph_format.space_before = 0; sp.paragraph_format.space_after = 0
+    sp.add_run().add_picture(str(SIGNATURE), height=Cm(1.0))
     # first column: "Disetujui Oleh" on the first supervisor, no label on the other two
     lab = {7: 'Disetujui', 8: 'Oleh', 10: '', 11: '', 13: '', 14: ''}
     for r, txt in lab.items():
@@ -165,20 +173,6 @@ def cover(b, kind, number, rev, fname, pages):
         if nn is not None and nn.tag == qn('w:p') and not text_of(nn) and not is_heading(nn) and nn.find('.//' + qn('w:sectPr')) is None:
             nx.getparent().remove(nx); nx = nn; continue
         break
-    for r, name, role, date, h in groups:
-        c = rows[r].cells
-        b.set_cell(c[2], name, size=10)
-        b.set_cell(c[4], role, size=10)
-        for cc in (c[2], c[4]):
-            cc.paragraphs[0].alignment = 0
-        rows[r + 1]._tr.get_or_add_trPr().append(_cant())
-        b.set_cell(rows[r + 1].cells[2], date)
-        _row_height(rows[r + 1], h)      # signature row: room to sign
-        _row_height(rows[r + 2], 0.15, 'exact')
-        for cell in rows[r + 2].cells:
-            for p in cell.paragraphs:
-                p.paragraph_format.space_after = 0
-                p.paragraph_format.space_before = 0
     # tighten the blank spacer rows of the cover table so the page still fits
     for i in (1, 3, 5, 7, 9, 11, 13):
         if i < len(t0.rows):
@@ -220,27 +214,59 @@ def abbreviations(b, idx, rows):
 
 ABBR = [
     ('ADC, DAC', 'Analog-to-digital converter; digital-to-analog converter'),
-    ('AUTO, MANUAL, BACKUP, FAULT, INIT', 'Mode kerja board pengendali'),
+    ('AHP, CR', 'Analytic hierarchy process (pembobotan dengan perbandingan berpasangan); consistency ratio'),
+    ('AUTO, MANUAL, BACKUP, FAULT, INIT', 'Mode kerja alat uji'),
     ('Back-off', 'Jarak aman setpoint dari batas proses, sebesar error ukur besaran itu'),
+    ('BOM', 'Bill of materials, daftar bahan'),
     ('B100–B500', 'Dokumen tugas akhir: proposal, spesifikasi, desain, implementasi, pengujian'),
+    ('CRC', 'Cyclic redundancy check, kode pendeteksi data rusak'),
     ('CV, MV', 'Controlled variable (besaran yang dikendalikan); manipulated variable (besaran yang diubah)'),
     ('c = Hy', 'Kombinasi linear pengukuran y dengan matriks H yang dijadikan CV oleh SOC'),
+    ('DC', 'Direct current, arus searah'),
     ('DCS', 'Distributed control system, sistem kendali terdistribusi kilang'),
+    ('DFMEA', 'Design failure mode and effects analysis, analisis cara gagal desain'),
+    ('ELV', 'Extra-low voltage, tegangan ekstra-rendah'),
     ('FF-1, FF-2, FF-3', 'Kendali rasio aliran pengisi (make-up) refrigeran pada siklus LR, SR, dan PR'),
+    ('GPIO, I2C', 'Pin serbaguna board; bus serial dua kabel'),
     ('HIL', 'Hardware-in-the-loop: perangkat kendali fisik yang tersambung ke model proses'),
     ('J, J*', 'Biaya operasi (bahan bakar + emisi CO₂, USD/jam); biaya optimum'),
+    ('LED, OLED', 'Light-emitting diode (lampu status); organic LED (layar kecil)'),
     ('LNG, MFC', 'Liquefied natural gas; mixed fluid cascade'),
-    ('PR, LR, SR', 'Siklus pendingin: precooling, liquefaction, subcooling'),
+    ('PCB', 'Printed circuit board, papan rangkaian cetak'),
     ('PI', 'Pengendali proporsional-integral'),
+    ('PLC', 'Programmable logic controller, pengendali industri'),
     ('PoC', 'Proof of concept, uji awal sebelum prototipe lengkap'),
+    ('PR, LR, SR', 'Siklus pendingin: precooling, liquefaction, subcooling'),
+    ('RC', 'Filter resistor-kapasitor'),
     ('S01–S45', 'Kode spesifikasi alat uji'),
+    ('SIMC', 'Skogestad internal model control, aturan penyetelan PI'),
     ('SOC', 'Self-optimizing control'),
     ('TA, Ideal', 'Kolom target yang diuji di B500; kolom sasaran bila sumber daya tidak dibatasi'),
+    ('TRL', 'Technology readiness level, tingkat kesiapan teknologi'),
     ('T_LNG', 'Suhu LNG keluar penukar kalor subcooling'),
     ('UART', 'Universal asynchronous receiver-transmitter, link serial antar-board'),
+    ('WBS', 'Work breakdown structure, rincian pekerjaan proyek'),
     ('Δt, Ts', 'Periode hitung model kilang; periode scan pengendali'),
     ('θ, τ', 'Waktu tunda dan konstanta waktu loop'),
 ]
+
+
+def abbr_used(doc, rows, skip=3):
+    """Keep only rows whose first key appears in the document body (outside the abbreviation table itself)."""
+    import re as _re
+    txt = '\n'.join(p.text for p in doc.paragraphs)
+    for i, t in enumerate(doc.tables):
+        if i == skip:
+            continue
+        for row in t.rows:
+            for c in row.cells:
+                txt += '\n' + c.text
+    out = []
+    for a, m in rows:
+        keys = [k.strip() for k in _re.split(r'[,–]', a) if k.strip()]
+        if any(_re.search(r'(?<![A-Za-z])' + _re.escape(k) + r'(?![a-z])', txt) for k in keys):
+            out.append((a, m))
+    return out
 
 
 def fix_headers(b, number, rev):

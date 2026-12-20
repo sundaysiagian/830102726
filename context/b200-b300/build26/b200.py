@@ -3,7 +3,7 @@ usage: python3 b200.py out.docx [pages] [toc.json]"""
 import json
 import sys
 
-from common import (D, SPEC, MUST, WIDTH, Builder, ROOT, R, f, cover, history, abbreviations, ABBR, heading,
+from common import (D, SPEC, MUST, WIDTH, Builder, ROOT, R, f, cover, history, abbreviations, abbr_used, ABBR, heading,
                     clear_section, paras, table, fix_headers, REFS, add_runs)
 
 OUT = sys.argv[1]
@@ -17,62 +17,78 @@ history(b, [
     ('001, 30 Oktober 2026, Tim TA', 'Penyusunan awal: tujuh spesifikasi SP1–SP7 dari B100 rev. 2 beserta verifikasinya.'),
     ('002, 16 Desember 2026, Tim TA', 'Angka spesifikasi diturunkan dari model kilang v10 (Peng–Robinson); SP8 ketahanan dan uji batas.'),
     ('003, 20 Desember 2026, Tim TA', 'Produk ditetapkan sebagai alat uji hardware-in-the-loop untuk sistem kendali. Spesifikasi '
-     'S01–S45 dengan kolom TA dan Ideal, 19 di antaranya wajib lulus; verifikasi per kelompok spesifikasi.'),
+     'S01–S45 dengan kolom TA dan Ideal, 19 di antaranya wajib lulus; verifikasi per kelompok spesifikasi. Bahasa disesuaikan dengan '
+     'B100 dan setiap istilah dijelaskan saat pertama dipakai; urutan pembimbing pada lembar persetujuan mengikuti ketentuan prodi.'),
 ])
 
 # ------------------------------------------------------------------ 1 Pengantar
 h = heading(b, 'Ringkasan Isi Dokumen', 2)
 clear_section(b, h)
 paras(b, h, [
-    'Studi self-optimizing control (SOC) pada kilang LNG berjenjang dengan fluida campuran (MFC) sejauh ini dirancang dan dinilai '
-    'di simulasi ideal [11]. Efek perangkat kendali fisik, yaitu noise, resolusi terbatas, waktu tunda, dan sensor gagal, hanya '
-    'diasumsikan. Di model kilang v10, kerugian terburuk naik dari 0,65 USD/jam (noise ukur saja) menjadi 281,4 USD/jam bila jarak aman '
-    '(back-off) dan error ukur acak suhu LNG 0,4 K dihitung bersama [9]. Karena itu, struktur kendali bisa diajukan ke DCS kilang '
-    'padahal kinerjanya di perangkat belum diketahui.',
-    'Produk tugas akhir ini adalah alat uji hardware-in-the-loop (HIL): model dinamik kilang Hammerfest berjalan di satu embedded '
-    'board, sistem kendali SOC berjalan di board kedua, dan keduanya tersambung lewat rantai sinyal analog sungguhan serta panel '
-    'gangguan. Dokumen ini menetapkan 45 spesifikasi alat uji (S01–S45). Setiap baris memuat satu besaran dan satu angka, dengan '
-    'kolom TA (diuji di B500) dan kolom Ideal (sasaran bila sumber daya tidak dibatasi). Sebanyak 19 spesifikasi wajib lulus: syarat '
-    'gugur B100, keabsahan hasil uji, serta batasan B100 dan keselamatan. Verifikasi memakai logic analyzer, multimeter 4½ digit, log '
-    '10 Hz, dan skrip hitung ulang; ringkasannya di Subbab 2.3 dan rinciannya di Lampiran A.',
+    'Gas alam perlu didinginkan hingga sekitar −162 °C agar berubah menjadi cair dan dapat dikirim dengan kapal tanker. Di kilang '
+    'Hammerfest LNG (liquefied natural gas), Norwegia, pendinginan ini dijalankan oleh Mixed Fluid Cascade (MFC), yaitu tiga siklus pendingin bertingkat yang '
+    'masing-masing digerakkan kompresor besar. Cara mengatur kompresor tersebut menentukan biaya bahan bakar dan emisi kilang. Salah '
+    'satu cara mengaturnya adalah Self-Optimizing Control (SOC), yaitu memilih besaran yang dijaga tetap oleh pengendali sehingga '
+    'operasi tetap dekat optimum ketika kondisi berubah [11], [28].',
+    'Masalahnya, struktur kendali SOC selama ini hanya dirancang dan dinilai di simulasi ideal. Perangkat kendali yang sebenarnya '
+    'membawa noise, resolusi terbatas, waktu tunda, dan sensor yang dapat gagal, tetapi efek tersebut hanya diasumsikan. Pada model '
+    'kilang tim (model v10), kerugian terburuk naik dari 0,65 USD/jam bila hanya noise pengukuran yang dihitung, menjadi 281,4 USD/jam '
+    'bila jarak aman dari batas (back-off) dan error ukur suhu LNG sebesar 0,4 K ikut dihitung [9].',
+    'Produk tugas akhir ini adalah alat uji hardware-in-the-loop (HIL), yaitu alat yang menjalankan sistem kendali di perangkat keras '
+    'sungguhan, sementara kilangnya diwakili model. Model dinamik kilang berjalan di satu embedded board (komputer kecil di dalam alat), '
+    'sistem kendali SOC berjalan di board kedua, dan keduanya tersambung lewat kabel sinyal analog serta panel untuk memberi gangguan '
+    'sinyal. Dokumen ini menetapkan 45 spesifikasi alat (S01–S45). Setiap spesifikasi memuat satu besaran dengan dua angka: kolom TA '
+    '(target Tugas Akhir) yang diuji pada B500, dan kolom Ideal, yaitu sasaran bila waktu dan dana tidak dibatasi. Sebanyak 19 '
+    'spesifikasi wajib lulus. Cara memeriksa setiap spesifikasi diringkas di Subbab 2.3 dan dirinci di Lampiran A.',
 ])
 
 h = heading(b, 'Tujuan Penulisan dan Aplikasi/Kegunaan Dokumen', 2)
 clear_section(b, h)
 paras(b, h, [
-    'Dokumen B200 menurunkan spesifikasi alat uji dari kebutuhan N1–N5, karakteristik F1–F5, dan batasan pada B100 rev. 2 [1]. '
-    'Dokumen ini menjadi acuan desain (B300), implementasi (B400), dan pengujian (B500) [4]. Spesifikasi menyatakan apa yang '
-    'harus dicapai alat, tanpa nama komponen; pilihan komponen dibahas di B300. Setiap angka disertai sumbernya atau ditandai [ASUMSI].',
-    'Kerugian ekonomi suatu struktur kendali (SP1 pada B100) adalah hasil ukur alat, bukan sifat alat, sehingga tidak dijadikan '
-    'spesifikasi. Perkiraan dampaknya ada di Lampiran C.',
+    'Dokumen B200 ini menurunkan spesifikasi alat uji dari kebutuhan (N1–N5), karakteristik produk (F1–F5), dan batasan yang ditetapkan '
+    'pada B100 revisi 2 [1]. Isinya menjadi acuan bagi B300 (desain), B400 (implementasi), dan B500 (pengujian) [4]. Spesifikasi '
+    'menyatakan apa yang harus dicapai alat tanpa menyebut komponen; pilihan komponen dibahas di B300. Setiap angka disertai sumbernya, '
+    'sedangkan angka yang belum memiliki sumber luar ditandai [ASUMSI].',
+    'Kerugian ekonomi suatu struktur kendali, yang pada B100 ditulis sebagai SP1, tidak dijadikan spesifikasi. Kerugian tersebut adalah '
+    'hasil ukur alat, bukan sifat alat. Perkiraan besarnya ada di Lampiran C.',
 ])
 
 ref_anchor = heading(b, 'Referensi', 2)
 clear_section(b, ref_anchor)
 ref_anchor = b.after(ref_anchor, 'REFS')
 
-abbreviations(b, 3, ABBR)
 
 # ------------------------------------------------------------------ 2 Spesifikasi
 h = heading(b, 'Spesifikasi', 1)
 clear_section(b, h)
 x = paras(b, h, [
-    '**Kebutuhan dan tujuan.** Dibutuhkan alat untuk menjalankan dan menguji sistem kendali kilang LNG di perangkat kendali fisik, '
-    'dengan sinyal analog sungguhan dan gangguan sinyal yang bisa diatur, sebelum struktur kendali diajukan ke DCS kilang [1], [3]. '
-    'Proyek ini merancang dan membangun alat uji HIL beserta prosedur uji untuk mengukur kinerja sistem kendali (steady-state error, '
-    'overshoot, settling time, pelanggaran batas) saat diberi gangguan sinyal dan gangguan proses [6], [7].',
-    '**Istilah dan kondisi uji.** *Rentang* adalah selisih nilai terbesar dan terkecil yang dibawa satu saluran; *nilai sebenarnya* '
-    'adalah nilai di dalam model kilang sebelum melewati saluran sinyal. Kecuali disebut lain, uji dilakukan pada '
-    f'{D.KONDISI}. Dua orang selama 16 minggu EL4091 dan anggaran tunai Rp1.247.500 (batas B100 Rp1,5 juta) cukup untuk '
-    'lingkup ini; rinciannya di B300.',
+    '**Kebutuhan dan tujuan.** Sebelum suatu struktur kendali diajukan ke Distributed Control System (DCS), yaitu sistem kendali '
+    'terdistribusi yang menjalankan kilang, struktur itu perlu dicoba di perangkat kendali fisik dengan sinyal analog sungguhan dan '
+    'gangguan sinyal yang besarnya bisa diatur [1], [3]. Karena itu, proyek ini merancang dan membangun alat uji HIL beserta prosedur '
+    'ujinya. Alat ini mengukur kinerja sistem kendali saat diberi gangguan sinyal dan gangguan proses: steady-state error (selisih '
+    'akhir antara nilai dan setpoint), overshoot (lonjakan melewati setpoint), settling time (waktu sampai nilai tenang), dan '
+    'pelanggaran batas proses [6], [7].',
+    '**Istilah.** Controlled variable (CV) adalah besaran yang dijaga pengendali, sedangkan manipulated variable (MV) '
+    'adalah besaran yang diubahnya. Pengendali proporsional-integral (PI) membaca data dan mengirim perintah setiap periode scan, '
+    'sementara model kilang dihitung ulang setiap periode Δt. Data digital dikirim dalam paket yang disebut frame, sedangkan sinyal analog dibuat oleh digital-to-analog converter (DAC) dan '
+    'dibaca oleh analog-to-digital converter (ADC). Alat bekerja dalam lima mode: INIT (persiapan setelah dinyalakan), MANUAL '
+    '(perintah diatur pengguna), AUTO (pengendali bekerja otomatis), BACKUP (perintah valid terakhir ditahan saat data hilang), dan '
+    'FAULT (alat berhenti dengan aman). Rentang adalah '
+    'selisih nilai terbesar dan terkecil yang dibawa satu saluran sinyal, dan nilai sebenarnya adalah nilai di dalam model kilang '
+    'sebelum melewati saluran sinyal.',
+    '**Kondisi uji.** Bila tidak disebut lain, setiap uji dilakukan pada '
+    f'{D.KONDISI}. Dengan dua anggota selama 16 minggu Tugas Akhir II '
+    '(EL4091) dan anggaran tunai Rp1.247.500 dari batas Rp1,5 juta, lingkup ini dapat dikerjakan; rinciannya ada di B300.',
 ])
 
 h = heading(b, 'Spesifikasi Produk', 2)
 clear_section(b, h)
 x = paras(b, h, [
-    'Setiap spesifikasi dapat ditelusuri ke kebutuhan B100, tidak ambigu, terukur, abstrak, dan realistis [4], [7]. Aturan penulisan: '
-    'satu baris, satu besaran, satu angka. Kolom TA adalah angka yang diuji di B500; kolom Ideal adalah sasaran bila sumber daya tidak '
-    'dibatasi, sebagai acuan pengembangan lanjut. Tabel 1 menghubungkan karakteristik produk B100 dengan spesifikasi.',
+    'Setiap spesifikasi harus dapat ditelusuri ke kebutuhan B100, tidak ambigu, terukur, abstrak (tidak bergantung pada komponen), dan '
+    'realistis [4], [7]. Karena itu, setiap baris hanya memuat satu besaran dan satu angka pada tiap kolom. Tabel 1 menghubungkan '
+    'karakteristik produk B100 dengan spesifikasi. Bobotnya berasal dari Analytic Hierarchy Process (AHP), yaitu metode pembobotan '
+    'dengan perbandingan berpasangan, dan jenis kebutuhannya dari analisis Kano, yaitu pengelompokan kebutuhan menurut dampaknya bagi '
+    'pengguna [1].',
 ])
 rows1 = [('No', 'Karakteristik produk (B100)', 'Kebutuhan (Kano, bobot AHP)', 'Spesifikasi')]
 needF = {r[2].split(' ')[0]: r[3] for r in D.B100}
@@ -97,11 +113,12 @@ def spec_par(ids):
 
 
 descr = {
-    0: 'Kebutuhan N2 dan N3 ditandai syarat gugur pada analisis Kano B100 [1]. Bila salah satu baris ini gagal, perintah tidak tepat '
-       'waktu atau batas proses dilanggar, sehingga alat tidak memenuhi kebutuhan dasarnya.',
-    1: 'Baris ini menentukan apakah angka yang dikeluarkan alat dapat dipercaya: sinyal tidak salah, gangguan sesuai setelan, dan uji '
-       'dapat diulang.',
-    2: 'Baris ini menjaga batasan yang disepakati di B100 (tegangan rendah, satu meja lab) dan perilaku aman saat data hilang.',
+    0: 'Analisis Kano pada B100 menandai N2 dan N3 sebagai syarat gugur: bila tidak dipenuhi, produk dianggap gagal [1]. Bila salah '
+       'satu spesifikasi berikut gagal, perintah kendali tidak tepat waktu atau batas proses dilanggar.',
+    1: 'Kelompok ini menentukan apakah angka yang dikeluarkan alat dapat dipercaya, yaitu sinyal tidak salah, gangguan sesuai setelan, '
+       'dan uji dapat diulang.',
+    2: 'Kelompok ini menjaga batasan yang disepakati di B100, yaitu tegangan rendah dan alat yang muat di satu meja lab, serta perilaku '
+       'aman saat data hilang. Pada kondisi itu alat masuk mode BACKUP.',
 }
 h3s = [p for p in d.paragraphs if p.style.name == 'Heading 3' and p.text.startswith('Spesifikasi #')]
 spec_heads = h3s[:4]
@@ -121,19 +138,21 @@ for k in range(4):
     else:
         rest = [s[0] for s in D.SPECS if s[0] not in MUST]
         paras(b, hh, [
-            f'Sebanyak {len(rest)} spesifikasi lainnya ({", ".join(rest)}) adalah spesifikasi kinerja. Semuanya diuji dan dilaporkan sesuai '
-            'prioritas; hasil yang gagal menjadi temuan tentang struktur kendali atau model, bukan alasan alat gugur. Contohnya, S14–S18 '
-            '(overshoot, settling time, pindah daerah) mengukur sistem kendali yang diuji, bukan alatnya. S37–S38 (akurasi model) tidak '
-            'menentukan, karena efek perangkat diukur sebagai selisih dua uji pada model yang sama.',
-            'Rentang gangguan proses S43–S45 dibatasi oleh daerah yang memiliki optimum acuan valid di model v10: air laut 6–9 °C dan laju '
-            'gas 100–103% [9]. Air laut 3 °C dan laju −3% belum memiliki acuan valid, sehingga hanya masuk kolom Ideal. Permintaan gas 110% '
-            'pada S42 adalah uji overload yang ditetapkan di B100 (Tabel A4) untuk menguji perilaku pengendali di atas kapasitas [1].',
+            f'Sebanyak {len(rest)} spesifikasi lainnya ({", ".join(rest)}) adalah spesifikasi kinerja. Semuanya tetap diuji dan '
+            'dilaporkan, tetapi hasil yang gagal menjadi temuan tentang struktur kendali atau model, bukan alasan alat dinyatakan gagal. '
+            'Contohnya, S14–S18 (overshoot, settling time, perpindahan daerah operasi) mengukur sistem kendali yang diuji, bukan alatnya. '
+            'Daerah operasi adalah rentang kondisi yang optimumnya berada pada kumpulan batas proses yang sama [13]. S37–S38 (akurasi '
+            'model) juga tidak menentukan, karena efek perangkat diukur sebagai selisih dua uji pada model yang sama.',
+            'Rentang gangguan proses pada S43–S45 dibatasi oleh kondisi yang memiliki titik optimum acuan yang valid di model v10, yaitu '
+            'suhu air laut 6–9 °C dan laju gas 100–103% nominal [9]. Air laut 3 °C dan laju gas −3% belum memiliki acuan yang valid, '
+            'sehingga hanya masuk kolom Ideal. Permintaan gas 110% pada S42 adalah uji beban lebih (overload) yang ditetapkan di B100 '
+            '(Tabel A4) untuk melihat perilaku pengendali di atas kapasitas kilang [1].',
         ])
 
 # ------------------------------------------------------------------ 2.2 Tabel spesifikasi
 h = heading(b, 'Tabel Spesifikasi Produk', 2)
 clear_section(b, h)
-x = paras(b, h, ['Tabel 2 memuat seluruh spesifikasi. Baris bertanda ✓ wajib lulus. Kolom N menunjuk kebutuhan B100 pada Tabel 1; Bts berarti batasan B100.'])
+x = paras(b, h, ['Tabel 2 memuat seluruh spesifikasi. Baris bertanda ✓ wajib lulus. Kolom N menunjuk kebutuhan B100 pada Tabel 1, dan Bts berarti batasan B100.'])
 rows2 = [('ID', 'N', 'Besaran', 'TA', 'Ideal', 'Wajib')]
 for g, gname in D.GROUPS.items():
     rows2.append(('', '', f'**{g}. {gname}**', '', '', ''))
@@ -146,13 +165,15 @@ table(b, x, 'Tabel 2 Spesifikasi Produk', rows2, [1.1, 0.9, 7.0, 2.6, 2.6, 1.2],
 h = heading(b, 'Verifikasi', 2)
 clear_section(b, h)
 x = paras(b, h, [
-    'Verifikasi menjawab apakah alat uji memenuhi spesifikasinya; validasi menjawab apakah alat memenuhi kebutuhan pengguna. Keduanya '
-    'dipisah [4], [7]. Verifikasi mengikuti model V: uji unit tiap modul, uji integrasi antarmuka (AI, AO, link digital), lalu uji '
-    'sistem T-S01…T-S45 dan uji ketahanan 8 jam. Kriteria lulus ditetapkan sebelum uji dijalankan.',
-    '**Instrumen.** Logic analyzer USB 24 MHz 8 kanal (resolusi ≈ 0,04 µs) [24] untuk besaran waktu; multimeter 4½ digit '
-    '(±0,05% + 2 digit) [ASUMSI] untuk saluran analog; log model dan log pengendali 10 Hz dengan skrip hitung ulang yang terpisah dari '
-    'perangkat lunak alat; meter daya DC, timbangan digital, jangka sorong, termokopel, dan stopwatch untuk besaran fisik. Ketidakpastian '
-    'multimeter ikut dihitung dalam anggaran error saluran (B300).',
+    'Verifikasi menjawab pertanyaan apakah alat uji memenuhi spesifikasinya, sedangkan validasi menjawab apakah alat memenuhi kebutuhan '
+    'pengguna. Keduanya dipisah [4], [7]. Verifikasi mengikuti model V: setiap modul diuji sendiri lebih dulu (uji unit), lalu sambungan '
+    'antarmodul (uji integrasi), kemudian alat secara utuh terhadap S01–S45 (uji sistem T-S01…T-S45), dan terakhir uji ketahanan 8 jam. '
+    'Kriteria lulus ditetapkan sebelum uji dijalankan. Rincian setiap spesifikasi ada di Lampiran A, dan validasi bersama pengguna di '
+    'Lampiran D.',
+    '**Instrumen.** Besaran waktu diukur dengan logic analyzer, yaitu alat perekam sinyal digital, 24 MHz 8 kanal dengan resolusi '
+    '≈ 0,04 µs [24]. Saluran analog diukur dengan multimeter 4½ digit (±0,05% + 2 digit) [ASUMSI]. Log model dan log pengendali 10 Hz '
+    'diperiksa dengan skrip hitung ulang yang terpisah dari perangkat lunak alat. Ketidakpastian multimeter ikut dihitung dalam '
+    'anggaran error saluran pada B300. Instrumen lain diringkas pada Tabel 3.',
 ])
 for hh in h3s[4:]:
     clear_section(b, hh)
@@ -163,8 +184,6 @@ rowsV = [('Kelompok', 'Instrumen (ketidakpastian)', 'Jumlah percobaan', 'Lulus j
          ('C kinerja kendali, H dan I di model', 'log CV/MV + skrip analisis', '5 loop × 3; 3 skenario × 30 menit', 'semua loop ≤ batas; S41 = 0'),
          ('E operasi, F fisik', 'stopwatch, meter daya DC, timbangan, termokopel', '3–30 kali', 'semua percobaan ≤ batas')]
 x = table(b, x, 'Tabel 3 Ringkasan verifikasi per kelompok', rowsV, [3.6, 5.0, 3.4, 3.4], size=8.5)
-paras(b, x, ['Rincian, metode pengukuran, prosedur, kriteria lulus, dan jumlah percobaan setiap spesifikasi S01–S45 ada di Lampiran A '
-             '(Tabel A1–A9). Validasi dengan pengguna direncanakan terpisah (Lampiran D).'])
 
 
 def app_verif(x):
@@ -195,7 +214,11 @@ for t in list(d.tables):
 # ------------------------------------------------------------------ 3 Lampiran
 h = heading(b, 'Lampiran', 1)
 clear_section(b, h)
-x = b.after(h, '**Lampiran A. Prosedur verifikasi setiap spesifikasi**', keep_next=True)
+x = paras(b, h, ['Lampiran memakai beberapa istilah teknis berikut. Proof of concept (PoC) adalah uji awal sebelum prototipe lengkap. '
+                 'Cyclic redundancy check (CRC) adalah kode untuk mendeteksi data yang rusak. SIMC (Skogestad internal model control) '
+                 'adalah aturan penyetelan pengendali PI dari model orde satu dengan tunda. Work breakdown structure (WBS) adalah rincian '
+                 'pekerjaan proyek pada B300.'])
+x = b.after(x, '**Lampiran A. Prosedur verifikasi setiap spesifikasi**', keep_next=True)
 x = app_verif(x)
 x = b.after(x, '**Lampiran B. Alasan dan sumber setiap spesifikasi**', keep_next=True)
 rowsA = [('ID', 'Alasan', 'Sumber atau [ASUMSI]')]
@@ -205,7 +228,7 @@ x = table(b, x, 'Tabel B1 Alasan dan sumber spesifikasi', rowsA, [1.0, 9.6, 4.8]
 
 x = b.after(x, '**Lampiran C. Perkiraan dampak (bukan spesifikasi)**', keep_next=True)
 x = paras(b, x, ['Angka berikut berasal dari model v10, bukan dari kilang, dan tidak diuji sebagai spesifikasi. Biaya operasi J adalah '
-                 'biaya bahan bakar turbin gas untuk kompresor ditambah biaya emisi CO₂-nya [9], [21].'])
+                 'biaya bahan bakar turbin gas untuk kompresor ditambah biaya emisi CO₂-nya, dan J* adalah biaya terendah yang dapat dicapai model pada kondisi yang sama [9], [21].'])
 rowsB = [('Besaran', 'Nilai dari model', 'Sumber'),
          ('Biaya terendah nominal J*', '18.219,95 USD/jam (bahan bakar 11.663,05 + CO₂ 6.556,90)', '[9]'),
          ('Rugi SOC karena noise ukur, error instrumen', 'rerata 0,20, maksimum 0,65 USD/jam', '[9]'),
@@ -216,7 +239,7 @@ rowsB = [('Besaran', 'Nilai dari model', 'Sumber'),
 x = table(b, x, 'Tabel C1 Angka model sebagai masukan alat uji', rowsB, [6.2, 7.6, 1.6], size=8.5)
 x = paras(b, x, ['Cara membacanya: bila alat uji menunjukkan bahwa rantai sinyal fisik menghasilkan error setara 0,6 K, bukan 0,4 K, kerugian '
                  'terburuk naik sekitar 136 USD/jam. Pada 8.000 jam operasi per tahun [ASUMSI], nilai maksimumnya sekitar 1,09 juta USD per '
-                 'tahun, tanpa diskonto. Angka ini gambaran skala, bukan janji penghematan; hasil sebenarnya bergantung pada kilang dan SOP-nya.'])
+                 'tahun, tanpa diskonto. Angka ini gambaran skala, bukan janji penghematan; hasil sebenarnya bergantung pada kilang dan prosedur operasi standarnya.'])
 
 x = b.after(x, '**Lampiran D. Rencana validasi dengan pengguna**', keep_next=True)
 rowsC = [('Tingkat [4]', 'Kegiatan', 'Waktu'),
@@ -225,7 +248,7 @@ rowsC = [('Tingkat [4]', 'Kegiatan', 'Waktu'),
          ('Stakeholder / ahli', 'Pembimbing industri meninjau kolom TA dan Ideal', 'setelah jawaban validasi masalah'),
          ('Prototipe', 'Pengguna memuat satu struktur SOC, menjalankan 3 skenario, dan menilai apakah laporan kerugian menjawab '
                        'pertanyaannya', 'B500 (WBS 4.3)'),
-         ('Lapangan', 'Tidak dilakukan: alat uji tidak tersambung ke kilang (target TRL 4)', 'di luar batas TA')]
+         ('Lapangan', 'Tidak dilakukan: alat uji tidak tersambung ke kilang. Targetnya Technology Readiness Level (TRL) 4, yaitu teknologi sudah diuji di lab', 'di luar batas TA')]
 x = table(b, x, 'Tabel D1 Tingkat validasi', rowsC, [2.6, 9.0, 3.8], size=8.5)
 
 x = b.after(x, '**Lampiran E. Ketertelusuran B100 → B200 → B300 → B500**', keep_next=True)
@@ -243,6 +266,7 @@ paras(b, x, ['Setiap spesifikasi S01–S45 diverifikasi oleh uji T-S01…T-S45 d
 
 # references and finishing
 used = {}
+abbreviations(b, 3, abbr_used(d, ABBR))
 b.cite(REFS, ref_anchor, size=9)
 fix_headers(b, 'B200-TA2627.01.038', '003')
 if TOC:
