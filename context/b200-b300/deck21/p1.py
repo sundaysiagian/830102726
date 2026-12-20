@@ -48,7 +48,7 @@ table(s, 0.78, 1.78, 6.2, [["Kebutuhan B100", "Kano", "Bobot", "Pada alat uji"],
     [2.15, 1.2, 0.7, 2.15], size=11, rowh=0.4, align_cols={2: C})
 text(s, 0.78, 4.52, 6.2, 0.35, "Bobot dari AHP kriteria B100 (CR ≈ 0,002); matriks dan pohon kebutuhan ada di Lampiran B.", size=10, color=MUTED)
 box(s, 0.78, 4.95, 6.2, 1.85, "Kutipan langsung pengguna (3 Okt. 2026)", ["\u201cKeuntungan MFC justru pada flexibilitas untuk mengontrol komposisi refrigerantnya. [...] Pendekatan dengan loss yang paling sedikit adalah pendekatan terbaik.\u201d",
-    "Untuk alat uji: pertanyaan validasi sudah dikirim 18 Des. 2026, jawabannya belum ada."], size=11, tsize=12, align=L, fill=WHITE)
+    "Untuk alat uji (20 Des. 2026): \u201ctest bench ini produk yang menarik yang saya rasa sudah sejalan dengan diskusi saya di awal-awal dengan Pak Nur.\u201d"], size=11, tsize=12, align=L, fill=WHITE)
 table(s, 7.25, 1.78, 5.48, [["Stakeholder", "Kebutuhan utama", "Konflik"],
     ["Pengguna peneliti: Risvan Dirza, Ph.D.", "akurasi model, rekaman (N1, N5)", "akurasi vs. biaya board"],
     ["Penilai: pembimbing akademik, Dosen Tim TA", "perangkat keras sungguhan, spesifikasi yang bisa diukur", "lingkup vs. 32 minggu"],

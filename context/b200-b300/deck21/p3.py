@@ -13,8 +13,8 @@ bullets(s, 0.78, 3.15, 5.8, 3.8, ["Faktor: jenis gangguan (4, S19) × besar bias
     "Uji unit dengan stub: M3 diberi frame D1 dari generator di PC; M4 diberi catu presisi sebagai pengganti M2",
     "Urutan QA: periksa modul yang datang → uji kontinuitas sebelum diberi daya → self-test saat dinyalakan → kalibrasi tiap sesi → uji penerimaan S01–S45"], size=10)
 text(s, 6.95, 2.8, 5.78, 0.3, "Validasi oleh pengguna dan penanganan kegagalan", size=13, bold=True, color=NAVY)
-table(s, 6.95, 3.15, 5.78, [["Tingkat", "Kegiatan", "Status"], ["Masalah", "pembimbing industri menilai masalah dan kebutuhan", "menunggu jawaban"],
-    ["Ahli", "meninjau kolom TA dan Ideal", "setelah jawaban di atas"], ["Prototipe", "menguji satu struktur kendali pada 3 skenario, menilai log", "B500"],
+table(s, 6.95, 3.15, 5.78, [["Tingkat", "Kegiatan", "Status"], ["Masalah", "pembimbing industri menilai masalah dan kebutuhan", "dijawab 20 Des. 2026"],
+    ["Ahli", "meninjau kolom TA dan Ideal", "berikutnya"], ["Prototipe", "menguji satu struktur kendali pada 3 skenario, menilai log", "B500"],
     ["Lapangan", "tidak dilakukan: alat tidak tersambung ke kilang", "di luar batas TA"]], [1.0, 3.0, 1.78], size=10, rowh=0.42, hi_rows=(1,))
 text(s, 6.95, 5.4, 5.78, 1.5, ["Uji yang gagal dicatat di issue tracker repo → analisis akar masalah (5 why) → perbaikan → uji regresi pada kelompok uji terkait.",
     "Format kasus uji: ID, tujuan, prosedur, lulus/gagal, penguji, tanggal (contoh di Lampiran F)."], size=10, color=MUTED)
@@ -118,11 +118,11 @@ s = F("Dampak", "Ringkasan", "Kesimpulan dan rencana berikutnya", "[3], [4] subb
 box(s, 0.78, 1.85, 5.8, 2.6, "Kesimpulan", ["1) Produk: alat uji HIL. B200 menetapkan 45 spesifikasi alat (S01–S45), 19 di antaranya wajib lulus.",
     f"2) Dari lima arsitektur yang dibandingkan, arsitektur A3 dipilih dengan skor {dec(wsum(W, ARCH[2][3]))}; board kilang masih bersyarat sampai waktu hitungnya diukur pada PoC.",
     f"3) Error saluran ukur 3,24 mV (0,11% rentang), perintah keluar 11,1 ms setelah data valid, daya maksimum 26,0 W, anggaran tunai {rp(TOT)} dari batas Rp1,5 juta; jalur kritis selesai satu minggu sebelum Monev B500."], size=12, align=L)
-box(s, 0.78, 4.65, 5.8, 2.2, "Validasi masalah: menunggu jawaban", ["Pembimbing industri, sebagai pengguna peneliti kendali, menilai apakah alat uji ini berguna untuk menguji struktur kendali sebelum diterapkan ke DCS. Jawabannya dicatat apa adanya.",
-    "Pertanyaan dikirim 18 Des. 2026."], size=11, align=L, fill=HI, edge=RED, tcolor=RED)
+box(s, 0.78, 4.65, 5.8, 2.2, "Validasi masalah: dijawab 20 Des. 2026", ["Jawaban pembimbing industri, dicatat apa adanya:",
+    "“Hi Ben dan Yoga, menurut saya test bench ini produk yang menarik yang saya rasa sudah sejalan dengan diskusi saya di awal-awal dengan Pak Nur. Saya ada terfikir beberap masukan. Tapi, untuk tahap sekarang, kita construct dulu apa yang sudah direncanakan ini.”"], size=10, align=L, fill=WHITE)
 table(s, 6.95, 1.85, 5.78, [["Kapan", "Kegiatan"], ["20 Des. 2026", "B200 rev. 003 dan B300 rev. 002 ditandatangani"], ["L2–L4 (libur)", "PoC: S01, S07, S08, S05, S12, S23"],
     ["W1", "PoC demonstrasi end-to-end: 1 loop tertutup (T_LNG)"], ["W1–W7", "Implementasi; Monev B400 (W7)"], ["W7–W14", "Pengujian; Monev B500 (W14)"], ["W16", "Dokumen B ditandatangani"]], [1.6, 4.18], size=11, rowh=0.5)
-note(s, "Tutup dengan tiga kesimpulan dan rencana berikutnya. Jangan bilang validasi sudah selesai, karena jawaban pembimbing industri belum masuk.")
+note(s, "Tutup dengan tiga kesimpulan dan rencana berikutnya. Validasi masalah sudah dijawab pembimbing industri pada 20 Des. 2026: alat uji dinilai menarik dan sejalan dengan diskusi awal; masukan lanjutan menyusul, dan untuk tahap ini yang direncanakan dibangun dulu.")
 
 # ================= Appendix
 # A. model numbers
