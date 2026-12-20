@@ -23,8 +23,8 @@ note(s, "Judul: alat uji HIL. Kilangnya dimodelkan; perangkat keras yang kami ra
 s = F("B100", "B100, Subbab 2.1 (rangkuman 1/4)", "Masalah", "[1], [9], [11]")
 box(s, 0.78, 1.8, 5.75, 2.15, "Masalah di B100", ["Saat gas umpan, suhu air laut, atau batas daya berubah, operasi siklus pendingin MFC (mixed fluid cascade) bergeser menjauhi optimum.",
     "Studi self-optimizing control (SOC) pada kilang MFC menganggap komposisi refrigeran tetap [11]."], size=13, align=L)
-box(s, 6.95, 1.8, 5.78, 2.15, "Masalah yang dijawab produk TA", ["Struktur kendali SOC hanya dirancang dan dinilai di simulasi ideal. Efek perangkat kendali fisik (noise, resolusi, waktu tunda, kabel putus) hanya diasumsikan.",
-    "Akibatnya, struktur bisa diajukan ke sistem kendali terdistribusi (DCS) kilang padahal kinerjanya di perangkat belum diketahui."], size=13, align=L, fill=HI, edge=RED)
+box(s, 6.95, 1.8, 5.78, 2.15, "Masalah yang dijawab produk TA", ["Struktur kendali SOC selama ini hanya dirancang dan dinilai di simulasi ideal.",
+    "Perangkat kendali yang sebenarnya membawa noise, resolusi terbatas, waktu tunda, dan sensor yang dapat gagal, tetapi efek tersebut hanya diasumsikan."], size=13, align=L, fill=HI, edge=RED)
 arrow(s, 6.55, 2.88, 6.93, 2.88)
 table(s, 0.78, 4.15, 11.95, [["5W1H", "Jawaban"],
     ["Siapa", "Perancang struktur kendali (peneliti kendali di industri, misalnya pembimbing industri kami)"],
@@ -132,27 +132,26 @@ note(s, "Yang dinilai sebagai produk TA adalah alat uji dan sistem kendalinya. M
         "Pertanyaan: 'Apa bedanya dengan riset pembimbing industri?' Riset beliau berupa simulasi; produk kami adalah perangkat yang menjalankan hasilnya.")
 
 # ---------- 8. Need, objective, preliminary goals
-s = F("Spesifikasi", "B200, Subbab 1", "Kebutuhan, tujuan, dan sasaran awal", "[3], [6], [7]")
-box(s, 0.78, 1.8, 11.95, 1.25, "Pernyataan kebutuhan", ["Dibutuhkan alat untuk menjalankan dan menguji sistem kendali kilang LNG di perangkat kendali fisik, dengan sinyal analog sungguhan dan gangguan sinyal yang bisa diatur (S19–S21). Pengujian ini dilakukan sebelum struktur kendali diajukan ke DCS kilang. Saat ini error ukur dan error perangkat hanya diasumsikan di simulasi (slide 2)."], size=13, align=L)
-box(s, 0.78, 3.2, 11.95, 1.4, "Tujuan proyek", ["Merancang dan membangun alat uji hardware-in-the-loop: model dinamik kilang berjalan di embedded board pertama, sistem kendali di board kedua, keduanya tersambung lewat rantai sinyal analog dan panel gangguan. Alat dilengkapi prosedur uji untuk mengukur kinerja sistem kendali (steady-state error, overshoot, settling time, pelanggaran batas) saat diberi gangguan sinyal dan gangguan proses."], size=13, align=L, fill=HI, edge=RED, tcolor=RED)
-table(s, 0.78, 4.8, 5.8, [["Sasaran awal", "Ukuran"], ["Semua angka kolom TA tercapai", "S01–S45 lulus di B500"], ["Gangguan diberikan saat uji berjalan", "4 jenis (S19)"],
-    ["Berjalan tanpa laptop", "S23, S28"], ["Anggaran dan waktu", "≤ Rp1,5 juta; selesai Monev B500 (W14)"]], [2.6, 3.2], size=11, rowh=0.38)
-table(s, 6.95, 4.8, 5.78, [["Termasuk spesifikasi (sifat alat)", "Bukan spesifikasi (hasil ukur alat)"],
-    ["Akurasi model, waktu, saluran sinyal, kinerja kendali, injeksi gangguan, rentang skenario, operasi, fisik", "Kerugian ekonomi suatu struktur kendali (SP1 B100): perkiraan dampaknya dibahas di akhir (slide 38)"],
-    ["Kolom TA: angka yang diuji di B500. Kolom Ideal: sasaran bila sumber daya tidak terbatas", "Angka biaya kilang yang bergantung pada perusahaan dan SOP-nya"]],
+s = F("Spesifikasi", "B200, Subbab 1.1, 1.2, dan 2", "Kebutuhan, tujuan, dan sasaran awal", "[3], [6], [7]")
+box(s, 0.78, 1.8, 11.95, 1.25, "Kebutuhan", ["Sebelum suatu struktur kendali diajukan ke DCS, struktur itu perlu dicoba di perangkat kendali fisik dengan sinyal analog sungguhan dan gangguan sinyal yang besarnya bisa diatur."], size=13, align=L)
+box(s, 0.78, 3.2, 11.95, 1.4, "Tujuan", ["Proyek ini merancang dan membangun alat uji HIL beserta prosedur ujinya. Alat ini mengukur kinerja sistem kendali saat diberi gangguan sinyal dan gangguan proses: steady-state error, overshoot, settling time, dan pelanggaran batas proses."], size=13, align=L, fill=HI, edge=RED, tcolor=RED)
+table(s, 0.78, 4.8, 5.8, [["Sasaran awal", "Ukuran"], ["Spesifikasi wajib lulus", "19, diuji pada B500"], ["Spesifikasi kinerja", "26, diuji dan dilaporkan"],
+    ["Anggaran tunai", "Rp1.247.500 dari batas Rp1,5 juta"], ["Waktu", "dua anggota, 16 minggu (EL4091)"]], [2.6, 3.2], size=11, rowh=0.38)
+table(s, 6.95, 4.8, 5.78, [["Spesifikasi (sifat alat)", "Bukan spesifikasi (hasil ukur alat)"],
+    ["Satu besaran, dua angka: kolom TA diuji pada B500; kolom Ideal = sasaran bila waktu dan dana tidak dibatasi", "Kerugian ekonomi suatu struktur kendali (SP1 B100); perkiraan besarnya di slide 38"]],
     [1, 1], size=11, rowh=0.6)
 note(s, "Kebutuhan dan tujuan ditulis untuk alat: menguji sistem kendali di perangkat fisik. Kerugian ekonomi bukan spesifikasi; hanya dibahas di akhir. "
         "Kolom TA berisi angka yang ditagih di B500; kolom Ideal berisi sasaran pembimbing industri.")
 
 # ---------- 8b. Must-pass specifications
-s = F("Spesifikasi", "B200, Subbab 2 (ringkasan register)", "Spesifikasi wajib lulus", "[1] Tabel 4 (Kano), batasan B100; register lengkap S01–S45 dan alasan tiap baris di cadangan dan Lampiran E")
+s = F("Spesifikasi", "B200, Subbab 2.1", "Spesifikasi wajib lulus", "[1] Tabel 4 (Kano), batasan B100; register lengkap S01–S45 dan alasan tiap baris di cadangan dan Lampiran E")
 for k, (gname, why, LL) in enumerate(MUST_GROUPS):
     x = 0.78 + k * 4.05
     box(s, x, 1.75, 3.85, 1.15, f"{gname} ({len(LL)})", why, size=10, tsize=11, align=PP_ALIGN.LEFT, fill=WHITE)
     table(s, x, 3.05, 3.85, [["ID", "Besaran", "TA"]] + [[i, MUST_SHORT[i], SP[i][3]] for i in LL], [0.5, 2.05, 1.3], size=9, rowh=0.3, bold_cols=(0,))
 text(s, 0.78, 5.9, 11.95, 0.5, [[(f"{len(MUST)} dari {len(SPECS)} spesifikasi wajib lulus. ", {'bold': True, 'color': NAVY}),
-    f"{len(SPECS) - len(MUST)} lainnya adalah spesifikasi kinerja: diuji dan dilaporkan sesuai prioritas. Hasil gagal di sana menjadi temuan tentang struktur kendali atau model, bukan alasan alat gugur."]], size=10)
-text(s, 0.78, 6.4, 11.95, 0.6, "Baris berwarna di register (cadangan) = wajib lulus. Contoh yang tidak wajib: S14–S18 (overshoot, settling time) mengukur sistem kendali yang diuji, bukan alatnya; S37–S38 (akurasi model) tidak menentukan, karena efek perangkat diukur sebagai selisih dua uji pada model yang sama.", size=9, color=MUTED)
+    f"{len(SPECS) - len(MUST)} lainnya adalah spesifikasi kinerja: semuanya tetap diuji dan dilaporkan, tetapi hasil yang gagal menjadi temuan tentang struktur kendali atau model, bukan alasan alat dinyatakan gagal."]], size=10)
+text(s, 0.78, 6.4, 11.95, 0.6, "Contohnya, S14–S18 (overshoot, settling time, perpindahan daerah operasi) mengukur sistem kendali yang diuji, bukan alatnya. S37–S38 (akurasi model) juga tidak menentukan, karena efek perangkat diukur sebagai selisih dua uji pada model yang sama.", size=9, color=MUTED)
 note(s, "Kriteria pemilihan ada tiga. (1) Syarat gugur Kano B100: N3 perintah tepat waktu (S01, S02, S05, S39) dan N2 batas proses (S41). "
         "(2) Keabsahan hasil uji: kalau rantai sinyal (S07, S08, S13), integritas data (S12), injeksi gangguan (S19, S20), atau rekaman dan keterulangan (S25, S26) gagal, angka yang dikeluarkan alat tidak bisa dipakai. "
         "(3) Batasan B100 dan keselamatan: S30–S34 dari batasan tegangan rendah dan portabilitas, S06 perilaku aman saat data hilang. "
@@ -166,7 +165,7 @@ TITLES = ["Waktu alat uji dan sistem kendali", "Saluran sinyal", "Kinerja sistem
 NOTES = ["S01–S36 menyangkut perangkat keras alat uji; spesifikasi model kilang ada di akhir register (S37–S45, slide 14). S01 adalah cadangan waktu board kilang: model berjalan real-time (1:1), dan tiap periode hitung selesai dalam ≤ 10% dari panjang periode itu.",
          "Error dan resolusi dihitung terhadap rentang sinyal. Batas TA 1% memberi ruang cadangan terhadap anggaran error desain 0,11% (0,16% bila ketidakpastian multimeter ikut dihitung; slide 25).",
          "Overshoot, settling time, perpindahan daerah operasi, dan lonjakan perintah (bump) adalah spesifikasi sistem kendali di perangkat (Catatan bimbingan 17 Des.). Injeksi gangguan sinyal S19–S21 memakai panel gangguan M5.",
-         "Rekaman memakai 5 field wajib; keterulangan dinyatakan dalam % rentang CV, bukan USD/jam.",
+         "Rekaman memakai 5 isian wajib; keterulangan dinyatakan dalam % rentang CV, bukan USD/jam.",
          "Ukuran, massa, daya, dan catu daya menjawab pertanyaan 'bendanya seperti apa, portabel atau tidak'. Alat ini portabel dan bisa dibawa satu orang.",
          "S37–S45 menyangkut model kilang yang dijalankan alat uji, bukan perangkat kerasnya, jadi ditaruh paling akhir. S40–S42 dibaca dari log nilai proses di model, bukan dari hasil baca ADC; S42 menjawab pertanyaan 'gas harus dikurangi berapa persen'. Suhu air laut, laju gas, dan N₂ (S43–S45) adalah gangguan, bukan CV atau MV; rentangnya dibatasi pada titik yang punya optimum layak di v10."]
 for k, gs in enumerate(groups):
@@ -174,7 +173,7 @@ for k, gs in enumerate(groups):
     for g in gs:
         for sp in SPECS:
             if sp[1] == g: rows.append([sp[0], sp[2], sp[3], sp[4], sp[9].replace("Batasan", "bts"), sp[6]])
-    s = F("Spesifikasi", f"B200, Subbab 2 (register {k+1}/6): " + ", ".join(f"{g} {GROUPS[g]}" for g in gs), TITLES[k],
+    s = F("Spesifikasi", f"B200, Subbab 2.2 (register {k+1}/6): " + ", ".join(f"{g} {GROUPS[g]}" for g in gs), TITLES[k],
           "[1], [3], [9]; alasan dan sumber tiap baris di Lampiran E; baris berwarna = wajib lulus")
     rh = 0.44 if len(rows) <= 9 else 0.4
     table(s, 0.78, 1.78, 11.95, rows, [0.55, 5.3, 1.55, 1.55, 0.55, 2.45], size=12 if len(rows) <= 9 else 11, rowh=rh, bold_cols=(0,), hi_rows=tuple(i for i, r in enumerate(rows) if r[0] in MUST))
@@ -195,19 +194,19 @@ for k, gs in enumerate(groups):
     note(s, NOTES[k] + (" Urutan register: perangkat keras dulu, model kilang di akhir." if k == 0 else ""))
 
 # ---------- 15. Verification plan (B200)
-s = F("Spesifikasi", "B200, Subbab 3: rencana verifikasi (dijalankan di B500)", "Rencana verifikasi spesifikasi", "[7], [31] Bab 8; tabel per baris di Lampiran F")
+s = F("Spesifikasi", "B200, Subbab 2.3", "Rencana verifikasi spesifikasi", "[7], [31] Bab 8; tabel per baris di Lampiran F")
 lv = [("Kebutuhan N1–N5", "Validasi pengguna"), ("Spesifikasi S01–S45", "Uji sistem (T-S01…T-S45)"), ("Arsitektur M1–M6", "Uji integrasi AI, AO, D1–D4"), ("Desain rinci M2.x–M6.x", "Uji unit, dengan stub")]
 for i, (a, b) in enumerate(lv):
     y = 1.85 + i * 0.62; dx = i * 0.45
     box(s, 0.78 + dx, y, 2.9, 0.5, a, None, tsize=11, fill=WHITE)
     box(s, 9.83 - dx, y, 2.9, 0.5, b, None, tsize=11)
     arrow(s, 3.7 + dx, y + 0.25, 9.81 - dx, y + 0.25, None, both=True, color=GREY, width=1)
-text(s, 4.9, 4.33, 3.6, 0.3, "Model V: tiap tingkat desain punya ujinya sendiri", size=11, color=MUTED, align=C)
+text(s, 4.9, 4.33, 3.6, 0.3, "Kriteria lulus ditetapkan sebelum uji dijalankan.", size=11, color=MUTED, align=C)
 table(s, 0.78, 4.7, 11.95, [["Kelompok", "Instrumen (ketidakpastian)", "Jumlah percobaan", "Lulus jika (TA)"],
     ["A waktu, G model kilang", "logic analyzer 24 MHz (≈ 0,04 µs); log 10 Hz + skrip", "1 jam; 10 titik; 8 loop", "persentil 99 atau semua titik ≤ batas"],
     ["B saluran, D injeksi", "multimeter 4½ digit (±0,05% + 2 digit)", "11 titik × 6 saluran; 5 bias", "semua titik ≤ batas"],
     ["C kinerja kendali, H dan I di model", "log CV/MV + skrip analisis", "5 loop × 3; 3 skenario × 30 menit", "semua loop ≤ batas; S41 = 0"],
-    ["E operasi, F fisik", "stopwatch, power meter DC, timbangan, termokopel", "3–30 kali, lihat Lampiran F", "semua percobaan ≤ batas"]],
+    ["E operasi, F fisik", "stopwatch, meter daya DC, timbangan, termokopel", "3–30 kali", "semua percobaan ≤ batas"]],
     [2.6, 4.4, 2.6, 2.35], size=11, rowh=0.4)
 note(s, "Verifikasi adalah bagian B200; prosedurnya dijalankan di B500. Tiap spesifikasi punya satu baris uji di Lampiran F, lengkap dengan prosedur, kondisi, dan jumlah percobaan. "
         "Semua alat ukur dipinjam dari lab; logic analyzer dibeli hanya bila lab tidak punya.")

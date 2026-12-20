@@ -2,40 +2,46 @@
 # Nothing is deleted: slides only move. Main slides carry links to every appendix slide; appendix slides link back.
 import re as _re
 from lib import _run
-MAIN = ["Masalah", "Kebutuhan dan stakeholder", "Mengapa alat uji hardware-in-the-loop", "Riset dan produk TA", "Kebutuhan, tujuan, dan sasaran awal",
-        "Spesifikasi wajib lulus", "Rencana verifikasi spesifikasi", "Diagram level 0", "Alternatif arsitektur dan pilihan akhir", "Diagram level 1",
-        "Pemilihan board dan konverter", "Verifikasi desain: anggaran error dan latensi", "Daftar komponen (BOM) dan biaya", "Proof of Concept (PoC): rencana dan status",
-        "Gantt sampai B500", "Risiko proyek dan batas produk", "Perkiraan dampak", "Kesimpulan dan persetujuan yang diminta"]
-MINUTES = [2, 2, 2, 1.5, 1.5, 2.5, 1.5, 1.5, 2, 2, 1.5, 2, 1.5, 1.5, 1.5, 1.5, 0.5, 1.5]
+MAIN = ["Masalah", "Kebutuhan dan stakeholder", "Analisis batasan", "Alternatif solusi", "Mengapa alat uji hardware-in-the-loop", "Riset dan produk TA",
+        "Kebutuhan, tujuan, dan sasaran awal", "Spesifikasi wajib lulus", "Rencana verifikasi spesifikasi", "Diagram level 0",
+        "Alternatif arsitektur dan pilihan akhir", "Diagram level 1", "Kebutuhan fungsional tiap modul", "State diagram pengelola mode (M3.5)",
+        "Pemilihan board dan konverter", "Verifikasi desain: anggaran error dan latensi", "Daftar komponen (BOM) dan biaya", "Proof of Concept (PoC): rencana",
+        "Gantt sampai B500", "Risiko proyek dan batas produk", "Matriks ketertelusuran", "Perkiraan dampak", "Kesimpulan dan rencana berikutnya"]
+MINUTES = [2, 1.5, 1, 1, 1, 1, 1, 2.5, 1.5, 1, 1.5, 1.5, 1, 1, 1, 1.5, 1, 1, 1, 1, 1, 0.5, 1.5]
+assert len(MINUTES) == len(MAIN) and sum(MINUTES) == 28
 REG = ["Waktu alat uji dan sistem kendali", "Saluran sinyal", "Kinerja sistem kendali dan injeksi gangguan sinyal", "Pengoperasian dan rekaman data",
        "Fisik, daya, dan lingkungan", "Model kilang, kinerja di model, dan gangguan proses"]
-SHORT = {"Analisis batasan": "batasan", "Alternatif solusi": "alternatif B100", "REG": "register S01–S45", "Kebutuhan fungsional tiap modul": "fungsi modul",
-         "DFD level 2: board pengendali (M3)": "DFD M3", "Dekomposisi M2, M4, M5, M6 dan diagram alir M2": "dekomposisi M2–M6", "State diagram pengelola mode (M3.5)": "state diagram",
-         "Urutan kejadian dalam satu siklus kendali 100 ms": "siklus 100 ms", "Daftar sinyal dan antarmuka": "daftar sinyal", "Daya, termal, ukuran, massa, dan enclosure": "daya, termal",
+SHORT = {"REG": "register S01–S45",
+         "DFD level 2: board pengendali (M3)": "DFD M3", "Dekomposisi M2, M4, M5, M6 dan diagram alir M2": "dekomposisi M2–M6",
+         "Urutan kejadian dalam satu siklus kendali 100 ms": "siklus kendali", "Daftar sinyal dan antarmuka": "daftar sinyal", "Daya, termal, ukuran, massa, dan enclosure": "daya, termal",
          "Keselamatan, keandalan, dan standar": "keselamatan", "Ekonomi dan kemudahan produksi": "ekonomi", "Rencana uji dan validasi": "rencana uji",
-         "Matriks ketertelusuran": "ketertelusuran", "Struktur rincian kerja (WBS)": "WBS",
+         "Struktur rincian kerja (WBS)": "WBS",
          "A": "angka model", "B": "bobot kebutuhan", "C": "asal konsep", "D": "tradeoff", "E": "alasan spesifikasi", "F": "prosedur uji", "G": "DFMEA",
          "H": "blok M4/M5, enclosure", "I": "kilang nyata", "J": "biaya", "K": "ICD", "L": "riwayat", "M": "singkatan", "N": "referensi", "O": "tempat beli"}
-LINKS = {  # main slide → appendix groups it points to (every group appears at least once)
- "Masalah": ["Analisis batasan", "A", "I"],
- "Kebutuhan dan stakeholder": ["B", "Analisis batasan", "L"],
- "Mengapa alat uji hardware-in-the-loop": ["Alternatif solusi", "C"],
+LINKS = {  # main slide → appendix groups it points to; every slide of every group gets its own chip somewhere
+ "Masalah": ["A", "I"],
+ "Kebutuhan dan stakeholder": ["B", "L"],
+ "Analisis batasan": ["J", "A"],
+ "Alternatif solusi": ["C", "B"],
+ "Mengapa alat uji hardware-in-the-loop": ["C"],
  "Riset dan produk TA": ["A", "I"],
- "Kebutuhan, tujuan, dan sasaran awal": ["B", "D", "REG"],
- "Spesifikasi wajib lulus": ["REG", "E", "F"],
- "Rencana verifikasi spesifikasi": ["F", "Rencana uji dan validasi", "Matriks ketertelusuran"],
- "Diagram level 0": ["Kebutuhan fungsional tiap modul", "I"],
+ "Kebutuhan, tujuan, dan sasaran awal": ["B", "D"],
+ "Spesifikasi wajib lulus": ["REG", "E"],
+ "Rencana verifikasi spesifikasi": ["F", "Rencana uji dan validasi"],
+ "Diagram level 0": ["I", "K"],
  "Alternatif arsitektur dan pilihan akhir": ["C", "D", "B"],
- "Diagram level 1": ["Kebutuhan fungsional tiap modul", "DFD level 2: board pengendali (M3)", "Dekomposisi M2, M4, M5, M6 dan diagram alir M2",
-                     "State diagram pengelola mode (M3.5)", "Urutan kejadian dalam satu siklus kendali 100 ms", "K"],
+ "Diagram level 1": ["DFD level 2: board pengendali (M3)", "Dekomposisi M2, M4, M5, M6 dan diagram alir M2", "K"],
+ "Kebutuhan fungsional tiap modul": ["DFD level 2: board pengendali (M3)", "Dekomposisi M2, M4, M5, M6 dan diagram alir M2"],
+ "State diagram pengelola mode (M3.5)": ["Urutan kejadian dalam satu siklus kendali 100 ms", "G"],
  "Pemilihan board dan konverter": ["Daftar sinyal dan antarmuka", "H", "O"],
  "Verifikasi desain: anggaran error dan latensi": ["Urutan kejadian dalam satu siklus kendali 100 ms", "Daya, termal, ukuran, massa, dan enclosure", "G"],
  "Daftar komponen (BOM) dan biaya": ["O", "Ekonomi dan kemudahan produksi", "J"],
- "Proof of Concept (PoC): rencana dan status": ["Rencana uji dan validasi", "H"],
+ "Proof of Concept (PoC): rencana": ["Rencana uji dan validasi", "H"],
  "Gantt sampai B500": ["Struktur rincian kerja (WBS)", "J"],
  "Risiko proyek dan batas produk": ["G", "Keselamatan, keandalan, dan standar"],
+ "Matriks ketertelusuran": ["E", "F"],
  "Perkiraan dampak": ["A", "J"],
- "Kesimpulan dan persetujuan yang diminta": ["L", "M", "N", "Matriks ketertelusuran"],
+ "Kesimpulan dan rencana berikutnya": ["L", "M", "N"],
 }
 EMU = 914400
 def _at(sh, x, y): return abs(sh.left - x * EMU) < 2000 and abs(sh.top - y * EMU) < 2000
@@ -143,8 +149,11 @@ backref = {}
 for t in MAIN:
     s_ = mains[t]; items = []
     for g in LINKS[t]:
-        items.append((f"{gcode[g]} {SHORT[g]}", groups[g][0]))
-        for a in groups[g]: backref.setdefault(id(a), s_)
+        k = len(groups[g])
+        for j, a in enumerate(groups[g]):
+            c_ = code[id(a)] if len(g) > 1 else (f"{g} {j + 1}/{k}" if k > 1 else g)
+            items.append((f"{c_} {SHORT[g]}" if j == 0 else c_, a))
+            backref.setdefault(id(a), s_)
     _row(s_, items, "Lampiran:")
 for g in gorder:
     for a in groups[g]:
@@ -172,7 +181,7 @@ for s_ in order[1:]:
         if sh.has_text_frame and sh.text_frame.text == "Lampiran" and abs(sh.left - I(0.78 + 7 * 1.49)) < 2000: sh.click_action.target_slide = idx
 
 # talk plan in the title slide notes
-plan = "Paparan 30 menit, tanya jawab 65 menit. Slide utama: " + "; ".join(f"{num[id(mains[t])]} {t} ({str(m).replace('.', ',')} mnt)" for t, m in zip(MAIN, MINUTES)) + \
+plan = "Paparan 28 menit (ada cadangan waktu sebelum batas), tanya jawab 65 menit. Slide utama: " + "; ".join(f"{num[id(mains[t])]} {t} ({str(m).replace('.', ',')} mnt)" for t, m in zip(MAIN, MINUTES)) + \
        f". Total {str(sum(MINUTES)).replace('.', ',')} menit. Slide {num[id(idx)]} = daftar lampiran; slide {num[id(idx)] + 1}–{len(order)} = cadangan dan lampiran, dibuka lewat tombol di pojok kanan atas slide utama."
 tf = title_slide.notes_slide.notes_text_frame
 for p in tf.paragraphs:

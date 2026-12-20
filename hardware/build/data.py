@@ -91,8 +91,8 @@ SPECS = [
   "Waktu boot Linux board kilang belum diukur; TA dibuat longgar sampai diukur di PoC"),
  ("S24","E","Waktu pembaruan tampilan status","≤ 1 s","≤ 0,2 s",
   "ubah mode; ukur jeda ke tampilan, 30 kali","logic analyzer","semua di bawah batas","B100 SP4 [1]","N4","Nilai B100"),
- ("S25","E","Field wajib di rekaman tiap uji (hash konfigurasi, skenario, CV/MV 10 Hz, event, indeks kinerja)","5 dari 5","5 dari 5",
-  "audit isi log tiap uji terhadap 5 field wajib","skrip audit log","5 dari 5 pada semua uji","B100 SP6 [1]","N5","Uji dapat diulang dari rekaman saja"),
+ ("S25","E","Isian wajib di rekaman tiap uji (hash konfigurasi, skenario, CV/MV 10 Hz, event, indeks kinerja)","5 dari 5","5 dari 5",
+  "audit isi log tiap uji terhadap 5 isian wajib","skrip audit log","5 dari 5 pada semua uji","B100 SP6 [1]","N5","Uji dapat diulang dari rekaman saja"),
  ("S26","E","Keterulangan CV steady state antar 3 percobaan (selisih terbesar terhadap rerata)","≤ 1% rentang","≤ 0,1% rentang",
   "jalankan 3 skenario, masing-masing 3 kali, dengan seed noise tercatat","log + skrip","semua di bawah batas","B100 SP6 [1]; batas [ASUMSI]","N5",
   "= S07: selisih antarpercobaan tidak boleh melebihi error saluran"),
@@ -479,15 +479,15 @@ RUNS = {"S37":10,"S38":8,"S39":1,"S01":1,"S02":1,"S03":1,"S04":1,"S05":1,"S06":"
 
 # ---- Must-pass specifications (wajib lulus): 19 of 45. The rest are performance specs, tested by priority.
 MUST_GROUPS = [
- ("Syarat gugur B100 (Kano N2, N3)", "Bila gagal, kebutuhan yang di B100 ditandai syarat gugur tidak terpenuhi: perintah tidak tepat waktu atau batas proses dilanggar.",
+ ("Syarat gugur B100 (Kano N2, N3)", "Bila salah satu spesifikasi berikut gagal, perintah kendali tidak tepat waktu atau batas proses dilanggar.",
   ["S01","S02","S05","S39","S41"]),
- ("Keabsahan hasil uji", "Bila gagal, angka yang dikeluarkan alat tidak bisa dipercaya: sinyal salah, gangguan tidak sesuai setelan, atau uji tidak bisa diulang.",
+ ("Keabsahan hasil uji", "Kelompok ini menentukan apakah angka yang dikeluarkan alat dapat dipercaya, yaitu sinyal tidak salah, gangguan sesuai setelan, dan uji dapat diulang.",
   ["S07","S08","S13","S12","S19","S20","S25","S26"]),
- ("Batasan B100 dan keselamatan", "Bila gagal, alat melanggar batasan yang disepakati di B100 atau tidak aman saat data hilang.",
+ ("Batasan B100 dan keselamatan", "Kelompok ini menjaga batasan yang disepakati di B100, yaitu tegangan rendah dan alat yang muat di satu meja lab, serta perilaku aman saat data hilang.",
   ["S06","S30","S31","S32","S33","S34"]),
 ]
 MUST = [i for _, _, L in MUST_GROUPS for i in L]
 MUST_SHORT = {"S01":"Waktu hitung model ≤ 10% Δt","S02":"Periode scan PI","S05":"Latensi frame → perintah","S39":"Periode hitung model Δt",
  "S41":"Batas proses tidak dilanggar","S07":"Error saluran ukur","S08":"Resolusi saluran ukur","S13":"Error saluran perintah","S12":"Frame hilang atau rusak",
- "S19":"Jenis gangguan sinyal","S20":"Akurasi bias","S25":"Field wajib rekaman","S26":"Keterulangan CV","S06":"Masuk BACKUP saat data tidak valid",
+ "S19":"Jenis gangguan sinyal","S20":"Akurasi bias","S25":"Isian wajib rekaman","S26":"Keterulangan CV","S06":"Masuk BACKUP saat data tidak valid",
  "S30":"Daya total","S31":"Ukuran luar","S32":"Massa","S33":"Jumlah masukan DC","S34":"Tegangan tertinggi"}

@@ -236,3 +236,22 @@ User answers: control cycle 50–100 ms; UART; fix all factual errors; 30-minute
 - Facts: 147,9 (back-off only) vs 281,4 USD/h (back-off + random measurement error) labelled; error budget 3,24 mV = 0,11% (0,16% with multimeter), TA margin ≈ 9× (≈ 6×), Ideal 3 mV not met; open-wire detection by 100 kΩ pull-up to 3,3 V (pull-down to 0 V sat inside the range); bias by a non-inverting summing amp, negative bias tested at ≥ 0,15 V; S36 vents only ≈ 18 K; measurement-path delay ≈ 0,13 s (47% θmin) stated and used as θ_eff; 5 PI loops named (4 superheat + T_LNG) under c = Hy at 1 s; A3 advantage "over A5"; signal choice normalised to 1% of range; [25] no longer cited for HIL/PLC prices; converter "lulus (hitungan)"; RC values in design.md 1 kΩ / 10 µF; ADC 250 SPS, 6 samples.
 - Must-pass: 19 of 45 (MUST_GROUPS in data.py): Kano knock-out N2/N3 (S01, S02, S05, S39, S41), validity of results (S07, S08, S13, S12, S19, S20, S25, S26), B100 limits and safety (S06, S30–S34). New main slide 7; must rows shaded in the register.
 - Structure (post.py): 19 main slides (30 min plan in slide-1 notes), slide 20 clickable index, C1–C21 slide cadangan (moved slides, labels kept with a "Cadangan Cn ·" prefix), Lampiran A–O. Every main slide has link chips to its appendices (coverage asserted in the generator); every appendix slide links back; the Lampiran tab opens the index. "slide N" references remapped.
+
+## Draft 27 (20 Des. 2026): Sempro final, `TA262701038_SemproFinal.pdf`
+
+- Main talk 23 slides, 28 minutes (plan in the title-slide notes). Back in the main talk: Analisis batasan, Alternatif solusi,
+  Kebutuhan fungsional tiap modul, State diagram (M3.5), Matriks ketertelusuran (Sempro points 2, 6 and the B100→B200→B300 link).
+  Appendix: C1–C16 and Lampiran A–O, 37 slides behind the index on slide 25.
+- Links: every appendix slide (not only the first of each group) has its own chip on a main slide; every appendix slide links back.
+  `checklinks.py` checks the pptx (278 links, 0 errors); LibreOffice drops slide jumps in PDF, so `pdflinks.py` copies them
+  onto the PDF as link annotations (278, checked against the text under each rectangle).
+- Main-slide wording and numbers follow the signed B200 rev. 003 and B300 rev. 002 (verbatim or shorter): S25 "Isian wajib",
+  must-pass group sentences (B200 2.1.1–2.1.3), Kebutuhan/Tujuan (B200 2), sasaran 19 + 26, "meter daya DC", 0,11%, 26,0 W,
+  weights 0,20/0,16/0,28/0,09/0,13/0,14, alternatives and sensitivity text (B300 2.2.2), module table (B300 Tabel 3), state text
+  (B300 3.2), board/converter text (Lampiran A), budget text (Lampiran B, incl. ≈ 18 K enclosure rise → fan needed), BOM text
+  (Lampiran D, Rp37,41 juta), PoC table without status column (Tabel 4), batas produk (Lampiran E), traceability (B200 Tabel E1),
+  impact reading (B200 Lampiran C), conclusion as current state. Section labels use the signed numbering.
+- Dropped from main slides (still in draft 26 and git): need statement with S19–S21, old sasaran rows, normalised scores,
+  board rubric (now in notes), "Tanpa kalibrasi…" sentence, MMBtu/CO₂/FAT line, PoC status column and extra paragraphs,
+  partition/coupling text, state table, implementation column in the matrix, "persetujuan yang diminta" and "yang masih harus dipelajari".
+- Appendix kept as is (B100, course rules, team detail); C12 Keselamatan and C13 Ekonomi are labelled "Rincian tim, di luar B300".
