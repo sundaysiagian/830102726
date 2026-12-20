@@ -25,10 +25,10 @@ WIDTH = 15.4  # usable text width, cm
 
 STUDENTS = [('Gregorius Yoga Robianto', 'Mahasiswa / 13223010'),
             ('Bennaya Jonathan Raja Partogi Siagian', 'Mahasiswa / 13223099')]
-CHECKERS = [('Nur Ahmadi, Ph.D.', 'Pembimbing'),
-            ('Risvan Dirza, Ph.D.', 'Pembimbing Industri')]
+APPROVERS = [('Risvan Dirza, Ph.D.', 'Pembimbing'),
+             ('Nur Ahmadi, Ph.D.', 'Pembimbing'),
+             ('Anggera Bayuwindra, Ph.D.', 'Pembimbing')]
 SIGN_CM = 1.6
-APPROVER = ('Anggera Bayuwindra, Ph.D.', 'Pembimbing')
 
 # ---------------------------------------------------------------- references
 REFS = {}
@@ -107,23 +107,42 @@ def cover(b, kind, number, rev, fname, pages):
     for r in third:
         anchor.addnext(r._tr)
         anchor = r._tr
-    rows = list(t1.rows)  # now: 1-3 Y, 4-6 B, 7-9 checker 1, 10-12 checker 2, 13-15 approver
-    groups = [(1, *STUDENTS[0], DATE, 0.9), (4, *STUDENTS[1], DATE, 0.9),
-              (7, *CHECKERS[0], '', SIGN_CM), (10, *CHECKERS[1], '', SIGN_CM), (13, *APPROVER, '', SIGN_CM)]
-    # column widths: wider name column so names stay on one line
+    rows = list(t1.rows)  # now: 1-3 Y, 4-6 B, 7-9, 10-12, 13-15 the three supervisors (all "Disetujui Oleh")
+    groups = [(1, *STUDENTS[0], DATE, 0.9), (4, *STUDENTS[1], DATE, 0.9)] + \
+             [(r, n, role, '', SIGN_CM) for r, (n, role) in zip((7, 10, 13), APPROVERS)]
     grid = [1200, 1150, 2850, 1650, 2410]
     for gc, w in zip(t1._tbl.tblGrid.findall(qn('w:gridCol')), grid + [10]):
         gc.set(qn('w:w'), str(w))
     for r in rows[1:]:
-        tcs = r._tr.findall(qn('w:tc'))
         k = 0
-        for tc in tcs:
+        for tc in r._tr.findall(qn('w:tc')):
             span = tc.tcPr.find(qn('w:gridSpan')) if tc.tcPr is not None else None
             n = int(span.get(qn('w:val'))) if span is not None else 1
             w = sum((grid + [10])[k:k + n]); k += n
             tcW = tc.tcPr.find(qn('w:tcW')) if tc.tcPr is not None else None
             if tcW is not None:
                 tcW.set(qn('w:w'), str(w)); tcW.set(qn('w:type'), 'dxa')
+    for r, name, role, date, h in groups:
+        c = rows[r].cells
+        b.set_cell(c[2], name, size=10)
+        b.set_cell(c[4], role, size=10)
+        for cc in (c[2], c[4]):
+            cc.paragraphs[0].alignment = 0
+        b.set_cell(rows[r + 1].cells[2], date)
+        _row_height(rows[r + 1], h)      # signature row: room to sign
+        rows[r + 1]._tr.get_or_add_trPr().append(_cant())
+        _row_height(rows[r + 2], 0.15, 'exact')
+        for cell in rows[r + 2].cells:
+            for p in cell.paragraphs:
+                p.paragraph_format.space_after = 0
+                p.paragraph_format.space_before = 0
+    # first column: "Disetujui Oleh" on the first supervisor, no label on the other two
+    lab = {7: 'Disetujui', 8: 'Oleh', 10: '', 11: '', 13: '', 14: ''}
+    for r, txt in lab.items():
+        cell = rows[r].cells[0]
+        if cell.text.strip() != txt:
+            b.set_cell(cell, txt)
+    # the horizontal rules between the three supervisors stay; no rule needed inside a group
     # drop empty paragraphs between the cover table and the approval table (keep one)
     el = t0._tbl.getnext(); empties = []
     while el is not None and el is not t1._tbl:
@@ -160,19 +179,6 @@ def cover(b, kind, number, rev, fname, pages):
             for p in cell.paragraphs:
                 p.paragraph_format.space_after = 0
                 p.paragraph_format.space_before = 0
-    # labels in the first column: the moved group sits under "Diperiksa Oleh"
-    def first_text(r):
-        return rows[r].cells[0].text.strip()
-    for r in range(1, 16):
-        tc = rows[r].cells[0]._tc
-        vm = tc.tcPr.find(qn('w:vMerge')) if tc.tcPr is not None else None
-        _ = vm
-    # make sure "Diperiksa"/"Oleh" sit on the first checker group and the second checker group has no label
-    lab = {7: 'Diperiksa', 8: 'Oleh', 10: '', 11: ''}
-    for r, txt in lab.items():
-        cell = rows[r].cells[0]
-        if cell.text.strip() != txt:
-            b.set_cell(cell, txt)
     # tighten the blank spacer rows of the cover table so the page still fits
     for i in (1, 3, 5, 7, 9, 11, 13):
         if i < len(t0.rows):

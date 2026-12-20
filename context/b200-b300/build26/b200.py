@@ -34,7 +34,7 @@ paras(b, h, [
     'gangguan. Dokumen ini menetapkan 45 spesifikasi alat uji (S01–S45). Setiap baris memuat satu besaran dan satu angka, dengan '
     'kolom TA (diuji di B500) dan kolom Ideal (sasaran bila sumber daya tidak dibatasi). Sebanyak 19 spesifikasi wajib lulus: syarat '
     'gugur B100, keabsahan hasil uji, serta batasan B100 dan keselamatan. Verifikasi memakai logic analyzer, multimeter 4½ digit, log '
-    '10 Hz, dan skrip hitung ulang; prosedur dan kriteria lulus setiap spesifikasi ada di Subbab 2.3.',
+    '10 Hz, dan skrip hitung ulang; ringkasannya di Subbab 2.3 dan rinciannya di Lampiran A.',
 ])
 
 h = heading(b, 'Tujuan Penulisan dan Aplikasi/Kegunaan Dokumen', 2)
@@ -44,7 +44,7 @@ paras(b, h, [
     'Dokumen ini menjadi acuan desain (B300), implementasi (B400), dan pengujian (B500) [4]. Spesifikasi menyatakan apa yang '
     'harus dicapai alat, tanpa nama komponen; pilihan komponen dibahas di B300. Setiap angka disertai sumbernya atau ditandai [ASUMSI].',
     'Kerugian ekonomi suatu struktur kendali (SP1 pada B100) adalah hasil ukur alat, bukan sifat alat, sehingga tidak dijadikan '
-    'spesifikasi. Perkiraan dampaknya ada di Lampiran B.',
+    'spesifikasi. Perkiraan dampaknya ada di Lampiran C.',
 ])
 
 ref_anchor = heading(b, 'Referensi', 2)
@@ -57,18 +57,14 @@ abbreviations(b, 3, ABBR)
 h = heading(b, 'Spesifikasi', 1)
 clear_section(b, h)
 x = paras(b, h, [
-    '**Pernyataan kebutuhan.** Dibutuhkan alat untuk menjalankan dan menguji sistem kendali kilang LNG di perangkat kendali fisik, '
-    'dengan sinyal analog sungguhan dan gangguan sinyal yang besarnya bisa diatur, sebelum struktur kendali diajukan ke DCS kilang [1], [3].',
-    '**Tujuan proyek.** Merancang dan membangun alat uji HIL beserta prosedur ujinya, untuk mengukur kinerja sistem kendali '
-    '(steady-state error, overshoot, settling time, pelanggaran batas) saat diberi gangguan sinyal dan gangguan proses [6], [7].',
-    '**Istilah.** *Rentang* adalah selisih nilai terbesar dan terkecil yang dibawa satu saluran. *Nilai sebenarnya* adalah nilai di '
-    'dalam model kilang, sebelum melewati saluran sinyal. *Kapasitas* adalah laju gas masuk tertinggi yang masih memenuhi semua batas '
-    'proses di model v10; pada air laut 9 °C nilainya sekitar 107,8% laju nominal [9]. Suhu air laut adalah gangguan, bukan besaran '
-    'yang dikendalikan.',
-    f'**Kondisi uji umum.** Kecuali disebut lain: {D.KONDISI}, dan gangguan proses di dalam rentang S43–S45.',
-    '**Kelayakan beban kerja dan biaya.** Tim terdiri atas dua orang selama EL4091 (16 minggu, ≥ 15 jam per minggu per orang [4]). '
-    'Anggaran tunai rancangan B300 adalah Rp1.247.500, di bawah batas B100 Rp1,5 juta; board kilang dan board pengendali milik tim. '
-    'Pembagian bidang: model proses dan model kilang di board (Yoga); kendali, elektronika, dan perangkat lunak board pengendali (Bennaya).',
+    '**Kebutuhan dan tujuan.** Dibutuhkan alat untuk menjalankan dan menguji sistem kendali kilang LNG di perangkat kendali fisik, '
+    'dengan sinyal analog sungguhan dan gangguan sinyal yang bisa diatur, sebelum struktur kendali diajukan ke DCS kilang [1], [3]. '
+    'Proyek ini merancang dan membangun alat uji HIL beserta prosedur uji untuk mengukur kinerja sistem kendali (steady-state error, '
+    'overshoot, settling time, pelanggaran batas) saat diberi gangguan sinyal dan gangguan proses [6], [7].',
+    '**Istilah dan kondisi uji.** *Rentang* adalah selisih nilai terbesar dan terkecil yang dibawa satu saluran; *nilai sebenarnya* '
+    'adalah nilai di dalam model kilang sebelum melewati saluran sinyal. Kecuali disebut lain, uji dilakukan pada '
+    f'{D.KONDISI}. Dua orang selama 16 minggu EL4091 dan anggaran tunai Rp1.247.500 (batas B100 Rp1,5 juta) cukup untuk '
+    'lingkup ini; rinciannya di B300.',
 ])
 
 h = heading(b, 'Spesifikasi Produk', 2)
@@ -89,7 +85,7 @@ x = table(b, x, 'Tabel 1 Karakteristik Produk', rows1, [1.0, 4.6, 4.4, 5.4], siz
 x = paras(b, x, ['Spesifikasi dikelompokkan menurut sifat alat: A waktu alat uji dan sistem kendali, B saluran sinyal, C kinerja sistem '
                  'kendali, D injeksi gangguan sinyal, E pengoperasian dan rekaman, F fisik, daya, dan lingkungan, G model kilang, H kinerja '
                  'di model kilang, I gangguan proses. Subbab 2.1.1–2.1.3 menjelaskan 19 spesifikasi wajib lulus; Subbab 2.1.4 menjelaskan '
-                 '26 spesifikasi kinerja. Alasan dan sumber setiap baris ada di Lampiran A.'])
+                 '26 spesifikasi kinerja. Alasan dan sumber setiap baris ada di Lampiran B.'])
 
 
 def spec_par(ids):
@@ -120,7 +116,8 @@ for k in range(4):
     clear_section(b, hh)
     if k < 3:
         y = paras(b, hh, [descr[k]])
-        paras(b, y, spec_par(D.MUST_GROUPS[k][2]), size=9)
+        ids = D.MUST_GROUPS[k][2]
+        paras(b, y, ['Spesifikasi: ' + '; '.join(f'{i} {D.MUST_SHORT[i].lower() if False else D.MUST_SHORT[i]} ({SPEC[i][3]})' for i in ids) + '. Alasan setiap baris ada di Lampiran B.'])
     else:
         rest = [s[0] for s in D.SPECS if s[0] not in MUST]
         paras(b, hh, [
@@ -156,29 +153,39 @@ x = paras(b, h, [
     '(±0,05% + 2 digit) [ASUMSI] untuk saluran analog; log model dan log pengendali 10 Hz dengan skrip hitung ulang yang terpisah dari '
     'perangkat lunak alat; meter daya DC, timbangan digital, jangka sorong, termokopel, dan stopwatch untuk besaran fisik. Ketidakpastian '
     'multimeter ikut dihitung dalam anggaran error saluran (B300).',
-    'Tabel 3–11 memberi rincian, metode pengukuran, prosedur, kriteria lulus, dan jumlah percobaan setiap spesifikasi, per kelompok.',
 ])
-h3v = h3s[4:]
-tabno = 3
-anchor = x
-groups = list(D.GROUPS.items())
-for gi, (g, gname) in enumerate(groups):
-    title = f'{g}. {gname}'
-    if gi < len(h3v):
-        hh = h3v[gi]
-        for r in list(hh.runs):
-            r._r.getparent().remove(r._r)
-        add_runs(hh, title)
-        clear_section(b, hh)
-    else:
-        hh = b.after(anchor, title, style='Heading 3')
-    rows = [('ID', 'Rincian (TA)', 'Prosedur pengujian', 'Metode / alat', 'Kriteria lulus', 'Perc.')]
-    for s in D.SPECS:
-        if s[1] == g:
-            rows.append((s[0], f'{s[2]}: {s[3]}', s[5], s[6], s[7], str(D.RUNS.get(s[0], 1))))
-    anchor = table(b, hh, f'Tabel {tabno} Verifikasi kelompok {title}', rows, [1.0, 3.6, 4.6, 2.4, 2.4, 1.4], size=7.5,
-                   align_center_cols=(0,))
-    tabno += 1
+for hh in h3s[4:]:
+    clear_section(b, hh)
+    b.drop(hh)
+rowsV = [('Kelompok', 'Instrumen (ketidakpastian)', 'Jumlah percobaan', 'Lulus jika (TA)'),
+         ('A waktu, G model kilang', 'logic analyzer 24 MHz (≈ 0,04 µs); log 10 Hz + skrip', '1 jam; 10 titik; 8 loop', 'persentil 99 atau semua titik ≤ batas'),
+         ('B saluran, D injeksi', 'multimeter 4½ digit (±0,05% + 2 digit)', '11 titik × 6 saluran; 5 bias', 'semua titik ≤ batas'),
+         ('C kinerja kendali, H dan I di model', 'log CV/MV + skrip analisis', '5 loop × 3; 3 skenario × 30 menit', 'semua loop ≤ batas; S41 = 0'),
+         ('E operasi, F fisik', 'stopwatch, meter daya DC, timbangan, termokopel', '3–30 kali', 'semua percobaan ≤ batas')]
+x = table(b, x, 'Tabel 3 Ringkasan verifikasi per kelompok', rowsV, [3.6, 5.0, 3.4, 3.4], size=8.5)
+paras(b, x, ['Rincian, metode pengukuran, prosedur, kriteria lulus, dan jumlah percobaan setiap spesifikasi S01–S45 ada di Lampiran A '
+             '(Tabel A1–A9). Validasi dengan pengguna direncanakan terpisah (Lampiran D).'])
+
+
+def app_verif(x):
+    tabno = 1
+    anchor = x
+
+    groups = list(D.GROUPS.items())
+    for gi, (g, gname) in enumerate(groups):
+        title = f'{g}. {gname}'
+        hh = b.after(anchor, f'**{title}**', keep_next=True)
+        rows = [('ID', 'Rincian (TA)', 'Prosedur pengujian', 'Metode / alat', 'Kriteria lulus', 'Perc.')]
+        for s in D.SPECS:
+            if s[1] == g:
+                rows.append((s[0], f'{s[2]}: {s[3]}', s[5], s[6], s[7], str(D.RUNS.get(s[0], 1))))
+        anchor = table(b, hh, f'Tabel A{tabno} Verifikasi kelompok {title}', rows, [1.0, 3.6, 4.6, 2.4, 2.4, 1.4], size=7.5,
+                       align_center_cols=(0,))
+        tabno += 1
+
+
+    return anchor
+
 
 # drop leftover template tables/captions in 2.3 (old Tabel 4/5) if any remain
 for t in list(d.tables):
@@ -188,13 +195,15 @@ for t in list(d.tables):
 # ------------------------------------------------------------------ 3 Lampiran
 h = heading(b, 'Lampiran', 1)
 clear_section(b, h)
-x = b.after(h, '**Lampiran A. Alasan dan sumber setiap spesifikasi**', keep_next=True)
+x = b.after(h, '**Lampiran A. Prosedur verifikasi setiap spesifikasi**', keep_next=True)
+x = app_verif(x)
+x = b.after(x, '**Lampiran B. Alasan dan sumber setiap spesifikasi**', keep_next=True)
 rowsA = [('ID', 'Alasan', 'Sumber atau [ASUMSI]')]
 for s in D.SPECS:
     rowsA.append((s[0], s[10], s[8]))
-x = table(b, x, 'Tabel A1 Alasan dan sumber spesifikasi', rowsA, [1.0, 9.6, 4.8], size=7.5, align_center_cols=(0,))
+x = table(b, x, 'Tabel B1 Alasan dan sumber spesifikasi', rowsA, [1.0, 9.6, 4.8], size=7.5, align_center_cols=(0,))
 
-x = b.after(x, '**Lampiran B. Perkiraan dampak (bukan spesifikasi)**', keep_next=True)
+x = b.after(x, '**Lampiran C. Perkiraan dampak (bukan spesifikasi)**', keep_next=True)
 x = paras(b, x, ['Angka berikut berasal dari model v10, bukan dari kilang, dan tidak diuji sebagai spesifikasi. Biaya operasi J adalah '
                  'biaya bahan bakar turbin gas untuk kompresor ditambah biaya emisi CO₂-nya [9], [21].'])
 rowsB = [('Besaran', 'Nilai dari model', 'Sumber'),
@@ -204,12 +213,12 @@ rowsB = [('Besaran', 'Nilai dari model', 'Sumber'),
          ('Rugi back-off + error ukur acak, T_LNG 0,4 K', 'maksimum 281,4 USD/jam (1,54% J*)', '[9]'),
          ('Rugi yang sama pada T_LNG 0,6 K', 'maksimum 417,2 USD/jam (2,29% J*)', '[9]'),
          ('Penghematan dari pengaturan komposisi refrigeran', '163,25 USD/jam (0,90% J*)', '[9]')]
-x = table(b, x, 'Tabel B1 Angka model sebagai masukan alat uji', rowsB, [6.2, 7.6, 1.6], size=8.5)
+x = table(b, x, 'Tabel C1 Angka model sebagai masukan alat uji', rowsB, [6.2, 7.6, 1.6], size=8.5)
 x = paras(b, x, ['Cara membacanya: bila alat uji menunjukkan bahwa rantai sinyal fisik menghasilkan error setara 0,6 K, bukan 0,4 K, kerugian '
                  'terburuk naik sekitar 136 USD/jam. Pada 8.000 jam operasi per tahun [ASUMSI], nilai maksimumnya sekitar 1,09 juta USD per '
                  'tahun, tanpa diskonto. Angka ini gambaran skala, bukan janji penghematan; hasil sebenarnya bergantung pada kilang dan SOP-nya.'])
 
-x = b.after(x, '**Lampiran C. Rencana validasi dengan pengguna**', keep_next=True)
+x = b.after(x, '**Lampiran D. Rencana validasi dengan pengguna**', keep_next=True)
 rowsC = [('Tingkat [4]', 'Kegiatan', 'Waktu'),
          ('Masalah', 'Pembimbing industri, sebagai pengguna peneliti kendali, menilai apakah alat uji ini berguna untuk menguji struktur '
                      'kendali sebelum diterapkan ke DCS. Jawabannya dicatat apa adanya.', 'pertanyaan dikirim 18 Des. 2026; menunggu jawaban'),
@@ -217,9 +226,9 @@ rowsC = [('Tingkat [4]', 'Kegiatan', 'Waktu'),
          ('Prototipe', 'Pengguna memuat satu struktur SOC, menjalankan 3 skenario, dan menilai apakah laporan kerugian menjawab '
                        'pertanyaannya', 'B500 (WBS 4.3)'),
          ('Lapangan', 'Tidak dilakukan: alat uji tidak tersambung ke kilang (target TRL 4)', 'di luar batas TA')]
-x = table(b, x, 'Tabel C1 Tingkat validasi', rowsC, [2.6, 9.0, 3.8], size=8.5)
+x = table(b, x, 'Tabel D1 Tingkat validasi', rowsC, [2.6, 9.0, 3.8], size=8.5)
 
-x = b.after(x, '**Lampiran D. Ketertelusuran B100 → B200 → B300 → B500**', keep_next=True)
+x = b.after(x, '**Lampiran E. Ketertelusuran B100 → B200 → B300 → B500**', keep_next=True)
 rowsD = [('Masalah → tujuan → kebutuhan → fungsi (B100)', 'Spesifikasi (B200)', 'Elemen desain (B300)')]
 for p_, o_, n_, f_ in D.B100:
     nid = n_.split(' ')[0]
@@ -228,7 +237,7 @@ for p_, o_, n_, f_ in D.B100:
     rowsD.append((f'{p_} → {o_} → {n_} → {f_}', ', '.join(ids), '; '.join(elems)))
 ids = [s[0] for s in D.SPECS if s[9] == 'Batasan']
 rowsD.append(('Batasan B100', ', '.join(ids), 'M6 daya; M1 enclosure'))
-x = table(b, x, 'Tabel D1 Matriks ketertelusuran', rowsD, [5.2, 4.2, 6.0], size=8)
+x = table(b, x, 'Tabel E1 Matriks ketertelusuran', rowsD, [5.2, 4.2, 6.0], size=8)
 paras(b, x, ['Setiap spesifikasi S01–S45 diverifikasi oleh uji T-S01…T-S45 di B500. Tidak ada kebutuhan tanpa spesifikasi, dan tidak ada '
              'spesifikasi tanpa asal.'])
 

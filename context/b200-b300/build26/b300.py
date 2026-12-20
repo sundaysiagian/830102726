@@ -150,14 +150,10 @@ x = paras(b, x, [
     '**Pembagian loop.** Loop tekanan pc1–pc3 (τ 0,92–1,19 s [9]) dijalankan board kilang sebagai bagian field, seperti pengendali '
     'lokal di kilang. Board pengendali menutup 5 loop suhu (superheat sh1–sh4 dan T_LNG), lapisan SOC, selektor, dan kendali rasio.',
     '**Antarmuka.** Empat sinyal ukur (T_LNG, superheat SR, tekanan discharge PR, daya motor LR) dan dua sinyal perintah lewat jalur '
-    'analog 0–3,0 V di dalam sistem 3,3 V; sisanya lewat UART 3,3 V TTL, 460,8 kbaud 8N1, full duplex, kabel 1 m (Tabel 4). Frame berisi '
+    'analog 0–3,0 V di dalam sistem 3,3 V; sisanya lewat UART 3,3 V TTL, 460,8 kbaud 8N1, full duplex, kabel 1 m (Lampiran C). Frame berisi '
     'header, nomor urut, jenis, panjang, data float32, dan CRC-16; batas umur frame 200 ms. Frame D1 (120 B) butuh 2,6 ms dan D2 (68 B) '
     '1,5 ms, keduanya < 5% periode scan.',
 ])
-rows = [('Kode', 'Sinyal', 'Arah', 'Jenis', 'Rentang', 'Laju')]
-for s in D.SIGNALS:
-    rows.append(s[:6])
-x = table(b, x, 'Tabel 4 Daftar sinyal dan antarmuka', rows, [1.0, 4.4, 2.6, 2.3, 3.7, 1.4], size=8)
 
 h = heading(b, 'Pemodelan Tingkah Laku Sistem', 2)
 clear_section(b, h)
@@ -170,17 +166,11 @@ x = paras(b, h, [
 ])
 x = figure(b, x, 'state.png', 'Gambar 4 State diagram pengelola mode (M3.5)')
 x = paras(b, x, [
-    '**Siklus board kilang (M2).** Board kilang memuat model dan konfigurasi, memeriksa hash, lalu setiap tick 50 ms membaca AO1–AO2 dan '
-    'D2, menghitung model dengan injeksi gangguan, menulis AI1–AI4, dan setiap 100 ms mengirim D1 (Gambar 5). Perhitungan yang melewati '
-    'tenggat dicatat; tiga kali berturut-turut membawa alat ke FAULT.',
-])
-x = figure(b, x, 'flow.png', 'Gambar 5 Diagram alir board kilang (M2)', width=7.0)
-x = paras(b, x, [
-    '**Urutan dalam satu siklus kendali (Gambar 6).** Scan board pengendali dipicu oleh frame D1 yang tiba tiap 100 ms, jadi data tidak '
+    '**Urutan dalam satu siklus kendali (Gambar 5).** Scan board pengendali dipicu oleh frame D1 yang tiba tiap 100 ms, jadi data tidak '
     'menunggu satu siklus scan penuh. Data valid sampai perintah keluar butuh 11,1 ms (S05 ≤ 100 ms). Umur frame diperiksa tiap 10 ms, '
     'sehingga dua frame hilang membawa pengendali ke BACKUP dalam ≤ 220 ms (S06 ≤ 300 ms).',
 ])
-x = figure(b, x, 'timing.png', 'Gambar 6 Urutan kejadian dalam satu siklus kendali 100 ms')
+x = figure(b, x, 'timing.png', 'Gambar 5 Urutan kejadian dalam satu siklus kendali 100 ms')
 x = paras(b, x, [
     '**Waktu sampling.** Loop cepat 100 ms: tunda terkecil loop yang ditutup pengendali θ = 0,28 s (sh3) [9]; dengan SIMC τc = θ [14], '
     'sampling menambah tunda ≈ Ts/2 = 50 ms (18% θ). Lapisan SOC dan rasio 1 s: τc lapisan atas ≥ 10 s, Ts = τc/10. Periode hitung model '
@@ -189,84 +179,32 @@ x = paras(b, x, [
     '≈ 10 + 48 + 25 + 50 ≈ 133 ms, sekitar 47% θ terkecil; karena itu PI disetel dengan θ_eff = θ + 0,13 s.',
 ])
 
-# component choices
-x = paras(b, x, ['**Pilihan board.** Bobot kriteria board diturunkan dengan cara yang sama dari baris spesifikasi. Untuk board kilang, '
-                 'S01 (waktu hitung model ≤ 10% Δt) adalah syarat gugur.'])
-crit = [c[0] for c in D.PCRIT]
-rows = [('Board kilang', 'S01', *crit, 'Skor')]
-rows.append(('Bobot', '', *[f(w, 2) for w in D.PW], '1,00'))
-for name, gate, sc, basis in D.PLANT:
-    rows.append((name, gate, *([str(v) for v in sc] if sc else ['–'] * 7), f(D.wsum(D.PW, sc), 2) if sc else 'gugur'))
-x = table(b, x, 'Tabel 5 Pemilihan board kilang', rows, [4.0, 2.8] + [0.95] * 7 + [1.95], size=8, align_center_cols=tuple(range(2, 10)))
-crit = [c[0] for c in D.BCRIT]
-rows = [('Board pengendali', *crit, 'Skor')]
-rows.append(('Bobot', *[f(w, 2) for w in D.BW], '1,00'))
-for name, sc, basis in D.CTRL:
-    rows.append((name, *[str(v) for v in sc], f(D.wsum(D.BW, sc), 2)))
-x = table(b, x, 'Tabel 6 Pemilihan board pengendali', rows, [5.8] + [1.25] * 6 + [2.1], size=8, align_center_cols=tuple(range(1, 8)))
 x = paras(b, x, [
-    'B0 akurasi model dinamik penuh; B1 periode Δt/scan; B2 daya; B3 waktu nyala; B4 file konfigurasi, rekaman, ponsel; B5 I/O; '
-    'B6 ukuran. Jetson Orin Nano Super (6 inti 1,7 GHz, 7–25 W [20]) dipilih sebagai board kilang, bersyarat sampai S01 diukur di PoC; '
-    'Raspberry Pi 3B dipakai hanya bila lulus S01. ESP32-DevKitC V4 dipilih sebagai board pengendali karena scan FreeRTOS yang '
-    'deterministik dan daya 0,3–0,5 W [17]; Linux tanpa patch real-time pada Pi atau Jetson tidak menjamin jitter.',
+    '**Pilihan komponen.** Jetson Orin Nano Super Developer Kit (milik tim) dipilih sebagai board kilang (skor 4,38), bersyarat sampai '
+    'S01 diukur di PoC; Raspberry Pi 3B dipakai hanya bila lulus S01. ESP32-DevKitC V4 dipilih sebagai board pengendali (4,49) karena '
+    'scan FreeRTOS yang deterministik. ADC 16 bit ADS1115 dan DAC 12 bit MCP4725 lulus S07 dan S08 secara hitungan; ADC internal ESP32 '
+    'gagal S07, dan MCP4728 gugur karena hanya bisa dibeli lewat impor. Kalibrasi 11 titik dijalankan tiap alat dinyalakan (Lampiran A).',
+    '**Verifikasi desain.** Anggaran error saluran ukur 3,24 mV atau 0,11% rentang (batas S07 1%, cadangan ≈ 9×); latensi frame valid '
+    'sampai perintah 11,1 ms (S05 ≤ 100 ms); daya maksimum 26,0 W (S30 ≤ 30 W); enclosure 250 × 190 × 80 mm dan massa ≈ 1,11 kg '
+    '(S31, S32). Dengan konveksi alami saja, suhu dalam enclosure naik ≈ 18 K, di atas S36 TA 15 K, sehingga aliran udara kipas board '
+    'kilang diperlukan. Rinciannya ada di Lampiran B, dan daftar sinyal, diagram alir board kilang, serta peta pin di Lampiran C.',
 ])
-rows = [('Pilihan konverter', 'Data dari datasheet', 'Hasil terhadap S07, S08 (TA)')] + [tuple(c) for c in D.CONV]
-x = table(b, x, 'Tabel 7 Pemilihan konverter', rows, [4.8, 7.4, 3.2], size=8)
-x = paras(b, x, [
-    'ADC 16 bit ADS1115 dipakai di sisi penerima dan DAC 12 bit MCP4725 (satu modul per sinyal) di sisi pengirim. MCP4728 gugur karena '
-    'hanya bisa dibeli lewat impor. Gain error MCP4725 (±2% maks.) melewati S07 sebelum kalibrasi, sehingga kalibrasi 11 titik wajib '
-    'dijalankan tiap alat dinyalakan. Error yang tersisa setelah kalibrasi justru bagian dari efek yang diukur alat uji.',
-])
-
-# error and latency budgets
-rows = [('Sumber error (saluran ukur, rentang 3,0 V)', 'Dasar', 'mV')]
-for name, basis, mv in D.ERRB:
-    rows.append((name, basis, f(mv, 2)))
-dsum = sum(e[2] for e in D.ERRB[:-1])
-rows.append(('**Jumlah kasus terburuk (desain / dengan multimeter)**', '', f'{f(dsum, 2)} / {f(dsum + D.ERRB[-1][2], 2)}'))
-x = table(b, x, 'Tabel 8 Anggaran error saluran ukur (S07)', rows, [7.6, 5.8, 2.0], size=8, align_center_cols=(2,))
-x = paras(b, x, [
-    f'Batas S07 TA 1% rentang = 30 mV; desain {f(dsum, 2)} mV ({f(100 * dsum / 3000, 2)}% rentang), cadangan ≈ 9× (≈ 6× bila '
-    'ketidakpastian multimeter ikut dihitung). S07 Ideal 0,1% = 3 mV belum tercapai: drift VDD sebagai referensi DAC paling besar, '
-    'sehingga kolom Ideal memerlukan referensi tegangan terpisah dan multimeter 6½ digit.',
-])
-rows = [('Latensi S05 (frame valid → perintah)', 'ms')] + [(n, f(v, 1)) for n, v in D.LATB]
-rows.append(('**Jumlah (TA ≤ 100 ms)**', f(sum(v for _, v in D.LATB), 1)))
-x = table(b, x, 'Tabel 9 Anggaran latensi', rows, [12.4, 3.0], size=8.5, align_center_cols=(1,))
-
-# power, size, mass
-rows = [('Bagian', 'Rel', 'Tipikal (W)', 'Maks. (W)', 'Sumber')]
-for name, ty, mx, rail, src in D.POWER:
-    rows.append((name, rail, f(ty, 3), f(mx, 3), src))
-rows.append(('**Total**', '', f(sum(p[1] for p in D.POWER), 1), f(sum(p[2] for p in D.POWER), 1), 'S30: TA ≤ 30 W, Ideal ≤ 20 W'))
-x = table(b, x, 'Tabel 10 Anggaran daya', rows, [5.0, 1.3, 1.7, 1.7, 5.7], size=8, align_center_cols=(1, 2, 3))
-mass = sum(m for _, m in D.MASS)
-x = paras(b, x, [
-    'Maksimum 26,0 W memenuhi S30 TA; S30 Ideal ≤ 20 W hanya tercapai pada mode 15 W board kilang bila S01 tetap lulus, dan hal ini '
-    'diputuskan di PoC. Di dalam enclosure hanya ada 19 V, 5 V, dan 3,3 V DC, semuanya tegangan ekstra-rendah [27]; kedua adaptor '
-    'bersertifikat berada di luar enclosure (S33, S34). Konektor berbeda jenis untuk 19 V, 5 V, analog, dan UART mencegah salah pasang.',
-    f'Enclosure ABS 250 × 190 × 80 mm [ASUMSI] memuat board kilang 100 × 79 × 21 mm [29] dan memenuhi S31 TA. Massa perkiraan '
-    f'{f(mass / 1000, 2)} kg [ASUMSI, ditimbang di B400] memenuhi S32. Dengan konveksi alami lewat lubang ventilasi saja, suhu udara '
-    'di dalam naik ≈ 18 K, di atas S36 TA 15 K; batas itu hanya terpenuhi dengan aliran udara kipas board kilang (≈ 8,6 m³/jam untuk '
-    'ΔT 10 K) atau kipas 5 V tambahan, dan diukur di uji S36 [30].',
-])
-x = figure(b, x, 'enclosure.png', 'Gambar 7 Tata letak modul di dalam enclosure', width=10.0)
 
 # ------------------------------------------------------------------ 4 Jadwal
 h = heading(b, 'Jadwal Pengerjaan', 1)
 clear_section(b, h)
 crit_path = [k for k, v in cp.items() if v[4] <= 1 and k not in ('1.1', '2.1', '3.5', '3.4.1')]
 x = paras(b, h, [
-    'Gambar 8 memuat rencana implementasi dan pengujian sampai akhir Tugas Akhir II. Minggu L1–L4 adalah libur semester '
+    'Gambar 6 memuat rencana implementasi dan pengujian sampai akhir Tugas Akhir II. Minggu L1–L4 adalah libur semester '
     '(21 Des. 2026–11 Jan. 2027); W1 EL4091 = 18 Jan. 2027 [ASUMSI]. Penanggung jawab: B = Bennaya, Y = Yoga. Monev B400 di W7, Monev '
     'B500 di W14, dan B-series ditandatangani di W16 [4]. Libur Idulfitri (≈ 9 Mar. 2027, W8) menambah satu minggu pada tugas yang '
     'melewatinya [34].',
 ])
-x = figure(b, x, 'gantt.png', 'Gambar 8 Gantt chart sampai B500')
+x = figure(b, x, 'gantt.png', 'Gambar 6 Gantt chart sampai B500')
 x = paras(b, x, [
     'Jalur kritis (float ≤ 1 minggu): 2.2 → 3.1 → 3.2 → 3.7 → 3.8 → 3.9 → 4.1.1 → 4.1.2 → 4.4 → 5.1 → 5.2. PCB baru dipesan setelah PoC '
     'rantai sinyal lulus (3.1 bergantung pada 2.2). Bila PCB baru tiba setelah 4 minggu, float jalur kritis habis; mitigasinya adalah '
-    'rantai sinyal sementara di PCB lubang (Lampiran C).',
+    'rantai sinyal sementara di PCB lubang (Lampiran E).',
 ])
 rows = [('Proof of concept', 'Setup uji', 'Kriteria lulus', 'Kapan'),
         ('Demonstrasi end-to-end: 1 loop tertutup (T_LNG)', 'board kilang → DAC → kabel → ADC → board pengendali → perintah → board kilang',
@@ -275,52 +213,142 @@ rows = [('Proof of concept', 'Setup uji', 'Kriteria lulus', 'Kapan'),
         ('Rantai sinyal 1 kanal (S07, S08)', 'DAC → buffer → kabel 1 m → RC → ADC; multimeter, 11 titik', 'error ≤ 1% rentang setelah kalibrasi', 'L2–L3'),
         ('Link UART, frame D1 (S05, S12)', 'kabel twisted pair 1 m, log 1 jam', 'frame rusak ≤ 0,1%; D1 ≈ 2,6 ms', 'L4'),
         ('Waktu nyala board kilang (S23)', 'stopwatch, diulang 10 kali', '≤ 120 s', 'L2')]
-table(b, x, 'Tabel 11 Rencana proof of concept', rows, [4.2, 5.2, 4.6, 1.4], size=8)
+table(b, x, 'Tabel 4 Rencana proof of concept', rows, [4.2, 5.2, 4.6, 1.4], size=8)
+
+def app_boards(x):
+    # component choices
+    x = paras(b, x, ['**Pilihan board.** Bobot kriteria board diturunkan dengan cara yang sama dari baris spesifikasi. Untuk board kilang, '
+                     'S01 (waktu hitung model ≤ 10% Δt) adalah syarat gugur.'])
+    crit = [c[0] for c in D.PCRIT]
+    rows = [('Board kilang', 'S01', *crit, 'Skor')]
+    rows.append(('Bobot', '', *[f(w, 2) for w in D.PW], '1,00'))
+    for name, gate, sc, basis in D.PLANT:
+        rows.append((name, gate, *([str(v) for v in sc] if sc else ['–'] * 7), f(D.wsum(D.PW, sc), 2) if sc else 'gugur'))
+    x = table(b, x, 'Tabel A1 Pemilihan board kilang', rows, [4.0, 2.8] + [0.95] * 7 + [1.95], size=8, align_center_cols=tuple(range(2, 10)))
+    crit = [c[0] for c in D.BCRIT]
+    rows = [('Board pengendali', *crit, 'Skor')]
+    rows.append(('Bobot', *[f(w, 2) for w in D.BW], '1,00'))
+    for name, sc, basis in D.CTRL:
+        rows.append((name, *[str(v) for v in sc], f(D.wsum(D.BW, sc), 2)))
+    x = table(b, x, 'Tabel A2 Pemilihan board pengendali', rows, [5.8] + [1.25] * 6 + [2.1], size=8, align_center_cols=tuple(range(1, 8)))
+    x = paras(b, x, [
+        'B0 akurasi model dinamik penuh; B1 periode Δt/scan; B2 daya; B3 waktu nyala; B4 file konfigurasi, rekaman, ponsel; B5 I/O; '
+        'B6 ukuran. Jetson Orin Nano Super (6 inti 1,7 GHz, 7–25 W [20]) dipilih sebagai board kilang, bersyarat sampai S01 diukur di PoC; '
+        'Raspberry Pi 3B dipakai hanya bila lulus S01. ESP32-DevKitC V4 dipilih sebagai board pengendali karena scan FreeRTOS yang '
+        'deterministik dan daya 0,3–0,5 W [17]; Linux tanpa patch real-time pada Pi atau Jetson tidak menjamin jitter.',
+    ])
+    rows = [('Pilihan konverter', 'Data dari datasheet', 'Hasil terhadap S07, S08 (TA)')] + [tuple(c) for c in D.CONV]
+    x = table(b, x, 'Tabel A3 Pemilihan konverter', rows, [4.8, 7.4, 3.2], size=8)
+    x = paras(b, x, [
+        'ADC 16 bit ADS1115 dipakai di sisi penerima dan DAC 12 bit MCP4725 (satu modul per sinyal) di sisi pengirim. MCP4728 gugur karena '
+        'hanya bisa dibeli lewat impor. Gain error MCP4725 (±2% maks.) melewati S07 sebelum kalibrasi, sehingga kalibrasi 11 titik wajib '
+        'dijalankan tiap alat dinyalakan. Error yang tersisa setelah kalibrasi justru bagian dari efek yang diukur alat uji.',
+    ])
+
+    return x
+
+
+def app_budgets(x):
+    # error and latency budgets
+    rows = [('Sumber error (saluran ukur, rentang 3,0 V)', 'Dasar', 'mV')]
+    for name, basis, mv in D.ERRB:
+        rows.append((name, basis, f(mv, 2)))
+    dsum = sum(e[2] for e in D.ERRB[:-1])
+    rows.append(('**Jumlah kasus terburuk (desain / dengan multimeter)**', '', f'{f(dsum, 2)} / {f(dsum + D.ERRB[-1][2], 2)}'))
+    x = table(b, x, 'Tabel B1 Anggaran error saluran ukur (S07)', rows, [7.6, 5.8, 2.0], size=8, align_center_cols=(2,))
+    x = paras(b, x, [
+        f'Batas S07 TA 1% rentang = 30 mV; desain {f(dsum, 2)} mV ({f(100 * dsum / 3000, 2)}% rentang), cadangan ≈ 9× (≈ 6× bila '
+        'ketidakpastian multimeter ikut dihitung). S07 Ideal 0,1% = 3 mV belum tercapai: drift VDD sebagai referensi DAC paling besar, '
+        'sehingga kolom Ideal memerlukan referensi tegangan terpisah dan multimeter 6½ digit.',
+    ])
+    rows = [('Latensi S05 (frame valid → perintah)', 'ms')] + [(n, f(v, 1)) for n, v in D.LATB]
+    rows.append(('**Jumlah (TA ≤ 100 ms)**', f(sum(v for _, v in D.LATB), 1)))
+    x = table(b, x, 'Tabel B2 Anggaran latensi', rows, [12.4, 3.0], size=8.5, align_center_cols=(1,))
+
+    # power, size, mass
+    rows = [('Bagian', 'Rel', 'Tipikal (W)', 'Maks. (W)', 'Sumber')]
+    for name, ty, mx, rail, src in D.POWER:
+        rows.append((name, rail, f(ty, 3), f(mx, 3), src))
+    rows.append(('**Total**', '', f(sum(p[1] for p in D.POWER), 1), f(sum(p[2] for p in D.POWER), 1), 'S30: TA ≤ 30 W, Ideal ≤ 20 W'))
+    x = table(b, x, 'Tabel B3 Anggaran daya', rows, [5.0, 1.3, 1.7, 1.7, 5.7], size=8, align_center_cols=(1, 2, 3))
+    mass = sum(m for _, m in D.MASS)
+    x = paras(b, x, [
+        'Maksimum 26,0 W memenuhi S30 TA; S30 Ideal ≤ 20 W hanya tercapai pada mode 15 W board kilang bila S01 tetap lulus, dan hal ini '
+        'diputuskan di PoC. Di dalam enclosure hanya ada 19 V, 5 V, dan 3,3 V DC, semuanya tegangan ekstra-rendah [27]; kedua adaptor '
+        'bersertifikat berada di luar enclosure (S33, S34). Konektor berbeda jenis untuk 19 V, 5 V, analog, dan UART mencegah salah pasang.',
+        f'Enclosure ABS 250 × 190 × 80 mm [ASUMSI] memuat board kilang 100 × 79 × 21 mm [29] dan memenuhi S31 TA. Massa perkiraan '
+        f'{f(mass / 1000, 2)} kg [ASUMSI, ditimbang di B400] memenuhi S32. Dengan konveksi alami lewat lubang ventilasi saja, suhu udara '
+        'di dalam naik ≈ 18 K, di atas S36 TA 15 K; batas itu hanya terpenuhi dengan aliran udara kipas board kilang (≈ 8,6 m³/jam untuk '
+        'ΔT 10 K) atau kipas 5 V tambahan, dan diukur di uji S36 [30].',
+    ])
+    x = figure(b, x, 'enclosure.png', 'Gambar B1 Tata letak modul di dalam enclosure', width=10.0)
+
+    return x
+
+
+def app_signals(x):
+    rows = [('Kode', 'Sinyal', 'Arah', 'Jenis', 'Rentang', 'Laju')]
+    for s in D.SIGNALS:
+        rows.append(s[:6])
+    x = table(b, x, 'Tabel C1 Daftar sinyal dan antarmuka', rows, [1.0, 4.4, 2.6, 2.3, 3.7, 1.4], size=8)
+    x = paras(b, x, [
+        '**Siklus board kilang (M2).** Board kilang memuat model dan konfigurasi, memeriksa hash, lalu setiap tick 50 ms membaca AO1–AO2 dan '
+        'D2, menghitung model dengan injeksi gangguan, menulis AI1–AI4, dan setiap 100 ms mengirim D1 (Gambar C1). Perhitungan yang melewati '
+        'tenggat dicatat; tiga kali berturut-turut membawa alat ke FAULT.',
+    ])
+    x = figure(b, x, 'flow.png', 'Gambar C1 Diagram alir board kilang (M2)', width=7.0)
+    return x
+
 
 # ------------------------------------------------------------------ 5 Lampiran
 h = heading(b, 'Lampiran', 1)
 clear_section(b, h)
-x = b.after(h, '**Lampiran A. Daftar bahan (BOM) dan biaya**', keep_next=True)
+x = b.after(h, '**Lampiran A. Pemilihan board dan konverter**', keep_next=True)
+x = app_boards(x)
+x = b.after(x, '**Lampiran B. Anggaran error, latensi, daya, dan enclosure**', keep_next=True)
+x = app_budgets(x)
+x = b.after(x, '**Lampiran C. Daftar sinyal, diagram alir board kilang, dan peta pin**', keep_next=True)
+x = app_signals(x)
+rows = [('Board', 'Pin', 'Fungsi')] + [tuple(p) for p in D.PINS]
+x = table(b, x, 'Tabel C2 Peta pin', rows, [1.8, 4.4, 9.2], size=8)
+x = paras(b, x, ['Pin strapping ESP32 (GPIO0, 2, 5, 12, 15) tidak dipakai. Pinmux I2C dan UART di board kilang [ASUMSI] dipastikan di '
+                 'WBS 2.1. Ketiga perangkat I2C di tiap bus memakai alamat berbeda.'])
+
+x = b.after(x, '**Lampiran D. Daftar bahan (BOM) dan biaya**', keep_next=True)
 rows = [('Butir', 'Jml', 'Harga satuan', 'Subtotal', 'Waktu tunggu', 'Sumber')]
 for name, cat, q, pr, src, lead, unit in D.BOM:
     rows.append((name, str(q), D.rp(pr), D.rp(q * pr), lead, src))
 rows.append(('Subtotal', '', '', D.rp(sub), '', ''))
 rows.append(('Dana kontingensi 10% [ASUMSI]', '', '', D.rp(cont), '', 'komponen rusak, ongkos kirim'))
 rows.append(('**Total anggaran tunai**', '', '', f'**{D.rp(total)}**', '', f'batas Rp1.500.000, sisa {D.rp(D.CASH_CAP - total)}'))
-x = table(b, x, 'Tabel A1 Daftar bahan', rows, [5.2, 0.8, 1.9, 1.9, 1.7, 3.9], size=7.5, align_center_cols=(1,))
+x = table(b, x, 'Tabel D1 Daftar bahan', rows, [5.2, 0.8, 1.9, 1.9, 1.7, 3.9], size=7.5, align_center_cols=(1,))
 x = paras(b, x, [
     'Harga tanpa label dicek di toko daring pada 19 Des. 2026; harga bertanda [ASUMSI] adalah perkiraan tim dan dipastikan saat memesan. '
     'Bila harga ADC dan DAC naik dua kali, total menjadi Rp1.441.100, masih di bawah batas. Bila harga PCB naik dua kali, total '
     'Rp1.511.500; mitigasinya M4 dan M5 digabung dalam satu PCB. Biaya pengembangan termasuk tenaga kerja ada di B100: Rp37,41 juta [1].',
 ])
 rows = [('Kode', 'Komponen', 'Toko', 'Tautan')] + [tuple(r) for r in D.BOMLINKS]
-x = table(b, x, 'Tabel A2 Tempat membeli komponen (dicek 19 Des. 2026)', rows, [1.0, 3.6, 2.8, 8.0], size=7)
+x = table(b, x, 'Tabel D2 Tempat membeli komponen (dicek 19 Des. 2026)', rows, [1.0, 3.6, 2.8, 8.0], size=7)
 
-x = b.after(x, '**Lampiran B. Peta pin**', keep_next=True)
-rows = [('Board', 'Pin', 'Fungsi')] + [tuple(p) for p in D.PINS]
-x = table(b, x, 'Tabel B1 Peta pin', rows, [1.8, 4.4, 9.2], size=8)
-x = paras(b, x, ['Pin strapping ESP32 (GPIO0, 2, 5, 12, 15) tidak dipakai. Pinmux I2C dan UART di board kilang [ASUMSI] dipastikan di '
-                 'WBS 2.1. Ketiga perangkat I2C di tiap bus memakai alamat berbeda.'])
-
-x = b.after(x, '**Lampiran C. Risiko proyek dan DFMEA**', keep_next=True)
+x = b.after(x, '**Lampiran E. Risiko proyek dan DFMEA**', keep_next=True)
 rows = [('Risiko', 'P', 'D', 'P×D', 'Pemicu', 'Mitigasi', 'PJ')]
 for r_, p_, i_, trig, mit, pj in D.RISKS:
     rows.append((r_, str(p_), str(i_), str(p_ * i_), trig, mit, pj))
-x = table(b, x, 'Tabel C1 Risiko proyek (P = peluang, D = dampak, skala 1–5 [ASUMSI])', rows,
+x = table(b, x, 'Tabel E1 Risiko proyek (P = peluang, D = dampak, skala 1–5 [ASUMSI])', rows,
           [3.4, 0.6, 0.6, 0.9, 3.8, 5.4, 0.7], size=7.5, align_center_cols=(1, 2, 3, 6))
 rows = [('Modul', 'Mode gagal', 'Efek', 'S', 'O', 'D', 'Kendali / aksi')] + [tuple(r) for r in D.DFMEA]
-x = table(b, x, 'Tabel C2 DFMEA ringkas (peringkat ilustratif [ASUMSI])', rows, [1.1, 3.4, 3.0, 0.6, 0.6, 0.6, 6.1], size=7.5,
+x = table(b, x, 'Tabel E2 DFMEA ringkas (peringkat ilustratif [ASUMSI])', rows, [1.1, 3.4, 3.0, 0.6, 0.6, 0.6, 6.1], size=7.5,
           align_center_cols=(0, 3, 4, 5))
 x = paras(b, x, ['Batas produk: target TRL 4 setelah demonstrasi di lab; offline, tidak tersambung ke kilang dan tidak memakai data kilang; '
                  'model dinamik mendekati v10 dengan error yang dibatasi S37–S38; tanpa sertifikasi. Alat selalu berlabel konsep dan tidak '
                  'dipakai untuk keputusan operasi kilang.'])
 
-x = b.after(x, '**Lampiran D. Ketertelusuran spesifikasi ke desain**', keep_next=True)
+x = b.after(x, '**Lampiran F. Ketertelusuran spesifikasi ke desain**', keep_next=True)
 rows = [('Kelompok spesifikasi', 'Spesifikasi', 'Elemen desain')]
 for g, gname in D.GROUPS.items():
     ids = [s[0] for s in D.SPECS if s[1] == g]
     rows.append((f'{g}. {gname}', ', '.join(ids), D.ELEM[g]))
-table(b, x, 'Tabel D1 Spesifikasi B200 dan elemen desain B300', rows, [5.0, 5.0, 5.4], size=8)
+table(b, x, 'Tabel F1 Spesifikasi B200 dan elemen desain B300', rows, [5.0, 5.0, 5.4], size=8)
 
 b.cite(REFS, ref_anchor, size=9)
 fix_headers(b, 'B300-TA2627.01.038', '002')
