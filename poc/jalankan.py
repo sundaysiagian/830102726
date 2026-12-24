@@ -77,6 +77,9 @@ def main():
             if k is None:
                 continue
             if k == 0 and terbuka:                          # diminta berhenti
+                for y in semua:                             # jangan sisakan pengendali lama untuk demo berikutnya
+                    if y.p.poll() is None:
+                        y.p.terminate()
                 tulis('Demo berhenti.')
                 time.sleep(2)
                 return
