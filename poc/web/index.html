@@ -35,7 +35,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:10px;padding:10p
 .tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--garis);border-radius:3px;padding:4px 8px;font-size:12px;box-shadow:0 1px 4px #0002;white-space:pre;display:none;z-index:2;font-variant-numeric:tabular-nums}
 .baris{display:grid;grid-template-columns:104px 1fr;gap:6px;align-items:center;margin:5px 0}
 .baris label{font-size:13px}.tb{display:flex;gap:4px}
-button{font:inherit;font-size:13px;flex:1;min-width:0;padding:4px 4px;border:1px solid #a9a9a9;border-radius:3px;background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap}
+button{font:inherit;font-size:13px;flex:1;min-width:0;padding:4px 2px;border:1px solid #a9a9a9;border-radius:3px;background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap}
 button:hover:not(:disabled){background:#eef0f2}button:disabled{opacity:.4;cursor:default}
 button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 button:focus-visible{outline:2px solid var(--biru);outline-offset:1px}
@@ -44,7 +44,7 @@ hr{border:0;border-top:1px solid var(--garis);margin:7px 0}
 footer{background:#fff;border-top:1px solid var(--garis);padding:7px 16px;display:grid;grid-template-columns:repeat(4,auto) 1fr;gap:26px;font-size:13px;align-items:center}
 footer div span{display:block;color:var(--ink2);font-size:12px}footer b{font-variant-numeric:tabular-nums}
 .ok::before{content:"✓ ";color:var(--hijau);font-weight:700}.blm::before{content:"○ ";color:var(--ink2)}.gagal::before{content:"✗ ";color:var(--merah);font-weight:700}
-footer .waktu{text-align:right;color:var(--ink2);font-size:12px}
+footer>div{white-space:nowrap}footer .waktu{text-align:right;color:var(--ink2);font-size:12px}
 </style></head><body>
 <header><b>Proof of Concept (PoC): satu loop tertutup suhu LNG (T_LNG)</b><span>TA2627.01.038 · LNG Control</span></header>
 <div class="lingkup"><b>Nilai proses berasal dari model kilang, bukan pengukuran.</b> <span id="lingkup"></span></div>
@@ -62,7 +62,7 @@ footer .waktu{text-align:right;color:var(--ink2);font-size:12px}
 </div>
 <div class="kol kanan">
  <div class="p"><h2>Pengendali</h2>
-  <div class="baris"><label>Mode</label><div class="tb"><button data-a="mode" id="bm">AUTO</button><button data-a="konfirmasi" id="bk" style="flex:1.45">Konfirmasi</button><button data-a="reset" id="br">Reset</button></div></div>
+  <div class="baris"><label>Mode</label><div class="tb"><button data-a="mode" id="bm" style="flex:1.2">AUTO</button><button data-a="konfirmasi" id="bk" style="flex:1.45">Konfirmasi</button><button data-a="reset" id="br">Reset</button></div></div>
   <div class="baris"><label>Perintah manual</label><div class="tb"><button data-a="mv" data-v="-1" class="mv">−1 MW</button><button data-a="mv" data-v="1" class="mv">+1 MW</button></div></div>
   <div class="baris"><label>Setpoint</label><div class="tb" id="sp"><button data-a="sp" data-v="-155.4">−155,4</button><button data-a="sp" data-v="-156.4">−156,4 °C</button></div></div>
   <hr><h2>Gangguan proses</h2>
@@ -148,5 +148,7 @@ function gambar(){if(!S||!R.length)return;
   [{y:S.sp,c:v('--ink'),d:[2,3],n:'setpoint'},{y:S.batas,c:v('--merah'),n:'batas '+f(S.batas,0)}],1.2,1);
  graf('g2',[{i:5,c:v('--biru'),n:'perintah'}],[],4,0)}
 for(const id of['g1','g2']){$(id).addEventListener('mousemove',e=>{arah[id]=e.offsetX;gambar()});$(id).addEventListener('mouseleave',()=>{arah[id]=null;gambar()})}
-addEventListener('resize',gambar);setInterval(ambil,200);ambil();
+/* tata letak dirancang untuk 1366 × 690; di layar yang lebih kecil (skala Windows 125–150%) seluruh halaman diperkecil */
+function pas(){const z=Math.min(1,innerWidth/1366,innerHeight/690);document.body.style.zoom=z;document.body.style.height=innerHeight/z+'px';gambar()}
+addEventListener('resize',pas);pas();setInterval(ambil,200);ambil();
 </script></body></html>
