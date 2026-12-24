@@ -36,12 +36,15 @@ def main(port=8791):
     s = ctypes.create_string_buffer(lib.kd_ukuran())
     jam = JAM(us)
     buf = ctypes.create_string_buffer(1024)
-    print('BOARD PENGENDALI (versi laptop)\nProses ini terpisah dari model kilang. Menutup jendela ini = board pengendali mati.\n')
+    print('BOARD PENGENDALI (versi laptop)\nProses ini terpisah dari model kilang.\n')
+    terakhir = time.monotonic()
     while True:
         lib.kd_mulai(s, ctypes.c_uint32(us()))
         try:
             c = socket.create_connection(('127.0.0.1', port), timeout=1.0)
         except OSError:
+            if time.monotonic() - terakhir > 30:           # model kilang dihentikan
+                return
             time.sleep(0.3)
             continue
         c.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
@@ -68,6 +71,7 @@ def main(port=8791):
             pass
         finally:
             c.close()
+            terakhir = time.monotonic()
         print('sambungan ke model kilang putus, mencoba lagi')
 
 

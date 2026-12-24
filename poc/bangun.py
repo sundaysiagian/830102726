@@ -70,6 +70,7 @@ def main():
     shutil.copy(a.esp32, ap_ / 'esp32' / 'poc_kendali_esp32.bin')
     for nama, isi in (('1 MULAI DEMO.bat', 'jalankan.py'), ('2 PERIKSA DEMO.bat', 'periksa.py'),
                       ('3 MULAI DEMO ESP32.bat', 'jalankan.py --esp32'),
+                      ('4 HENTIKAN DEMO.bat', 'jalankan.py --berhenti'),
                       ('PASANG KE ESP32 (sekali saja).bat', '-m esptool --chip esp32 --baud 460800 write_flash 0x0 '
                        'esp32\\poc_kendali_esp32.bin\r\npause')):
         (out / nama).write_bytes(BAT.format(isi).encode())

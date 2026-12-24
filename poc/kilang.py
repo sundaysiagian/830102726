@@ -6,6 +6,7 @@
 import argparse
 import csv
 import json
+import os
 import re
 import socket
 import sys
@@ -318,6 +319,9 @@ class Demo:
                 self.putus = bool(nilai)
                 self.t_putus = time.perf_counter() if nilai else None
                 self.catat('Kabel data ' + ('diputus' if nilai else 'disambung'))
+            elif nama == 'berhenti':
+                self.fh.flush()
+                threading.Timer(0.3, os._exit, [0]).start()
             else:
                 return False
         return True
@@ -384,7 +388,12 @@ def server(demo, port):
                 ok = False
             self.balas(b'{}', 'application/json', 200 if ok else 400)
 
-    s = ThreadingHTTPServer(('127.0.0.1', port), H)
+    class Server(ThreadingHTTPServer):
+        def handle_error(self, request, client_address):
+            if not isinstance(sys.exc_info()[1], ConnectionError):   # browser menutup tab: biasa
+                super().handle_error(request, client_address)
+
+    s = Server(('127.0.0.1', port), H)
     s.daemon_threads = True
     threading.Thread(target=s.serve_forever, daemon=True).start()
 

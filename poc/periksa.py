@@ -38,6 +38,7 @@ def ke_auto():
         aksi('reset')
     if not tunggu('MANUAL', 5):
         return False
+    time.sleep(0.5)                 # AUTO baru diterima bila data yang masuk masih segar
     aksi('mode')
     return tunggu('AUTO', 2)
 
@@ -46,7 +47,7 @@ def main():
     try:
         data()
     except OSError:
-        print('Demo belum dibuka. Jalankan MULAI-DEMO dulu.')
+        print('Demo belum dibuka. Jalankan 1 MULAI DEMO dulu.')
         return 1
     for n, v in (('kabel', 0), ('bias', 0), ('noise', 0), ('macet', 0), ('gas', 1.0), ('sp', -155.4)):
         aksi(n, v)
@@ -54,7 +55,7 @@ def main():
     time.sleep(20)
     d = data()
     cek('AUTO bertahan 20 s', d['mode'] == 'AUTO' and d['auto_s'] >= 19)
-    cek('waktu hitung model <= 5 ms', d['hitung'][1] <= 5, 'persentil 99 = %.1f ms' % d['hitung'][1])
+    cek('model mengejar waktu nyata (hitungan <= 25 ms dari 50 ms)', d['hitung'][1] <= 25 and d['telat'] <= 5, 'persentil 99 = %.1f ms, terlambat %d kali' % (d['hitung'][1], d['telat']))
     cek('perintah kembali <= 100 ms', d['rtt'][1] <= 100, 'persentil 99 = %.1f ms' % d['rtt'][1])
     aksi('kabel', 1)
     ok = tunggu('BACKUP', 1)
