@@ -59,6 +59,7 @@ Risvan's 12 steps, Peng-Robinson. This file holds the website rules.
 - `optim/`     equation-oriented models (CasADi + IPOPT, Python). `vh2015/` = reference cycle,
               `mfc/` = MFC on the J&S basis (required by the equipment code 01/02).
 - `equipment/` Pak Risvan's 12 steps per equipment (01, 02, 04, 05 done).
+- `poc/`     seminar PoC demo: plant model and controller as two processes, ESP32 firmware, Windows package (`poc/README.md`).
 - `reference/` third-party code: Verheyleweghen 2015 MATLAB model (note in
               context/papers/verheyleweghen-2015-code.md).
 - `submissions/` submitted B100 (002) and its Monev slides. B200 rev 001 (scenario-based,
