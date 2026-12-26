@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat
 sys.path.insert(0, os.path.join(ROOT, 'context', 'b200-b300', 'deck18')); sys.path.insert(0, os.path.join(ROOT, 'hardware', 'build'))
 from lib import *
 from data import *
-DRAFT = int(sys.argv[1]) if len(sys.argv) > 1 else 26
+DRAFT = int(sys.argv[1]) if len(sys.argv) > 1 else 27
 
 prs = Presentation(os.path.join(ROOT, 'submissions', 'b200-b300-draf-06.pptx'))
 ids_ = prs.slides._sldIdLst
@@ -15,11 +15,11 @@ for sid in list(ids_)[1:]:
     prs.part.drop_rel(sid.rId); ids_.remove(sid)
 LAY = prs.slide_layouts[0]
 n = [1]
-MOVED = {"Analisis batasan", "Alternatif solusi", "Waktu alat uji dan sistem kendali", "Saluran sinyal", "Kinerja sistem kendali dan injeksi gangguan sinyal",
-         "Pengoperasian dan rekaman data", "Fisik, daya, dan lingkungan", "Model kilang, kinerja di model, dan gangguan proses", "Kebutuhan fungsional tiap modul",
-         "DFD level 2: board pengendali (M3)", "Dekomposisi M2, M4, M5, M6 dan diagram alir M2", "State diagram pengelola mode (M3.5)",
+MOVED = {"Waktu alat uji dan sistem kendali", "Saluran sinyal", "Kinerja sistem kendali dan injeksi gangguan sinyal",
+         "Pengoperasian dan rekaman data", "Fisik, daya, dan lingkungan", "Model kilang, kinerja di model, dan gangguan proses",
+         "DFD level 2: board pengendali (M3)", "Dekomposisi M2, M4, M5, M6 dan diagram alir M2",
          "Urutan kejadian dalam satu siklus kendali 100 ms", "Daftar sinyal dan antarmuka", "Daya, termal, ukuran, massa, dan enclosure",
-         "Keselamatan, keandalan, dan standar", "Ekonomi dan kemudahan produksi", "Rencana uji dan validasi", "Matriks ketertelusuran", "Struktur rincian kerja (WBS)"}
+         "Keselamatan, keandalan, dan standar", "Ekonomi dan kemudahan produksi", "Rencana uji dan validasi", "Struktur rincian kerja (WBS)"}
 META = []   # (slide, original number, label, title, moved)
 def F(section, label, title, sources):
     n[0] += 1; mv = title in MOVED

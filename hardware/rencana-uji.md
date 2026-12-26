@@ -34,7 +34,7 @@ Instrumen: logic analyzer 24 MHz [24], multimeter 4½ digit (lab, [ASUMSI]), met
 | S22 | Waktu memuat konfigurasi struktur kendali baru, tanpa memprogram ulang | ≤ 5 menit; 5 dari 5 di bawah batas | muat file baru; ukur waktu sampai uji pertama berjalan, 5 kali | stopwatch | 5 |
 | S23 | Waktu nyala sampai siap uji (kedua layar menampilkan INIT selesai), tanpa komputer luar | ≤ 120 s; 10 dari 10 di bawah batas | nyalakan dari mati, 10 kali | stopwatch | 10 |
 | S24 | Waktu pembaruan tampilan status | ≤ 1 s; semua di bawah batas | ubah mode; ukur jeda ke tampilan, 30 kali | logic analyzer | 30 |
-| S25 | Field wajib di rekaman tiap uji (hash konfigurasi, skenario, CV/MV 10 Hz, event, indeks kinerja) | 5 dari 5; 5 dari 5 pada semua uji | audit isi log tiap uji terhadap 5 field wajib | skrip audit log | semua uji |
+| S25 | Isian wajib di rekaman tiap uji (hash konfigurasi, skenario, CV/MV 10 Hz, event, indeks kinerja) | 5 dari 5; 5 dari 5 pada semua uji | audit isi log tiap uji terhadap 5 isian wajib | skrip audit log | semua uji |
 | S26 | Keterulangan CV steady state antar 3 percobaan (selisih terbesar terhadap rerata) | ≤ 1% rentang; semua di bawah batas | jalankan 3 skenario, masing-masing 3 kali, dengan seed noise tercatat | log + skrip | 3 skenario × 3 |
 | S27 | Error indeks kinerja di alat uji terhadap hitung ulang dari log | ≤ 1%; semua uji di bawah batas | hitung ulang steady-state error, overshoot, dan J dari log dengan skrip terpisah | log + skrip | semua uji |
 | S28 | Waktu pasang dari enclosure tertutup sampai mode AUTO tampil, oleh orang luar tim | ≤ 15 menit; 3 dari 3 di bawah batas | 3 orang luar tim mengikuti kartu petunjuk | stopwatch | 3 |

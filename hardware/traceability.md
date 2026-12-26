@@ -40,7 +40,7 @@ menurunkan spesifikasi fisik S30–S36.
 | P4 | O4 | N4 Kemudahan penggunaan | F4 Status dan mode | S24 Waktu pembaruan tampilan status | M3 layar dan LED | T-S24 |
 | P4 | O4 | N4 Kemudahan penggunaan | F4 Status dan mode | S28 Waktu pasang dari enclosure tertutup sampai mode AUTO tampil, oleh orang luar tim | M1 enclosure, kartu petunjuk | T-S28 |
 | P5 | O5 | N5 Bukti kinerja | F5 Perekaman hasil | S22 Waktu memuat konfigurasi struktur kendali baru, tanpa memprogram ulang | M2.5 file dan ponsel; M3.6 log | T-S22 |
-| P5 | O5 | N5 Bukti kinerja | F5 Perekaman hasil | S25 Field wajib di rekaman tiap uji (hash konfigurasi, skenario, CV/MV 10 Hz, event, indeks kinerja) | M2.5 file dan ponsel; M3.6 log | T-S25 |
+| P5 | O5 | N5 Bukti kinerja | F5 Perekaman hasil | S25 Isian wajib di rekaman tiap uji (hash konfigurasi, skenario, CV/MV 10 Hz, event, indeks kinerja) | M2.5 file dan ponsel; M3.6 log | T-S25 |
 | P5 | O5 | N5 Bukti kinerja | F5 Perekaman hasil | S26 Keterulangan CV steady state antar 3 percobaan (selisih terbesar terhadap rerata) | M2.5 file dan ponsel; M3.6 log | T-S26 |
 | P5 | O5 | N5 Bukti kinerja | F5 Perekaman hasil | S27 Error indeks kinerja di alat uji terhadap hitung ulang dari log | M2.6 indeks kinerja | T-S27 |
 | P5 | O5 | N5 Bukti kinerja | F5 Perekaman hasil | S29 Operasi kontinu tanpa FAULT, reset, atau kehilangan log | M2.5 file dan ponsel; M3.6 log | T-S29 |
