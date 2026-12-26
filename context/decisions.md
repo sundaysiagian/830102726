@@ -4,7 +4,7 @@ Newest first. Each entry: date, decision, why, source (feedback file or paper).
 
 ## 2026-12-15 (night) — realignment: composition is the core; per-equipment method; PR; repo cleaned
 
-GOY, after reading the full WhatsApp group chat (`context/feedback/whatsapp-group-chat.txt`) with Claude.
+Bennaya, after reading the full WhatsApp group chat (`context/feedback/whatsapp-group-chat.txt`) with Claude.
 Read `LESSONS.md` for the why.
 
 - **Core objective restated.** Refrigerant composition is an operating variable, moved through the
@@ -20,7 +20,7 @@ Read `LESSONS.md` for the why.
     a new cost function (4 Dec).
   - Ratio controls sit inside the subsystem of the loop they feed (8 Dec).
   - Per-position models are split out of model v10's equations, not rebuilt.
-- **EOS: Peng-Robinson** for all Hammerfest work (GOY confirmed; Pak Risvan 28 Nov). SRK only for the
+- **EOS: Peng-Robinson** for all Hammerfest work (Bennaya confirmed; Pak Risvan 28 Nov). SRK only for the
   J&S 2006 benchmark replay.
   - **Correction**: the 15 Dec (afternoon) entry below and the old AGENTS.md call v10 "SRK". v10's
     plant model runs `choose('PR')`; SRK is used only in its J&S benchmark replays.
@@ -163,7 +163,7 @@ Read `LESSONS.md` for the why.
   plant gas. Same source.
 
 ## 2026-12-07
-- **Equipment 4 and 5 kept separate** (GOY's decision, in chat). The 2+3 merge rested
+- **Equipment 4 and 5 kept separate** (Bennaya's decision, in chat). The 2+3 merge rested
   on NG1A and NG1B boiling the same PR into one compressor train at two suction
   pressures, so W_PR(P_MP,P_LP) cannot be split. NG2 and NG3 are distinct exchangers
   with separate refrigerants and separate compressor trains, so W_LR and W_SR are
@@ -232,7 +232,7 @@ nullspace combination was computed where C5' is active and is not used.
 
 ## 10 Dec 2026 — equipment 4 on the NG3 cost; equipment 5 steps 1-12
 
-Decision (GOY, 9 Dec, recommended option): equipment 4's downstream cost is the SR compressor power at
+Decision (Bennaya, 9 Dec, recommended option): equipment 4's downstream cost is the SR compressor power at
 NG3's optimum from the equipment 5 model (Jensen 2003 basis), not `optim/mfc` (J&S basis). Reason: the
 NG3 model closes on three plant numbers (P_low about 3 bar, receiver -157 C, motor 65 MWe), while
 `optim/mfc` carries J&S's SR (47.3 bar, 5.9 % N2). The NG3 slope is 2.4-4.3 MW/K, above the 1.7 MW/K
@@ -296,14 +296,14 @@ document `equipment/06-ratio-control-composition/komposisi-refrigeran.pdf` (chec
 - Make-up directions with an outlet at loop composition: every P&ID source is methane-rich, so J* rises
   along every direction: per 0.1 % of the inventory replaced, FF-3 +10.7, FF-1 +0.6, FF-2 +1.0 USD/h.
   The optimum of the ratio controls is the minimum make-up (θ ≥ 0 active); the heavier optimum needs a
-  C2/C3 source or a light-end outlet, neither on the reviewed P&ID. Proposed for B200/B300 pending GOY.
+  C2/C3 source or a light-end outlet, neither on the reviewed P&ID. Proposed for B200/B300 pending Bennaya.
 - When the PR composition is free inside an optimisation stage, pr.cond (a pressure computed for the
   stage's starting composition) is released and the condenser outlet is guarded liquid (same condition
   at dPsw = 0.5 bar). A 0.3 K guard margin cost about 22 USD/h, so the margin is 0.001 K.
 
-## 16 Dec 2026 (morning, GOY away from Pak Risvan until 14:00)
+## 16 Dec 2026 (morning, Bennaya away from Pak Risvan until 14:00)
 - Open assumptions settled from public sources, most defensible value each, no questions to Pak Risvan
-  (GOY's instruction): `context/research/2026-12-16-hammerfest-assumptions.md` (A1–A14). Model basis stays
+  (Bennaya's instruction): `context/research/2026-12-16-hammerfest-assumptions.md` (A1–A14). Model basis stays
   Statoil design data (Jensen 2003); as-operated Hammerfest facts are validation or sensitivity cases.
   FF-3: base case zero flow as in v10; two readings recorded (Pak Risvan: liquefied product without N2;
   public sources: PR return from System 26/27 users). To confirm at 14:00.
@@ -341,7 +341,7 @@ document `equipment/06-ratio-control-composition/komposisi-refrigeran.pdf` (chec
   about 35 USD/h; changes the base point of every subsystem.
 
 ## 16 Dec 2026 (late morning) — cluster E: plant-level redo at the corrected point
-- GOY (08:46): motor ratings read as shaft power (IEC 60034-1, 5.5.3). `plant.RATING_AT_SHAFT = True`: the motor
+- Bennaya (08:46): motor ratings read as shaft power (IEC 60034-1, 5.5.3). `plant.RATING_AT_SHAFT = True`: the motor
   variable stays electrical power, its bound is rating / 0.97.
 - regime.derive rule 3 (release a binding guard to 2P from the guarded optimum; keep if converged, flash agrees,
   J lower) and the regime-free cross-check started from the regime optimum. Pipeline (run_all) rerun:
@@ -366,7 +366,7 @@ document `equipment/06-ratio-control-composition/komposisi-refrigeran.pdf` (chec
 - Text: plain Indonesian in the B100 style, terms defined in words at first use, each spec split into lead/target/reason.
 
 ## 17 Dec 2026 (early morning) — slides for the 17 Dec presentation
-- GOY (16 Dec 21:57): slides following the B200/B300 structure and the Monev draft-13 design; every sentence defensible
+- Bennaya (16 Dec 21:57): slides following the B200/B300 structure and the Monev draft-13 design; every sentence defensible
   from what is on the slide; traceability back to the Monev P/O/N. Built as a Slides artifact (37 slides), generator in
   `context/b200-b300/deck/`.
 - SP1 accuracy argument made exact (B300 3.2.4, talk script): by SP1 as defined, (b) L_BO ≤ 2 % and (c) the random-sign
@@ -394,13 +394,13 @@ Notes verbatim in `context/feedback/2026-12-17-presentasi-b200-b300-catatan.md`;
   Diagrams: data on the arrows, systems in the boxes.
 
 ## 18 Dec 2026 — the capstone product becomes an SOC test bench
-- GOY, after the 17 Dec notes: the product is a two-board hardware test bench (plant board with a reduced System 25 model,
+- Bennaya, after the 17 Dec notes: the product is a two-board hardware test bench (plant board with a reduced System 25 model,
   controller board running the SOC structure with FF-1/2/3) that measures how much SOC saving survives on real controller
   hardware. Model v10 and the robust SOC are inputs (Pak Risvan's research side), not the product; not changed for B200–B300.
 - Full brief and reasons: `context/decisions-2026-12-18-testbench.md`. Pak Risvan's validation of the reframing: pending.
 
 ### 18 Dec 2026 (later): plant board runs the near-ideal dynamic model
-- GOY: the plant board runs the near-ideal dynamic plant model (`model/emulator/`, WS5), not tables.
+- Bennaya: the plant board runs the near-ideal dynamic plant model (`model/emulator/`, WS5), not tables.
 - New spec S42: model speed ≥ 10× real time at the S04 step (TA), ≥ 20× (Ideal); knock-out in the plant-board selection.
 - Plant-board matrix gets a model-fidelity criterion; Jetson Orin Nano Super Dev Kit (milik tim, Rp0) is the plant board,
   Pi 3B is the alternative only if the emulator meets S42 on it.
@@ -408,7 +408,7 @@ Notes verbatim in `context/feedback/2026-12-17-presentasi-b200-b300-catatan.md`;
   "model dinamik mendekati ideal", accuracy targets against v10 unchanged. BOM Rp1.341.500.
 
 ### 18 Dec 2026 (later): title and draft numbers
-- GOY chose the title *Alat Uji Hardware-in-the-Loop Sistem Kendali Self-Optimizing untuk Kilang LNG Hammerfest (Snøhvit)*.
+- Bennaya chose the title *Alat Uji Hardware-in-the-Loop Sistem Kendali Self-Optimizing untuk Kilang LNG Hammerfest (Snøhvit)*.
 - Small Raspberry Pi removed from the design; plant board Jetson, Pi 3B alternative only if it meets S42.
 - Decks numbered as drafts: `submissions/b200-b300-draf-06.pptx` (17 Dec as presented), `-07` (first 18 Dec deck),
   `-08` (current, title above).

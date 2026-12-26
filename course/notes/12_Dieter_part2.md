@@ -23,7 +23,7 @@ Source: `PPT Edunex\Textbooks\Engineering_Design_-_Dieter.pdf`. Page numbers = b
 ## 2. What the book does *not* give
 No B200 format, no rule for how many repetitions a spec test needs, and no guidance for control/software products or for models of process plants. The examples are mechanical (shafts, conveyors, injection moulding). Weighted-decision/AHP material belongs to B100/B300 (already done in B100).
 
-## Implications for GOY's B200 (LNG Control)
+## Implications for Bennaya's B200 (LNG Control)
 
 1. **Frame each verification as a "pass/fail verification test" in Dieter's sense (p.378):** a requirement with a numeric limit, tested with the expectation of success, with failure meaning redesign. Use his phrasing style: "must deliver X at Y with Z not exceeding W" → "tidak melebihi … pada kondisi …".
 2. **Put the test plan inside the specification document (p.377):** the verification tables *are* the test plan; add one short line on timing ("dilakukan pada B400/B500") and cost (pointer to budget Rp1,11 juta vs Rp1,5 juta cap), which also answers the Pedoman's workload/cost feasibility check.

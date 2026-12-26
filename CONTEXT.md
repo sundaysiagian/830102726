@@ -1,6 +1,6 @@
 # CONTEXT.md: everything an agent needs to know about TA2627.01.038 "LNG Control"
 
-Last full update: Tue 15 Dec 2026, 23:30 WIB (Claude, with GOY). **Read `LESSONS.md` first.** This
+Last full update: Tue 15 Dec 2026, 23:30 WIB (Claude, with Bennaya). **Read `LESSONS.md` first.** This
 file replaces the old `HANDOFF.md` and `AGENTS.md` as the entry point; both are kept unchanged in
 `context/history/` for their detail. Where this file and an older file disagree, this file wins.
 Where this file and the supervisor's own words (`context/feedback/`) disagree, his words win.
@@ -42,7 +42,7 @@ Contents:
   **mixed fluid cascade (MFC)** with three refrigerant cycles: precooling (PR), liquefaction (LR),
   subcooling (SR).
 - **Team of two.**
-  - **Bennaya Jonathan Raja Partogi Siagian**, NIM 13223099 ("GOY", "Ben"; GitHub `sundaysiagian`;
+  - **Bennaya Jonathan Raja Partogi Siagian**, NIM 13223099 ("Bennaya", "Ben"; GitHub `sundaysiagian`;
     commit email `sundaisy742753@gmail.com`): control, optimisation, SOC. Owner of this repo.
   - **Gregorius Yoga Robianto**, NIM 13223010 ("Yoga", "Agoy" in the chat): process side.
 - **Supervisors** (WhatsApp group "TA262701038 LNG Control", `context/feedback/whatsapp-group-chat.txt`):
@@ -77,7 +77,7 @@ Contents:
 
 - B200 rev 001 was submitted earlier on the rejected scenario method. It was deleted from the tree
   on 15 Dec and is still in git at commit `7fa383f`.
-- Thursday 17 Dec: GOY presents **the document only, no slides**, and keeps the HIL framing (§13).
+- Thursday 17 Dec: Bennaya presents **the document only, no slides**, and keeps the HIL framing (§13).
 
 ## 3. Goal and success measure
 
@@ -105,7 +105,7 @@ through three ratio controls: FF-1 at the liquefaction SWHE, FF-2 at the subcool
 constant setpoints, keep the plant near its true optimum without online RTO. Success is measured by
 loss against the re-optimised plant over the disturbance set, in USD/h. The other changes from J&S
 2006 (Hammerfest scale, motor limits, seawater range, fuel + CO2 objective) are secondary. **The
-composition is the edge** (GOY, 15 Dec).
+composition is the edge** (Bennaya, 15 Dec).
 
 ## 4. What the supervisors said (chronological; verbatim sources in `context/feedback/`)
 
@@ -146,7 +146,7 @@ composition is the edge** (GOY, 15 Dec).
   - Explain each equipment's purpose and its input/output consequences: phase at every line, when a
     phase changes and at what temperature, physical limits (compressors). "Ketika komposisnya
     berubah karena adjustment ratio control, komposisi fasanya berubah juga, limitnya berubah juga."
-- **29 Oct, Monev** (Pak Rahmat, summarised by GOY):
+- **29 Oct, Monev** (Pak Rahmat, summarised by Bennaya):
   - not only steady state: changing composition takes time and changes the thermodynamics, so the
     transition must be safe;
   - the cheapest optimum is not always the safest: keep a safety margin, especially against liquid
@@ -234,7 +234,7 @@ composition is the edge** (GOY, 15 Dec).
   - **Combining two systems**: "Kalau dua sistem, biar bisa ditambahin, harus linear. Kalau
     variablenya udah diturunin ga ilang, dilihat cost function pertama plus kedua, ada ngga variabel
     yg kedua masuk ke sistem pertama? Kalau ga ilang, berarti bikin cost function baru."
-- **8 Dec**: GOY wrote that the team models per equipment, merging more than one equipment into a
+- **8 Dec**: Bennaya wrote that the team models per equipment, merging more than one equipment into a
   subsystem when the cost function is not linear, and asked when the ratio controls come in. Pak
   Risvan: "**Iya, nanti ratio kontrolnya dimasukkan sebagai bagian dari subsistem yang relevan.**"
 
@@ -265,7 +265,7 @@ composition is the edge** (GOY, 15 Dec).
   presentation script;
 - each document ends with "Ringkasan angka dan asumsi" (§12).
 
-**Scope per unit** (GOY, 15 Dec):
+**Scope per unit** (Bennaya, 15 Dec):
 - **Full 12 steps** for every unit or subsystem where cost is a concern (it has an MV that moves
   the cost).
 - **Steps 1–3 plus checks** for the others (drums, separators, mixing point, accumulator): inputs,
@@ -407,7 +407,7 @@ Known inconsistency: the SR flow is 464 t/h in NG2 and 632 t/h in NG3.
 
 ## 8. Thermodynamics
 
-- **Peng-Robinson for all Hammerfest work** (Pak Risvan 28 Nov; GOY confirmed 15 Dec). v10's plant
+- **Peng-Robinson for all Hammerfest work** (Pak Risvan 28 Nov; Bennaya confirmed 15 Dec). v10's plant
   model calls `choose('PR')` (`model/v10/plant.py`). Some older files call v10 "SRK"; that is wrong.
 - **SRK only for the Jensen & Skogestad 2006 benchmark** (their model is SRK).
 - The site model (`src/thermo.js`) has both EOS, with SRK as its default. Comparison of 3 Dec,
@@ -510,7 +510,7 @@ never run to a result. A first test on 15 Dec had a bookkeeping bug and was dele
 | `model/v10/` | Plantwide equation-oriented model, CasADi + IPOPT, PR, Hammerfest scale (Jensen 2003 feed), 12 MVs (W_PR1, W_PR2, W_LR, W_SR1, W_SR2; valves pr1, pr2, lr, sr; Ph PR, LR, SR), regime switching, region SOC, back-off, RGA, dynamics, ratio balances | **Base for all further work.** `STATUS.md` is generated from `results/*.json`. Rebuild: `python -I model/v10/run_all.py` from the repo root (about 5–10 min). `docs/*.md` predate the regime correction: method text yes, numbers no. `soc_region.py` has error levels `benchmark`, `instrument`, `design` (T_LNG 0.4 K) and `tlng<x>` |
 | `optim/mfc/` | EO MFC on the J&S basis (SRK and PR state blocks, flash kinds, sections in N intervals, regime rules); `downstream.py` gives full-plant downstream cost curves | **Required by the equipment code**: equipment 01 uses `downstream.py`, equipment 02 reads `optim/mfc/results/op.json`. v10 carries its own copy in `model/v10/optim/mfc/` (newer `mfc.py`, `eo.py`, `srk.py`), which is what `basis.py` imports when v10 runs. Do not delete either. |
 | `model/v10/composition.py`, `composition_run.py` | Composition as an operating variable: J*(x) by rebuilt models with continuation and guard release, make-up directions, contours, composition optimum (per loop, all loops), disturbances | 16 Dec. Results `results/composition_*.json`; logs `logs/`. Every new module must call `choose('PR')` |
-| `equipment/00-plant-map/` | Stream map S01–S63 and unit cards (steps 1–3) for all P&ID positions, from v10 mode I | 16 Dec; checkpoint 1 sent to GOY |
+| `equipment/00-plant-map/` | Stream map S01–S63 and unit cards (steps 1–3) for all P&ID positions, from v10 mode I | 16 Dec; checkpoint 1 sent to Bennaya |
 | `equipment/06-ratio-control-composition/` | Steps 1–12 for the ratio controls FF-1/2/3 and loop compositions; figures and checkpoint-2 PDF | 16 Dec |
 | `optim/vh2015/` | Verheyleweghen 2015 two-stage cycle in CasADi + IPOPT | Reproduces the thesis |
 | `optim/cooler/` | Seawater cooler helpers | — |
@@ -529,7 +529,7 @@ never run to a result. A first test on 15 Dec had a bookkeeping bug and was dele
 Environment notes:
 - Python 3.13 and CasADi 3.8 were used for v10 (`model/v10/requirements.txt`).
 - Node is needed for the site bridge (`optim/mfc/js/bridge.js`) and the build.
-- GOY's local working copy is `D:\ITB\Semester 7\Akademik\EL4090 - Proposal Proyek Akhir\W15`.
+- Bennaya's local working copy is `D:\ITB\Semester 7\Akademik\EL4090 - Proposal Proyek Akhir\W15`.
 
 ## 12. Working and writing rules
 
@@ -550,8 +550,8 @@ Environment notes:
 **Presentation**: goal → problem → method → result; graphs over tables. In equipment PDFs, each of
 steps 9–12 starts on a new page.
 
-**Chat with GOY**: English, brief, no analogies. Ask GOY before expensive or irreversible steps;
-otherwise proceed. When GOY says push something, push it.
+**Chat with Bennaya**: English, brief, no analogies. Ask Bennaya before expensive or irreversible steps;
+otherwise proceed. When Bennaya says push something, push it.
 
 **Other assistants**:
 - Search prompts go in the chat as one paste-ready block (`context/search-prompt.md`). The answers
@@ -563,7 +563,7 @@ otherwise proceed. When GOY says push something, push it.
 - Commit as `sundaysiagian <sundaisy742753@gmail.com>`; Vercel Hobby deploys only the owner's commits.
 - Work on branch `work`, merge to `main` after `python3 tools/verify.py` shows 0 errors. Push with
   `git push origin work:refs/heads/work` and `git push origin work:main`.
-- The repository is public by GOY's choice. Commercial textbooks stay off it
+- The repository is public by Bennaya's choice. Commercial textbooks stay off it
   (`course/textbooks/README.md`).
 
 **Website rules** (`CLAUDE.md`) apply to the site only: presentation style, no change framing, six
@@ -612,7 +612,7 @@ templates in `course/templates/`):
   - the model description includes make-up and outlet;
   - the M1 and M3 outputs include ratio setpoints;
   - the I2 slots carry the ratio controllers.
-- A claude.ai study guide ("Panduan belajar dan pertahanan B200–B300") exists in GOY's account,
+- A claude.ai study guide ("Panduan belajar dan pertahanan B200–B300") exists in Bennaya's account,
   with sections 1–3 written on the fixed-composition framing. To be revised.
 
 ## 14. Open questions
@@ -634,22 +634,22 @@ templates in `course/templates/`):
 8. Which cycle has the 32 MW motor. Public sources give only 2 × 65 + 32 MW.
 9. Calendar: EL4090 W1 = 24 Aug 2026 and EL4091 W1 = 18 Jan 2027 are still to confirm.
 
-## 15. Plan, 15–17 Dec (agreed with GOY 15 Dec 22:57 WIB)
+## 15. Plan, 15–17 Dec (agreed with Bennaya 15 Dec 22:57 WIB)
 
 - **Phase 1, tidy up (15 Dec night)**:
   - delete superseded material;
   - push the WhatsApp chat;
   - write LESSONS.md and this file;
   - record decisions;
-  - copy papers, the open textbook and the templates from GOY's D: drive;
+  - copy papers, the open textbook and the templates from Bennaya's D: drive;
   - verify and push.
 - **Phase 2, the work (16 Dec)**:
   - (a) Stream and unit map from v10's base case for all 35 positions: every stream with from/to,
-    P, T, flow, composition. *Checkpoint 1*: GOY checks it against the P&ID.
+    P, T, flow, composition. *Checkpoint 1*: Bennaya checks it against the P&ID.
   - (b) A card per position with steps 1–3, split out of v10's equations, every parameter sourced
     or [ASUMSI].
   - (c) Ratio control and composition inside each loop's subsystem: make-up sources as on the P&ID,
-    outlet assumption. *Checkpoint 2*: GOY approves the outlet assumption. **Done 16 Dec**
+    outlet assumption. *Checkpoint 2*: Bennaya approves the outlet assumption. **Done 16 Dec**
     (`equipment/06-ratio-control-composition/`), checkpoint 2 sent; (a) and (b) done, checkpoint 1 sent.
   - (d) Steps 4–12 per cost-relevant subsystem with composition free (make-up directions θk); plant
     cost as the sum, checked against v10. Slow-layer CV loss table. *Checkpoint 3*: results.
@@ -660,7 +660,7 @@ templates in `course/templates/`):
 - **Risk**: step 2(d) can slip. Fallback for Thursday: complete inputs and outputs for every unit
   and full 12 steps for the main subsystems, with the rest scheduled for the Friday submission.
 
-### 15b. 16 Dec morning: clusters A–F (GOY 05:45 WIB: modelling first, documents after)
+### 15b. 16 Dec morning: clusters A–F (Bennaya 05:45 WIB: modelling first, documents after)
 - **A (done):** open assumptions settled from public sources, `context/research/2026-12-16-hammerfest-assumptions.md`;
   every source in `papers/` (public) or W15\Sources (magazines), pages in `context/papers/README.md`.
 - **Mode I corrected:** the stored guard RPC-LP.sr5 = V! held the optimum (LESSONS 13). New base
@@ -676,7 +676,7 @@ templates in `course/templates/`):
   receiver temperature (-156.8 vs -157 C).
 - **D (done):** LR loop → `equipment/09-lr-loop/`. LR motor (32 MW) is the only active machine limit (37.5 USD/h per MWe);
   LR optimised in the plant model; CV T_ng,3. Decide in E: motor ratings as shaft power (IEC 60034-1) or electrical (v10 now).
-- **E (done, 16 Dec late morning):** motor ratings read as shaft power (GOY; Siemens 2020 "output", IEC 60034-1 5.5.3;
+- **E (done, 16 Dec late morning):** motor ratings read as shaft power (Bennaya; Siemens 2020 "output", IEC 60034-1 5.5.3;
   SATE 2007 labels them MWe: confirm with Pak Risvan). regime.derive releases binding guards (rule 3); every model build
   starts from the regime optimum (LESSONS 14-15). New mode I: J* 18,219.95 USD/h, W 139.519 MW, same 12 active constraints;
   regime-free cross-check 18,219.94. Redone at this point: run_all pipeline (RGA, closed loop, multistart, borders, dynamics,
@@ -687,7 +687,7 @@ templates in `course/templates/`):
   context/b200-b300/build/angka.py from model/v10/results; error-budget sweep tlng0.4/0.6/0.8/1.28 rerun at the new point)
   and rewritten in plain Indonesian in the style of B100 (no calque; read through three times). Composition layer as in
   equipment/06: FF at minimum make-up; composition held at x*(0) by component make-up and vent/drain if the C2/C3/N2
-  sources are confirmed. Talk script for 17 Dec updated. Website left alone (GOY: not used until next year).
+  sources are confirmed. Talk script for 17 Dec updated. Website left alone (Bennaya: not used until next year).
 - **Slides (done, 17 Dec early morning):** 37-slide Slides artifact "B200–B300 TA2627.01.038: Spesifikasi dan Desain
   Sistem" in the Monev draft-13 design; each slide labelled with its B200/B300 subsection, references [1]–[42] the same on
   every slide; generator in `context/b200-b300/deck/`. Figure labels fixed to the text (17 setpoints, 3–4 values of c,

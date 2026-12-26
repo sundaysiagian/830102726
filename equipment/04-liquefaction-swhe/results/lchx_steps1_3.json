@@ -1,6 +1,6 @@
 {
  "basis": "NG and SR flows Jensen 2003 Table E.5; compositions Table E.1; LR flow from the liquefaction compressor inlet volume flow (Bernocchi et al. 2007); outlet T solved from the energy balance",
- "decided": "2026-12-07, GOY: nominal closes on the compressor, Table E.5 kept as cross-check",
+ "decided": "2026-12-07, Bennaya: nominal closes on the compressor, Table E.5 kept as cross-check",
  "inlet_C": -53.0,
  "P_low_bar": 2.0,
  "superheat_K": 10.0,

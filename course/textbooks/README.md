@@ -4,7 +4,7 @@ Only the openly licensed book is stored here. The other three are commercial boo
 public repository lists them and points to where they are kept locally. Notes on the parts that
 matter go in `course/notes/`.
 
-| Book | Licence | In repo | Local copy (GOY's computer) | Use in this project | Notes |
+| Book | Licence | In repo | Local copy (Bennaya's computer) | Use in this project | Notes |
 |---|---|---|---|---|---|
 | Ralph M. Ford, Christopher S. Coulston, *Design for Electrical and Computer Engineers: Theory, Concepts, and Practice* (2024), 295 pp. | CC BY-NC-SA 4.0 (stated on p. ii) | `ford-coulston-2024-design-for-ece-cc-by-nc-sa.pdf` | `D:\ITB\Semester 7\Akademik\EL4090 - Proposal Proyek Akhir\PPT Edunex\Textbooks\Design For ECE.pdf` | Requirements, specifications, design process (B200, B300) | to write |
 | George E. Dieter, Linda C. Schmidt, *Engineering Design* | commercial | no | `...\PPT Edunex\Textbooks\Engineering_Design_-_Dieter.pdf` | Design process, specifications, concept selection (PPA slides follow it) | `course/notes/11_Dieter_part1.md`, `12_Dieter_part2.md` |

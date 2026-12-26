@@ -1,6 +1,6 @@
 # 18 Dec 2026: the capstone product becomes an SOC test bench
 
-This file records what GOY decided on 18 Dec 2026, after the 17 Dec B200–B300 presentation, and why. Read it together with `context/feedback/2026-12-17-presentasi-b200-b300-catatan.md` (the supervisors' notes, verbatim).
+This file records what Bennaya decided on 18 Dec 2026, after the 17 Dec B200–B300 presentation, and why. Read it together with `context/feedback/2026-12-17-presentasi-b200-b300-catatan.md` (the supervisors' notes, verbatim).
 
 ## 1. The decision in one paragraph
 
@@ -21,7 +21,7 @@ The bench measures how much of the SOC saving survives once the structure runs o
   - the controller configuration (H, setpoints, region rules, ratio targets, tuning) is loaded into board 2 from a file;
   - J* = 18.219,95 USD/h is the reference for every loss.
 - The model will be reviewed with Pak Risvan step by step later. It is not changed for the B200–B300 deliverable.
-- GOY's position: the model must be defensible, not perfect. Do not simplify it harshly, and do not pick CVs by hand. The CVs on the controller are the ones the SOC selected.
+- Bennaya's position: the model must be defensible, not perfect. Do not simplify it harshly, and do not pick CVs by hand. The CVs on the controller are the ones the SOC selected.
 
 ## 3. Why this form: the 17 Dec supervisors' notes
 
@@ -29,7 +29,7 @@ The bench measures how much of the SOC saving survives once the structure runs o
 |---|---|
 | #25 the TA must have real hardware, not software only | The product is a physical device: two boards, signal wiring, a fault panel and an enclosure |
 | #26 the plant is modelled; the hardware is the controller | Board 1 is the modelled plant; board 2 is the controller |
-| #32 an embedded device, not an ordinary computer, sends the plant data | The plant model runs on an embedded board. There is no laptop anywhere in the design (GOY, 18 Dec) |
+| #32 an embedded device, not an ordinary computer, sends the plant data | The plant model runs on an embedded board. There is no laptop anywhere in the design (Bennaya, 18 Dec) |
 | #31 simplify the plant model | Board 1 runs a reduced model derived from v10; the full model stays offline as the basis |
 | #29 focus on building the control system, not on SOC; #28 the title says "sistem kendali" | The designed and tested object is the control-system device; SOC is the payload |
 | #24, #27 device specs: accuracy, sampling rate, error, overshoot, size, weight, power, portable | The bench's specs are exactly these |
@@ -139,17 +139,17 @@ The bench mirrors this:
 
 Operator-training simulators and factory acceptance tests (FAT) use the same virtual-plant-against-real-controller principle. Instrument faults are simulated on the plant board; real conversion effects come from the wiring.
 
-## 10. Hardware GOY owns
+## 10. Hardware Bennaya owns
 
 These are outside the budget and listed in the BOM at Rp0, marked "milik tim":
 - ESP32-DevKitC V4 WROOM-32D (the B300 controller);
 - Raspberry Pi 3 Model B (1 GB);
-- a small Raspberry Pi board (model unknown; ask GOY);
+- a small Raspberry Pi board (model unknown; ask Bennaya);
 - Jetson Orin Nano (about 8 GB).
 
 The cash cap is Rp1,5 juta.
 
-**Board choice must be derived from the specs, not picked first** (GOY, 18 Dec): a weighted matrix like B300's K-A/K-B/K-C, at architecture level first.
+**Board choice must be derived from the specs, not picked first** (Bennaya, 18 Dec): a weighted matrix like B300's K-A/K-B/K-C, at architecture level first.
 - **Architecture alternatives:**
   - software-in-the-loop on one computer;
   - one board doing plant and controller;
@@ -193,7 +193,7 @@ Realistic scope:
 
 ## 14. Validation status
 
-GOY sent Pak Risvan a WhatsApp message in the group on 18 Dec, 14:34–14:44 WIB. It contained:
+Bennaya sent Pak Risvan a WhatsApp message in the group on 18 Dec, 14:34–14:44 WIB. It contained:
 - the reframing;
 - the level 0 diagram;
 - the inputs and outputs;
@@ -215,13 +215,13 @@ Operators must never use it alone or for plant decisions. Pak Risvan's rule: the
 
 ## 16. Title
 
-The current title, *Variabel Kendali untuk Operasi Optimal pada Kilang LNG Berjenjang dengan Fluida Campuran*, must change to "sistem kendali" (note #28). Candidates for GOY to choose:
+The current title, *Variabel Kendali untuk Operasi Optimal pada Kilang LNG Berjenjang dengan Fluida Campuran*, must change to "sistem kendali" (note #28). Candidates for Bennaya to choose:
 - *Sistem Kendali untuk Operasi Optimal pada Kilang LNG Berjenjang dengan Fluida Campuran*;
 - a title naming the test bench, e.g. *Test Bench Sistem Kendali Self-Optimizing untuk Kilang LNG Berjenjang dengan Fluida Campuran*.
 
 ## 17. Work split (18 Dec)
 
-- **Today:** the B200–B300 PowerPoint only, built in GOY's own Claude account, which has the repo.
+- **Today:** the B200–B300 PowerPoint only, built in Bennaya's own Claude account, which has the repo.
 - **19 Dec:** supervisor review.
 - **20 Dec:** submission.
 - **Deferred until after 20 Dec, to be done with Pak Risvan step by step:**

@@ -50,7 +50,7 @@ No explicit rubric in this deck. Implicit quality rules: needs state a problem n
 ## 5. Links to later documents
 Needs (ranked) → Objectives → (B100-B) product characteristics & alternatives → (PPA03) AHP selection using need weights → B200 specs (measurable versions of the characteristics) → B300. The 5W1H "When must the system respond" and "tolerances" prompts directly anticipate response-time and tolerance specs in B200.
 
-## Implications for GOY's B200 (LNG Control)
+## Implications for Bennaya's B200 (LNG Control)
 
 1. **Trace spec ← characteristic ← objective ← need.** The B100 chain N1–N5 → O1–O5 → F1–F5 → SP1–SP7 is exactly what this deck prescribes; B200 should show it explicitly (e.g., "Asal B100" column or a one-line mapping under Tabel 2) so the Mistake "no link between objectives and specifications" (PPA01 s.28) cannot be raised.
 2. **Specs are the quantified form of the needs' raw statements.** Where a need in B100 has no number (SP2 limits), the 5W1H "tolerances / response time" prompts justify asking supervisors for numeric limits; do not invent them — mark `[PERLU KONFIRMASI]`.

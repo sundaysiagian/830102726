@@ -17,7 +17,7 @@ Source: `PPT Edunex\1772419776957_EL4090_PPA_03b_AHPAppendix.pdf` (8 pages = tex
 - **B100:** already used (decision basis and weights). If supervisors question the choice at B200 review, the defence belongs to B100 Section "Pemilihan Solusi" and its AHP appendix (sensitivity of 0,403 vs 0,353 is a small margin — the appendix's own advice is to check subjective ratings and sensitivity).
 - **B300:** the selected solution and its architecture are elaborated there; component selection can reuse the decision-matrix method with ratings taken from B200 spec margins.
 
-## Implications for GOY's B200 (LNG Control)
+## Implications for Bennaya's B200 (LNG Control)
 1. **Do not carry AHP or the chosen solution (S2) into B200 spec text.** Specs stay solution-independent (PPA03a s.5); the AHP result may be mentioned at most once in 1.1 Ringkasan as context ("solusi terpilih pada B100 …"), or omitted.
 2. **Use AHP's idea only indirectly:** the B100 need weights can order Tabel 2 (highest-priority needs first) and indicate which specs are acceptance-critical; no new weighting is required in B200.
 3. **Spec margins matter for B300 selection:** the 0,403/0,353 margin means the verification criteria (e.g., SP1 energy gap ≤2%) must be tough enough to separate S2 from the runner-up in B500; no change to the spec itself.

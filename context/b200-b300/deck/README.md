@@ -1,6 +1,6 @@
 # Slides for the 17 Dec 2026 presentation (B200-002 and B300-001)
 
-The deck is a Slides artifact on claude.ai (owner GOY): "B200–B300 TA2627.01.038: Spesifikasi dan Desain Sistem",
+The deck is a Slides artifact on claude.ai (owner Bennaya): "B200–B300 TA2627.01.038: Spesifikasi dan Desain Sistem",
 37 slides, 1920 × 1080. Design follows W9 "PPT Monev (draft 13)": tab bar, red marker bar, red section number + blue
 label (the label is the B200/B300 subsection or appendix, so every slide can be checked against the document),
 navy-header tables, "Sumber: [n]" footer. Font Inter (stand-in for bp Sans TF).

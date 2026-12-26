@@ -1,10 +1,10 @@
 # Gaya bahasa deck B200–B300 (draf 25 dan seterusnya)
 
 The standard: every sentence reads like a good Indonesian popular-science magazine (Intisari, National Geographic
-Indonesia, Kompas Sains). A first-year undergrad can follow it in one pass, and a PhD finds nothing wrong in it. GOY
+Indonesia, Kompas Sains). A first-year undergrad can follow it in one pass, and a PhD finds nothing wrong in it. Bennaya
 judges Indonesian better than any model does. When a phrase makes you slow down, pause or reread, rewrite it.
 
-## Hard rules from GOY (they win over everything else, including the audit)
+## Hard rules from Bennaya (they win over everything else, including the audit)
 1. Write it in Indonesian from the start; never translate English word by word. No calques. Ask: "Would an
    Indonesian engineer say this out loud in a lab?" If not, rewrite it.
 2. Don't use **langkah** in any sense. "12 langkah" → "12 tahap". A model time step → "Δt" or "periode hitung
@@ -90,7 +90,7 @@ way people actually say it in an ITB EE lab. Don't italicise.
 - Keep every number, spec ID (S01–S45), reference number [n], equation and variable name exactly as written.
   Language only: don't change facts, targets or claims. If a claim looks wrong, list it in your report and don't
   edit it.
-- Speaker notes follow the same rules. They are spoken text for GOY and the team, so they can be more
+- Speaker notes follow the same rules. They are spoken text for Bennaya and the team, so they can be more
   conversational.
 - The text must still fit its box. If the Indonesian comes out longer, shorten it; don't shrink the font.
 

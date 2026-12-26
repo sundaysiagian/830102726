@@ -1,8 +1,8 @@
 # LESSONS.md: read this before doing any work in this repository
 
-Written 15 Dec 2026 after an honest review of the project with GOY (Bennaya). Every agent (Claude,
+Written 15 Dec 2026 after an honest review of the project with Bennaya. Every agent (Claude,
 GPT, Gemini or any other) reads this file first, then `CONTEXT.md`. If what you are about to do
-matches anything under "Where we strayed" or "Where resources were wasted", stop and ask GOY first.
+matches anything under "Where we strayed" or "Where resources were wasted", stop and ask Bennaya first.
 
 ## The goal every piece of work is checked against
 
@@ -68,10 +68,10 @@ Follow-ups that define the method:
 ## Rules that follow from this
 
 1. Before any task, write one line saying which part of the 3 Oct goal it moves. If it moves none,
-   do not do it without GOY's agreement.
+   do not do it without Bennaya's agreement.
 2. **Extend, do not rebuild.** The code base is `model/v10`, which carries its own copy of `optim/mfc`. The per-equipment
    models are split out of it, with the same equations and the same numbers.
-3. **Composition is free, through the ratio controls**, unless GOY decides otherwise for a stated reason.
+3. **Composition is free, through the ratio controls**, unless Bennaya decides otherwise for a stated reason.
 4. **Peng-Robinson** for all Hammerfest work. SRK is used only to replay the Jensen & Skogestad 2006
    benchmark.
 5. **One stream table for the whole plant.** Every unit's outlet is the next unit's inlet.
@@ -80,8 +80,8 @@ Follow-ups that define the method:
    honestly.
 8. Nothing is "done" until it has been checked: arithmetic by running it, a document by opening it,
    a figure by looking at it.
-9. Ask GOY before any step that is expensive or cannot be undone; otherwise proceed without stopping.
-10. When GOY's words and an agent's assumption disagree, GOY's and Pak Risvan's words win, unless a
+9. Ask Bennaya before any step that is expensive or cannot be undone; otherwise proceed without stopping.
+10. When Bennaya's words and an agent's assumption disagree, Bennaya's and Pak Risvan's words win, unless a
     source shows they are physically impossible. In that case, say so plainly.
 11. Every new v10 module calls `choose('PR')` before it builds a model. The basis default is SRK: the
     same build without it gave 19,264 USD/h instead of 18,259 (16 Dec).

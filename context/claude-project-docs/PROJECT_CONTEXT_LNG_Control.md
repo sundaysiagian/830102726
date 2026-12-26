@@ -13,7 +13,7 @@
 | Kode tim | TA262701038 |
 | Dokumen | B100-TA2627.01.038 (Rev 2) → B200-TA2627.01.038-001 |
 | Mata kuliah | EL4090 Proposal Proyek Akhir (Teknik Elektro ITB) |
-| Pengusul | Bennaya Jonathan Raja Partogi Siagian (13223099) — sisi proses/kimia; Gregorius Yoga Robianto / GOY (13223010) — sisi kendali (optimasi/SOC) |
+| Pengusul | Bennaya Jonathan Raja Partogi Siagian (13223099) — sisi proses/kimia; Gregorius Yoga Robianto (13223010) — sisi kendali (optimasi/SOC) |
 | Pembimbing | Nur Ahmadi, Ph.D.; Anggera Bayuwindra, Ph.D.; Risvan Dirza, Ph.D. (pembimbing industri, juga *user*/penilai domain prototipe) |
 | Penilai Monev | Pak Rahmat |
 | Folder lokal | `D:\ITB\Semester 7\Akademik\EL4090 - Proposal Proyek Akhir` (subfolder W3–W10, `PPT Edunex`, `Markdown transcription`, dll.) |

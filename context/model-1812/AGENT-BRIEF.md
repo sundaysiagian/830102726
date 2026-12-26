@@ -1,7 +1,7 @@
 # Brief for every model-1812 agent (read fully before starting)
 
 Repo: `/home/user/830102726`, branch `model-1812` (already checked out). The working tree is **shared with up to
-five other agents working at the same time**. Capstone of GOY (Bennaya Siagian): plantwide optimisation and
+five other agents working at the same time**. Capstone of Bennaya Jonathan: plantwide optimisation and
 self-optimising control (SOC) of Hammerfest LNG System 25, a three-cycle MFC (PR precooling, LR liquefaction,
 SR subcooling). Supervisor Pak Risvan Dirza (Equinor) wants: refrigerant composition as an operating variable
 moved by the ratio controls FF-1/2/3; Pak Risvan's 12 steps per equipment by ID/tag; Peng-Robinson; costs add

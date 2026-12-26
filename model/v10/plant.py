@@ -3,7 +3,7 @@ from basis import *
 import casadi as ca
 MOTOR=.97
 RATED=np.array([65.,32.,65.])
-# Motor ratings (Siemens 2020) read as rated output at the shaft: IEC 60034-1:2004, clause 5.5.3 (16 Dec 2026, GOY).
+# Motor ratings (Siemens 2020) read as rated output at the shaft: IEC 60034-1:2004, clause 5.5.3 (16 Dec 2026, Bennaya).
 # The motor variable stays electrical power (shaft / MOTOR); its bound is the shaft rating / MOTOR.
 RATING_AT_SHAFT=True
 def limit():return RATED/MOTOR if RATING_AT_SHAFT else RATED

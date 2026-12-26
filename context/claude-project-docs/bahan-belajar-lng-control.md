@@ -42,4 +42,4 @@ Beri tag alat itu, lalu: 1 masukan (P, T, laju, komposisi), 2 keluaran, 3 model,
 Pesan beliau: kurangi ChatGPT sebelum paham konsep. Ditanya: Peng-Robinson lebih umum, kenapa SRK?
 
 ## Pembagian kerja
-GOY (kontrol/optimasi) mengambil alih juga sisi proses. Rapat dengan Pak Risvan Jumat 4 Des 2026, 19.00–20.00 WIB.
+Bennaya (kontrol/optimasi) mengambil alih juga sisi proses. Rapat dengan Pak Risvan Jumat 4 Des 2026, 19.00–20.00 WIB.

@@ -10,7 +10,7 @@ AI tools: Claude Opus 5.5 (main session: data, generator, decisions, gap closure
 | Cost rows removed from the specs; cash is a project constraint | 17 Dec notes: specs describe the device, no price specs |
 | TA targets loosened (S10 1 %, S17 15 %, S32 120 s, S37 15 min); Ideal column kept | 17 Dec notes: TA is not industry grade |
 | S24 test range seawater 8–9 °C, S28 6–9 °C | v10 and the Hammerfest data are valid only up to 9 °C [9] |
-| Title and near-ideal plant model kept | GOY decision 18 Dec; S04 with the Pi 3B fallback covers the timing risk |
+| Title and near-ideal plant model kept | Bennaya decision 18 Dec; S04 with the Pi 3B fallback covers the timing risk |
 | Criteria weights from the B100 AHP via an HoQ-style sum over spec rows | avoids freely chosen weights; checked with ±20 %, halved and zeroed weights |
 | Gate-failed options not scored | a failed gate is not a trade-off |
 | Contingency 10 % (not 15 %) | 15 % breaks the Rp1,5 juta cap |

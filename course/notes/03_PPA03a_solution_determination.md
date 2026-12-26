@@ -39,7 +39,7 @@ Engineering–marketing tradeoff matrix: "+/-" shows whether increasing/decreasi
 ## 6. Assessment criteria / mistakes
 No rubric slide, but the five properties are the evaluation yardstick, and the "poor" example enumerates the typical failure modes (technology named, vague wording, "one hour" ambiguity, unbounded scope).
 
-## Implications for GOY's B200 (LNG Control)
+## Implications for Bennaya's B200 (LNG Control)
 
 1. **Adopt the five properties as a checklist for each row of Tabel 2** and verify them before finalising (I will add an internal check table in the writing step): Abstract, Verifiable, Unambiguous, Traceable, Realistic.
 2. **Wording rules:** one sentence, "Sistem kendali harus …", always with direction (≥/≤/±/range), unit and condition (e.g., "setelah data valid diterima", "pada kondisi tunak"). Avoid "sekitar", "cepat", "optimal" without a number; state "paling lama/sekurang-kurangnya" explicitly (cf. "one hour" flaw).

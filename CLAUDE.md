@@ -12,7 +12,7 @@ variable moved by the three ratio controls (FF-1/2/3), modelled equipment by equ
 Risvan's 12 steps, Peng-Robinson. This file holds the website rules.
 
 ## People
-- GOY (Bennaya Siagian, GitHub `sundaysiagian`): controls / optimisation / SOC side. Owner of this repo.
+- Bennaya Jonathan (full name Bennaya Jonathan Raja Partogi Siagian, GitHub `sundaysiagian`): controls / optimisation / SOC side. Owner of this repo.
 - Gregorius Yoga Robianto (teammate): process / chemical engineering side.
 - Pak Risvan Dirza: industrial supervisor. Busy, interrupts with questions, wants
   goal → problem → method → result, graphs over tables, physics understood properly.
@@ -34,7 +34,7 @@ Risvan's 12 steps, Peng-Robinson. This file holds the website rules.
   Planned redesign: compact three-column workbench for technical pages (SIMPUL-style),
   dense single-column reading pages for explanations.
 - The P&ID is redrawn from a restricted Statoil drawing. The repo was renamed to
-  sundaysiagian/830102726 and made public on 7 Dec 2026 with supervisor approval, and made private again on 17 Dec 2026 (owner only).
+  sundaysiagian/830102726 and made public on 7 Dec 2026 with supervisor approval, and private from 17 Dec 2026, and public again since 26 Dec 2026 by the owner's choice.
   Site is `noindex`.
 - Presentation scripts for the team are written in Bahasa Indonesia.
 

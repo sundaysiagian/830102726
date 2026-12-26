@@ -202,7 +202,7 @@ approach (4 K in Table E.5) as a separate parameter (WS2c owns the cooler units)
 - Havtil, investigation report 2020_1862 (English), p. 13, Table 1: "Methane column boiler (26-HA-101) 6 150 kW",
   "Ethane column boiler (26-HA-102) 7 500 kW", "Propane column boiler (26-HA-104) 8 900 kW". System 26 is a
   demethaniser/deethaniser/depropaniser train: ethane and propane exist on site as column products.
-- Offshore Magazine (S10, copy on GOY's PC): ethane and propane stripped on site. OGJ 2007 (S9): heavier components
+- Offshore Magazine (S10, copy on Bennaya's PC): ethane and propane stripped on site. OGJ 2007 (S9): heavier components
   are removed in a fractionation column and sent to LPG fractionation; an air separation unit was the first system
   commissioned (mid-2006).
 - Linde LNG brochure p. 12: "High-purity nitrogen (99.99 vol%) rejection from end-flash gas" (the NRU's N2 is vented).

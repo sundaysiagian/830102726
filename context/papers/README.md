@@ -59,7 +59,7 @@ Patents are image-only PDFs: open the page, the claim text is in the column show
 | jensen-skogestad-2006-mfc-escape16.pdf (held before) | Jensen & Skogestad (2006), ESCAPE-16 | S11: η 90 %, superheat ≥ 10 °C, 2 ≤ P ≤ 60 bar (font damaged: read the .ocr.txt or the note) | note jensen-skogestad-2006-mfc.md |
 | linde-lng-technology-brochure.pdf (held before) | Linde, LNG technology | S18: N2 in LNG specification | 4, 9 |
 
-Magazine articles (publisher copyright): not in this public repo. Copies on GOY's PC in
+Magazine articles (publisher copyright): not in this public repo. Copies on Bennaya's PC in
 `W15\Sources\`; open from the link.
 
 | Copy in W15\Sources | Document | Supports | Page of the copy |
