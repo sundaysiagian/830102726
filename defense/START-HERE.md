@@ -49,6 +49,9 @@ figures are missing; the PDF decides.
 The B200 and B300 PDFs here are the final versions without the supervisors' signatures. Their text is the
 same as the signed scans.
 
+**Do not open** `context/feedback/img/` (annotated screenshots of a restricted plant drawing) or
+`context/anchor-penulisan/` (personal essays). Neither is needed for studying.
+
 **Out of date for the defense:** `LESSONS.md`, `CONTEXT.md` §1–§14, `context/project.md`, everything in
 `context/history/`, the B200 rev 002 and B300 rev 001 files in `context/b200-b300/`, and all decks named
 `draf-06` to `draf-26`. They describe the project before the product became a test bench on 18 December.
