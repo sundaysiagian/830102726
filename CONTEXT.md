@@ -5,6 +5,10 @@ file replaces the old `HANDOFF.md` and `AGENTS.md` as the entry point; both are 
 `context/history/` for their detail. Where this file and an older file disagree, this file wins.
 Where this file and the supervisor's own words (`context/feedback/`) disagree, his words win.
 
+**Since 18 Dec 2026 the product is a hardware-in-the-loop test bench, and B200 rev 003 and B300 rev 002 are
+signed.** For the current state and the 4 January defense, read `defense/START-HERE.md`; it wins over §1–§14
+here on the product, the documents and the numbers.
+
 Contents:
 - §1 Project and people
 - §2 Calendar and deliverables
@@ -694,6 +698,9 @@ templates in `course/templates/`):
 - 17 Dec 2026: B200–B300 presented; supervisor feedback in context/feedback/2026-12-17-presentasi-b200-b300-catatan.md, summary in context/decisions.md (17 Dec)
 - 18 Dec 2026: product reframed as an SOC test bench (two boards, real signals); brief in context/decisions-2026-12-18-testbench.md; B200–B300 deck 18 Dec, submission 20 Dec
 - 19 Dec 2026: plant model finished on branch model-1812 (composition free through FF-1/2/3, 12 steps for every unit in equipment/10–52, cost superposition, SOC under noise and back-off, plant emulator for the Jetson in model/emulator/); report context/model-1812/MODEL-REPORT.md, decisions context/model-1812/DECISIONS-PENDING.md
+- 20 Dec 2026: B200 rev 003, B300 rev 002 and the seminar slides (`submissions/TA262701038_SemproFinal.pdf`) submitted
+- 24 Dec 2026: one-loop PoC demo on a laptop (`poc/`) and the defense study module (`defense/`)
+- 26 Dec 2026: `defense/START-HERE.md` written as the entry point for studying with GPT; defense on 4 Jan 2027
 
 ## 16. File map
 

@@ -13,26 +13,26 @@ bullets(s, 0.78, 3.15, 5.8, 3.8, ["Faktor: jenis gangguan (4, S19) × besar bias
     "Uji unit dengan stub: M3 diberi frame D1 dari generator di PC; M4 diberi catu presisi sebagai pengganti M2",
     "Urutan QA: periksa modul yang datang → uji kontinuitas sebelum diberi daya → self-test saat dinyalakan → kalibrasi tiap sesi → uji penerimaan S01–S45"], size=10)
 text(s, 6.95, 2.8, 5.78, 0.3, "Validasi oleh pengguna dan penanganan kegagalan", size=13, bold=True, color=NAVY)
-table(s, 6.95, 3.15, 5.78, [["Tingkat", "Kegiatan", "Status"], ["Masalah", "pembimbing industri menilai masalah dan kebutuhan", "menunggu jawaban"],
-    ["Ahli", "meninjau kolom TA dan Ideal", "setelah jawaban di atas"], ["Prototipe", "menguji satu struktur kendali pada 3 skenario, menilai log", "B500"],
+table(s, 6.95, 3.15, 5.78, [["Tingkat", "Kegiatan", "Status"], ["Masalah", "pembimbing industri menilai masalah dan kebutuhan", "dijawab 20 Des. 2026"],
+    ["Ahli", "meninjau kolom TA dan Ideal", "berikutnya"], ["Prototipe", "menguji satu struktur kendali pada 3 skenario, menilai log", "B500"],
     ["Lapangan", "tidak dilakukan: alat tidak tersambung ke kilang", "di luar batas TA"]], [1.0, 3.0, 1.78], size=10, rowh=0.42, hi_rows=(1,))
 text(s, 6.95, 5.4, 5.78, 1.5, ["Uji yang gagal dicatat di issue tracker repo → analisis akar masalah (5 why) → perbaikan → uji regresi pada kelompok uji terkait.",
     "Format kasus uji: ID, tujuan, prosedur, lulus/gagal, penguji, tanggal (contoh di Lampiran F)."], size=10, color=MUTED)
 note(s, "Yang diukur di sini adalah kinerja kendali, bukan USD. Uji spesifikasi kita pisahkan dari uji untuk mencari batas alat. Di uji batas, gangguan dinaikkan sedikit demi sedikit, tetap dalam batas aman catu daya.")
 
 # ---------- 32. Traceability
-s = F("Uji", "B100 → B500", "Matriks ketertelusuran", "[1]; hardware/traceability.md")
+s = F("Uji", "B200, Lampiran E; B300, Lampiran F", "Matriks ketertelusuran", "B200 Tabel E1; B300 Tabel F1")
 def ids(k): return ", ".join(sp[0] for sp in SPECS if sp[9] == k)
-rows = [["B100 P → O → N → F", "Spesifikasi (B200)", "Elemen desain (B300)", "Implementasi (B400)", "Uji (B500)"],
-    ["P1 → O1 → N1 → F1 penyesuaian operasi", ids("N1"), "M2.1, M2.3, M2.6, M3.2, M3.7", "file model M2, firmware M3", "T-S14–15, T-S37, T-S40, T-S43–45"],
-    ["P2 → O2 → N2 → F2 pembatasan operasi", ids("N2"), "M4, M5, M3.3–M3.4", "PCB M4/M5, panel", "T-S07–09, T-S16–21, T-S41–42"],
-    ["P3 → O3 → N3 → F3 pembaruan perintah", ids("N3"), "siklus 100 ms/1 s, M2 dihitung tiap 50 ms, D1–D2", "firmware M3, M2", "T-S01–S03, T-S05, T-S10, T-S12–S13, T-S39"],
-    ["P4 → O4 → N4 → F4 status dan mode", ids("N4"), "M3.5 mode, layar dan LED, M1", "firmware M3.5, panel depan", "T-S06, T-S18, T-S23–24, T-S28"],
-    ["P5 → O5 → N5 → F5 perekaman hasil", ids("N5"), "M2.5 file, M3.6 log, M4.5 kalibrasi", "kartu memori, skrip", "T-S22, T-S25–27, T-S29"],
-    ["Batasan B100 (daya, tegangan, ukuran, massa)", ids("Batasan"), "M6 daya, M1 enclosure, BOM", "enclosure, catu daya", "T-S30–S34"]]
-table(s, 0.78, 1.78, 11.95, rows, [3.0, 3.1, 2.45, 1.75, 1.65], size=10, rowh=0.6, bold_cols=(0,))
-text(s, 0.78, 6.15, 11.95, 0.7, "Setiap kebutuhan punya spesifikasi, dan setiap spesifikasi punya elemen desain, implementasi, serta uji. Rincian per spesifikasi ada di hardware/traceability.md.", size=11, color=MUTED)
-note(s, "Tabel ini menelusuri tiap masalah B100 sampai ke ujinya di B500, termasuk kolom implementasi B400.")
+rows = [["Masalah → tujuan → kebutuhan → fungsi (B100)", "Spesifikasi (B200)", "Elemen desain (B300)"],
+    ["P1 → O1 → N1 Kinerja ekonomi → F1 Penyesuaian operasi", ids("N1"), "M2.1 model dinamik; M2.3 skenario; M3 siklus 100 ms/1 s; M2 Δt 50 ms; M3.2–M3.5; M4 rantai sinyal; M3.1 kalibrasi"],
+    ["P2 → O2 → N2 Pemenuhan batas proses (gugur) → F2 Pembatasan operasi", ids("N2"), "M3.2 aturan daerah, M3.3 selektor; M3.2–M3.5; M2.1 model dinamik; M3.3 selektor kapasitas, M2.3 skenario; M4 rantai sinyal; M3.1 kalibrasi; M5 panel gangguan; M2.4 injeksi"],
+    ["P3 → O3 → N3 Perintah tepat waktu (gugur) → F3 Pembaruan perintah", ids("N3"), "M2.1 model dinamik; M2 Δt 50 ms; M3 siklus 100 ms/1 s; M4 rantai sinyal; M3.1 kalibrasi"],
+    ["P4 → O4 → N4 Kemudahan penggunaan → F4 Status dan mode", ids("N4"), "M1 enclosure, kartu petunjuk; M2.5 file dan ponsel; M3.6 log; M3 layar dan LED; M3.1 validasi, M3.5 mode; M3.3 tracking PI"],
+    ["P5 → O5 → N5 Bukti kinerja → F5 Perekaman hasil", ids("N5"), "M2.5 file dan ponsel; M3.6 log; M2.6 indeks kinerja; M6 daya; M1 enclosure"],
+    ["Batasan B100", ids("Batasan"), "M6 daya; M1 enclosure"]]
+table(s, 0.78, 1.78, 11.95, rows, [3.6, 3.15, 5.2], size=10, rowh=0.6, bold_cols=(0,))
+text(s, 0.78, 6.15, 11.95, 0.7, "Setiap spesifikasi S01–S45 diverifikasi oleh uji T-S01…T-S45 di B500. Tidak ada kebutuhan tanpa spesifikasi, dan tidak ada spesifikasi tanpa asal.", size=11, color=MUTED)
+note(s, "Tabel ini menelusuri tiap masalah B100 ke spesifikasi B200 dan elemen desain B300; uji B500 memakai nomor yang sama (T-Sxx).")
 
 # ---------- 33. WBS
 def _wbs_rows(lo, hi):
@@ -50,7 +50,7 @@ def _wbs_rows(lo, hi):
     return rows, hl
 _cut = [w[0] for w in WBS].index("3.6")
 for k, ph in enumerate(((0, _cut), (_cut, len(WBS)))):
-    s = F("Jadwal", f"B300, Subbab 5.1 ({k+1}/2)", "Struktur rincian kerja (WBS)", "[4] subbab 4.2, 7.2; EL4091 W1 = 18 Jan. 2027 [ASUMSI]")
+    s = F("Jadwal", f"B300, Subbab 4: WBS ({k+1}/2)", "Struktur rincian kerja (WBS)", "[4] subbab 4.2, 7.2; EL4091 W1 = 18 Jan. 2027 [ASUMSI]")
     rows, hl = _wbs_rows(*ph)
     table(s, 0.78, 1.7, 11.95, rows, [0.5, 3.8, 0.5, 0.4, 0.65, 1.0, 1.1, 0.5, 2.5], size=9, rowh=0.25, bold_cols=(0,), hi_rows=tuple(hl))
     text(s, 0.78, 6.55, 11.95, 0.4, f"B = Bennaya, Y = Yoga. Beban rencana {hrs} jam-orang (≈ {round(hrs/40)} jam/orang/minggu selama 20 minggu; Pedoman ≥ 15). L1–L4 = libur semester 21 Des.–17 Jan. Mgg = durasi (minggu). Float (minggu) dihitung terhadap tenggat Pedoman. Bobot = jam-orang kegiatan / total.", size=9, color=MUTED)
@@ -58,7 +58,7 @@ for k, ph in enumerate(((0, _cut), (_cut, len(WBS)))):
             "Bagian kedua: fase verifikasi dan penutup. Jalur kritis melewati 4.1.1, 4.1.2, dan 4.4. Libur Idulfitri (W8) jatuh di tengah kegiatan 4.1.")
 
 # ---------- 34. Gantt
-s = F("Jadwal", "B300, Subbab 5.2", "Gantt sampai B500", "[4] subbab 7.2; [34]; jalur kritis dari WBS")
+s = F("Jadwal", "B300, Subbab 4 (Gambar 6)", "Gantt sampai B500", "[4] subbab 7.2; [34]; jalur kritis dari WBS")
 leaves = [w for w in WBS if w[3] is not None]
 gx, gy, gw, rh = 4.3, 2.0, 8.4, 0.185
 W0, W1 = -3, 17
@@ -93,38 +93,36 @@ note(s, "Gantt per minggu, dari libur semester sampai W16. Tenggat mengikuti Ped
         "Idulfitri 2027 diperkirakan jatuh 9 Maret (KHGT), di minggu W8, sehingga uji verifikasi bertambah satu minggu.")
 
 # ---------- 35. Risks and limits
-s = F("Jadwal", "Batas dan risiko proyek", "Risiko proyek dan batas produk", "[3], [31] Bab 4, 14")
-rows = [["Risiko", "P", "D", "P×D", "Pemicu (trigger)", "Mitigasi", "PIC"]] + [[a, str(p), str(i), str(p * i), t, m, o] for a, p, i, t, m, o in RISKS]
+s = F("Jadwal", "B300, Lampiran E", "Risiko proyek dan batas produk", "[3], [31] Bab 4, 14")
+rows = [["Risiko", "P", "D", "P×D", "Pemicu", "Mitigasi", "PJ"]] + [[a, str(p), str(i), str(p * i), t, m, o] for a, p, i, t, m, o in RISKS]
 table(s, 0.78, 1.78, 11.95, rows, [2.3, 0.35, 0.35, 0.5, 3.0, 4.75, 0.5], size=9, rowh=0.34, align_cols={1: C, 2: C, 3: C, 6: C})
-text(s, 0.78, 5.85, 11.95, 1.1, [[("Batas produk: ", {'bold': True}), "target TRL 4 setelah demonstrasi di lab (belum tercapai); offline, tidak tersambung ke kilang dan tidak memakai data kilang; model dinamik mendekati v10 dengan error yang dibatasi S37–S38; tanpa sertifikasi."],
-    [("Bahaya produk ", {'bold': True}), "(listrik, panas) dibahas di slide 29 dan DFMEA Lampiran G, terpisah dari risiko proyek ini. P = peluang, D = dampak, skala 1–5 [ASUMSI]."]], size=11)
-note(s, "Tiap risiko proyek punya pemicu, mitigasi, dan PIC. Bahaya dari produknya sendiri kami pisahkan ke DFMEA.")
+text(s, 0.78, 5.85, 11.95, 1.1, [[("Batas produk: ", {'bold': True}), "target TRL 4, yaitu teknologi sudah diuji di lab; offline, tidak tersambung ke kilang dan tidak memakai data kilang; model dinamik mendekati v10 dengan error yang dibatasi S37–S38; tanpa sertifikasi. Alat selalu berlabel konsep dan tidak dipakai untuk keputusan operasi kilang."],
+    "P = peluang, D = dampak, skala 1–5 [ASUMSI]; PJ = penanggung jawab."], size=11)
+note(s, "Tiap risiko proyek punya pemicu, mitigasi, dan penanggung jawab (PJ). Bahaya dari produknya sendiri kami pisahkan ke DFMEA.")
 
 # ---------- 36. Estimated impact (discussion)
-s = F("Dampak", "Pembahasan (bukan spesifikasi)", "Perkiraan dampak", "[9]; keputusan tim 16 Des.; 8.000 jam/tahun [ASUMSI]")
+s = F("Dampak", "B200, Lampiran C (bukan spesifikasi)", "Perkiraan dampak", "[9]; 8.000 jam/tahun [ASUMSI]")
 stats = [("0,65", "USD/jam", "rugi terburuk SOC, hanya noise ukur"), ("281,4", "USD/jam", "rugi terburuk, back-off + error ukur acak, T_LNG 0,4 K (1,54% J*)"),
          ("417,2", "USD/jam", "rugi terburuk yang sama pada T_LNG 0,6 K (2,29% J*)")]
 for i, (v_, u, l) in enumerate(stats):
     x = 0.78 + i * 4.05
     text(s, x, 1.9, 3.8, 0.9, [[(v_, {'size': 40, 'bold': True, 'color': RED if i == 2 else NAVY}), (" " + u, {'size': 15, 'color': MUTED})]])
     text(s, x, 2.85, 3.7, 0.8, l, size=12)
-box(s, 0.78, 3.85, 11.95, 1.75, "Cara membaca", ["Misalkan alat uji menunjukkan bahwa rantai sinyal fisik menghasilkan error setara 0,6 K, bukan 0,4 K. Kerugian terburuk lalu naik ≈ 136 USD/jam. Dengan 8.000 jam operasi setahun, nilai maksimumnya ≈ 1,09 juta USD, setara ≈ 77.000 MMBtu gas bahan bakar dan ≈ 4.100 t CO₂ per tahun.",
-    "Angka ini dari model v10, bukan dari kilang, dan tanpa diskonto (bukan NPV). Ini gambaran skala, bukan janji penghematan; hasil sebenarnya bergantung pada kilang dan SOP-nya."], size=12, align=L)
-text(s, 0.78, 5.8, 11.95, 1.0, "Acuan: J* = 18.219,95 USD/jam (bahan bakar 11.663,05 + CO₂ 6.556,90; 1.295,9 MMBtu/jam; 68,76 t CO₂/jam). Penghematan dari pengaturan komposisi refrigeran di model: 163,25 USD/jam (0,90% J*). Manfaat alat bagi pengguna: jam kerja engineering yang dihemat sebelum FAT (belum diukur).", size=11, color=MUTED)
+box(s, 0.78, 3.85, 11.95, 1.75, "Cara membaca", ["Bila alat uji menunjukkan bahwa rantai sinyal fisik menghasilkan error setara 0,6 K, bukan 0,4 K, kerugian terburuk naik sekitar 136 USD/jam. Pada 8.000 jam operasi per tahun [ASUMSI], nilai maksimumnya sekitar 1,09 juta USD per tahun, tanpa diskonto.",
+    "Angka ini gambaran skala, bukan janji penghematan; hasil sebenarnya bergantung pada kilang dan prosedur operasi standarnya."], size=12, align=L)
+text(s, 0.78, 5.8, 11.95, 1.0, "Angka berasal dari model v10, bukan dari kilang. Biaya terendah nominal J* = 18.219,95 USD/jam (bahan bakar 11.663,05 + CO₂ 6.556,90). Penghematan dari pengaturan komposisi refrigeran: 163,25 USD/jam (0,90% J*).", size=11, color=MUTED)
 note(s, "Ini SP1 dari B100. Kita taruh di bagian akhir sebagai bahan pembahasan, sesuai Catatan bimbingan 17 Des. Angka ini bukan spesifikasi dan tidak diuji di B500.")
 
 # ---------- 37. Conclusion and next steps
-s = F("Dampak", "Kesimpulan dan rencana berikutnya", "Kesimpulan dan persetujuan yang diminta", "[3], [4] subbab 6.1, 7.2")
-box(s, 0.78, 1.85, 5.8, 2.6, "Kesimpulan", [f"1) Produk: alat uji HIL, dengan sistem kendali berjalan di perangkat keras; 45 spesifikasi yang bisa diukur, satu angka per baris, dengan kolom TA dan Ideal.",
-    f"2) Arsitektur A3 dengan dua board ({dec(wsum(W, ARCH[2][3]))}) tetap unggul dalam analisis sensitivitas; pilihan board kilang masih bersyarat sampai PoC S01.",
-    f"3) Anggaran tunai {rp(TOT)} ≤ Rp1,5 juta; jalur kritis selesai W13 dengan float 1 minggu terhadap Monev B500."], size=12, align=L)
-box(s, 0.78, 4.65, 5.8, 2.2, "Validasi masalah: menunggu jawaban", ["Pertanyaan dikirim 18 Des. 2026 kepada pembimbing industri: apakah alat uji ini berguna untuk menguji struktur kendali sebelum diterapkan ke DCS.",
-    "Jawabannya dicatat apa adanya sebagai validasi stakeholder."], size=11, align=L, fill=HI, edge=RED, tcolor=RED)
-table(s, 6.95, 1.85, 5.78, [["Kapan", "Kegiatan"], ["19 Des.", "Pembimbing meninjau slide ini"], ["20 Des. (EL4090, tenggat dosen)", "Pengumpulan B200–B300, tanda tangan pembimbing"],
-    ["L2–L4 (libur)", "PoC: S01, S07, S12, S23"], ["W1–W7", "Perakitan dan integrasi (B400)"], ["W7–W14", "Verifikasi dan validasi (B500)"]], [1.6, 4.18], size=11, rowh=0.42)
-text(s, 6.95, 4.65, 5.78, 2.3, [[("Yang kami minta dari pembimbing: ", {'bold': True}), "persetujuan diagram level 0 (slide 16), judul alat uji, arsitektur dua board, dan angka kolom TA sebagai dasar B400."],
-    [("Yang masih harus dipelajari tim: ", {'bold': True}), "pinmux dan perilaku real-time board kilang (≈ 1 minggu, WBS 2.1), penyederhanaan model agar dihitung dengan Δt tetap (≈ 2 minggu, WBS 2.1), kalibrasi rantai analog (≈ 1 minggu, WBS 2.2)."]], size=11)
-note(s, "Tutup dengan tiga kesimpulan, lalu minta persetujuan. Jangan bilang validasi sudah selesai, karena jawaban pembimbing industri belum masuk.")
+s = F("Dampak", "Ringkasan", "Kesimpulan dan rencana berikutnya", "[3], [4] subbab 6.1, 7.2")
+box(s, 0.78, 1.85, 5.8, 2.6, "Kesimpulan", ["1) Produk: alat uji HIL. B200 menetapkan 45 spesifikasi alat (S01–S45), 19 di antaranya wajib lulus.",
+    f"2) Dari lima arsitektur yang dibandingkan, arsitektur A3 dipilih dengan skor {dec(wsum(W, ARCH[2][3]))}; board kilang masih bersyarat sampai waktu hitungnya diukur pada PoC.",
+    f"3) Error saluran ukur 3,24 mV (0,11% rentang), perintah keluar 11,1 ms setelah data valid, daya maksimum 26,0 W, anggaran tunai {rp(TOT)} dari batas Rp1,5 juta; jalur kritis selesai satu minggu sebelum Monev B500."], size=12, align=L)
+box(s, 0.78, 4.65, 5.8, 2.2, "Validasi masalah: dijawab 20 Des. 2026", ["Jawaban pembimbing industri, dicatat apa adanya:",
+    "“Hi Ben dan Yoga, menurut saya test bench ini produk yang menarik yang saya rasa sudah sejalan dengan diskusi saya di awal-awal dengan Pak Nur. Saya ada terfikir beberap masukan. Tapi, untuk tahap sekarang, kita construct dulu apa yang sudah direncanakan ini.”"], size=10, align=L, fill=WHITE)
+table(s, 6.95, 1.85, 5.78, [["Kapan", "Kegiatan"], ["20 Des. 2026", "B200 rev. 003 dan B300 rev. 002 ditandatangani"], ["L2–L4 (libur)", "PoC: S01, S07, S08, S05, S12, S23"],
+    ["W1", "PoC demonstrasi end-to-end: 1 loop tertutup (T_LNG)"], ["W1–W7", "Implementasi; Monev B400 (W7)"], ["W7–W14", "Pengujian; Monev B500 (W14)"], ["W16", "Dokumen B ditandatangani"]], [1.6, 4.18], size=11, rowh=0.5)
+note(s, "Tutup dengan tiga kesimpulan dan rencana berikutnya. Validasi masalah sudah dijawab pembimbing industri pada 20 Des. 2026: alat uji dinilai menarik dan sejalan dengan diskusi awal; masukan lanjutan menyusul, dan untuk tahap ini yang direncanakan dibangun dulu.")
 
 # ================= Appendix
 # A. model numbers
@@ -138,8 +136,8 @@ table(s, 0.78, 1.78, 11.95, [["Besaran", "Nilai", "File"],
     ["Rugi back-off + error ukur acak (T_LNG 0,4 K)", "maks. 281,4 USD/jam (1,54%)", "soc_robust_design.json"],
     ["Konstanta waktu dan waktu tunda loop", "τ 0,92–133,9 s; θ 0,28–3,97 s (11 loop)", "dynamics.json"],
     ["Kapasitas pada air laut 9 °C", "≈ 107,8%; motor PR mencapai batas mulai 104,0%", "borders.json"]],
-    [4.6, 4.6, 2.75], size=11, rowh=0.42)
-text(s, 0.78, 6.15, 11.95, 0.8, "Error ukur acak diambil dari distribusi seragam dalam ±batas akurasi tiap instrumen; tiap kasus memakai satu sampel terburuk. Metode rinci ada di soc_robust_design.json ('method'). Ini bukan hasil Monte Carlo dengan selang kepercayaan.", size=10, color=MUTED)
+    [4.6, 4.6, 2.75], size=11, rowh=0.4)
+text(s, 0.78, 6.45, 11.95, 0.5, "Error ukur acak diambil dari distribusi seragam dalam ±batas akurasi tiap instrumen; tiap kasus memakai satu sampel terburuk. Metode rinci ada di soc_robust_design.json ('method'). Ini bukan hasil Monte Carlo dengan selang kepercayaan.", size=10, color=MUTED)
 note(s, "Semua angka di sini adalah masukan dari model v10, disalin langsung dari file hasil yang disebut di kolom kanan.")
 
 # B. Needs weights, AHP, HoQ
@@ -206,7 +204,7 @@ text(s, 0.78, 6.3, 11.95, 0.6, "S = keparahan (severity), O = kemungkinan terjad
 note(s, "DFMEA ini membahas kegagalan pada desain alat itu sendiri. Jangan dicampur dengan panel gangguan, yang sengaja menyuntikkan gangguan untuk diukur efeknya.")
 
 # H. Block schematic, layout, thermal
-s = F("Lampiran", "Lampiran H", "Diagram blok M4/M5, tata letak, dan termal", "[15], [16], [30] Bab 5–6")
+s = F("Lampiran", "Lampiran H (1/2)", "Diagram blok M4/M5, tata letak, dan termal", "[15], [16], [30] Bab 5–6")
 bullets(s, 0.78, 1.8, 6.0, 3.0, ["Saluran ukur: MCP4725, satu modul per sinyal (0x60/0x61, referensi VDD 3,3 V) → op-amp rail-to-rail sebagai voltage follower → konektor → kabel twisted pair 1 m → R 1 kΩ / C 10 µF → ADS1115 (0x48, ±4,096 V, 250 SPS)",
     "Saluran perintah: arah sebaliknya; DAC di board pengendali, ADC di board kilang",
     "Kabel putus (open circuit): sakelar seri + resistor pull-up 100 kΩ ke 3,3 V di masukan ADC; kabel putus terbaca ≈ 3,3 V, di atas rentang kerja 0–3,0 V. Pembagi 1 kΩ / 100 kΩ linear, jadi efeknya hilang saat kalibrasi",
@@ -222,7 +220,7 @@ text(s, ox + 1.75, oy - 0.25, 1.3, 0.25, "udara keluar (atas)", size=8, color=MU
 text(s, ox, oy + 190 * sc + 0.02, 3.4, 0.2, "panel depan: layar OLED, tombol, panel gangguan", size=8, color=MUTED)
 text(s, ox - 0.12, oy - 0.25, 2.0, 0.25, "tampak atas, 250 × 190 mm", size=8, bold=True, color=NAVY)
 table(s, 7.05, 1.8, 5.68, [["Perhitungan termal", "Hasil"], ["Luas A = 2(0,25·0,19 + 0,25·0,08 + 0,19·0,08)", "0,165 m²"],
-    ["Kerapatan daya maks. 26,2 W / A", "158 W/m²"], ["Casing plastik tertutup, h ≈ 5,5 W/m²K", "ΔT ≈ 29 K"],
+    ["Kerapatan daya maks. 26,0 W / A", "158 W/m²"], ["Casing plastik tertutup, h ≈ 5,5 W/m²K", "ΔT ≈ 29 K"],
     ["Debit udara V = P / (ρ c ΔT), ΔT 10 K, ρ Bandung 1,09", "8,6 m³/jam"], ["Lubang masuk dan keluar", "≈ 35 cm² tiap sisi"]], [3.9, 1.78], size=10, rowh=0.4)
 text(s, 7.05, 4.4, 5.68, 2.5, ["Ruang bebas di atas board kilang: 47 mm di dalam enclosure (80 − 21 = 59 mm bila dihitung dari tinggi luar).", "h ≈ 5,5 W/m²K adalah nilai lazim konveksi alami [30] [ASUMSI]; diperiksa lewat uji S36.",
     "Bahan casing: ABS 3 mm (ringan, tembus Wi-Fi, mudah dibor). Aluminium lebih baik untuk pelindung EMI dan membuang panas, tetapi menghalangi Wi-Fi dan lebih berat (S32).",
@@ -232,7 +230,7 @@ note(s, "Diagram blok dan perhitungan termal. Gambar rinci menyusul di B400; yan
 
 # H (lanjutan). Enclosure, front panel, ventilation: images from the website page #hil (src/hil.js)
 if DRAFT >= 23:
-    s = F("Lampiran", "Lampiran H", "Enclosure, panel depan, dan ventilasi", "[29], [30] Bab 5–6, [33]; BOM; ukuran lubang komponen [ASUMSI], diukur dengan jangka sorong sebelum mengebor")
+    s = F("Lampiran", "Lampiran H (2/2)", "Enclosure, panel depan, dan ventilasi", "[29], [30] Bab 5–6, [33]; BOM; ukuran lubang komponen [ASUMSI], diukur dengan jangka sorong sebelum mengebor")
     IMG = os.path.join(HERE, 'img')
     w3 = 5.85; h3 = w3 * 912 / 1336; wf = 5.75; hf = wf * 916 / 2000; xf = 13.333 - 0.6 - wf
     for f_, x_, w_, h_ in [('hil_3d.png', 0.78, w3, h3), ('hil_front.png', xf, wf, hf)]:
@@ -291,6 +289,7 @@ ch.chart_title.text_frame.paragraphs[0].runs[0].font.size = Pt(10)
 ch.value_axis.maximum_scale = 100; ch.value_axis.minimum_scale = 0
 ch.value_axis.tick_labels.font.size = Pt(8); ch.category_axis.tick_labels.font.size = Pt(7)
 ch.plots[0].series[0].format.line.color.rgb = NAVY; ch.plots[0].series[0].smooth = False
+text(s, 7.5, 6.55, 5.23, 0.4, "B300 Lampiran D mengutip biaya pengembangan B100: Rp37,41 juta. Tabel ini merinci jam kerja WBS B300–B500 dengan tarif yang sama.", size=9, color=MUTED)
 note(s, "Biaya pengembangan per aktivitas, dihitung dengan tarif asumsi (shadow rate) dari B100, ditambah peta aliran nilai sederhana. Tidak ada angka penjualan.")
 
 # K. ICD
@@ -305,11 +304,11 @@ note(s, "ICD ini cukup rinci sehingga dua orang bisa menulis software di kedua s
 # L. Document history, supervision, approval, licences
 s = F("Lampiran", "Lampiran L", "Riwayat dokumen, bimbingan, persetujuan, dan lisensi", "[1], [4] subbab 4.1, 6.1; Catatan bimbingan")
 table(s, 0.78, 1.78, 6.1, [["Draf", "Tanggal", "Isi"], ["06", "17 Des. 2026", "deck yang dipresentasikan"], ["07–08", "18 Des. 2026", "produk menjadi alat uji; board kilang"],
-    ["09–25", "18–19 Des. 2026", "ditinjau terhadap 13 acuan desain; bahasa; komponen lokal"], [str(DRAFT), "20 Des. 2026", "dokumen ini"]], [0.8, 1.5, 3.8], size=10, rowh=0.36)
+    ["09–26", "18–20 Des. 2026", "ditinjau terhadap 13 acuan desain; bahasa; komponen lokal"], [str(DRAFT), "20 Des. 2026", "Sempro: isi disamakan dengan B200 rev. 003 dan B300 rev. 002"]], [0.8, 1.5, 3.8], size=10, rowh=0.36)
 table(s, 0.78, 3.75, 6.1, [["Tanggal", "Dokumen", "Dengan", "Hasil"], ["27 Nov. 2026", "B200", "pembimbing industri", "lingkup P&ID dan model"], ["28 Nov. 2026", "B200", "pembimbing industri", "batas produk, System 27"],
     ["4 Des. 2026", "B200/B300", "pembimbing industri", "air laut sebagai gangguan; format per peralatan"], ["17 Des. 2026", "B200/B300", "pembimbing akademik dan dosen", "presentasi; Catatan bimbingan 17 Des."]], [1.15, 0.95, 1.7, 2.3], size=9, rowh=0.34)
 text(s, 0.78, 5.7, 6.1, 1.2, ["Bentuk produk di B100 rev. 2 (model virtual + pengendali fisik) berubah di B300 menjadi dua embedded board, sehingga perlu B100 rev. 3.",
-    "Disetujui: __________ (pembimbing), tanggal ______"], size=10)
+    "B200 rev. 003 dan B300 rev. 002 ditandatangani 20 Des. 2026."], size=10)
 table(s, 7.2, 1.78, 5.53, [["Perangkat lunak", "Lisensi"], ["CasADi 3.8.2", "LGPL-3.0+ (PyPI)"], ["IPOPT", "EPL-2.0 [ASUMSI, halaman proyek]"], ["ESP-IDF / FreeRTOS", "Apache-2.0 / MIT [ASUMSI]"],
     ["File hasil", "\u201cmodel/simulasi, bukan data Hammerfest\u201d"]], [2.2, 3.33], size=10, rowh=0.38)
 text(s, 7.2, 4.15, 5.53, 2.8, ["Manifest rilis tiap uji: commit repo, versi v10, file model, firmware, BOM/skematik, skrip, log, checksum.",

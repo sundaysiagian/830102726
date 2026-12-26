@@ -49,7 +49,7 @@ def diag_l0(s):
         arrow(s, 0.78, iy(i), DX0, iy(i), None, color=GREY if a in D_GREY else NAVY)
     for i, (a, _, _) in enumerate(D_OUT):
         arrow(s, DX1, oy(i), 12.73, oy(i), None, color=GREY if a in D_GREY else NAVY)
-    text(s, 0.78, 6.78, 11.95, 0.3, "Kotak = alat uji sebagai satu sistem; isi tiap panah ditulis di atasnya. Panah biru = sinyal atau data, abu-abu = energi atau keluaran tambahan. Belum ada nama komponen.", size=10, color=MUTED)
+    text(s, 0.78, 6.78, 11.95, 0.3, "Kotak = alat uji sebagai satu sistem; isi tiap panah ditulis di atasnya. Panah biru = sinyal atau data, abu-abu = energi atau keluaran tambahan. Tanpa nama komponen.", size=10, color=MUTED)
     note(s, "Level 0: alat uji dilihat sebagai satu kotak dengan semua masukan dan keluarannya, tanpa isi. Keluaran utama adalah ukuran kinerja sistem kendali; "
             "indeks kinerja dihitung dengan error hitung ≤ 1%. Perkiraan kerugian ekonomi hanya keluaran tambahan untuk diskusi. Level 1 (slide 18) memakai batas sistem yang sama: panah masuk dan keluar sama persis, "
             "kotaknya dibuka sehingga modul di dalamnya terlihat. Diagram ini diajukan ke pembimbing untuk disetujui (slide 39).")
@@ -87,7 +87,7 @@ def diag_l1(s):
     for i, (a, _, m) in enumerate(D_OUT):
         col = GREY if a in D_GREY else NAVY
         arrow(s, M3[0] + M3[2] + 0.02 if m == "M3" else DX1, oy(i), 12.73, oy(i), None, color=col)
-    text(s, 0.78, 6.78, 11.95, 0.3, "Batas sistem sama dengan level 0: panah masuk dan keluar tidak berubah, hanya kotak alat uji yang dibuka.", size=10, color=MUTED)
+    text(s, 0.78, 6.78, 11.95, 0.3, "Batas sistemnya sama dengan level 0; kotak alat uji hanya dibuka menjadi modul M1–M6.", size=10, color=MUTED)
     note(s, "Level 1 adalah level 0 yang diperbesar. Panah dari kiri dan ke kanan sama persis dengan slide 16, hanya diteruskan ke modul yang menerimanya. "
             "Nama komponen belum dipakai; komponen dipilih di slide 24. M2 mengirim 4 pengukuran utama lewat M4 (analog) dan 27 pengukuran lain lewat link digital. "
             "M3 memvalidasi data, menghitung c = Hy, menjalankan PI tiap 100 ms, lalu mengirim 2 perintah kembali. M5 menyuntikkan gangguan di tengah jalur sinyal. "

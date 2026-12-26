@@ -1,0 +1,26 @@
+# PoC: one closed T_LNG loop
+
+Demo for the proposal seminar (4 Jan 2027): first row of the PoC plan on slide 19, without the analog chain.
+Moves the thesis goal only indirectly: it checks the controller logic and link of the test bench (B300 M3, Lampiran K).
+
+| File | What |
+|---|---|
+| `kendali/kendali.c` | controller core (PI, modes, frames). Compiled for the ESP32 and as a DLL for the laptop |
+| `pengendali.py` | laptop stand-in for the ESP32: separate process, local TCP |
+| `esp32/` | ESP-IDF 5.3 firmware, USB serial 460800. `-D UJI_QEMU=1` builds for QEMU (no GPIO input there) |
+| `kilang.py`, `kilang_model.py` | plant side: `model/emulator` at Δt 50 ms, faults, 10 Hz log, operator page `web/` |
+| `periksa.py` | one-minute check against a running demo |
+| `bangun.py` | builds the offline Windows package |
+| `uji/` | unit tests: `python3 bangun.py && python3 -m pytest poc/uji` |
+| `panduan/panduan.html` | run sheet and Q&A (Bahasa Indonesia) |
+
+Run: `python3 poc/kilang.py` and `python3 poc/pengendali.py`, then open http://127.0.0.1:8790.
+
+Not proven here: analog error (S07, S08), model time on the Jetson (S01), UART over an hour (S12), the four superheat loops
+(closed on the plant side) and c = Hy. The other 15 commands follow the v10 optimum between mode I and feed +5 %.
+
+Findings for B400:
+- Lampiran K rejects a frame whose sequence number jumps, so one corrupted frame costs two and trips BACKUP, while the reason
+  for S12 assumes two consecutive losses.
+- With a 100 ms frame period, one lost frame already puts the age at the 200 ms limit, with no room for jitter.
+- Slide 17 triggers the controller scan on frame D1; slide 34 says M3 waits for its next tick. The PoC follows slide 17.

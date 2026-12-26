@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PoC loop T_LNG · TA2627.01.038</title>
+<style>
+:root{--ink:#191919;--ink2:#5c5c5c;--garis:#dcdcdc;--grid:#e7e7e7;--latar:#f4f5f6;--biru:#257de0;--oranye:#f47230;--abu:#8a8a8a;--merah:#b3261e;--hijau:#006c10;--kuning:#fbb315}
+*{box-sizing:border-box}
+body{margin:0;background:var(--latar);color:var(--ink);font:14px/1.4 "Segoe UI",system-ui,sans-serif;height:100vh;display:grid;grid-template-rows:auto auto 1fr auto;overflow:hidden}
+header{background:#fff;border-bottom:1px solid var(--garis);padding:8px 16px;display:flex;align-items:baseline;gap:12px}
+header b{font-size:16px}header span{color:var(--ink2)}
+.lingkup{padding:5px 16px;background:#fff7e0;border-bottom:1px solid #ecd9a0;font-size:13px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:10px;padding:10px 16px;min-height:0}
+.kol{display:grid;gap:10px;min-height:0;min-width:0}
+.kiri{grid-template-rows:auto minmax(0,2.1fr) minmax(0,1fr)}
+.kanan{grid-template-rows:auto minmax(90px,1fr);overflow:auto}
+.p{background:#fff;border:1px solid var(--garis);border-radius:4px;padding:8px 12px;min-width:0;min-height:0}
+.p h2{font-size:13px;font-weight:600;margin:0 0 6px}
+.alur{display:grid;grid-template-columns:minmax(0,1fr) 170px minmax(0,1fr);align-items:stretch;gap:0}
+.kotak{border:1.5px solid var(--ink);border-radius:4px;padding:6px 10px;min-width:0}
+.kotak b{display:block}.kotak small{color:var(--ink2);display:block}
+.kabel{display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:12px;color:var(--ink2);padding:0 4px}
+.kabel i{display:block;height:0;border-top:2px solid var(--ink);margin:3px 0}
+.kabel.putus i{border-top:2px dashed var(--merah)}.kabel.putus{color:var(--merah);font-weight:600}
+.mode{display:flex;gap:4px;margin-top:4px}
+.mode span{border:1px solid var(--garis);border-radius:3px;padding:1px 7px;font-size:12px;color:var(--ink2)}
+.mode span.on{color:#fff;background:var(--ink);border-color:var(--ink);font-weight:600}
+.mode span.on.AUTO{background:var(--hijau);border-color:var(--hijau)}
+.mode span.on.BACKUP{background:var(--kuning);border-color:var(--kuning);color:#0b0b0b}
+.mode span.on.FAULT{background:var(--merah);border-color:var(--merah)}
+.graf{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.judul{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;font-size:13px;margin-bottom:4px}
+.judul b{font-size:13px}.judul span{color:var(--ink2);white-space:nowrap}
+.judul span::before{content:"";display:inline-block;width:18px;border-top:2.5px solid var(--c);margin-right:6px;vertical-align:middle;border-top-style:var(--s,solid)}
+.judul strong{color:var(--ink);font-variant-numeric:tabular-nums}
+.wadah{position:relative;min-height:0}canvas{position:absolute;inset:0;width:100%;height:100%}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--garis);border-radius:3px;padding:4px 8px;font-size:12px;box-shadow:0 1px 4px #0002;white-space:pre;display:none;z-index:2;font-variant-numeric:tabular-nums}
+.baris{display:grid;grid-template-columns:104px 1fr;gap:6px;align-items:center;margin:5px 0}
+.baris label{font-size:13px}.tb{display:flex;gap:4px}
+button{font:inherit;font-size:13px;flex:1;min-width:0;padding:4px 2px;border:1px solid #a9a9a9;border-radius:3px;background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap}
+button:hover:not(:disabled){background:#eef0f2}button:disabled{opacity:.4;cursor:default}
+button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+button:focus-visible{outline:2px solid var(--biru);outline-offset:1px}
+hr{border:0;border-top:1px solid var(--garis);margin:7px 0}
+.per{overflow:auto;font-size:12px}.per div{display:grid;grid-template-columns:58px 1fr;padding:1px 0}.per time{color:var(--ink2);font-variant-numeric:tabular-nums}
+footer{background:#fff;border-top:1px solid var(--garis);padding:7px 16px;display:grid;grid-template-columns:repeat(4,auto) 1fr;gap:26px;font-size:13px;align-items:center}
+footer div span{display:block;color:var(--ink2);font-size:12px}footer b{font-variant-numeric:tabular-nums}
+.ok::before{content:"✓ ";color:var(--hijau);font-weight:700}.blm::before{content:"○ ";color:var(--ink2)}.gagal::before{content:"✗ ";color:var(--merah);font-weight:700}
+footer>div{white-space:nowrap}footer .waktu{text-align:right;color:var(--ink2);font-size:12px}
+</style></head><body>
+<header><b>Proof of Concept (PoC): satu loop tertutup suhu LNG (T_LNG)</b><span>TA2627.01.038 · LNG Control</span></header>
+<div class="lingkup"><b>Nilai proses berasal dari model kilang, bukan pengukuran.</b> <span id="lingkup"></span></div>
+<main>
+<div class="kol kiri">
+ <div class="p alur">
+  <div class="kotak"><b>Board kilang</b><small>model dinamik System 25 di laptop, Δt 50 ms, waktu nyata 1:1</small><small>daya kompresor SR: <strong id="wuse"></strong> MW</small></div>
+  <div class="kabel" id="kabel"><span>D1: 31 sinyal ukur →</span><i></i><span id="kbl">← D2: perintah</span></div>
+  <div class="kotak"><b>Board pengendali</b><small id="link"></small><div class="mode" id="mode"></div></div>
+ </div>
+ <div class="p graf"><div class="judul"><b>Suhu LNG, T_LNG (°C)</b><span style="--c:var(--biru)">proses <strong id="vp"></strong></span><span style="--c:var(--oranye)">terbaca pengendali <strong id="vb"></strong></span><span id="lp" style="--c:var(--abu);--s:dashed">bila perintah ditahan <strong id="vt"></strong></span></div>
+  <div class="wadah"><canvas id="g1"></canvas><div class="tip" id="t1"></div></div></div>
+ <div class="p graf"><div class="judul"><b>Perintah daya kompresor SR (MW)</b><span style="--c:var(--biru)">perintah <strong id="vu"></strong></span></div>
+  <div class="wadah"><canvas id="g2"></canvas><div class="tip" id="t2"></div></div></div>
+</div>
+<div class="kol kanan">
+ <div class="p"><h2>Pengendali</h2>
+  <div class="baris"><label>Mode</label><div class="tb"><button data-a="mode" id="bm" style="flex:1.2">AUTO</button><button data-a="konfirmasi" id="bk" style="flex:1.45">Konfirmasi</button><button data-a="reset" id="br">Reset</button></div></div>
+  <div class="baris"><label>Perintah manual</label><div class="tb"><button data-a="mv" data-v="-1" class="mv">−1 MW</button><button data-a="mv" data-v="1" class="mv">+1 MW</button></div></div>
+  <div class="baris"><label>Setpoint</label><div class="tb" id="sp"><button data-a="sp" data-v="-155.4">−155,4</button><button data-a="sp" data-v="-156.4">−156,4 °C</button></div></div>
+  <hr><h2>Gangguan proses</h2>
+  <div class="baris"><label>Laju gas masuk</label><div class="tb" id="gas"><button data-a="gas" data-v="1">100%</button><button data-a="gas" data-v="1.015">101,5%</button><button data-a="gas" data-v="1.03">103%</button></div></div>
+  <hr><h2>Gangguan sinyal</h2>
+  <div class="baris"><label>Bias T_LNG</label><div class="tb" id="bias"><button data-a="bias" data-v="-1">−1</button><button data-a="bias" data-v="-0.5">−0,5</button><button data-a="bias" data-v="0">0</button><button data-a="bias" data-v="0.5">+0,5</button><button data-a="bias" data-v="1">+1 K</button></div></div>
+  <div class="baris"><label>Noise T_LNG</label><div class="tb" id="noise"><button data-a="noise" data-v="0">mati</button><button data-a="noise" data-v="0.1">0,1 K</button></div></div>
+  <div class="baris"><label>Kompresor SR</label><div class="tb" id="macet"><button data-a="macet" data-v="0">normal</button><button data-a="macet" data-v="1">macet</button></div></div>
+  <div class="baris"><label>Kabel data</label><div class="tb" id="putus"><button data-a="kabel" data-v="0">tersambung</button><button data-a="kabel" data-v="1">putus</button></div></div>
+ </div>
+ <div class="p per" id="per"></div>
+</div>
+</main>
+<footer>
+ <div id="k1"><span>Loop AUTO tanpa putus, 10 menit</span><b></b></div>
+ <div id="k2"><span>Kabel putus → BACKUP, ≤ 300 ms</span><b></b></div>
+ <div id="k3"><span>BACKUP → FAULT, 10 s</span><b></b></div>
+ <div id="k4"><span>Log 10 Hz</span><b></b> <a href="/log.csv" download>Unduh log</a> · <a href="/peristiwa.csv" download>Peristiwa</a></div>
+ <div class="waktu" id="waktu"></div>
+</footer>
+<script>
+const $=i=>document.getElementById(i),C=getComputedStyle(document.documentElement),v=n=>C.getPropertyValue(n).trim();
+const f=(x,n)=>x==null?'–':x.toFixed(n).replace('.',',').replace('-','−');
+const JENDELA=240;let R=[],S=null,sejak=-1,sibuk=false;
+$('mode').innerHTML=['INIT','MANUAL','AUTO','BACKUP','FAULT'].map(m=>`<span data-m="${m}">${m}</span>`).join('');
+document.querySelectorAll('button[data-a]').forEach(b=>b.addEventListener('click',()=>
+ fetch('/aksi',{method:'POST',body:JSON.stringify({nama:b.dataset.a,nilai:+(b.dataset.v||0)})}).then(ambil).catch(()=>{})));
+function pilih(id,x){$(id).querySelectorAll('button').forEach(b=>b.classList.toggle('on',Math.abs(b.dataset.v-x)<1e-6))}
+async function ambil(){
+ if(sibuk)return;sibuk=true;
+ try{const d=await(await fetch('/data?sejak='+sejak)).json();
+  if(S&&d.t<S.t)R=[];S=d;R.push(...d.r);if(R.length)sejak=R[R.length-1][0];while(R.length>9000)R.shift();tampil()}
+ catch(e){$('waktu').textContent='Model kilang tidak menjawab';sejak=-1;R=[]}
+ finally{sibuk=false}}
+function kr(id,st,t){const b=$(id).querySelector('b');b.className=st;b.textContent=t}
+function tampil(){const a=R[R.length-1];if(!a)return;
+ $('lingkup').textContent=S.esp32?'Kode pengendali berjalan di ESP32 lewat USB. Rantai sinyal analog (DAC, kabel, ADC) dan Jetson belum ikut diuji.':'Kedua board masih berupa dua program terpisah di laptop. Rantai sinyal analog, ESP32, dan Jetson belum ikut diuji.';
+ $('link').textContent=S.link;$('wuse').textContent=f(a[6],2);
+ $('vp').textContent=f(a[2],2);$('vb').textContent=S.putus?'–':f(a[3],2);$('vu').textContent=f(a[5],2);$('vt').textContent=f(a[7],2);
+ $('lp').style.display=S.pembanding?'':'none';
+ document.querySelectorAll('#mode span').forEach(e=>e.className=e.dataset.m===S.mode?'on '+S.mode:'');
+ $('kabel').className='kabel'+(S.putus||!S.mode?' putus':'');$('kbl').textContent=S.putus?'kabel putus':S.mode?'← D2: perintah':'tidak menjawab';
+ $('bm').textContent=S.mode==='AUTO'?'MANUAL':'AUTO';$('bm').disabled=!(S.mode==='AUTO'||(S.mode==='MANUAL'&&!S.putus));
+ $('bk').disabled=S.mode!=='BACKUP'||S.putus;$('br').disabled=!S.mode;document.querySelectorAll('.mv').forEach(b=>b.disabled=S.mode!=='MANUAL');
+ pilih('sp',S.sp);pilih('gas',S.gas);pilih('bias',S.bias);pilih('noise',S.noise);pilih('macet',+S.macet);pilih('putus',+S.putus);
+ const h=S.hasil,mm=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+ kr('k1',h.auto_terlama_s>=600?'ok':'blm',S.mode==='AUTO'?mm(S.auto_s)+(h.auto_terlama_s>S.auto_s+1?' (terlama '+mm(h.auto_terlama_s)+')':''):'terlama '+mm(h.auto_terlama_s));
+ kr('k2',h.backup_ms==null?'blm':h.backup_ms<=300?'ok':'gagal',h.backup_ms==null?'belum diuji':f(h.backup_ms,0)+' ms');
+ kr('k3',h.fault_s==null?'blm':'ok',h.fault_s==null?(S.mode==='BACKUP'?f(S.d4.lama_backup_ms/1e3,1)+' s':'belum diuji'):f(h.fault_s,1)+' s');
+ kr('k4',h.log?'ok':'blm',h.log?'diunduh':'direkam');
+ $('waktu').innerHTML=`Waktu di laptop ini (median / persentil 99)<br>hitung model ${f(S.hitung[0],1)} / ${f(S.hitung[1],1)} ms · D1 kirim → D2 terima ${f(S.rtt[0],1)} / ${f(S.rtt[1],1)} ms`;
+ const p=$('per'),bawah=p.dataset.n!=S.peristiwa.length+':'+S.peristiwa[S.peristiwa.length-1].t;
+ if(bawah){p.dataset.n=S.peristiwa.length+':'+S.peristiwa[S.peristiwa.length-1].t;p.replaceChildren(...S.peristiwa.slice().reverse().map(x=>{const d=document.createElement('div'),t=document.createElement('time');t.textContent=x.jam;const s=document.createElement('span');s.textContent=x.teks;d.append(t,s);return d}))}
+ gambar()}
+const arah={g1:null,g2:null};
+function graf(id,seri,garis,minR,des){
+ const c=$(id),w=c.clientWidth,h=c.clientHeight,k=devicePixelRatio||1;if(!w||!h)return;
+ if(c.width!==w*k||c.height!==h*k){c.width=w*k;c.height=h*k}
+ const x=c.getContext('2d');x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,w,h);x.font='12px "Segoe UI",system-ui,sans-serif';
+ const L=52,Rr=96,T=6,B=20,t1=S.t,t0=t1-JENDELA,D=R.filter(r=>r[0]>=t0-.5);
+ let lo=Infinity,hi=-Infinity;for(const r of D)for(const s of seri)if(r[s.i]!=null&&!(s.sah&&!s.sah(r))){lo=Math.min(lo,r[s.i]);hi=Math.max(hi,r[s.i])}
+ for(const g of garis){lo=Math.min(lo,g.y);hi=Math.max(hi,g.y)}
+ if(hi-lo<minR){const m=(hi+lo)/2;lo=m-minR/2;hi=m+minR/2}const pad=(hi-lo)*.08;lo-=pad;hi+=pad;
+ const X=t=>L+(t-t0)/JENDELA*(w-L-Rr),Y=y=>T+(hi-y)/(hi-lo)*(h-T-B);
+ let st=[.1,.2,.5,1,2,5,10].find(s=>(hi-lo)/s<=Math.max(2.6,(h-T-B)/30))||20;
+ x.strokeStyle=v('--grid');x.fillStyle=v('--ink2');x.lineWidth=1;x.textAlign='right';x.textBaseline='middle';
+ for(let y=Math.ceil(lo/st)*st;y<=hi;y+=st){x.beginPath();x.moveTo(L,Y(y));x.lineTo(w-Rr,Y(y));x.stroke();x.fillText(f(y,des),L-6,Y(y))}
+ x.textAlign='center';x.textBaseline='alphabetic';for(let m=0;m<=4;m++)x.fillText(m===0?'sekarang':'−'+m+' mnt',X(t1-m*60),h-4);
+ x.textAlign='left';x.textBaseline='middle';
+ const ys=garis.map(g=>Y(g.y));if(ys.length===2&&Math.abs(ys[0]-ys[1])<14){const u=ys[0]<ys[1]?0:1,m=(ys[0]+ys[1])/2;ys[u]=m-7;ys[1-u]=m+7}
+ garis.forEach((g,i)=>{x.strokeStyle=g.c;x.lineWidth=1.25;x.setLineDash(g.d||[]);x.beginPath();x.moveTo(L,Y(g.y));x.lineTo(w-Rr,Y(g.y));x.stroke();x.setLineDash([]);x.fillStyle=g.c;x.fillText(g.n,w-Rr+6,ys[i])});
+ x.save();x.beginPath();x.rect(L,0,w-L-Rr,h-B);x.clip();
+ for(const s of seri){x.strokeStyle=s.c;x.lineWidth=2;x.setLineDash(s.d||[]);x.lineJoin='round';x.beginPath();let on=false;
+  for(const r of D){if(r[s.i]==null||(s.sah&&!s.sah(r))){on=false;continue}const a=X(r[0]),b=Y(r[s.i]);on?x.lineTo(a,b):x.moveTo(a,b);on=true}x.stroke()}
+ x.restore();x.setLineDash([]);
+ const tip=$(id==='g1'?'t1':'t2'),m=arah[id];
+ if(m!=null&&m>=L&&m<=w-Rr&&D.length){const t=t0+(m-L)/(w-L-Rr)*JENDELA;let r=D[0];for(const q of D)if(Math.abs(q[0]-t)<Math.abs(r[0]-t))r=q;
+  x.strokeStyle=v('--ink2');x.lineWidth=1;x.beginPath();x.moveTo(X(r[0]),T);x.lineTo(X(r[0]),h-B);x.stroke();
+  tip.textContent=[`${f((t1-r[0]),0)} s lalu · ${r[1]}`,...[...seri].reverse().filter(s=>r[s.i]!=null&&!(s.sah&&!s.sah(r))).map(s=>`${s.n}: ${f(r[s.i],2)}`)].join('\n');
+  tip.style.display='block';tip.style.left=Math.min(X(r[0])+10,w-190)+'px';tip.style.top='8px'}else tip.style.display='none'}
+function gambar(){if(!S||!R.length)return;
+ graf('g1',[{i:7,c:v('--abu'),d:[6,4],n:'bila perintah ditahan'},{i:3,c:v('--oranye'),n:'terbaca',sah:r=>r[8]!==1},{i:2,c:v('--biru'),n:'proses'}],
+  [{y:S.sp,c:v('--ink'),d:[2,3],n:'setpoint'},{y:S.batas,c:v('--merah'),n:'batas '+f(S.batas,0)}],1.2,1);
+ graf('g2',[{i:5,c:v('--biru'),n:'perintah'}],[],4,0)}
+for(const id of['g1','g2']){$(id).addEventListener('mousemove',e=>{arah[id]=e.offsetX;gambar()});$(id).addEventListener('mouseleave',()=>{arah[id]=null;gambar()})}
+/* tata letak dirancang untuk 1366 × 690; di layar yang lebih kecil (skala Windows 125–150%) seluruh halaman diperkecil */
+function pas(){const z=Math.min(1,innerWidth/1366,innerHeight/690);document.body.style.zoom=z;document.body.style.height=innerHeight/z+'px';gambar()}
+addEventListener('resize',pas);pas();setInterval(ambil,200);ambil();
+</script></body></html>
