@@ -1,6 +1,6 @@
 # Research note, 15 Dec 2026: refrigerant composition as an operating variable, make-up practice, Hammerfest facts, EOS
 
-Condensed from a web research run done for this project on 15 Dec 2026 (four topics chosen by GOY).
+Condensed from a web research run done for this project on 15 Dec 2026 (four topics chosen by Bennaya).
 Each claim names its source; the numbered links are at the end. **Nothing here has been checked
 page by page yet**: before a number goes into a document, open the source and quote it (CONTEXT.md §12).
 

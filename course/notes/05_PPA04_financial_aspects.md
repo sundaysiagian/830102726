@@ -31,7 +31,7 @@ None stated explicitly. Implied expectations: itemised BOM with supplier and lea
 ## 3. Links
 B100-C holds all of this (B100 already has cost plan ≈ Rp1,11 juta vs cap Rp1,5 juta, and break-even 36,38 MWh/yr). B300-B uses BOM-level cost when selecting components. B200 needs only the *constraint/economic characteristic*, not the calculations.
 
-## Implications for GOY's B200 (LNG Control)
+## Implications for Bennaya's B200 (LNG Control)
 
 1. **No BEP/NPV/BOM tables in B200.** They are B100-C content; repeating them would waste the ≤6-page budget. At most one sentence in 1.1 or 2.1 referencing B100 for cost analysis.
 2. **Economics aspect must still be visible in the spec set.** Cover it with (i) the energy-per-ton performance spec (SP1: energy per ton gap ≤2% vs best optimum — the direct economic benefit of the controller) and (ii) the project cost constraint: prototype cash cost ≤ Rp1,5 juta (B100 constraint; planned Rp1,11 juta). Phrase the budget as a *constraint* in 2.1 (PPA03a s.9) — it is allowed to be non-abstract — or as a verifiable economic spec ("total biaya prototipe ≤ Rp1.500.000", verified by BOM/recap of receipts). Keep it consistent with B100's numbers.

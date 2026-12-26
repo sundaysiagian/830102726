@@ -1,6 +1,7 @@
 # AGENTS.md
 
 For every AI assistant working in this repository (Claude, GPT, Gemini, others).
+The owner is **Bennaya Jonathan**; call them Bennaya.
 
 **Helping Bennaya study for the 4 January 2027 defense, or answering questions about B100, B200, B300 or
 the slides? Read `defense/START-HERE.md` and follow it. The steps below are for modelling work.**

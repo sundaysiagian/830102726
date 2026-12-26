@@ -14,8 +14,8 @@
   deck), `hardware/rencana-uji.md` (verification separate from validation), `hardware/traceability.md` (P→O→N→F→spec→design→test).
 - Brief committed as `context/decisions-2026-12-18-testbench.md`; entries in `context/decisions.md` and CONTEXT §15.
 
-## Decisions GOY must confirm
-1. **Title (chosen by GOY):** *Alat Uji Hardware-in-the-Loop Sistem Kendali Self-Optimizing untuk Kilang LNG Hammerfest (Snøhvit)*.
+## Decisions Bennaya must confirm
+1. **Title (chosen by Bennaya):** *Alat Uji Hardware-in-the-Loop Sistem Kendali Self-Optimizing untuk Kilang LNG Hammerfest (Snøhvit)*.
 2. **Boards:** architecture A3 (two boards, real analog + RS-485; 4,21 vs PLC 4,00 which fails the cash cap). Plant board
    **Jetson Orin Nano Super Dev Kit** (4,20, milik tim, Rp0): it runs the near-ideal dynamic model from `model/emulator/`,
    and the new knock-out spec S42 asks ≥ 10× faster than real time at the 10 ms step (TA), ≥ 20× (Ideal). Jetson's "lulus"

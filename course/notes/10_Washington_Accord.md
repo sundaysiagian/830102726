@@ -23,7 +23,7 @@ Source: `PPT Edunex\Textbooks\25YearsWashingtonAccord-A5booklet-FINAL.pdf` (28 A
 ## 2. What is not in it
 No document formats, page limits, specification wording rules, verification methods, or grading rubric; the Pedoman and PPA05 are the operative references. The booklet is the background for the IABEE criteria that the Pedoman cites (§3.3.4).
 
-## Implications for GOY's B200 (LNG Control)
+## Implications for Bennaya's B200 (LNG Control)
 
 1. **No change to B200 structure.** Do not cite the Washington Accord in B200 (it is accreditation background, not a design reference); if a reference is wanted at all, cite the IABEE criteria used by the Pedoman instead.
 2. **Support the HSE and trade-off content:** WA3/WA6 justify that the specs include safety-related limits (SP2 operating limits, SP5 backup mode) and that conflicting requirements (energy optimum vs. safety margins vs. response time) are named — a sentence in 2.1 noting such conflicts and how the specs balance them (WP2/EA2 style) is useful.

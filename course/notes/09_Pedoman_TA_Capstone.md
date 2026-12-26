@@ -28,7 +28,7 @@ Source: `PPT Edunex\Textbooks\PedomanTugasAkhirCapstone-v2026_10.pdf` (22 pages,
 - §7.2 (pp.19–20) schedule: Week 8 (UTS) Monev B100; **Week 9 "B200 Spesifikasi Teknis (Fungsi), Detail, Verifikasi"; Week 10 "Monev B200"**; Week 13 Monev B300; **Week 16 deadline B-series signed by pembimbing**. (PPA01 slide 3 labels week 9 as UTS and week 10 as "B200 final"; Pedoman text above is the newer reference.) EL4091: Monev B400 week 7, B500 week 14.
 - §3.3.9 (p.13): best award "memenuhi seluruh spesifikasi dan diuji dengan proper" — specs set the bar at EE Days.
 
-## Implications for GOY's B200 (LNG Control)
+## Implications for Bennaya's B200 (LNG Control)
 
 1. **Cost and workload feasibility are assessed at B200 (p.11).** This changes my earlier reading of PPA04: B200 should contain a brief statement that the planned work and cost are feasible — a constraint line in 2.1 (cash cost ≤ Rp1,5 juta vs plan Rp1,11 juta; 2 people, 32 weeks, ≥15 h/week; test scope of 27 conditions achievable) referencing B100, plus the testing plan. Keep it to a few sentences; check where the template allows it (1.1 Ringkasan or 2.1 constraints) and note the placement as an open question.
 2. **"Rencana pengerjaan dan pengujian" + "cara menguji/mengukur"**: the verification tables are the testing plan; add a 1–2 sentence schedule/effort pointer (details in B300 Gantt).

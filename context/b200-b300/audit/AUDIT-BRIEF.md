@@ -15,7 +15,7 @@
 
 ## The project in one paragraph
 ITB Electrical Engineering capstone (EL4090 now, EL4091 next semester), team of two: Bennaya Siagian (controls,
-optimisation; GOY) and Gregorius Yoga Robianto (process side). Plant: Hammerfest LNG (Snøhvit), a three-loop mixed fluid
+optimisation) and Gregorius Yoga Robianto (process side). Plant: Hammerfest LNG (Snøhvit), a three-loop mixed fluid
 cascade (precooling PR, liquefaction LR, subcooling SR). The product is a setpoint-layer controller ("pengendali lapisan
 setpoint") that keeps the plant near its economic optimum when disturbances change, using self-optimising control
 (measurement combinations c = H·y per active-constraint region, back-off from active constraints, override selectors),

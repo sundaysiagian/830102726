@@ -1,7 +1,7 @@
 # Open assumptions settled from public sources (16 Dec 2026, cluster A)
 
 Deep-research report (claude.ai research task, 16 Dec 06:05 WIB) plus web searches in the same session.
-Pak Risvan is not available before 14:00 WIB; GOY asked for the most defensible values, not for questions.
+Pak Risvan is not available before 14:00 WIB; Bennaya asked for the most defensible values, not for questions.
 Rule: the model basis stays Statoil design data (Jensen 2003). Public as-operated facts are used to validate,
 or as sensitivity cases, and every deviation is listed (D-numbers as in the plant map).
 
@@ -23,7 +23,7 @@ Status: **K** = Hammerfest-specific, confirmed in a public document; **M** = MFC
 | A11 | PR liquid path (D1, D2) | Linde/Statoil patent: PR condensate subcooled in the precooler (−35 to −50 °C); MP and LP levels fed in parallel by side-draws at two temperature levels, not in series. Consistent with v10 (keep D1 and D2 as in v10). | M | S16 |
 | A12 | ΔTmin | Not public. v10 floor 2 K; industry 2–3 K. Sensitivity 1–5 K where an exchanger is pinched. | I | — |
 | A13 | N2 in LNG after NRU | 0.64 mol % (Snøhvit energy/exergy model, feed 2.40 %); specification ≤ 1 mol %. Taking 0 in the System 27 composition changes the FF-3 results by well under 1 %. | K (model) / M (spec) | S17, S18 |
-| A15 | Reading of the motor ratings (2 x 65 + 32 MW) | Shaft power (GOY, 16 Dec): Siemens 2020 (motor supplier) writes motors "with an output of 65 MW" and IEC 60034-1 clause 5.5.3 defines a motor's rated output as mechanical power at the shaft. Conflict: SATE 2007 (LNG Industry, Snøhvit compressor dynamic study) Table 1 labels them "Driver rating (MWe)". Electrical reading (v10 before 16 Dec) raises J* by about 32-35 USD/h. Confirm with Pak Risvan. | K (ratings) / conflicting labels | S15; SATE 2007; IS/IEC 60034-1:2004 |
+| A15 | Reading of the motor ratings (2 x 65 + 32 MW) | Shaft power (Bennaya, 16 Dec): Siemens 2020 (motor supplier) writes motors "with an output of 65 MW" and IEC 60034-1 clause 5.5.3 defines a motor's rated output as mechanical power at the shaft. Conflict: SATE 2007 (LNG Industry, Snøhvit compressor dynamic study) Table 1 labels them "Driver rating (MWe)". Electrical reading (v10 before 16 Dec) raises J* by about 32-35 USD/h. Confirm with Pak Risvan. | K (ratings) / conflicting labels | S15; SATE 2007; IS/IEC 60034-1:2004 |
 | A14 | Superheat, pressure bounds | Superheat ≥ 10 K; 2 ≤ P ≤ 60 bar (Jensen & Skogestad 2006); SR discharge 35–60 bar (patent). Kept. | M | S11, S16 |
 
 ## Sources (files in `papers/`, magazine copies in W15\\Sources; pages in context/papers/README.md)

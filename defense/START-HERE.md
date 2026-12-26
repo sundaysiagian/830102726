@@ -1,6 +1,6 @@
 # Start here: studying for the TA2627.01.038 defense
 
-State of 26 December 2026. Written for GPT, or any other assistant, that helps Bennaya ("GOY") study.
+State of 26 December 2026. Written for GPT, or any other assistant, that helps Bennaya Jonathan study.
 Where an older file in this repository disagrees with this one about the product, the dates or the
 numbers, this file and the submitted documents win.
 
@@ -13,6 +13,7 @@ the parts of their teammate, Gregorius Yoga Robianto. The work was finished in a
 the basics.
 
 How to teach:
+0. Call them **Bennaya**.
 1. Explain in simple, intuitive **Bahasa Indonesia first**, even when the question is in English. Go
    deeper only when asked.
 2. Explain each term the first time it appears. Write natural Indonesian, not translated English. Keep

@@ -126,7 +126,7 @@ Slide numbers in the mapping tables refer to the 57-slide build that was mapped.
 | Overshoot and control variables in the specs | S17–S19 plus a CV line on slide 11 (draft 22) |
 | Title "sistem kendali", focus not SOC | slide 1 |
 | Seawater = disturbance | group F, slide 12 |
-| Simplify the plant model | **Different.** GOY's 18 Dec decision keeps the near-ideal model; the board runs it at a fixed step, and S04 with the Pi 3B fallback covers the risk. |
+| Simplify the plant model | **Different.** Bennaya's 18 Dec decision keeps the near-ideal model; the board runs it at a fixed step, and S04 with the Pi 3B fallback covers the risk. |
 | Embedded board sends plant data | M2 Jetson, slide 18 |
 | Data on arrows, boxes are systems | slide 16 footnote |
 | Rahardian: B100 constraints HSE, manufaktur, regulasi | rows on slide 4 |
@@ -148,7 +148,7 @@ Slide numbers in the mapping tables refer to the 57-slide build that was mapped.
 
 ## Draft 24 (19 Dec): register R2, hardware specs first, model specs last
 
-Asked by GOY: every spec about the hardware comes first, the model specs last. Built with
+Asked by Bennaya: every spec about the hardware comes first, the model specs last. Built with
 `python3 context/b200-b300/deck21/gen.py 24` (the draft 23 enclosure slide and slide 51 fixes are now in the generator).
 
 - Model specs (S37–S45): model fidelity, time constants and step (old S01–S03), the three results read only from the
@@ -213,8 +213,8 @@ Asked by GOY: every spec about the hardware comes first, the model specs last. B
 
 ## Draft 25 (19 Dec)
 
-GOY's language round, plus a council check of whether the plan is feasible.
-- Language: every slide and speaker note was rewritten against `GAYA-BAHASA.md` (GOY's rules and a glossary), the humanizer-id skill, and the Bahasa Indonesia audit of draft 24. Common technical nouns stay in English (noise, overshoot, steady-state error, logic analyzer, frame, ground, datasheet, enclosure, board, link), with no calques. "langkah", "kesetiaan model", "Ulangan", "mentah" and "pemangku kepentingan" are all gone. WhatsApp, meeting and team-note sources now read "Catatan bimbingan". The space before % is removed throughout. Three reader passes were run (first-year, final-year EE, PhD), with about 130 findings applied.
+Bennaya's language round, plus a council check of whether the plan is feasible.
+- Language: every slide and speaker note was rewritten against `GAYA-BAHASA.md` (Bennaya's rules and a glossary), the humanizer-id skill, and the Bahasa Indonesia audit of draft 24. Common technical nouns stay in English (noise, overshoot, steady-state error, logic analyzer, frame, ground, datasheet, enclosure, board, link), with no calques. "langkah", "kesetiaan model", "Ulangan", "mentah" and "pemangku kepentingan" are all gone. WhatsApp, meeting and team-note sources now read "Catatan bimbingan". The space before % is removed throughout. Three reader passes were run (first-year, final-year EE, PhD), with about 130 findings applied.
 - Title slide: "B200 dan B300" only; the draft number and the description lines are removed.
 - "Terpilih" is green (OK) on slides 5, 17 and 24.
 - Level 0 and level 1 (slides 16 and 18) now share one frame: the same inputs, outputs and system box, with level 1 opening the box. All arrows meet the box. The code is in `diag.py`.

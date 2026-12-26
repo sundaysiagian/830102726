@@ -1,8 +1,8 @@
-# 00b — EE Days 2025 examiner feedback (uploaded by GOY) — digest for B200
+# 00b — EE Days 2025 examiner feedback (uploaded by Bennaya) — digest for B200
 
 Source: `2025-20261030T054545Z-1-001.zip` → 8 PDFs (Day 1: TA242501001, 006, 012; Day 2: 011, 019, 024; Day 3: 018, 019). **Day 2 and Day 3 `TA242501019.pdf` are byte-identical** (7 unique notes). They are a student's notes of examiner questions and comments at the 2025 final-project sessions (informal, in Indonesian, with the note-taker's own asides). They are about final presentations (EL4091-level), not B200 documents as such, but the examiners' habits tell us what B200 must withstand: the same lecturers will ask "where does this number come from?" at later reviews, and B200 is where every number is born.
 
-Note on examiners: the notes name Pak Syarif Hidayat, Pak Hilton, Pak Baskara, Dr. Ike Yuni, Pak Suksmandhira, Bu Elvayandri, Pak Rahadian, Pak Infall, Pak Nana, Pak Arief Syaichu, Pak Arie, Pak Reza (two different), Pak Bayu (= Anggera Bayuwindra, one of GOY's own pembimbing), Pak Rahmat Mulyawan (GOY's Monev lecturer, if "Pak Rahmat" in the project notes is the same person), Pak Asong, Bu Pradita, Pak Akhmadi Surawijaya. Anggera Bayuwindra: "Banyak nanya WHY-nya sesuatu. Hati-hati kalo nge-cite satu sumber multiple times." Pak Rahmat asked about interface choices (UART vs SPI) and why a custom serial port rather than an existing library — i.e., he challenges implementation choices.
+Note on examiners: the notes name Pak Syarif Hidayat, Pak Hilton, Pak Baskara, Dr. Ike Yuni, Pak Suksmandhira, Bu Elvayandri, Pak Rahadian, Pak Infall, Pak Nana, Pak Arief Syaichu, Pak Arie, Pak Reza (two different), Pak Bayu (= Anggera Bayuwindra, one of Bennaya's own pembimbing), Pak Rahmat Mulyawan (Bennaya's Monev lecturer, if "Pak Rahmat" in the project notes is the same person), Pak Asong, Bu Pradita, Pak Akhmadi Surawijaya. Anggera Bayuwindra: "Banyak nanya WHY-nya sesuatu. Hati-hati kalo nge-cite satu sumber multiple times." Pak Rahmat asked about interface choices (UART vs SPI) and why a custom serial port rather than an existing library — i.e., he challenges implementation choices.
 
 ## 1. Recurring themes (with who said it) and what they mean for B200
 
@@ -42,5 +42,5 @@ Note on examiners: the notes name Pak Syarif Hidayat, Pak Hilton, Pak Baskara, D
 
 ## 2. How I will use this in the writing step
 1. Draft B200 with the PPA05 checklist + the points above built in (justification per number; consequence of missing spec; repetition/sampling statistics; units everywhere).
-2. After the draft, run a separate **EE Days 2025 final check** (new step 14): go through A–J row by row against the finished document, list each finding with the page/section, apply fixes that do not change content decided by GOY, and report the rest as open questions. Save as `B200_notes/14_EEDays2025_final_check.md`.
+2. After the draft, run a separate **EE Days 2025 final check** (new step 14): go through A–J row by row against the finished document, list each finding with the page/section, apply fixes that do not change content decided by Bennaya, and report the rest as open questions. Save as `B200_notes/14_EEDays2025_final_check.md`.
 3. Questions to expect from examiners in Q&A (prepare answers, not for the document): why 2% / 100 ms / 300 ms; how is the virtual model validated against real plant behaviour; what happens if sensor data is lost; why not RTO or setpoint scheduling; why those 27 conditions; hand-computed error bounds.

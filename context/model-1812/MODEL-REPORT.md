@@ -2,7 +2,7 @@
 
 Branch `model-1812`, merged into `work`. Base point for everything: v10 mode I, Peng-Robinson, regime optimum
 (`model/v10/results/mode_I_released.json`): **J* 18,219.95 USD/h**, W 139.519 MW, 12 active constraints.
-Plan and inventory: `PLAN.md`. Checks: `VERIFY.md`. Decisions for GOY: `DECISIONS-PENDING.md`.
+Plan and inventory: `PLAN.md`. Checks: `VERIFY.md`. Decisions for Bennaya: `DECISIONS-PENDING.md`.
 
 ## Done, with the independent check (WS7) per workstream
 
@@ -34,7 +34,7 @@ Plan and inventory: `PLAN.md`. Checks: `VERIFY.md`. Decisions for GOY: `DECISION
 - Steady state: mode I T_LNG and Tng1–3 within 0.001 K, superheats within 0.26 K, pressures within 0.006 bar;
   over 11 v10 optima with fixed geometry T_LNG ≤ 0.18 K, cost ≤ 0.28 % (S01 TA ≤ 1 % on all, Ideal ≤ 0.1 % on 9/11).
 - Speed here: 101–116× real time at dt 0.1 s. Expected on the Jetson 48–68× (Geekbench 6 single-core ratio,
-  arithmetic, not measured): passes 10× (TA) and 20× (Ideal). Pi 3B 6–8×: fails 10×. GOY measures the real margin
+  arithmetic, not measured): passes 10× (TA) and 20× (Ideal). Pi 3B 6–8×: fails 10×. Bennaya measures the real margin
   with `model/emulator/bench_jetson.sh`.
 - Never failed in a 2 h soak (clipping, NaN restore, adaptive substeps, fallback model).
 - Responses are 5–40× faster than the lumped lags of `dynamics.json` (D9).
@@ -50,7 +50,7 @@ Plan and inventory: `PLAN.md`. Checks: `VERIFY.md`. Decisions for GOY: `DECISION
   pr-aux1/2 function, the 0.4 K T_LNG sensor.
 - J&S published point: no feasible replay within 1 % (known since 15 Dec).
 
-## Decisions for GOY
+## Decisions for Bennaya
 
 D1 seawater 3/6/9 °C; D2 Jetson as plant board; D5 C2/C3/N2 make-up sources; D8 T_LNG 0.4 K requirement;
 D9 emulator time constants as S03 reference; D10 dt 0.1 s; D13 expander in line in the base case. Full list with

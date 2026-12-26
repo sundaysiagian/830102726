@@ -1,6 +1,6 @@
 # Pak Risvan, feedback on equipment 1 (feed gas seawater cooler), Fri 4 Dec 2026
 
-Verbatim as typed by GOY right after the meeting (Indonesian). The supervisor was very satisfied
+Verbatim as typed by Bennaya right after the meeting (Indonesian). The supervisor was very satisfied
 with equipment 1 (`equipment/01-seawater-cooler/`): its format and method are the reference for
 every later equipment and for the plantwide model. English reading of each line: CONTEXT.md §4 (and context/history/HANDOFF-2026-12-15.md section 5).
 

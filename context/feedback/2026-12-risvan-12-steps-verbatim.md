@@ -1,4 +1,4 @@
-# Pak Risvan: feed gas seawater cooler, 12 steps (verbatim, pasted by GOY 4 Dec 2026)
+# Pak Risvan: feed gas seawater cooler, 12 steps (verbatim, pasted by Bennaya 4 Dec 2026)
 
 1. Informasi input (pressure, temperature, flow, composition)
 2. Informasi output (pressure, temperature, flow composition)

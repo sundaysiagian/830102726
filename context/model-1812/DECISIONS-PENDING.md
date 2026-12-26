@@ -1,4 +1,4 @@
-# Decisions taken without GOY (model-1812), for GOY to confirm
+# Decisions taken without Bennaya (model-1812), for Bennaya to confirm
 
 Format: decision · choice · why · what changes otherwise.
 
@@ -7,8 +7,8 @@ Format: decision · choice · why · what changes otherwise.
   seawater source (11 °C is the J&S cooler outlet). · With 4 / 7 / 11 the hot case is 2 K warmer and the motor
   limits bind earlier; B100 Tabel A4 should cite the range used.
 - **D2 Emulator target board.** · Jetson Orin Nano (Super Developer Kit) is the plant board running the dynamic
-  emulator (GOY 18 Dec, 08:20 UTC, through the deck session; supersedes `hardware/desain.md`'s Pi 3B + tables).
-  The emulator is still benchmarked so that the Pi 3B margin can be stated as the alternative. · GOY's
+  emulator (Bennaya 18 Dec, 08:20 UTC, through the deck session; supersedes `hardware/desain.md`'s Pi 3B + tables).
+  The emulator is still benchmarked so that the Pi 3B margin can be stated as the alternative. · Bennaya's
   instruction. · If the emulator met the speed spec on the Pi 3B, the Pi 3B stays an alternative in the matrix.
 - **D3 Signal list.** · The emulator's I/O follows `hardware/desain.md` §6 (AI1–AI4, AO1–AO2, D1–D4). · The
   deck session owns that list; the emulator adds rows only in `model/emulator/interface.md` and flags them. ·
@@ -16,7 +16,7 @@ Format: decision · choice · why · what changes otherwise.
 - **D4 STATUS.md mechanics.** · Each agent writes its section through `bin/status.py` (one file per WS under
   `status/`, STATUS.md rebuilt under a lock). · Parallel agents on one working tree. · None.
 
-## Decisions for GOY from the workstreams (detail under "Decisions" in each WS file)
+## Decisions for Bennaya from the workstreams (detail under "Decisions" in each WS file)
 
 - **D5 C2/C3/N2 make-up exists (WS1, WS6).** · Case B assumes C2 and C3 from System 26 and N2 from the air
   separation unit can feed the loops [ASUMSI] (on-site production: Bellona 2020 p. 18, Havtil 2020 p. 13). ·

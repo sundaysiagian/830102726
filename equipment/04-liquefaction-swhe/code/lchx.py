@@ -17,7 +17,7 @@ Basis. Jensen (2003) Table E.5 stops at NG1B: there is NO plant stream table for
   outlet T     NOT sourced for NG2. Oil & Gas Journal (2007) reports the plant liquefies
                to -80 C; Jensen & Skogestad (2006) optimise to 196.1 K. Here it is COMPUTED.
 
-What closes the model (decided 7 Dec 2026, GOY). LR is a closed cycle, so the evaporating
+What closes the model (decided 7 Dec 2026, Bennaya). LR is a closed cycle, so the evaporating
 flow equals the circulating flow; the question is which plant datum fixes that flow.
 Two independent ones exist and they disagree:
 

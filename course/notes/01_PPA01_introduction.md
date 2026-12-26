@@ -44,7 +44,7 @@ How to succeed (s.30): "Keep specifications measurable", "Design the system befo
 ## 4. Examples given
 Only CEP topic examples (s.21: autonomous delivery robot, smart traffic intersection, low-power sensor node, smart-building EMS). No example B200 text or numeric spec in this deck — format guidance must come from the template (W10) and PPA_05.
 
-## Implications for GOY's B200 (LNG Control)
+## Implications for Bennaya's B200 (LNG Control)
 
 1. **Every B200 spec must trace to a B100 objective/function** (Mistake #3). Plan: each row in Tabel 2 cites its B100 origin (SP#, F#, N#, O#); build a small traceability line in 2.1 or 2.2.
 2. **Measurable + verifiable (Mistake #1, #4).** Every spec gets a numeric target with unit and tolerance/range, and a verification table (hal/rincian, metode ukur, prosedur uji, kriteria lulus). Candidates already numeric in B100: SP1 energy gap ≤2%, SP3 ≤100 ms, SP4 ≤1 s, SP5 ≤300 ms, SP7 residual ≤0,1%/≤1%; SP2 still needs numeric limits (flag `[PERLU KONFIRMASI]`, e.g. LNG ≤ −155 °C, superheat ≥10 K + margin).

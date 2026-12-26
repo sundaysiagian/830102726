@@ -22,7 +22,7 @@ Ch.1 Engineering Design p.1 · Ch.2 Product Development Process p.39 · **Ch.3 P
 ## 2. What the book does *not* give
 No B200 template, no verification-table format (verification is spread over later chapters; part 2 covers testing, modelling, reliability). The book is oriented to consumer/industrial hardware with customers and markets; for a control product the "customer" must be reinterpreted (plant operator/owner).
 
-## Implications for GOY's B200 (LNG Control)
+## Implications for Bennaya's B200 (LNG Control)
 
 1. **Our Tabel 1 / Tabel 2 are the book's "engineering characteristics → PDS target values".** Write Tabel 1 as the solution-neutral list of ECs (what is measured: energy per ton gap, command latency, status refresh time, backup transition time, mass/energy balance residual, operating-limit violations…) and Tabel 2 as the target values with **units, direction (≤, ≥, ±, range) and tolerance in Dieter's style** ("5 hp, plus or minus 0.25 hp" → "≤ 100 ms", "±…").
 2. **Solution-neutral wording (p.92, p.111)** supports leaving S2/Jetson/ESP32/UART/CoolProp out of the spec text: "should say as little as possible about how".
