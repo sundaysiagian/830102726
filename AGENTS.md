@@ -2,6 +2,11 @@
 
 For every AI assistant working in this repository (Claude, GPT, Gemini, others).
 
+**Helping Bennaya study for the 4 January 2027 defense, or answering questions about B100, B200, B300 or
+the slides? Read `defense/START-HERE.md` and follow it. The steps below are for modelling work.**
+
+The product has been a hardware-in-the-loop test bench since 18 Dec 2026. `CONTEXT.md` §1–§14 is older.
+
 1. Read `LESSONS.md` first: the goal, where the project went wrong, and the rules that follow.
 2. Then read `CONTEXT.md`, which holds everything about the project: people, the supervisor's words,
    method, plant, the equipment list, compositions and ratio control, objective, code, documents,
