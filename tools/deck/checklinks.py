@@ -24,7 +24,7 @@ for i, s in enumerate(S, 1):
             reach.setdefault(j, []).append(i)
             code = t.split()[0]; lab = label(S[j - 1])
             ok = (code.startswith("C") and f"Cadangan {code} ·" in lab) or (len(code) == 1 and lab.startswith(f"Lampiran {code}"))
-            m = re.match(r"([A-O]) (\d)/(\d)", t)
+            m = re.match(r"([A-P]) (\d)/(\d)", t)
             if m: ok = lab.startswith(f"Lampiran {m.group(1)}") and f"({m.group(2)}/{m.group(3)})" in lab + title(S[j - 1])
             if not ok: print("ERR chip/target mismatch", i, repr(t), "->", j, repr(lab)); err += 1
         if re.match(r"← slide \d+$", t):

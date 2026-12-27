@@ -29,11 +29,11 @@ Tabel resmi mencetak tanggalnya "04-Dec-26". Tanggal itu tertulis setelah 31 Des
 
 ## Daftar isi
 
-Jadwal belajar per malam 3 1. Seluruh proyek dalam satu cerita 5 2. Konsep yang perlu dipahami 10 3. B100: kenapa proyek ini ada 19 4. B200: alatnya harus mampu apa 25 5. B300: alatnya disusun bagaimana 29 6. Bagian Yoga yang perlu kamu kuasai 36 7. Cara dokumennya dibuat dan peran tiap audit 37 8. Mempertahankan desain 41 9. Tanya jawab (65 menit) 48 10. Naskah tiap slide (pemaparan 30 menit) 56 11. Lembar angka dan daftar istilah 82 12. Sumber untuk memeriksa modul ini 86
+Jadwal belajar per malam 3 1. Seluruh proyek dalam satu cerita 5 2. Konsep yang perlu dipahami 10 3. B100: kenapa proyek ini ada 19 4. B200: alatnya harus mampu apa 25 5. B300: alatnya disusun bagaimana 29 6. Bagian Yoga yang perlu kamu kuasai 36 7. Cara dokumennya dibuat dan acuannya 37 8. Mempertahankan desain 41 9. Tanya jawab (65 menit) 48 10. Naskah tiap slide (pemaparan 30 menit) 56 11. Lembar angka dan daftar istilah 82 12. Sumber untuk memeriksa modul ini 86
 
 ### Cara membaca rujukan
 
-B200 h.8 berarti halaman 8, sesuai nomor di bagian bawah halaman dokumen yang sudah ditandatangani. s17 berarti slide 17 di TA262701038_SemproFinal.pdf, sedangkan S17 dengan huruf besar berarti spesifikasi nomor 17. B100 yang dipakai adalah revisi 002 (31 halaman), B200 revisi 003 (15 halaman), dan B300 revisi 002 (17 halaman). Deck-nya 62 slide. Rujukan hanya untuk memeriksa bukti; penjelasannya ada di modul ini.
+B200 h.8 berarti halaman 8, sesuai nomor di bagian bawah halaman dokumen yang sudah ditandatangani. s17 berarti slide 17 di TA262701038_Seminar.pdf, sedangkan S17 dengan huruf besar berarti spesifikasi nomor 17. B100 yang dipakai adalah revisi 002 (31 halaman), B200 revisi 003 (15 halaman), dan B300 revisi 002 (17 halaman). Deck-nya 63 slide. Rujukan hanya untuk memeriksa bukti; penjelasannya ada di modul ini.
 
 ### Dari mana sebuah angka berasal?
 
@@ -70,7 +70,7 @@ Jadwal ini menganggap kamu bisa belajar sekitar pukul 19.30–23.00. Bab 1 dan 2
 | **Min 3 Jan** ; Perjalanan dan gladi | 06.00–10.00 di shuttle: dengarkan rekaman paparan dan cerita B100, lalu baca subbab 3.5 dan bab 11, tanpa membuka laptop. Setelah tiba, makan dan istirahat. Sore hari, gladi penuh 120 menit dengan pakaian formal. Coba proyektor kalau ruangannya buka, tetapi jangan diandalkan karena hari Minggu. Tidur pukul 22.00. | Satu gladi penuh tanpa berhenti. | Satu kali paparan penuh dan demo, lalu tidur. |
 | **Sen 4 Jan** ; Seminar 08.00 | 05.45 bangun dan sarapan. 06.30 ucapkan kalimat pembuka dan penutup saja. 07.15 tiba di LSKK, sambungkan laptop, coba satu tombol lampiran, lalu nyalakan demo dan biarkan berjalan. 07.50 ponsel dimatikan, air minum siap. | Demo berjalan sebelum 08.00. | Sama. |
 
-Tanggal di deck tertulis 20 Desember 2026, yaitu tanggal pengumpulan. Itu bukan kesalahan. Dokumen yang sudah ditandatangani tidak diubah selama belajar; kalau kamu menemukan kesalahan di dalamnya, catat dan sampaikan ke pembimbing.
+Deck bertanggal 4 Januari 2027, yaitu hari seminar. B200 dan B300 bertanggal 20 Desember 2026, yaitu hari penandatanganan. Dokumen yang sudah ditandatangani tidak diubah selama belajar; kalau kamu menemukan kesalahan di dalamnya, catat dan sampaikan ke pembimbing.
 
 **Tiga pesan untuk dikirim pada 25 Desember**
 
@@ -545,7 +545,7 @@ Sepuluh hal di bawah bisa dipersoalkan. Urutannya dari yang tampaknya paling mun
 | **3.** Belum ada wawancara operator; kebutuhan masih "rumusan tim" ( h.14 ) | Harus jelas siapa yang membutuhkan. Kalau tidak bisa diakses, jelaskan alasannya dan pakai evaluasi ahli (Pedoman h.8–10) | Ini jalur yang disediakan Pedoman h.10. Alasannya ditulis di h.12 , dan bukti penggantinya literatur serta penilaian pembimbing sebagai ahli. |
 | **4.** Pernyataan masalah memuat istilah teknis dan menyebut SOC ( h.10 ) | Dinyatakan tanpa jargon (Pedoman h.8) | SOC di sana menunjuk studi yang sudah ada dan kekurangannya, bukan usulan. Lima kebutuhannya tidak menyebut metode. Untuk jargonnya, langsung berikan versi awam di subbab 9.2. |
 | **5.** Masukan finansial ilustratif ( h.21, h.31 ) | Harga harus punya sumber atau asumsi yang jelas (template 2.3) | Asumsinya ditulis jelas, dan titik impas memang alat untuk masukan yang belum pasti. Siapkan pertanyaan tentang investasi Rp100 juta dari subbab 3.6. |
-| **6.** Bentuk produk dan penggunanya berbeda dari slide | B100 sampai B500 harus bisa ditelusuri (Pedoman h.10) | Prototipe HIL sudah ada di B100 ( h.5, h.15 ); titik beratnya yang bergeser. Penyelarasannya masuk B100 revisi 3 (slide 58). |
+| **6.** Bentuk produk dan penggunanya berbeda dari slide | B100 sampai B500 harus bisa ditelusuri (Pedoman h.10) | Prototipe HIL sudah ada di B100 ( h.5, h.15 ); B200 dan B300 menitikberatkan alat ujinya. Hubungan keduanya dijelaskan di slide 6. |
 | **7.** Jetson, ESP32, dan UART disebut di solusi terpilih ( h.19 ) | Alternatif tidak boleh hanya berbeda komponen (Pedoman h.12) | Ketiga alternatif dibandingkan tanpa menyebut komponen ( h.15–18 ). Komponen baru disebut setelah konsepnya terpilih, sebagai implementasi awal. Keputusannya di B300. |
 | **8.** Tujuan sudah menyebut prototipe dan perangkat fisik ( h.14 ) | Tujuan tidak menjelaskan metode teknis (template 2.1.5) | Itu bentuk luarannya, karena Pedoman mewajibkan perancangan hardware (h.4). Metodenya, yaitu SOC, belum disebut di sana. |
 | **9.** Tidak ada subbab hukum dan standar, dan regulator tidak masuk daftar stakeholder ( h.13, h.22 ) | Pilih minimal tiga aspek; regulator disebut bila relevan (template 2.1.3, 2.3.3) | Empat aspek sudah dibahas. Standar yang dipakai alat uji ada di slide 4: IEC 61140 dan IEC 60529. |
@@ -553,7 +553,7 @@ Sepuluh hal di bawah bisa dipersoalkan. Urutannya dari yang tampaknya paling mun
 
 Kalau isinya ada tetapi letaknya berbeda: "Isinya ada di halaman …, Pak. Kami meletakkannya di sana karena …"
 
-Kalau memang tidak ada: "Bagian itu belum ada. Kami tambahkan di B100 revisi 3."
+Kalau memang tidak ada: "Bagian itu memang belum ada di B100. Kalau perlu dilengkapi, kami ikuti arahan Bapak dan pembimbing."
 
 ### 3.6 Seberapa kuat analisis finansialnya?
 
@@ -579,7 +579,7 @@ Jangan menyimpulkan "pasti untung karena 2,22% lebih besar dari 0,76%". Angka 2,
 
 ### 3.7 Perbedaan B100 dengan dokumen berikutnya
 
-Urutannya seperti ini. Masalahnya ada di kilang. B100 memilih SOC untuk masalah itu. SOC untuk kilang LNG belum kami temukan pernah diuji di perangkat fisik setingkat tugas akhir. Karena itu dibuatlah alat ujinya. Setelah presentasi 17 Desember, alat uji inilah yang menjadi produk, menggantikan pengatur setpoint. Alasannya, spesifikasi harus menjelaskan benda yang bisa dirancang dan diukur sendiri oleh tim. Perubahan lain di tabel ini mengikuti keputusan itu atau mengikuti model yang lebih baru.
+Urutannya seperti ini. Masalahnya ada di kilang. B100 memilih SOC untuk masalah itu. SOC untuk kilang LNG belum kami temukan pernah diuji di perangkat fisik setingkat tugas akhir. B100 juga mencatatnya sebagai submasalah P5: belum ada uji pada perangkat kendali fisik ( h.13 ). Karena itu, B200 dan B300 merancang alat ujinya. Alasannya, spesifikasi harus menjelaskan benda yang bisa dirancang dan diukur sendiri oleh tim. Perbedaan lain di tabel ini mengikuti titik berat itu atau mengikuti model kilang yang dipakai di B200 dan B300.
 
 | Topik | B100 | B200, B300, dan slide |
 |---|---|---|
@@ -591,7 +591,7 @@ Urutannya seperti ini. Masalahnya ada di kilang. B100 memilih SOC untuk masalah 
 | Manfaat mengatur komposisi refrigeran | 2,22% daya kompresor (h.11) | 163,25 USD/jam atau 0,90% J\* (B200 h.14) |
 | Pembagian peran | Bennaya model dan kendali, Yoga perangkat keras (h.24, h.30) | Bennaya kendali, perangkat keras, dan perangkat lunak pengendali; Yoga model proses dan board kilang (s3) |
 
-Dua angka manfaat komposisi itu tidak bisa dibandingkan langsung, karena yang satu persen dari daya kompresor dan yang lain persen dari biaya J\*, dengan model yang berbeda. Kalau ada yang menilai dokumennya tidak cocok, jawab bahwa prototipe HIL sudah ada di B100 h.5, titik beratnya bergeser ke alat ujinya, dan penyelarasannya masuk revisi 3 (slide 58).
+Dua angka manfaat komposisi itu tidak bisa dibandingkan langsung, karena yang satu persen dari daya kompresor dan yang lain persen dari biaya J\*, dengan model yang berbeda. Kalau ada yang menilai dokumennya tidak cocok, jawab bahwa prototipe HIL sudah ada di B100 h.5, sedangkan B200 dan B300 menitikberatkan alat ujinya (slide 6).
 
 **Kode yang sama, arti yang berbeda.** Sebut nama kriterianya, jangan kodenya saja.
 
@@ -902,7 +902,7 @@ Ada dua angka dengan sumber berbeda. Bagianmu 56% menurut jam kerja di rencana y
 
 Sampaikan ini ke salah satu pembimbing sebelum 4 Januari, supaya pembimbing sudah mengetahui situasinya sebelum seminar.
 
-## 7 Cara dokumennya dibuat dan peran tiap audit
+## 7 Cara dokumennya dibuat dan acuannya
 
 ### 7.1 Urutan waktunya
 
@@ -911,16 +911,15 @@ Sampaikan ini ke salah satu pembimbing sebelum 4 Januari, supaya pembimbing suda
 | 29–30 Okt. | Monev B100 dengan Pak Rahmat, lalu B100 revisi 002 ditandatangani | B100 h.4, h.19–20 |
 | 27–28 Nov. | Pak Risvan menetapkan lingkup P&ID (gambar perpipaan dan instrumentasi kilang), batas produk, dan tiga kendali rasio | FF-1/2/3; s58 |
 | 4 Des. | Pak Risvan: suhu air laut adalah gangguan, bukan sesuatu yang kita kendalikan | B200 kelompok I |
-| 16–17 Des. | B200 revisi 002 dan B300 revisi 001, lalu presentasi online. Masukannya: spesifikasi masih menjelaskan biaya kilang, belum menjelaskan alat, dan perangkat keras wajib ada | Lingkup spesifikasi berpindah dari kilang ke alat uji |
-| 18 Des. | Produk menjadi alat uji HIL. Kamu memilih judul dan Jetson. Dokumen diaudit terhadap 13 acuan, lalu temuannya ditangani satu per satu (deck draf 9–21) | s1, s6, s7; sebagian besar B200 dan B300 |
-| 18–19 Des. | Dicocokkan dengan catatan 17 Desember (draf 22), gambar enclosure (23), spesifikasi perangkat keras didahulukan (24), bahasanya dirapikan dan komponennya disesuaikan dengan toko lokal (25), lalu keputusanmu soal waktu scan, UART, dan tautan lampiran (26) | Penomoran S01–S45, s25, s54, s62 |
-| 20 Des. | Dokumen Word B200 revisi 003 dan B300 revisi 002 dibuat dari draf 26, dirapikan lima putaran, lalu ditandatangani. Deck kemudian disamakan dengan keduanya (draf 27 = SemproFinal) | Tiga file yang dikumpulkan |
+| 17 Des. | Presentasi B200 dan B300 kepada pembimbing. Arahannya: spesifikasi menjelaskan alat, dan perangkat keras wajib ada | B200 Subbab 2; s63 |
+| 20 Des. | B200 revisi 003 dan B300 revisi 002 ditandatangani. Pembimbing industri menilai alat ujinya menarik dan sejalan dengan diskusi awal | s3, s24, s58 |
+| 4 Jan. 2027 | Seminar | Deck 63 slide |
 
 ### 7.2 Proses pembuatannya
 
 1.  Satu file data (bukan dokumen Word) menyimpan semua spesifikasi, komponen, anggaran, dan pekerjaan. Tabel spesifikasi, BOM (bill of materials, daftar komponen beserta harganya), ketertelusuran (hubungan dari kebutuhan ke spesifikasi, desain, dan ujinya), dan slide dibuat dari file itu. Cara ini mengurangi risiko angka yang berbeda antar-dokumen. Hasil akhirnya tetap dicocokkan, dan beberapa perbedaan yang tersisa ada di subbab 8.4.
 2.  Program lain menautkan slide utama ke slide lampiran, lalu memeriksa apakah setiap tautan membuka slide yang dimaksud.
-3.  Tiap audit menghasilkan daftar temuan. Setiap temuan ditandai: diterapkan, ditangani dengan cara lain beserta alasannya, atau masih terbuka.
+3.  Dokumen diperiksa terhadap 13 acuan. Setiap temuan diberi status: diterapkan, ditangani dengan cara lain beserta alasannya, atau masih terbuka.
 4.  Isi deck dicocokkan dengan dokumen yang ditandatangani. Deck boleh lebih singkat, tetapi isinya tidak boleh bertentangan.
 
 ### 7.3 Siapa memutuskan apa
@@ -935,16 +934,16 @@ Claude menulis sebagian besar teks, perhitungan, dan slide. Pemeriksaan di subba
 
 "Ya, kami memakai AI, yaitu Claude, untuk menyusun draf teks, membuat perhitungan awal, dan memeriksa dokumen terhadap Pedoman dan buku acuan. Arah produk dan keputusan utamanya kami tentukan sendiri dengan masukan pembimbing. Perhitungan utamanya sudah saya ulang, dan tanggung jawab isinya ada pada kami."
 
-### 7.5 Tiap audit memperbaiki apa
+### 7.5 Acuan yang dipakai dan letaknya di dokumen
 
-Detail Kode PPA adalah materi kuliah persiapan TA, dan nama lainnya adalah buku atau pedoman. Jumlah temuan (346 utama dan 24 opsional) menunjukkan cakupan pemeriksaan, bukan ukuran mutu dokumen. Kalau diminta contoh, pakai empat masalah di bawah tabel.
+Detail Kode PPA adalah materi kuliah persiapan TA, dan nama lainnya adalah buku atau pedoman. Jumlah temuan (346 utama dan 24 opsional) menunjukkan cakupan pemeriksaan, bukan ukuran mutu dokumen. Kalau diminta contoh, pakai empat keputusan di bawah tabel.
 
-| Audit | Jumlah | Yang diperbaiki | Letak |
+| Acuan | Temuan | Yang dicakup | Letak |
 |---|---|---|---|
 | PPA01 Pengantar | 19 | Penanggung jawab tiap pekerjaan, Gantt mingguan, waktu satu siklus, riwayat bimbingan | B300 h.9, h.11; s40, s58 |
-| PPA02 Perumusan masalah | 20 | Masalah ditulis sebagai masalah, akar masalah, pembanding, validasi pengguna | s2, s3, s55; B200 h.14 |
-| PPA03 Solusi | 25 | Spesifikasi tidak menyebut komponen; tegangan 5 V dan 19 V yang bertentangan dirapikan; standar dicantumkan | B200 h.8–9; s4, s37 |
-| PPA03b AHP | 11 | Bobot dijelaskan, analisis sensitivitas, skala penilaian | B300 h.6–7; s43 |
+| PPA02 Perumusan masalah | 20 | Rumusan masalah, akar masalah, pembanding, validasi pengguna | s2, s3, s55; B200 h.14 |
+| PPA03 Solusi | 25 | Spesifikasi tidak menyebut komponen; tegangan 5 V dan 19 V; standar yang dirujuk | B200 h.8–9; s4, s37 |
+| PPA03b AHP | 11 | Dasar bobot, analisis sensitivitas, skala penilaian | B300 h.6–7; s43 |
 | PPA04 Finansial | 18 | Dana kontingensi, waktu tunggu pembelian, akibat kalau harga naik dua kali, biaya pengembangan dipisah dari biaya per unit | B300 h.15–16; s38, s56 |
 | PPA05 Spesifikasi | 36 | Satu besaran dan satu batas per baris, beserta prosedur uji dan alasannya | B200 h.8–13 |
 | PPA06 B300 bagian A | 31 | Pilihan yang gugur tidak diberi skor; masukan dan keluaran tiap modul; batas sistem level 0 dan 1 sama | B300 h.6–8; s44 |
@@ -952,10 +951,10 @@ Detail Kode PPA adalah materi kuliah persiapan TA, dan nama lainnya adalah buku 
 | Design for ECE | 33 | Anggaran error dan latensi menyeluruh, matriks tradeoff, uji ketahanan, suhu ruang | B300 h.13; s17, s45 |
 | Dieter | 57 | DFMEA (daftar cara desain bisa gagal, akibatnya, dan pencegahannya), BACKUP tidak ditahan selamanya, Jetson bersyarat, model berjalan secepat waktu sebenarnya (1:1) | B300 h.9, h.16–17; s52 |
 | Lienig & Brümmer | 32 | Hitungan panas, aliran udara, grounding satu titik, konektor yang tidak bisa tertukar | B300 h.13–14; s53–54 |
-| Pedoman | 29 | Tanggal Monev W7 dan W14, kurva S, B100 perlu revisi 3. Satu temuan masih **terbuka**: prototipe awal belum ada | B300 h.11; s56, s58 |
+| Pedoman | 29 | Tanggal Monev W7 dan W14, kurva S, ketertelusuran ke B100. Satu temuan masih **terbuka**: prototipe awal belum ada | B300 h.11; s56, s58 |
 | Washington Accord | 12 | Rencana eksperimen, batas hukum dan etika, pemicu dan penanggung jawab tiap risiko | s21, s37, s39 |
 
-**Empat masalah yang ditemukan sebelum dokumen ditandatangani.** Di rancangan awal, kabel putus terbaca 0 V. Bagi pengendali, 0 V berarti suhu −165 °C. Suhu itu tidak masuk akal untuk kilang ini, tetapi secara elektronik masih di dalam rentang 0–3,0 V, sehingga alat menerimanya sebagai data yang sah. Rancangannya diubah supaya kabel putus terbaca sekitar 3,3 V, yaitu di luar rentang. Anggaran error tertulis 2,0 mV, padahal jumlahnya 3,24 mV. Batas panas mengabaikan bahwa ventilasi saja menghasilkan 18 K. Angka 147,9 dan 281,4 USD/jam sempat tertukar.
+**Empat keputusan yang bisa dijadikan contoh.** Pertama, kabel putus dirancang terbaca sekitar 3,3 V, yaitu di luar rentang 0–3,0 V. Kalau terbaca 0 V, pengendali akan mengartikannya sebagai suhu −165 °C dan menerimanya sebagai data yang sah. Kedua, anggaran error menjumlahkan semua suku pada kasus terburuk, yaitu 3,24 mV. Ketiga, ventilasi saja menghasilkan kenaikan suhu 18 K, jadi kipas ikut diperhitungkan supaya batas 15 K terpenuhi. Keempat, 147,9 USD/jam adalah kerugian dari back-off saja, sedangkan 281,4 USD/jam adalah back-off ditambah error ukur acak. Keduanya selalu disebut dengan syaratnya.
 
 "Dokumen ini kami periksa dengan bantuan AI terhadap 13 acuan, yaitu materi kuliah, Pedoman, dan buku desain. Tiap temuan kami catat sebagai diterapkan, ditangani dengan cara lain, atau masih terbuka. Yang masih terbuka bisa kami tunjukkan."
 
@@ -1070,7 +1069,7 @@ Dokumen yang ditandatangani atau perhitungan kita sendiri sudah memperlihatkan j
 | Kabel analog putus terdeteksi dalam 300 ms (S06)? | "Untuk frame yang hilang, ya, paling lambat 220 milidetik menurut perhitungan. Untuk kabel analog belum, sekitar 1,8 detik, karena kapasitor filternya harus terisi dulu sampai tegangannya keluar dari rentang. Ini kami temukan sebelum PCB dipesan. Usulannya, pengendali ikut memeriksa seberapa cepat sinyalnya berubah." |
 | LMV358 bisa menggantikan MCP6002? | "Tidak untuk sinyal sampai 3,0 volt pada catu 3,3 volt. Pilihannya MCP6002, atau op-amp lain yang masukan dan keluarannya bisa mendekati tegangan catu." |
 | Respons model sudah sama dengan v10 (S38)? | "Nilai akhirnya mengikuti v10. Kecepatan responsnya masih lebih tinggi daripada acuan. Cadangannya model orde satu dengan tunda, dan PI disetel ulang setelah modelnya tetap." |
-| B100 cocok dengan B200, dan panjangnya sesuai template? | "Produk dan penggunanya perlu disamakan di B100 revisi 3. Dua subbab juga melewati batas halaman, dan kami rapikan di revisi yang sama." |
+| B100 cocok dengan B200, dan panjangnya sesuai template? | "B100 menjadi dasar B200 dan B300, dan hubungannya ada di slide 6. B100 membahas pengatur setpoint untuk kilang, sedangkan B200 dan B300 membahas alat ujinya. Soal panjang, dua subbab memang melewati batas halaman. Kalau perlu diselaraskan secara formal, kami ikuti arahan pembimbing." |
 | Dokumen ini dibuat dengan AI? | Jawab langsung dengan kalimat di subbab 7.4. Tunjukkan penguasaanmu lewat jawaban berikutnya, misalnya dengan menghitung ulang satu angka. |
 
 ### 8.4 Rincian teknis di balik jawaban
@@ -1130,8 +1129,8 @@ Kenaikan 18 K dihitung untuk ventilasi saja, dan B300 menjawabnya dengan aliran 
 
 - Filter RC lemah sebagai anti-aliasing, yaitu penyaring supaya sinyal cepat tidak terbaca sebagai sinyal lambat palsu. ADC membaca tiap kanal 62,5 kali per detik. Sinyal yang lebih cepat dari setengahnya, 31 Hz, tidak bisa dikenali dengan benar (batas Nyquist). Di sana redamannya sekitar 7 dB, atau tersisa 45% amplitudonya. Rata-rata enam sampel ikut membantu.
 - Satu frame rusak bisa membawa alat ke BACKUP. Misalnya, frame 7 diterima, lalu frame 8 rusak dan dibuang bersama nomornya. Frame 9 sebetulnya baik, tetapi nomornya melompat dari 7, jadi ikut ditolak. Data terakhir akhirnya berumur 200 ms lebih. Ini ditemukan saat demo dibuat, dan bergantung pada cara nomor urut diperbarui.
-- MCP4728 dicoret karena harus impor. Harga PCB yang dipakai berasal dari toko lokal, Sirkuitku.
-- Pada 17 Desember, pembimbing menyarankan kilangnya disederhanakan, sedangkan kamu mempertahankan model yang mendekati v10. Jawabannya: yang berjalan di alat sudah versi ringkas.
+- MCP4725 dipilih karena dijual di toko lokal; MCP4728 harus diimpor. Harga PCB yang dipakai berasal dari toko lokal, Sirkuitku.
+- Kalau pembimbing menanyakan penyederhanaan kilang: yang berjalan di alat adalah versi ringkas, yang perilakunya dijaga mendekati v10.
 
 ### 8.5 Hal yang belum dijawab dokumen
 
@@ -1139,7 +1138,7 @@ Jangan menebak di depan penguji. Kalau ditanya, jawab, "Itu belum kami tetapkan 
 
 | Pertanyaan | Yang sudah diketahui | Bisa dijawab oleh |
 |---|---|---|
-| **1.** Berapa nilai dua keluaran analog dan 14 perintah digital saat FAULT? | B200 menulis "berhenti dengan aman" tanpa angka. Draf lama menulis "perintah ke nilai aman", tetapi versi akhirnya tidak. | Kamu, disetujui pembimbing |
+| **1.** Berapa nilai dua keluaran analog dan 14 perintah digital saat FAULT? | B200 menulis "berhenti dengan aman" tanpa angka. | Kamu, disetujui pembimbing |
 | **2.** Apa yang memulai satu scan: frame yang tiba atau tick 100 ms? | Slide 17 dan slide 34 berbeda. Berpengaruh ke latensi. | Kamu |
 | **3.** Apakah satu frame rusak boleh membawa alat ke BACKUP? | Alasan di S12 menganggap BACKUP baru terjadi setelah dua frame berturut-turut hilang. Aturan nomor urutnya bisa membuatnya terjadi setelah satu. | Kamu |
 | **4.** Tiap angka gabungan c mengubah setpoint yang mana? | B300 hanya menyebut "lapisan setpoint". Tanpa daftar ini, SOC-nya belum bisa diprogram. | Kamu dan Pak Risvan |
@@ -1179,7 +1178,7 @@ Mulai dari posisimu, tunjukkan halamannya, lalu jelaskan alasannya. Untuk soal a
 | 1 | **Coba ceritakan masalahnya tanpa istilah teknis.** Kilang ini mendinginkan gas dengan campuran beberapa bahan pendingin. Perbandingan campurannya ditetapkan saat kilang dirancang. Cuaca, sumber gas, dan jatah listriknya kemudian berubah, tetapi campurannya tetap. Akibatnya kilang bisa memakai energi lebih banyak daripada yang diperlukan, dan belum ada cara mengubah campuran itu yang terbukti aman untuk kilang jenis ini. | B100 h.9–10 |
 | 2 | **Apa buktinya masalah ini nyata, bukan sekadar potensi?** Perubahan kondisinya terdokumentasi: suhu air laut 4 sampai 10 °C dan sumber gas yang bertambah. Di studi yang kami rujuk, komposisi refrigeran juga tidak diubah selama operasi. Jadi, kedua hal itu punya sumber. Yang berasal dari model kami adalah perkiraan besarnya, yaitu 2,22% daya kompresor pada satu titik nominal. ; **Didesak:** "Berarti kerugian di Hammerfest belum terbukti?" Betul, itu perlu data operasi, dan B100 h.11 menulisnya. Yang harus terbukti di tahap proposal adalah masalahnya. | B100 h.9–11; argumen 5 |
 | 3 | **Siapa yang mengeluhkan masalah ini? Sudah wawancara?** Kebutuhannya kami susun dari literatur dan dinilai pembimbing sebagai ahli. Pedoman menyediakan jalur ini untuk pengguna yang tidak dapat diakses, dan operator Hammerfest memang tidak dapat kami akses. Untuk alat ujinya, pembimbing industri adalah calon penggunanya, dan beliau menilai produknya menarik dan sejalan. ; **Didesak:** "Jadi belum wawancara operator?" Belum. Bukti kami literatur dan evaluasi ahli. | B100 h.12, h.14; Pedoman h.10; s24 |
-| 4 | **B100 menyebut operator sebagai pengguna, slide 3 menyebut bukan. Mana yang benar?** Keduanya benar untuk produk yang berbeda. B100 membahas kendali yang nantinya dipakai di kilang, jadi penggunanya insinyur kendali dan operator. Produk yang kami bangun adalah alat uji di lab, jadi penggunanya peneliti kendali. Penyelarasannya masuk B100 revisi 3. | B100 h.5, h.12; s3, s58 |
+| 4 | **B100 menyebut operator sebagai pengguna, slide 3 menyebut bukan. Mana yang benar?** Keduanya benar untuk produk yang berbeda. B100 membahas kendali yang nantinya dipakai di kilang, jadi penggunanya insinyur kendali dan operator. Produk yang kami bangun adalah alat uji di lab, jadi penggunanya peneliti kendali. Perbandingannya ada di slide 6. | B100 h.5, h.12; s3, s6 |
 | 5 | **Masalahnya di kilang, produknya alat uji. Berarti masalah B100 tidak terjawab?** Terjawab bertahap. B100 memilih SOC sebagai metode kendali untuk masalah di kilang. Sebelum diajukan ke kilang, metode itu perlu dicoba di perangkat fisik. Bagian itulah yang dikerjakan alat kami, dan prototipe HIL memang sudah disebut di B100. Penghematan di kilangnya sendiri belum kami buktikan. | B100 h.5; s2, s5 |
 | 6 | **Analisis masalah itu 5W. Kenapa ada How?** Kami mengikuti materi kuliah perumusan masalah dan Pedoman halaman 19, yang memakai 5W1H. Lima W yang diminta template lengkap. How-nya membandingkan kondisi saat ini dengan kondisi ideal, sedangkan cara membuat solusinya tetap di B300. | B100 h.12; Pedoman h.19 |
 | 7 | **Pernyataan masalah menyebut SOC, lalu SOC yang menang. Bukankah sudah diarahkan?** SOC di sana disebut sebagai contoh studi yang sudah ada dan kekurangannya, yaitu komposisinya dianggap tetap. Kebutuhan N1 sampai N5 tidak menyebut metode apa pun. Tiga konsep lalu dinilai dengan kriteria yang sama, dan kami menulis kapan RTO yang menang. | B100 h.10, h.13–14 |
@@ -1199,7 +1198,7 @@ Mulai dari posisimu, tunjukkan halamannya, lalu jelaskan alasannya. Untuk soal a
 | 16 | **Siapa penggunanya?** Peneliti atau perancang struktur kendali, yang perlu mencoba strukturnya di perangkat fisik sebelum diajukan ke sistem kendali kilang. Operator kilang bukan pengguna alat ini. | s3; B200 h.14 |
 | 17 | **Bukankah solusinya sudah ditentukan dari awal?** Yang ditentukan dari awal hanya syaratnya: produk harus memuat perangkat keras, sesuai Pedoman. Bentuknya kami pilih dari lima arsitektur dengan tiga syarat gugur dan enam kriteria. Dua board menang karena efek sinyal analognya bisa diukur. | s12; B300 h.6–7; argumen 4 |
 | 18 | **Kenapa SOC, bukan RTO?** Karena SOC menyelesaikan perhitungan beratnya sebelum operasi. Saat berjalan, pengendali cukup menghitung c = Hy dan menjalankan PI. RTO bisa lebih dekat ke optimum, tetapi hanya kalau modelnya terus cocok selama operasi. Di AHP, SOC mendapat 0,403 dan RTO 0,353. ; **Didesak:** "Kapan Anda memilih RTO?" Kalau bobot kerugian ekonomi di atas 0,4885, atau kalau hasil uji menunjukkan kerugian SOC terlalu besar. | s5, s43; argumen 3 |
-| 19 | **Judulnya berubah dari B100. Kenapa?** Masalah dan prototipe HIL-nya sudah ada di B100. Titik beratnya bergeser ke alat ujinya, karena spesifikasi harus menjelaskan benda yang bisa kami rancang dan ukur sendiri. Catatan perubahannya ada di slide 58, dan penyelarasannya masuk B100 revisi 3. | B100 h.5; s58 |
+| 19 | **Kenapa judulnya berbeda dari B100?** Masalah dan prototipe HIL-nya sudah ada di B100. B200 dan B300 menitikberatkan alat ujinya, karena spesifikasi harus menjelaskan benda yang bisa kami rancang dan ukur sendiri. Judulnya mengikuti produk itu. | B100 h.5, h.13; s6 |
 | 20 | **Kenapa kilang Hammerfest?** Kilang ini memakai tiga siklus refrigeran campuran yang saling memengaruhi, jadi kendalinya sulit dan layak diuji. Literatur dan data publiknya juga cukup untuk menyusun model. ; **Didesak:** "Punya data operasinya?" Tidak. Karena itu yang kami ukur adalah selisih dua uji pada model yang sama. | B100 h.9; s4 |
 | 21 | **Apa bedanya dengan riset Pak Risvan?** Riset itu menghasilkan metode dan simulasinya. Produk kami adalah perangkat fisik untuk menjalankan struktur kendali hasil riset itu, lalu mengukur kinerjanya saat ada noise, tunda, dan kabel putus. | s7 |
 | 22 | **Apa yang baru?** Yang kami tawarkan adalah gabungannya: struktur SOC untuk kilang MFC, rantai sinyal analog fisik, dan gangguan yang besarnya bisa diatur, di satu alat dengan biaya tunai Rp1,25 juta. Prinsip hardware-in-the-loop sendiri sudah lama dipakai industri, dan itu justru alasan kami percaya caranya. ; **Didesak:** "Belum ada yang membuatnya?" Dari pembanding yang kami periksa, tidak ada yang menggabungkan ketiganya. Itu hasil penelusuran kami, bukan klaim kebaruan. | s44, s55 |
@@ -1285,7 +1284,7 @@ Pemaparan dijadwalkan pukul 08.05–08.35, setelah pembukaan 5 menit. Naskah ini
 
 | | |
 |---|---|
-| **Slide 6** | "Alat uji hardware-in-the-loop berarti kilangnya model, sedangkan pengendali dan sebagian sinyalnya fisik. Pedoman meminta perangkat keras, dan bentuk ini memungkinkan kami menguji kendali tanpa menyentuh kilang." |
+| **Slide 6** | "B100 memilih SOC, tetapi juga mencatat bahwa SOC belum diuji di perangkat kendali fisik. Karena itu, B200 dan B300 merancang alat ujinya: kilangnya model, sedangkan pengendali dan sebagian sinyalnya fisik." |
 | **Slide 7** | "Di kiri riset kami, yaitu model kilang dan struktur SOC. Di kanan produk tugas akhirnya, yaitu alat yang menguji struktur itu dan merekam hasilnya." |
 | **Slide 11** | "Di level 0, alat uji menerima konfigurasi, skenario, perintah, dan gangguan. Keluarannya rekaman, indeks kinerja, serta status alat." |
 | **Slide 14** | "Setiap modul punya fungsi, masukan, dan keluaran yang jelas. Tiga loop tekanan yang cepat ada di board kilang, dan lima loop suhu ditutup board pengendali lewat rantai sinyal." |
@@ -1393,22 +1392,22 @@ Jadi, metode kendalinya dipilih di B100, sedangkan arsitektur perangkatnya dipil
 | Tunjuk | Batang hijau S2, lalu kotak “Bentuk produk”. |
 | Mungkin ditanya | Kapan RTO menang? Buka s43; B100 h.18 |
 
-### Slide 6. Mengapa alat uji hardware-in-the-loop
+### Slide 6. Dari B100 ke B200: mengapa alat uji
 
 **1 menit** · selesai 08.12.00
 
 \[Gambar, lihat PDF\]
 
-Kenapa bentuknya alat uji hardware-in-the-loop? Artinya, kilangnya model, sedangkan pengendali dan sebagian sinyalnya fisik. Kami tidak perlu menyentuh kilang, dan pengendalinya tetap menghadapi sinyal yang tidak sempurna seperti di lapangan.
+Slide ini menghubungkan B100 dengan B200. B100 menjawab satu pertanyaan: bagaimana kilang tetap dekat titik termurah saat kondisinya berubah. Dari tiga metode, SOC yang terpilih.
 
-Ada dua dasarnya. Pedoman tugas akhir meminta perancangan perangkat keras, jadi perangkat lunak di komputer saja tidak cukup. Masukan pembimbing juga mengarah ke sana, yaitu kilang cukup dimodelkan, dan fokusnya membangun sistem kendali.
+Namun, B100 juga mencatat satu celah: belum ada uji pada perangkat kendali fisik. Di simulasi, noise, waktu tunda, dan sensor gagal hanya diasumsikan. Karena itu, B200 dan B300 merancang alat ujinya. Kilangnya model, sedangkan pengendali dan sebagian sinyalnya fisik.
 
-Di kanan ada contoh serupa dari materi kuliah. Produknya juga alat eksperimen beserta prosedur ujinya. Bentuk akhirnya tetap kami pilih lewat perbandingan lima arsitektur, nanti di slide 12. Jadi, aturan menentukan syaratnya, dan perbandingan menentukan bentuknya.
+Jadi, di B100, SOC adalah metode yang dipilih. Di B200 dan B300, SOC adalah sistem yang diuji. Kebutuhan N1 sampai N5 dan susunan hardware-in-the-loop-nya berasal dari B100.
 
 | | |
 |---|---|
-| Tunjuk | Kolom kiri dan tengah, lalu tabel contoh di kanan. |
-| Mungkin ditanya | Bukankah solusinya sudah ditentukan dari awal? Buka s12, s44 |
+| Tunjuk | Kotak kiri, kotak merah di tengah, kotak kanan, lalu baris “Peran SOC” di tabel. |
+| Mungkin ditanya | Kalau SOC-nya buruk saat sinyal diganggu, apakah alat ujinya gagal? Tidak, itu hasil uji yang sah. Alat uji gagal kalau pengukurannya tidak akurat, perintahnya terlambat, atau ujinya tidak bisa diulang. ; Apakah produknya berbeda dari B100? Prototipe HIL, Jetson, dan ESP32 sudah ada di B100; B200 dan B300 menitikberatkan alat ujinya. B100 h.5, h.15, h.19 ; Bukankah solusinya sudah ditentukan dari awal? Buka s12, s44, s63 |
 
 ### Slide 7. Riset dan produk TA
 
@@ -1902,4 +1901,4 @@ Yang dibaca adalah halaman yang tertulis di sini, bukan seluruh buku. Halaman me
 
 ### Sumber lain di luar dokumen kita
 
-Rentang masukan op-amp: datasheet LMV358 dari Texas Instruments (ti.com/lit/gpn/lmv358) dan datasheet MCP6001/2/4 dari Microchip (ece-classes.usc.edu/ee459/library/datasheets/MCP6004.pdf), dibaca 24 Desember 2026. Tabel LMV358 dibaca lewat ekstraksi teks, jadi lihat sendiri tabel di PDF-nya sebelum mengutipnya. Susunan acara: tangkapan layar pengumuman resmi yang kamu kirim 24 Desember. Urutan demo: Panduan Demo PoC. Selebihnya dari B100 revisi 002, B200 revisi 003, B300 revisi 002, deck SemproFinal, Pedoman (Oktober 2026), dan repositori proyek.
+Rentang masukan op-amp: datasheet LMV358 dari Texas Instruments (ti.com/lit/gpn/lmv358) dan datasheet MCP6001/2/4 dari Microchip (ece-classes.usc.edu/ee459/library/datasheets/MCP6004.pdf), dibaca 24 Desember 2026. Tabel LMV358 dibaca lewat ekstraksi teks, jadi lihat sendiri tabel di PDF-nya sebelum mengutipnya. Susunan acara: tangkapan layar pengumuman resmi yang kamu kirim 24 Desember. Urutan demo: Panduan Demo PoC. Selebihnya dari B100 revisi 002, B200 revisi 003, B300 revisi 002, deck seminar, Pedoman (Oktober 2026), dan repositori proyek.

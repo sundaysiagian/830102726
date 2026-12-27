@@ -64,7 +64,7 @@ Risvan's 12 steps, Peng-Robinson. This file holds the website rules.
               context/papers/verheyleweghen-2015-code.md).
 - `defense/`  4 Jan 2027 defense: START-HERE.md (current state, read first for anything about B100–B300),
               study module, final B200 003 / B300 002, searchable text copies in `text/`.
-- `submissions/` submitted B100 (002) and its Monev slides. B200 rev 001 (scenario-based,
+- `submissions/` submitted B100 (002), its Monev slides, and the seminar deck (`TA262701038_Seminar.pptx`/`.pdf`). B200 rev 001 (scenario-based,
               rejected) is in git history only (`git show 7fa383f:submissions/b200-001.pdf`).
 
 ## Workflow

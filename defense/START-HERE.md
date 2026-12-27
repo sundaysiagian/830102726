@@ -1,6 +1,6 @@
 # Start here: studying for the TA2627.01.038 defense
 
-State of 26 December 2026. Written for GPT, or any other assistant, that helps Bennaya Jonathan study.
+State of 27 December 2026. Written for GPT, or any other assistant, that helps Bennaya Jonathan study.
 Where an older file in this repository disagrees with this one about the product, the dates or the
 numbers, this file and the submitted documents win.
 
@@ -24,7 +24,9 @@ How to teach:
 5. Do not invent answers to the ten open points in section 6.
 6. Help Bennaya argue for the design with reasons and sources, without claiming a test, a source or a
    result that does not exist.
-7. The submitted B100, B200, B300 and slides are signed or handed in. Explain them; do not propose edits to them.
+7. B100, B200 and B300 are signed and the seminar slides are final. Explain them; do not propose edits to them.
+   Slide 6 is the bridge from B100 to B200: B100 chose SOC and noted that it had not been tested on physical
+   control hardware (P5); B200 and B300 design the test bench.
 
 ## 2. What to read
 
@@ -34,10 +36,8 @@ How to teach:
 | B100, proposal, rev 002 | `defense/text/b100.md`; `submissions/b100-002.pdf` |
 | B200, specifications, rev 003 | `defense/text/b200.md`; `defense/submitted/B200-TA2627.01.038-003.pdf` |
 | B300, design, rev 002 | `defense/text/b300.md`; `defense/submitted/B300-TA2627.01.038-002.pdf` |
-| Slides, 62 (talk = 1–24, the rest is appendix) | `defense/text/slides.md`; `submissions/TA262701038_SemproFinal.pdf` |
-| Newest slide draft, 28 (63 slides): slide 6 bridges B100 to B200, its earlier content is on slide 63, slide 58 no longer asks for a B100 rev. 3 | `submissions/b200-b300-draf-28.pdf` |
+| Seminar slides, 63 (talk = 1–24, the rest is appendix) | `defense/text/slides.md`; `submissions/TA262701038_Seminar.pdf`; the `.pptx` has the speaker notes |
 | PoC demo run sheet | `defense/text/poc-guide.md`; code in `poc/` |
-| What the last module audit found | `defense/Log-masalah-audit-2.md` |
 | Plant model results and the Jetson emulator | `context/model-1812/MODEL-REPORT.md`, `model/emulator/interface.md` |
 | Supervisors' own words | `context/feedback/`, `context/decisions.md` |
 
@@ -55,8 +55,7 @@ same as the signed scans.
 `context/anchor-penulisan/` (personal essays). Neither is needed for studying.
 
 **Out of date for the defense:** `LESSONS.md`, `CONTEXT.md` §1–§14, `context/project.md`, everything in
-`context/history/`, the B200 rev 002 and B300 rev 001 files in `context/b200-b300/`, and all decks named
-`draf-06` to `draf-26`. They describe the project before the product became a test bench on 18 December.
+`context/history/`, and the B200 rev 002 and B300 rev 001 files in `context/b200-b300/`. They describe the project before the product became a test bench on 18 December.
 They stay useful for the plant and the model. Model numbers there, such as J* = 18.259 USD/h, are older
 than the submitted 18.219,95.
 
@@ -82,7 +81,7 @@ signals are imperfect?
 
 **Why a test bench?** For LNG plants, the SOC studies cited were assessed in simulation with assumed
 noise. The team has no plant access, and a specification must describe something the team can build and
-measure. B100 already named a HIL prototype (h.5, h.15), so the emphasis moved but the idea was there.
+measure. B100 already named a HIL prototype (h.5, h.15) and listed the missing hardware test as P5 (h.13).
 
 **Status.** B100, B200 and B300 are signed. The emulator program and a one-loop laptop demo exist.
 The hardware is not built, and B400 (build) and B500 (test) have not started. Pak Risvan replied on

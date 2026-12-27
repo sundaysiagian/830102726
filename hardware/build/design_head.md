@@ -1,7 +1,7 @@
 # Desain test bench SOC (B300)
 
 Turunan dari `hardware/spesifikasi.md` (S01–S45) dan `hardware/pemilihan.md` (arsitektur A3, Jetson Orin Nano Super + ESP32).
-Gambar di `hardware/fig/` diekspor dari slide draf 8 (`submissions/b200-b300-draf-08.pptx`).
+Gambar di `hardware/fig/` memakai gaya yang sama dengan slide seminar.
 
 ## 1. Diagram tingkat 0 (netral solusi)
 

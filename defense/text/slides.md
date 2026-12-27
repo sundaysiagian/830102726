@@ -1,6 +1,6 @@
-# Slide SemproFinal
+# Slide seminar
 
-Salinan teks otomatis dari `submissions/TA262701038_SemproFinal.pdf`. Tata letak tabel bisa bergeser dan gambar tidak ikut; kalau ragu, PDF yang berlaku.
+Salinan teks otomatis dari `submissions/TA262701038_Seminar.pdf`. Tata letak tabel bisa bergeser dan gambar tidak ikut; kalau ragu, PDF yang berlaku.
 
 ## Slide 1
 
@@ -16,11 +16,11 @@ Gregorius Yoga Robianto (13223010)
 
 Pembimbing akademik: Nur Ahmadi, Ph.D. dan Anggera Bayuwindra, Ph.D. | Pembimbing industri: Risvan Dirza, Ph.D.
 
-20 Desember 2026 | Capstone Engineering Design, EL4090
+4 Januari 2027 | Capstone Engineering Design, EL4090
 
 ## Slide 2
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Lampiran:
 B100, Subbab 2.1 (rangkuman 1/4)   A angka model   I kilang nyata
@@ -51,7 +51,7 @@ Sumber: [1], [9], [11]   2
 
 ## Slide 3
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Lampiran:
 B100, Subbab 2.1.4 (rangkuman 2/4)   B bobot kebutuhan   L riwayat
@@ -95,7 +95,7 @@ Sumber: [1] Tabel 4, A6; [4] subbab 5.4; Catatan bimbingan 3 Okt. 2026   3
 
 ## Slide 4
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Lampiran:
 B100, Subbab 2.1.3 dan 2.3 (rangkuman 3/4)   J biaya   A angka model
@@ -140,7 +140,7 @@ Sumber: [1], [3], [4] subbab 4.2, [9], [20], [27], [33]   4
 
 ## Slide 5
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Lampiran:
 B100, Subbab 2.2 (rangkuman 4/4)   C asal konsep   B bobot kebutuhan
@@ -168,43 +168,40 @@ Sumber: [1] Tabel 6–7, A6; [8]   5
 
 ## Slide 6
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Lampiran:
-Dasar bentuk produk   C asal konsep
+B100, Subbab 2.1.3–2.1.5 dan 2.2   C asal konsep   P dasar bentuk
 
-Mengapa alat uji hardware-in-the-loop
-Masukan pembimbing 17 Des. (diuji   Pedoman dan PPA   Contoh di PPA02, slide 35
-di slide 12)
-• Harus ada perangkat keras, bukan   • Pedoman 2: harus mengandung   Kartu Intel Pro1000
-   Alat uji ini
-   XF
-  perangkat lunak saja   perancangan perangkat keras
-• Kilang cukup dimodelkan; perangkat   • Pedoman 3.3.1: setidaknya bukan software   Klien   pengguna militer   pembimbing industri
-  kerasnya adalah pengendali   murni di PC, terlebih simulasi dengan
-• Embedded board yang mengirim data   software yang sudah ada   pengaruh   pengaruh perangkat
-   Efek yang
-   lingkungan ekstrem   kendali fisik
-  kilang, bukan komputer biasa   • Pedoman 5.4: peneliti dapat menjadi user   belum
-   terhadap margin   terhadap kinerja
-   dari testbed   diketahui
-• Fokus pada membangun sistem kendali   daya optik   kendali
-   • PPA01: integrasi sistem, perangkat keras
-• Spesifikasi alat: akurasi, laju sampling,   alat eksperimen +
-   dan perangkat lunak   Produk   alat uji + prosedur uji
-  error, overshoot, ukuran, massa, daya   prosedur uji
+Dari B100 ke B200: mengapa alat uji
+ B100: masalah dan metode   Celah yang tersisa di B100 (P5)   B200 dan B300: alat uji
+ Operasi pendingin MFC menjauh dari   Belum ada uji pada perangkat kendali   B200 menetapkan spesifikasi alat uji,
+ optimum saat kondisi berubah.   fisik.   dan B300 merancangnya.
+ Self-optimizing control (SOC) terpilih   Manfaat SOC belum terbukti pada   Alat ini dirancang untuk mengukur
+ dari tiga metode (skor AHP 0,403).   prototipe.   kinerja SOC di perangkat kendali fisik.
 
-   Tujuan proyek contoh itu: “design the experimental
-   equipment and test procedures to determine the
-   effects”.
-   Bentuk HIL adalah hasil pemilihan arsitektur (G1 dari
-   Pedoman 3.3.1), bukan titik awal.
+   B100   B200 dan B300
 
-Sumber: [2], [4], [5], [6]   6
+ Pertanyaan   Bagaimana operasi tetap dekat optimum saat kondisi berubah?   Seberapa baik SOC bekerja di perangkat kendali fisik?
+
+   Prototipe pengatur setpoint dengan SOC, diuji secara
+ Produk   Alat uji HIL: kilang dimodelkan, pengendalinya perangkat fisik
+   hardware-in-the-loop (HIL)
+
+ Peran SOC   Metode kendali yang dipilih   Sistem kendali yang diuji
+
+ Pengguna   Insinyur kendali proses dan operator panel   Peneliti kendali dan perancang struktur kendali
+
+ Ukuran utama   Economic loss kecil dan semua batas proses terpenuhi   Sinyal akurat, perintah tepat waktu, dan uji dapat diulang
+
+Dasar yang sama: kebutuhan N1–N5, susunan HIL, Jetson Orin Nano untuk model kilang, dan ESP32 untuk pengendali (B100, Subbab 2.2.1 dan 2.2.4).
+Pedoman TA mensyaratkan perancangan perangkat keras, sehingga simulasi di komputer saja tidak cukup (rinciannya di Lampiran P).
+
+Sumber: [1] Tabel 2, 3, 7, Subbab 2.1.5, 2.2.1, 2.2.4; [4]   6
 
 ## Slide 7
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Lampiran:
 Pemisahan riset dan prototipe   A angka model   I kilang nyata
@@ -242,7 +239,7 @@ Sumber: [3], [9], [10], [28]   7
 
 ## Slide 8
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Lampiran:
 B200, Subbab 1.1, 1.2, dan 2   B bobot kebutuhan   D tradeoff
@@ -274,7 +271,7 @@ Sumber: [3], [6], [7]   8
 
 ## Slide 9
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Lampiran:
 B200, Subbab 2.1   C1 register S01–S45   C2   C3   C4   C5   C6   E 1/3 alasan spesifikasi   E 2/3   E 3/3
@@ -318,7 +315,7 @@ Sumber: [1] Tabel 4 (Kano), batasan B100; register lengkap S01–S45 dan alasan 
 
 ## Slide 10
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Lampiran:
 B200, Subbab 2.3   F 1/3 prosedur uji   F 2/3   F 3/3   C14 rencana uji
@@ -350,7 +347,7 @@ Sumber: [7], [31] Bab 8; tabel per baris di Lampiran F   10
 
 ## Slide 11
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Lampiran:
 B300, Subbab 2.1   I kilang nyata   K ICD
@@ -390,7 +387,7 @@ Sumber: [3], [7], spesifikasi S01–S45   11
 
 ## Slide 12
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Lampiran:
 B300, Subbab 2.2   C asal konsep   D tradeoff   B bobot kebutuhan
@@ -424,7 +421,7 @@ Sumber: [1], [4] subbab 3.3.6, [8], [31] Bab 7; Lampiran B–D   12
 
 ## Slide 13
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Lampiran:
 B300, Subbab 2.3   C7 DFD M3   C8 dekomposisi M2–M6   K ICD
@@ -478,7 +475,7 @@ Sumber: [9], [15], [16], [30] Bab 6   13
 
 ## Slide 14
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Lampiran:
 B300, Subbab 3.1 (Tabel 3)   C7 DFD M3   C8 dekomposisi M2–M6
@@ -520,7 +517,7 @@ Sumber: [7], [31] Bab 6   14
 
 ## Slide 15
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Lampiran:
 B300, Subbab 3.2   C9 siklus kendali   G DFMEA
@@ -552,7 +549,7 @@ Sumber: [1] Tabel 8, [26], [31] Bab 14; S06, S18   15
 
 ## Slide 16
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Lampiran:
 B300, Subbab 3.2 dan Lampiran A   C10 daftar sinyal   H 1/2 blok M4/M5, enclosure   H 2/2   O tempat beli
@@ -600,7 +597,7 @@ Sumber: [15]–[20], [29]; Lampiran C   16
 
 ## Slide 17
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Lampiran:
 B300, Subbab 3.2 dan Lampiran B   C9 siklus kendali   C11 daya, termal   G DFMEA
@@ -648,7 +645,7 @@ Sumber: [15], [16], [30], [31] Bab 8; perhitungan tim   17
 
 ## Slide 18
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Lampiran:
 B300, Lampiran D   O tempat beli   C13 ekonomi   J biaya
@@ -683,7 +680,7 @@ Sumber: [22]–[24], harga lain [ASUMSI]; BOM lengkap di hardware/bom.csv   18
 
 ## Slide 19
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Lampiran:
 B300, Subbab 4 (Tabel 4)   C14 rencana uji   H 1/2 blok M4/M5, enclosure   H 2/2
@@ -711,7 +708,7 @@ Sumber: [3], [20], [24]; WBS 2.1–2.3   19
 
 ## Slide 20
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Lampiran:
 B300, Subbab 4 (Gambar 6)   C15 WBS   C16   J biaya
@@ -753,7 +750,7 @@ Sumber: [4] subbab 7.2; [34]; jalur kritis dari WBS   20
 
 ## Slide 21
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Lampiran:
 B300, Lampiran E   G DFMEA   C12 keselamatan
@@ -791,7 +788,7 @@ Sumber: [3], [31] Bab 4, 14   21
 
 ## Slide 22
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Lampiran:
 B200, Lampiran E; B300, Lampiran F   E 1/3 alasan spesifikasi   E 2/3   E 3/3   F 1/3 prosedur uji   F 2/3   F 3/3
@@ -827,7 +824,7 @@ Sumber: B200 Tabel E1; B300 Tabel F1   22
 
 ## Slide 23
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Lampiran:
 B200, Lampiran C (bukan spesifikasi)   A angka model   J biaya
@@ -851,7 +848,7 @@ Sumber: [9]; 8.000 jam/tahun [ASUMSI]   23
 
 ## Slide 24
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Lampiran:
 Ringkasan   L riwayat   M singkatan   N 1/2 referensi   N 2/2
@@ -883,7 +880,7 @@ Sumber: [3], [4] subbab 6.1, 7.2   24
 
 ## Slide 25
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Kembali:
 Lampiran   ← slide utama terakhir
@@ -915,7 +912,7 @@ C12 Keselamatan, keandalan, dan standar   slide 37 · dari 21   J Biaya pengemba
 
 C13 Ekonomi dan kemudahan produksi   slide 38 · dari 18   K Antarmuka komunikasi digital (ICD ringkas)   slide 57 · dari 11
 
-C14 Rencana uji dan validasi   slide 39 · dari 10   L Riwayat dokumen, bimbingan, persetujuan, dan lisensi   slide 58 · dari 3
+C14 Rencana uji dan validasi   slide 39 · dari 10   L Dokumen, bimbingan, persetujuan, dan lisensi   slide 58 · dari 3
 
 C15 Struktur rincian kerja (WBS) (1/2)   slide 40 · dari 20   M Daftar singkatan   slide 59 · dari 24
 
@@ -925,14 +922,14 @@ A Angka model (masukan alat uji)   slide 42 · dari 2   N Referensi (2/2)   slid
 
 B Hierarki kebutuhan dan asal bobot   slide 43 · dari 3   O Tempat membeli komponen   slide 62 · dari 16
 
-C Asal konsep dan perbandingan alternatif   slide 44 · dari 5
+C Asal konsep dan perbandingan alternatif   slide 44 · dari 5   P Dasar bentuk produk: syarat, aturan TA, dan contoh   slide 63 · dari 6
 
-C = slide cadangan (rincian slide utama), A–O = lampiran. Tiap baris bisa diklik; “dari” = slide utama yang menunjuk ke sini.
+C = slide cadangan (rincian slide utama), A–P = lampiran. Tiap baris bisa diklik; “dari” = slide utama yang menunjuk ke sini.
    25
 
 ## Slide 26
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Kembali:
 Cadangan C1 · B200, Subbab 2.2 (register 1/6): A Waktu alat uji dan sistem kendali   ← slide 9   daftar lampiran
@@ -961,7 +958,7 @@ Sumber: [1], [3], [9]; alasan dan sumber tiap baris di Lampiran E; baris berwarn
 
 ## Slide 27
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Kembali:
 Cadangan C2 · B200, Subbab 2.2 (register 2/6): B Saluran sinyal   ← slide 9   daftar lampiran
@@ -991,7 +988,7 @@ Sumber: [1], [3], [9]; alasan dan sumber tiap baris di Lampiran E; baris berwarn
 
 ## Slide 28
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
 Cadangan C3 · B200, Subbab 2.2 (register 3/6): C Kinerja sistem kendali, D Injeksi gangguan sinyal
 
@@ -1027,7 +1024,7 @@ Sumber: [1], [3], [9]; alasan dan sumber tiap baris di Lampiran E; baris berwarn
 
 ## Slide 29
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Kembali:
 Cadangan C4 · B200, Subbab 2.2 (register 4/6): E Pengoperasian dan rekaman   ← slide 9   daftar lampiran
@@ -1064,7 +1061,7 @@ Sumber: [1], [3], [9]; alasan dan sumber tiap baris di Lampiran E; baris berwarn
 
 ## Slide 30
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Kembali:
 Cadangan C5 · B200, Subbab 2.2 (register 5/6): F Fisik, daya, dan lingkungan   ← slide 9   daftar lampiran
@@ -1096,7 +1093,7 @@ Sumber: [1], [3], [9]; alasan dan sumber tiap baris di Lampiran E; baris berwarn
 
 ## Slide 31
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
 Cadangan C6 · B200, Subbab 2.2 (register 6/6): G Model kilang, H Kinerja di model kilang, I Gangguan proses
 
@@ -1135,7 +1132,7 @@ Sumber: [1], [3], [9]; alasan dan sumber tiap baris di Lampiran E; baris berwarn
 
 ## Slide 32
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Kembali:
 Cadangan C7 · B300, Subbab 3.1   ← slide 13   daftar lampiran
@@ -1175,7 +1172,7 @@ Sumber: [9], [12], [13], [26]   32
 
 ## Slide 33
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Kembali:
 Cadangan C8 · B300, Subbab 3.2   ← slide 13   daftar lampiran
@@ -1209,7 +1206,7 @@ Sumber: [15], [16], [30], hardware/desain.md   33
 
 ## Slide 34
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Kembali:
 Cadangan C9 · B300, Subbab 3.2 (lanjutan)   ← slide 15   daftar lampiran
@@ -1246,7 +1243,7 @@ Sumber: [15], [16], [30] Bab 6; anggaran S05 di slide 17   34
 
 ## Slide 35
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Kembali:
 Cadangan C10 · B300, Lampiran C   ← slide 16   daftar lampiran
@@ -1296,7 +1293,7 @@ Sumber: [9], [10], [17], [20], [30]; Lampiran K   35
 
 ## Slide 36
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Kembali:
 Cadangan C11 · B300, Lampiran B   ← slide 17   daftar lampiran
@@ -1333,7 +1330,7 @@ Sumber: [15]–[17], [20], [29], [30] Bab 5, [33]   36
 
 ## Slide 37
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Kembali:
 Cadangan C12 · Rincian tim, di luar B300   ← slide 21   daftar lampiran
@@ -1361,7 +1358,7 @@ Sumber: [27], [30], [31] Bab 14, [33]; DFMEA di Lampiran G   37
 
 ## Slide 38
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Kembali:
 Cadangan C13 · Rincian tim, di luar B300   ← slide 18   daftar lampiran
@@ -1397,7 +1394,7 @@ Sumber: [1], [22]–[24], [31] Bab 13, 16; Lampiran J   38
 
 ## Slide 39
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Kembali:
 Cadangan C14 · B500 (rencana)   ← slide 10   daftar lampiran
@@ -1434,7 +1431,7 @@ Sumber: [4], [7], [31] Bab 8, 15; [32] Bab 10   39
 
 ## Slide 40
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Kembali:
 Cadangan C15 · B300, Subbab 4: WBS (1/2)   ← slide 20   daftar lampiran
@@ -1469,7 +1466,7 @@ Sumber: [4] subbab 4.2, 7.2; EL4091 W1 = 18 Jan. 2027 [ASUMSI]   40
 
 ## Slide 41
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Kembali:
 Cadangan C16 · B300, Subbab 4: WBS (2/2)   ← slide 20   daftar lampiran
@@ -1508,7 +1505,7 @@ Sumber: [4] subbab 4.2, 7.2; EL4091 W1 = 18 Jan. 2027 [ASUMSI]   41
 
 ## Slide 42
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Kembali:
 Lampiran A   ← slide 2   daftar lampiran
@@ -1545,7 +1542,7 @@ Sumber: [9] STATUS.md, soc_robust_design.json, dynamics.json, borders.json   42
 
 ## Slide 43
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Kembali:
 Lampiran B   ← slide 3   daftar lampiran
@@ -1578,7 +1575,7 @@ Sumber: [1] Tabel A6; [31] Bab 3; [8]   43
 
 ## Slide 44
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Kembali:
 Lampiran C   ← slide 5   daftar lampiran
@@ -1631,7 +1628,7 @@ Sumber: [8], [31] Bab 6–7   44
 
 ## Slide 45
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Kembali:
 Lampiran D   ← slide 8   daftar lampiran
@@ -1664,7 +1661,7 @@ Sumber: [31] Bab 3; [32] Bab 4   45
 
 ## Slide 46
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Kembali:
 Lampiran E (1/3)   ← slide 9   daftar lampiran
@@ -1672,9 +1669,9 @@ Lampiran E (1/3)   ← slide 9   daftar lampiran
 Alasan dan sumber tiap spesifikasi
 ID   TA   Alasan   Sumber
 
-   Cadangan waktu ≥ 10× agar tenggat Δt = 50 ms tetap terpenuhi saat log dan Wi-Fi aktif. Model tetap berjalan 1:1;   keputusan tim 18 Des. [3]; syarat gugur board
-S01   ≤ 10%
-   hasil mode dipercepat tidak dipakai sebagai bukti S02–S06   kilang
+   Cadangan waktu ≥ 10× agar tenggat Δt = 50 ms tetap terpenuhi saat log dan Wi-Fi aktif. Model tetap berjalan 1:1;
+S01   ≤ 10%   keputusan tim [3]; syarat gugur board kilang
+   hasil mode dipercepat tidak dipakai sebagai bukti S02–S06
    θ terkecil 0,28 s [9]; Ts/2 = 0,05 s menambah 18%
 S02   100 ms   Tambahan tunda Ts/2 tetap kecil dibanding θ terkecil; 100 ms mudah dicapai mikrokontroler kelas prototipe
    θ [14]
@@ -1717,7 +1714,7 @@ Sumber: lihat kolom Sumber; [ASUMSI] = ditetapkan tim, alasannya tertulis   46
 
 ## Slide 47
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Kembali:
 Lampiran E (2/3)   ← slide 9   daftar lampiran
@@ -1735,7 +1732,7 @@ S19   ≥4   Empat jenis kesalahan perangkat yang paling sering disebut di B100 
 
 S20   ±1% rentang   Bias diukur di saluran yang sama, jadi ketelitiannya sama dengan S07   = S07 [ASUMSI]
 
-S21   ±5% rentang   ±5% = error sensor terbesar di B100 setelah Monev; setara ±150 mV pada 0–3,0 V   TA: Monev ±5% [1]; Ideal [ASUMSI]
+S21   ±5% rentang   ±5% = error sensor terbesar di B100; setara ±150 mV pada 0–3,0 V   TA: B100 ±5% [1]; Ideal [ASUMSI]
 
 S22   ≤ 5 menit   Struktur kendali berganti antar-uji; board tidak diprogram ulang   [3]
 
@@ -1753,13 +1750,13 @@ S28   ≤ 15 menit   Cukup dipasang di awal sesi lab atau sidang   [ASUMSI]
 
 S29   ≥ 8 jam   Satu hari kerja lab; 8 jam adalah demonstrasi, bukan bukti keandalan statistik   [ASUMSI]
 
-S30   ≤ 30 W   Satu adaptor setara laptop; board kilang mode 25 W ditambah sisi pengendali ≤ 1,3 W   keputusan tim 18 Des. [3]; board kilang 7–25 W [20]
+S30   ≤ 30 W   Satu adaptor setara laptop; board kilang mode 25 W ditambah sisi pengendali ≤ 1,3 W   keputusan tim [3]; board kilang 7–25 W [20]
 
 Sumber: lihat kolom Sumber; [ASUMSI] = ditetapkan tim, alasannya tertulis   47
 
 ## Slide 48
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Kembali:
 Lampiran E (3/3)   ← slide 9   daftar lampiran
@@ -1786,7 +1783,7 @@ S36   ≤ 15 K   perhitungan termal [30]; batas [ASUMSI]
    kilang ikut membuang udara keluar
    Efek rantai sinyal diukur sebagai selisih dua uji pada model yang sama, sehingga error model terhadap v10 tidak
 S37   ≤ 5% rentang   ikut terhitung dalam selisih itu untuk perubahan kecil (pendekatan linear). TA longgar (5%) sesuai catatan   v10 [9]; batas [ASUMSI]
-   bimbingan 17 Des. [2]
+   bimbingan [2]
    ±20% adalah akurasi yang lazim untuk identifikasi orde-1 + tunda dari uji step; SIMC tetap stabil pada error model   acuan τ 0,92–133,9 s, θ 0,28–3,97 s [9]; batas
 S38   ±20%
    sebesar itu [14]   [ASUMSI]
@@ -1816,7 +1813,7 @@ Sumber:   Rentang
 
 ## Slide 49
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Kembali:
 Lampiran F (1/3)   ← slide 10   daftar lampiran
@@ -1860,7 +1857,7 @@ Sumber: [7]; kondisi umum: suhu ruang 20–30 °C, catu nominal, warm-up 15 meni
 
 ## Slide 50
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Kembali:
 Lampiran F (2/3)   ← slide 10   daftar lampiran
@@ -1902,7 +1899,7 @@ Sumber: [7]; kondisi umum: suhu ruang 20–30 °C, catu nominal, warm-up 15 meni
 
 ## Slide 51
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Kembali:
 Lampiran F (3/3)   ← slide 10   daftar lampiran
@@ -1952,7 +1949,7 @@ Sumber: [7]; kondisi umum: suhu ruang 20–30 °C, catu nominal, warm-up 15 meni
 
 ## Slide 52
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Kembali:
 Lampiran G   ← slide 15   daftar lampiran
@@ -1985,7 +1982,7 @@ Sumber: [31] Bab 14; nilai S/O/D ilustratif [ASUMSI]   52
 
 ## Slide 53
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Kembali:
 Lampiran H (1/2)   ← slide 16   daftar lampiran
@@ -2027,7 +2024,7 @@ Sumber: [15], [16], [30] Bab 5–6   53
 
 ## Slide 54
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Kembali:
 Lampiran H (2/2)   ← slide 16   daftar lampiran
@@ -2051,7 +2048,7 @@ Sumber: [29], [30] Bab 5–6, [33]; BOM; ukuran lubang komponen [ASUMSI], diukur
 
 ## Slide 55
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Kembali:
 Lampiran I   ← slide 2   daftar lampiran
@@ -2089,7 +2086,7 @@ Sumber: [3]; harga pembanding [ASUMSI]   55
 
 ## Slide 56
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Kembali:
 Lampiran J   ← slide 4   daftar lampiran
@@ -2130,7 +2127,7 @@ Sumber: [1], tarif asumsi (shadow rate) Rp50.000/jam; WBS   56
 
 ## Slide 57
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Kembali:
 Lampiran K   ← slide 11   daftar lampiran
@@ -2159,23 +2156,22 @@ Sumber: [30] Bab 6; perhitungan tim   57
 
 ## Slide 58
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Kembali:
 Lampiran L   ← slide 3   daftar lampiran
 
-Riwayat dokumen, bimbingan, persetujuan, dan lisensi
- Draf   Tanggal   Isi   Perangkat lunak   Lisensi
+Dokumen, bimbingan, persetujuan, dan lisensi
+ Dokumen   Tanggal   Isi dan status   Perangkat lunak   Lisensi
 
- 06   17 Des. 2026   deck yang dipresentasikan   CasADi 3.8.2   LGPL-3.0+ (PyPI)
+ B100 rev. 2   30 Okt. 2026   proposal; ditandatangani   CasADi 3.8.2   LGPL-3.0+ (PyPI)
 
- 07–08   18 Des. 2026   produk menjadi alat uji; board kilang   IPOPT   EPL-2.0 [ASUMSI, halaman proyek]
-   ditinjau terhadap 13 acuan desain; bahasa; komponen
- 09–26   18–20 Des. 2026   ESP-IDF / FreeRTOS   Apache-2.0 / MIT [ASUMSI]
-   lokal
-   Sempro: isi disamakan dengan B200 rev. 003 dan B300
- 27   20 Des. 2026   File hasil   “model/simulasi, bukan data Hammerfest”
-   rev. 002
+ B200 rev. 003   20 Des. 2026   spesifikasi; ditandatangani   IPOPT   EPL-2.0 [ASUMSI, halaman proyek]
+
+ B300 rev. 002   20 Des. 2026   desain; ditandatangani
+   ESP-IDF / FreeRTOS   Apache-2.0 / MIT [ASUMSI]
+
+   File hasil   “model/simulasi, bukan data Hammerfest”
 
  Tanggal   Dokumen   Dengan   Hasil
 
@@ -2186,19 +2182,18 @@ Riwayat dokumen, bimbingan, persetujuan, dan lisensi
    air laut sebagai gangguan; format
  4 Des. 2026   B200/B300   pembimbing industri
    per peralatan   Etika: nilai tanpa sumber diberi label [ASUMSI]; hasil yang belum diukur ditulis
-   pembimbing akademik   presentasi; Catatan bimbingan 17   “belum diukur”.
+   pembimbing akademik   presentasi B200 dan B300; bentuk   “belum diukur”.
  17 Des. 2026   B200/B300
-   dan dosen   Des.
+   dan dosen   alat uji
 
-Bentuk produk di B100 rev. 2 (model virtual + pengendali fisik) berubah di B300 menjadi dua
-embedded board, sehingga perlu B100 rev. 3.
-B200 rev. 003 dan B300 rev. 002 ditandatangani 20 Des. 2026.
+B100 rev. 2 menjadi dasar B200 dan B300: model kilang virtual dan pengendali fisiknya
+dirinci di B300 menjadi dua embedded board.
 
 Sumber: [1], [4] subbab 4.1, 6.1; Catatan bimbingan   58
 
 ## Slide 59
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Kembali:
 Lampiran M   ← slide 24   daftar lampiran
@@ -2233,7 +2228,7 @@ ICD   interface control document   bts   batasan B100 (kolom N register)
 
 ## Slide 60
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Kembali:
 Lampiran N (1/2)   ← slide 24   daftar lampiran
@@ -2241,14 +2236,14 @@ Lampiran N (1/2)   ← slide 24   daftar lampiran
 Referensi
 [1] Tim TA TA2627.01.038, Dokumen B100-TA2627.01.038 rev. 2, Prodi Teknik Elektro ITB, 30 Okt. 2026.
 [2] Catatan bimbingan 17 Des. 2026, presentasi B200–B300.
-[3] Keputusan tim 18 Des. 2026: produk berupa alat uji (context/decisions-2026-12-18-testbench.md).
+[3] Tim TA, “Keputusan desain: produk berupa alat uji hardware-in-the-loop,” catatan proyek, 18 Des. 2026.
 [4] Tim Tugas Akhir STEI ITB, Pedoman Pelaksanaan Tugas Akhir Capstone Design, Prodi Teknik Elektro ITB, Okt. 2026, subbab 2, 3.3.1, 3.3.4–3.3.6, 4.2, 5.4, 6.1, 7.2.
 [5] Tim Pengajar EL4090, PPA01 Introduction, 2026.
 [6] Tim Pengajar EL4090, PPA02 Problem Formulation, 2026, slide 16–17.
 [7] Tim Pengajar EL4090, PPA05 Engineering Specification and Verification, 2026.
 [8] Tim Pengajar EL4090, PPA03a/b Solution Determination dan AHP, 2026.
 [9] Tim TA, model kilang v10: model/v10/STATUS.md dan results/*.json (dynamics, borders, soc_robust_design), 16 Des. 2026.
-[10] Tim TA, B200-002 dan B300-001, 16 Des. 2026; context/b200-b300/TRACE.md.
+[10] Tim TA, Dokumen B200 rev. 002 dan B300 rev. 001, Prodi Teknik Elektro ITB, 16 Des. 2026.
 [11] J. B. Jensen dan S. Skogestad, Optimal operation of a mixed fluid cascade LNG plant, ESCAPE-16, 2006.
 [12] V. Alstad, S. Skogestad, E. S. Hori, Optimal measurement combinations as controlled variables, J. Process Control 19, 2009.
 [13] M. G. Jacobsen dan S. Skogestad, Active constraint regions for optimal operation, Ind. Eng. Chem. Res. 50, 2011.
@@ -2262,7 +2257,7 @@ VDD).
 
 ## Slide 61
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Kembali:
 Lampiran N (2/2)   ← slide 24   daftar lampiran
@@ -2290,7 +2285,7 @@ Referensi
 
 ## Slide 62
 
-B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
 
    Kembali:
 Lampiran O   ← slide 16   daftar lampiran
@@ -2326,7 +2321,43 @@ Tempat membeli komponen
 
  –   PCB dua lapis   JLCPCB (dikirim ke Indonesia)   https://jlcpcb.com
 
-Semua komponen dibeli di Indonesia; hanya PCB yang dipesan ke JLCPCB, atau ke pembuat PCB lokal (Sirkuitku [22]). MCP4728 tidak dijual di toko lokal, sehingga diganti MCP4725.
-Op-amp MCP6002 tidak ditemukan di toko online; dicari di Jaya Plaza, dengan LMV358 sebagai pengganti. Jangan memakai LM358: keluarannya tidak sampai 3 V pada catu 3,3 V.
+Semua komponen dibeli di Indonesia; hanya PCB yang dipesan ke JLCPCB, atau ke pembuat PCB lokal (Sirkuitku [22]). DAC memakai MCP4725 karena dijual di toko lokal. Op-amp
+MCP6002 tidak ditemukan di toko online; dicari di Jaya Plaza, dengan LMV358 sebagai pengganti. Jangan memakai LM358: keluarannya tidak sampai 3 V pada catu 3,3 V.
 
 Sumber: Tokopedia, dicek 19 Des. 2026; Jaya Plaza = pasar elektronik Bandung   62
+
+## Slide 63
+
+   B100   Produk   Spesifikasi   Desain   Uji   Jadwal   Dampak   Lampiran
+
+   Kembali:
+Lampiran P   ← slide 6   daftar lampiran
+
+Dasar bentuk produk: syarat, aturan TA, dan contoh
+Syarat bentuk alat (diuji di slide 12)   Pedoman dan PPA   Contoh di PPA02, slide 35
+
+• Harus ada perangkat keras, bukan   • Pedoman 2: harus mengandung   Kartu Intel Pro1000
+   Alat uji ini
+   XF
+  perangkat lunak saja   perancangan perangkat keras
+• Kilang cukup dimodelkan; perangkat   • Pedoman 3.3.1: setidaknya bukan software   Klien   pengguna militer   pembimbing industri
+  kerasnya adalah pengendali   murni di PC, terlebih simulasi dengan
+• Embedded board yang mengirim data   software yang sudah ada   pengaruh   pengaruh perangkat
+   Efek yang
+   lingkungan ekstrem   kendali fisik
+  kilang, bukan komputer biasa   • Pedoman 5.4: peneliti dapat menjadi user   belum
+   terhadap margin   terhadap kinerja
+   dari testbed   diketahui
+• Fokus pada membangun sistem kendali   daya optik   kendali
+   • PPA01: integrasi sistem, perangkat keras
+• Spesifikasi alat: akurasi, laju sampling,   alat eksperimen +
+   dan perangkat lunak   Produk   alat uji + prosedur uji
+  error, overshoot, ukuran, massa, daya   prosedur uji
+
+   Tujuan proyek contoh itu: “design the experimental
+   equipment and test procedures to determine the
+   effects”.
+   Bentuk HIL adalah hasil pemilihan arsitektur (G1 dari
+   Pedoman 3.3.1), bukan titik awal.
+
+Sumber: [2], [4], [5], [6]   63

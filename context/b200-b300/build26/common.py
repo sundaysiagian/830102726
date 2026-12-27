@@ -1,4 +1,4 @@
-"""Shared helpers for B200-003 and B300-002 (alat uji HIL, deck draft 26 state).
+"""Shared helpers for B200-003 and B300-002 (alat uji HIL).
 Data: hardware/build/data.py (single source of the deck). Template filling: ../build/lib.py."""
 import copy
 import re

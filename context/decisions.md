@@ -419,3 +419,10 @@ Notes verbatim in `context/feedback/2026-12-17-presentasi-b200-b300-catatan.md`;
   `context/b200-b300/deck21/CHANGELOG.md`, decisions and research log in `context/b200-b300/deck21/DECISIONS.md`.
 - Data in `hardware/build/data.py`: spec register S01–S45 (TA and Ideal), weights from the B100 AHP via HoQ, BOM with 10 %
   contingency (Rp1.453.500), WBS with CPM (3.4 and 4.1 split), budgets. Hardware md/csv regenerated; `hardware/bom.csv` added.
+
+## 27 Dec 2026: seminar deck, module and repository clean-up
+- Bennaya: the deck and the defense module read as final work, without draft or correction history. Seminar deck:
+  `submissions/TA262701038_Seminar.pptx` and `.pdf`, 63 slides. Slide 6 bridges B100 to B200; Lampiran P (slide 63) holds the
+  basis of the product form. B100 rev 2 stays as signed; a formal alignment is up to the supervisors.
+- Superseded decks, their generators and audits left the working tree. Any path above that no longer exists is at
+  `git show 01a1572:<path>`.

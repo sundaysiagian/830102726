@@ -1,4 +1,4 @@
-# Gaya bahasa deck B200–B300 (draf 25 dan seterusnya)
+# Gaya bahasa deck B200–B300
 
 The standard: every sentence reads like a good Indonesian popular-science magazine (Intisari, National Geographic
 Indonesia, Kompas Sains). A first-year undergrad can follow it in one pass, and a PhD finds nothing wrong in it. Bennaya
