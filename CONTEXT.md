@@ -690,7 +690,7 @@ templates in `course/templates/`):
   sources are confirmed. Talk script for 17 Dec updated. Website left alone (Bennaya: not used until next year).
 - **Slides (done, 17 Dec early morning):** 37-slide Slides artifact "B200–B300 TA2627.01.038: Spesifikasi dan Desain
   Sistem" in the Monev draft-13 design; each slide labelled with its B200/B300 subsection, references [1]–[42] the same on
-  every slide; generator in `context/b200-b300/deck/`. Figure labels fixed to the text (17 setpoints, 3–4 values of c,
+  every slide; generator in git history. Figure labels fixed to the text (17 setpoints, 3–4 values of c,
   PR motor override, state machine = Gambar 3) and B300 rebuilt. SP1 wording made exact: SP1b/SP1c hold up to
   T_LNG 0.8 K; the design keeps 0.4 K so that the random-sign worst case also stays under 2 %.
 - **Open for Pak Risvan:** FF-3 "from System 27" content (A1); motor ratings shaft or electrical (A15); C2/C3 from
@@ -701,6 +701,7 @@ templates in `course/templates/`):
 - 20 Dec 2026: B200 rev 003, B300 rev 002 and the seminar slides (`submissions/TA262701038_SemproFinal.pdf`) submitted
 - 24 Dec 2026: one-loop PoC demo on a laptop (`poc/`) and the defense study module (`defense/`)
 - 26 Dec 2026: `defense/START-HERE.md` written as the entry point for studying with GPT; defense on 4 Jan 2027
+- 27 Dec 2026: seminar deck `submissions/TA262701038_Seminar.pptx` and `.pdf` (63 slides) and the matching defense module; superseded decks and their generators are in git history only (`git show 01a1572:<path>`)
 
 ## 16. File map
 
@@ -726,7 +727,7 @@ templates in `course/templates/`):
 - `research/2026-12-15-composition-research.md`;
 - `sources-gpt-v08/`;
 - `history/`: old HANDOFF and AGENTS, v0.9 equipment steps;
-- `b200-b300/`: `TRACE.md` and `build/`;
+- `b200-b300/`: `TRACE.md`, `build/`, `build26/` (builders of the signed B200/B300) and the cited B200 rev 002 and B300 rev 001 PDFs;
 - `search-prompt.md`.
 
 **Other folders**:
@@ -735,6 +736,7 @@ templates in `course/templates/`):
   - ITB rules: CEP050, Pedoman TA Capstone, Washington Accord;
   - `ppa/` (lecture slides), `notes/` (digests), `templates/` (B100/B200/B300/logbook 2026),
     `textbooks/` (index and the open textbook).
-- `submissions/`: B100 rev 2 and the Monev slides.
+- `submissions/`: B100 rev 2, the Monev slides, the slides handed in on 20 Dec, and the seminar deck.
+- `tools/deck/`: link checker and PDF link writer for the deck. `context/gaya-bahasa.md`: Bahasa Indonesia style guide.
 - `research/`: answers from earlier source hunts, per equipment.
 - `equipment/`, `model/v10/`, `optim/`, `reference/`, `src/`, `site/`, `data/`, `tools/`: §11.

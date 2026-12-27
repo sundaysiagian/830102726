@@ -147,7 +147,7 @@ tahun. Angka ini ilustrasi skala, bukan klaim penghematan kilang.
 - [7] Tim Pengajar EL4090, PPA05 Engineering Specification and Verification, 2026.
 - [8] Tim Pengajar EL4090, PPA03a/b Solution Determination dan AHP, 2026.
 - [9] Tim TA, model kilang v10: model/v10/STATUS.md dan results/*.json (dynamics, borders, soc_robust_design), 16 Des. 2026.
-- [10] Tim TA, B200-002 dan B300-001, 16 Des. 2026; context/b200-b300/TRACE.md.
+- [10] Tim TA, Dokumen B200 rev. 002 dan B300 rev. 001, Prodi Teknik Elektro ITB, 16 Des. 2026.
 - [11] J. B. Jensen dan S. Skogestad, Optimal operation of a mixed fluid cascade LNG plant, ESCAPE-16, 2006.
 - [12] V. Alstad, S. Skogestad, E. S. Hori, Optimal measurement combinations as controlled variables, J. Process Control 19, 2009.
 - [13] M. G. Jacobsen dan S. Skogestad, Active constraint regions for optimal operation, Ind. Eng. Chem. Res. 50, 2011.
