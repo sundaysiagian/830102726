@@ -37,6 +37,7 @@ How to teach:
 | B200, specifications, rev 003 | `defense/text/b200.md`; `defense/submitted/B200-TA2627.01.038-003.pdf` |
 | B300, design, rev 002 | `defense/text/b300.md`; `defense/submitted/B300-TA2627.01.038-002.pdf` |
 | Seminar slides, 63 (talk = 1–24, the rest is appendix) | `defense/text/slides.md`; `submissions/TA262701038_Seminar.pdf`; the `.pptx` has the speaker notes |
+| Why PI and not P or PID, with literature and a short spoken answer | `defense/pemilihan-p-pi-pid.md` |
 | PoC demo run sheet | `defense/text/poc-guide.md`; code in `poc/` |
 | Plant model results and the Jetson emulator | `context/model-1812/MODEL-REPORT.md`, `model/emulator/interface.md` |
 | Supervisors' own words | `context/feedback/`, `context/decisions.md` |
