@@ -35,6 +35,7 @@ How to teach:
 | B200, specifications, rev 003 | `defense/text/b200.md`; `defense/submitted/B200-TA2627.01.038-003.pdf` |
 | B300, design, rev 002 | `defense/text/b300.md`; `defense/submitted/B300-TA2627.01.038-002.pdf` |
 | Slides, 62 (talk = 1–24, the rest is appendix) | `defense/text/slides.md`; `submissions/TA262701038_SemproFinal.pdf` |
+| Newest slide draft, 28 (63 slides): slide 6 bridges B100 to B200, its earlier content is on slide 63, slide 58 no longer asks for a B100 rev. 3 | `submissions/b200-b300-draf-28.pdf` |
 | PoC demo run sheet | `defense/text/poc-guide.md`; code in `poc/` |
 | What the last module audit found | `defense/Log-masalah-audit-2.md` |
 | Plant model results and the Jetson emulator | `context/model-1812/MODEL-REPORT.md`, `model/emulator/interface.md` |

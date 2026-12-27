@@ -255,3 +255,13 @@ User answers: control cycle 50–100 ms; UART; fix all factual errors; 30-minute
   board rubric (now in notes), "Tanpa kalibrasi…" sentence, MMBtu/CO₂/FAT line, PoC status column and extra paragraphs,
   partition/coupling text, state table, implementation column in the matrix, "persetujuan yang diminta" and "yang masih harus dipelajari".
 - Appendix kept as is (B100, course rules, team detail); C12 Keselamatan and C13 Ekonomi are labelled "Rincian tim, di luar B300".
+
+## Draft 28 (27 Des. 2026): bridge from B100 to B200, `submissions/b200-b300-draf-28.pptx`
+
+Built from draft 27 with `draft28.py`. The submitted `TA262701038_SemproFinal.pdf` is unchanged.
+- Slide 6 is "Dari B100 ke B200: mengapa alat uji": B100 problem and SOC → gap P5 (no test on physical control hardware) → test bench,
+  with a B100 / B200–B300 comparison table. Its notes carry a one-minute script and four likely questions.
+- The former content of slide 6 (17 Dec input, Pedoman, PPA02 example) is Lampiran P, slide 63, linked from slide 6 and slide 25.
+  Slides 1–62 keep their numbers; the talk stays at 28 minutes.
+- Slide 58 says B100 rev. 2 remains the basis of B200 and B300, in place of "perlu B100 rev. 3": Bennaya does not plan to change B100.
+  Whether a formal revision is needed is for the supervisors.
