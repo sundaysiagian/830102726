@@ -1,5 +1,7 @@
 # Start here: studying for the TA2627.01.038 defense
 
+> **Current material: [`current/README.md`](current/README.md).** The slide numbers and open points below refer to the 63-slide deck as submitted; the current deck has 98 slides.
+
 State of 27 December 2026. Written for GPT, or any other assistant, that helps Bennaya Jonathan study.
 Where an older file in this repository disagrees with this one about the product, the dates or the
 numbers, this file and the submitted documents win.
