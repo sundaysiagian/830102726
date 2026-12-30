@@ -1,4 +1,4 @@
-<!-- Working note from an earlier research chat, 30 December 2026. Extracted copy: some source titles, links, formulas and the paper list at the end were lost. Reopen every source before relying on it. Where it differs from the current 122-slide deck, the deck wins. Its slide numbers match that deck. Section 6 is earlier wording advice, not the text on the slides. The analysis it calls additional is on slides 8 and 73, the DAC calibration question is on slide 104, and the composition cases are on slide 69. Section 5.6 is left out of this copy. -->
+<!-- Working note from an earlier research chat, 30 December 2026. Extracted copy: some source titles, links, formulas and the paper list at the end were lost. Reopen every source before relying on it. Where it differs from the current 115-slide deck, the deck wins. Its slide numbers match that deck. Section 6 is earlier wording advice, not the text on the slides. The analysis it calls additional is on slides 8 and 75, the DAC calibration question is on slide 106, and the composition cases are on slide 71. Section 5.6 is left out of this copy. -->
 
 # 1. Formulation A — Dua sumber economic loss
 
@@ -106,7 +106,7 @@ Jensen &amp; Skogestad (2006) merupakan sumber yang paling langsung menghubungka
 | B100 | H. 21, paragraf terakhir | Pengujian galat sensor, ketidakpastian UA, dan respons aktuator untuk mengetahui apakah penghematan bertahan. |
 | B200 | H. 14, Tabel E1 | Ketertelusuran masalah B100 menuju spesifikasi dan modul desain alat uji. |
 | B300 | M2–M5 | Realisasi model, pengendali, rantai sinyal, dan panel gangguan. |
-| PPT | Slide 39 | Eksperimen untuk mengukur perubahan kinerja ketika gangguan sinyal diberikan. |
+| PPT | Slide 41 | Eksperimen untuk mengukur perubahan kinerja ketika gangguan sinyal diberikan. |
 
 B100 h. 21 bahkan sudah menyatakan:
 
@@ -246,7 +246,7 @@ Back-off + error, 0,6 K
 
 Worst case model v10
 
-Sumber internal: B200 h. 14 Tabel C1, slide 23 dan 42.
+Sumber internal: B200 h. 14 Tabel C1, slide 23 dan 44.
 
 Keempat angka adalah **hasil simulasi tim**, bukan hasil literatur atau eksperimen hardware. Back-off merupakan cara menangani ketidakpastian implementasi, bukan sumber loss independen ketiga dalam Formulation A.
 
@@ -321,7 +321,7 @@ Angka tersebut merupakan hasil eksperimen HIL yang dilaporkan penulis. ISE bukan
 
 **Dasar untuk TA038:** menjalankan skenario identik sebelum dan sesudah fault injection, lalu melihat perubahan metrik kinerja pengendali fisik.
 
-Ini sudah sejalan dengan slide 39.
+Ini sudah sejalan dengan slide 41.
 
 ---
 
@@ -412,11 +412,11 @@ Jika ingin mengisolasi pengaruh implementasi fisik dibandingkan implementasi ide
 
 **Bukti:** Govatsmark &amp; Skogestad (2005), h. 2208; Short et al. (2015), h. 873 Tabel 1.
 
-**Tunjuk:** Slide 39, lalu slide 17 dan 35.
+**Tunjuk:** Slide 41, lalu slide 17 dan 37.
 
 **Jangan bilang:** “Penelitian sebelumnya tidak memasukkan noise.”
 
-**Status:** eksperimen utama sudah direncanakan pada slide 39. Pembanding SIL tambahan merupakan usulan penguatan untuk B400–B500.
+**Status:** eksperimen utama sudah direncanakan pada slide 41. Pembanding SIL tambahan merupakan usulan penguatan untuk B400–B500.
 
 ---
 
@@ -432,7 +432,7 @@ Jawaban yang kuat justru dimulai dengan menjelaskan bahwa error alat yang kecil 
 
 ### Contoh konkret pada saluran T_LNG
 
-Slide 35 menggunakan rentang:
+Slide 37 menggunakan rentang:
 
 - Suhu: −165 sampai −145 °C.
 - Tegangan: 0–3 V.
@@ -492,7 +492,7 @@ Angka-angka tersebut adalah konversi engineering unit berdasarkan rentang desain
 - Pengujian gangguan langsung pada 17 masukan H harus dilakukan melalui jalur digital, misalnya dengan injeksi error pada data yang dikirim emulator.
 - Jangan mengklaim bahwa prototipe sudah menguji 17 rantai sensor analog.
 
-**Tunjuk:** Slide 17, 35, 46 dan 47.
+**Tunjuk:** Slide 17, 37, 48 dan 49.
 
 **Status:** 0,11% adalah hasil perhitungan desain yang belum dikonfirmasi hardware. Anggaran residual INL DAC setelah kalibrasi juga masih memerlukan pemeriksaan lebih lanjut; DNL saja tidak cukup untuk membuktikan akurasi absolut setelah kalibrasi.
 
@@ -528,7 +528,7 @@ Angka tersebut adalah hasil skenario optimasi komposisi tim dengan asumsi keters
 
 Ini tidak membatalkan tujuan HIL, karena pengujian kinerja SOC dan implementation error tidak bergantung pada terbuktinya klaim penghematan komposisi tersebut.
 
-**Tunjuk:** Slide 7 dan 32.
+**Tunjuk:** Slide 7 dan 34.
 
 ---
 

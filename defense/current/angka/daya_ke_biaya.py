@@ -1,4 +1,4 @@
-# J* dari daya poros (slide 111) dan titik impas B100 (slide 112)
+# J* dari daya poros (slide 113) dan titik impas B100 (slide 114)
 W=139.518598995                       # MW, optimum_nominal.json
 q=W/0.97/0.42*3.6*1.109/1.05505585262 # MMBtu/jam (HHV)
 co2=q*53.06/1000                      # ton/jam
