@@ -1,4 +1,4 @@
-<!-- Working note from an earlier research chat, 30 December 2026. Extracted copy: some source titles, links, formulas and the paper list at the end were lost. Reopen every source before relying on it. Where it differs from the current 115-slide deck, the deck wins. Its slide numbers match that deck. Section 6 is earlier wording advice, not the text on the slides. The analysis it calls additional is on slides 8 and 75, the DAC calibration question is on slide 106, and the composition cases are on slide 71. Section 5.6 is left out of this copy. -->
+<!-- Working note from an earlier research chat, 30 December 2026. Extracted copy: some source titles, links, formulas and the paper list at the end were lost. Reopen every source before relying on it. Where it differs from the current 118-slide deck, the deck wins. Its slide numbers match that deck. Section 6 is earlier wording advice, not the text on the slides. The analysis it calls additional is on slides 10 and 77, the DAC calibration question is on slide 108, and the composition cases are on slide 73. Section 5.6 is left out of this copy. -->
 
 # 1. Formulation A — Dua sumber economic loss
 
@@ -106,7 +106,7 @@ Jensen &amp; Skogestad (2006) merupakan sumber yang paling langsung menghubungka
 | B100 | H. 21, paragraf terakhir | Pengujian galat sensor, ketidakpastian UA, dan respons aktuator untuk mengetahui apakah penghematan bertahan. |
 | B200 | H. 14, Tabel E1 | Ketertelusuran masalah B100 menuju spesifikasi dan modul desain alat uji. |
 | B300 | M2–M5 | Realisasi model, pengendali, rantai sinyal, dan panel gangguan. |
-| PPT | Slide 41 | Eksperimen untuk mengukur perubahan kinerja ketika gangguan sinyal diberikan. |
+| PPT | Slide 43 | Eksperimen untuk mengukur perubahan kinerja ketika gangguan sinyal diberikan. |
 
 B100 h. 21 bahkan sudah menyatakan:
 
@@ -122,7 +122,7 @@ Ini adalah amunisi internal terbaik untuk menjelaskan kesinambungan produk.
 
 > “Masalah utamanya tetap sama, Pak, yaitu bagaimana operasi tetap dekat optimum. B100 memilih SOC untuk menghadapi perubahan kondisi proses, tetapi B100 juga mencatat bahwa manfaatnya belum dibuktikan pada pengendali fisik. B200 dan B300 merancang alat untuk menguji bagian yang belum terbukti tersebut.”
 
-**Tunjuk:** Slide 6; B100 h. 13 P5 sebagai cadangan.
+**Tunjuk:** Slide 8; B100 h. 13 P5 sebagai cadangan.
 
 ---
 
@@ -185,7 +185,7 @@ Ini mendukung pemilihan SOC dalam B100, tetapi konfigurasi tersebut menggunakan 
 
  — **OPENED.**
 
-Jadi, sebut rentang 6–9 °C di slide 11 sebagai **rentang skenario uji yang ditetapkan tim**, bukan rentang terukur pada intake Hammerfest.
+Jadi, sebut rentang 6–9 °C di slide 13 sebagai **rentang skenario uji yang ditetapkan tim**, bukan rentang terukur pada intake Hammerfest.
 
 ---
 
@@ -246,7 +246,7 @@ Back-off + error, 0,6 K
 
 Worst case model v10
 
-Sumber internal: B200 h. 14 Tabel C1, slide 23 dan 44.
+Sumber internal: B200 h. 14 Tabel C1, slide 25 dan 46.
 
 Keempat angka adalah **hasil simulasi tim**, bukan hasil literatur atau eksperimen hardware. Back-off merupakan cara menangani ketidakpastian implementasi, bukan sumber loss independen ketiga dalam Formulation A.
 
@@ -321,7 +321,7 @@ Angka tersebut merupakan hasil eksperimen HIL yang dilaporkan penulis. ISE bukan
 
 **Dasar untuk TA038:** menjalankan skenario identik sebelum dan sesudah fault injection, lalu melihat perubahan metrik kinerja pengendali fisik.
 
-Ini sudah sejalan dengan slide 41.
+Ini sudah sejalan dengan slide 43.
 
 ---
 
@@ -412,11 +412,11 @@ Jika ingin mengisolasi pengaruh implementasi fisik dibandingkan implementasi ide
 
 **Bukti:** Govatsmark &amp; Skogestad (2005), h. 2208; Short et al. (2015), h. 873 Tabel 1.
 
-**Tunjuk:** Slide 41, lalu slide 17 dan 37.
+**Tunjuk:** Slide 43, lalu slide 19 dan 39.
 
 **Jangan bilang:** “Penelitian sebelumnya tidak memasukkan noise.”
 
-**Status:** eksperimen utama sudah direncanakan pada slide 41. Pembanding SIL tambahan merupakan usulan penguatan untuk B400–B500.
+**Status:** eksperimen utama sudah direncanakan pada slide 43. Pembanding SIL tambahan merupakan usulan penguatan untuk B400–B500.
 
 ---
 
@@ -432,7 +432,7 @@ Jawaban yang kuat justru dimulai dengan menjelaskan bahwa error alat yang kecil 
 
 ### Contoh konkret pada saluran T_LNG
 
-Slide 37 menggunakan rentang:
+Slide 39 menggunakan rentang:
 
 - Suhu: −165 sampai −145 °C.
 - Tegangan: 0–3 V.
@@ -492,7 +492,7 @@ Angka-angka tersebut adalah konversi engineering unit berdasarkan rentang desain
 - Pengujian gangguan langsung pada 17 masukan H harus dilakukan melalui jalur digital, misalnya dengan injeksi error pada data yang dikirim emulator.
 - Jangan mengklaim bahwa prototipe sudah menguji 17 rantai sensor analog.
 
-**Tunjuk:** Slide 17, 37, 48 dan 49.
+**Tunjuk:** Slide 19, 39, 50 dan 51.
 
 **Status:** 0,11% adalah hasil perhitungan desain yang belum dikonfirmasi hardware. Anggaran residual INL DAC setelah kalibrasi juga masih memerlukan pemeriksaan lebih lanjut; DNL saja tidak cukup untuk membuktikan akurasi absolut setelah kalibrasi.
 
@@ -528,7 +528,7 @@ Angka tersebut adalah hasil skenario optimasi komposisi tim dengan asumsi keters
 
 Ini tidak membatalkan tujuan HIL, karena pengujian kinerja SOC dan implementation error tidak bergantung pada terbuktinya klaim penghematan komposisi tersebut.
 
-**Tunjuk:** Slide 7 dan 34.
+**Tunjuk:** Slide 9 dan 36.
 
 ---
 
@@ -745,7 +745,7 @@ Belum ada pembandingan seluruh kandidat tambahan tersebut dalam analisis 17 peng
 
 Tidak ada perubahan terhadap B100, B200, atau B300 yang sudah diserahkan. Berikut usulan wording presentasi.
 
-## Slide 2 — Masalah
+## Slide 4 — Masalah
 
 **Judul:** Economic loss pada operasi MFC
 
@@ -760,20 +760,20 @@ Tidak ada perubahan terhadap B100, B200, atau B300 yang sudah diserahkan. Beriku
 
 Sumber: Skogestad (2000), h. 495–496; Jensen &amp; Skogestad (2006), h. 1573.
 
-## Slide 5 — Alternatif solusi
+## Slide 7 — Alternatif solusi
 
 Ganti kalimat jembatan dengan:
 
 > SOC dipilih pada B100 untuk menjaga operasi dekat optimum ketika kondisi proses berubah. Pengujian pada perangkat kendali fisik diperlukan untuk menilai apakah kinerja tersebut dapat dipertahankan dalam kondisi implementasi yang tidak sempurna.
 
-## Slide 6 — Dari B100 ke B200
+## Slide 8 — Dari B100 ke B200
 
 | B100 | B200 dan B300 |
 |--------|--------|
 | Memilih struktur kendali yang menekan economic loss. | Merancang alat untuk menguji kinerja struktur kendali tersebut. |
 | Evaluasi berbasis model. | Evaluasi pengendali fisik dengan model proses real-time dan gangguan sinyal terukur. |
 
-## Slide 23 — Perkiraan dampak
+## Slide 25 — Perkiraan dampak
 
 Judul yang lebih defensible:
 

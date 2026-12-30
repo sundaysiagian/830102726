@@ -1,7 +1,7 @@
 
 # Extra evidence: the 17 measurements and the pairing of c
 
-Calculated on 30 December 2026 from the project's own v10 model files. **Model results, not plant data and not hardware measurements.** The results are on slides 8, 75 and 78 of the current deck, but not in B200 or B300, so in the seminar call them "analisis tambahan kami setelah dokumen dikumpulkan".
+Calculated on 30 December 2026 from the project's own v10 model files. **Model results, not plant data and not hardware measurements.** The results are on slides 10, 77 and 80 of the current deck, but not in B200 or B300, so in the seminar call them "analisis tambahan kami setelah dokumen dikumpulkan".
 
 ## 1. Loss against number of measurements (region R1, nominal point)
 
@@ -46,7 +46,7 @@ Four handles left and four c in R1. The four exchanger areas make up the rest of
 
 ## 3. Candidate pairing from the steady-state relative gain array (RGA)
 
-Shown on slide 78; the rule and its limits are on slide 100. Full output: `angka/rga.json`.
+Shown on slide 80; the rule and its limits are on slide 102. Full output: `angka/rga.json`.
 
 Nominal point, R1, linearised v10, areas fixed. A value near 1 means a clean pair; a negative one should be avoided.
 
@@ -65,8 +65,8 @@ Candidate: **c1 → W.SR2, c2 → W.PR1, c3 → W.PR2, c4 → LR pressure setpoi
 
 Limits: c2 and c3 share the two PR compressor powers and interact, since 0.52 is only just above one half. The result is steady state at one point. It says nothing about speed or stability, and it has not been run on the emulator. The full 12 × 12 RGA with no loops closed is much less tidy (sh3–lr is −0.27), so state that the loops are closed in layers: fast PI first, c second.
 
-The Niederlinski index is 1.93 for the four c and 1.67 for the PI loops (slide 78). A positive value is a necessary condition for processes that are stable without control, not proof of stability.
+The Niederlinski index is 1.93 for the four c and 1.67 for the PI loops (slide 80). A positive value is a necessary condition for processes that are stable without control, not proof of stability.
 
-**R2 (slides 80–81).** Of 33 disturbance cases, 20 fall in R1 and 3 in R2; the other 10 have no reference optimum. The three R2 cases are feed −3 % with seawater +3 K, outside the S44 test range of 100–103 % feed. In R2 the model's free directions are SR1.T2, F.pr2 and F.sr, so c4 drops out. The extra limit comes from holding the phase arrangement fixed in the model. When the phases are recalculated, the active limits are the same as in R1 and the cost differs by less than 0.2 USD/h.
+**R2 (slides 82–83).** Of 33 disturbance cases, 20 fall in R1 and 3 in R2; the other 10 have no reference optimum. The three R2 cases are feed −3 % with seawater +3 K, outside the S44 test range of 100–103 % feed. In R2 the model's free directions are SR1.T2, F.pr2 and F.sr, so c4 drops out. The extra limit comes from holding the phase arrangement fixed in the model. When the phases are recalculated, the active limits are the same as in R1 and the cost differs by less than 0.2 USD/h.
 
-The design on slide 81 switches on feed flow compared with a boundary line that depends on seawater temperature, with separate entry and exit thresholds and three consecutive samples to confirm. The first B400 task is to check whether one H covers the whole test range. If it does, switching is tested with two artificial configurations to check the device logic, not its economic benefit.
+The design on slide 83 switches on feed flow compared with a boundary line that depends on seawater temperature, with separate entry and exit thresholds and three consecutive samples to confirm. The first B400 task is to check whether one H covers the whole test range. If it does, switching is tested with two artificial configurations to check the device logic, not its economic benefit.

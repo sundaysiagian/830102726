@@ -1,13 +1,13 @@
-# D-Day seminar deck, text copy (115 slides, 30 December 2026)
+# D-Day seminar deck, text copy (118 slides, 30 December 2026)
 
-Automatic text copy of `TA262701038_D-Day.pptx` in this folder. Slide numbers here, in the deck and in the PDF are the same. The deck has no speaker notes and no hidden slides. Slides 1–26 are the talk (B100: 2–5, B200: 6–11, B300: 12–22, closing: 23–24, demo title 25, closing cover 26), 27 is the appendix index, and 28–115 are the appendix.
+Automatic text copy of `TA262701038_D-Day.pptx` in this folder. Slide numbers here, in the deck and in the PDF are the same. The deck has no speaker notes and no hidden slides. Slides 1–28 are the talk (B100: 2–7, B200: 8–13, B300: 14–24, closing: 25–26, demo title 27, closing cover 28), 29 is the appendix index, and 30–118 are the appendix.
 
 - "Lampiran:" and "Kembali:" lines are the navigation buttons on the slide.
 - `[Grafik, x: y]` lists the values plotted in a chart. Long curves are thinned out.
 - `[Gambar: ...]` is a picture. Quoted journal and datasheet pages are pictures, so open the PDF to read them.
 - Text inside diagrams is listed without its arrows; use the PDF for how the blocks connect.
 - Subscripts are flattened: TLNG is the LNG temperature, cs the setpoint of c.
-- Numbers in square brackets are the references on slides 62–64.
+- Numbers in square brackets are the references on slides 64–66 and 118.
 
 ## Slide 1: LNG Control (judul)
 [Gambar: Kapal tanker LNG di terminal Hammerfest]
@@ -22,35 +22,87 @@ Gregorius Yoga Robianto (13223010)
 Pembimbing akademik: Nur Ahmadi, Ph.D. dan Anggera Bayuwindra, Ph.D. | Pembimbing industri: Risvan Dirza, Ph.D.
 4 Januari 2027 | Capstone Engineering Design, EL4090
 
-## Slide 2: Latar Belakang dan Formulasi Masalah (B100): rumusan masalah
+## Slide 2: Latar Belakang (B100): kilang Hammerfest LNG
 B100, Subbab 2.1
-Lampiran: I kilang nyata; R dua sebab; S komposisi; U noise
+Lampiran: AD data kilang; AQ sumber latar
+[Gambar: Foto udara pulau Melkøya saat kilang Hammerfest LNG dibangun]
+Pulau Melkøya di Hammerfest, Norwegia Utara, pada masa pembangunan kilang
+[Gambar: Logo Equinor]
+Equinor, operator kilang
+Perusahaan energi Norwegia, 67% sahamnya milik negara, kantor pusat di Stavanger [70]
+2007
+mulai beroperasi [68]
+4,3 juta ton
+LNG per tahun [26]
+≈ 5%
+ekspor gas Norwegia [68]
+6,5 juta
+rumah tangga terpasok [68]
+143 km
+pipa dari ladang gas [68]
+−163 °C
+suhu gas saat dicairkan [69]
+TRL 4: diuji di lab [72]
+sasaran hasil TA ini
+TRL 7: terbukti di lapangan [71]
+acuan Equinor sebelum hasil studi dapat diklaim menjawab masalahnya [46]
+Tidak dipakai langsung di kilang
+TRL = technology readiness level, tingkat kesiapan teknologi
+
+Sumber: [26] hlm. 12; [68]; [69]; [70]; [71]; [72]; [46]
+
+## Slide 3: Latar Belakang (B100): profil pengguna
+B100, Subbab 2.1.4
+Lampiran: L dokumen; AQ sumber latar
+[Gambar: Foto Risvan Dirza, Ph.D.]
+Risvan Dirza, Ph.D.
+Bekerja di Equinor [75]
+Pengguna hasil TA dan pembimbing industri
+
+| Tahun | Pendidikan dan pekerjaan |
+|---|---|
+| 2011 | Sarjana Teknik Elektro (kendali), ITB |
+| 2011–2012 | Instrumentation and control engineer, ExxonMobil |
+| 2012–2020 | Project engineer, Pertamina Hulu Energi ONWJ |
+| 2018 | M.Sc. Systems and Control, TU Eindhoven, Belanda |
+| 2020–2024 | Ph.D. Teknik Kimia, NTNU, dibimbing Prof. Sigurd Skogestad [74] |
+
+Ahli kendali proses
+Disertasinya membahas kendali yang menjaga operasi migas tetap optimal [74].
+Paham praktik industri
+Sekitar 7 tahun di operasi dan proyek migas sebelum program doktor [73].
+Rujukan yang sama
+Prof. Skogestad adalah penulis metode kendali yang menjadi dasar TA ini [1].
+
+Sumber: riwayat dari [73]; [1]; [74]; [75]
+
+## Slide 4: Formulasi Masalah (B100): rumusan masalah
+B100, Subbab 2.1
+Lampiran: I kilang nyata; R dua sebab
 Seberapa dekat operasi pendingin kilang LNG dengan titik termurahnya (optimum) bila kondisi kilang berubah dan pengendalinya tidak sempurna?
 Sebab 1: kondisi kilang berubah
-Gas umpan, suhu air laut, atau batas daya berubah, sehingga titik termurahnya bergeser (Lampiran R).
+Gas umpan, suhu air laut, atau batas daya berubah, sehingga titik termurahnya bergeser.
 Sebab 2: pengendalinya tidak sempurna
-Ada noise, bias, tunda, dan sensor gagal. Pengaruhnya belum diukur di perangkat kendali fisik.
-4,3 juta ton
-LNG per tahun, kapasitas [26]
-65, 32, 65 MW
-motor tiga siklus pendingin [29]
-9 dari 26
-variabel MFC: komposisi [22]
-1 °C
-noise suhu di studi simulasi [24]
+Alat ukur punya error, perintah datang terlambat, dan sensor dapat gagal.
+162 MW
+motor listrik tiga siklus pendingin [29]
+243 kWh
+energi untuk mencairkan setiap ton LNG [26]
+≈ 1 TWh
+energi setahun pada kapasitas 4,3 juta ton
 
 | 5W1H | Jawaban |
 |---|---|
-| Siapa | Perancang struktur kendali, yaitu peneliti kendali di industri |
+| Siapa | Peneliti dan perancang sistem kendali di industri (slide 3) |
 | Apa | Jarak operasi dari optimum, yaitu selisih terhadap biaya terendah |
-| Kapan, di mana | Saat struktur kendali dirancang, sebelum dipasang di sistem kendali kilang Hammerfest (DCS) |
-| Mengapa | Besar error pengendali masih ditetapkan di simulasi, belum diukur (Lampiran U) |
-| Bagaimana | Idealnya, pengaruh error diukur di perangkat fisik dengan gangguan yang dapat diatur |
+| Kapan, di mana | Saat sistem kendali dirancang, sebelum dipasang di kilang seperti Hammerfest |
+| Mengapa | Pengaruh pengendali yang tidak sempurna masih diperkirakan di simulasi, belum diukur |
+| Bagaimana | Idealnya, pengaruh itu diukur di perangkat fisik dengan gangguan yang dapat diatur |
 
 
-Sumber: [1] hlm. 495–496; [22] subbab 3.1; [24] hlm. 20; [26] hlm. 12; [29]; MFC = mixed fluid cascade
+Sumber: [1] hlm. 495–496; [26] hlm. 12; [29]
 
-## Slide 3: Formulasi Masalah (B100): kebutuhan pengguna dan tujuan
+## Slide 5: Formulasi Masalah (B100): kebutuhan pengguna dan tujuan
 B100, Subbab 2.1.4
 Lampiran: B bobot kebutuhan; L dokumen
 
@@ -78,7 +130,7 @@ Merancang dan membangun prototipe pengatur setpoint yang menjaga economic loss t
 
 Sumber: dokumen B100 hlm. 14, Tabel 4 dan A6; [41] subbab 5.4; [46]
 
-## Slide 4: Analisis Konstrain (B100): konstrain yang relevan
+## Slide 6: Analisis Konstrain (B100): konstrain yang relevan
 B100, Subbab 2.1.3 dan 2.3
 Lampiran: A angka model; J biaya; C11 termal; C12 keselamatan; AC pemeriksaan model; AD data kilang
 
@@ -98,7 +150,7 @@ Lampiran: A angka model; J biaya; C11 termal; C12 keselamatan; AC pemeriksaan mo
 
 Sumber: [41] subbab 4.2, [38], [39]; batasan proyek dari dokumen B100
 
-## Slide 5: Alternatif Solusi (B100): justifikasi solusi terpilih
+## Slide 7: Alternatif Solusi (B100): justifikasi solusi terpilih
 B100, Subbab 2.2
 Lampiran: B bobot kebutuhan; C asal konsep; W metode SOC; Z metode pembanding; AI 3/3 tabel setpoint
 S1 Penjadwalan setpoint
@@ -126,7 +178,7 @@ RTO unggul bila bobot economic loss > 0,4885 atau penanganan batas > 0,2553 (Lam
 
 Sumber: dokumen B100 Tabel 6–7 dan A6; [44]; [8] hlm. 2; [3] hlm. 230
 
-## Slide 6: Keterkaitan B100 ke B200: mengapa alat uji diperlukan
+## Slide 8: Keterkaitan B100 ke B200: mengapa alat uji diperlukan
 B200, Subbab 1.1
 Lampiran: B bobot; C asal konsep; P dasar bentuk; S komposisi; T rasio FF; AG alat HIL lain
 Sebab 1: kondisi berubah
@@ -151,7 +203,7 @@ pada kinerja SOC
 
 Sumber: dokumen B100 Tabel 2, 3, 7, 8, Subbab 2.1.5, 2.2.4; [41]
 
-## Slide 7: Spesifikasi Produk (B200): produk TA dan cara pakainya
+## Slide 9: Spesifikasi Produk (B200): produk TA dan cara pakainya
 Pemisahan riset dan prototipe
 Lampiran: A angka model; C1 spesifikasi; I kilang nyata; K ICD; T rasio FF; AC pemeriksaan model; AD data kilang
 Riset: simulasi tim
@@ -184,7 +236,7 @@ Bila data tidak valid, alat masuk mode BACKUP dalam ≤ 300 ms (S06).
 
 Sumber: [24]; pemeriksaan model proses ada di Lampiran AC
 
-## Slide 8: Spesifikasi Produk (B200): sistem kendali yang diuji
+## Slide 10: Spesifikasi Produk (B200): sistem kendali yang diuji
 B200, sistem yang diuji
 Lampiran: U noise; V 17 pengukuran; W c = Hy; X pasangan; Y daerah; AI pasangan; AA PI; AF instrumen
 [Grafik, x: y]
@@ -209,7 +261,7 @@ Kerugian rata-rata menurut jumlah pengukuran
 
 Sumber: [1], [4] hlm. 142; hasil simulasi pada titik nominal, noise dari studi LNG (Lampiran U)
 
-## Slide 9: Spesifikasi Produk (B200): kebutuhan, tujuan, dan sasaran
+## Slide 11: Spesifikasi Produk (B200): kebutuhan, tujuan, dan sasaran
 B200, Subbab 1.1, 1.2, dan 2
 Lampiran: B bobot kebutuhan; D tradeoff
 Kebutuhan
@@ -228,12 +280,12 @@ Merancang dan membangun alat uji HIL beserta prosedur ujinya untuk mengukur stea
 | Spesifikasi (sifat alat) | Bukan spesifikasi (hasil ukur) |
 |---|---|
 | Kolom TA: diuji pada B500 | Kerugian ekonomi suatu struktur kendali |
-| Kolom Ideal: sasaran bila waktu dan dana tidak dibatasi | Perkiraan besarnya ada di (slide 23) |
+| Kolom Ideal: sasaran bila waktu dan dana tidak dibatasi | Perkiraan besarnya ada di (slide 25) |
 
 
 Sumber: [43], [45]
 
-## Slide 10: Spesifikasi Produk (B200): target tiap spesifikasi utama
+## Slide 12: Spesifikasi Produk (B200): target tiap spesifikasi utama
 B200, Subbab 2.1
 Lampiran: C1 register S01–S45; C2; C3; C4; C5; C6; E 1/3 alasan spesifikasi; E 2/3; E 3/3; AN asal angka
 Syarat gugur B100 (5)
@@ -278,7 +330,7 @@ Persentase terhadap rentang sinyal, kecuali S01 (Δt) dan S12 (jumlah frame).
 
 Sumber: dokumen B100 Tabel 4 (Kano); 45 spesifikasi di Lampiran C1–C6; alasan tiap baris di Lampiran E
 
-## Slide 11: Metode Verifikasi (B200): prosedur dan kriteria keberhasilan
+## Slide 13: Metode Verifikasi (B200): prosedur dan kriteria keberhasilan
 B200, Subbab 2.3
 Lampiran: C14 rencana uji; F 1/3 prosedur uji; F 2/3; F 3/3
 Kebutuhan N1–N5
@@ -302,7 +354,7 @@ Tanggapan pengguna atas alat uji, 20 Des. 2026 (kutipan langsung)
 
 Sumber: [45], [36] Bab 8; tabel per baris di Lampiran F; kutipan dari Catatan bimbingan [46]
 
-## Slide 12: Konsep Sistem (B300): diagram level 0
+## Slide 14: Konsep Sistem (B300): diagram level 0
 B300, Subbab 2.1
 Lampiran: I kilang nyata; K ICD; AD data kilang
 Spesifikasi
@@ -344,7 +396,7 @@ Panah biru = sinyal atau data. Panah abu-abu = energi, lingkungan, atau keluaran
 
 Sumber: [45]; spesifikasi S01–S45
 
-## Slide 13: Konsep Sistem (B300): alternatif dan konsep terpilih
+## Slide 15: Konsep Sistem (B300): alternatif dan konsep terpilih
 B300, Subbab 2.2
 Lampiran: B bobot kebutuhan; C asal konsep; D tradeoff
 
@@ -365,7 +417,7 @@ A3 tetap teratas walaupun tiap bobot diubah ±20%
 
 Sumber: [41] subbab 3.3.6, [44], [36] Bab 7; rincian di Lampiran B, Lampiran C, dan Lampiran D
 
-## Slide 14: Arsitektur Sistem (B300): subsistem dan antarmuka
+## Slide 16: Arsitektur Sistem (B300): subsistem dan antarmuka
 B300, Subbab 2.3
 Lampiran: C7 DFD M3; C8 M2, M4–M6; K ICD; Q fungsi modul; C10 sinyal; H 1/2 blok M4/M5
 Spesifikasi
@@ -423,7 +475,7 @@ Batas sistemnya sama dengan level 0, dan isinya dirinci menjadi modul M1–M6.
 
 Sumber: [47], [48], [35] Bab 6; fungsi tiap modul di Lampiran Q
 
-## Slide 15: Dekomposisi dan Cara Kerja Sistem (B300): fungsi dan mode
+## Slide 17: Dekomposisi dan Cara Kerja Sistem (B300): fungsi dan mode
 B300, Subbab 3.2
 Lampiran: C9 siklus kendali; G DFMEA; AJ kabel putus; AJ 3/3 FAULT
 INIT
@@ -468,7 +520,7 @@ Fungsi tiap subsistem
 
 Sumber: [11], [36] Bab 14; dokumen B100 Tabel 8; S06, S18
 
-## Slide 16: Dekomposisi Sistem (B300): pemilihan board dan konverter
+## Slide 18: Dekomposisi Sistem (B300): pemilihan board dan konverter
 B300, Subbab 3.2 dan Lampiran A
 Lampiran: B bobot; C asal konsep; C10 daftar sinyal; H 1/2 blok M4/M5; H 2/2 enclosure; O tempat beli; AM harga board
 
@@ -503,7 +555,7 @@ Lulus = menurut hitungan, belum diukur
 
 Sumber: [47], [48], [56], [58]; konsep dan perbandingan di Lampiran C; harga di Lampiran AM
 
-## Slide 17: Dekomposisi Sistem (B300): anggaran error dan latensi
+## Slide 19: Dekomposisi Sistem (B300): anggaran error dan latensi
 B300, Subbab 3.2 dan Lampiran B
 Lampiran: C9 siklus kendali; C11 daya, termal; G DFMEA; H termal; AA PI; AH arti error; AJ kabel putus; AK INL, jadwal
 
@@ -541,7 +593,7 @@ Semua angka hasil hitungan, belum diukur.
 
 Sumber: [47], [48], [35], [36] Bab 8; perhitungan rancangan; arti error dalam kelvin di Lampiran AH
 
-## Slide 18: Dekomposisi Sistem (B300): daftar komponen dan biaya
+## Slide 20: Dekomposisi Sistem (B300): daftar komponen dan biaya
 B300, Lampiran D
 Lampiran: C13 ekonomi; J biaya; O tempat beli; AM harga board; AP hari libur
 
@@ -567,7 +619,7 @@ Jetson dan ESP32 sudah tersedia. Dengan harga 30 Des. 2026, anggaran tunai menja
 
 Sumber: toko T1–T16 di Lampiran O; [60], [57], [58]; (p) = harga Jaya Plaza, perkiraan
 
-## Slide 19: Proof of Concept (PoC): rencana uji dan kriteria lulus
+## Slide 21: Proof of Concept (PoC): rencana uji dan kriteria lulus
 B300, Subbab 4
 Lampiran: C14 rencana uji; H 1/2 blok M4/M5; H 2/2 enclosure; AB respons simulasi; AJ kabel putus; AK jadwal hitung; AP hari libur
 
@@ -584,7 +636,7 @@ L1–L4 = minggu libur semester, W1–W16 = minggu kuliah
 
 Sumber: [57], [61]; WBS 2.1–2.3; contoh respons di simulasi ada di Lampiran AB
 
-## Slide 20: Keterkaitan B100, B200, dan B300: matriks ketertelusuran
+## Slide 22: Keterkaitan B100, B200, dan B300: matriks ketertelusuran
 B200, Lampiran E; B300, Lampiran F
 Lampiran: E 1/3 alasan spesifikasi; E 2/3; E 3/3; F 1/3 prosedur uji; F 2/3; F 3/3
 
@@ -601,7 +653,7 @@ Ke-45 spesifikasi punya asal dan uji (T-S01…T-S45).
 
 Sumber: B200 Tabel E1; B300 Tabel F1; daftar S01–S45 di C1–C6
 
-## Slide 21: Rencana Pengerjaan: jadwal (Gantt chart) sampai B500
+## Slide 23: Rencana Pengerjaan: jadwal (Gantt chart) sampai B500
 B300, Subbab 4
 Lampiran: C15 WBS; C16; AP hari libur; J biaya
 L1
@@ -682,7 +734,7 @@ Merah = float ≤ 1 minggu. Garis biru muda = float. Abu-abu = libur (Lampiran A
 
 Sumber: [41] subbab 7.2; [40]; jalur kritis dari WBS
 
-## Slide 22: Rencana Pengerjaan: risiko proyek dan batas produk
+## Slide 24: Rencana Pengerjaan: risiko proyek dan batas produk
 B300, Lampiran E
 Lampiran: AP hari libur; C6 model kilang; C12 keselamatan; G DFMEA; AC pemeriksaan model
 
@@ -705,7 +757,7 @@ P = peluang, D = dampak, skala 1–5 menurut penilaian tim. PJ = penanggung jawa
 
 Sumber: [36] Bab 4, 14
 
-## Slide 23: Perkiraan Dampak: pengaruh error pada biaya operasi
+## Slide 25: Perkiraan Dampak: pengaruh error pada biaya operasi
 B200, Lampiran C (bukan spesifikasi)
 Lampiran: A angka model; J biaya; T komposisi; AC pemeriksaan model; AE angka latar; AH arti error; AL sensor suhu
 Kerugian terburuk SOC terhadap biaya terendah
@@ -728,7 +780,7 @@ J* = biaya terendah, 18.219,95 USD/jam. Angka simulasi ini menunjukkan skala, bu
 
 Sumber: simulasi model proses (Lampiran A); harga dan waktu operasi di Lampiran AE
 
-## Slide 24: Kesimpulan: keterkaitan B100, B200, dan B300
+## Slide 26: Kesimpulan: keterkaitan B100, B200, dan B300
 Penutup
 Lampiran: L dokumen; M singkatan; N 1/3 referensi; N 2/3; N 3/3; X pasangan; Y daerah; AI 2/3 perpindahan
 B100: mengapa diperlukan
@@ -749,9 +801,9 @@ Arsitektur A3 (skor 4,20). Hitungan: error 0,11%, latensi 11,1 ms, daya 26,0 W, 
 
 Sumber: [41] subbab 6.1, 7.2
 
-## Slide 25: Demonstrasi Proof of Concept
+## Slide 27: Demonstrasi Proof of Concept
 
-## Slide 26: LNG Control (judul)
+## Slide 28: LNG Control (judul)
 [Gambar: Kapal tanker LNG di terminal Hammerfest]
 [Gambar: Logo ITB]
 [Gambar: Logo STEI ITB]
@@ -764,75 +816,76 @@ Gregorius Yoga Robianto (13223010)
 Pembimbing akademik: Nur Ahmadi, Ph.D. dan Anggera Bayuwindra, Ph.D. | Pembimbing industri: Risvan Dirza, Ph.D.
 4 Januari 2027 | Capstone Engineering Design, EL4090
 
-## Slide 27: Daftar lampiran dan slide cadangan
+## Slide 29: Daftar lampiran dan slide cadangan
 Lampiran
-Kembali: ← slide 24
+Kembali: ← slide 26
 Slide cadangan
-C1 Waktu alat uji dan sistem kendali 28
-C2 Saluran sinyal 29
-C3 Kinerja kendali dan injeksi gangguan 30
-C4 Pengoperasian dan rekaman data 31
-C5 Fisik, daya, dan lingkungan 32
-C6 Model kilang dan gangguan proses 33
-C7 DFD level 2 board pengendali (M3) 34
-C8 Dekomposisi M2, M4, M5, dan M6 35
-C9 Urutan satu siklus kendali 100 ms 36
-C10 Daftar sinyal dan antarmuka 37
-C11 Daya, termal, ukuran, dan massa 38
-C12 Keselamatan, keandalan, dan standar 39
-C13 Ekonomi dan kemudahan produksi 40
-C14 Rencana uji dan validasi 41
-C15 Struktur rincian kerja (WBS) 42
-C16 Struktur rincian kerja (WBS), lanjutan 43
+C1 Waktu alat uji dan sistem kendali 30
+C2 Saluran sinyal 31
+C3 Kinerja kendali dan injeksi gangguan 32
+C4 Pengoperasian dan rekaman data 33
+C5 Fisik, daya, dan lingkungan 34
+C6 Model kilang dan gangguan proses 35
+C7 DFD level 2 board pengendali (M3) 36
+C8 Dekomposisi M2, M4, M5, dan M6 37
+C9 Urutan satu siklus kendali 100 ms 38
+C10 Daftar sinyal dan antarmuka 39
+C11 Daya, termal, ukuran, dan massa 40
+C12 Keselamatan, keandalan, dan standar 41
+C13 Ekonomi dan kemudahan produksi 42
+C14 Rencana uji dan validasi 43
+C15 Struktur rincian kerja (WBS) 44
+C16 Struktur rincian kerja (WBS), lanjutan 45
 Rincian produk dan proses
-A Rincian angka model proses 44
-B Rincian hierarki kebutuhan dan asal bobot 45
-C Rincian asal konsep dan alternatif 46
-D Rincian tradeoff spesifikasi 47
-E Rincian alasan dan sumber spesifikasi 48
-F Rincian prosedur verifikasi spesifikasi 51
-G Rincian analisis mode kegagalan 54
-H Rincian rantai sinyal dan enclosure 55
-I Keterangan mengenai alur data kilang 57
-J Rincian biaya dan aliran nilai 58
-K Rincian antarmuka digital (ICD) 59
-L Rincian dokumen dan lisensi 60
-M Daftar singkatan 61
-N Referensi 62
-O Rincian tempat membeli komponen 65
-P Keterangan mengenai dasar bentuk produk 66
-Q Rincian fungsi tiap modul 67
-AJ Kabel putus dan keluaran FAULT 103
-AK INL DAC dan jadwal hitungan 106
-AL Ketelitian sensor suhu LNG 108
-AM Harga dan pembanding board 109
-AN Separuh dan dua kali nilai TA 110
+A Rincian angka model proses 46
+B Rincian hierarki kebutuhan dan asal bobot 47
+C Rincian asal konsep dan alternatif 48
+D Rincian tradeoff spesifikasi 49
+E Rincian alasan dan sumber spesifikasi 50
+F Rincian prosedur verifikasi spesifikasi 53
+G Rincian analisis mode kegagalan 56
+H Rincian rantai sinyal dan enclosure 57
+I Keterangan mengenai alur data kilang 59
+J Rincian biaya dan aliran nilai 60
+K Rincian antarmuka digital (ICD) 61
+L Rincian dokumen dan lisensi 62
+M Daftar singkatan 63
+N Referensi 64
+O Rincian tempat membeli komponen 67
+P Keterangan mengenai dasar bentuk produk 68
+Q Rincian fungsi tiap modul 69
+AJ Kabel putus dan keluaran FAULT 105
+AK INL DAC dan jadwal hitungan 108
+AL Ketelitian sensor suhu LNG 110
+AM Harga dan pembanding board 111
+AN Separuh dan dua kali nilai TA 112
 Dasar teori dan bukti pustaka
-R Dua sebab menjauh dari optimum 68
-S Derajat kebebasan dan komposisi 70
-T Pengaturan komposisi refrigeran 71
-U Besar noise dan jumlah pengukuran 73
-V Pemilihan 17 pengukuran 75
-W Self-optimizing control c = Hy 76
-X Pasangan kendali lapisan c = Hy 78
-Y Daerah batas aktif dan perpindahan 80
-Z Perbandingan metode kendali 82
-AA Aturan penyetelan PI 85
-AB Respons suhu LNG pada simulasi 86
-AC Pemeriksaan model proses 88
-AD Data publik kilang Hammerfest 91
-AE Asal angka latar 93
-AF Instrumen ukur kompresor 94
-AG Alat uji HIL pada penelitian lain 95
-AH Hubungan error sinyal dan suhu LNG 99
-AI Dasar pasangan dan perpindahan 100
-AO Hitungan biaya, harga, dan titik impas 113
-AP Hari libur 2027 dan jadwal pembelian 115
-Setiap baris dapat diklik. Angka di kanan adalah nomor slide. C1–C16 merinci slide utama; A–AP adalah lampiran.
+R Dua sebab menjauh dari optimum 70
+S Derajat kebebasan dan komposisi 72
+T Pengaturan komposisi refrigeran 73
+U Besar noise dan jumlah pengukuran 75
+V Pemilihan 17 pengukuran 77
+W Self-optimizing control c = Hy 78
+X Pasangan kendali lapisan c = Hy 80
+Y Daerah batas aktif dan perpindahan 82
+Z Perbandingan metode kendali 84
+AA Aturan penyetelan PI 87
+AB Respons suhu LNG pada simulasi 88
+AC Pemeriksaan model proses 90
+AD Data publik kilang Hammerfest 93
+AE Asal angka latar 95
+AF Instrumen ukur kompresor 96
+AG Alat uji HIL pada penelitian lain 97
+AH Hubungan error sinyal dan suhu LNG 101
+AI Dasar pasangan dan perpindahan 102
+AO Hitungan biaya, harga, dan titik impas 115
+AP Hari libur 2027 dan jadwal pembelian 117
+AQ Sumber latar kilang, TRL, profil 118
+Setiap baris dapat diklik. Angka di kanan adalah nomor slide. C1–C16 merinci slide utama; A–AQ adalah lampiran.
 
-## Slide 28: Waktu alat uji dan sistem kendali
+## Slide 30: Waktu alat uji dan sistem kendali
 Cadangan C1, B200, Subbab 2.2 (register 1/6): A Waktu alat uji dan sistem kendali
-Kembali: ← slide 7; ← slide 10; daftar lampiran
+Kembali: ← slide 9; ← slide 12; daftar lampiran
 
 | ID | Besaran | TA | Ideal | N | Instrumen uji |
 |---|---|---|---|---|---|
@@ -847,9 +900,9 @@ Kondisi uji umum: suhu ruang 20–30 °C, catu nominal, warm-up 15 menit, tanpa 
 
 Sumber: dokumen B100 dan simulasi model proses; alasan dan sumber tiap baris di Lampiran E; baris berwarna = wajib lulus
 
-## Slide 29: Saluran sinyal
+## Slide 31: Saluran sinyal
 Cadangan C2, B200, Subbab 2.2 (register 2/6): B Saluran sinyal
-Kembali: ← slide 10; daftar lampiran
+Kembali: ← slide 12; daftar lampiran
 
 | ID | Besaran | TA | Ideal | N | Instrumen uji |
 |---|---|---|---|---|---|
@@ -865,9 +918,9 @@ Dalam satuan fisik: 1% rentang AI1 = 0,2 K pada TLNG (rentang −165…−145 °
 
 Sumber: dokumen B100 dan simulasi model proses; alasan dan sumber tiap baris di Lampiran E; baris berwarna = wajib lulus
 
-## Slide 30: Kinerja sistem kendali dan injeksi gangguan sinyal
+## Slide 32: Kinerja sistem kendali dan injeksi gangguan sinyal
 Cadangan C3, B200, Subbab 2.2 (register 3/6): C dan D
-Kembali: ← slide 10; daftar lampiran
+Kembali: ← slide 12; daftar lampiran
 
 | ID | Besaran | TA | Ideal | N | Instrumen uji |
 |---|---|---|---|---|---|
@@ -880,13 +933,13 @@ Kembali: ← slide 10; daftar lampiran
 | S20 | Akurasi bias yang disuntikkan | ±1% rentang | ±0,1% rentang | N2 | multimeter + log |
 | S21 | Rentang bias yang dapat disuntikkan | ±5% rentang | ±10% rentang | N2 | multimeter |
 
-Loop pada S14–S15: 5 loop PI (superheat PR1, PR2, LR, SR dan TLNG), setpoint-nya batas proses dengan jarak aman (back-off); lapisan c = Hy di atasnya bekerja tiap 1 s; CV yang melewati saluran analog: TLNG, superheat SR, tekanan discharge PR, daya motor LR (batas). MV dan daftar lengkapnya di slide 37. Steady-state error CV dibaca di model (S40).
+Loop pada S14–S15: 5 loop PI (superheat PR1, PR2, LR, SR dan TLNG), setpoint-nya batas proses dengan jarak aman (back-off); lapisan c = Hy di atasnya bekerja tiap 1 s; CV yang melewati saluran analog: TLNG, superheat SR, tekanan discharge PR, daya motor LR (batas). MV dan daftar lengkapnya di slide 39. Steady-state error CV dibaca di model (S40).
 
 Sumber: dokumen B100 dan simulasi model proses; alasan dan sumber tiap baris di Lampiran E; baris berwarna = wajib lulus
 
-## Slide 31: Pengoperasian dan rekaman data
+## Slide 33: Pengoperasian dan rekaman data
 Cadangan C4, B200, Subbab 2.2 (register 4/6): E Pengoperasian dan rekaman
-Kembali: ← slide 10; daftar lampiran
+Kembali: ← slide 12; daftar lampiran
 
 | ID | Besaran | TA | Ideal | N | Instrumen uji |
 |---|---|---|---|---|---|
@@ -903,9 +956,9 @@ Bahasa tampilan, kartu petunjuk, dan log: Bahasa Indonesia, istilah teknik dalam
 
 Sumber: dokumen B100 dan simulasi model proses; alasan dan sumber tiap baris di Lampiran E; baris berwarna = wajib lulus
 
-## Slide 32: Fisik, daya, dan lingkungan
+## Slide 34: Fisik, daya, dan lingkungan
 Cadangan C5, B200, Subbab 2.2 (register 5/6): F Fisik, daya, dan lingkungan
-Kembali: ← slide 10; daftar lampiran
+Kembali: ← slide 12; daftar lampiran
 
 | ID | Besaran | TA | Ideal | N | Instrumen uji |
 |---|---|---|---|---|---|
@@ -921,9 +974,9 @@ bts = batasan B100. Penyimpanan dan pengangkutan: −10–50 °C, kelembapan ≤
 
 Sumber: dokumen B100 dan simulasi model proses; alasan dan sumber tiap baris di Lampiran E; baris berwarna = wajib lulus
 
-## Slide 33: Model kilang, kinerja di model, dan gangguan proses
+## Slide 35: Model kilang, kinerja di model, dan gangguan proses
 Cadangan C6, B200, Subbab 2.2 (register 6/6): G, H, dan I
-Kembali: ← slide 10; ← slide 22; daftar lampiran
+Kembali: ← slide 12; ← slide 24; daftar lampiran
 
 | ID | Besaran | TA | Ideal | N | Instrumen uji |
 |---|---|---|---|---|---|
@@ -942,9 +995,9 @@ Kapasitas maksimum (S42): laju gas tertinggi yang masih memenuhi semua batas pro
 
 Sumber: dokumen B100 dan simulasi model proses; alasan dan sumber tiap baris di Lampiran E; baris berwarna = wajib lulus
 
-## Slide 34: DFD level 2: board pengendali (M3)
+## Slide 36: DFD level 2: board pengendali (M3)
 Cadangan C7, B300, Subbab 3.1
-Kembali: ← slide 14; daftar lampiran
+Kembali: ← slide 16; daftar lampiran
 Masukan: 31 sinyal ukur, D3, tombol mode; keluaran: ≈ 16 perintah termasuk 3 setpoint rasio, D4 log
 M3.1 Terima data dan validasi
 cek CRC, nomor urut, umur > 200 ms, rentang; kalibrasi
@@ -978,9 +1031,9 @@ mode, perintah manual
 
 Sumber: [4], [5], [11]
 
-## Slide 35: Dekomposisi M2, M4, M5, M6 dan diagram alir M2
+## Slide 37: Dekomposisi M2, M4, M5, M6 dan diagram alir M2
 Cadangan C8, B300, Subbab 3.2
-Kembali: ← slide 14; daftar lampiran
+Kembali: ← slide 16; daftar lampiran
 M2 board kilang: M2.1 perhitungan model x[k+1] = f(x[k], u, d), Δt = 50 ms; M2.2 loop tekanan pc1–pc3; M2.3 skenario gangguan proses (S43–S45); M2.4 injeksi noise dan valve macet; M2.5 file, log, dashboard web di ponsel; M2.6 indeks kinerja (steady-state error, overshoot, J − J*).
 M4 rantai sinyal: M4.1 konversi D/A 12 bit; M4.2 buffer op-amp; M4.3 filter RC, H(s) = 1/(1 + sRC), R = 1 kΩ, C = 10 µF, fc = 15,9 Hz; M4.4 konversi A/D 16 bit, 250 SPS, 4 kanal bergiliran; M4.5 kalibrasi 11 titik.
 M5 panel gangguan: M5.1 sakelar pemutus AI1–AI4; M5.2 sakelar putar bias 5 posisi (pembagi tegangan resistor tetap); M5.3 noise; M5.4 valve macet; posisi sakelar tampil di layar dan tercatat di log.
@@ -1000,9 +1053,9 @@ Perhitungan melewati tenggat 50 ms → kejadian dicatat; 3 kali berturut-turut �
 
 Sumber: [47], [48], [35]
 
-## Slide 36: Urutan kejadian dalam satu siklus kendali 100 ms
+## Slide 38: Urutan kejadian dalam satu siklus kendali 100 ms
 Cadangan C9, B300, Subbab 3.2 (lanjutan)
-Kembali: ← slide 15; ← slide 17; daftar lampiran
+Kembali: ← slide 17; ← slide 19; daftar lampiran
 M2 Board kilang
 model dihitung tiap 50 ms
 M4 Rantai sinyal
@@ -1035,13 +1088,13 @@ DAC 0,5
 jitter 1,0
 sakelar putus/bias: efek di sampel ADC berikutnya
 Sejak frame D1 dikirim sampai perintah keluar: 11,1 ms (anggaran S05 ≤ 100 ms). Setelah itu, M3 menunggu frame D1 berikutnya, sedangkan M2 tetap menghitung tiap 50 ms.
-Umur frame diperiksa tiap 10 ms (batas 200 ms): bila dua frame hilang → BACKUP dalam ≤ 220 ms (S06 ≤ 300 ms); 10 s di BACKUP → FAULT (slide 15).
+Umur frame diperiksa tiap 10 ms (batas 200 ms): bila dua frame hilang → BACKUP dalam ≤ 220 ms (S06 ≤ 300 ms); 10 s di BACKUP → FAULT (slide 17).
 
-Sumber: [47], [48], [35] Bab 6; anggaran S05 di slide 17
+Sumber: [47], [48], [35] Bab 6; anggaran S05 di slide 19
 
-## Slide 37: Daftar sinyal dan antarmuka
+## Slide 39: Daftar sinyal dan antarmuka
 Cadangan C10, B300, Lampiran C
-Kembali: ← slide 14; ← slide 16; daftar lampiran
+Kembali: ← slide 16; ← slide 18; daftar lampiran
 
 | Kode | Sinyal | Arah | Rentang | Laju |
 |---|---|---|---|---|
@@ -1071,9 +1124,9 @@ Empat sinyal analog dipilih karena kerugiannya paling besar bila bacaan meleset 
 
 Sumber: [56], [57], [35]; simulasi model proses; Lampiran K
 
-## Slide 38: Daya, termal, ukuran, massa, dan enclosure
+## Slide 40: Daya, termal, ukuran, massa, dan enclosure
 Cadangan C11, B300, Lampiran B
-Kembali: ← slide 4; ← slide 17; daftar lampiran
+Kembali: ← slide 6; ← slide 19; daftar lampiran
 
 | Bagian | Rail | Tipikal | Maks. |
 |---|---|---|---|
@@ -1100,13 +1153,13 @@ Termal (beban panas = daya listrik)
 | Ventilasi | masuk bawah, keluar atas, ≈ 35 cm² tiap sisi (lubang Ø 5 mm) |
 
 Tata letak: board kilang di sisi udara keluar (atas); PCB ADC/DAC di sisi udara masuk, ≥ 20 mm dari heatsink board kilang; ruang kosong ≥ 15 mm di atas kipas; kabel di luar jalur udara; kaki ≥ 10 mm.
-Suhu board kilang direkam tiap 1 s; bila melewati batas atau CPU mengalami throttling → FAULT (slide 15). Perhitungan dan gambar enclosure di Lampiran H.
+Suhu board kilang direkam tiap 1 s; bila melewati batas atau CPU mengalami throttling → FAULT (slide 17). Perhitungan dan gambar enclosure di Lampiran H.
 
 Sumber: [47], [48], [56], [57], [58], [35] Bab 5, [39]
 
-## Slide 39: Keselamatan, keandalan, dan standar
+## Slide 41: Keselamatan, keandalan, dan standar
 Cadangan C12, rincian tim
-Kembali: ← slide 4; ← slide 22; daftar lampiran
+Kembali: ← slide 6; ← slide 24; daftar lampiran
 Keselamatan
 Di dalam enclosure hanya ada 19 V, 5 V, dan 3,3 V DC; adaptor bersertifikat di luar
 Konektor 19 V dan 5 V beda jenis; polyfuse 5 V; sakelar dan LED daya
@@ -1129,12 +1182,12 @@ Etika pelaporan: nilai rancangan, hasil hitungan, dan hasil ukur ditulis terpisa
 
 Sumber: [38], [35], [36] Bab 14, [39]; DFMEA di Lampiran G
 
-## Slide 40: Ekonomi dan kemudahan produksi
+## Slide 42: Ekonomi dan kemudahan produksi
 Cadangan C13, rincian tim
-Kembali: ← slide 18; daftar lampiran
+Kembali: ← slide 20; daftar lampiran
 Biaya
 NRE (biaya sekali): 720 jam-orang × Rp50.000 (tarif yang ditetapkan di B100) = Rp36.000.000; anggaran tunai Rp1.247.500
-Biaya produksi per unit (replikasi): seluruh komponen dan board Rp12.899.000 (slide 18) + perakitan 4 jam × Rp50.000 = Rp13.099.000
+Biaya produksi per unit (replikasi): seluruh komponen dan board Rp12.899.000 (slide 20) + perakitan 4 jam × Rp50.000 = Rp13.099.000
 Biaya tidak langsung: ruang lab, listrik, dan alat ukur ditanggung lab Prodi (Rp0 tunai)
 Harga jual, BEP, dan NPV alat ini tidak dihitung, karena hanya dibuat satu unit untuk riset; titik impas penerapan di kilang (dokumen B100) ada di Lampiran AO
 Biaya pemakaian 2 tahun: listrik 30 W × 8 jam × 100 hari = 24 kWh ≈ Rp35.000; ganti kartu memori dan kipas ≈ Rp150.000 (perkiraan)
@@ -1154,9 +1207,9 @@ Strain relief kabel; konektor dan tombol diuji 100 siklus (jumlah rancangan)
 
 Sumber: [60], [61], [36] Bab 13, 16; dokumen B100; Lampiran J
 
-## Slide 41: Rencana uji dan validasi
+## Slide 43: Rencana uji dan validasi
 Cadangan C14, B500 (rencana)
-Kembali: ← slide 11; ← slide 19; daftar lampiran
+Kembali: ← slide 13; ← slide 21; daftar lampiran
 Uji unit
 M2–M6 terpisah, pakai stub (pengganti modul)
 Uji integrasi
@@ -1186,9 +1239,9 @@ Format kasus uji: ID, tujuan, prosedur, lulus/gagal, penguji, tanggal (contoh di
 
 Sumber: [41], [45], [36] Bab 8, 15; [37] Bab 10
 
-## Slide 42: Struktur rincian kerja (WBS)
+## Slide 44: Struktur rincian kerja (WBS)
 Cadangan C15, B300, Subbab 4: WBS (1/2)
-Kembali: ← slide 21; daftar lampiran
+Kembali: ← slide 23; daftar lampiran
 
 | ID | Kegiatan | PIC | Mgg | Bobot | Pendahulu | Mulai–selesai | Float | Keluaran |
 |---|---|---|---|---|---|---|---|---|
@@ -1211,9 +1264,9 @@ B = Bennaya, Y = Yoga. Beban rencana 720 jam-orang (≈ 18 jam/orang/minggu sela
 
 Sumber: [41] subbab 4.2, 7.2; W1 EL4091 dihitung mulai 18 Jan. 2027
 
-## Slide 43: Struktur rincian kerja (WBS)
+## Slide 45: Struktur rincian kerja (WBS)
 Cadangan C16, B300, Subbab 4: WBS (2/2)
-Kembali: ← slide 21; daftar lampiran
+Kembali: ← slide 23; daftar lampiran
 
 | ID | Kegiatan | PIC | Mgg | Bobot | Pendahulu | Mulai–selesai | Float | Keluaran |
 |---|---|---|---|---|---|---|---|---|
@@ -1236,9 +1289,9 @@ B = Bennaya, Y = Yoga. Beban rencana 720 jam-orang (≈ 18 jam/orang/minggu sela
 
 Sumber: [41] subbab 4.2, 7.2; W1 EL4091 dihitung mulai 18 Jan. 2027
 
-## Slide 44: Rincian angka model proses
+## Slide 46: Rincian angka model proses
 Lampiran A
-Kembali: ← slide 4; ← slide 7; ← slide 23; daftar lampiran
+Kembali: ← slide 6; ← slide 9; ← slide 25; daftar lampiran
 
 | Besaran | Nilai | Cara memperoleh |
 |---|---|---|
@@ -1257,9 +1310,9 @@ Error ukur ditetapkan sebesar batas akurasi tiap instrumen dengan tanda + atau �
 
 Sumber: simulasi model proses kilang; pemeriksaan modelnya ada di Lampiran AC
 
-## Slide 45: Rincian hierarki kebutuhan dan asal bobot
+## Slide 47: Rincian hierarki kebutuhan dan asal bobot
 Lampiran B
-Kembali: ← slide 3; ← slide 5; ← slide 6; ← slide 9; ← slide 13; daftar lampiran
+Kembali: ← slide 5; ← slide 7; ← slide 8; ← slide 11; ← slide 15; daftar lampiran
 
 |  | C1 | C2 | C3 | C4 | C5 | Bobot |
 |---|---|---|---|---|---|---|
@@ -1286,13 +1339,13 @@ N4 penggunaan: status jelas, mode, BACKUP, tanpa laptop, portabel; N5 bukti: kon
 Bobot kriteria dihitung dengan menjumlahkan bobot kebutuhan (AHP B100) dari baris spesifikasi yang dicakup kriteria itu, lalu dinormalkan (House of Quality ringkas, hubungan 1/0).
 Baris batasan B100 memakai rerata bobot kebutuhan.
 Bila bobot hanya dihitung dari jumlah baris, A3 tetap teratas (4,22).
-Bobot pemilihan board (slide 16) dihitung dengan cara yang sama dari baris S yang dicakup tiap kriteria B.
+Bobot pemilihan board (slide 18) dihitung dengan cara yang sama dari baris S yang dicakup tiap kriteria B.
 
 Sumber: dokumen B100 Tabel A6; [36] Bab 3; [44]
 
-## Slide 46: Rincian asal konsep dan perbandingan alternatif
+## Slide 48: Rincian asal konsep dan perbandingan alternatif
 Lampiran C
-Kembali: ← slide 5; ← slide 6; ← slide 13; ← slide 16; daftar lampiran
+Kembali: ← slide 7; ← slide 8; ← slide 15; ← slide 18; daftar lampiran
 
 | Fungsi | Pilihan (* = A3) |
 |---|---|
@@ -1326,9 +1379,9 @@ Pencarian paten (Google Patents, 18 Des. 2026: “hardware-in-the-loop test benc
 
 Sumber: [44], [36] Bab 6–7
 
-## Slide 47: Rincian tradeoff spesifikasi
+## Slide 49: Rincian tradeoff spesifikasi
 Lampiran D
-Kembali: ← slide 9; ← slide 13; daftar lampiran
+Kembali: ← slide 11; ← slide 15; daftar lampiran
 
 | Pasangan | Arah | Akibat | Keputusan |
 |---|---|---|---|
@@ -1344,9 +1397,9 @@ Kembali: ← slide 9; ← slide 13; daftar lampiran
 
 Sumber: [36] Bab 3; [37] Bab 4
 
-## Slide 48: Rincian alasan dan sumber spesifikasi
+## Slide 50: Rincian alasan dan sumber spesifikasi
 Lampiran E (1/3)
-Kembali: ← slide 10; ← slide 20; daftar lampiran; bagian 2/3 →
+Kembali: ← slide 12; ← slide 22; daftar lampiran; bagian 2/3 →
 
 | ID | TA | Alasan | Sumber |
 |---|---|---|---|
@@ -1354,11 +1407,11 @@ Kembali: ← slide 10; ← slide 20; daftar lampiran; bagian 2/3 →
 | S02 | 100 ms | Tambahan tunda Ts/2 tetap kecil dibanding θ terkecil; 100 ms mudah dicapai mikrokontroler kelas prototipe | θ terkecil 0,28 s (simulasi model proses); Ts/2 = 0,05 s menambah 18% θ [6] |
 | S03 | ≤ 10 ms | 10% periode scan, setara 3,6% dari θ terkecil 280 ms; dinyatakan sebagai persentil 99 | keputusan perancangan: 10% periode scan |
 | S04 | 1 s | Sepersepuluh dari τc lapisan atas (≥ 10 s); tidak perlu lebih cepat | τc ≥ 10 s, Ts = τc/10 (perhitungan) |
-| S05 | ≤ 100 ms | Satu periode PI sejak frame valid diterima, sehingga perintah selesai sebelum frame berikutnya. Anggaran desain 11,1 ms, dihitung sejak D1 mulai dikirim (slide 17) | dokumen B100, SP3 |
+| S05 | ≤ 100 ms | Satu periode PI sejak frame valid diterima, sehingga perintah selesai sebelum frame berikutnya. Anggaran desain 11,1 ms, dihitung sejak D1 mulai dikirim (slide 19) | dokumen B100, SP3 |
 | S06 | ≤ 300 ms | Tiga periode PI. Frame hilang: ≤ 220 ms. Kabel analog putus belum memenuhi batas ini pada nilai awal pull-up dan C; usulan B400 ≈ 238 ms (Lampiran AJ) | dokumen B100, SP5 |
 | S07 | ≤ 1% rentang | 1% rentang = 30 mV, setara 0,2 K pada AI1. Perkiraan error 0,11%, dan 0,48% bila INL DAC tidak berkurang oleh kalibrasi (Lampiran AK) | Ideal: setingkat akurasi acuan transmitter tekanan industri, 0,04% [59]; TA: nilai rancangan |
 | S08 | ≤ 0,05% rentang | 0,05% ≈ 11 bit pada rentang 3,0 V; dibatasi kode DAC, bukan ADC 16 bit | DAC 0,81 mV/kode [48], ADC 0,125 mV/kode [47] |
-| S09 | ≥ 4 | Empat sinyal dengan kerugian terbesar per 1% error rentang (shadow price × 1% rentang; slide 37); sisanya lewat link digital | Ideal: semua 14 sinyal batas |
+| S09 | ≥ 4 | Empat sinyal dengan kerugian terbesar per 1% error rentang (shadow price × 1% rentang; slide 39); sisanya lewat link digital | Ideal: semua 14 sinyal batas |
 | S10 | ≥ 2 | Satu loop suhu utama dan satu valve rasio sudah cukup menunjukkan efek konversi perintah | Ideal: semua ≈ 16 perintah |
 | S11 | 31 | Jumlah ditetapkan oleh struktur kendali yang diuji, bukan pilihan alat | 17 pengukuran SOC + 14 sinyal batas |
 | S12 | ≤ 0,1% | ≤ 36 dari 36.000 frame per jam tiap arah; dua frame hilang berurutan memicu BACKUP | keputusan perancangan: ≤ 1 frame per 100 s |
@@ -1369,9 +1422,9 @@ Kembali: ← slide 10; ← slide 20; daftar lampiran; bagian 2/3 →
 
 Sumber: lihat kolom Sumber; “keputusan perancangan” = nilai yang ditetapkan tim dengan alasan di kolom Alasan
 
-## Slide 49: Rincian alasan dan sumber spesifikasi
+## Slide 51: Rincian alasan dan sumber spesifikasi
 Lampiran E (2/3)
-Kembali: ← slide 10; ← slide 20; daftar lampiran; bagian 3/3 →
+Kembali: ← slide 12; ← slide 22; daftar lampiran; bagian 3/3 →
 
 | ID | TA | Alasan | Sumber |
 |---|---|---|---|
@@ -1394,9 +1447,9 @@ Kembali: ← slide 10; ← slide 20; daftar lampiran; bagian 3/3 →
 
 Sumber: lihat kolom Sumber; “keputusan perancangan” = nilai yang ditetapkan tim dengan alasan di kolom Alasan
 
-## Slide 50: Rincian alasan dan sumber spesifikasi
+## Slide 52: Rincian alasan dan sumber spesifikasi
 Lampiran E (3/3)
-Kembali: ← slide 10; ← slide 20; daftar lampiran
+Kembali: ← slide 12; ← slide 22; daftar lampiran
 
 | ID | TA | Alasan | Sumber |
 |---|---|---|---|
@@ -1419,9 +1472,9 @@ Kembali: ← slide 10; ← slide 20; daftar lampiran
 
 Sumber: lihat kolom Sumber; “keputusan perancangan” = nilai yang ditetapkan tim dengan alasan di kolom Alasan
 
-## Slide 51: Rincian prosedur verifikasi spesifikasi
+## Slide 53: Rincian prosedur verifikasi spesifikasi
 Lampiran F (1/3)
-Kembali: ← slide 11; ← slide 20; daftar lampiran; bagian 2/3 →
+Kembali: ← slide 13; ← slide 22; daftar lampiran; bagian 2/3 →
 
 | ID | Prosedur | Alat | Lulus bila | Jumlah percobaan |
 |---|---|---|---|---|
@@ -1444,9 +1497,9 @@ Kembali: ← slide 11; ← slide 20; daftar lampiran; bagian 2/3 →
 
 Sumber: [45]; kondisi umum: suhu ruang 20–30 °C, catu nominal, warm-up 15 menit, tanpa injeksi gangguan sinyal, mode AUTO
 
-## Slide 52: Rincian prosedur verifikasi spesifikasi
+## Slide 54: Rincian prosedur verifikasi spesifikasi
 Lampiran F (2/3)
-Kembali: ← slide 11; ← slide 20; daftar lampiran; bagian 3/3 →
+Kembali: ← slide 13; ← slide 22; daftar lampiran; bagian 3/3 →
 
 | ID | Prosedur | Alat | Lulus bila | Jumlah percobaan |
 |---|---|---|---|---|
@@ -1469,9 +1522,9 @@ Kembali: ← slide 11; ← slide 20; daftar lampiran; bagian 3/3 →
 
 Sumber: [45]; kondisi umum: suhu ruang 20–30 °C, catu nominal, warm-up 15 menit, tanpa injeksi gangguan sinyal, mode AUTO
 
-## Slide 53: Rincian prosedur verifikasi spesifikasi
+## Slide 55: Rincian prosedur verifikasi spesifikasi
 Lampiran F (3/3)
-Kembali: ← slide 11; ← slide 20; daftar lampiran
+Kembali: ← slide 13; ← slide 22; daftar lampiran
 
 | ID | Prosedur | Alat | Lulus bila | Jumlah percobaan |
 |---|---|---|---|---|
@@ -1494,9 +1547,9 @@ Kembali: ← slide 11; ← slide 20; daftar lampiran
 
 Sumber: [45]; kondisi umum: suhu ruang 20–30 °C, catu nominal, warm-up 15 menit, tanpa injeksi gangguan sinyal, mode AUTO
 
-## Slide 54: Rincian analisis mode kegagalan (DFMEA)
+## Slide 56: Rincian analisis mode kegagalan (DFMEA)
 Lampiran G
-Kembali: ← slide 15; ← slide 17; ← slide 22; daftar lampiran
+Kembali: ← slide 17; ← slide 19; ← slide 24; daftar lampiran
 
 | Modul | Mode gagal | Efek | S | O | D | RPN | Pengendalian / tindakan |
 |---|---|---|---|---|---|---|---|
@@ -1513,9 +1566,9 @@ S = keparahan (severity), O = kemungkinan terjadi (occurrence), D = sulitnya ter
 
 Sumber: [36] Bab 14; nilai S/O/D menurut penilaian tim
 
-## Slide 55: Diagram blok M4/M5, tata letak, dan termal
+## Slide 57: Diagram blok M4/M5, tata letak, dan termal
 Lampiran H (1/2)
-Kembali: ← slide 14; ← slide 16; ← slide 17; ← slide 19; daftar lampiran; bagian 2/2 →
+Kembali: ← slide 16; ← slide 18; ← slide 19; ← slide 21; daftar lampiran; bagian 2/2 →
 Saluran ukur: MCP4725, satu modul per sinyal (0x60/0x61, referensi VDD 3,3 V) → op-amp rail-to-rail sebagai voltage follower → konektor → kabel twisted pair 1 m → R 1 kΩ / C 10 µF → ADS1115 (0x48, ±4,096 V, 250 SPS)
 Saluran perintah: arah sebaliknya; DAC di board pengendali, ADC di board kilang
 Kabel putus: sakelar seri dan pull-up ke 3,3 V. Nilai awal B300 (100 kΩ, 10 µF) mencapai ambang setelah ≈ 1,8–2,4 s; S06 menuntut ≤ 300 ms, sehingga nilainya diubah di B400 (usulan di Lampiran AJ)
@@ -1542,13 +1595,13 @@ Ruang bebas di atas board kilang: ≈ 33 mm di dalam enclosure, dengan tinggi bo
 h ≈ 5,5 W/m²K adalah nilai lazim konveksi alami [35]; diperiksa lewat uji S36.
 Bahan casing: ABS 3 mm (ringan, tembus Wi-Fi, mudah dibor). Aluminium lebih baik meredam EMI dan membuang panas, tetapi menghalangi Wi-Fi dan lebih berat (S32).
 Kaki 10 mm sudah cukup untuk lubang masuk 35 cm² di samping-bawah; tinggi total 90 mm (S31 ≤ 120 mm).
-Gambar enclosure dan template bor panel depan: slide 56. Skematik rinci dan file gerber dibuat di B400 (WBS 3.1).
+Gambar enclosure dan template bor panel depan: slide 58. Skematik rinci dan file gerber dibuat di B400 (WBS 3.1).
 
 Sumber: [47], [48], [35] Bab 5–6
 
-## Slide 56: Enclosure, panel depan, dan ventilasi
+## Slide 58: Enclosure, panel depan, dan ventilasi
 Lampiran H (2/2)
-Kembali: ← slide 16; ← slide 19; daftar lampiran
+Kembali: ← slide 18; ← slide 21; daftar lampiran
 [Gambar: Gambar urai enclosure alat uji]
 [Gambar: Tata letak panel depan alat uji, ukuran dalam milimeter]
 Exploded view. Tutup, panel depan, dan board dilepas; PCB digambar sebagai kotak hijau. Biru = udara masuk, merah = keluar; garis tepi hijau di atas M2 = ruang bebas 15 mm di atas kipas.
@@ -1561,9 +1614,9 @@ Ventilasi Ø5 mm, pitch 8 mm. Masuk 180 lubang = 35,3 cm² (lantai 16 × 7, dind
 
 Sumber: [58], [35] Bab 5–6, [39]; BOM; ukuran lubang komponen adalah nilai rancangan, diukur dengan jangka sorong sebelum mengebor
 
-## Slide 57: Keterangan mengenai alur data kilang dan pembanding
+## Slide 59: Keterangan mengenai alur data kilang dan pembanding
 Lampiran I
-Kembali: ← slide 2; ← slide 7; ← slide 12; daftar lampiran
+Kembali: ← slide 4; ← slide 9; ← slide 14; daftar lampiran
 Instrumen lapangan
 Board kilang
 ditiru oleh
@@ -1580,16 +1633,16 @@ Transmitter di lapangan mengirim sinyal 4–20 mA, HART, atau fieldbus ke kartu 
 | Simulasi software-in-the-loop di PC | tidak | ya | error ADC, kabel, dan jitter tidak ikut | simulasi model proses |
 | Studi SOC kilang LNG (simulasi) | tidak | ya | komposisi refrigeran tetap; tanpa perangkat kendali fisik | [22], [24] |
 | Rig HIL komersial (dSPACE, Speedgoat, OPAL-RT) | ya, kelas industri | ya, dengan pemrograman | di luar anggaran tunai | informasi produk; harga tidak dipublikasikan |
-| PLC + simulator FAT | ya | terbatas (c = Hy, daerah) | gugur G2 (anggaran) | perbandingan arsitektur (slide 13) |
+| PLC + simulator FAT | ya | terbatas (c = Hy, daerah) | gugur G2 (anggaran) | perbandingan arsitektur (slide 15) |
 | Alat uji ini | 4 ukur + 2 perintah | ya (file D3) | prototipe TA, saluran terbatas | S09, S10 |
 
 Kesimpulan: dari pembanding yang kami periksa, tidak ada yang menguji struktur SOC kilang MFC pada perangkat kendali fisik dengan anggaran setingkat TA. Karena kesimpulan ini terbatas pada penelusuran kami, alat ini tidak diklaim sebagai hal baru.
 
 Sumber: lihat kolom Sumber; contoh alat uji HIL di penelitian lain ada di Lampiran AG
 
-## Slide 58: Rincian biaya pengembangan dan aliran nilai
+## Slide 60: Rincian biaya pengembangan dan aliran nilai
 Lampiran J
-Kembali: ← slide 4; ← slide 18; ← slide 21; ← slide 23; daftar lampiran
+Kembali: ← slide 6; ← slide 20; ← slide 23; ← slide 25; daftar lampiran
 
 | Aktivitas (WBS) | Pemicu biaya | Jam | Biaya |
 |---|---|---|---|
@@ -1611,9 +1664,9 @@ Tabel ini merinci jam kerja WBS B300–B500 dengan tarif B100. B300 Lampiran D m
 
 Sumber: dokumen B100; tarif tenaga kerja ditetapkan Rp50.000/jam; WBS
 
-## Slide 59: Rincian antarmuka komunikasi digital (ICD)
+## Slide 61: Rincian antarmuka komunikasi digital (ICD)
 Lampiran K
-Kembali: ← slide 7; ← slide 12; ← slide 14; daftar lampiran
+Kembali: ← slide 9; ← slide 14; ← slide 16; daftar lampiran
 
 | Field | Ukuran | Isi |
 |---|---|---|
@@ -1629,9 +1682,9 @@ Waktu: D1 120 B = 2,6 ms, D2 68 B = 1,5 ms, beban tiap arah ≈ 3% pada 10 Hz. F
 
 Sumber: [35] Bab 6; perhitungan rancangan
 
-## Slide 60: Rincian dokumen, bimbingan, dan lisensi
+## Slide 62: Rincian dokumen, bimbingan, dan lisensi
 Lampiran L
-Kembali: ← slide 3; ← slide 24; daftar lampiran
+Kembali: ← slide 3; ← slide 5; ← slide 26; daftar lampiran
 
 | Dokumen | Tanggal | Isi dan status |
 |---|---|---|
@@ -1662,9 +1715,9 @@ Etika: nilai rancangan, hasil hitungan, dan hasil ukur ditulis terpisah.
 
 Sumber: [41] subbab 4.1, 6.1; [46]
 
-## Slide 61: Daftar singkatan
+## Slide 63: Daftar singkatan
 Lampiran M
-Kembali: ← slide 24; daftar lampiran
+Kembali: ← slide 26; daftar lampiran
 
 | Singkatan | Arti |
 |---|---|
@@ -1727,9 +1780,9 @@ Kembali: ← slide 24; daftar lampiran
 | DFD | data flow diagram, diagram aliran data |
 
 
-## Slide 62: Referensi
+## Slide 64: Referensi
 Lampiran N (1/3)
-Kembali: ← slide 24; daftar lampiran; bagian 2/3 →
+Kembali: ← slide 26; daftar lampiran; bagian 2/3 →
 Optimasi dan kendali proses
 [1] S. Skogestad, “Plantwide control: the search for the self-optimizing control structure,” J. Process Control 10(5), 2000, hlm. 487–507. Buka sumber
 [2] I. J. Halvorsen, S. Skogestad, J. C. Morud, V. Alstad, “Optimal selection of controlled variables,” Ind. Eng. Chem. Res. 42(14), 2003, hlm. 3273–3284. Buka sumber
@@ -1754,9 +1807,9 @@ Pengujian perangkat kendali
 [20] O. Haggag dkk., “Hardware-in-the-loop testing of control of a precooled desiccant air-cooling system,” Front. Mech. Eng. 9, 2023, doi 10.3389/fmech.2023.1228466. Buka sumber
 [21] R. G. Sargent, “An introductory tutorial on verification and validation of simulation models,” Proc. Winter Simulation Conf., 2015, hlm. 1734. Buka sumber
 
-## Slide 63: Referensi
+## Slide 65: Referensi
 Lampiran N (2/3)
-Kembali: ← slide 24; daftar lampiran; bagian 3/3 →
+Kembali: ← slide 26; daftar lampiran; bagian 3/3 →
 Kilang LNG dan siklus pendingin
 [22] J. B. Jensen dan S. Skogestad, “Optimal operation of a mixed fluid cascade LNG plant,” ESCAPE-16, 2006. Buka sumber
 [23] J. B. Jensen dan S. Skogestad, “Steady-state operational degrees of freedom with application to refrigeration cycles,” Ind. Eng. Chem. Res. 48(14), 2009, hlm. 6652–6659. Buka sumber
@@ -1779,16 +1832,16 @@ Buku, standar, dan pedoman
 [39] IEC 60529, Degrees of protection provided by enclosures (IP code).
 [40] Keputusan Bersama Menteri Agama No. 1205, Menteri Ketenagakerjaan No. 3, dan Menteri PANRB No. 2 Tahun 2026, Hari Libur Nasional dan Cuti Bersama Tahun 2027, 15 Sep. 2026 (dimuat di setneg.go.id). Buka sumber
 
-## Slide 64: Referensi
+## Slide 66: Referensi
 Lampiran N (3/3)
-Kembali: ← slide 24; daftar lampiran
+Kembali: ← slide 26; daftar lampiran
 Pedoman dan bahan kuliah
 [41] Tim Tugas Akhir STEI ITB, Pedoman Pelaksanaan Tugas Akhir Capstone Design, Prodi Teknik Elektro ITB, Okt. 2026, subbab 2, 3.3.1, 3.3.4–3.3.6, 4.1, 4.2, 5.4, 6.1, 7.2.
 [42] Tim Pengajar EL4090, PPA01 Introduction, 2026.
 [43] Tim Pengajar EL4090, PPA02 Problem Formulation, 2026, slide 16–17 dan 35.
 [44] Tim Pengajar EL4090, PPA03a/b Solution Determination dan AHP, 2026.
 [45] Tim Pengajar EL4090, PPA05 Engineering Specification and Verification, 2026.
-[46] R. Dirza, diskusi bimbingan industri, 3 Okt. 2026 dan 20 Des. 2026.
+[46] R. Dirza, diskusi bimbingan industri, 25 Sep., 3 Okt., dan 20 Des. 2026.
 Komponen dan harga
 [47] Texas Instruments, ADS111x data sheet SBAS444E, Des. 2024 (laju 8–860 SPS; impedansi masukan common-mode 6 MΩ pada ±4,096 V). Buka sumber
 [48] Microchip, MCP4725 data sheet DS22039D. Buka sumber
@@ -1812,10 +1865,11 @@ Harga energi, emisi, kurs, dan jadwal kurir
 [65] European Central Bank, Economic Bulletin 2/2024, Statistics, Tabel 4.9, hlm. S 16 (rerata 1,090 USD/EUR Des. 2023; 1,091 Jan. 2024). Buka sumber
 [66] Permen ESDM No. 7 Tahun 2024, Lampiran IV, hlm. 14 (tarif industri I-4/TT Rp996,74 per kWh). Buka sumber
 [67] Katadata, “Jadwal Libur Kurir TikTok Tokopedia, Shopee, Lazada saat Lebaran”, 17 Mar. 2026 (sebagian kurir libur 20–24 Mar. 2026; normal kembali 25 Mar.). Buka sumber
+[68]–[75] Latar kilang, TRL, dan profil pengguna: Lampiran AQ
 
-## Slide 65: Rincian tempat membeli komponen
+## Slide 67: Rincian tempat membeli komponen
 Lampiran O
-Kembali: ← slide 16; ← slide 18; daftar lampiran
+Kembali: ← slide 18; ← slide 20; daftar lampiran
 Harga dibaca di Tokopedia pada 30 Des. 2026 tanpa potongan kupon, sedangkan stok dan harganya dapat berubah. Subtotal Rp1.286.172 = harga × jumlah di atas (PCB Rp1.200/cm²) + bahan kecil dari Jaya Plaza Rp211.700 (perkiraan). Dengan kontingensi 10%, anggaran tunai Rp1.414.789. Modul ADC, DAC, dan OLED di toko lokal umumnya tanpa merek, sehingga tiap modul diperiksa pada T-S07 sebelum dipasang. MCP6002-I/SN berkemasan SO-8. Box 250 × 180 × 105 mm masih di dalam batas S31.
 
 | Kode | Komponen | Toko | Harga | Jumlah di anggaran | Tautan |
@@ -1840,10 +1894,10 @@ Harga dibaca di Tokopedia pada 30 Des. 2026 tanpa potongan kupon, sedangkan stok
 
 Sumber: Tokopedia, 30 Des. 2026; semua komponen tersedia di toko Indonesia
 
-## Slide 66: Keterangan mengenai dasar bentuk produk
+## Slide 68: Keterangan mengenai dasar bentuk produk
 Lampiran P
-Kembali: ← slide 6; daftar lampiran
-Syarat bentuk alat (diuji di slide 13)
+Kembali: ← slide 8; daftar lampiran
+Syarat bentuk alat (diuji di slide 15)
 Harus ada perangkat keras, bukan perangkat lunak saja
 Kilang cukup dimodelkan; perangkat kerasnya adalah pengendali
 Embedded board yang mengirim data kilang, bukan komputer biasa
@@ -1867,9 +1921,9 @@ Bentuk HIL adalah hasil pemilihan arsitektur (G1 dari Pedoman 3.3.1), bukan titi
 
 Sumber: [41], [42], [43]
 
-## Slide 67: Rincian fungsi tiap modul
+## Slide 69: Rincian fungsi tiap modul
 Lampiran Q
-Kembali: ← slide 14; daftar lampiran
+Kembali: ← slide 16; daftar lampiran
 
 | Modul | Fungsi | Masukan | Keluaran |
 |---|---|---|---|
@@ -1884,13 +1938,13 @@ Pembagian loop. Loop tekanan pc1–pc3 (konstanta waktu τ 0,92–1,19 s) dijala
 
 Sumber: [45], [36] Bab 6
 
-## Slide 68: Keterangan mengenai dua sebab menjauh dari optimum
+## Slide 70: Keterangan mengenai dua sebab menjauh dari optimum
 Lampiran R (1/2)
-Kembali: ← slide 2; daftar lampiran; bagian 2/2 →
+Kembali: ← slide 4; daftar lampiran; bagian 2/2 →
 Setpoint error
-Selisih antara setpoint dan nilai optimum yang sebenarnya, yang timbul karena gangguan, yaitu perubahan titik operasi kilang. Pada slide 2, gangguan ini disebut Sebab 1.
+Selisih antara setpoint dan nilai optimum yang sebenarnya, yang timbul karena gangguan, yaitu perubahan titik operasi kilang. Pada slide 4, gangguan ini disebut Sebab 1.
 Implementation error
-Selisih antara nilai aktual dan setpoint, yang timbul karena error pengukuran (noise) dan kendali yang kurang baik. Pada slide 2, keduanya disebut Sebab 2.
+Selisih antara nilai aktual dan setpoint, yang timbul karena error pengukuran (noise) dan kendali yang kurang baik. Pada slide 4, keduanya disebut Sebab 2.
 Yang dijumlahkan
 Persamaan 13 menjumlahkan kedua error pada variabel terkendali c. Karena kerugian biaya dihitung dari error total itu, angka kerugian tiap sebab tidak dapat langsung dijumlahkan.
 [Gambar: Kutipan halaman: Skogestad (2000), hlm. 495, subbab 5.2]
@@ -1900,9 +1954,9 @@ Persamaan 13 menjumlahkan kedua error pada variabel terkendali c. Karena kerugia
 
 Sumber: [1] hlm. 495–496
 
-## Slide 69: Keterangan mengenai isi implementation error
+## Slide 71: Keterangan mengenai isi implementation error
 Lampiran R (2/2)
-Kembali: ← slide 2; daftar lampiran
+Kembali: ← slide 4; daftar lampiran
 Dua bagian implementation error
 Govatsmark dan Skogestad (2005) menguraikannya menjadi error pengukuran (c − cm) dan error kendali (cm − cs).
 Kaitannya dengan alat uji
@@ -1914,9 +1968,9 @@ Aksi integral menghilangkan error kendali saat steady state, tetapi error itu te
 
 Sumber: [7] hlm. 2208
 
-## Slide 70: Keterangan mengenai derajat kebebasan dan komposisi
+## Slide 72: Keterangan mengenai derajat kebebasan dan komposisi
 Lampiran S
-Kembali: ← slide 2; ← slide 6; daftar lampiran
+Kembali: ← slide 8; daftar lampiran
 Komposisi adalah derajat kebebasan
 Jensen dan Skogestad (2006) mencatat 26 variabel manipulasi pada siklus MFC, dan sembilan di antaranya adalah komposisi tiga refrigeran.
 Alasan sering dianggap tetap
@@ -1932,9 +1986,9 @@ Kendali rasio FF-1/2/3 mengikuti jalur make-up itu, dan hasil simulasinya ada di
 
 Sumber: [22] subbab 3.1 dan 3.4; [23] hlm. 6658
 
-## Slide 71: Rincian pengaturan komposisi refrigeran
+## Slide 73: Rincian pengaturan komposisi refrigeran
 Lampiran T (1/2)
-Kembali: ← slide 6; ← slide 7; ← slide 23; daftar lampiran; bagian 2/2 →
+Kembali: ← slide 8; ← slide 9; ← slide 25; daftar lampiran; bagian 2/2 →
 Tiga kendali rasio make-up
 
 | Rasio | Aliran | Perintah |
@@ -1960,9 +2014,9 @@ Batas hasil: perhitungan steady state; tiap baris adalah skenario terpisah. Komp
 
 Sumber: simulasi model proses pada titik nominal; aliran make-up mengikuti P&ID
 
-## Slide 72: Keterangan mengenai kendali komposisi di kilang Sakhalin
+## Slide 74: Keterangan mengenai kendali komposisi di kilang Sakhalin
 Lampiran T (2/2)
-Kembali: ← slide 6; ← slide 23; daftar lampiran
+Kembali: ← slide 8; ← slide 25; daftar lampiran
 Praktik di industri
 Nemov (2018) melaporkan kendali inventori refrigeran campuran di kilang LNG Sakhalin dengan multivariable model-predictive control yang mengatur make-up tiap komponen.
 Hasilnya
@@ -1976,9 +2030,9 @@ Sakhalin mengatur inventori komponen dengan MPC, sedangkan proyek ini memakai ke
 
 Sumber: [33]
 
-## Slide 73: Keterangan mengenai besar noise dan jumlah pengukuran
+## Slide 75: Keterangan mengenai besar noise dan jumlah pengukuran
 Lampiran U (1/2)
-Kembali: ← slide 2; ← slide 8; daftar lampiran; bagian 2/2 →
+Kembali: ← slide 10; daftar lampiran; bagian 2/2 →
 Studi yang paling dekat
 Verheyleweghen dan Jäschke menerapkan SOC pada kilang LNG dengan siklus pendingin bertingkat, dalam bentuk simulasi dengan refrigeran komponen murni.
 Besar noise ditetapkan
@@ -1992,13 +2046,13 @@ Dari 49 calon pengukuran, dipilih delapan sebagai kompromi antara kerugian rata-
 
 Sumber: [24] naskah pracetak hlm. 20
 
-## Slide 74: Keterangan mengenai kurva kerugian pada studi LNG
+## Slide 76: Keterangan mengenai kurva kerugian pada studi LNG
 Lampiran U (2/2)
-Kembali: ← slide 2; ← slide 8; daftar lampiran
+Kembali: ← slide 4; ← slide 10; daftar lampiran
 Isi grafik
 Sumbu mendatar adalah jumlah pengukuran, sedangkan sumbu tegak adalah kerugian rata-rata. Kurvanya turun tajam di awal, lalu mendatar.
 Persamaan dengan hasil kami
-Kurva pada slide 8 juga turun tajam lalu mendatar. Bedanya, kurva studi itu menekuk di sekitar tiga pengukuran, sedangkan kurva kami di sekitar enam.
+Kurva pada slide 10 juga turun tajam lalu mendatar. Bedanya, kurva studi itu menekuk di sekitar tiga pengukuran, sedangkan kurva kami di sekitar enam.
 Yang tidak dapat dibandingkan
 Besar kerugiannya tidak dapat dibandingkan, karena kilang, refrigeran, dan satuannya berbeda.
 [Gambar: Kutipan halaman: Verheyleweghen dan Jäschke, naskah pracetak, hlm. 21, Gambar 6]
@@ -2006,9 +2060,9 @@ Besar kerugiannya tidak dapat dibandingkan, karena kilang, refrigeran, dan satua
 
 Sumber: [24] naskah pracetak hlm. 21
 
-## Slide 75: Rincian pemilihan 17 pengukuran
+## Slide 77: Rincian pemilihan 17 pengukuran
 Lampiran V
-Kembali: ← slide 8; daftar lampiran
+Kembali: ← slide 10; daftar lampiran
 
 | Kelompok | Pengukuran | Jumlah |
 |---|---|---|
@@ -2033,9 +2087,9 @@ Kerugiannya 4,36 dan 0,25 USD/jam untuk 6 pengukuran, sedangkan untuk 17 penguku
 
 Sumber: simulasi model proses pada titik nominal; metode [2], [4]; noise suhu 1 °C dari [24]
 
-## Slide 76: Keterangan mengenai self-optimizing control
+## Slide 78: Keterangan mengenai self-optimizing control
 Lampiran W (1/2)
-Kembali: ← slide 5; ← slide 8; daftar lampiran; bagian 2/2 →
+Kembali: ← slide 7; ← slide 10; daftar lampiran; bagian 2/2 →
 Definisi
 SOC tercapai bila setpoint yang konstan memberi kerugian yang masih dapat diterima, tanpa optimasi ulang saat gangguan terjadi.
 Dari pengukuran ke variabel c
@@ -2049,15 +2103,15 @@ H berukuran 4 × 17, dan board pengendali menghitung c tiap 1 s, lalu PI menjaga
 
 Sumber: [1] hlm. 488; [4] hlm. 142
 
-## Slide 77: Keterangan mengenai perhitungan kerugian
+## Slide 79: Keterangan mengenai perhitungan kerugian
 Lampiran W (2/2)
-Kembali: ← slide 2; ← slide 5; ← slide 8; daftar lampiran
+Kembali: ← slide 4; ← slide 7; ← slide 10; daftar lampiran
 Metode lokal eksak
 Halvorsen dkk. (2003) menghitung kerugian dari dua sumber: gangguan (Md) dan error implementasi (Mn). Keduanya masuk ke matriks M.
 Dua ukuran kerugian
 Makalah memberi kerugian terburuk, yaitu ½ σ̄(M)². Grafik di Lampiran V memakai kerugian rata-rata, yaitu ½ jumlah kuadrat elemen M, dengan anggapan gangguan dan noise berdistribusi normal.
 Batasnya
-Perhitungan ini berlaku di sekitar titik operasi. Angka 0,65; 281,4; dan 417,2 USD/jam pada slide 23 dihitung dengan model nonlinier penuh.
+Perhitungan ini berlaku di sekitar titik operasi. Angka 0,65; 281,4; dan 417,2 USD/jam pada slide 25 dihitung dengan model nonlinier penuh.
 [Gambar: Kutipan halaman: Halvorsen dkk. (2003), hlm. 3279, pers. 38–42]
 [2] Halvorsen dkk. (2003), hlm. 3279, pers. 38–42 Buka sumber
 [Gambar: Kutipan halaman: Halvorsen dkk. (2003), hlm. 3279, subbab 5.1]
@@ -2065,9 +2119,9 @@ Perhitungan ini berlaku di sekitar titik operasi. Angka 0,65; 281,4; dan 417,2 U
 
 Sumber: [2] hlm. 3279; kerugian rata-rata [24]
 
-## Slide 78: Rincian pasangan kendali lapisan c = Hy
+## Slide 80: Rincian pasangan kendali lapisan c = Hy
 Lampiran X (1/2)
-Kembali: ← slide 8; ← slide 24; daftar lampiran; bagian 2/2 →
+Kembali: ← slide 10; ← slide 26; daftar lampiran; bagian 2/2 →
 
 | Variabel | Pengukuran wakil | Perintah | RGA |
 |---|---|---|---|
@@ -2094,9 +2148,9 @@ Bila interaksinya terlalu besar: kedua loop dibuat berbeda kecepatan, atau perin
 
 Sumber: analisis steady state model proses pada titik nominal daerah R1; aturan RGA dan indeks Niederlinski dari [12]
 
-## Slide 79: Keterangan mengenai lapisan kendali
+## Slide 81: Keterangan mengenai lapisan kendali
 Lampiran X (2/2)
-Kembali: ← slide 8; ← slide 24; daftar lampiran
+Kembali: ← slide 10; ← slide 26; daftar lampiran
 Susunan bertingkat
 Skogestad (2004) membagi kendali pabrik menurut skala waktu. Lapisan atas mengubah setpoint, sedangkan lapisan bawah menjaga proses di setpoint itu.
 Posisi struktur yang diuji
@@ -2110,9 +2164,9 @@ Lapisan atas disetel lebih lambat daripada loop di bawahnya agar tidak saling me
 
 Sumber: [3] hlm. 220; [13] hlm. 9
 
-## Slide 80: Keterangan mengenai daerah batas aktif
+## Slide 82: Keterangan mengenai daerah batas aktif
 Lampiran Y (1/2)
-Kembali: ← slide 8; ← slide 24; daftar lampiran; bagian 2/2 →
+Kembali: ← slide 10; ← slide 26; daftar lampiran; bagian 2/2 →
 Batas aktif dapat berubah
 Jacobsen dan Skogestad (2011) menegaskan bahwa batas aktif perlu diketahui sebagai fungsi gangguan. Bila variabel yang dikendalikan menjadi batas di daerah sebelah, struktur kendalinya mungkin harus diganti.
 Peta daerah
@@ -2126,9 +2180,9 @@ Dari 33 kasus gangguan, 20 kasus berada di daerah R1 dan 3 kasus di R2, dengan s
 
 Sumber: [5] hlm. 11226 dan 11232
 
-## Slide 81: Rincian rancangan perpindahan daerah operasi
+## Slide 83: Rincian rancangan perpindahan daerah operasi
 Lampiran Y (2/2)
-Kembali: ← slide 8; ← slide 24; daftar lampiran
+Kembali: ← slide 10; ← slide 26; daftar lampiran
 
 | Unsur | Rancangan | Verifikasi |
 |---|---|---|
@@ -2146,9 +2200,9 @@ Letak R2: ketiga kasusnya muncul pada laju gas −3% dan air laut +3 K, di luar 
 
 Sumber: rancangan sistem kendali; daerah R1 dan R2 dari simulasi model proses; dasar pustaka di Lampiran AI
 
-## Slide 82: Rincian perbandingan metode kendali
+## Slide 84: Rincian perbandingan metode kendali
 Lampiran Z (1/3)
-Kembali: ← slide 5; daftar lampiran; bagian 2/3 →
+Kembali: ← slide 7; daftar lampiran; bagian 2/3 →
 
 | Metode | Cara kerja | Kekuatan | Keterbatasan untuk proyek ini | Rujukan |
 |---|---|---|---|---|
@@ -2165,9 +2219,9 @@ Dalam pengelompokan [8], SOC juga termasuk optimasi lewat umpan balik; modelnya 
 
 Sumber: sintesis tim dari pustaka pada kolom Rujukan; halaman aslinya ada di dua slide berikutnya
 
-## Slide 83: Keterangan mengenai real-time optimization
+## Slide 85: Keterangan mengenai real-time optimization
 Lampiran Z (2/3)
-Kembali: ← slide 5; daftar lampiran; bagian 3/3 →
+Kembali: ← slide 7; daftar lampiran; bagian 3/3 →
 Salah satu kendala RTO
 Krishnamoorthy dan Skogestad (2022), dengan mengutip Darby dkk. (2011), menyebut waktu tunggu steady state sebagai salah satu pembatas mendasar RTO.
 Kondisi tanpa RTO
@@ -2183,9 +2237,9 @@ Kesimpulan kedua hanya berlaku bila batas aktifnya tetap. Karena itu, perpindaha
 
 Sumber: [8] hlm. 2; [3] hlm. 230
 
-## Slide 84: Keterangan mengenai MPC dan reinforcement learning
+## Slide 86: Keterangan mengenai MPC dan reinforcement learning
 Lampiran Z (3/3)
-Kembali: ← slide 5; daftar lampiran
+Kembali: ← slide 7; daftar lampiran
 MPC
 Skogestad (2004) menganjurkan pengendali multivariabel seperti MPC bila batas aktifnya dapat berubah, dan itulah keunggulan MPC atas SOC.
 Economic MPC
@@ -2201,9 +2255,9 @@ Devarakonda dkk. (2025) menyebut kebutuhan data yang besar sebagai tantangan yan
 
 Sumber: [3] hlm. 229; [9] hlm. 4 pada berkas artikel; [10] subbab 5.2
 
-## Slide 85: Keterangan mengenai aturan penyetelan PI
+## Slide 87: Keterangan mengenai aturan penyetelan PI
 Lampiran AA
-Kembali: ← slide 8; ← slide 17; daftar lampiran
+Kembali: ← slide 10; ← slide 19; daftar lampiran
 Aturan SIMC
 Parameter PI dihitung dari gain k, konstanta waktu τ₁, dan waktu tunda θ. Satu-satunya parameter yang dipilih sendiri adalah τc, yaitu kecepatan respons yang diinginkan.
 Pilihan τc
@@ -2217,9 +2271,9 @@ Waktu tunda rantai sinyal ikut dihitung: θeff = θ + 0,13 s. Dengan begitu, pen
 
 Sumber: [6] hlm. 296
 
-## Slide 86: Rincian respons suhu LNG pada simulasi
+## Slide 88: Rincian respons suhu LNG pada simulasi
 Lampiran AB (1/2)
-Kembali: ← slide 19; daftar lampiran; bagian 2/2 →
+Kembali: ← slide 21; daftar lampiran; bagian 2/2 →
 [Grafik, x: y]
 - setpoint turun 1 K: -10: -155.4; -6: -155.4; -2: -155.4; 2: -155.407; 6: -155.525; 10: -155.782; 14: -156.044; 18: -156.222; 22: -156.32; 26: -156.362; 30: -156.374; 34: -156.37; 38: -156.36; 42: -156.349; 46: -156.34; 50: -156.333; 54: -156.328; 58: -156.326; 62: -156.326; 66: -156.327; 70: -156.329; 74: -156.332; 78: -156.336; 82: -156.34; 86: -156.344; 90: -156.348; 94: -156.352; 98: -156.357; 102: -156.362; 106: -156.366; 110: -156.371; 114: -156.375; 118: -156.379
 - gas umpan naik 3%: -10: -155.4; -6: -155.4; -2: -155.4; 2: -155.359; 6: -155.326; 10: -155.295; 14: -155.271; 18: -155.256; 22: -155.252; 26: -155.255; 30: -155.263; 34: -155.274; 38: -155.287; 42: -155.299; 46: -155.31; 50: -155.319; 54: -155.327; 58: -155.333; 62: -155.338; 66: -155.343; 70: -155.347; 74: -155.35; 78: -155.353; 82: -155.356; 86: -155.358; 90: -155.361; 94: -155.364; 98: -155.367; 102: -155.37; 106: -155.373; 110: -155.376; 114: -155.379; 118: -155.382
@@ -2247,9 +2301,9 @@ Batas: satu loop, tanpa noise saluran analog. Grafik bawah memperbesar detik ke-
 
 Sumber: simulasi model kilang di alat uji, satu loop suhu LNG, tanpa perangkat keras
 
-## Slide 87: Keterangan mengenai respons kilang LNG skala kecil
+## Slide 89: Keterangan mengenai respons kilang LNG skala kecil
 Lampiran AB (2/2)
-Kembali: ← slide 19; daftar lampiran
+Kembali: ← slide 21; daftar lampiran
 Pembanding dari pustaka
 He dan Ju (2016) menyimulasikan kilang LNG kecil dengan refrigeran campuran. Gangguannya antara lain suhu, komposisi, tekanan, dan laju gas alam, serta suhu pendingin.
 Temuannya
@@ -2263,9 +2317,9 @@ Hasil dinamiknya dibandingkan dengan simulasi steady state. Cara yang sama dipak
 
 Sumber: [32], abstrak dan kutipan pada halaman artikel
 
-## Slide 88: Rincian pemeriksaan model proses
+## Slide 90: Rincian pemeriksaan model proses
 Lampiran AC (1/3)
-Kembali: ← slide 4; ← slide 7; ← slide 22; ← slide 23; daftar lampiran; bagian 2/3 →
+Kembali: ← slide 6; ← slide 9; ← slide 24; ← slide 25; daftar lampiran; bagian 2/3 →
 
 | Pemeriksaan | Hasil | Kesimpulan |
 |---|---|---|
@@ -2282,9 +2336,9 @@ Pekerjaan B400: lima loop di model dinamik merespons 6 sampai 67 kali lebih cepa
 
 Sumber: simulasi model proses; pembanding [25] hlm. 46, [22]; persamaan keadaan GERG-2008
 
-## Slide 89: Keterangan mengenai acuan pemeriksaan model
+## Slide 91: Keterangan mengenai acuan pemeriksaan model
 Lampiran AC (2/3)
-Kembali: ← slide 7; ← slide 23; daftar lampiran; bagian 3/3 →
+Kembali: ← slide 9; ← slide 25; daftar lampiran; bagian 3/3 →
 Angka pembanding
 Tesis Verheyleweghen (2015) mencantumkan COP 1,342 untuk operasi nominal dan 1,629 untuk COP maksimum. Program kami menghitung ulang siklus yang sama dan memperoleh 1,3419 dan 1,6290.
 Penilaian ahli
@@ -2296,9 +2350,9 @@ Sargent (2015) menjelaskan face validation, yaitu penilaian ahli atas model kons
 
 Sumber: [25] hlm. 46; [21] hlm. 1734
 
-## Slide 90: Keterangan mengenai data ukur pada unit LNG kecil
+## Slide 92: Keterangan mengenai data ukur pada unit LNG kecil
 Lampiran AC (3/3)
-Kembali: ← slide 7; ← slide 23; daftar lampiran
+Kembali: ← slide 9; ← slide 25; daftar lampiran
 Contoh bila data tersedia
 Nekså dkk. (2010) membandingkan simulasi dengan pengukuran pada Mini-LNG, unit pencairan ulang gas, dan gambarnya dimuat kembali oleh Leguizamón Robayo (2016).
 Unitnya pernah diuji
@@ -2312,9 +2366,9 @@ Pemeriksaan serupa memerlukan data suhu, tekanan, dan laju alir di titik yang sa
 
 Sumber: [30] Gambar 5.1; [31] abstrak
 
-## Slide 91: Keterangan mengenai data publik kilang Hammerfest
+## Slide 93: Keterangan mengenai data publik kilang Hammerfest
 Lampiran AD (1/2)
-Kembali: ← slide 4; ← slide 7; ← slide 12; daftar lampiran; bagian 2/2 →
+Kembali: ← slide 2; ← slide 6; ← slide 9; ← slide 14; daftar lampiran; bagian 2/2 →
 Data yang dipublikasikan pemasok
 Linde merancang proses MFC di kilang ini. Brosurnya mencantumkan kapasitas 4,3 juta ton LNG per tahun, pendinginan langsung dengan air laut, dan konsumsi energi 243 kWh per ton LNG.
 Pemakaiannya
@@ -2326,9 +2380,9 @@ Brosur tidak memuat suhu, tekanan, atau laju alir tiap aliran.
 
 Sumber: [26] hlm. 12
 
-## Slide 92: Keterangan mengenai air laut pendingin
+## Slide 94: Keterangan mengenai air laut pendingin
 Lampiran AD (2/2)
-Kembali: ← slide 7; ← slide 12; daftar lampiran
+Kembali: ← slide 9; ← slide 14; daftar lampiran
 Asal air pendingin
 Air laut diambil dari kedalaman 80 m di dekat Melkøya melalui terowongan.
 Suhunya
@@ -2344,9 +2398,9 @@ Rentang S43 adalah skenario uji, bukan catatan musiman, dan batas bawahnya mengi
 
 Sumber: [27] hlm. 107; [28] hlm. 4
 
-## Slide 93: Rincian asal angka latar
+## Slide 95: Rincian asal angka latar
 Lampiran AE
-Kembali: ← slide 23; daftar lampiran
+Kembali: ← slide 25; daftar lampiran
 
 | Angka | Nilai | Asal | Pengaruh pada biaya |
 |---|---|---|---|
@@ -2360,13 +2414,13 @@ Kembali: ← slide 23; daftar lampiran
 | Suhu air laut | 6–9 °C | skenario uji (Lampiran AD) | menentukan kasus terburuk |
 | Error pengukuran TLNG | 0,4 K dan 0,6 K | dua tingkat untuk analisis sensitivitas | 281,4 dan 417,2 USD/jam |
 
-Harga bahan bakar dan emisi memengaruhi besar biaya dalam USD, tetapi tidak menentukan kelulusan alat uji. Karena itu, kerugian ekonomi tidak dijadikan spesifikasi (slide 9).
+Harga bahan bakar dan emisi memengaruhi besar biaya dalam USD, tetapi tidak menentukan kelulusan alat uji. Karena itu, kerugian ekonomi tidak dijadikan spesifikasi (slide 11).
 
 Sumber: lihat kolom Asal
 
-## Slide 94: Keterangan mengenai instrumen ukur kompresor
+## Slide 96: Keterangan mengenai instrumen ukur kompresor
 Lampiran AF
-Kembali: ← slide 8; daftar lampiran
+Kembali: ← slide 10; daftar lampiran
 Contoh instrumen bawaan
 Manual kompresor ulir Copeland menyebut empat transduser tekanan dan empat pembacaan suhu untuk pengendalinya, termasuk tekanan dan suhu di sisi isap dan sisi keluar.
 Kaitannya dengan 17 pengukuran
@@ -2382,13 +2436,13 @@ Manual tidak mencantumkan akurasi sensornya. Batas S07 adalah nilai rancangan, d
 
 Sumber: [34] hlm. 3–9
 
-## Slide 95: Keterangan mengenai HIL pada sistem pendingin besar
+## Slide 97: Keterangan mengenai HIL pada sistem pendingin besar
 Lampiran AG (1/4)
-Kembali: ← slide 6; daftar lampiran; bagian 2/4 →
+Kembali: ← slide 8; daftar lampiran; bagian 2/4 →
 Kasus yang paling mirip
 Li dkk. (2025) membuat alat uji HIL untuk refrigerator helium skala besar, dengan proses yang disimulasikan dan PLC sungguhan sebagai pengendalinya.
 Kesamaan susunan
-Model proses, antarmuka I/O fisik, dan pengendali fisik terhubung dalam satu loop, dan susunan ini sama dengan arsitektur A3 pada slide 13.
+Model proses, antarmuka I/O fisik, dan pengendali fisik terhubung dalam satu loop, dan susunan ini sama dengan arsitektur A3 pada slide 15.
 Perbedaan
 Li dkk. memakai PLC dan perangkat National Instruments, sedangkan alat uji ini memakai dua embedded board.
 [Gambar: Kutipan halaman: Li dkk. (2025), hlm. 4, Gambar 2]
@@ -2398,15 +2452,15 @@ Li dkk. memakai PLC dan perangkat National Instruments, sedangkan alat uji ini m
 
 Sumber: [19] hlm. 4–5
 
-## Slide 96: Keterangan mengenai selisih simulasi dan HIL
+## Slide 98: Keterangan mengenai selisih simulasi dan HIL
 Lampiran AG (2/4)
-Kembali: ← slide 6; daftar lampiran; bagian 3/4 →
+Kembali: ← slide 8; daftar lampiran; bagian 3/4 →
 Isi pengujian
 Haggag dkk. (2023) menguji kendali pendingin udara dengan dua pengendali yang saling terhubung, yaitu satu menjalankan model dan satu lagi menjalankan logika kendali.
 Hasil yang relevan
 Suhu ruang pada HIL sedikit berbeda dari simulasi. Menurut penulis, penyebabnya adalah solver numerik yang berbeda dan keterbatasan perangkat lunak, dan model di HIL juga lebih sederhana.
 Pada alat uji ini
-Selisih HIL dan simulasi belum tentu berasal dari sinyal fisik. Karena itu, pembanding utamanya adalah uji tanpa gangguan di perangkat yang sama (slide 41).
+Selisih HIL dan simulasi belum tentu berasal dari sinyal fisik. Karena itu, pembanding utamanya adalah uji tanpa gangguan di perangkat yang sama (slide 43).
 [Gambar: Kutipan halaman: Haggag dkk. (2023), Gambar 4]
 [20] Haggag dkk. (2023), Gambar 4 Buka sumber
 [Gambar: Kutipan halaman: Haggag dkk. (2023), Gambar 5]
@@ -2414,9 +2468,9 @@ Selisih HIL dan simulasi belum tentu berasal dari sinyal fisik. Karena itu, pemb
 
 Sumber: [20] Gambar 4 dan 5
 
-## Slide 97: Keterangan mengenai injeksi gangguan sinyal
+## Slide 99: Keterangan mengenai injeksi gangguan sinyal
 Lampiran AG (3/4)
-Kembali: ← slide 6; daftar lampiran; bagian 4/4 →
+Kembali: ← slide 8; daftar lampiran; bagian 4/4 →
 Cara uji yang sama
 Short dkk. (2015) menjalankan percobaan tanpa gangguan, lalu mengulanginya dengan gangguan yang disuntikkan ke jalur komunikasi. Kinerjanya dinyatakan sebagai rasio integral of squared error (ISE).
 Hasil
@@ -2432,9 +2486,9 @@ Alat uji ini memakai pola yang sama: satu uji tanpa gangguan sebagai acuan, lalu
 
 Sumber: [17] hlm. 871–873
 
-## Slide 98: Keterangan mengenai HIL pada industri proses
+## Slide 100: Keterangan mengenai HIL pada industri proses
 Lampiran AG (4/4)
-Kembali: ← slide 6; daftar lampiran
+Kembali: ← slide 8; daftar lampiran
 Skala industri
 Gao dkk. (2016) memakai sistem HIL industri proses yang menghubungkan model kolom distilasi dengan DCS Siemens PCS 7.
 Kesamaan
@@ -2446,9 +2500,9 @@ Alat uji ini mengambil susunan yang sama pada skala meja, dengan sinyal analog u
 
 Sumber: [18] hlm. 5, Gambar 2
 
-## Slide 99: Rincian hubungan error sinyal dan suhu LNG
+## Slide 101: Rincian hubungan error sinyal dan suhu LNG
 Lampiran AH
-Kembali: ← slide 17; ← slide 23; daftar lampiran
+Kembali: ← slide 19; ← slide 25; daftar lampiran
 
 | Error pada saluran TLNG | % rentang | Tegangan | Suhu | Arti |
 |---|---|---|---|---|
@@ -2465,9 +2519,9 @@ Status angka: 3,24 mV dihitung dari datasheet, sedangkan nilai terukurnya dipero
 
 Sumber: perhitungan rancangan; rentang TLNG −165 sampai −145 °C dipetakan ke 0–3 V
 
-## Slide 100: Keterangan mengenai RGA dan indeks Niederlinski
+## Slide 102: Keterangan mengenai RGA dan indeks Niederlinski
 Lampiran AI (1/3)
-Kembali: ← slide 8; daftar lampiran; bagian 2/3 →
+Kembali: ← slide 10; daftar lampiran; bagian 2/3 →
 Aturan yang dipakai
 Pasangan dengan RGA atau indeks Niederlinski negatif pada steady state dihindari. Semua pasangan di Lampiran X bernilai positif.
 Batas berlakunya
@@ -2485,9 +2539,9 @@ Skogestad (2023) menganjurkan decoupling atau kendali multivariabel seperti MPC.
 
 Sumber: [12] hlm. 2 dan lembar presentasi 9; [13] hlm. 9
 
-## Slide 101: Keterangan mengenai perpindahan daerah
+## Slide 103: Keterangan mengenai perpindahan daerah
 Lampiran AI (2/3)
-Kembali: ← slide 24; daftar lampiran; bagian 3/3 →
+Kembali: ← slide 26; daftar lampiran; bagian 3/3 →
 Berganti variabel terkendali
 Krishnamoorthy dan Skogestad (2020) memakai selector untuk berganti variabel terkendali saat batas aktif berubah. Alat uji ini memilih daerah dari peta gangguan, sehingga petanya harus diperiksa di B400.
 Konfirmasi dan dwell time
@@ -2503,9 +2557,9 @@ Skogestad (2023) menyamakan keluaran pengendali baru dengan perintah terakhir pa
 
 Sumber: [14] hlm. 1; [15] hlm. 263; [13] hlm. 43
 
-## Slide 102: Keterangan mengenai tabel setpoint
+## Slide 104: Keterangan mengenai tabel setpoint
 Lampiran AI (3/3)
-Kembali: ← slide 5; daftar lampiran
+Kembali: ← slide 7; daftar lampiran
 Contoh pemakaian
 Ham dkk. (2026) menghitung setpoint hemat energi untuk pendingin pusat data sebelum operasi, lalu menyimpannya di tabel dengan indeks beban dan suhu bola basah udara luar.
 Syarat tabel memadai
@@ -2517,9 +2571,9 @@ Pada laju gas dan suhu air laut yang sama, komposisi gas dapat berbeda, sedangka
 
 Sumber: [16] hlm. 2
 
-## Slide 103: Rincian deteksi kabel analog putus
+## Slide 105: Rincian deteksi kabel analog putus
 Lampiran AJ (1/3)
-Kembali: ← slide 15; ← slide 17; ← slide 19; daftar lampiran; bagian 2/3 →
+Kembali: ← slide 17; ← slide 19; ← slide 21; daftar lampiran; bagian 2/3 →
 DAC MCP4725
 Buffer MCP6002
 Kabel 1 m, sakelar putus
@@ -2553,9 +2607,9 @@ Selama tegangan naik, bacaan masih tampak wajar, sehingga BACKUP menahan perinta
 
 Sumber: perhitungan rancangan; [47] hlm. 5, [49] hlm. 2; batas S06 ≤ 300 ms
 
-## Slide 104: Keterangan mengenai dasar deteksi kabel putus
+## Slide 106: Keterangan mengenai dasar deteksi kabel putus
 Lampiran AJ (2/3)
-Kembali: ← slide 15; ← slide 17; daftar lampiran; bagian 3/3 →
+Kembali: ← slide 17; ← slide 19; daftar lampiran; bagian 3/3 →
 Rentang diagnostik
 Pada loop 4–20 mA, NAMUR NE43 memisahkan sinyal pengukuran (3,8–20,5 mA) dari tanda kegagalan (di bawah 3,6 atau di atas 21 mA). Alat uji ini memakai prinsip yang sama pada tegangan: 0–3,0 V untuk pengukuran, di atas 3,05 V berarti kabel putus.
 Kemampuan buffer
@@ -2574,9 +2628,9 @@ Bias +5% (150 mV) dapat melewati ambang 3,05 V bila sinyal di atas 2,90 V, jadi 
 
 Sumber: [50] hlm. 27; [47] hlm. 5; [49] hlm. 2
 
-## Slide 105: Rincian keluaran pada mode FAULT
+## Slide 107: Rincian keluaran pada mode FAULT
 Lampiran AJ (3/3)
-Kembali: ← slide 15; daftar lampiran
+Kembali: ← slide 17; daftar lampiran
 
 | Sinyal | Perilaku pada FAULT |
 |---|---|
@@ -2594,11 +2648,11 @@ BACKUP menahan perintah paling lama 10 s. Setelah itu, perintah lama tidak lagi 
 [Gambar: Kutipan halaman: MCP4725, hlm. 20]
 [48] MCP4725, hlm. 20 Buka sumber
 
-Sumber: usulan rancangan B400; [48] hlm. 20; state diagram di slide 15
+Sumber: usulan rancangan B400; [48] hlm. 20; state diagram di slide 17
 
-## Slide 106: Rincian INL DAC dan kalibrasi
+## Slide 108: Rincian INL DAC dan kalibrasi
 Lampiran AK (1/2)
-Kembali: ← slide 17; daftar lampiran; bagian 2/2 →
+Kembali: ← slide 19; daftar lampiran; bagian 2/2 →
 Dua jenis ketidaklinearan
 DNL adalah selisih antar kode yang berdekatan, sedangkan INL adalah simpangan kurva dari garis lurus. INL MCP4725 paling besar 14,5 LSB atau 11,68 mV. Kalibrasi 11 titik mengurangi simpangan yang berubah perlahan, sedangkan sisanya diketahui setelah titik sela di antara titik kalibrasi diukur.
 
@@ -2616,9 +2670,9 @@ Selain 11 titik kalibrasi, 10 titik sela dari 0,15 sampai 2,85 V diukur dengan m
 
 Sumber: [48] hlm. 3; [47] hlm. 5; perhitungan rancangan
 
-## Slide 107: Rincian jadwal hitungan kedua board
+## Slide 109: Rincian jadwal hitungan kedua board
 Lampiran AK (2/2)
-Kembali: ← slide 19; daftar lampiran
+Kembali: ← slide 21; daftar lampiran
 
 | ID | Yang diukur | Batas |
 |---|---|---|
@@ -2637,11 +2691,11 @@ Arti hasil uji itu
 Uji pihak lain pada Jetson Orin Nano Super dengan beban penuh selama 30 s memberi rerata latensi penjadwalan 8–21 µs dan maksimum 1.909 µs pada kernel standar. Nilai maksimum itu 3,8% dari 50 ms, tetapi sudah 38% dari jatah hitung 5 ms.
 Di alat ini, periode dan waktu hitung diukur bersama selama 1 jam. Kernel PREEMPT_RT menjadi pilihan bila maksimumnya mengganggu S01 atau S39.
 
-Sumber: anggaran waktu di slide 17; [54]; spesifikasi S01–S05 dan S39
+Sumber: anggaran waktu di slide 19; [54]; spesifikasi S01–S05 dan S39
 
-## Slide 108: Keterangan mengenai ketelitian sensor suhu LNG
+## Slide 110: Keterangan mengenai ketelitian sensor suhu LNG
 Lampiran AL
-Kembali: ← slide 23; daftar lampiran
+Kembali: ← slide 25; daftar lampiran
 Error 0,4 K adalah skenario
 Analisis kerugian memakai dua tingkat error TLNG, 0,4 dan 0,6 K, untuk melihat kepekaan biaya. Keduanya tidak diambil dari datasheet sensor tertentu.
 Toleransi sensor industri
@@ -2655,9 +2709,9 @@ Laboratorium NIST mengalibrasi termometer platinum industri pada −196 °C deng
 
 Sumber: [51] hlm. 9; [52]
 
-## Slide 109: Rincian harga dan pembanding board kilang
+## Slide 111: Rincian harga dan pembanding board kilang
 Lampiran AM
-Kembali: ← slide 16; ← slide 18; daftar lampiran
+Kembali: ← slide 18; ← slide 20; daftar lampiran
 
 |  | Jetson Orin Nano Super | Raspberry Pi 5, 8 GB | Raspberry Pi 3 Model B |
 |---|---|---|---|
@@ -2675,9 +2729,9 @@ Model hanya memakai CPU, sehingga GPU Jetson tidak memberi manfaat, sedangkan ha
 
 Sumber: Tokopedia, 30 Des. 2026 (tautan di Lampiran O); [55]; uji kecepatan model di komputer x86
 
-## Slide 110: Rincian separuh dan dua kali nilai TA, wajib lulus
+## Slide 112: Rincian separuh dan dua kali nilai TA, wajib lulus
 Lampiran AN (1/3)
-Kembali: ← slide 10; daftar lampiran; bagian 2/3 →
+Kembali: ← slide 12; daftar lampiran; bagian 2/3 →
 
 | ID | Separuh | Akibat | Nilai TA | Dua kali | Akibat |
 |---|---|---|---|---|---|
@@ -2694,9 +2748,9 @@ Aturan penilaian: alat dinilai terhadap kolom TA, dan nilai ukurnya tetap dilapo
 
 Sumber: perhitungan dari B200 dan rancangan B300; nilai TA ditetapkan dengan alasan di Lampiran E
 
-## Slide 111: Rincian separuh dan dua kali nilai TA, kinerja
+## Slide 113: Rincian separuh dan dua kali nilai TA, kinerja
 Lampiran AN (2/3)
-Kembali: ← slide 10; daftar lampiran; bagian 3/3 →
+Kembali: ← slide 12; daftar lampiran; bagian 3/3 →
 
 | ID | Separuh | Akibat | Nilai TA | Dua kali | Akibat |
 |---|---|---|---|---|---|
@@ -2713,9 +2767,9 @@ Kembali: ← slide 10; daftar lampiran; bagian 3/3 →
 
 Sumber: perhitungan dari B200 dan rancangan B300; nilai TA ditetapkan dengan alasan di Lampiran E
 
-## Slide 112: Rincian overshoot, indeks biaya, dan durasi uji
+## Slide 114: Rincian overshoot, indeks biaya, dan durasi uji
 Lampiran AN (3/3)
-Kembali: ← slide 10; daftar lampiran
+Kembali: ← slide 12; daftar lampiran
 [Grafik, x: y]
 - θ −20%: 0: 0; 0.6: 0; 1.2: 24.8163; 1.8: 60.058; 2.4: 83.6996; 3: 94.5016; 3.6: 97.4191; 4.2: 97.1345; 4.8: 96.3075; 5.4: 95.907; 6: 96.0094; 6.6: 96.4019; 7.2: 96.8787; 7.8: 97.3243; 8.4: 97.6999; 9: 98.0078; 9.6: 98.263; 10.2: 98.4799; 10.8: 98.6681; 11.4: 98.8334; 12: 98.9788; 12.6: 99.1067; 13.2: 99.2188; 13.8: 99.3169; 14.4: 99.4027; 15: 99.4777; 15.6: 99.5432
 - θ nominal: 0: 0; 0.6: 0; 1.2: 12.5439; 1.8: 48.9563; 2.4: 81.184; 3: 99.8686; 3.6: 106.072; 4.2: 104.7; 4.8: 100.689; 5.4: 97.19; 6: 95.3917; 6.6: 95.1745; 7.2: 95.8824; 7.8: 96.8648; 8.4: 97.7151; 9: 98.2871; 9.6: 98.6062; 10.2: 98.7666; 10.8: 98.8597; 11.4: 98.9431; 12: 99.0392; 12.6: 99.1472; 13.2: 99.2572; 13.8: 99.3595; 14.4: 99.4484; 15: 99.5229; 15.6: 99.5848
@@ -2740,9 +2794,9 @@ S12 dan urutan frame hilang
 
 Sumber: perhitungan satu loop dengan aturan SIMC [6]; [53]; J* dari Lampiran A
 
-## Slide 113: Rincian hitungan biaya nominal dan harga pembanding
+## Slide 115: Rincian hitungan biaya nominal dan harga pembanding
 Lampiran AO (1/2)
-Kembali: ← slide 23; daftar lampiran; bagian 2/2 →
+Kembali: ← slide 25; daftar lampiran; bagian 2/2 →
 Dari daya poros ke USD per jam
 
 | Tahap | Hitungan | Hasil |
@@ -2772,9 +2826,9 @@ Selisih biaya 135,8 USD/jam antara error 0,4 K dan 0,6 K menjadi 1,09 juta USD p
 
 Sumber: model proses; [64] Tabel 1; [62], [63], [65]
 
-## Slide 114: Rincian lingkup biaya dan titik impas
+## Slide 116: Rincian lingkup biaya dan titik impas
 Lampiran AO (2/2)
-Kembali: ← slide 18; ← slide 23; daftar lampiran
+Kembali: ← slide 20; ← slide 25; daftar lampiran
 Lingkup biaya
 
 | Lingkup | Dokumen B100 | Harga dan WBS B300 |
@@ -2804,9 +2858,9 @@ Harga energi Rp1 juta per MWh setara Rp1.000 per kWh, dekat dengan tarif industr
 
 Sumber: dokumen B100, Subbab 2.3 (Tabel 9–11); [66]; harga toko di Lampiran O
 
-## Slide 115: Rincian hari libur 2027 dan jadwal pembelian
+## Slide 117: Rincian hari libur 2027 dan jadwal pembelian
 Lampiran AP
-Kembali: ← slide 18; ← slide 19; ← slide 21; ← slide 22; daftar lampiran
+Kembali: ← slide 20; ← slide 21; ← slide 23; ← slide 24; daftar lampiran
 
 | Hari libur dan cuti bersama | Minggu | Kegiatan yang terkena | Pengaturan |
 |---|---|---|---|
@@ -2822,3 +2876,25 @@ Toko dan kurir
 Pada Lebaran 2026 sebagian kurir libur antara 20 dan 24 Maret, lalu sebagian besar layanan normal lagi mulai 25 Maret [67]. Karena itu, tidak ada pembelian penting yang dijadwalkan pada 1–19 Mar. 2027.
 
 Sumber: [40]; [67]; WBS B300 (Lampiran C15–C16); W1 dihitung mulai 18 Jan. 2027
+
+## Slide 118: Keterangan mengenai sumber latar belakang
+Lampiran AQ
+Kembali: ← slide 2; ← slide 3; daftar lampiran
+[68] Equinor, “Snøhvit”, diakses 30 Des. 2026 (mulai berproduksi Agustus 2007, pipa 143 km, sekitar 5% ekspor gas Norwegia, 6,5 juta rumah tangga). Buka sumber
+[69] Statoil, berita produksi pertama Snøhvit, 21 Sep. 2007 (suhu −163 °C). Buka sumber
+[70] Store norske leksikon, “Equinor” (saham negara 67%, kantor pusat Stavanger, nama Equinor sejak 2018). Buka sumber
+[71] Astrimar, API 17 Technology Readiness Level Ladder (skala 0–7 industri migas bawah laut). Buka sumber
+[72] US Department of Energy, EERE R 540.112-02, Technology Readiness Levels (skala 1–9; TRL 4 diuji di lab). Buka sumber
+[73] R. Dirza, curriculum vitae di situs pribadi. Buka sumber
+[74] R. Dirza, Coordinated Feedback-optimizing Control for Large Scale Processes, disertasi, NTNU, Juni 2024. Buka sumber
+[75] S. Skogestad, daftar lulusan doktor dengan tempat kerjanya, NTNU. Buka sumber
+Dua skala TRL
+Skala [71] berhenti di 7, sedangkan skala [72] sampai 9. TRL 4 pada B200 memakai arti di [72]. Pada skala [71], alat uji lab setara tingkat 2.
+[Gambar: Kutipan halaman: API 17 TRL Ladder, TRL 7 ditandai]
+[71] API 17 TRL Ladder
+[Gambar: Kutipan halaman: sampul disertasi R. Dirza, NTNU 2024]
+[74] Sampul disertasi, Juni 2024
+[Gambar: Kutipan halaman: daftar lulusan doktor S. Skogestad]
+[75] Tempat kerja lulusan ditulis di dalam kurung: Equinor
+
+Sumber: tautan di tiap entri; [73] dibuka 30 Des. 2026
