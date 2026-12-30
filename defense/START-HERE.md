@@ -35,6 +35,7 @@ How to teach:
 | For | File |
 |---|---|
 | Everything, taught from zero (main study text) | `defense/text/modul-sidang.md`; with pictures: `defense/Modul-sidang-4-Jan.pdf` (88 pages) |
+| Shorter module, 40 pages, by GPT: skips basic LNG processing, focuses on B100–B300, practice questions and slide scripts. Its "modul lama" is the 88-page module above | `defense/text/modul-sidang-versi-gpt.md`; PDF: `defense/Modul-sidang-4-Jan-versi-GPT.pdf` |
 | B100, proposal, rev 002 | `defense/text/b100.md`; `submissions/b100-002.pdf` |
 | B200, specifications, rev 003 | `defense/text/b200.md`; `defense/submitted/B200-TA2627.01.038-003.pdf` |
 | B300, design, rev 002 | `defense/text/b300.md`; `defense/submitted/B300-TA2627.01.038-002.pdf` |
