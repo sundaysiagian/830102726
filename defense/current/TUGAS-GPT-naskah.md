@@ -1,5 +1,7 @@
 # Task: make the spoken script sound natural
 
+This rewrite is done: the script and the PDF guide in this folder carry the new wording. Use the brief again only for a further pass.
+
 This is the brief for rewriting `naskah-presentasi.md`. Bennaya presents alone, in Bahasa Indonesia, to lecturers in Electrical Engineering at ITB. He is not at ease with how the current script sounds. The facts are right; the way it is said needs work.
 
 ## Read first, in this order
@@ -35,7 +37,7 @@ Words he does not use: langkah (use tahap or urutan), pemangku kepentingan (stak
 
 ## Length
 
-The script has 2.720 spoken words, about 25:45 of the 30 minutes. Keep the total between 2.400 and 2.800 words, and no slide more than 15% longer than it is now.
+The script has 2.799 spoken words, about 26:15 of the 30 minutes. Keep the total between 2.400 and 2.800 words, and no slide more than 15% longer than it is now.
 
 ## How to work
 
