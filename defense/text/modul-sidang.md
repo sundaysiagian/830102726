@@ -1,3 +1,4 @@
+<!-- Slide numbers in this file belong to the 63-slide deck. The current deck has 118 slides: see defense/current/README.md. -->
 <!-- Salinan teks dari Modul-sidang-4-Jan.pdf (88 halaman). Gambar hanya ada di PDF. -->
 
 TA2627.01.038 · LNG Control

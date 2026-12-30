@@ -1,3 +1,4 @@
+<!-- Slide numbers in this file belong to the 63-slide deck. The current deck has 118 slides: see defense/current/README.md. -->
 # Modul sidang, versi GPT
 
 Salinan teks otomatis dari `defense/Modul-sidang-4-Jan-versi-GPT.pdf`. Tata letak tabel bisa bergeser dan gambar tidak ikut; kalau ragu, PDF yang berlaku.

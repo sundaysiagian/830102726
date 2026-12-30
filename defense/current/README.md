@@ -35,6 +35,12 @@ TA2627.01.038, LNG Control, ITB Electrical Engineering capstone, by Bennaya Jona
 | `slides.md` | text of all 118 slides; use these slide numbers |
 | `TA262701038_D-Day.pdf` | the same deck as PDF (118 pages, page = slide number), including the highlighted journal pages |
 | `TA262701038_D-Day.pptx` | the editable deck for the day itself |
+| `Panduan-presentasi-D-Day.pdf` | presenting guide: every talk slide with numbered red boxes, the script, timing and Q&A notes |
+| `naskah-presentasi.md` | the same script and Q&A as text, with a code for each spoken point (4.2 = slide 4, second point) |
+| `TUGAS-GPT-naskah.md` | brief for rewriting that script in more natural spoken Indonesian: what to improve and what must not change |
+| `panduan-seminar-dan-cakupan.md` | the seven sections the course guide asks for, and the slides that answer them |
+| `perbedaan-b100-b300.md` | where the deck differs from the signed B100, B200 and B300, with a one-sentence answer for each |
+| `komentar-teman.txt` | what another team was asked at its seminar (anonymous) |
 | `batch-1.1-notes.md` | earlier research on formulation A, implementation error and the 17 measurements; some links were lost |
 | `measurements-and-pairing.md` | the team's calculation of loss against number of measurements, and of the pairing |
 | `angka/` | calculation and result files behind the team's own numbers, with a table of which slide uses which file |
@@ -44,7 +50,13 @@ TA2627.01.038, LNG Control, ITB Electrical Engineering capstone, by Bennaya Jona
 - `submissions/TA262701038_Seminar.pptx` and `.pdf`, and `defense/text/slides.md`: the 63-slide deck as submitted, kept as a record. **Its slide numbers do not match the current deck.**
 - `defense/START-HERE.md`: still useful for the product, dates and design. Its slide pointers belong to the 63-slide deck. The note at its top lists which of its open points the current deck answers.
 
+- `defense/text/modul-sidang.md`, `modul-sidang-versi-gpt.md` and `poc-guide.md`: useful for explanations. Their slide numbers belong to the 63-slide deck.
+
 ## Reading order
+
+**To work on the spoken script:** start with `TUGAS-GPT-naskah.md`. It has its own reading list.
+
+**To study the project:**
 
 1. This file, then `slides.md`, with the PDF for pictures.
 2. `batch-1.1-notes.md` and `measurements-and-pairing.md`.

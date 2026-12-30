@@ -1,6 +1,6 @@
 # Start here: studying for the TA2627.01.038 defense
 
-> **Current material: [`current/README.md`](current/README.md).** The slide numbers and open points below refer to the 63-slide deck as submitted; the current deck (`TA262701038_D-Day.pptx`) has 118 slides.
+> **Current material: [`current/README.md`](current/README.md).** The slide numbers and open points below refer to the 63-slide deck as submitted; the current deck (`TA262701038_D-Day.pptx`) has 118 slides. To rewrite the spoken script, start with [`current/TUGAS-GPT-naskah.md`](current/TUGAS-GPT-naskah.md).
 >
 > Points from sections 5 and 6 that the current deck answers (slide numbers of the current deck):
 >

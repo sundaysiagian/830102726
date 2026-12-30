@@ -1,0 +1,21 @@
+KOMENTAR DARI TIM LAIN TENTANG SEMINAR
+Dikumpulkan Bennaya, 30 Desember 2026. Isi dalam tanda kutip disalin apa adanya.
+Ini pengalaman kelompok lain dengan topik lain, jadi pakai sebagai arah latihan, bukan kepastian.
+
+1. "B100 gua dikritisin karena solusi gua pake machine learning sementara katanya di dokumen belum ngebandingin secara jelas kenapa pake machine learning alih alih approach matematis ato fisika gitu."
+
+2. "Trus dia ngebahas beberapa yang kelompok gua miss kaya belum ada mekanisme kalibrasi model apke ground truth nya belum ada"
+
+3. "Trus dis kurang setuju metode machine learning karena data collection nya harus banyak banget"
+
+4. "Kalo di latar belakang ditanyain nilai/sumber dari mana, masalahnya apa, pokoknya harus dijelasin jelas pas latar belakang. Kalo di spesifikasi ditanyain sumbernya angkanya dari mana. Terus yang solusi ditanyain kenapa milih solusi yg dipilih, kenapa gak yg lain, terus harus ada jurnal/referensi juga buat mastiin solusi yang lain gak cocok digunakan makanya paling cocok pake solusi yg dipilih"
+
+5. "Enggak buka dokumen B-Series, dari ppt aja"
+
+
+ARTINYA UNTUK TA2627.01.038 (catatan, bukan ucapan teman)
+
+- Dari komentar 5: jawaban harus bisa ditunjukkan di slide. Nomor halaman B-series hanya cadangan.
+- Dari komentar 1 dan 3: siapkan alasan memilih SOC berbasis model, bukan machine learning, lengkap dengan referensi dan kebutuhan datanya.
+- Dari komentar 2: siapkan cara model dibandingkan dengan acuan (Jensen & Skogestad 2006, Verheyleweghen 2015, data publik Hammerfest) dan cara saluran ukur dikalibrasi. Itu dua hal yang berbeda.
+- Dari komentar 4: tiap angka di latar belakang dan spesifikasi perlu asal yang bisa disebut dalam satu kalimat. Tiap alternatif yang gugur perlu satu referensi.
