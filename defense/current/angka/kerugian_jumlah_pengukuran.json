@@ -1,0 +1,2626 @@
+{
+ "benchmark": {
+  "noise": {
+   "Tng1": 1.0,
+   "Tng2": 1.0,
+   "Tng3": 1.0,
+   "pr.Pm": 1.0,
+   "pr.Pl": 0.2,
+   "lr.Ph": 1.0,
+   "lr.Pl": 0.2,
+   "sr.Ph": 1.0,
+   "sr.Pm": 1.0,
+   "sr.Pl": 0.2,
+   "F.pr1": 95.2940390065035,
+   "F.pr2": 54.47048766121507,
+   "F.lr": 56.051787527830676,
+   "F.sr": 61.10327398779665,
+   "PR.Tmix": 1.0,
+   "LR.T2": 1.0,
+   "SR1.T2": 1.0
+  },
+  "table": [
+   {
+    "m": 4,
+    "subsets": 2380,
+    "best": 18.846993278287126,
+    "set": [
+     "Tng3",
+     "PR.Tmix",
+     "LR.T2",
+     "SR1.T2"
+    ],
+    "top5": [
+     {
+      "loss": 18.846993278287126,
+      "set": [
+       "Tng3",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 19.45305455847877,
+      "set": [
+       "Tng3",
+       "sr.Pm",
+       "PR.Tmix",
+       "LR.T2"
+      ]
+     },
+     {
+      "loss": 21.426314832276553,
+      "set": [
+       "Tng3",
+       "F.lr",
+       "PR.Tmix",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 22.03237611246817,
+      "set": [
+       "Tng3",
+       "sr.Pm",
+       "F.lr",
+       "PR.Tmix"
+      ]
+     },
+     {
+      "loss": 22.79656905636471,
+      "set": [
+       "Tng3",
+       "F.pr2",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     }
+    ]
+   },
+   {
+    "m": 5,
+    "subsets": 6188,
+    "best": 7.993595183845313,
+    "set": [
+     "F.pr2",
+     "F.lr",
+     "F.sr",
+     "PR.Tmix",
+     "SR1.T2"
+    ],
+    "top5": [
+     {
+      "loss": 7.993595183845313,
+      "set": [
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 8.745433208358207,
+      "set": [
+       "sr.Pm",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix"
+      ]
+     },
+     {
+      "loss": 8.933193322075915,
+      "set": [
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 9.334902293714478,
+      "set": [
+       "F.pr2",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 9.93712701818177,
+      "set": [
+       "sr.Pm",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr"
+      ]
+     }
+    ]
+   },
+   {
+    "m": 6,
+    "subsets": 12376,
+    "best": 4.356450550493568,
+    "set": [
+     "F.pr1",
+     "F.pr2",
+     "F.lr",
+     "F.sr",
+     "PR.Tmix",
+     "SR1.T2"
+    ],
+    "top5": [
+     {
+      "loss": 4.356450550493568,
+      "set": [
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 4.449378120822758,
+      "set": [
+       "Tng1",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 4.673264882500061,
+      "set": [
+       "Tng2",
+       "F.pr1",
+       "F.pr2",
+       "F.sr",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 5.028290379086207,
+      "set": [
+       "Tng2",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 5.09076384846303,
+      "set": [
+       "sr.Pm",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix"
+      ]
+     }
+    ]
+   },
+   {
+    "m": 7,
+    "subsets": 19448,
+    "best": 3.4306754324097817,
+    "set": [
+     "Tng2",
+     "F.pr1",
+     "F.pr2",
+     "F.lr",
+     "F.sr",
+     "PR.Tmix",
+     "SR1.T2"
+    ],
+    "top5": [
+     {
+      "loss": 3.4306754324097817,
+      "set": [
+       "Tng2",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 3.569037458511062,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 3.59059294715621,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "F.pr1",
+       "F.pr2",
+       "F.sr",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 3.6201652805761215,
+      "set": [
+       "Tng2",
+       "F.pr1",
+       "F.pr2",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 3.680839235758556,
+      "set": [
+       "pr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "SR1.T2"
+      ]
+     }
+    ]
+   },
+   {
+    "m": 8,
+    "subsets": 24310,
+    "best": 2.9616696463940277,
+    "set": [
+     "Tng2",
+     "F.pr1",
+     "F.pr2",
+     "F.lr",
+     "F.sr",
+     "PR.Tmix",
+     "LR.T2",
+     "SR1.T2"
+    ],
+    "top5": [
+     {
+      "loss": 2.9616696463940277,
+      "set": [
+       "Tng2",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 3.020919194304576,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 3.1200417140083774,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 3.1301453553894194,
+      "set": [
+       "Tng2",
+       "pr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 3.1335967352430645,
+      "set": [
+       "Tng2",
+       "pr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "SR1.T2"
+      ]
+     }
+    ]
+   },
+   {
+    "m": 9,
+    "subsets": 24310,
+    "best": 2.6384336913396647,
+    "set": [
+     "Tng1",
+     "Tng2",
+     "F.pr1",
+     "F.pr2",
+     "F.lr",
+     "F.sr",
+     "PR.Tmix",
+     "LR.T2",
+     "SR1.T2"
+    ],
+    "top5": [
+     {
+      "loss": 2.6384336913396647,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 2.675322769087783,
+      "set": [
+       "Tng2",
+       "pr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 2.7065101922574684,
+      "set": [
+       "Tng2",
+       "Tng3",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 2.7310402538217966,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "pr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 2.7599836489808913,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     }
+    ]
+   },
+   {
+    "m": 10,
+    "subsets": 19448,
+    "best": 2.4496251698693907,
+    "set": [
+     "Tng1",
+     "Tng2",
+     "pr.Pl",
+     "F.pr1",
+     "F.pr2",
+     "F.lr",
+     "F.sr",
+     "PR.Tmix",
+     "LR.T2",
+     "SR1.T2"
+    ],
+    "top5": [
+     {
+      "loss": 2.4496251698693907,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "pr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 2.461536749539442,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 2.4800771535767403,
+      "set": [
+       "Tng2",
+       "Tng3",
+       "pr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 2.5316039511461774,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 2.5375417558447197,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "sr.Pm",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     }
+    ]
+   },
+   {
+    "m": 11,
+    "subsets": 12376,
+    "best": 2.3038408617547015,
+    "set": [
+     "Tng1",
+     "Tng2",
+     "Tng3",
+     "pr.Pl",
+     "F.pr1",
+     "F.pr2",
+     "F.lr",
+     "F.sr",
+     "PR.Tmix",
+     "LR.T2",
+     "SR1.T2"
+    ],
+    "top5": [
+     {
+      "loss": 2.3038408617547015,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 2.36798348849148,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "pr.Pl",
+       "sr.Pm",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 2.3811072747832935,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "sr.Pm",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 2.393289756668144,
+      "set": [
+       "Tng2",
+       "Tng3",
+       "pr.Pl",
+       "sr.Pm",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 2.407400200239124,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "pr.Pl",
+       "lr.Ph",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     }
+    ]
+   },
+   {
+    "m": 12,
+    "subsets": 6188,
+    "best": 2.237063116397369,
+    "set": [
+     "Tng1",
+     "Tng2",
+     "Tng3",
+     "pr.Pl",
+     "sr.Pm",
+     "F.pr1",
+     "F.pr2",
+     "F.lr",
+     "F.sr",
+     "PR.Tmix",
+     "LR.T2",
+     "SR1.T2"
+    ],
+    "top5": [
+     {
+      "loss": 2.237063116397369,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pl",
+       "sr.Pm",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 2.2690873084819962,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pl",
+       "lr.Ph",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 2.284549758356391,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pl",
+       "lr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 2.2857758937527777,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pl",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 2.2882711574579595,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     }
+    ]
+   },
+   {
+    "m": 13,
+    "subsets": 2380,
+    "best": 2.2044226861921823,
+    "set": [
+     "Tng1",
+     "Tng2",
+     "Tng3",
+     "pr.Pl",
+     "lr.Ph",
+     "sr.Pm",
+     "F.pr1",
+     "F.pr2",
+     "F.lr",
+     "F.sr",
+     "PR.Tmix",
+     "LR.T2",
+     "SR1.T2"
+    ],
+    "top5": [
+     {
+      "loss": 2.2044226861921823,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pl",
+       "lr.Ph",
+       "sr.Pm",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 2.219741347080002,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pl",
+       "lr.Pl",
+       "sr.Pm",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 2.2208567036407794,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 2.2229865910828743,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "sr.Pm",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 2.2370631163973695,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pl",
+       "sr.Ph",
+       "sr.Pm",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     }
+    ]
+   },
+   {
+    "m": 14,
+    "subsets": 680,
+    "best": 2.1877091099032215,
+    "set": [
+     "Tng1",
+     "Tng2",
+     "Tng3",
+     "pr.Pl",
+     "lr.Ph",
+     "lr.Pl",
+     "sr.Pm",
+     "F.pr1",
+     "F.pr2",
+     "F.lr",
+     "F.sr",
+     "PR.Tmix",
+     "LR.T2",
+     "SR1.T2"
+    ],
+    "top5": [
+     {
+      "loss": 2.1877091099032215,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 2.188843624318387,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pl",
+       "lr.Ph",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 2.1907630631827217,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "sr.Pm",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 2.2041318602225264,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pl",
+       "lr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 2.2044226861921827,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pl",
+       "lr.Ph",
+       "sr.Ph",
+       "sr.Pm",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     }
+    ]
+   },
+   {
+    "m": 15,
+    "subsets": 136,
+    "best": 2.1726902839102484,
+    "set": [
+     "Tng1",
+     "Tng2",
+     "Tng3",
+     "pr.Pl",
+     "lr.Ph",
+     "lr.Pl",
+     "sr.Pm",
+     "sr.Pl",
+     "F.pr1",
+     "F.pr2",
+     "F.lr",
+     "F.sr",
+     "PR.Tmix",
+     "LR.T2",
+     "SR1.T2"
+    ],
+    "top5": [
+     {
+      "loss": 2.1726902839102484,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 2.1744929713556855,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 2.1756183974753016,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 2.1877091099032224,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Ph",
+       "sr.Pm",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 2.1888436243183866,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pl",
+       "lr.Ph",
+       "sr.Ph",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     }
+    ]
+   },
+   {
+    "m": 16,
+    "subsets": 17,
+    "best": 2.159885167722436,
+    "set": [
+     "Tng1",
+     "Tng2",
+     "Tng3",
+     "pr.Pm",
+     "pr.Pl",
+     "lr.Ph",
+     "lr.Pl",
+     "sr.Pm",
+     "sr.Pl",
+     "F.pr1",
+     "F.pr2",
+     "F.lr",
+     "F.sr",
+     "PR.Tmix",
+     "LR.T2",
+     "SR1.T2"
+    ],
+    "top5": [
+     {
+      "loss": 2.159885167722436,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 2.1726902839102475,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Ph",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 2.1744929713556855,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Ph",
+       "sr.Pm",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 2.1756183974753007,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "sr.Ph",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 2.1909750820678173,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Pl",
+       "sr.Ph",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     }
+    ]
+   },
+   {
+    "m": 17,
+    "subsets": 1,
+    "best": 2.159885167722437,
+    "set": [
+     "Tng1",
+     "Tng2",
+     "Tng3",
+     "pr.Pm",
+     "pr.Pl",
+     "lr.Ph",
+     "lr.Pl",
+     "sr.Ph",
+     "sr.Pm",
+     "sr.Pl",
+     "F.pr1",
+     "F.pr2",
+     "F.lr",
+     "F.sr",
+     "PR.Tmix",
+     "LR.T2",
+     "SR1.T2"
+    ],
+    "top5": [
+     {
+      "loss": 2.159885167722437,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Ph",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     }
+    ]
+   }
+  ],
+  "drop_one": {
+   "Tng1": 2.2905312375240685,
+   "Tng2": 2.389058027256643,
+   "Tng3": 2.273845876623848,
+   "pr.Pm": 2.1726902839102475,
+   "pr.Pl": 2.290937726957095,
+   "lr.Ph": 2.1909750820678173,
+   "lr.Pl": 2.1756183974753007,
+   "sr.Ph": 2.159885167722436,
+   "sr.Pm": 2.2198392961519673,
+   "sr.Pl": 2.1744929713556855,
+   "F.pr1": 5.931663555043038,
+   "F.pr2": 5.1334186683310135,
+   "F.lr": 2.529140523053334,
+   "F.sr": 7.6091181135436,
+   "PR.Tmix": 2.329481081050317,
+   "LR.T2": 2.542781754236797,
+   "SR1.T2": 2.8994280325336965
+  }
+ },
+ "spec_screen": {
+  "noise": {
+   "Tng1": 0.25,
+   "Tng2": 0.35,
+   "Tng3": 0.35,
+   "pr.Pm": 0.004,
+   "pr.Pl": 0.004,
+   "lr.Ph": 0.024,
+   "lr.Pl": 0.004,
+   "sr.Ph": 0.024,
+   "sr.Pm": 0.024,
+   "sr.Pl": 0.004,
+   "F.pr1": 76.2352312052028,
+   "F.pr2": 43.57639012897205,
+   "F.lr": 44.84143002226454,
+   "F.sr": 48.88261919023732,
+   "PR.Tmix": 0.35,
+   "LR.T2": 0.35,
+   "SR1.T2": 0.35
+  },
+  "table": [
+   {
+    "m": 4,
+    "subsets": 2380,
+    "best": 6.19117690232007,
+    "set": [
+     "lr.Ph",
+     "lr.Pl",
+     "sr.Pm",
+     "PR.Tmix"
+    ],
+    "top5": [
+     {
+      "loss": 6.19117690232007,
+      "set": [
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "PR.Tmix"
+      ]
+     },
+     {
+      "loss": 6.204882953339007,
+      "set": [
+       "lr.Ph",
+       "lr.Pl",
+       "PR.Tmix",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 6.364327530991544,
+      "set": [
+       "lr.Pl",
+       "sr.Pm",
+       "PR.Tmix",
+       "LR.T2"
+      ]
+     },
+     {
+      "loss": 6.3780526974840495,
+      "set": [
+       "lr.Pl",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 6.406198777100035,
+      "set": [
+       "Tng3",
+       "sr.Pm",
+       "PR.Tmix",
+       "LR.T2"
+      ]
+     }
+    ]
+   },
+   {
+    "m": 5,
+    "subsets": 6188,
+    "best": 2.452515431074217,
+    "set": [
+     "pr.Pm",
+     "lr.Ph",
+     "lr.Pl",
+     "sr.Pm",
+     "PR.Tmix"
+    ],
+    "top5": [
+     {
+      "loss": 2.452515431074217,
+      "set": [
+       "pr.Pm",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "PR.Tmix"
+      ]
+     },
+     {
+      "loss": 2.474896622678553,
+      "set": [
+       "pr.Pm",
+       "lr.Ph",
+       "sr.Pm",
+       "sr.Pl",
+       "PR.Tmix"
+      ]
+     },
+     {
+      "loss": 2.4814852098732745,
+      "set": [
+       "pr.Pm",
+       "lr.Ph",
+       "lr.Pl",
+       "PR.Tmix",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 2.4889035978317375,
+      "set": [
+       "pr.Pm",
+       "lr.Ph",
+       "sr.Pl",
+       "PR.Tmix",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 2.5956268901835076,
+      "set": [
+       "pr.Pm",
+       "sr.Pm",
+       "sr.Pl",
+       "PR.Tmix",
+       "LR.T2"
+      ]
+     }
+    ]
+   },
+   {
+    "m": 6,
+    "subsets": 12376,
+    "best": 0.24537298790165546,
+    "set": [
+     "pr.Pm",
+     "pr.Pl",
+     "lr.Ph",
+     "sr.Pm",
+     "sr.Pl",
+     "F.pr1"
+    ],
+    "top5": [
+     {
+      "loss": 0.24537298790165546,
+      "set": [
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1"
+      ]
+     },
+     {
+      "loss": 0.259380481198105,
+      "set": [
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "sr.Pl",
+       "F.pr1",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 0.3110806612579353,
+      "set": [
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "F.pr1"
+      ]
+     },
+     {
+      "loss": 0.3251971924353734,
+      "set": [
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "F.pr1",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 0.3786227256153576,
+      "set": [
+       "pr.Pm",
+       "lr.Ph",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2"
+      ]
+     }
+    ]
+   },
+   {
+    "m": 7,
+    "subsets": 19448,
+    "best": 0.21052379985317812,
+    "set": [
+     "pr.Pm",
+     "pr.Pl",
+     "lr.Ph",
+     "sr.Pm",
+     "sr.Pl",
+     "F.pr1",
+     "F.sr"
+    ],
+    "top5": [
+     {
+      "loss": 0.21052379985317812,
+      "set": [
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.sr"
+      ]
+     },
+     {
+      "loss": 0.222598984061806,
+      "set": [
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1"
+      ]
+     },
+     {
+      "loss": 0.2243265200564501,
+      "set": [
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "sr.Pl",
+       "F.pr1",
+       "F.sr",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 0.23338206538238138,
+      "set": [
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2"
+      ]
+     },
+     {
+      "loss": 0.23624955141676401,
+      "set": [
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pl",
+       "F.pr1",
+       "SR1.T2"
+      ]
+     }
+    ]
+   },
+   {
+    "m": 8,
+    "subsets": 24310,
+    "best": 0.19891692317467244,
+    "set": [
+     "pr.Pm",
+     "pr.Pl",
+     "lr.Ph",
+     "lr.Pl",
+     "sr.Pm",
+     "sr.Pl",
+     "F.pr1",
+     "F.sr"
+    ],
+    "top5": [
+     {
+      "loss": 0.19891692317467244,
+      "set": [
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.sr"
+      ]
+     },
+     {
+      "loss": 0.20031576902777826,
+      "set": [
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.sr"
+      ]
+     },
+     {
+      "loss": 0.2044611351964865,
+      "set": [
+       "Tng1",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.sr"
+      ]
+     },
+     {
+      "loss": 0.20670672773544663,
+      "set": [
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.sr"
+      ]
+     },
+     {
+      "loss": 0.20747342220564485,
+      "set": [
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.sr",
+       "SR1.T2"
+      ]
+     }
+    ]
+   },
+   {
+    "m": 9,
+    "subsets": 24310,
+    "best": 0.18806591953366958,
+    "set": [
+     "pr.Pm",
+     "pr.Pl",
+     "lr.Ph",
+     "lr.Pl",
+     "sr.Pm",
+     "sr.Pl",
+     "F.pr1",
+     "F.pr2",
+     "F.sr"
+    ],
+    "top5": [
+     {
+      "loss": 0.18806591953366958,
+      "set": [
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.sr"
+      ]
+     },
+     {
+      "loss": 0.19226471532069142,
+      "set": [
+       "Tng1",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.sr"
+      ]
+     },
+     {
+      "loss": 0.1963642121393768,
+      "set": [
+       "Tng1",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.sr"
+      ]
+     },
+     {
+      "loss": 0.19647156428103374,
+      "set": [
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.sr"
+      ]
+     },
+     {
+      "loss": 0.1966781646943408,
+      "set": [
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.sr"
+      ]
+     }
+    ]
+   },
+   {
+    "m": 10,
+    "subsets": 19448,
+    "best": 0.18386752218502972,
+    "set": [
+     "Tng1",
+     "pr.Pm",
+     "pr.Pl",
+     "lr.Ph",
+     "lr.Pl",
+     "sr.Pm",
+     "sr.Pl",
+     "F.pr1",
+     "F.pr2",
+     "F.sr"
+    ],
+    "top5": [
+     {
+      "loss": 0.18386752218502972,
+      "set": [
+       "Tng1",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.sr"
+      ]
+     },
+     {
+      "loss": 0.18574364042382868,
+      "set": [
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.sr"
+      ]
+     },
+     {
+      "loss": 0.1863883040927758,
+      "set": [
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.sr",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 0.18694496990245302,
+      "set": [
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.sr",
+       "PR.Tmix"
+      ]
+     },
+     {
+      "loss": 0.18752132877446706,
+      "set": [
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.sr",
+       "LR.T2"
+      ]
+     }
+    ]
+   },
+   {
+    "m": 11,
+    "subsets": 12376,
+    "best": 0.18154673329092874,
+    "set": [
+     "Tng1",
+     "Tng3",
+     "pr.Pm",
+     "pr.Pl",
+     "lr.Ph",
+     "lr.Pl",
+     "sr.Pm",
+     "sr.Pl",
+     "F.pr1",
+     "F.pr2",
+     "F.sr"
+    ],
+    "top5": [
+     {
+      "loss": 0.18154673329092874,
+      "set": [
+       "Tng1",
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.sr"
+      ]
+     },
+     {
+      "loss": 0.18218875950771424,
+      "set": [
+       "Tng1",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.sr",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 0.18269435669500786,
+      "set": [
+       "Tng1",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.sr",
+       "PR.Tmix"
+      ]
+     },
+     {
+      "loss": 0.18332419394109262,
+      "set": [
+       "Tng1",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.sr",
+       "LR.T2"
+      ]
+     },
+     {
+      "loss": 0.18374415141485007,
+      "set": [
+       "Tng1",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr"
+      ]
+     }
+    ]
+   },
+   {
+    "m": 12,
+    "subsets": 6188,
+    "best": 0.17998144852990056,
+    "set": [
+     "Tng1",
+     "Tng3",
+     "pr.Pm",
+     "pr.Pl",
+     "lr.Ph",
+     "lr.Pl",
+     "sr.Pm",
+     "sr.Pl",
+     "F.pr1",
+     "F.pr2",
+     "F.sr",
+     "SR1.T2"
+    ],
+    "top5": [
+     {
+      "loss": 0.17998144852990056,
+      "set": [
+       "Tng1",
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.sr",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 0.18038310296107296,
+      "set": [
+       "Tng1",
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.sr",
+       "PR.Tmix"
+      ]
+     },
+     {
+      "loss": 0.18101843644388066,
+      "set": [
+       "Tng1",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.sr",
+       "PR.Tmix",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 0.18102364408391916,
+      "set": [
+       "Tng1",
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.sr",
+       "LR.T2"
+      ]
+     },
+     {
+      "loss": 0.18143105182790747,
+      "set": [
+       "Tng1",
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr"
+      ]
+     }
+    ]
+   },
+   {
+    "m": 13,
+    "subsets": 2380,
+    "best": 0.1788203004755104,
+    "set": [
+     "Tng1",
+     "Tng3",
+     "pr.Pm",
+     "pr.Pl",
+     "lr.Ph",
+     "lr.Pl",
+     "sr.Pm",
+     "sr.Pl",
+     "F.pr1",
+     "F.pr2",
+     "F.sr",
+     "PR.Tmix",
+     "SR1.T2"
+    ],
+    "top5": [
+     {
+      "loss": 0.1788203004755104,
+      "set": [
+       "Tng1",
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.sr",
+       "PR.Tmix",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 0.17946789673576752,
+      "set": [
+       "Tng1",
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.sr",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 0.17986610656780866,
+      "set": [
+       "Tng1",
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2"
+      ]
+     },
+     {
+      "loss": 0.17987044218929646,
+      "set": [
+       "Tng1",
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 0.17996642914003566,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.sr",
+       "SR1.T2"
+      ]
+     }
+    ]
+   },
+   {
+    "m": 14,
+    "subsets": 680,
+    "best": 0.17831275117174977,
+    "set": [
+     "Tng1",
+     "Tng3",
+     "pr.Pm",
+     "pr.Pl",
+     "lr.Ph",
+     "lr.Pl",
+     "sr.Pm",
+     "sr.Pl",
+     "F.pr1",
+     "F.pr2",
+     "F.sr",
+     "PR.Tmix",
+     "LR.T2",
+     "SR1.T2"
+    ],
+    "top5": [
+     {
+      "loss": 0.17831275117174977,
+      "set": [
+       "Tng1",
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 0.17871059449120683,
+      "set": [
+       "Tng1",
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 0.1788058239406412,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.sr",
+       "PR.Tmix",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 0.1788203004755109,
+      "set": [
+       "Tng1",
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Ph",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.sr",
+       "PR.Tmix",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 0.17936881992955847,
+      "set": [
+       "Tng1",
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     }
+    ]
+   },
+   {
+    "m": 15,
+    "subsets": 136,
+    "best": 0.17821482628360713,
+    "set": [
+     "Tng1",
+     "Tng3",
+     "pr.Pm",
+     "pr.Pl",
+     "lr.Ph",
+     "lr.Pl",
+     "sr.Pm",
+     "sr.Pl",
+     "F.pr1",
+     "F.pr2",
+     "F.lr",
+     "F.sr",
+     "PR.Tmix",
+     "LR.T2",
+     "SR1.T2"
+    ],
+    "top5": [
+     {
+      "loss": 0.17821482628360713,
+      "set": [
+       "Tng1",
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 0.17829748942590096,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 0.17831275117175063,
+      "set": [
+       "Tng1",
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Ph",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 0.1786958492380492,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 0.17871059449120746,
+      "set": [
+       "Tng1",
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Ph",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "SR1.T2"
+      ]
+     }
+    ]
+   },
+   {
+    "m": 16,
+    "subsets": 17,
+    "best": 0.17819930001990192,
+    "set": [
+     "Tng1",
+     "Tng2",
+     "Tng3",
+     "pr.Pm",
+     "pr.Pl",
+     "lr.Ph",
+     "lr.Pl",
+     "sr.Pm",
+     "sr.Pl",
+     "F.pr1",
+     "F.pr2",
+     "F.lr",
+     "F.sr",
+     "PR.Tmix",
+     "LR.T2",
+     "SR1.T2"
+    ],
+    "top5": [
+     {
+      "loss": 0.17819930001990192,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 0.17821482628360827,
+      "set": [
+       "Tng1",
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Ph",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 0.17829748942590185,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Ph",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 0.17869584923804968,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Ph",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "SR1.T2"
+      ]
+     },
+     {
+      "loss": 0.17935270218106508,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Ph",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     }
+    ]
+   },
+   {
+    "m": 17,
+    "subsets": 1,
+    "best": 0.17819930001990208,
+    "set": [
+     "Tng1",
+     "Tng2",
+     "Tng3",
+     "pr.Pm",
+     "pr.Pl",
+     "lr.Ph",
+     "lr.Pl",
+     "sr.Ph",
+     "sr.Pm",
+     "sr.Pl",
+     "F.pr1",
+     "F.pr2",
+     "F.lr",
+     "F.sr",
+     "PR.Tmix",
+     "LR.T2",
+     "SR1.T2"
+    ],
+    "top5": [
+     {
+      "loss": 0.17819930001990208,
+      "set": [
+       "Tng1",
+       "Tng2",
+       "Tng3",
+       "pr.Pm",
+       "pr.Pl",
+       "lr.Ph",
+       "lr.Pl",
+       "sr.Ph",
+       "sr.Pm",
+       "sr.Pl",
+       "F.pr1",
+       "F.pr2",
+       "F.lr",
+       "F.sr",
+       "PR.Tmix",
+       "LR.T2",
+       "SR1.T2"
+      ]
+     }
+    ]
+   }
+  ],
+  "drop_one": {
+   "Tng1": 0.18244738485813877,
+   "Tng2": 0.17821482628360827,
+   "Tng3": 0.18037248131662845,
+   "pr.Pm": 0.2857758294391853,
+   "pr.Pl": 0.25287828808726165,
+   "lr.Ph": 0.24914037257173527,
+   "lr.Pl": 0.18680936345063448,
+   "sr.Ph": 0.17819930001990192,
+   "sr.Pm": 0.19309480888467803,
+   "sr.Pl": 0.21172492456556913,
+   "F.pr1": 2.000137224387517,
+   "F.pr2": 0.18657140466574185,
+   "F.lr": 0.17829748942590185,
+   "F.sr": 0.1988366028546325,
+   "PR.Tmix": 0.17935270218106508,
+   "LR.T2": 0.17869584923804968,
+   "SR1.T2": 0.17974911641963764
+  }
+ }
+}

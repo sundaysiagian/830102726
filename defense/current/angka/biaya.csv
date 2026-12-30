@@ -1,0 +1,57 @@
+﻿"Harga B300 (19 Des. 2026); dua board 30 Des. 2026"
+Komponen;Jumlah;Harga satuan;Subtotal
+Jetson Orin Nano Super Developer Kit, dengan adaptor 19 V 45 W (kilang);1;11650000;11650000
+ESP32-DevKitC V4 WROOM-32D (pengendali);1;115000;115000
+Modul ADC 16 bit 4 kanal ADS1115;2;25000;50000
+Modul DAC 12 bit MCP4725 (4 kilang, 2 pengendali);6;21000;126000
+OLED 0,96 inci I2C (SSD1306);2;35000;70000
+Op-amp rail-to-rail MCP6002, R 1 kΩ, C 10 µF;1;50000;50000
+PCB rantai sinyal + panel gangguan, 2 × 100 cm²;2;120000;240000
+Sakelar, sakelar putar bias, tombol, LED;1;120000;120000
+Sakelar daya, LED daya, polyfuse 5 V;1;25000;25000
+Konektor berkunci beda jenis (19 V, 5 V, analog, UART), kabel twisted pair;1;55000;55000
+Enclosure ABS ±250 × 190 × 80 mm, panel depan, dudukan;1;250000;250000
+Adaptor 5 V 2 A untuk pengendali dan kabel USB;1;60000;60000
+Kartu microSD 32 GB;1;88000;88000
+Nilai seluruh sistem;;;12899000
+Komponen selain dua board;;;1134000
+Kontingensi (B300);;;113500
+Anggaran tunai;;;1247500
+
+Harga 30 Des. 2026
+ADS1115;2;32500;65000
+MCP4725;6;23862;143172
+OLED SSD1306;2;35000;70000
+MCP6002-I/SN;3;17400;52200
+R dan C (perkiraan);1;20000;20000
+PCB 200 cm2, Rp1.200/cm2;1;240000;240000
+Sakelar toggle MTS-102;7;4200;29400
+Sakelar putar 1P8T;2;49500;99000
+Tombol dan LED (perkiraan);1;21600;21600
+Sakelar daya, LED daya, polyfuse (perkiraan);1;25000;25000
+Konektor dan kabel (perkiraan);1;55000;55000
+Box ABS;1;135000;135000
+Panel dan dudukan (perkiraan);1;65000;65000
+Adaptor 5 V 2 A;1;24900;24900
+Kabel USB (perkiraan);1;25100;25100
+microSD 32 GB;1;215800;215800
+Subtotal;;;1286172
+Anggaran tunai dengan kontingensi 10%;;;1414789
+
+Kode;Komponen;Toko;Harga;Tautan
+T1;Jetson Orin Nano Super Developer Kit;Win Computech, Malang;Rp11.650.000;https://www.tokopedia.com/wincomputech/nvidia-jetson-orin-nano-super-developer-kit-1729925546369844401-1736257968867542193
+T2;ESP32-DevKitC V4 WROOM-32D;CNC Store Bandung;Rp115.000;https://www.tokopedia.com/cncstorebandung/esp32-esp-32-devkitc-v4-wroom-32d-wifi-bluetooth-plus-kabel-micro-usb
+T3;ADC ADS1115 16 bit;CNC Store Bandung;Rp32.500;https://www.tokopedia.com/cncstorebandung/modul-16bit-i2c-ads1115-adc-4-channel-with-pro-gain-amplifier-arduino
+T4;DAC MCP4725 12 bit;Alfa Electronics, Bandung;Rp23.862;https://www.tokopedia.com/alfaelectro/mcp4725-12-bit-dac-module
+T5;OLED 0,96 inci SSD1306;Beetrona;Rp35.000;https://www.tokopedia.com/beetrona/module-display-oled-128x64-lcd-12c-0-96-inch-arduino-putih
+T6;Op-amp MCP6002-I/SN;Pacalaya Elektronika, Kab. Bandung;Rp17.400;https://www.tokopedia.com/pacalaya-elektronika/mcp6002-i-sn-mcp6002-op-amps-dual-1-8v-1mhz-smd-8-soic-original
+T7;Cetak PCB dua lapis FR4;raftechbandung, Bandung;menurut luas;https://www.tokopedia.com/raftech/jasa-cetak-pcb-double-layer-fr4-full-masking-jalur-masking-silkscreen
+T8;Sakelar toggle MTS-102;CNC Store Bandung;Rp4.200;https://www.tokopedia.com/cncstorebandung/toggle-switch-mts-102-125v-6a-250v-saklar-on-on-3-kaki
+T9;Sakelar putar 1 kutub 8 posisi;Power Jaya Plaza;Rp49.500;https://www.tokopedia.com/powerjayaplaza/rotary-switch-selector-switch-1x8-alps-japan-1pole-8posisi
+T10;Konektor GX16;DW-Store;Rp3.600;https://www.tokopedia.com/dw-store/socket-jack-plug-konektor-aviation-cb-gx16-gx-16-2p-3p-4p-5p-6p-7p-8p-male-2p
+T11;Soket DC barrel 5,5 × 2,1 mm;ichibot;Rp10.800;https://www.tokopedia.com/ichibot/socket-power-dc-dengan-baut-untuk-box-dc-022-dc-5-5-x-2-1mm
+T12;Box ABS 250 × 180 × 105 mm;IOTNEUTRON;Rp135.000;https://www.tokopedia.com/iotneutron/abs-panel-box-250-x-180-x-105-mm-1736987157259781928
+T13;Adaptor 5 V 2 A;kedaicomp;Rp24.900;https://www.tokopedia.com/kedaicomp/adaptor-5v-2a-adapter-power-supply-5-volt-2amper-adaptor-dc-5v-2a
+T14;microSD 32 GB;SanDisk Indonesia;Rp215.800;https://www.tokopedia.com/sandisk-indonesia/sandisk-microsdhc-ultra-32gb-no-adapter-1729815418419185634
+T15;Logic analyzer 24 MHz 8 kanal;DW-Store, Kab. Bandung;Rp89.890;https://www.tokopedia.com/dw-store/usb-logic-analyzer-8-channel-analyze-8ch-24mhz-for-arduino-avr-arm-fpga-esp32-mcu-digital-debugging-tool-1733869662368466254
+T16;Raspberry Pi 5, 8 GB (pembanding);badank Electronic, Jakarta;Rp5.882.000;https://www.tokopedia.com/badank/raspberry-pi-5-8gb-ram-quad-core-processor-2-4ghz-1731250842433651854

@@ -22,23 +22,24 @@ TA2627.01.038, LNG Control, ITB Electrical Engineering capstone, by Bennaya Jona
 
 - **Nothing has been measured on the project's hardware.** Prototype (B400) and verification (B500) come after the seminar.
 - Plant numbers are results of the team's own steady-state or dynamic simulation. Channel error, latency, power and temperature are design calculations from datasheets.
-- Operating data from the plant is not available, so the model is compared with published cases and recalculations (slides 86–88), not calibrated on field data.
-- On the slides, "keputusan perancangan" or "nilai rancangan" marks a value set by the team.
+- Operating data from the plant is not available, so the model is compared with published cases and re(slides 86–88), not calibrated, not calibrated on field data.
+- On the slides, "keputusan perancangan" or "nilai rancangan" marks a value set by the team. "Usulan B400" marks a proposal for the prototype stage; it does not change the signed B300.
 
 ## Files in this folder
 
 | File | What it is |
 |---|---|
-| `slides.md` | text and speaker notes of the current 98-slide deck; use these slide numbers |
-| `TA262701038_Seminar.pdf` | the same deck as PDF (97 visible slides), including the highlighted journal pages |
+| `slides.md` | text of all 113 slides; use these slide numbers |
+| `TA262701038_Seminar.pdf` | the same deck as PDF (113 pages, page = slide number), including the highlighted journal pages |
 | `TA262701038_Seminar.pptx` | the editable deck |
 | `batch-1.1-notes.md` | earlier research on formulation A, implementation error and the 17 measurements; some links were lost |
 | `measurements-and-pairing.md` | the team's calculation of loss against number of measurements, and of the pairing |
+| `angka/` | calculation and result files behind the team's own numbers, with a table of which slide uses which file |
 
 ## What this replaces
 
 - `submissions/TA262701038_Seminar.pptx` and `.pdf`, and `defense/text/slides.md`: the 63-slide deck as submitted, kept as a record. **Its slide numbers do not match the current deck.**
-- `defense/START-HERE.md`: still useful for the product, dates and design. Its slide pointers and its list of open points belong to the 63-slide deck. Pairing (slides 76–77), region switching (78–79) and the reason for 17 (73) are answered in the current deck.
+- `defense/START-HERE.md`: still useful for the product, dates and design. Its slide pointers belong to the 63-slide deck. The note at its top lists which of its open points the current deck answers.
 
 ## Reading order
 
@@ -53,18 +54,22 @@ TA2627.01.038, LNG Control, ITB Electrical Engineering capstone, by Bennaya Jona
 | Topic | Slides |
 |---|---|
 | Problem; B100 to B200; two causes | 2, 6, 66–67 |
-| Choice of control method, other methods | 5, 80–82 |
+| Choice of control method, other methods, setpoint table | 5, 80–82, 100 |
 | Control structure | 8 |
-| Must-pass specifications; all 45; reasons | 10; 26–31; 46–48 |
+| Must-pass specifications; all 45; reasons; half and double the target | 10; 26–31; 46–48; 108–110 |
 | Architecture choice; HIL rigs elsewhere | 13; 93–96 |
-| Error and latency budget; meaning in kelvin | 17; 97 |
-| Impact numbers; model numbers; background numbers | 23; 42; 91 |
+| Error and latency budget; meaning in kelvin; LNG sensor accuracy | 17; 97; 106 |
+| Parts and cost; where to buy; plant board price; cost scope and break-even | 18; 63; 107; 112 |
+| Schedule; work breakdown; 2027 holidays | 21; 40–41; 113 |
+| Impact numbers; model numbers; background numbers; how J* is calculated | 23; 42; 91; 111 |
 | Signal list; one control cycle | 35; 34 |
 | Test plan and procedures | 11, 39, 49–51 |
 | Failure analysis; M4/M5 circuit and thermal | 52; 53 |
 | Composition and ratio control | 68–70 |
+| Broken analog wire; outputs in FAULT mode | 101–102; 103 |
+| DAC calibration; computing schedule of both boards | 104; 105 |
 | Measurement noise; the 17; SOC method | 71–72; 73; 74–75 |
-| Pairing and layers; region switching | 76–77; 78–79 |
+| Pairing and layers; region switching | 76–77, 98; 78–79, 99 |
 | PI tuning; LNG temperature response | 83; 84–85 |
 | Model checks; public plant data | 86–88; 89–90 |
 | References | 60–62 |

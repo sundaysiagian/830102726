@@ -1,13 +1,12 @@
-<!-- Where this note differs from the current deck (slides 73, 76 and 79), the deck wins. In particular, slide 79 gives the present R1/R2 trigger and explains the R2 limit. -->
 
 # Extra evidence: the 17 measurements and the pairing of c
 
-Calculated on 30 December 2026 from the project's own v10 model files. **Model results, not plant data and not hardware measurements.** None of it is in B200, B300 or the slides, so in the seminar call it "analisis tambahan kami setelah dokumen dikumpulkan".
+Calculated on 30 December 2026 from the project's own v10 model files. **Model results, not plant data and not hardware measurements.** The results are on slides 8, 73 and 76 of the current deck, but not in B200 or B300, so in the seminar call them "analisis tambahan kami setelah dokumen dikumpulkan".
 
 ## 1. Loss against number of measurements (region R1, nominal point)
 
 Method: exact local method, Alstad, Skogestad & Hori 2009. For each subset, H is redesigned and the average local loss is
-L = ½ tr[ Juu (Gyᵀ (F Fᵀ + N²)⁻¹ Gy)⁻¹ ]. Every subset of 4 to 17 measurements was enumerated. Input: `Gy`, `F`, `Juu` and `noise` in `model/v10/results/soc.json`. The calculation returns the stored values for all 17 (2.160 and 0.178), which checks it.
+L = ½ tr[ Juu (Gyᵀ (F Fᵀ + N²)⁻¹ Gy)⁻¹ ]. Every subset of 4 to 17 measurements was enumerated. Input: `Gy`, `F`, `Juu` and `noise` in `model/v10/results/soc.json`. Full output: `angka/kerugian_jumlah_pengukuran.json`. The calculation returns the stored values for all 17 (2.160 and 0.178), which checks it.
 
 | Measurements | Best loss, benchmark noise (USD/h) | Best loss, vendor-level noise (USD/h) |
 |---|---|---|
@@ -47,6 +46,8 @@ Four handles left and four c in R1. The four exchanger areas make up the rest of
 
 ## 3. Candidate pairing from the steady-state relative gain array (RGA)
 
+Shown on slide 76; the rule and its limits are on slide 98. Full output: `angka/rga.json`.
+
 Nominal point, R1, linearised v10, areas fixed. A value near 1 means a clean pair; a negative one should be avoided.
 
 **The five B300 loops, with the three limits held.** Diagonal: T_LNG–W.SR1 0.69; sh1–pr1 0.94; sh2–pr2 0.85; sh3–lr 0.90; sh4–sr 0.64. All are positive and are the largest in their row.
@@ -64,6 +65,8 @@ Candidate: **c1 → W.SR2, c2 → W.PR1, c3 → W.PR2, c4 → LR pressure setpoi
 
 Limits: c2 and c3 share the two PR compressor powers and interact, since 0.52 is only just above one half. The result is steady state at one point. It says nothing about speed or stability, and it has not been run on the emulator. The full 12 × 12 RGA with no loops closed is much less tidy (sh3–lr is −0.27), so state that the loops are closed in layers: fast PI first, c second.
 
-**R2.** The model's free directions become SR1.T2, F.pr2 and F.sr, so c4 drops out. The new active limit is SR refrigerant reaching its dew point in the LP refrigerant precooler (`RPC-LP.sr5.vV`). Hypothesis to check: on switching, the LR pressure handle goes from c4 to that limit. A possible trigger is the margin between a measured temperature near that point (Tng2 is a candidate) and the dew point calculated from sr.Ph. Neither has been tested.
+The Niederlinski index is 1.93 for the four c and 1.67 for the PI loops (slide 76). A positive value is a necessary condition for processes that are stable without control, not proof of stability.
 
-R2 appears only in cases 13, 15 and 16: feed −3 % with seawater +3 K. S44 covers 100–103 % feed, so R2 lies outside the TA range and inside the Ideal range (90–110 %).
+**R2 (slides 78–79).** Of 33 disturbance cases, 20 fall in R1 and 3 in R2; the other 10 have no reference optimum. The three R2 cases are feed −3 % with seawater +3 K, outside the S44 test range of 100–103 % feed. In R2 the model's free directions are SR1.T2, F.pr2 and F.sr, so c4 drops out. The extra limit comes from holding the phase arrangement fixed in the model. When the phases are recalculated, the active limits are the same as in R1 and the cost differs by less than 0.2 USD/h.
+
+The design on slide 79 switches on feed flow compared with a boundary line that depends on seawater temperature, with separate entry and exit thresholds and three consecutive samples to confirm. The first B400 task is to check whether one H covers the whole test range. If it does, switching is tested with two artificial configurations to check the device logic, not its economic benefit.

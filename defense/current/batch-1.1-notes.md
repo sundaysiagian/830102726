@@ -1,4 +1,4 @@
-<!-- Working note from an earlier research chat, 30 December 2026. Extracted copy: some source titles, links, formulas and the paper list at the end were lost. Reopen every source before relying on it. Where it differs from the current deck, the deck wins. Section 5.6 is left out of this copy. -->
+<!-- Working note from an earlier research chat, 30 December 2026. Extracted copy: some source titles, links, formulas and the paper list at the end were lost. Reopen every source before relying on it. Where it differs from the current 113-slide deck, the deck wins. Its slide numbers match that deck. Section 6 is earlier wording advice, not the text on the slides. The analysis it calls additional is on slides 8 and 73, the DAC calibration question is on slide 104, and the composition cases are on slide 69. Section 5.6 is left out of this copy. -->
 
 # 1. Formulation A — Dua sumber economic loss
 
