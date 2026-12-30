@@ -5,7 +5,7 @@ All numbers are simulation results, design calculations or shop prices. None is 
 | Slides | What | File |
 |---|---|---|
 | 8, 73 | Loss against number of measurements | `kerugian_jumlah_pengukuran.json` |
-| 18, 63, 112 | Parts cost and system value (separator `;`) | `biaya.csv` |
+| 18, 63, 112, 119 | Parts cost and system value (separator `;`) | `biaya.csv` |
 | 23, 42 | SOC loss with measurement noise only | `model/v10/results/soc.json` |
 | 23, 42 | Loss with back-off and 0.4 K LNG temperature error | `model/v10/results/soc_robust_tlng0.4.json` |
 | 23 | The same at 0.6 K | `model/v10/results/soc_robust_tlng0.6.json` |
