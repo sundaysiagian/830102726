@@ -67,6 +67,7 @@ def main():
         shutil.copy(EMU / f, ap_ / 'model' / 'emulator' / f)
     for f in ('rga.json', 'dynamics.json'):
         shutil.copy(V10 / f, ap_ / 'model' / 'v10' / 'results' / f)
+    shutil.copy(SINI / 'bangku' / 'index.html', out / 'ALAT UJI VIRTUAL.html')
     shutil.copy(a.esp32, ap_ / 'esp32' / 'poc_kendali_esp32.bin')
     for nama, isi in (('1 MULAI DEMO.bat', 'jalankan.py'), ('2 PERIKSA DEMO.bat', 'periksa.py'),
                       ('3 MULAI DEMO ESP32.bat', 'jalankan.py --esp32'),

@@ -114,6 +114,17 @@ static void d1(kd_t *s, int urut, const uint8_t *b, int n, uint32_t us, uint32_t
     }
 }
 
+/* CRC dan hash hanya membuktikan data utuh. Nilainya diperiksa di sini sebelum dipakai menghitung. */
+static int wajar(const kd_konfig *k)
+{
+    float v[sizeof *k / sizeof(float)];
+    memcpy(v, k, sizeof v);
+    for (size_t i = 0; i < sizeof v / sizeof *v; i++) if (!isfinite(v[i])) return 0;
+    return k->kc > 0 && k->ti > 0 && k->ts > 0 && k->laju >= 0 && k->u_min < k->u_maks && k->y_min < k->y_maks
+        && k->sp >= k->y_min && k->sp <= k->y_maks && k->umur_ms > 0 && k->umur_ms <= 1e6f
+        && k->tahan_ms >= 0 && k->tahan_ms <= 1e6f && k->pulih_ms >= 0 && k->pulih_ms <= 1e6f;
+}
+
 static void d3(kd_t *s, const uint8_t *b, int n, uint32_t us)
 {
     if (s->mode != KD_INIT) return;        /* konfigurasi hanya dimuat saat INIT */
@@ -121,7 +132,10 @@ static void d3(kd_t *s, const uint8_t *b, int n, uint32_t us)
     if (n != N_KONFIG + 4) { s->n_hash++; pindah(s, KD_FAULT, us); return; }
     memcpy(&h, b + N_KONFIG, 4);
     if (h != kd_crc32(b, N_KONFIG)) { s->n_hash++; pindah(s, KD_FAULT, us); return; }
-    memcpy(&s->k, b, sizeof s->k);
+    kd_konfig k;
+    memcpy(&k, b, sizeof k);
+    if (!wajar(&k)) { s->n_hash++; pindah(s, KD_FAULT, us); return; }
+    s->k = k;
     s->ada_konfig = 1;
     s->u = jepit(s->k.u_awal, s->k.u_min, s->k.u_maks);
     s->integ = s->u;
@@ -133,6 +147,7 @@ static void tombol(kd_t *s, const uint8_t *b, int n, uint32_t us)
     float d[2] = { 0, 0 };
     if (n != 8) return;
     memcpy(d, b, 8);
+    if (!(d[0] >= KD_T_MODE && d[0] <= KD_T_MV) || d[0] != (float)(int)d[0]) return;
     switch ((int)d[0]) {
     case KD_T_MODE:
         if (s->mode == KD_MANUAL && data_segar(s, us)) { ikuti(s); pindah(s, KD_AUTO, us); }
@@ -189,8 +204,16 @@ void kd_terima(kd_t *s, const uint8_t *b, int n, uint32_t us, uint32_t (*jam)(vo
     }
 }
 
+/* Jam 32 bit berputar tiap 71,6 menit. Umur dibatasi pada setengah putaran supaya data lama tidak terbaca baru lagi. */
+static void batasi_umur(uint32_t *t, uint32_t us)
+{
+    if ((uint32_t)(us - *t) > 0x80000000u) *t = us - 0x80000000u;
+}
+
 void kd_periksa(kd_t *s, uint32_t us)
 {
+    batasi_umur(&s->t_valid, us);
+    batasi_umur(&s->t_pulih, us);
     if (s->mode == KD_AUTO && !data_segar(s, us)) {
         s->umur_trip_ms = ms(us, s->t_valid);
         s->t_backup = us;

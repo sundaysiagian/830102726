@@ -1,6 +1,7 @@
 """Uji unit kendali.c lewat waktu buatan (tanpa menunggu). Jalankan: python3 -m pytest poc/uji -q"""
 import ctypes
 import os
+import random
 import struct
 import sys
 from pathlib import Path
@@ -183,3 +184,55 @@ def test_crc_acuan():
     lib.kd_crc16.restype = ctypes.c_uint16
     assert lib.kd_crc16(b'123456789', 9) == 0x29B1
     assert struct.calcsize('<14f') + 4 == len(P.data_konfig(P.KONFIG))
+
+
+@pytest.mark.parametrize('salah', [dict(ti=0.0), dict(ts=float('nan')), dict(kc=float('inf')), dict(u_min=60.0, u_maks=30.0),
+                                   dict(laju=-1.0), dict(umur_ms=-5.0), dict(sp=-100.0)])
+def test_konfigurasi_tak_masuk_akal_ditolak(salah):
+    """Hash yang benar hanya membuktikan data utuh, bukan nilainya wajar."""
+    b = Board()
+    b.kirim(P.D3, P.data_konfig(dict(P.KONFIG, **salah)))
+    assert b.mode == 'FAULT'
+
+
+def test_data_lama_tidak_segar_lagi_saat_jam_berputar(b):
+    """Jam 32 bit berputar tiap 71,6 menit. Data yang berhenti selama itu tidak boleh terbaca baru lagi."""
+    b.ukur()
+    for _ in range(3):                                    # 71,6 menit dalam potongan 10 menit
+        for _ in range(7):
+            b.t += 600_000_000
+            b.lib.kd_periksa(b.s, b.jam())
+            b.ambil()
+        b.t += (1 << 32) - 7 * 600_000_000 - 50_000
+        b.lib.kd_periksa(b.s, b.jam())
+        b.ambil()
+        b.tombol(P.T_MODE)
+        assert b.mode == 'MANUAL'
+
+
+@pytest.mark.parametrize('benih', range(20))
+def test_byte_acak_tidak_merusak(auto, benih):
+    """Sampah, frame terpotong, bit terbalik, dan tombol berisi angka aneh: tidak macet, u tetap di dalam batas."""
+    r = random.Random(benih)
+    for _ in range(400):
+        d = bytes(r.randrange(256) for _ in range(r.choice([4, 8, 60, 124])))
+        b = bytearray(P.frame(r.randrange(256), r.choice([1, 2, 3, 4, 5, 9]), d))
+        cara = r.randrange(4)
+        if cara == 0:
+            b = b[:r.randrange(len(b))]
+        elif cara == 1:
+            b[r.randrange(len(b))] ^= 1 << r.randrange(8)
+        elif cara == 2:
+            b = bytearray(r.randrange(256) for _ in range(r.randrange(1, 300)))
+        auto.lib.kd_terima(auto.s, bytes(b), len(b), auto.jam(), None)
+        auto.maju(r.choice([0, 10, 50]))
+        assert auto.mode in P.MODE
+        if auto.mode != 'INIT':                           # tombol RESET bisa ikut terkirim; di INIT u belum dipakai
+            assert P.KONFIG['u_min'] <= auto.d4['u'] <= P.KONFIG['u_maks']
+    auto.lib.kd_terima(auto.s, b'\0' * 300, 300, auto.jam(), None)     # habiskan sisa frame terpotong
+    auto.tombol(P.T_RESET)
+    auto.maju(100)
+    auto.kirim(P.D3, P.data_konfig(P.KONFIG))
+    auto.ukur(n=3)
+    auto.tombol(P.T_MODE)
+    assert auto.mode == 'AUTO'

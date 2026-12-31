@@ -45,8 +45,11 @@ class LinkTCP:
             c, _ = self.s.accept()
             c.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
             self.c = c
+        c = self.c
+        if c is None:                              # thread pengirim baru saja menutup sambungan
+            return b''
         try:
-            b = self.c.recv(4096)
+            b = c.recv(4096)
         except OSError:
             b = b''
         if not b:
@@ -97,9 +100,12 @@ class LinkSerial:
                 time.sleep(0.5)
                 return b''
             self.s, self.nama = s, 'ESP32 lewat USB (%s)' % port
+        s = self.s
+        if s is None:                              # thread pengirim baru saja menutup port
+            return b''
         try:
-            return self.s.read(max(1, self.s.in_waiting))
-        except (OSError, serial.SerialException):
+            return s.read(max(1, s.in_waiting))
+        except Exception:                          # noqa: BLE001  kabel USB dicabut, atau port ditutup thread pengirim
             self.tutup()
             return b''
 
