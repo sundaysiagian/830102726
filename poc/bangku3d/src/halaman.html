@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Alat uji virtual 3D</title>
+<meta name="claude:search" content="Meja lab 3D berisi alat uji hardware-in-the-loop untuk kendali kilang LNG: Jetson Orin Nano Super, ESP32, modul DAC dan ADC, kabel, panel gangguan, multimeter, dan dashboard ponsel. Kabel bisa dicabut, sakelar diputar, dan gangguan dicoba. Di belakangnya berjalan emulator kilang, pengendali C yang sama dengan firmware ESP32, dan lapisan self-optimizing control. Hasilnya simulasi, belum pengukuran.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/* Barlow dan VT323: SIL Open Font License 1.1 */
+/*HURUF*/
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{color-scheme:light;display:flex;flex-direction:column;background:#20272d;color:#14202a;font:500 16px/1.35 Barlow,Arial,sans-serif;overflow:hidden}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px;background:#fff;font-size:17px;font-variant-numeric:tabular-nums}
+h1,.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#ht{font-weight:700}
+#sim{margin-left:auto;font-size:14px;color:#8a2b06;font-weight:600;text-align:right}
+#mode{flex:none;min-width:84px;text-align:center;border-radius:4px;color:#fff;background:#555;padding:2px 8px;font-weight:700}
+main{flex:1;min-height:0;position:relative;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;display:block}
+canvas.bisa{cursor:pointer}canvas.tarik{cursor:grabbing}
+footer{background:#fff;padding:12px 16px 14px;display:flex;gap:24px;align-items:center;justify-content:center;min-height:84px}
+#pesan{margin:0;max-width:46ch;flex:0 1 auto;font-size:18px;line-height:1.3;text-wrap:balance}
+button{flex:none;min-height:48px;padding:0 20px;border:0;border-radius:6px;background:#14202a;color:#fff;font:600 17px Barlow,Arial,sans-serif;cursor:pointer}
+button.sepi{background:none;color:#14202a;text-decoration:underline;text-underline-offset:3px;padding:0 8px}
+#semua{position:absolute;right:16px;bottom:16px;background:#fff;color:#14202a}
+button:hover{background:#2b3d4c}button.sepi:hover,#semua:hover{background:#eef1f3}
+button:focus-visible{outline:3px solid #e07b00;outline-offset:2px}
+[hidden]{display:none!important}
+#tanda,#fokus{position:absolute;left:0;top:0;width:52px;height:52px;margin:-26px;border:4px solid #ff2d87;border-radius:50%;pointer-events:none;animation:p 1s infinite alternate}
+#fokus{border-color:#ffd200;animation:none}
+#volt{position:absolute;left:0;top:0;background:#14202a;color:#fff;font-weight:600;padding:2px 9px;border-radius:4px;pointer-events:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+#tunggu{position:absolute;inset:0;display:grid;place-items:center;color:#fff;padding:24px;text-align:center;font-size:18px;background:#20272d}
+@keyframes p{to{border-color:#ff2d8755;width:64px;height:64px;margin:-32px}}
+@media(prefers-reduced-motion:reduce){#tanda{animation:none}}
+@media(max-height:480px){header{padding:4px 12px}footer{min-height:0;padding:6px 12px}#pesan{font-size:16px;max-width:60ch}#semua{bottom:8px;right:8px}}
+@media(max-width:560px){#pesan{font-size:17px;flex:1 1 auto}}
+</style></head><body>
+<header><h1>Alat uji virtual 3D</h1><span id="mode">–</span><span id="ht">–</span><span id="sim">Simulasi</span></header>
+<main><canvas id="k" aria-label="Meja lab 3D dengan alat uji, multimeter, dan ponsel"></canvas><div id="tanda" hidden></div><div id="fokus" hidden></div><div id="volt" hidden></div><button id="semua" hidden>Lihat semua</button><div id="akses" class="sr" role="group" aria-label="Semua kontrol alat"></div><div id="tunggu">Menyiapkan meja</div></main>
+<footer><p id="pesan" aria-live="polite"></p><button id="lanjut" disabled>Mulai</button></footer>
+<script type="module">/*SKRIP*/</script></body></html>

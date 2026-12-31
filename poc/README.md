@@ -34,3 +34,20 @@ Findings for B400:
 Satu halaman HTML: alat uji B300 di atas meja lab, dengan kabel, sakelar, tombol, dan multimeter yang bisa dioperasikan. Data dan algoritmanya tiruan (orde satu, kerugian J − J* karangan) dan tidak memakai `kilang_model.py` atau `kendali.c`. Kabel 1 m digambar di atas PCB M4; di rancangan B300 kabel itu keluar lewat konektor samping. Pull-up memakai usulan B400 (10 kΩ, 1 µF).
 
 Halaman jalan tanpa internet (font disematkan). Pengujian `uji/uji_bangku.js`: panduan penuh di ukuran laptop, ponsel tegak, dan ponsel rebah, tarikan kabel yang terpotong, serta 300 rangkaian tindakan acak yang selalu bisa dipulihkan ke AUTO.
+
+## Alat uji virtual 3D (`bangku3d/index.html`)
+
+Meja lab 3D (three.js) yang menjalankan algoritma proyek di dalam halaman:
+
+| Bagian | Asalnya |
+|---|---|
+| Kilang | port JavaScript dari `model/emulator`, beda terbesar 1,1e-4 K pada T_LNG terhadap versi Python |
+| Pengendali | `kendali/kendali.c` dikompilasi ke WebAssembly, keluarannya sama byte demi byte dengan `libkendali.so` |
+| SOC | c = Hy dari `model/v10/results/soc.json`, empat loop lambat 1 s |
+| Rantai sinyal | DAC 12 bit, ADC 16 bit, bias, noise, dan kabel putus dihitung di `src/mesin.js` |
+
+Yang disederhanakan: board, kabel, dan waktu boot hanya digambar; perintah SOC lewat link digital dan AO1 mengikuti loop T_LNG; FF-1 (AO2) tetap 0, jadi halaman ini tidak membuktikan klaim komposisi; "tanpa SOC" berarti perintah SOC ditahan di nilai awal, bukan jalur gas PoC; kerugian dihitung terhadap optimum tunak emulator sendiri; target rugi 0,1 % belum tercapai (`bangku3d/ALGORITMA.md`). Perubahan gangguan berupa step, waktunya dipercepat, dan pada air laut 7,5 dan 9 °C serta gas 103 % SOC sempat melewati batas ΔT 2 K beberapa menit sebelum pulih. Belum diuji di GPU ponsel fisik.
+
+Rakit: `cd bangku3d && npm i --no-save esbuild three@0.187 && node rakit.mjs`. Uji: `node uji/uji-mesin.mjs`, `node uji/mesin-uji.mjs`, lalu `node rakit.mjs --uji` dan `node ../uji/uji_bangku3d.js`.
+
+Lisensi: three.js (MIT); model CAD Adafruit CAD Parts (MIT); KiCad packages3D dan Espressif kicad-libraries (CC BY-SA 4.0, geometri disederhanakan); font Barlow dan VT323 (OFL 1.1). Jetson, multimeter, ponsel, dan panel dimodelkan sendiri dari ukuran umum, belum dari gambar pabrik.
