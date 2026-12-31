@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Alat uji virtual</title>
+<meta name="claude:search" content="Meja lab virtual berisi alat uji hardware-in-the-loop: Jetson, ESP32, modul DAC dan ADC, kabel, panel depan, multimeter, dan dashboard ponsel. Pengguna mencabut kabel, memutar sakelar bias, menekan tombol, dan memindahkan probe untuk melihat reaksi alat. Semua data tiruan. Mirip simulator rangkaian seperti Tinkercad atau Wokwi.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=VT323&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{color-scheme:light;display:flex;flex-direction:column;background:#24597d;color:#14202a;font:500 16px/1.35 Barlow,Arial,sans-serif;overflow:hidden}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;padding:8px 16px;background:#fff}
+h1{font-size:20px;line-height:1.1;margin:0;font-weight:700}
+#tiruan{font-size:14px;color:#8a2b06;font-weight:600}
+#hud{margin-left:auto;display:flex;gap:16px;font-size:15px;font-variant-numeric:tabular-nums}
+#hud b{font-weight:700}
+#mode{display:inline-block;min-width:72px;text-align:center;border-radius:4px;color:#fff;background:#555;padding:0 8px}
+main{flex:1;min-height:0;position:relative}
+svg#s{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;display:block}
+[data-a],[data-d]{cursor:pointer;outline:none}
+[data-a]:focus-visible .h,[data-d]:focus-visible .h{stroke:#ffd200;stroke-width:1.2}
+.h{fill:transparent}
+footer{background:#fff;padding:8px 16px 10px}
+#pesan{min-height:2.7em;margin:0 0 6px;max-width:110ch}
+.row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;align-items:center;margin-top:6px}
+.row span{flex:none;font-weight:700;width:46px}
+.row button{flex:none;min-height:44px;padding:0 14px;border:1.5px solid #14202a;border-radius:6px;background:#fff;color:inherit;font:600 15px Barlow,Arial,sans-serif;cursor:pointer}
+.row button[aria-pressed=true]{background:#14202a;color:#fff}
+.row button.ok::after{content:" ✓"}
+button:focus-visible{outline:3px solid #e07b00;outline-offset:1px}
+text{font-family:Barlow,Arial,sans-serif;font-weight:600}
+.o text{font-family:VT323,monospace;font-weight:400;fill:#d8f3ff}
+.pulse{fill:none;stroke:#ffd200;stroke-width:1.6;animation:p 1s infinite alternate;pointer-events:none}
+@keyframes p{to{stroke-opacity:.15}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+@media(min-width:1000px){footer{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px}#pesan{grid-row:1/3;margin:0;align-self:center;font-size:17px}}
+@media(max-width:560px){h1{font-size:18px}#hud{margin:0;width:100%;justify-content:space-between;gap:8px}#pesan{font-size:15px;min-height:4.05em}}
+</style></head><body>
+<header><h1>Alat uji virtual</h1><span id="tiruan">Semua data tiruan, bukan hasil ukur</span>
+<div id="hud"><span id="mode">–</span><span>T_LNG <b id="ht">–</b></span><span>Multimeter <b id="hv">–</b></span></div></header>
+<main><svg id="s" aria-label="Meja lab dengan alat uji, multimeter, dan ponsel"></svg></main>
+<footer><p id="pesan" aria-live="polite"></p><div class="row" id="coba"><span>Coba</span></div><div class="row" id="kam"><span>Lihat</span></div></footer>
+<script>{
+'use strict';
+const $=i=>document.getElementById(i),S=$('s');
+const f=(x,n=2)=>x.toFixed(n).replace('.',',').replace('-','−');
+const jepit=(x,a,b)=>Math.min(b,Math.max(a,x));
+/* ---------- kanal: rentang menurut B300 Tabel C1 ---------- */
+const K=[
+ {n:'AI1',t:'suhu LNG (T_LNG)',lo:-165,hi:-145,u:'°C',c:'#e2472f'},
+ {n:'AI2',t:'superheat isap SR',lo:0,hi:30,u:'K',c:'#f2b01e'},
+ {n:'AI3',t:'tekanan keluaran kompresor PR',lo:15,hi:30,u:'bar',c:'#f4f4f0'},
+ {n:'AI4',t:'daya motor LR',lo:0,hi:40,u:'MW',c:'#4aa3e0'},
+ {n:'AO1',t:'perintah daya kompresor SR',lo:0,hi:65,u:'MW',c:'#b06fd8'},
+ {n:'AO2',t:'perintah valve rasio FF-1',lo:0,hi:100,u:'%',c:'#e98bb0'}];
+const NOM=[-155.4,10,24,33],P0=41.6;
+const volt=(k,x)=>(x-K[k].lo)/(K[k].hi-K[k].lo)*3,nilai=(k,v)=>K[k].lo+v/3*(K[k].hi-K[k].lo);
+/* ---------- keadaan ---------- */
+const X={p19:1,p5:1,sw:1,boot:9,run:1,plug:[0,1,2,3,4,5],drop:{},uart:1,tog:[0,0,0,0,0,0,0],bias:0,ch:0,feed:100,
+ mode:'AUTO',tm:0,bad:0,good:9,cal:11,why:'',page:0,x:[...NOM],P:P0,cmd:P0,hold:P0,I:P0,T1:-155.4,
+ r:[36,68],b:[80,150],vm:0,lost:0,trun:0};
+const LOG=[],H=[];let now=0;
+function ev(t){const d=new Date();LOG.unshift([[d.getHours(),d.getMinutes(),d.getSeconds()].map(z=>String(z).padStart(2,'0')).join(':'),t]);LOG.length=Math.min(LOG.length,5)}
+const pesan=t=>$('pesan').textContent=t;
+const jet=()=>X.p19&&X.sw&&X.boot>5,esp=()=>X.p5&&X.sw,link=()=>jet()&&esp()&&X.uart&&!X.tog[6];
+let Vs=[0,0,0,0,0,0],Vr=[0,0,0,0,0,0],baca=[...NOM];
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.2832*Math.random());
+const q=(v,l)=>Math.round(v/l)*l;
+/* ---------- rantai sinyal ---------- */
+function rantai(){
+ const kal=X.mode==='INIT'&&X.cal>=0&&X.cal<11;
+ const pk=[0,1,2,3].map(k=>!jet()?0:jepit(q(kal?X.cal*.3:volt(k,X.x[k]),.000806)+(k===X.ch?X.bias*.075:0)+(X.tog[4]?.015*gauss():0),0,3.275));
+ const ao=[0,1].map(k=>!esp()||X.mode==='FAULT'?0:q(kal?X.cal*.3:volt(4+k,k?0:X.cmd),.000806));
+ const up=esp()?3.3:0;
+ for(let j=0;j<4;j++){const w=X.plug.indexOf(j);Vr[j]=w>=0&&w<4&&!X.tog[j]?pk[w]:up}
+ Vr[4]=ao[0];Vr[5]=ao[1];
+ for(let k=0;k<4;k++)Vs[k]=pk[k];
+ for(let k=4;k<6;k++){const j=X.plug[k];Vs[k]=j>=4?ao[j-4]:(jet()?3.3:0)}
+}
+function pindah(m,why){if(X.mode===m)return;ev(X.mode+' → '+m+(why?': '+why:''));X.mode=m;X.tm=0;X.why=why||'';
+ if(m==='BACKUP')pesan('BACKUP: '+why+'. Perintah terakhir ditahan paling lama 10 s. Pulihkan sinyalnya, tunggu 2 s, lalu tekan PILIH.');
+ if(m==='FAULT'){X.run=0;pesan('FAULT: '+why+'. Model berhenti dan keluaran turun ke 0 V. Perbaiki penyebabnya, lalu tekan tombol EN di ESP32.')}
+ if(m==='MANUAL'&&!X.run)pesan('MANUAL: kalibrasi lulus. Tekan MULAI untuk menjalankan model, lalu MODE untuk masuk AUTO.')}
+/* ---------- satu tick 50 ms ---------- */
+let c10=0;
+function tick(dt){
+ now+=dt;X.tm+=dt;
+ if(X.p19&&X.sw){const a=X.boot;X.boot+=dt;if(a<=5&&X.boot>5)ev('Board kilang siap')}else{X.boot=0;X.run=0}
+ if(!esp())X.mode='OFF';else if(X.mode==='OFF'){X.mode='INIT';X.tm=0;X.cal=-1;ev('ESP32 menyala')}
+ rantai();
+ if(X.run){X.trun+=dt;
+  const ok=esp()&&link();X.lost=ok?0:X.lost+dt;
+  if(X.lost>10){X.run=0;ev('Model berhenti: perintah hilang 10 s')}
+  if(Vs[4]<=3.05&&esp()&&X.mode!=='FAULT')X.hold=nilai(4,Vs[4]);
+  if(!X.tog[5])X.P+=(X.hold-X.P)*dt/.5;
+  const g=X.feed-100,A=X.mode==='AUTO',e=k=>baca[k]-X.x[k];
+  X.x[0]+=(-155.4-.6*(X.P-P0)+.5*g-X.x[0])*dt/12;
+  const tuju=(k,o,tau)=>X.x[k]+=((A?NOM[k]-e(k):o)-X.x[k])*dt/tau;
+  tuju(1,10+.6*g,4);tuju(2,24+.15*g,8);tuju(3,33+.4*g,8)
+ }
+ if(++c10%2)return;
+ /* pengendali, tiap 100 ms */
+ const putus=[0,1,2,3].filter(j=>Vr[j]>3.05||Vr[j]<0),sah=link()&&!putus.length;
+ X.bad=sah?0:X.bad+.1;X.good=sah?X.good+.1:0;
+ const sebab=!link()?(jet()?'frame UART tidak datang':'board kilang mati'):putus.map(j=>K[j].n).join(', ')+' di atas 3,05 V, kabel putus';
+ if(sah)for(let k=0;k<4;k++)baca[k]=q(nilai(k,Vr[k]),.0001);
+ const m=X.mode;
+ if(m==='INIT'&&link()){if(X.cal<0){if(X.tm>.8){X.cal=0;X.tc=0;X.salah=new Set}}
+  else{for(let j=0;j<4;j++)if(Math.abs(Vr[j]-X.cal*.3-(j===X.ch?X.bias*.075:0))>.05&&!(j===X.ch&&X.bias))X.salah.add(K[j].n);
+   for(let k=4;k<6;k++)if(Math.abs(Vs[k]-X.cal*.3)>.05)X.salah.add(K[k].n);
+   if((X.tc+=.1)>=.2){X.tc=0;if(++X.cal>10){X.cmd=X.I=P0;X.salah.size?pindah('FAULT','kalibrasi '+[...X.salah].join(', ')+' gagal'):pindah('MANUAL','kalibrasi 11 titik lulus')}}}}
+ if(m==='AUTO'){if(X.bad>.2)pindah('BACKUP',sebab);
+  else if(sah){const er=baca[0]+155.4;X.I=jepit(X.I+er*.1*5/12,20,62);const u=jepit(X.I+5*er,20,62);X.cmd+=jepit(u-X.cmd,-.4,.4)}}
+ if(m==='BACKUP'&&X.tm>10)pindah('FAULT','10 s tanpa pemulihan');
+ if(c10%4===0){H.push([now,X.x[0],baca[0],X.cmd]);while(H.length&&H[0][0]<now-60)H.shift()}
+}
+const rugi=()=>{const x=X.x;return .2+60*(x[0]+155.4)**2+4*(x[1]-10)**2+25*(x[2]-24)**2+6*(x[3]-33)**2};
+/* ---------- gambar ---------- */
+const R=(x,y,w,h,c,r=0,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" ${o}/>`;
+const T=(x,y,t,z=4,c='#fff',o='')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" ${o}>${t}</text>`;
+const M='text-anchor="middle"',C=(x,y,r,c,o='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${o}/>`;
+const yk=k=>68+k*14,xL=44,xR=72,PY=200,pz=z=>PY+77-z;
+const btn=(a,l,s,h)=>`<g data-a="${a}" tabindex="0" role="button" aria-label="${l}">${s}${h}</g>`;
+const pins=(x,y,n,m=1,d=2.54)=>{let s='';for(let i=0;i<n;i++)for(let j=0;j<m;j++)s+=C(x+i*d,y+j*d,.65,'#e3c063');return s};
+let g='<defs><pattern id="mt" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" stroke-opacity=".09" stroke-width=".4"/></pattern><linearGradient id="mtl" x2="0" y2="1"><stop stop-color="#e9ecee"/><stop offset="1" stop-color="#aab2b8"/></linearGradient><linearGradient id="abs" x2="0" y2="1"><stop stop-color="#f1efe9"/><stop offset="1" stop-color="#dcd9d0"/></linearGradient></defs>';
+g+=R(-900,-900,2200,2200,'#24597d')+R(-900,-900,2200,2200,'url(#mt)');
+/* kotak terbuka */
+g+=R(4,6,250,274,'#123a55',5)+`<g data-i="kotak">`+R(0,0,250,190,'url(#abs)',5)+R(3,3,244,184,'#c3c0b6',3)+R(3,3,244,4,'#a5a297')+'</g>';
+/* catu */
+const colok=(id,x,t,c)=>btn(id,'Colokan '+t,`<g id="${id}"><path d="M${x} -14V-70" stroke="#1b1b1b" stroke-width="3.4"/>`+R(x-6,-16,12,14,c,2)+R(x-3,-3,6,5,'#c9ced2')+`</g>`+R(x-8,0,16,5,'#3a3a3a',1)+T(x+10,-8,t,5),`<rect class="h" x="${x-14}" y="-38" width="28" height="44"/>`);
+g+=colok('p5',60,'5 V','#333')+colok('p19',210,'19 V','#161616');
+/* Jetson */
+g+=`<g data-i="jetson">`+R(139,29,100,79,'#8f8c82',2)+R(137,26,100,79,'#17201c',2)+R(163,40,52,52,'#0c0f0e',2);
+for(let i=0;i<13;i++)g+=R(165+i*3.8,42,2,48,'#2c3331');
+g+=C(189,66,20,'#0f1312','stroke="#3a4441" stroke-width="1"')+`<g id="fan">`+[0,1,2,3,4,5,6].map(i=>`<path d="M189 66q9 -4 15 -14q3 8 -2 14z" fill="#39433f" transform="rotate(${i*51.4} 189 66)"/>`).join('')+C(189,66,5,'#59645f')+'</g>';
+g+=R(141,30,6,54,'#222')+`<g transform="translate(142.6 32) ">`+pins(0,0,2,20)+'</g>';
+g+=R(203,22,14,12,'#222',1)+R(150,96,18,12,'url(#mtl)',1)+R(172,96,14,12,'url(#mtl)',1)+R(190,96,14,12,'url(#mtl)',1)+R(210,96,18,12,'url(#mtl)',1)+C(230,40,1.8,'#333','id="lj"')+T(152,37,'JETSON ORIN NANO',4.2)+'</g>';
+/* ESP32 */
+g+=`<g data-i="esp">`+R(17,15,54.4,28,'#8f8c82',2)+R(15,12,54.4,28,'#111417',1.5)+R(17,17,24,18,'url(#mtl)',1)+T(19,25,'ESP32',4.6,'#333')+T(19,30,'WROOM',3.2,'#555')+pins(18,13.6,19,1,2.6)+pins(18,38.4,19,1,2.6)+R(64,21,8,9,'url(#mtl)',1)+C(46,20,1.5,'#333','id="le"')+T(47,34.6,'BOOT',2.8)+R(55,31,5,4,'#d9d9d9',.5)+'</g>';
+g+=btn('en','Tombol EN, reset ESP32',R(53,17,8,6.5,'#d9d9d9',.8)+C(57,20.2,2,'#1a1a1a')+T(46,27.5,'EN reset',3.4,'#ffd200'),'<rect class="h" x="44" y="14" width="19" height="15"/>');
+/* M4 */
+g+=`<g data-i="m4">`+R(10,59,100,100,'#8f8c82',2)+R(8,56,100,100,'#145c42',2);
+for(const[x,y]of[[11,59],[105,59],[11,153],[105,153]])g+=C(x,y,1.7,'#d8c98a')+C(x,y,.9,'#0b2f22');
+g+=T(58,62,'M4 RANTAI SINYAL',3.4,'#e9f5ee',M)+'</g>';
+for(let k=0;k<6;k++){const y=yk(k);g+=`<path d="M30 ${y}H${xL}M${xR} ${y}H88" stroke="#7fc3a2" stroke-width=".8"/>`}
+const mcp=(x,y,n)=>`<g data-i="dac">`+R(x,y-5.6,18,11.2,'#a3222c',1)+R(x+6,y-2,5,4,'#111')+T(x+9,y-3,n,2.5,'#fff',M)+'</g>',ads=(x,y,h)=>`<g data-i="adc">`+R(x,y,18,h,'#1e4f9c',1)+R(x+6,y+h/2-3.5,6,7,'#111')+T(x+9,y+4,'ADS1115',3,'#fff',M)+T(x+9,y+h-2,'ADC 16 bit',2.8,'#dbe8ff',M)+'</g>';
+g+=ads(12,62.5,53)+mcp(12,yk(4),'MCP4725')+mcp(12,yk(5),'MCP4725');
+for(let k=0;k<4;k++)g+=mcp(88,yk(k),'MCP4725');
+g+=ads(88,118.5,25);
+const tp=(x,y,l,c='#e3c063')=>btn(`tp:${x},${y}`,'Titik ukur '+l,C(x,y,2.1,c)+C(x,y,.9,'#0b2f22'),`<circle class="h" cx="${x}" cy="${y}" r="5"/>`);
+for(let k=0;k<6;k++){const y=yk(k);g+=T(37,y-3.4,K[k].n,3.6,'#fff',M)+tp(36,y,K[k].n+' sisi pengendali')+tp(80,y,K[k].n+' sisi kilang')+R(xL-3,y-3,6,6,'#111',1)+R(xR-3,y-3,6,6,'#111',1)}
+g+=T(30,152,'GND',3.2)+tp(41,150.5,'GND','#cfd4d6')+T(52,152,'3,3 V',3.2,'#fff')+tp(64,150.5,'3,3 V')+T(73,147,'GND',3.2)+tp(80,150.5,'GND','#cfd4d6');
+g+=T(76,15,'5 V',3.8,'#222')+tp(86,13.5,'5 V')+T(224,17,'19 V',3.8,'#222',M)+tp(234,15.5,'19 V');
+/* kabel tetap */
+g+=`<g fill="none" stroke-width="1.3" stroke-linecap="round" pointer-events="none"><path d="M142 48C124 50 126 66 106 64" stroke="#d33"/><path d="M142 51C126 54 128 69 106 67" stroke="#222"/><path d="M142 54C128 58 130 72 106 70" stroke="#2d7dd2"/><path d="M142 57C130 62 132 75 106 73" stroke="#e9b500"/><path d="M34 40C34 50 20 48 20 62" stroke="#2d7dd2"/><path d="M38 40C38 52 24 50 24 62" stroke="#e9b500"/></g>`;
+g+=R(76,24,9,10,'#222',1)+T(80.5,22,'UART',3.6,'#222',M)+`<path d="M69 27H77M69 31H77" stroke="#444" stroke-width="1"/>`;
+/* M5 tegak */
+g+=`<g data-i="m5">`+R(55,163,140,10,'#145c42',1)+T(125,169.6,'M5 PANEL GANGGUAN',3.6,'#e9f5ee',M)+'</g>';
+/* panel depan */
+g+=`<g data-i="panel">`+R(0,PY,250,77,'#e9e6dd',3)+R(0,PY,250,1.6,'#fff',1)+R(52.6,PY+3,.6,71,'#8b887e')+R(196.8,PY+3,.6,71,'#8b887e')+T(125,PY+7,'PANEL GANGGUAN',4,'#14202a',M)+'</g>';
+const led=(i,x,z,t)=>C(x,pz(z),3.4,'#444')+C(x,pz(z),2.7,'#777',`id="L${i}"`)+T(x,pz(z)+7.4,t,3.2,'#14202a',M);
+const tb=(a,x,z,t,c)=>btn(a,'Tombol '+t,C(x,pz(z)+.8,7,'#8b887e')+C(x,pz(z),6.6,'#2b2b2b')+`<circle id="b_${a}" cx="${x}" cy="${pz(z)}" r="5" fill="${c}"/>`+T(x,pz(z)+11.4,t,3.8,'#14202a',M),`<circle class="h" cx="${x}" cy="${pz(z)}" r="11"/>`);
+const tg=(a,x,t,t2='')=>btn(a,'Sakelar '+t+' '+t2,C(x,pz(60),4.2,'#9aa1a6','stroke="#555" stroke-width=".6"')+`<g id="g_${a}"><path d="M${x} ${pz(60)}v7" stroke="#dfe4e7" stroke-width="3.6" stroke-linecap="round"/><circle cx="${x}" cy="${pz(60)+7}" r="2.4" fill="#f7f9fa" stroke="#777" stroke-width=".4"/></g>`+T(x,pz(60)+15,t,3.8,'#14202a',M)+T(x,pz(60)+19,t2,3.8,'#14202a',M),`<rect class="h" x="${x-7.8}" y="${pz(60)-11}" width="15.6" height="33"/>`);
+const ol=(id,x)=>`<g class="o" data-i="${id}">`+R(x-20,PY+3,40,26,'#1f2529',1.5)+R(x-18,PY+5,36,22,'#04090c',.6)+`<g id="${id}"></g></g>`;
+g+=ol('o1',27.5)+ol('o2',222.5);
+g+=led(1,14,38,'DAYA')+btn('sw','Sakelar daya',R(30,pz(38)-6,16,12,'#1d1d1d',1.5)+`<rect id="sw" x="31.5" y="${pz(38)-4.5}" width="6.5" height="9" rx="1" fill="#d33"/>`+T(34.7,pz(38)+1.6,'I',4)+T(41.5,pz(38)+1.6,'O',4),`<rect class="h" x="27" y="${pz(38)-8}" width="22" height="16"/>`);
+g+=tb('mulai',15,15,'MULAI','#2f8f4f')+tb('henti',40,15,'BERHENTI','#c0392b')+tb('mode',210,15,'MODE','#7f8c8d')+tb('pilih',235,15,'PILIH','#7f8c8d');
+[70,86,102,118].forEach((x,i)=>g+=tg('t'+i,x,'PUTUS','AI'+(i+1)));g+=tg('t4',142,'NOISE')+tg('t5',158,'VALVE','MACET')+tg('t6',174,'PUTUS','UART');
+const rot=(a,x,t,pos)=>`<g>`+pos.map((p,i)=>{const w=(-60+120*i/(pos.length-1))*Math.PI/180;return T(x+15.5*Math.sin(w),pz(22)-15.5*Math.cos(w)+1.4,p,3.6,'#14202a',M)}).join('')+T(x,pz(22)+15,t,3.8,'#14202a',M)+C(x,pz(22)+.8,10,'#8b887e')+`<g id="r_${a}">`+C(x,pz(22),9.4,'#22272b')+R(x-1.1,pz(22)-9,2.2,9,'#fff',.8)+'</g>'+btn(a+'-',t+' ke kiri','',`<rect class="h" x="${x-20}" y="${pz(22)-15}" width="20" height="28"/>`)+btn(a+'+',t+' ke kanan','',`<rect class="h" x="${x}" y="${pz(22)-15}" width="20" height="28"/>`)+'</g>';
+g+=rot('bias',88,'BIAS (% rentang)',['−5','−2,5','0','+2,5','+5'])+rot('kan',145,'SALURAN BIAS',['AI1','AI2','AI3','AI4']);
+g+=led(2,205,43,'INIT')+led(3,222,43,'MANUAL')+led(4,239,43,'AUTO')+led(5,205,31,'BACKUP')+led(6,222,31,'FAULT')+led(7,239,31,'GANGG.');
+/* kabel yang bisa dicabut */
+g+='<g id="kabel"></g>';
+/* ponsel */
+g+=`<g id="hp">`+R(3,4,92,186,'#123a55',9)+R(0,0,92,186,'#15181b',9)+R(3.5,5,85,176,'#fff',6)+T(9,17,'Dashboard (data tiruan)',6,'#14202a')+'<g id="hpd"></g>'
+ +T(9,120,'Laju gas masuk',4.4,'#14202a')+[100,101.5,103].map((v,i)=>btn('gas'+v,'Laju gas '+v+'%',`<rect id="gas${i}" x="${9+i*25.5}" y="123" width="23" height="12" rx="2" fill="#fff" stroke="#14202a" stroke-width=".5"/>`+`<text id="gat${i}" x="${20.5+i*25.5}" y="131" font-size="5" ${M}>${String(v).replace('.',',')}%</text>`,`<rect class="h" x="${8+i*25.5}" y="121" width="25" height="16"/>`)).join('')+T(9,144,'Log peristiwa',4.4,'#14202a')+'<g id="hpl"></g></g>';
+/* multimeter */
+g+=`<g id="dm" data-i="dmm">`+R(4,5,88,176,'#123a55',10)+R(0,0,88,176,'#e07b00',10)+R(5,5,78,166,'#2a2d30',7)+R(10,12,68,34,'#b9c6b0',2)+'<g id="seg"></g>'+T(76.5,43,'V',5.5,'#1b211a','text-anchor="end"')+T(12,18,'DC',4,'#1b211a')+C(44,92,24,'#1a1c1e')+C(44,92,17,'#3a3f43')+R(42.6,75,2.8,17,'#fff',1)+T(44,65,'V DC',5,'#fff',M)+T(66,79,'Ω',5,'#aaa')+T(18,79,'A',5,'#aaa')+T(44,134,'4½ digit',4.4,'#bbb',M)+C(30,152,5.5,'#111')+C(30,152,2.4,'#444')+C(58,152,5.5,'#b8261a')+C(58,152,2.4,'#441')+T(30,166,'COM',4.2,'#fff',M)+T(58,166,'V',4.2,'#fff',M)+'</g><g id="probe"></g><g id="tanda"></g>';
+S.innerHTML=g;
+/* ---------- kamera ---------- */
+let L='',hp=[0,0],dm=[0,0],vb=[0,0,1,1],anim=0;
+function tata(){const w=S.clientWidth,h=S.clientHeight,n=w/h>1.05?'L':'P';if(n!==L){L=n;[hp,dm]=n==='L'?[[-112,30],[272,24]]:[[22,290],[142,296]];$('hp').setAttribute('transform',`translate(${hp})`);$('dm').setAttribute('transform',`translate(${dm})`)}}
+const Z={meja:['Meja',()=>L==='L'?[-122,-34,494,322]:[-4,-34,260,516]],sinyal:['Kabel sinyal',()=>[6,54,104,108]],esp:['ESP32',()=>[2,-34,110,92]],board:['Semua board',()=>[2,-34,246,142]],gangguan:['Panel gangguan',()=>[53,199,144,79]],kendali:['Panel kendali',()=>[196,199,55,79]],kilang:['Panel kilang',()=>[-1,199,55,79]],dmm:['Multimeter',()=>[dm[0]-3,dm[1]-3,94,182]],ponsel:['Ponsel',()=>[hp[0]-3,hp[1]-3,98,192]]};
+let zona='meja';
+const pasang=()=>S.setAttribute('viewBox',vb.map(v=>v.toFixed(2)).join(' '));
+const muat=([x,y,w,h])=>{const a=S.clientWidth/S.clientHeight,p=1.03;let W=w*p,Hh=h*p;if(W/Hh<a)W=Hh*a;else Hh=W/a;return[x+w/2-W/2,y+h/2-Hh/2,W,Hh]};
+const skala=()=>S.clientWidth/vb[2];
+function lihat(z,cepat){zona=z;const a=[...vb],b=muat(Z[z][1]()),t0=performance.now(),D=cepat||matchMedia('(prefers-reduced-motion:reduce)').matches?1:420,id=++anim;
+ for(const e of $('kam').querySelectorAll('button'))e.setAttribute('aria-pressed',e.dataset.z===z);
+ const k=t=>{if(id!==anim)return;const p=jepit((t-t0)/D,0,1),s=p*p*(3-2*p);vb=a.map((v,i)=>v+(b[i]-v)*s);pasang();if(p<1)requestAnimationFrame(k)};if(cepat){vb=b;pasang()}else requestAnimationFrame(k)}
+$('kam').insertAdjacentHTML('beforeend',Object.entries(Z).map(([k,v])=>`<button data-z="${k}" id="z-${k}">${v[0]}</button>`).join(''));
+$('kam').addEventListener('click',e=>{const b=e.target.closest('button');if(b)lihat(b.dataset.z)});
+const uk=new ResizeObserver(()=>{tata();lihat(zona,true)});uk.observe(S);
+/* ---------- kabel dan probe ---------- */
+const sok=k=>k===6?[80.5,29]:[xL,yk(k)],asal=k=>k===6?[143,41]:[xR,yk(k)];
+const ujung=k=>{const ok=k===6?X.uart:X.plug[k]!==null;return ok?sok(k===6?6:X.plug[k]):X.drop[k]};
+let seret=null;
+function kabel(){let s='';for(let k=0;k<7;k++){const[a,b]=asal(k),[x,y]=seret&&seret.k===k?seret.p:ujung(k),c=k===6?'#3b4650':K[k].c,j=k===6?`M${a} ${b}C${a-20} ${b-24} ${x+26} ${y-14} ${x} ${y}`:`M${a} ${b}C${a-8} ${b-9} ${x+8} ${y+9} ${x} ${y}`;
+ s+=`<path d="${j}" fill="none" stroke="#0005" stroke-width="3" transform="translate(.8 1.2)" pointer-events="none"/><path d="${j}" fill="none" stroke="${c}" stroke-width="${k===6?3:2.2}" stroke-linecap="round" pointer-events="none"/>`+(k<6?R(a-3,b-2.4,6,4.8,c,1,'stroke="#0007" stroke-width=".4" pointer-events="none"'):'')
+ +`<g data-d="w${k}" tabindex="0" role="button" aria-label="Konektor kabel ${k===6?'UART':K[k].n}">`+R(x-4,y-(k===6?4:2.8),8,k===6?8:5.6,c,1.2,'stroke="#fff" stroke-width=".7"')+(k===6?'':T(x,y+1.2,K[k].n,3,k===2||k===1?'#14202a':'#fff',M))+`<circle class="h" cx="${x}" cy="${y}" r="6"/></g>`}
+ $('kabel').innerHTML=s}
+function probe(){let s='';for(const w of['b','r']){const[x,y]=seret&&seret.w===w?seret.p:X[w],m=w==='r'?[-.62,.78]:[.45,.89],c=w==='r'?'#c8281b':'#16181a',hx=x+m[0]*30,hy=y+m[1]*30,q0=[dm[0]+(w==='r'?58:30),dm[1]+152];
+ s+=`<path d="M${hx} ${hy}C${hx+m[0]*30} ${hy+m[1]*30} ${q0[0]} ${q0[1]+(L==='L'?70:-60)} ${q0}" fill="none" stroke="${c}" stroke-width="1.8" pointer-events="none" opacity="${L==='L'?.9:.55}"/><g data-d="p${w}" tabindex="0" role="button" aria-label="Probe ${w==='r'?'merah':'hitam'}"><path d="M${x} ${y}l${m[0]*9} ${m[1]*9}" stroke="#d5dadd" stroke-width="1.3"/><path d="M${x+m[0]*8} ${y+m[1]*8}L${hx} ${hy}" stroke="${c}" stroke-width="4.6" stroke-linecap="round"/><path class="h" style="stroke:transparent;stroke-width:11" d="M${x+m[0]*9} ${y+m[1]*9}L${hx} ${hy}"/></g>`}
+ $('probe').innerHTML=s}
+const TP=[];for(let k=0;k<6;k++)TP.push([36,yk(k),()=>Vr[k],K[k].n+' di sisi pengendali'],[80,yk(k),()=>Vs[k],K[k].n+' di sisi kilang']);
+TP.push([41,150.5,()=>0,'GND'],[80,150.5,()=>0,'GND'],[64,150.5,()=>esp()?3.3:0,'catu 3,3 V'],[86,13.5,()=>X.p5?5.02:0,'catu 5 V'],[234,15.5,()=>X.p19?19.05:0,'catu 19 V']);
+X.b=[80,150.5];
+const dekat=(p,r)=>TP.map(t=>[Math.hypot(t[0]-p[0],t[1]-p[1]),t]).filter(z=>z[0]<r).sort((a,b)=>a[0]-b[0])[0]?.[1];
+const ukur=()=>{const r=dekat(X.r,.5),b=dekat(X.b,.5);return r&&b?r[2]()-b[2]():0};
+/* ---------- tujuh segmen ---------- */
+const SG={0:'abcdef',1:'bc',2:'abged',3:'abgcd',4:'fgbc',5:'afgcd',6:'afgedc',7:'abc',8:'abcdefg',9:'abcdfg','-':'g',' ':''},GP={a:[1,0,9,0],b:[10,1,10,9],c:[10,11,10,19],d:[1,20,9,20],e:[0,11,0,19],f:[0,1,0,9],g:[1,10,9,10]};
+function seg(v){const a=Math.abs(v),t=(v<-.00005?'-':' ')+(a<2?a.toFixed(4):a.toFixed(3));let x=8,s='';for(const ch of t){if(ch==='.'){s+=C(x-.4,41,1.1,'#1b211a');x+=2.6;continue}
+ s+=[...SG[ch]].map(z=>{const p=GP[z];return`<path d="M${x+p[0]*.72} ${21+p[1]}L${x+p[2]*.72} ${21+p[3]}" stroke="#1b211a" stroke-width="1.9" stroke-linecap="round"/>`}).join('');x+=ch==='-'||ch===' '?8:10.6}return s}
+/* ---------- tampilan yang berubah ---------- */
+const LC={1:'#3ddc6a',2:'#ffc61a',3:'#fff',4:'#3ddc6a',5:'#ff9426',6:'#ff3b28',7:'#4d9dff'},MC={OFF:'#555',INIT:'#8a6500',MANUAL:'#44525d',AUTO:'#1c7c3c',BACKUP:'#b35300',FAULT:'#c0261a'};
+const ot=(i,x,t,z=5.4)=>`<text x="${x}" y="${PY+10+i*5}" font-size="${z}">${t}</text>`;
+function lukis(){
+ const on={1:X.sw&&X.p5,2:X.mode==='INIT',3:X.mode==='MANUAL',4:X.mode==='AUTO',5:X.mode==='BACKUP',6:X.mode==='FAULT',7:esp()&&(X.tog.some(Boolean)||X.bias)};
+ for(const i in on){const e=$('L'+i);e.setAttribute('fill',on[i]?LC[i]:'#5a5a55');e.setAttribute('stroke',on[i]?LC[i]:'none');e.setAttribute('stroke-width',on[i]?2.4:0);e.setAttribute('stroke-opacity',.45)}
+ $('lj').setAttribute('fill',X.p19&&X.sw?'#3ddc6a':'#333');$('le').setAttribute('fill',esp()?'#ff3b28':'#333');
+ for(let i=0;i<7;i++)$('g_t'+i).setAttribute('transform',X.tog[i]?`rotate(180 0 ${pz(60)}) translate(${-2*[70,86,102,118,142,158,174][i]} 0)`:'');
+ $('sw').setAttribute('fill',X.sw?'#d33':'#4a1414');
+ $('r_bias').setAttribute('transform',`rotate(${X.bias*30} 88 ${pz(22)})`);$('r_kan').setAttribute('transform',`rotate(${-60+X.ch*40} 145 ${pz(22)})`);
+ $('p5').setAttribute('transform',X.p5?'':'translate(0 -16)');$('p19').setAttribute('transform',X.p19?'':'translate(0 -16)');
+ const mt=t=>[t/60,t%60].map(z=>String(Math.floor(z)).padStart(2,'0')).join(':');
+ $('o1').innerHTML=!(X.p19&&X.sw)?'':X.boot<=5?ot(0,11,'KILANG')+ot(1,11,'boot '+Math.round(X.boot*20)+'%')+ot(2,11,'(dipercepat)'):ot(0,11,'KILANG '+(X.run?mt(X.trun):'SIAP'))+ot(1,11,'T  '+f(X.x[0])+' °C')+ot(2,11,'SR '+f(X.P,1)+' MW')+ot(3,11,X.tog[5]?'VALVE MACET':X.run&&Vs[4]>3.05?'AO1 PUTUS':'Gas '+String(X.feed).replace('.',',')+'%');
+ let o='';if(esp()){const m=X.mode;o=ot(0,206,m+(m==='BACKUP'?' '+Math.max(0,10-X.tm).toFixed(0)+' s':''));
+  if(m==='INIT')o+=ot(1,206,!link()?'tunggu kilang':X.cal<0?'cek hash':'kalibrasi '+Math.min(X.cal+1,11)+'/11');
+  else if(m==='FAULT')o+=ot(1,206,X.why.slice(0,16))+ot(2,206,X.why.slice(16,32))+ot(3,206,'tekan EN');
+  else if(X.page===0)o+=ot(1,206,'T  '+(link()?f(baca[0])+' °C':'--'))+ot(2,206,'SP −155,40 °C')+ot(3,206,'AO1 '+f(X.cmd,1)+' MW');
+  else if(X.page===1){const d=baca.map((v,k)=>(v-NOM[k])/(K[k].hi-K[k].lo)*20);o+=[[1,.2,0,.1],[0,1,.3,0],[.1,0,1,.2],[0,.2,.1,1]].map((h,i)=>{const c=jepit(h.reduce((s,v,k)=>s+v*d[k],0),-1.4,1.4);return`<text x="206" y="${PY+13.6+i*4}" font-size="4.6">c${i+1}</text>`+R(225,PY+10.6+i*4,.3,3,'#d8f3ff')+R(Math.min(225,225+c*10),PY+11+i*4,Math.max(.5,Math.abs(c)*10),2.2,'#d8f3ff')}).join('')}
+  else o+=[0,1,2,3].map(j=>`<text x="206" y="${PY+13.6+j*4}" font-size="4.6">AI${j+1}  ${f(Vr[j],3)} V</text>`).join('')}
+ $('o2').innerHTML=o;
+ X.vm+=(ukur()-X.vm)*.6;if(Math.abs(ukur()-X.vm)<.0008)X.vm=ukur();$('seg').innerHTML=seg(X.vm);
+ $('mode').textContent=X.mode;$('mode').style.background=MC[X.mode];$('ht').textContent=jet()?f(X.x[0])+' °C':'–';$('hv').textContent=f(X.vm,3)+' V';
+ /* ponsel */
+ const a=jet(),lebih=a&&X.x[0]>-155;let s=R(9,21,24,9,MC[X.mode],1.5)+T(21,27.4,X.mode,4.8,'#fff',M)+(a?'':T(9,60,'Menunggu board kilang',5,'#555'));
+ if(a){s+=T(37,27.6,'T_LNG '+f(X.x[0])+' °C',5.6,lebih?'#c0261a':'#14202a')+T(9,38,lebih?'Suhu proses di atas batas −155 °C':'Suhu proses di bawah batas −155 °C',4.2,lebih?'#c0261a':'#44525d');
+  const ys=H.flatMap(h=>[h[1],h[2]]),lo=Math.min(-156,...ys)-.1,hi=Math.max(-154.7,...ys)+.1,px=t=>9+58*(1-(now-t)/60),py=v=>42+36*(hi-v)/(hi-lo),gr=(i,F)=>H.map((h,n)=>(n?'L':'M')+px(h[0]).toFixed(1)+' '+F(h[i]).toFixed(1)).join('');
+  s+=R(9,42,58,36,'#f1f4f6')+`<path d="M9 ${py(-155)}H67" stroke="#c0261a" stroke-width=".7"/><path d="M9 ${py(-155.4)}H67" stroke="#14202a" stroke-width=".5" stroke-dasharray="1.5 1.5"/>`+T(68,py(-155)+1,'batas',3.6,'#c0261a')+T(68,Math.max(py(-155.4)+1.4,py(-155)+4.6),'setpoint',3.6,'#14202a');
+  if(H.length>1)s+=`<path d="${gr(2,py)}" fill="none" stroke="#e07b00" stroke-width=".8"/><path d="${gr(1,py)}" fill="none" stroke="#1767b0" stroke-width="1.1"/>`;
+  s+=R(9,80.6,4,1.2,'#1767b0')+T(14.5,82.6,'proses',3.8,'#14202a')+R(29,80.6,4,1.2,'#e07b00')+T(34.5,82.6,'terbaca pengendali',3.8,'#14202a');
+  const pc=v=>86+12*(1-jepit((v-30)/25,0,1));s+=R(9,86,58,12,'#f1f4f6')+(H.length>1?`<path d="${gr(3,pc)}" fill="none" stroke="#7b3fa6" stroke-width="1"/>`:'')+T(68,93,f(X.cmd,1)+' MW',4,'#7b3fa6');
+  s+=T(9,103,'Perintah daya kompresor SR',3.8,'#44525d')+T(9,111.5,'Kerugian J − J*',4.4,'#14202a')+T(83,111.8,f(rugi(),1)+' USD/jam',5.6,'#14202a','text-anchor="end"')}
+ $('hpd').innerHTML=s;$('hpl').innerHTML=LOG.slice(0,5).map((l,i)=>T(9,150+i*5.6,l[0]+'  '+(l[1].length>31?l[1].slice(0,30)+'…':l[1]),3.6,'#14202a')).join('');
+ [100,101.5,103].forEach((v,i)=>{const z=X.feed===v;$('gas'+i).setAttribute('fill',z?'#14202a':'#fff');$('gat'+i).setAttribute('fill',z?'#fff':'#14202a')});
+ cek()}
+/* ---------- aksi ---------- */
+const TGI=['Kontak AI1','Kontak AI2','Kontak AI3','Kontak AI4','Noise','Valve macet','Kontak UART'];
+function aksi(a){
+ if(a.startsWith('tp:')){X.r=a.slice(3).split(',').map(Number);const t=dekat(X.r,.5);probe();pesan('Probe merah di '+t[3]+': '+f(ukur(),3)+' V.');return}
+ if(/^t\d$/.test(a)){const i=+a[1];X.tog[i]^=1;const w=X.tog[i];ev(TGI[i]+(i===4||i===5?(w?' aktif':' mati'):(w?' dibuka':' ditutup')));if(!(X.mode==='BACKUP'))pesan(i===4?'Noise 15 mV '+(w?'ditambahkan ke':'dilepas dari')+' keempat sinyal ukur.':i===5?(w?'Valve macet: daya SR di model tidak lagi mengikuti perintah. Ubah laju gas untuk melihat akibatnya.':'Valve kembali mengikuti perintah.'):TGI[i]+(w?' dibuka.':' ditutup.'));return}
+ if(a.startsWith('gas')){if(!X.run)return pesan('Model belum berjalan. Tekan MULAI di panel kilang.');X.feed=+a.slice(3);ev('Laju gas masuk '+String(X.feed).replace('.',',')+'%');pesan('Laju gas masuk '+String(X.feed).replace('.',',')+'%. '+(X.mode==='AUTO'?'Pengendali mengubah daya kompresor SR supaya suhu LNG kembali ke setpoint.':'Pengendali tidak dalam AUTO, jadi suhu LNG dibiarkan bergeser.'));return}
+ if(/^bias|^kan/.test(a)){const d=a.endsWith('+')?1:-1;if(a[0]==='b')X.bias=jepit(X.bias+d,-2,2);else X.ch=jepit(X.ch+d,0,3);const k=K[X.ch],b=X.bias*2.5;if(a[0]==='b'||X.bias)ev('Bias '+k.n+' '+(b>0?'+':'')+f(b,1)+'%');pesan(`Bias ${b>0?'+':''}${f(b,1)}% di ${k.n} (${k.t}), setara ${f(X.bias*75,0)} mV atau ${f(b/100*(k.hi-k.lo),2)} ${k.u}. `+(b?'Bacaan kembali ke setpoint, tetapi proses yang sebenarnya bergeser.':''));return}
+ const A={
+ p5(){X.p5^=1;pesan(X.p5?'Adaptor 5 V terpasang untuk sisi pengendali.':'Adaptor 5 V dicabut, ESP32 mati.')},
+ p19(){X.p19^=1;pesan(X.p19?'Adaptor 19 V terpasang. Jetson boot dipercepat menjadi 5 s; target alat aslinya ≤ 120 s.':'Adaptor 19 V dicabut, board kilang mati.')},
+ sw(){X.sw^=1;pesan(X.sw?'Daya menyala. Tunggu boot dan kalibrasi 11 titik.':'Daya dimatikan.')},
+ en(){if(!esp())return pesan('ESP32 belum mendapat daya.');ev('ESP32 di-reset');X.mode='INIT';X.tm=0;X.cal=-1;X.run=0;pesan('ESP32 di-reset: cek konfigurasi, kalibrasi 11 titik, lalu MANUAL. Taruh probe di AI1 untuk melihat tegangannya naik bertahap.')},
+ mulai(){if(!jet())return pesan('Board kilang belum siap.');if(!esp()||X.mode==='INIT'||X.mode==='FAULT')return pesan(X.mode==='FAULT'?'Alat masih FAULT. Tekan EN di ESP32 dulu.':'Pengendali belum siap.');if(X.run)return pesan('Model sudah berjalan.');Object.assign(X,{run:1,x:[...NOM],P:P0,cmd:P0,I:P0,hold:P0,feed:100,trun:0,lost:0});H.length=0;ev('Uji dimulai');pesan('Model kilang berjalan. Tekan MODE di panel kendali untuk masuk AUTO.')},
+ henti(){if(X.run){X.run=0;if(X.mode==='AUTO'||X.mode==='BACKUP')pindah('MANUAL','uji dihentikan');ev('Uji dihentikan')}pesan('Model berhenti. Tekan MULAI untuk menjalankannya lagi dari titik awal.')},
+ mode(){if(X.mode==='AUTO'){pindah('MANUAL','tombol MODE');pesan('MANUAL: perintah tetap di nilai terakhir, tanpa lonjakan.')}else if(X.mode==='MANUAL'){if(!X.run)return pesan('AUTO ditolak: tekan MULAI dulu.');if(X.good<.3)return pesan('AUTO ditolak: ada data yang tidak valid. Periksa kabel dan sakelar PUTUS.');X.I=X.cmd;X.I-=5*(baca[0]+155.4);pindah('AUTO','tombol MODE');pesan('AUTO: pengendali menjaga suhu LNG di −155,4 °C.')}else pesan('Tombol MODE hanya berlaku di MANUAL dan AUTO. Alat sekarang '+X.mode+'.')},
+ pilih(){if(X.mode==='BACKUP'){if(X.good>=2){pindah('MANUAL','dikonfirmasi');pesan('Data valid lagi, alat masuk MANUAL. Tekan MODE untuk kembali ke AUTO.')}else pesan('Belum bisa dikonfirmasi: data harus valid selama 2 s.')}else{X.page=(X.page+1)%3;pesan(['Layar pengendali: loop suhu LNG.','Layar pengendali: c = Hy, yaitu gabungan pengukuran yang dijaga tetap oleh SOC. Batang menunjukkan simpangan dari setpoint.','Layar pengendali: tegangan yang terbaca di AI1–AI4.'][X.page])}}};
+ A[a]?.();const e=$('b_'+a);if(e){e.setAttribute('r',4.3);setTimeout(()=>e.setAttribute('r',5),130)}}
+const INFO={kotak:'Enclosure ABS 250 × 190 × 80 mm, tutupnya dilepas dan panel depannya direbahkan.',jetson:'Jetson Orin Nano: board kilang. Menghitung model dinamik tiap 50 ms dan mengeluarkan nilai ukur lewat DAC.',esp:'ESP32-DevKitC V4: board pengendali. Membaca sinyal tiap 100 ms, menghitung c = Hy dan loop PI, lalu mengirim perintah.',m4:'M4, rantai sinyal analog 0–3,0 V. Empat sinyal ukur dan dua perintah melewati kabel di tengah board ini.',dac:'MCP4725: DAC 12 bit, mengubah angka menjadi tegangan. Satu modul untuk satu sinyal, 0,81 mV per kode.',adc:'ADS1115: ADC 16 bit 4 kanal, membaca tegangan menjadi angka, 0,125 mV per kode.',m5:'M5, panel gangguan: menambahkan bias dan noise, serta membuka kontak kabel.',panel:'Panel depan: layar, tombol, sakelar gangguan, dan lampu status.',o1:'Layar board kilang: keadaan model dan suhu proses yang sebenarnya.',o2:'Layar pengendali: nilai yang terbaca pengendali. Tekan PILIH untuk ganti tampilan.',dmm:'Multimeter 4½ digit. Ketuk titik ukur berwarna emas untuk memindahkan probe merah, atau geser probenya.'};
+/* ---------- pointer: ketuk, seret, geser, cubit ---------- */
+const mm=e=>{const r=S.getBoundingClientRect();return[vb[0]+(e.clientX-r.left)/r.width*vb[2],vb[1]+(e.clientY-r.top)/r.height*vb[3]]};
+const jari=new Map;let tekan=null;
+const zonaDi=([x,y])=>['sinyal','gangguan','kendali','kilang','dmm','ponsel','esp','board'].find(z=>{const r=Z[z][1]();return x>=r[0]&&x<=r[0]+r[2]&&y>=r[1]&&y<=r[1]+r[3]});
+S.addEventListener('pointerdown',e=>{S.setPointerCapture(e.pointerId);jari.set(e.pointerId,e);anim++;const d=e.target.closest('[data-d]')?.dataset.d;tekan={e,t:e.target,d:skala()>=1.45?d:null,vb:[...vb],p:mm(e),geser:0,dua:jari.size>1};
+ if(jari.size===2){const[a,b]=[...jari.values()];tekan.jarak=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);seret=null}});
+S.addEventListener('pointermove',e=>{if(!jari.has(e.pointerId)||!tekan)return;jari.set(e.pointerId,e);
+ if(jari.size===2){const[a,b]=[...jari.values()],k=tekan.jarak/Math.max(20,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)),w=jepit(tekan.vb[2]*k,40,900),s=w/tekan.vb[2];vb=[tekan.p[0]-(tekan.p[0]-tekan.vb[0])*s,tekan.p[1]-(tekan.p[1]-tekan.vb[1])*s,w,tekan.vb[3]*s];pasang();return}
+ const dx=e.clientX-tekan.e.clientX,dy=e.clientY-tekan.e.clientY;if(!tekan.geser&&Math.hypot(dx,dy)<7)return;tekan.geser=1;
+ if(tekan.d){const p=mm(e);seret=tekan.d[0]==='w'?{k:+tekan.d[1],p}:{w:tekan.d[1],p:[p[0]-(tekan.p[0]-X[tekan.d[1]][0]),p[1]-(tekan.p[1]-X[tekan.d[1]][1])]};tekan.d[0]==='w'?kabel():probe()}
+ else if(!tekan.dua){const s=skala();vb[0]=tekan.vb[0]-dx/s;vb[1]=tekan.vb[1]-dy/s;pasang()}});
+function lepasKabel(k,p){if(k===6)X.uart=0;else X.plug[k]=null;X.drop[k]=p;const n=k===6?'UART':K[k].n;ev('Kabel '+n+' dicabut');pesan('Kabel '+n+' dicabut.'+(k<4?' Pull-up menarik masukan ke 3,3 V, di atas rentang 0–3,0 V, sehingga kabel putus terdeteksi.':k<6?' Board kilang menahan perintah sah terakhir.':' Frame data berhenti datang.'))}
+function pasangKabel(k,j){if(k===6)X.uart=1;else X.plug[k]=j;const n=k===6?'UART':K[k].n;ev('Kabel '+n+(k<6&&j!==k?' masuk soket '+K[j].n:' dipasang'));if(k<6&&j!==k)pesan('Kabel '+n+' masuk ke soket '+K[j].n+'. Pengendali membaca sinyal yang salah.');else pesan('Kabel '+n+' terpasang.'+(X.mode==='BACKUP'?' Tunggu 2 s, lalu tekan PILIH.':''))}
+const sambung=k=>k===6?X.uart:X.plug[k]!==null;
+function ketukKabel(k){if(sambung(k)){const s=k===6?[80.5,29]:sok(X.plug[k]);lepasKabel(k,k===6?[94,46]:[s[0]+12,s[1]+4])}else{const j=k===6?6:X.plug.includes(k)?[0,1,2,3,4,5].find(z=>!X.plug.includes(z)):k;pasangKabel(k,j)}kabel()}
+function selesai(e){jari.delete(e.pointerId);const t=tekan;if(!t||jari.size){if(t)t.dua=1;return}tekan=null;if(t.dua){seret=null;return}
+ if(e.type==='pointercancel'){seret=null;kabel();probe();return}
+ if(seret){const s=seret;seret=null;if(s.k!==undefined){const js=s.k===6?[6]:[0,1,2,3,4,5],j=js.find(z=>Math.hypot(sok(z)[0]-s.p[0],sok(z)[1]-s.p[1])<6);const dulu=s.k===6?6:X.plug[s.k];
+   if(j!==undefined&&(s.k===6||X.plug[j===undefined?0:s.k]===j||!X.plug.includes(j))){if(!(sambung(s.k)&&dulu===j))pasangKabel(s.k,j)}else if(j!==undefined)pesan('Soket '+K[j].n+' masih terisi. Cabut dulu kabelnya.');else if(sambung(s.k))lepasKabel(s.k,s.p);else X.drop[s.k]=s.p}
+  else{const z=dekat(s.p,6);X[s.w]=z?[z[0],z[1]]:s.p;pesan(z?`Probe ${s.w==='r'?'merah':'hitam'} di ${z[3]}: ${f(ukur(),3)} V.`:'Probe tidak menyentuh titik ukur.')}
+  kabel();probe();return}
+ if(t.geser)return;
+ if(skala()<1.45){const z=zonaDi(t.p);if(z)lihat(z);return}
+ const a=t.t.closest('[data-a]'),d=t.t.closest('[data-d]'),i=t.t.closest('[data-i]');
+ if(d){if(d.dataset.d[0]==='w')ketukKabel(+d.dataset.d[1]);else pesan('Geser probe ke titik ukur berwarna emas, atau ketuk titik ukurnya.')}else if(a)aksi(a.dataset.a);else if(i)pesan(INFO[i.dataset.i]||'')}
+S.addEventListener('pointerup',selesai);S.addEventListener('pointercancel',selesai);
+S.addEventListener('wheel',e=>{e.preventDefault();anim++;const p=mm(e),s=jepit(Math.exp(e.deltaY*.0015),.7,1.4),w=vb[2]*s;if(w<40||w>900)return;vb=[p[0]-(p[0]-vb[0])*s,p[1]-(p[1]-vb[1])*s,w,vb[3]*s];pasang()},{passive:false});
+S.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const t=e.target;e.preventDefault();if(t.dataset.a)aksi(t.dataset.a);else if(t.dataset.d?.[0]==='w'){const k=t.dataset.d;ketukKabel(+k[1]);S.querySelector(`[data-d=${k}]`)?.focus()}});
+/* ---------- yang bisa dicoba ---------- */
+const siap=()=>{Object.assign(X,{p19:1,p5:1,sw:1,boot:9,run:1,plug:[0,1,2,3,4,5],uart:1,tog:[0,0,0,0,0,0,0],bias:0,feed:100,mode:'AUTO',tm:0,bad:0,good:9,cal:11,x:[...NOM],P:P0,cmd:P0,hold:P0,I:P0,lost:0});baca=[...NOM];kabel()};
+const D=[
+ ['Cabut kabel','sinyal','Cabut kabel merah AI1: ketuk konektornya atau geser keluar dari soket. Lihat mode di atas berubah.',()=>[44,68,8],()=>X.mode==='BACKUP'],
+ ['Ukur tegangan','sinyal','Ketuk titik ukur emas AI1 di sebelah kanan (sisi kilang), lalu bandingkan dengan yang kiri (sisi pengendali).',()=>[80,68,6],()=>X.r[0]===80&&X.r[1]===68],
+ ['Beri bias','gangguan','Putar BIAS ke +5 dengan mengetuk sisi kanan knobnya, lalu lihat Ponsel: suhu yang terbaca kembali ke setpoint, suhu proses tidak.',()=>[88,pz(22),14],()=>Math.abs(X.bias)===2],
+ ['Naikkan gas','ponsel','Ketuk 103% dan lihat pengendali menaikkan daya kompresor SR.',()=>[hp[0]+71.5,hp[1]+129,14],()=>X.feed===103],
+ ['Pulihkan FAULT','esp','Tekan EN di ESP32, tunggu kalibrasi, lalu MULAI di panel kilang dan MODE di panel kendali.',()=>[57,20,8],()=>X.mode==='AUTO',()=>{X.plug[0]=0;X.tog[6]=0;X.uart=1;X.mode='AUTO';pindah('FAULT','10 s tanpa pemulihan');kabel()}],
+ ['Rakit dari mati','board','Pasang colokan 5 V dan 19 V, sambungkan UART dan enam kabel sinyal, nyalakan DAYA, lalu MULAI dan MODE.',()=>[60,-22,10],()=>X.mode==='AUTO',()=>{Object.assign(X,{p5:0,p19:0,sw:0,run:0,mode:'OFF',uart:0,bias:0,tog:[0,0,0,0,0,0,0],plug:Array(6).fill(null),drop:{6:[96,46]}});for(let k=0;k<6;k++)X.drop[k]=[54+(k%2)*3,yk(k)+4];H.length=0;kabel()}]];
+let aktif=-1;
+$('coba').insertAdjacentHTML('beforeend',D.map((d,i)=>`<button id="c-${i}">${d[0]}</button>`).join('')+'<button id="c-ulang">Kembali ke awal</button>');
+$('coba').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('tanda').innerHTML='';for(const z of $('coba').querySelectorAll('button'))z.setAttribute('aria-pressed',z===b&&b.id!=='c-ulang');
+ if(b.id==='c-ulang'){aktif=-1;siap();ev('Kembali ke awal');lihat('meja');return pesan('Alat kembali ke awal: AUTO, semua kabel terpasang.')}
+ aktif=+b.id.slice(2);const d=D[aktif];if(d[5])d[5]();else if(X.mode!=='AUTO'||(aktif===0&&X.plug[0]!==0))siap();if(aktif===2)X.bias=X.ch=0;if(aktif===3)X.feed=100;if(aktif===1){X.r=[36,68];probe()}
+ lihat(d[1]);pesan(d[2]);const[x,y,r]=d[3]();$('tanda').innerHTML=`<circle class="pulse" cx="${x}" cy="${y}" r="${r}"/>`});
+function cek(){if(aktif<0||!D[aktif][4]())return;const b=$('c-'+aktif);b.classList.add('ok');$('tanda').innerHTML='';aktif=-1}
+/* ---------- jalan ---------- */
+for(let i=0;i<1200;i++)tick(.05);LOG.length=0;ev('Uji berjalan, mode AUTO');
+tata();lihat('meja',true);kabel();probe();
+pesan('Alat sedang berjalan di AUTO. Ketuk bagian mana pun untuk mendekat, atau pilih salah satu percobaan di bawah.');
+let ta=performance.now(),sisa=0,tl=0,sud=0;
+function putar(t){sisa+=Math.min(.5,(t-ta)/1e3);ta=t;while(sisa>=.05){tick(.05);sisa-=.05}
+ if(t-tl>120){tl=t;lukis()}
+ if(X.p19&&X.sw&&!matchMedia('(prefers-reduced-motion:reduce)').matches){sud=(sud+7)%360;$('fan').setAttribute('transform',`rotate(${sud} 189 66)`)}
+ requestAnimationFrame(putar)}
+requestAnimationFrame(putar);
+}</script></body></html>

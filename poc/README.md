@@ -24,3 +24,7 @@ Findings for B400:
   for S12 assumes two consecutive losses.
 - With a 100 ms frame period, one lost frame already puts the age at the 200 ms limit, with no room for jitter.
 - Slide 17 triggers the controller scan on frame D1; slide 34 says M3 waits for its next tick. The PoC follows slide 17.
+
+## Bangku virtual (`bangku/index.html`)
+
+Satu halaman HTML: alat uji B300 di atas meja lab, dengan kabel, sakelar, tombol, dan multimeter yang bisa dioperasikan. Data dan algoritmanya tiruan (orde satu, kerugian J − J* karangan) dan tidak memakai `kilang_model.py` atau `kendali.c`. Kabel 1 m digambar di atas PCB M4; di rancangan B300 kabel itu keluar lewat konektor samping. Pull-up memakai usulan B400 (10 kΩ, 1 µF).
