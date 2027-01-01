@@ -1,10 +1,10 @@
 # Naskah presentasi seminar, 4 Januari 2027
 
-Isi teks dari `Panduan-presentasi-D-Day.pdf`: apa yang diucapkan di tiap slide, urutan menunjuk, dan bahan tanya jawab. Nomor slide sama dengan `slides.md` dan deck 118 slide. Dibawakan sendirian oleh Bennaya, dalam Bahasa Indonesia.
+Isi teks dari `Panduan-presentasi-D-Day.pdf`: apa yang diucapkan di tiap slide, urutan menunjuk, dan bahan tanya jawab. Nomor slide sama dengan `slides.md` dan deck 120 slide. Dibawakan sendirian oleh Bennaya, dalam Bahasa Indonesia.
 
 - Baris bertanda `>` adalah kalimat yang diucapkan. Kodenya, misalnya **4.2**, berarti slide 4 titik tunjuk kedua. Angka itu sama dengan angka merah di PDF.
 - "Tunjuk" hanya petunjuk bagi pembicara, tidak diucapkan.
-- Total sekitar 26:15 dari jatah 30 menit, 2799 kata yang diucapkan, dihitung pada 125 kata per menit ditambah jeda menunjuk.
+- Total sekitar 27:30 dari jatah 30 menit, 2931 kata yang diucapkan, dihitung pada 125 kata per menit ditambah jeda menunjuk.
 
 ## Slide 1. Sampul
 
@@ -151,7 +151,7 @@ Untuk tanya jawab, tidak ada di slide:
 - Pembagian dua sebab mengikuti Skogestad (2000), hlm. 495–496, yaitu setpoint error dan implementation error (Lampiran R).
 - 162 MW = 65 + 32 + 65 MW, daya motor siklus PR, LR, dan SR. Angka 1 TWh = 243 kWh × 4,3 juta ton, pada kapasitas penuh.
 - Terukur dengan apa? Dengan economic loss, yaitu selisih biaya terhadap biaya terendah pada kondisi yang sama.
-- Bila ditanya besarnya dalam uang, jawab singkat bahwa hasil simulasinya ada di slide 25. Contoh besar noise dan peran komposisi ada di Lampiran U dan S, setelah SOC dijelaskan.
+- Bila ditanya besarnya dalam uang, jawab singkat bahwa hasil simulasinya ada di slide 27. Contoh besar noise dan peran komposisi ada di Lampiran U dan S, setelah SOC dijelaskan.
 
 ## Slide 5. Kebutuhan user dan tujuan
 
@@ -266,12 +266,12 @@ Untuk tanya jawab, tidak ada di slide:
 - Kapan pilihannya berubah? RTO menang bila bobot economic loss di atas 0,4885, atau bobot penanganan batas di atas 0,2553, dengan rasio bobot lain tetap.
 - Skor AHP adalah pertimbangan konsep tim, bukan hasil pengukuran (B100 hlm. 18).
 - Beda feedback RTO dan RTO konvensional: RTO konvensional menunggu steady state, sedangkan feedback RTO memperkirakan gradien biaya selama operasi (Lampiran Z).
-- B100 halaman 19 menyebut Jetson Orin Nano dan ESP32 sebagai implementasi awal, dan komponen finalnya diputuskan di B300. Karena itu, keduanya dibahas di slide 18.
+- B100 halaman 19 menyebut Jetson Orin Nano dan ESP32 sebagai implementasi awal, dan komponen finalnya diputuskan di B300. Karena itu, keduanya dibahas di slide 20.
 
 ## Slide 8. Keterkaitan B100 ke B200
 
 Judul di layar: Keterkaitan B100 ke B200: mengapa alat uji diperlukan  
-Waktu: 0:50 (menit 6:55–7:45), 87 kata
+Waktu: 0:50 (menit 6:55–7:45), 89 kata
 
 **Yang harus tertangkap:** Jembatan paling penting: di B100 SOC dipilih, di B200 dan B300 SOC diuji.
 
@@ -297,7 +297,7 @@ Waktu: 0:50 (menit 6:55–7:45), 87 kata
 
 **8.akhir** (penghubung ke slide 9)
 
-> Berikut bentuk produk dan cara penggunaannya.
+> Berikutnya, kebutuhan yang harus dijawab alat uji ini.
 
 Untuk tanya jawab, tidak ada di slide:
 
@@ -306,129 +306,123 @@ Untuk tanya jawab, tidak ada di slide:
 - Komposisi tetap ikut, lewat perintah rasio FF-1 sampai FF-3 ke model kilang (Lampiran T).
 - Contoh alat uji HIL di penelitian lain ada di Lampiran AG, dan syarat bentuk alat ada di Lampiran P.
 
-## Slide 9. Produk TA dan cara pakainya
+## Slide 9. Kebutuhan, tujuan, karakteristik
 
-Judul di layar: Spesifikasi Produk (B200): produk TA dan cara pakainya  
-Waktu: 0:45 (menit 7:45–8:30), 79 kata
-
-**Yang harus tertangkap:** Pisahkan riset dari produk, supaya penguji menilai alatnya, bukan modelnya.
-
-**9.1** (tunjuk: Kotak kiri)
-
-> Ada dua bagian. Bagian riset mencakup pemodelan kilang dan perancangan struktur SOC lewat simulasi.
-
-**9.2** (tunjuk: Kotak merah)
-
-> Produk TA kami adalah alat uji. Ada model kilang di satu board, rantai sinyal fisik, panel gangguan, dan board pengendali.
-
-**9.3** (tunjuk: Panah ke kanan, lalu panah balik)
-
-> Dari riset kami memasukkan file konfigurasi dan parameter model. Dari alat uji kami mendapat log dan indeks kinerja struktur kendali.
-
-**9.4** (tunjuk: Lima kotak bawah)
-
-> Cara penggunaannya lima tahap: pasang, muat konfigurasi, pilih skenario, jalankan uji sambil memberi gangguan, lalu unduh hasilnya.
-
-**9.akhir** (penghubung ke slide 10)
-
-> Sistem kendali seperti apa yang akan kami uji?
-
-Bila waktu mepet, lewati 9.3.
-
-Untuk tanya jawab, tidak ada di slide:
-
-- File konfigurasi maksimal 4 kB, berisi matriks H, setpoint cs, daerah operasi, batas, setelan PI, dan rasio.
-- Pasang alat ≤ 15 menit (S28), muat konfigurasi ≤ 5 menit (S22).
-- Kondisi khusus: permintaan gas 110% membuat pengendali menurunkan laju gas (S42), dan simulasi kabel putus tercatat di log.
-- Model proses memakai persamaan keadaan Peng-Robinson dan sudah diperiksa dengan tujuh cara di Lampiran AC. Data operasi kilang tidak tersedia.
-
-## Slide 10. Sistem kendali yang diuji
-
-Judul di layar: Spesifikasi Produk (B200): sistem kendali yang diuji  
-Waktu: 1:05 (menit 8:30–9:35), 119 kata
-
-**Yang harus tertangkap:** 17 pengukuran digabung menjadi 4 variabel, dan 12 perintah terbagi menjadi 5, 3, dan 4.
-
-**10.1** (tunjuk: Dua kotak pertama)
-
-> Sistem kendali ini membaca 17 pengukuran: suhu, tekanan, dan laju alir. Matriks H menggabungkannya menjadi empat variabel yang disebut c.
-
-**10.2** (tunjuk: Angka 5, 3, lalu 4)
-
-> Dari dua belas perintah, lima menjaga suhu: satu untuk suhu LNG dan empat untuk superheat. Superheat adalah selisih suhu gas di atas titik jenuh, yang dijaga supaya cairan tidak masuk kompresor. Tiga perintah menjaga batas yang selalu aktif, dan empat lainnya mendekatkan operasi ke optimum.
-
-**10.3** (tunjuk: Grafik: titik 6, lalu geser ke titik 17)
-
-> Kenapa 17 pengukuran? Dari grafik ini, enam pengukuran sudah memberi sebagian besar manfaatnya. Tetapi enam pengukuran terbaik bergantung pada besar noise, sedangkan noise di kilang belum kami ketahui. Maka, kami memakai semuanya, dengan bobot yang diatur matriks H. Jadi, 17 bukan jumlah minimum.
-
-**10.akhir** (penghubung ke slide 11)
-
-> Berikutnya, kebutuhan alat untuk menguji sistem kendali ini.
-
-Untuk tanya jawab, tidak ada di slide:
-
-- Rincian 17 pengukuran: 3 suhu gas, 7 tekanan, 4 laju alir, dan 3 suhu kompresor.
-- Tiga batas yang selalu aktif: daya motor LR, tekanan kondensor PR, dan tekanan keluar SR.
-- Angka grafik dengan noise studi LNG: 4,36 USD/jam untuk 6 pengukuran, dan 2,16 untuk 17. Dengan noise transmitter industri, 17 pengukuran memberi 0,18 USD/jam.
-- Pasangan c dengan kompresornya baru dihitung pada satu titik operasi, dan diverifikasi di B400 (Lampiran X).
-- Jangan mengatakan 17 diperiksa terhadap data kilang. Cukup katakan rencana ini sudah dibahas dengan pembimbing industri.
-
-## Slide 11. Kebutuhan, tujuan, sasaran
-
-Judul di layar: Spesifikasi Produk (B200): kebutuhan, tujuan, dan sasaran  
-Waktu: 0:55 (menit 9:35–10:30), 99 kata
+Judul di layar: Spesifikasi Produk (B200): kebutuhan, tujuan, dan karakteristik  
+Waktu: 1:00 (menit 7:45–8:45), 108 kata
 
 **Yang harus tertangkap:** Alat ini mengukur kinerja sistem kendali, bukan menjanjikan penghematan.
 
-**11.1** (tunjuk: Kotak Kebutuhan)
+**9.1** (tunjuk: Kotak Kebutuhan)
 
 > Sebelum diajukan ke DCS, atau distributed control system kilang, struktur kendali perlu diuji di perangkat fisik dengan sinyal analog sungguhan.
 
-**11.2** (tunjuk: Kotak merah, Tujuan)
+**9.2** (tunjuk: Kotak merah, Tujuan)
 
 > Tujuan B200 adalah merancang dan membangun alat uji HIL beserta prosedur ujinya untuk mengukur steady-state error, overshoot, settling time, dan pelanggaran batas.
 
-**11.3** (tunjuk: Tabel Sasaran awal)
+**9.3** (tunjuk: Tabel, kolom Karakteristik dari atas ke bawah)
 
-> Sasarannya, 19 spesifikasi wajib lulus dan 26 spesifikasi kinerja dilaporkan, dengan anggaran tunai 1,5 juta rupiah dan waktu 16 minggu.
+> Lima kebutuhan di B100 kami turunkan menjadi lima karakteristik: penyesuaian operasi, pembatasan operasi, pembaruan perintah, status dan mode, lalu perekaman hasil.
 
-**11.4** (tunjuk: Tabel kanan)
+**9.4** (tunjuk: Baris F2 dan F3)
+
+> Dua di antaranya adalah syarat gugur di B100, yaitu pemenuhan batas proses dan perintah yang tepat waktu.
+
+**9.5** (tunjuk: Kalimat di bawah tabel)
 
 > Kerugian ekonomi bergantung pada struktur kendali dan kilangnya. Kerugian ini adalah hasil ukur alat uji, bukan spesifikasi alat uji.
 
-**11.akhir** (penghubung ke slide 12)
+**9.akhir** (penghubung ke slide 10)
 
-> Dari tujuan ini, B200 menetapkan 45 spesifikasi.
+> Berikut gambaran produk yang menjawab kebutuhan ini.
 
 Untuk tanya jawab, tidak ada di slide:
 
-- Setiap spesifikasi punya dua angka. Kolom TA diuji di B500, sedangkan kolom Ideal adalah sasaran bila waktu dan dana tidak dibatasi.
 - Siapa user-nya di B200? Peneliti kendali, yaitu orang yang merancang struktur kendali dan ingin tahu bagaimana struktur itu bekerja di perangkat fisik.
+- Bobot AHP di B200 Tabel 1: N1 0,394; N2 0,124; N3 0,234; N4 0,124; N5 0,124. Menurut Kano, N2, N3, dan N4 wajib, sedangkan N1 dan N5 kinerja (Lampiran B).
+- Batasan proyek menghasilkan lima spesifikasi, S30 sampai S34, yang berlaku untuk semua kebutuhan.
+- Anggaran tunai maksimal Rp1,5 juta. Jadwal pengerjaannya 16 minggu kuliah oleh 2 anggota, lihat slide 25.
 
-## Slide 12. Target spesifikasi utama
+## Slide 10. Gambaran produk dan cara pakainya
 
-Judul di layar: Spesifikasi Produk (B200): target tiap spesifikasi utama  
-Waktu: 1:25 (menit 10:30–11:55), 161 kata
+Judul di layar: Spesifikasi Produk (B200): gambaran produk dan cara pakainya  
+Waktu: 0:50 (menit 8:45–9:35), 88 kata
+
+**Yang harus tertangkap:** Pisahkan riset dari produk, supaya penguji menilai alatnya, bukan modelnya.
+
+**10.1** (tunjuk: Kotak kiri)
+
+> Ada dua bagian. Bagian riset mencakup pemodelan kilang dan perancangan struktur SOC lewat simulasi.
+
+**10.2** (tunjuk: Kotak merah)
+
+> Produk TA kami adalah alat uji. Model kilangnya berjalan real-time, pengendalinya fisik, dan sinyal di antara keduanya juga fisik. Gangguan sinyalnya bisa diatur.
+
+**10.3** (tunjuk: Panah ke kanan, lalu panah balik)
+
+> Dari riset kami memasukkan struktur kendali dan model kilang. Dari alat uji kami mendapat rekaman dan indeks kinerja struktur kendali.
+
+**10.4** (tunjuk: Lima kotak bawah)
+
+> Cara penggunaannya lima tahap: pasang, muat konfigurasi, pilih skenario, jalankan uji sambil memberi gangguan, lalu unduh hasilnya.
+
+**10.akhir** (penghubung ke slide 11)
+
+> Dari kebutuhan dan cara pakai ini, B200 menetapkan 45 spesifikasi.
+
+Bila waktu mepet, lewati 10.3.
+
+Untuk tanya jawab, tidak ada di slide:
+
+- Di slide ini produk baru digambarkan dari sisi fungsi. Bentuk perangkatnya dipilih di slide 15, dan komponennya di slide 20.
+- Waktu pasang ≤ 15 menit (S28) dan waktu memuat struktur kendali ≤ 5 menit (S22) ada di slide 12.
+- Kondisi khusus: permintaan gas 110% membuat pengendali menurunkan laju gas (S42), dan simulasi kabel putus tercatat di log.
+- Model proses memakai persamaan keadaan Peng-Robinson dan sudah diperiksa dengan tujuh cara di Lampiran AC. Data operasi kilang tidak tersedia.
+
+## Slide 11. Spesifikasi waktu dan keabsahan uji
+
+Judul di layar: Spesifikasi Produk (B200): target waktu dan keabsahan hasil uji  
+Waktu: 1:00 (menit 9:35–10:35), 111 kata
 
 **Yang harus tertangkap:** Jelaskan arti tiap kelompok, lalu ambil dua atau tiga angka saja sebagai contoh.
 
-**12.1** (tunjuk: Kalimat 19 dari 45)
+**11.1** (tunjuk: Judul kolom: Asal, Target, lalu Alasan)
 
-> Dari 45 spesifikasi, 19 wajib lulus, dan kami bagi menjadi tiga kelompok.
+> Dari 45 spesifikasi, 19 wajib lulus, dan kami bagi menjadi tiga kelompok. Setiap baris memuat asal kebutuhan, target, dan alasannya.
 
-**12.2** (tunjuk: Kolom kiri: S02, S05, lalu S41)
+**11.2** (tunjuk: Baris merah muda: S02, S05, lalu S41)
 
-> Kelompok pertama adalah syarat gugur B100 tadi: perintah tepat waktu dan batas proses tidak dilanggar. Periode scan PI 100 milidetik. Perintah harus keluar paling lambat 100 milidetik setelah data dikirim, dan pelanggaran batas proses harus nol.
+> Kelompok pertama adalah syarat gugur B100 tadi: perintah tepat waktu dan batas proses tidak dilanggar. Periode loop kendali 100 milidetik. Perintah harus keluar paling lambat 100 milidetik setelah data valid diterima, dan pelanggaran batas proses harus nol.
 
-**12.3** (tunjuk: Kolom tengah: S07, S08, S19)
+**11.3** (tunjuk: Baris S07 dan S08, lalu S19)
 
 > Kelompok kedua menentukan apakah hasil uji bisa dipercaya. Error saluran ukur maksimal 1 persen dari rentang, resolusinya 0,05 persen, dan alat harus bisa memberi minimal empat jenis gangguan. Kalau kelompok ini gagal, kami tidak bisa membedakan sifat pengendali dari error alat ukurnya.
 
-**12.4** (tunjuk: Kolom kanan: S06, S30, S34)
+**11.akhir** (penghubung ke slide 12)
 
-> Kelompok ketiga adalah batasan fisik dan keselamatan. Daya maksimal 30 watt, tegangan maksimal 20 volt. Jika data tidak valid, alat harus masuk BACKUP dalam 300 milidetik.
+> Kelompok ketiga ada di slide berikut.
 
-**12.5** (tunjuk: Kembali ke kalimat atas: 26 lainnya)
+Untuk tanya jawab, tidak ada di slide:
+
+- “Dari mana angka ini?” Buka Lampiran E untuk alasan dan sumbernya, atau Lampiran AN untuk akibatnya bila nilainya separuh atau dua kali lipat.
+- S05 dihitung sejak data valid diterima. Di hitungan desain slide 21, waktu kirimnya 2,6 ms ikut dihitung, sehingga angka 11,1 ms lebih ketat daripada definisi S05.
+- S41 berlaku untuk uji tanpa gangguan sinyal.
+- S25: lima field wajib rekaman. S26: keterulangan variabel terkendali. S20: akurasi bias yang disuntikkan.
+- S01 menyebut persen terhadap periode hitung model, yaitu Δt. Dengan Δt 50 ms (S39), batasnya sama dengan 5 ms.
+
+## Slide 12. Spesifikasi keselamatan dan kinerja
+
+Judul di layar: Spesifikasi Produk (B200): target keselamatan dan kinerja  
+Waktu: 0:35 (menit 10:35–11:10), 66 kata
+
+**Yang harus tertangkap:** Bedakan spesifikasi yang wajib lulus dari yang dilaporkan sebagai temuan.
+
+**12.1** (tunjuk: Baris S06, S30, lalu S34)
+
+> Kelompok ketiga adalah batasan fisik dan keselamatan. Daya maksimal 30 watt, tegangan maksimal 20 volt. Jika data tidak valid, alat harus masuk mode aman dalam 300 milidetik.
+
+**12.2** (tunjuk: Tabel bawah, contohnya baris S14)
 
 > Dua puluh enam lainnya tetap diuji dan dilaporkan. Contohnya overshoot. Jika overshoot-nya besar tetapi alat uji mencatatnya dengan tepat, alat uji bekerja. Yang perlu diperbaiki adalah struktur kendalinya.
 
@@ -438,16 +432,15 @@ Waktu: 1:25 (menit 10:30–11:55), 161 kata
 
 Untuk tanya jawab, tidak ada di slide:
 
-- “Dari mana angka ini?” Buka Lampiran E untuk alasan dan sumbernya, atau Lampiran AN untuk akibatnya bila nilainya separuh atau dua kali lipat.
-- S05 dihitung sejak frame mulai dikirim, termasuk waktu kirimnya 2,6 ms.
-- S41 berlaku untuk uji tanpa gangguan sinyal.
-- S25: lima field wajib rekaman. S26: keterulangan variabel terkendali. S20: akurasi bias yang disuntikkan.
+- Setiap spesifikasi punya dua angka. Kolom TA diuji di B500, sedangkan kolom Ideal adalah sasaran bila waktu dan dana tidak dibatasi. Daftar lengkapnya ada di Lampiran C1–C6.
 - S37–S38 menilai kesesuaian model. Perbandingan dua uji pada model yang sama mengurangi pengaruh bias bersama, tetapi perbedaan dinamika dan jarak ke batas proses tetap diperiksa.
+- S34 20 V DC: satu catu daya alat memakai 19 V, dan batasnya jauh di bawah 120 V DC menurut IEC 61140.
+- S06 di B200 memakai nama BACKUP untuk mode aman. Cara kerjanya dijelaskan di slide 19.
 
 ## Slide 13. Metode verifikasi
 
 Judul di layar: Metode Verifikasi (B200): prosedur dan kriteria keberhasilan  
-Waktu: 1:10 (menit 11:55–13:05), 128 kata
+Waktu: 1:10 (menit 11:10–12:20), 128 kata
 
 **Yang harus tertangkap:** Kriteria lulus ditetapkan sebelum uji, dan user sudah menanggapi rencana alat ini.
 
@@ -483,13 +476,13 @@ Untuk tanya jawab, tidak ada di slide:
 ## Slide 14. Konsep sistem, level 0
 
 Judul di layar: Konsep Sistem (B300): diagram level 0  
-Waktu: 0:45 (menit 13:05–13:50), 81 kata
+Waktu: 0:50 (menit 12:20–13:10), 87 kata
 
 **Yang harus tertangkap:** Alat dilihat sebagai satu kotak: apa yang masuk dan apa yang keluar.
 
 **14.1** (tunjuk: Kotak tengah)
 
-> Di level 0, kita lihat alat uji sebagai satu sistem utuh.
+> Di level 0, kita lihat alat uji sebagai satu sistem utuh, dengan batas kinerja dari B200.
 
 **14.2** (tunjuk: Panah biru di kiri)
 
@@ -509,14 +502,15 @@ Waktu: 0:45 (menit 13:05–13:50), 81 kata
 
 Untuk tanya jawab, tidak ada di slide:
 
-- Isi tiap panah: konfigurasi maksimal 4 kB (H, cs, daerah, PI, rasio); skenario air laut 6–9 °C, laju gas 100–103%, N₂ ±0,002; gangguan bias ±5%, noise, kabel putus, valve macet; log 10 Hz; status ≤ 1 s di layar, LED, dan ponsel.
+- Level 0 dibuat sebelum memilih alternatif, sesuai alur B300 di PPA07 slide 23: spesifikasi, level 0, alternatif dan pemilihan, level 1, lalu perilaku.
+- Rentang tiap panah: skenario air laut 6–9 °C, laju gas 100–103%, N₂ ±0,002; gangguan bias ±5%, noise, kabel putus, valve macet; log 10 Hz; status ≤ 1 s.
 - Panah abu-abu adalah energi, lingkungan, dan keluaran tambahan. Daya DC maksimal 2 masukan dan 30 W, suhu ruang 20–30 °C.
 - Perkiraan kerugian hanya bahan diskusi, bukan spesifikasi.
 
 ## Slide 15. Alternatif dan konsep terpilih
 
 Judul di layar: Konsep Sistem (B300): alternatif dan konsep terpilih  
-Waktu: 1:20 (menit 13:50–15:10), 143 kata
+Waktu: 1:20 (menit 13:10–14:30), 143 kata
 
 **Yang harus tertangkap:** Yang terpilih menang karena sinyal analognya, dan justru pengaruh sinyal itulah yang ingin diukur.
 
@@ -555,7 +549,7 @@ Untuk tanya jawab, tidak ada di slide:
 ## Slide 16. Arsitektur dan antarmuka
 
 Judul di layar: Arsitektur Sistem (B300): subsistem dan antarmuka  
-Waktu: 1:00 (menit 15:10–16:10), 110 kata
+Waktu: 1:00 (menit 14:30–15:30), 108 kata
 
 **Yang harus tertangkap:** Dua board bertukar sinyal lewat jalur analog, dan gangguan disuntikkan di jalur itu.
 
@@ -581,7 +575,7 @@ Waktu: 1:00 (menit 15:10–16:10), 110 kata
 
 **16.akhir** (penghubung ke slide 17)
 
-> Bagaimana jika data yang diterima bermasalah?
+> Berikut fungsi tiap subsistem.
 
 Untuk tanya jawab, tidak ada di slide:
 
@@ -589,39 +583,103 @@ Untuk tanya jawab, tidak ada di slide:
 - Bias dan kabel putus terjadi pada tegangannya, sedangkan noise dan valve macet ditambahkan lewat program.
 - Frame digital: D1 ukur, D2 perintah, D3 konfigurasi, D4 log (Lampiran K).
 - Catu daya: 19 V untuk board kilang dan 5 V untuk board pengendali. Batas sistemnya sama dengan level 0. Fungsi tiap modul ada di Lampiran Q.
+- Isi file konfigurasi: matriks H, setpoint cs, daerah operasi, batas, setelan PI, dan rasio. Ukuran filenya ada di Lampiran C10.
 
-## Slide 17. Fungsi dan mode kerja
+## Slide 17. Fungsi, masukan, dan luaran modul
 
-Judul di layar: Dekomposisi dan Cara Kerja Sistem (B300): fungsi dan mode  
-Waktu: 1:10 (menit 16:10–17:20), 119 kata
+Judul di layar: Dekomposisi Sistem (B300): fungsi, masukan, dan luaran modul  
+Waktu: 0:45 (menit 15:30–16:15), 79 kata
+
+**Yang harus tertangkap:** Setiap modul punya satu tugas, dan pembagian hardware dan software punya alasan.
+
+**17.1** (tunjuk: Baris M2, lalu M3)
+
+> Board kilang menghitung model. Board pengendali memeriksa data, menghitung SOC, dan mengatur mode. Keduanya kami kerjakan di software, supaya model dan struktur kendalinya bisa diganti.
+
+**17.2** (tunjuk: Baris merah, M4)
+
+> Rantai sinyal kami buat di hardware, karena error fisiknya yang ingin kami ukur.
+
+**17.3** (tunjuk: Baris M5)
+
+> Di panel gangguan, bias dan kabel putus dibuat di hardware, sedangkan noise dan valve macet di software.
+
+**17.4** (tunjuk: Tabel bawah: dua baris analog, lalu dua baris digital)
+
+> Antarmukanya ada dua jenis. Enam sinyal dikirim sebagai tegangan 0 sampai 3 volt, dan data lainnya lewat link digital.
+
+**17.akhir** (penghubung ke slide 18)
+
+> Berikut perhitungan di board pengendali.
+
+Bila waktu mepet, lewati 17.3.
+
+Untuk tanya jawab, tidak ada di slide:
+
+- Enam modulnya: M1 enclosure, M2 board kilang, M3 board pengendali, M4 rantai sinyal, M5 panel gangguan, dan M6 daya. Rincian submodulnya ada di Lampiran Q.
+- Coupling rendah: M2 dan M3 hanya bertukar data lewat rantai sinyal dan empat jenis frame, D1 sampai D4. Karena itu, masing-masing dapat diuji sendiri dengan stub.
+- Cohesion tinggi: tiap modul memegang satu tugas. Contohnya, hitungan model hanya ada di M2, dan keputusan mode hanya ada di M3.
+- Isi dan waktu tiap frame ada di Lampiran K, dan daftar sinyalnya di Lampiran C10.
+
+## Slide 18. Algoritma kendali di board pengendali
+
+Judul di layar: Cara Kerja Sistem (B300): algoritma board pengendali (M3)  
+Waktu: 1:05 (menit 16:15–17:20), 124 kata
+
+**Yang harus tertangkap:** 17 pengukuran digabung menjadi 4 variabel, dan 12 perintah terbagi menjadi 5, 3, dan 4.
+
+**18.1** (tunjuk: Dua kotak pertama)
+
+> Sistem kendali ini membaca 17 pengukuran: suhu, tekanan, dan laju alir. Matriks H menggabungkannya menjadi empat variabel yang disebut c.
+
+**18.2** (tunjuk: Angka 5, 3, lalu 4)
+
+> Dari dua belas perintah, lima menjaga suhu: satu untuk suhu LNG dan empat untuk superheat. Superheat adalah selisih suhu gas di atas titik jenuh, yang dijaga supaya cairan tidak masuk kompresor. Tiga perintah menjaga batas yang selalu aktif, dan empat lainnya mendekatkan operasi ke optimum.
+
+**18.3** (tunjuk: Grafik: titik 6, lalu geser ke titik 17)
+
+> Kenapa 17 pengukuran? Dari grafik ini, enam pengukuran sudah memberi sebagian besar manfaatnya. Tetapi enam pengukuran terbaik bergantung pada besar noise, sedangkan noise di kilang belum kami ketahui. Maka, kami memakai semuanya, dengan bobot yang diatur matriks H. Jadi, 17 bukan jumlah minimum.
+
+**18.akhir** (penghubung ke slide 19)
+
+> SOC ini bekerja di salah satu mode alat, yaitu AUTO. Berikut semua modenya.
+
+Untuk tanya jawab, tidak ada di slide:
+
+- Rincian 17 pengukuran: 3 suhu gas, 7 tekanan, 4 laju alir, dan 3 suhu kompresor.
+- Tiga batas yang selalu aktif: daya motor LR, tekanan kondensor PR, dan tekanan keluar SR.
+- Angka grafik dengan noise studi LNG: 4,36 USD/jam untuk 6 pengukuran, dan 2,16 untuk 17. Dengan noise transmitter industri, 17 pengukuran memberi 0,18 USD/jam.
+- Pasangan c dengan kompresornya baru dihitung pada satu titik operasi, dan diverifikasi di B400 (Lampiran X).
+- Jangan mengatakan 17 diperiksa terhadap data kilang. Cukup katakan rencana ini sudah dibahas dengan pembimbing industri.
+
+## Slide 19. Mode kerja alat uji
+
+Judul di layar: Cara Kerja Sistem (B300): mode kerja alat uji  
+Waktu: 1:00 (menit 17:20–18:20), 101 kata
 
 **Yang harus tertangkap:** Alat selalu berada di satu dari lima mode, dan tidak kembali ke AUTO sendiri setelah gangguan.
 
-**17.1** (tunjuk: Baris bawah, Fungsi tiap subsistem)
-
-> Enam subsistem tadi punya fungsinya masing-masing: enclosure, board kilang, board pengendali, rantai sinyal, panel gangguan, dan daya.
-
-**17.2** (tunjuk: INIT)
+**19.1** (tunjuk: INIT)
 
 > Cara kerja alat kami bagi menjadi lima mode. Saat dinyalakan, alat masuk INIT untuk memeriksa konfigurasi dan kalibrasi.
 
-**17.3** (tunjuk: MANUAL, lalu AUTO)
+**19.2** (tunjuk: MANUAL, lalu AUTO)
 
 > Setelah itu, alat masuk MANUAL. User memindahkannya ke AUTO dengan tombol. Perpindahan kembali ke MANUAL dirancang tanpa lonjakan perintah.
 
-**17.4** (tunjuk: Panah turun dari AUTO, lalu BACKUP)
+**19.3** (tunjuk: Panah turun dari AUTO, lalu BACKUP)
 
 > Jika data tidak valid, alat harus masuk BACKUP dalam 300 milidetik dan menahan perintah valid terakhir.
 
-**17.5** (tunjuk: FAULT)
+**19.4** (tunjuk: FAULT)
 
 > Perintah ini ditahan maksimal 10 detik, lalu alat masuk FAULT. Sebab, kondisi kilang terus berubah sementara perintahnya tetap. Untuk keluar dari FAULT, alat harus di-reset.
 
-**17.6** (tunjuk: Panah miring dari BACKUP ke MANUAL)
+**19.5** (tunjuk: Panah miring dari BACKUP ke MANUAL)
 
 > Jika data kembali normal selama 2 detik dan user mengonfirmasi, alat kembali ke MANUAL, bukan langsung ke AUTO.
 
-**17.akhir** (penghubung ke slide 18)
+**19.akhir** (penghubung ke slide 20)
 
 > Selanjutnya, pemilihan komponennya.
 
@@ -633,36 +691,36 @@ Untuk tanya jawab, tidak ada di slide:
 - Masuk FAULT dari mode apa pun: hash berubah, kalibrasi gagal, watchdog, tenggat hitungan model terlewat tiga kali berturut-turut, atau suhu board berlebih. Keluaran tiap sinyalnya ada di Lampiran AJ.
 - Diagram alir perangkat lunaknya ada di Lampiran C7 dan C8, sedangkan urutan satu siklus kendali di C9.
 
-## Slide 18. Pemilihan board dan konverter
+## Slide 20. Pemilihan board dan konverter
 
 Judul di layar: Dekomposisi Sistem (B300): pemilihan board dan konverter  
-Waktu: 1:00 (menit 17:20–18:20), 110 kata
+Waktu: 1:05 (menit 18:20–19:25), 113 kata
 
 **Yang harus tertangkap:** Jetson masih bersyarat, dan konverter bawaan ESP32 tidak cukup teliti.
 
-**18.1** (tunjuk: Baris hijau Jetson)
+**20.1** (tunjuk: Baris hijau Jetson)
 
 > Untuk board kilang, kami memilih Jetson Orin Nano Super dengan skor 4,38.
 
-**18.2** (tunjuk: Catatan merah)
+**20.2** (tunjuk: Catatan merah)
 
 > Pemilihan Jetson masih bersyarat sampai waktu hitung modelnya diukur.
 
-**18.3** (tunjuk: Baris hijau ESP32)
+**20.3** (tunjuk: Baris hijau ESP32)
 
 > Untuk board pengendali, ESP32 mendapat skor 4,49. FreeRTOS, sistem operasinya, dirancang untuk menjaga jadwal eksekusi. Keteraturan jadwal ini masih perlu kami ukur.
 
-**18.4** (tunjuk: ADS1115)
+**20.4** (tunjuk: ADS1115)
 
 > ADC bawaan ESP32 tidak kami pakai. Error-nya sekitar 2,6 persen, sedangkan batas yang kami tetapkan hanya 1 persen. Kami memilih ADC eksternal 16 bit.
 
-**18.5** (tunjuk: MCP4725)
+**20.5** (tunjuk: MCP4725)
 
 > Resolusi DAC bawaan juga tidak cukup, sehingga kami memilih DAC eksternal 12 bit. Berdasarkan hitungan, keduanya memenuhi spesifikasi setelah kalibrasi 11 titik.
 
-**18.akhir** (penghubung ke slide 19)
+**20.akhir** (penghubung ke slide 21)
 
-> Hitungan desainnya ada di slide berikut.
+> Pilihan ini kami periksa lewat hitungan di slide berikut.
 
 Untuk tanya jawab, tidak ada di slide:
 
@@ -671,42 +729,42 @@ Untuk tanya jawab, tidak ada di slide:
 - MCP4725 dipakai satu modul per sinyal. Error-nya sampai ±2% sebelum kalibrasi, sehingga kalibrasi 11 titik wajib dijalankan tiap kali alat dinyalakan.
 - Harga dan pembanding board ada di Lampiran AM.
 
-## Slide 19. Anggaran error dan latensi
+## Slide 21. Verifikasi desain sebelum beli
 
-Judul di layar: Dekomposisi Sistem (B300): anggaran error dan latensi  
-Waktu: 1:10 (menit 18:20–19:30), 120 kata
+Judul di layar: Verifikasi Desain (B300): anggaran error, latensi, daya, dan suhu  
+Waktu: 1:10 (menit 19:25–20:35), 120 kata
 
 **Yang harus tertangkap:** Desainnya sudah dihitung sebelum membeli komponen, dan hitungannya mengubah desain.
 
-**19.1** (tunjuk: Baris Jumlah, 0,11%)
+**21.1** (tunjuk: Baris Jumlah, 0,11%)
 
 > Sebelum membeli komponen, kami hitung apakah desain memenuhi spesifikasi. Error saluran ukur menurut hitungan 0,11 persen. Batasnya 1 persen, jadi cadangannya sekitar sembilan kali.
 
-**19.2** (tunjuk: Baris merah, Drift VDD)
+**21.2** (tunjuk: Baris merah, Drift VDD)
 
 > Kontribusi error terbesar berasal dari drift tegangan catu, karena ini menjadi referensi DAC.
 
-**19.3** (tunjuk: Baris Jumlah, 11,1 ms)
+**21.3** (tunjuk: Baris Jumlah, 11,1 ms)
 
 > Latensi dari frame mulai dikirim sampai perintah keluar diperkirakan 11,1 milidetik, dengan batas 100 milidetik.
 
-**19.4** (tunjuk: Kotak hijau, 26,0 W)
+**21.4** (tunjuk: Kotak hijau, 26,0 W)
 
 > Daya maksimumnya menurut hitungan adalah 26 watt, di bawah batas 30 watt.
 
-**19.5** (tunjuk: Kotak merah, 18 K)
+**21.5** (tunjuk: Kotak merah, 18 K)
 
 > Yang belum memenuhi batas adalah suhu. Menurut hitungan tanpa kipas, suhu enclosure naik sekitar 18 kelvin, sedangkan batasnya 15 kelvin. Maka, kipas kami masukkan ke desain.
 
-**19.6** (tunjuk: Kalimat bawah)
+**21.6** (tunjuk: Kalimat bawah)
 
 > Semua angka ini hasil hitungan dari datasheet dan nilai rancangan. Angkanya masih perlu kami buktikan lewat pengukuran.
 
-**19.akhir** (penghubung ke slide 20)
+**21.akhir** (penghubung ke slide 22)
 
 > Berikut daftar komponennya.
 
-Bila waktu mepet, lewati 19.2.
+Bila waktu mepet, lewati 21.2.
 
 Untuk tanya jawab, tidak ada di slide:
 
@@ -717,62 +775,91 @@ Untuk tanya jawab, tidak ada di slide:
 - Kabel analog putus: jawab apa adanya. Dengan nilai komponen awal baru terbaca setelah sekitar 1,8–2,4 s, belum memenuhi S06, dan usulan perbaikannya untuk B400 ada di Lampiran AJ.
 - Tunda jalur ukur total sekitar 133 ms, atau 47% dari tunda loop terkecil, sehingga PI disetel dengan tunda ditambah 0,13 s.
 
-## Slide 20. Daftar komponen dan biaya
+## Slide 22. Daftar komponen dan biaya
 
 Judul di layar: Dekomposisi Sistem (B300): daftar komponen dan biaya  
-Waktu: 1:00 (menit 19:30–20:30), 105 kata
+Waktu: 1:00 (menit 20:35–21:35), 104 kata
 
 **Yang harus tertangkap:** Nilai sistem sekitar 12,9 juta, sedangkan anggaran tunainya di bawah 1,5 juta.
 
-**20.1** (tunjuk: Baris Nilai seluruh sistem)
+**22.1** (tunjuk: Baris Nilai seluruh sistem)
 
 > Nilai seluruh komponen alat ini sekitar 12,9 juta rupiah.
 
-**20.2** (tunjuk: Dua baris pertama)
+**22.2** (tunjuk: Dua baris pertama)
 
 > Bagian terbesarnya Jetson, yaitu 11,65 juta. Jetson dan ESP32 sudah tersedia, jadi anggaran tunai dipakai untuk komponen lainnya.
 
-**20.3** (tunjuk: Baris hijau)
+**22.3** (tunjuk: Baris hijau)
 
 > Anggaran tunai yang dibutuhkan adalah Rp1.247.500 dari batas 1,5 juta rupiah, sudah termasuk kontingensi 10 persen.
 
-**20.4** (tunjuk: Kalimat paling bawah)
+**22.4** (tunjuk: Kalimat paling bawah)
 
 > Ini harga 19 Desember, sesuai B300. Dengan harga 30 Desember, anggarannya sekitar 1,41 juta, masih di bawah batas, tetapi sisa anggarannya sekitar 85 ribu.
 
-**20.akhir** (penghubung ke slide 21)
+**22.akhir** (penghubung ke slide 23)
 
-> Komponen ini akan dipakai untuk menguji bagian yang paling berisiko.
+> Sebelum rencana pengerjaan, saya tunjukkan keterkaitan ketiga dokumen kami.
 
 Untuk tanya jawab, tidak ada di slide:
 
 - Komponen yang dibeli Rp1.134.000, ditambah kontingensi Rp113.500. Harga dan tautan toko tiap komponen ada di Lampiran O.
 - Bila harga PCB menjadi dua kali lipat, batas 1,5 juta terlewati, sehingga rantai sinyal dan panel gangguan digabung dalam satu PCB.
-- Pemilihan kedua board memakai kriteria teknis di slide 18. Ketersediaannya tidak diberi skor.
+- Pemilihan kedua board memakai kriteria teknis di slide 20. Ketersediaannya tidak diberi skor.
 - Harga kedua board dibaca 30 Des., harga komponen lain 19 Des. Harga Jaya Plaza adalah perkiraan dan dipastikan saat memesan. Logic analyzer dipinjam dari lab.
 
-## Slide 21. Rencana PoC
+## Slide 23. Matriks ketertelusuran
+
+Judul di layar: Keterkaitan B100, B200, dan B300: matriks ketertelusuran  
+Waktu: 0:40 (menit 21:35–22:15), 73 kata
+
+**Yang harus tertangkap:** Baca satu baris saja sebagai contoh, dari kiri ke kanan.
+
+**23.1** (tunjuk: Judul kolom, dari kiri ke kanan)
+
+> B100 menjawab mengapa alat uji diperlukan, B200 menjawab apa yang harus dicapai, dan B300 menjawab bagaimana alatnya dirancang.
+
+**23.2** (tunjuk: Baris merah)
+
+> Contohnya, kebutuhan perintah tepat waktu diturunkan di B200 menjadi delapan spesifikasi, salah satunya latensi maksimal 100 milidetik. Di B300, desainnya menggunakan siklus kendali 100 milidetik.
+
+**23.3** (tunjuk: Kalimat di bawah tabel)
+
+> Ke-45 spesifikasi ini punya asal dan masing-masing punya rencana uji di B500.
+
+**23.akhir** (penghubung ke slide 24)
+
+> Bagian yang paling berisiko kami buktikan lebih dulu lewat PoC.
+
+Untuk tanya jawab, tidak ada di slide:
+
+- Bila penguji menyebut satu nomor spesifikasi, cari di kolom tengah untuk asalnya, lalu buka C1–C6 untuk rinciannya.
+- Rantai lengkapnya: masalah P1–P5 → tujuan O1–O5 → kebutuhan N1–N5 → fungsi F1–F5 → S01–S45 → modul M1–M6 → uji T-S01 sampai T-S45.
+- Jumlahnya 9 + 11 + 8 + 5 + 7, ditambah 5 dari batasan proyek, sehingga 45.
+
+## Slide 24. Rencana PoC
 
 Judul di layar: Proof of Concept (PoC): rencana uji dan kriteria lulus  
-Waktu: 0:45 (menit 20:30–21:15), 84 kata
+Waktu: 0:45 (menit 22:15–23:00), 79 kata
 
 **Yang harus tertangkap:** Sampaikan terus terang: ini rencana, dan uji perangkat kerasnya belum dijalankan.
 
-**21.1** (tunjuk: Dua baris pertama)
+**24.1** (tunjuk: Dua baris pertama)
 
 > Ini rencana Proof of Concept, atau PoC, di perangkat keras. Kami uji dulu bagian paling berisiko: waktu hitung model di Jetson dan satu kanal sinyal analog.
 
-**21.2** (tunjuk: Baris merah)
+**24.2** (tunjuk: Baris merah)
 
 > Setelah itu, satu loop suhu LNG kami uji utuh, dari model ke pengendali dan kembali lagi. Kabel dicabut untuk menguji apakah alat masuk BACKUP, lalu FAULT.
 
-**21.3** (tunjuk: Kotak bawah)
+**24.3** (tunjuk: Kotak bawah)
 
 > Uji perangkat keras belum kami jalankan. PCB baru akan dipesan setelah kanal tersebut lulus, dengan sasaran 21 Januari, supaya tiba sebelum Imlek.
 
-**21.akhir** (penghubung ke slide 22)
+**24.akhir** (penghubung ke slide 25)
 
-> Sebelum jadwal, saya tunjukkan keterkaitan ketiga dokumen kami.
+> Berikut jadwal pengerjaannya.
 
 Untuk tanya jawab, tidak ada di slide:
 
@@ -781,98 +868,74 @@ Untuk tanya jawab, tidak ada di slide:
 - Raspberry Pi 3B dipakai hanya bila lulus S01.
 - Hasil simulasi satu loop suhu LNG ada di Lampiran AB.
 
-## Slide 22. Matriks ketertelusuran
+## Slide 25. Jadwal: Gantt chart dan kurva S
 
-Judul di layar: Keterkaitan B100, B200, dan B300: matriks ketertelusuran  
-Waktu: 0:40 (menit 21:15–21:55), 66 kata
-
-**Yang harus tertangkap:** Baca satu baris saja sebagai contoh, dari kiri ke kanan.
-
-**22.1** (tunjuk: Judul kolom, dari kiri ke kanan)
-
-> B100 menjawab mengapa alat uji diperlukan, B200 menjawab apa yang harus dicapai, dan B300 menjawab bagaimana alatnya dirancang.
-
-**22.2** (tunjuk: Baris merah)
-
-> Contohnya, kebutuhan perintah tepat waktu diturunkan di B200 menjadi delapan spesifikasi, salah satunya latensi maksimal 100 milidetik. Di B300, desainnya menggunakan siklus kendali 100 milidetik.
-
-**22.3** (tunjuk: Kalimat di bawah tabel)
-
-> Ke-45 spesifikasi ini punya asal dan masing-masing punya rencana uji di B500.
-
-**22.akhir** (penghubung ke slide 23)
-
-> Berikut jadwal pengerjaannya.
-
-Untuk tanya jawab, tidak ada di slide:
-
-- Bila penguji menyebut satu nomor spesifikasi, cari di kolom tengah untuk asalnya, lalu buka C1–C6 untuk rinciannya.
-- Rantai lengkapnya: masalah P1–P5 → tujuan O1–O5 → kebutuhan N1–N5 → fungsi F1–F5 → S01–S45 → modul M1–M6 → uji T-S01 sampai T-S45.
-- Jumlahnya 9 + 11 + 8 + 5 + 7, ditambah 5 dari batasan proyek, sehingga 45.
-
-## Slide 23. Jadwal (Gantt chart)
-
-Judul di layar: Rencana Pengerjaan: jadwal (Gantt chart) sampai B500  
-Waktu: 0:50 (menit 21:55–22:45), 80 kata
+Judul di layar: Rencana Pengerjaan: Gantt chart dan kurva S sampai B500  
+Waktu: 1:00 (menit 23:00–24:00), 103 kata
 
 **Yang harus tertangkap:** Ada dua jalur merah yang bertemu di integrasi, dan pembelian diatur di luar hari libur.
 
-**23.1** (tunjuk: Jalur perangkat keras: PoC rantai sinyal, lalu PCB)
+**25.1** (tunjuk: Jalur perangkat keras: PoC rantai sinyal, lalu PCB)
 
 > Batang merah menunjukkan pekerjaan dengan kelonggaran maksimal satu minggu. Ada dua jalur. Yang pertama jalur perangkat keras, dari uji rantai sinyal sampai PCB.
 
-**23.2** (tunjuk: Jalur model: PoC board kilang, lalu perangkat lunaknya)
+**25.2** (tunjuk: Jalur model: PoC board kilang, lalu perangkat lunaknya)
 
 > Jalur yang kedua adalah model kilang dan perangkat lunaknya.
 
-**23.3** (tunjuk: Perakitan dan integrasi, lalu Uji verifikasi)
+**25.3** (tunjuk: Perakitan dan integrasi, lalu Uji verifikasi)
 
 > Keduanya bertemu pada tahap integrasi, lalu dilanjutkan pengujian.
 
-**23.4** (tunjuk: Baris 3.9, lalu 4.4)
+**25.4** (tunjuk: Baris 3.9, lalu 4.4)
 
 > Monev B400 dijadwalkan di W7, dan Monev B500 di W14.
 
-**23.5** (tunjuk: Kolom abu-abu W8)
+**25.5** (tunjuk: Kolom abu-abu W8)
 
 > Bagian abu-abu menunjukkan libur. PCB kami targetkan tiba sebelum Imlek. Uji yang melewati libur Nyepi dan Idulfitri diberi tambahan satu minggu.
 
-**23.akhir** (penghubung ke slide 24)
+**25.6** (tunjuk: Garis hijau, titik 69% lalu 96%)
+
+> Garis hijau adalah kurva S, yaitu rencana kemajuan kumulatif: 69 persen di W7 dan 96 persen di W14.
+
+**25.akhir** (penghubung ke slide 26)
 
 > Jadwal ini tetap punya risiko.
 
-Bila waktu mepet, lewati 23.4.
+Bila waktu mepet, lewati 25.4.
 
 Untuk tanya jawab, tidak ada di slide:
 
 - Rincian pekerjaan beserta penanggung jawab dan kelonggarannya ada di Lampiran C15 dan C16.
 - Libur menurut SKB Tiga Menteri: Imlek 5–6 Feb., Nyepi dan Idulfitri 8–15 Mar., Paskah 25–26 Mar., Kenaikan 6 Mei (Lampiran AP).
 - W1 pada 18 Januari adalah asumsi di B300. PCB dipesan paling lambat 29 Januari. Tanda tangan dokumen di W16.
+- Kurva S dihitung dari beban kerja tiap tugas di WBS, totalnya 720 jam-orang, dibagi rata sepanjang durasi tugasnya. Ini rencana, bukan capaian.
 
-## Slide 24. Risiko dan batas produk
+## Slide 26. Risiko dan batas produk
 
 Judul di layar: Rencana Pengerjaan: risiko proyek dan batas produk  
-Waktu: 0:50 (menit 22:45–23:35), 90 kata
+Waktu: 0:50 (menit 24:00–24:50), 90 kata
 
 **Yang harus tertangkap:** Sebutkan tiga risiko teratas beserta tindakannya, lalu batas produknya.
 
-**24.1** (tunjuk: Baris pertama, nilai 20)
+**26.1** (tunjuk: Baris pertama, nilai 20)
 
 > Risiko terbesar kami adalah model dinamik, dengan nilai 20 dari 25 menurut penilaian kami. Mitigasinya, model diuji di laptop dulu dan lingkup dikurangi jika terlalu berat.
 
-**24.2** (tunjuk: Baris kedua, nilai 15)
+**26.2** (tunjuk: Baris kedua, nilai 15)
 
 > Berikutnya, Jetson mungkin tidak memenuhi batas waktu hitung. Jika terjadi, model akan kami sederhanakan.
 
-**24.3** (tunjuk: Baris ketiga, PCB terlambat)
+**26.3** (tunjuk: Baris ketiga, PCB terlambat)
 
 > Jika PCB terlambat, rantai sinyal kami rakit sementara di perfboard, atau PCB berlubang, supaya integrasi tetap bisa dimulai.
 
-**24.4** (tunjuk: Tiga kotak Batas produk)
+**26.4** (tunjuk: Tiga kotak Batas produk)
 
 > Batas produk kami tetap sama. Sasarannya teruji di lab. Alat ini tidak tersambung ke kilang dan tidak untuk keputusan operasi.
 
-**24.akhir** (penghubung ke slide 25)
+**26.akhir** (penghubung ke slide 27)
 
 > Terakhir, seberapa besar dampak ekonomi pengendali yang tidak sempurna?
 
@@ -882,34 +945,34 @@ Untuk tanya jawab, tidak ada di slide:
 - Empat risiko lain: masukan user terlambat (9), panas enclosure (8), error DAC (6), dan harga modul naik (4).
 - Risiko pada alatnya sendiri ada di DFMEA, Lampiran G. TRL 4 berarti teknologi sudah diuji di lab, dan alat ini tidak bersertifikat.
 
-## Slide 25. Perkiraan dampak
+## Slide 27. Perkiraan dampak
 
 Judul di layar: Perkiraan Dampak: pengaruh error pada biaya operasi  
-Waktu: 1:10 (menit 23:35–24:45), 127 kata
+Waktu: 1:10 (menit 24:50–26:00), 127 kata
 
 **Yang harus tertangkap:** Angka ini menunjukkan skala masalah, bukan janji penghematan. Kalimat itu wajib terucap.
 
-**25.1** (tunjuk: Angka 0,65)
+**27.1** (tunjuk: Angka 0,65)
 
 > Ini hasil simulasi, bukan data kilang. Jika hanya noise pengukuran yang dihitung, kerugian terburuknya 0,65 dolar per jam.
 
-**25.2** (tunjuk: Angka 281,4)
+**27.2** (tunjuk: Angka 281,4)
 
 > Jika suhu LNG diasumsikan meleset 0,4 kelvin dan jarak aman dari batas ikut dihitung, kerugiannya menjadi 281,4 dolar per jam.
 
-**25.3** (tunjuk: Angka merah 417,2)
+**27.3** (tunjuk: Angka merah 417,2)
 
 > Dengan error 0,6 kelvin, kerugiannya menjadi 417,2 dolar per jam. Error yang lebih besar berarti biaya yang lebih besar.
 
-**25.4** (tunjuk: Kotak kiri bawah)
+**27.4** (tunjuk: Kotak kiri bawah)
 
 > Kenaikan 0,65 ke 281,4 menunjukkan pengaruh sebab kedua tadi: pengendali yang tidak sempurna.
 
-**25.5** (tunjuk: Kalimat paling bawah)
+**27.5** (tunjuk: Kalimat paling bawah)
 
 > Angka ini menunjukkan skala dampaknya, bukan janji penghematan. Pengaruh scan, waktu tunda, dan konverter belum termasuk. Itulah yang akan kami ukur.
 
-**25.akhir** (penghubung ke slide 26)
+**27.akhir** (penghubung ke slide 28)
 
 > Saya rangkum keterkaitan B100, B200, dan B300.
 
@@ -920,30 +983,30 @@ Untuk tanya jawab, tidak ada di slide:
 - Komposisi refrigeran: aliran yang tersedia di P&ID tidak menurunkan biaya pada titik nominal. Penghematan 163,25 USD/jam (0,90% J*) memerlukan sumber etana, propana, dan nitrogen tambahan, dan belum dikurangi biaya pengadaannya (Lampiran T).
 - Error 0,4 K adalah nilai yang diandaikan, bukan hasil ukur. Dasarnya ada di Lampiran AL.
 
-## Slide 26. Kesimpulan
+## Slide 28. Kesimpulan
 
 Judul di layar: Kesimpulan: keterkaitan B100, B200, dan B300  
-Waktu: 1:00 (menit 24:45–25:45), 105 kata
+Waktu: 1:00 (menit 26:00–27:00), 105 kata
 
 **Yang harus tertangkap:** Satu kalimat untuk tiap dokumen: mengapa, apa, dan bagaimana.
 
-**26.1** (tunjuk: Kotak B100, mengapa)
+**28.1** (tunjuk: Kotak B100, mengapa)
 
 > B100 menjelaskan mengapa alat ini diperlukan. Operasi menjauh dari optimum karena dua sebab: kondisi kilang terus berubah dan pengendalinya tidak sempurna. Untuk sebab pertama, kami memilih SOC.
 
-**26.2** (tunjuk: Kotak B200, apa)
+**28.2** (tunjuk: Kotak B200, apa)
 
 > B200 menjelaskan apa yang harus dicapai: alat uji untuk mengukur sebab kedua, dengan 45 spesifikasi dan 19 di antaranya wajib lulus.
 
-**26.3** (tunjuk: Kotak B300, bagaimana)
+**28.3** (tunjuk: Kotak B300, bagaimana)
 
 > B300 menjelaskan bagaimana alatnya dirancang: dua board dengan sinyal analog sungguhan. Menurut hitungan, error-nya 0,11 persen dan latensinya 11,1 milidetik, keduanya dalam batas.
 
-**26.4** (tunjuk: Tabel kanan, dari atas ke bawah)
+**28.4** (tunjuk: Tabel kanan, dari atas ke bawah)
 
 > Berikutnya, desain akan kami buktikan pada perangkat keras, dimulai dari PoC, implementasi sampai W7, dan pengujian sampai W14.
 
-**26.akhir** (penghubung ke slide 27)
+**28.akhir** (penghubung ke slide 29)
 
 > Selanjutnya, saya tunjukkan demonstrasinya.
 
@@ -952,43 +1015,43 @@ Untuk tanya jawab, tidak ada di slide:
 - Daya 26,0 W dan anggaran tunai Rp1.247.500 juga di dalam batas menurut hitungan.
 - Implementasi W1–W7 juga memverifikasi pasangan kendali c dan aturan pindah daerah operasi (Lampiran X dan Lampiran Y).
 
-## Slide 27. Demonstrasi PoC
+## Slide 29. Demonstrasi PoC
 
 Judul di layar: Demonstrasi Proof of Concept  
-Waktu: 0:20 (menit 25:45–26:05), 35 kata
+Waktu: 0:20 (menit 27:00–27:20), 34 kata
 
 **Yang harus tertangkap:** Hanya kalimat pengantar. Isi demonya mengikuti panduan demo.
 
-**27.1** (tunjuk: Tulisan di layar)
+**29.1** (tunjuk: Tulisan di layar)
 
 > Berikut demonstrasi satu loop suhu LNG. Kilangnya berupa model, dengan program pengendali terpisah. Rantai sinyal analognya belum ada, sehingga suhu dan daya pada layar berasal dari model.
 
-**27.akhir** (penghubung ke slide 28)
+**29.akhir** (penghubung ke slide 30)
 
-> Demonstrasinya selesai. (Pindah ke slide 28.)
+> Demonstrasinya selesai. (Pindah ke slide 30.)
 
 Untuk tanya jawab, tidak ada di slide:
 
 - Demo memakai jatah 15 menit tersendiri, dan waktunya tidak masuk hitungan paparan.
-- Bila penguji meminta demo sesudah tanya jawab, lompat ke slide 28 dan kembali ke slide ini nanti.
+- Bila penguji meminta demo sesudah tanya jawab, lompat ke slide 30 dan kembali ke slide ini nanti.
 - Yang dapat dilihat di demo: loop tertutup, perpindahan mode, dan BACKUP saat kabel data putus. Yang belum dibuktikan: error sinyal analog, waktu hitung di Jetson, dan link UART.
 
-## Slide 28. Penutup
+## Slide 30. Penutup
 
 Judul di layar: LNG Control  
-Waktu: 0:10 (menit 26:05–26:15), 14 kata
+Waktu: 0:10 (menit 27:20–27:30), 14 kata
 
 **Yang harus tertangkap:** Slide ini tetap terbuka selama tanya jawab.
 
-**28.1** (tunjuk: Sampul)
+**30.1** (tunjuk: Sampul)
 
 > Sekian dari kami. Terima kasih, Pak Rahmat dan Pak Hilton.
 
-**28.akhir** (kalimat terakhir)
+**30.akhir** (kalimat terakhir)
 
 > Kami siap menerima pertanyaan.
 
 Untuk tanya jawab, tidak ada di slide:
 
-- Slide berikutnya, slide 29, adalah daftar semua lampiran. Setiap barisnya dapat diklik.
+- Slide berikutnya, slide 31, adalah daftar semua lampiran. Setiap barisnya dapat diklik.
 - Dari slide mana pun selain sampul dan demo, tab di bagian atas membuka daftar itu.
