@@ -426,3 +426,11 @@ Notes verbatim in `context/feedback/2026-12-17-presentasi-b200-b300-catatan.md`;
   basis of the product form. B100 rev 2 stays as signed; a formal alignment is up to the supervisors.
 - Superseded decks, their generators and audits left the working tree. Any path above that no longer exists is at
   `git show 01a1572:<path>`.
+
+## 1 Jan 2027: schedule and PoC in the seminar deck
+- Bennaya: the team starts on 18 January by its own agreement; semester 8 starts on 1 February 2027 (ITB calendar), so W1 = 1 February.
+  Monev B400 is planned around the midterm week (W8, 29 March–2 April; the handbook says week 7), Monev B500 in week 14
+  (handbook subsection 7.3), the B-series in week 16, and EE Days about 21–25 June (an estimate from 2025 and 2026).
+- Bennaya: the PoC is a full simulation. Two slides (24 and 25) explain it and show four features. The hardware tests once
+  called PoC (S01, S05, S07, S08, S12, S23, one closed loop) are the first work of B400, slide 47.
+- Deck: `defense/current/`, 122 slides. The signed B300 keeps its text; the answers are in `perbedaan-b100-b300.md`.

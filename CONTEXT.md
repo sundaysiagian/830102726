@@ -703,6 +703,7 @@ templates in `course/templates/`):
 - 26 Dec 2026: `defense/START-HERE.md` written as the entry point for studying with GPT; defense on 4 Jan 2027
 - 27 Dec 2026: seminar deck `submissions/TA262701038_Seminar.pptx` and `.pdf` (63 slides) and the matching defense module; superseded decks and their generators are in git history only (`git show 01a1572:<path>`)
 - 29 Dec 2026: GPT's 40-page defense module added beside the 88-page one (`defense/Modul-sidang-4-Jan-versi-GPT.pdf`); both are kept
+- 1 Jan 2027: current seminar material is in `defense/current/` (122 slides, guide, script); schedule with W1 = 1 February and PoC as simulation, see context/decisions.md
 
 ## 16. File map
 

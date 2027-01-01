@@ -1,10 +1,10 @@
 # Naskah presentasi seminar, 4 Januari 2027
 
-Isi teks dari `Panduan-presentasi-D-Day.pdf`: apa yang diucapkan di tiap slide, urutan menunjuk, dan bahan tanya jawab. Nomor slide sama dengan `slides.md` dan deck 120 slide. Dibawakan sendirian oleh Bennaya, dalam Bahasa Indonesia.
+Isi teks dari `Panduan-presentasi-D-Day.pdf`: apa yang diucapkan di tiap slide, urutan menunjuk, dan bahan tanya jawab. Nomor slide sama dengan `slides.md` dan deck 122 slide. Dibawakan sendirian oleh Bennaya, dalam Bahasa Indonesia.
 
 - Baris bertanda `>` adalah kalimat yang diucapkan. Kodenya, misalnya **4.2**, berarti slide 4 titik tunjuk kedua. Angka itu sama dengan angka merah di PDF.
 - "Tunjuk" hanya petunjuk bagi pembicara, tidak diucapkan.
-- Total sekitar 27:30 dari jatah 30 menit, 2931 kata yang diucapkan, dihitung pada 125 kata per menit ditambah jeda menunjuk.
+- Total sekitar 28:20 dari jatah 30 menit, 3020 kata yang diucapkan, dihitung pada 125 kata per menit ditambah jeda menunjuk.
 
 ## Slide 1. Sampul
 
@@ -151,7 +151,7 @@ Untuk tanya jawab, tidak ada di slide:
 - Pembagian dua sebab mengikuti Skogestad (2000), hlm. 495–496, yaitu setpoint error dan implementation error (Lampiran R).
 - 162 MW = 65 + 32 + 65 MW, daya motor siklus PR, LR, dan SR. Angka 1 TWh = 243 kWh × 4,3 juta ton, pada kapasitas penuh.
 - Terukur dengan apa? Dengan economic loss, yaitu selisih biaya terhadap biaya terendah pada kondisi yang sama.
-- Bila ditanya besarnya dalam uang, jawab singkat bahwa hasil simulasinya ada di slide 27. Contoh besar noise dan peran komposisi ada di Lampiran U dan S, setelah SOC dijelaskan.
+- Bila ditanya besarnya dalam uang, jawab singkat bahwa hasil simulasinya ada di slide 28. Contoh besar noise dan peran komposisi ada di Lampiran U dan S, setelah SOC dijelaskan.
 
 ## Slide 5. Kebutuhan user dan tujuan
 
@@ -342,7 +342,7 @@ Untuk tanya jawab, tidak ada di slide:
 - Siapa user-nya di B200? Peneliti kendali, yaitu orang yang merancang struktur kendali dan ingin tahu bagaimana struktur itu bekerja di perangkat fisik.
 - Bobot AHP di B200 Tabel 1: N1 0,394; N2 0,124; N3 0,234; N4 0,124; N5 0,124. Menurut Kano, N2, N3, dan N4 wajib, sedangkan N1 dan N5 kinerja (Lampiran B).
 - Batasan proyek menghasilkan lima spesifikasi, S30 sampai S34, yang berlaku untuk semua kebutuhan.
-- Anggaran tunai maksimal Rp1,5 juta. Jadwal pengerjaannya 16 minggu kuliah oleh 2 anggota, lihat slide 25.
+- Anggaran tunai maksimal Rp1,5 juta. Kerja dimulai 18 Januari, lalu 16 minggu kuliah sejak 1 Februari, lihat slide 26.
 
 ## Slide 10. Gambaran produk dan cara pakainya
 
@@ -830,7 +830,7 @@ Waktu: 0:40 (menit 21:35–22:15), 73 kata
 
 **23.akhir** (penghubung ke slide 24)
 
-> Bagian yang paling berisiko kami buktikan lebih dulu lewat PoC.
+> Sebelum alatnya dirakit, cara kerjanya kami coba dulu lewat PoC.
 
 Untuk tanya jawab, tidak ada di slide:
 
@@ -838,104 +838,140 @@ Untuk tanya jawab, tidak ada di slide:
 - Rantai lengkapnya: masalah P1–P5 → tujuan O1–O5 → kebutuhan N1–N5 → fungsi F1–F5 → S01–S45 → modul M1–M6 → uji T-S01 sampai T-S45.
 - Jumlahnya 9 + 11 + 8 + 5 + 7, ditambah 5 dari batasan proyek, sehingga 45.
 
-## Slide 24. Rencana PoC
+## Slide 24. PoC: simulasi alat uji
 
-Judul di layar: Proof of Concept (PoC): rencana uji dan kriteria lulus  
+Judul di layar: Proof of Concept (PoC): simulasi alat uji  
 Waktu: 0:45 (menit 22:15–23:00), 79 kata
 
-**Yang harus tertangkap:** Sampaikan terus terang: ini rencana, dan uji perangkat kerasnya belum dijalankan.
+**Yang harus tertangkap:** Katakan sejak awal: PoC ini seluruhnya simulasi.
 
-**24.1** (tunjuk: Dua baris pertama)
+**24.1** (tunjuk: Gambar alat)
 
-> Ini rencana Proof of Concept, atau PoC, di perangkat keras. Kami uji dulu bagian paling berisiko: waktu hitung model di Jetson dan satu kanal sinyal analog.
+> Ini Proof of Concept, atau PoC, kami. Seluruhnya simulasi, jadi gambar ini tangkapan layar, bukan foto alat.
 
-**24.2** (tunjuk: Baris merah)
+**24.2** (tunjuk: Tabel kanan)
 
-> Setelah itu, satu loop suhu LNG kami uji utuh, dari model ke pengendali dan kembali lagi. Kabel dicabut untuk menguji apakah alat masuk BACKUP, lalu FAULT.
+> Di dalamnya berjalan model dinamik kilang dan program pengendali yang sama dengan program untuk ESP32. Sinyal, mode, dan gangguannya ikut ditirukan.
 
-**24.3** (tunjuk: Kotak bawah)
+**24.3** (tunjuk: Kotak hijau)
 
-> Uji perangkat keras belum kami jalankan. PCB baru akan dipesan setelah kanal tersebut lulus, dengan sasaran 21 Januari, supaya tiba sebelum Imlek.
+> Di simulasi, urutan mode dan pengamannya sudah berjalan sesuai rancangan.
+
+**24.4** (tunjuk: Kotak merah)
+
+> Yang belum terbukti adalah error sinyal analog, waktu hitung di board kilang, dan kestabilan UART. Ketiganya kami ukur di perangkat keras pada awal B400.
 
 **24.akhir** (penghubung ke slide 25)
 
-> Berikut jadwal pengerjaannya.
+> Berikut empat fitur utamanya.
 
 Untuk tanya jawab, tidak ada di slide:
 
-- Bila PCB baru tiba setelah 4 minggu, kelonggaran jalur kritis habis, sehingga rantai sinyal dirakit sementara di PCB berlubang.
-- Demo perangkat lunak memeriksa logika kendali pada satu loop. Error analog dan latensinya baru bisa diperiksa di perangkat fisik.
-- Raspberry Pi 3B dipakai hanya bila lulus S01.
-- Hasil simulasi satu loop suhu LNG ada di Lampiran AB.
+- Mengapa simulasi? Pedoman subbab 2 menyebut hasil B100 sampai B300 berupa prototipe awal atau setidaknya simulasi total. Perangkat keras dikerjakan di B400.
+- Program pengendalinya satu kode C. Di PoC kode itu dijalankan di browser, dan kode yang sama disiapkan untuk ESP32. Kodenya belum dicoba di ESP32 fisik.
+- Sembilan kombinasi itu mencakup laju gas 97–103% dan air laut 3–9 °C. Semuanya berakhir di dalam batas, dengan kerugian 109–158 USD/jam terhadap optimum menurut simulasi.
+- Batasnya sempat terlewati saat peralihan. Pada tujuh dari sembilan kombinasi, ΔT terkecil sempat di bawah 2 K selama 2 sampai 53 menit, paling lama pada gas 103% dengan air laut 9 °C. Gangguannya diberikan sekaligus, dan laju perubahan setpoint masih perlu disetel.
+- Uji awal perangkat keras, setup, dan kriteria lulusnya ada di Lampiran C14, slide 47.
 
-## Slide 25. Jadwal: Gantt chart dan kurva S
+## Slide 25. PoC: empat fitur utama
 
-Judul di layar: Rencana Pengerjaan: Gantt chart dan kurva S sampai B500  
-Waktu: 1:00 (menit 23:00–24:00), 103 kata
+Judul di layar: Proof of Concept (PoC): empat fitur utama  
+Waktu: 0:40 (menit 23:00–23:40), 65 kata
 
-**Yang harus tertangkap:** Ada dua jalur merah yang bertemu di integrasi, dan pembelian diatur di luar hari libur.
+**Yang harus tertangkap:** Tunjuk gambarnya satu per satu, lalu sebut akibatnya.
 
-**25.1** (tunjuk: Jalur perangkat keras: PoC rantai sinyal, lalu PCB)
+**25.1** (tunjuk: Gambar 1, lalu gambar 2)
 
-> Batang merah menunjukkan pekerjaan dengan kelonggaran maksimal satu minggu. Ada dua jalur. Yang pertama jalur perangkat keras, dari uji rantai sinyal sampai PCB.
+> Saat kabel suhu LNG dicabut, pengendali pindah ke BACKUP dan menahan perintah terakhir. Setelah 10 detik tanpa sinyal, modenya menjadi FAULT.
 
-**25.2** (tunjuk: Jalur model: PoC board kilang, lalu perangkat lunaknya)
+**25.2** (tunjuk: Gambar 3, garis biru dan oranye)
 
-> Jalur yang kedua adalah model kilang dan perangkat lunaknya.
+> Saat sensornya bias, suhu yang terbaca tampak normal, tetapi suhu sebenarnya turun sekitar 1 kelvin.
 
-**25.3** (tunjuk: Perakitan dan integrasi, lalu Uji verifikasi)
+**25.3** (tunjuk: Gambar 4, garis biru dan oranye)
 
-> Keduanya bertemu pada tahap integrasi, lalu dilanjutkan pengujian.
-
-**25.4** (tunjuk: Baris 3.9, lalu 4.4)
-
-> Monev B400 dijadwalkan di W7, dan Monev B500 di W14.
-
-**25.5** (tunjuk: Kolom abu-abu W8)
-
-> Bagian abu-abu menunjukkan libur. PCB kami targetkan tiba sebelum Imlek. Uji yang melewati libur Nyepi dan Idulfitri diberi tambahan satu minggu.
-
-**25.6** (tunjuk: Garis hijau, titik 69% lalu 96%)
-
-> Garis hijau adalah kurva S, yaitu rencana kemajuan kumulatif: 69 persen di W7 dan 96 persen di W14.
+> Saat gas naik 1,5 persen, operasi dengan SOC kembali stabil di dalam batas. Tanpa SOC, batas selisih suhu dilanggar.
 
 **25.akhir** (penghubung ke slide 26)
 
-> Jadwal ini tetap punya risiko.
-
-Bila waktu mepet, lewati 25.4.
+> Alatnya saya tunjukkan langsung nanti. Berikut jadwal pengerjaannya.
 
 Untuk tanya jawab, tidak ada di slide:
 
-- Rincian pekerjaan beserta penanggung jawab dan kelonggarannya ada di Lampiran C15 dan C16.
-- Libur menurut SKB Tiga Menteri: Imlek 5–6 Feb., Nyepi dan Idulfitri 8–15 Mar., Paskah 25–26 Mar., Kenaikan 6 Mei (Lampiran AP).
-- W1 pada 18 Januari adalah asumsi di B300. PCB dipesan paling lambat 29 Januari. Tanda tangan dokumen di W16.
-- Kurva S dihitung dari beban kerja tiap tugas di WBS, totalnya 720 jam-orang, dibagi rata sepanjang durasi tugasnya. Ini rencana, bukan capaian.
+- Gambar 3: bias +5% rentang sama dengan 1 K. Pengendali mengejar suhu yang terbaca, sehingga suhu sebenarnya turun dari −155,4 ke sekitar −156,4 °C.
+- Gambar 4: setelah 40 menit, ΔT terkecil 3,27 K dengan SOC dan 1,13 K tanpa SOC, sedangkan batasnya 2 K. Kerugiannya sekitar 135 USD/jam dengan SOC. Kerugian tanpa SOC tidak dibandingkan karena batasnya dilanggar.
+- Tanpa SOC berarti semua perintah selain loop suhu LNG ditahan pada nilai awal.
+- Untuk perubahan gas saja, perintah yang mengikuti laju gas hasilnya hampir sama dengan SOC. Kelebihan SOC terlihat saat gangguannya tidak diukur langsung, misalnya suhu air laut.
 
-## Slide 26. Risiko dan batas produk
+## Slide 26. Jadwal: Gantt chart dan kurva S
+
+Judul di layar: Rencana Pengerjaan: Gantt chart dan kurva S sampai EE Days  
+Waktu: 1:10 (menit 23:40–24:50), 120 kata
+
+**Yang harus tertangkap:** Mulai 18 Januari, kuliah 1 Februari, Monev B400 sekitar UTS, dan EE Days sekitar akhir Juni.
+
+**26.1** (tunjuk: Kolom P1 dan P2)
+
+> Kami mulai lebih awal, yaitu 18 Januari, sedangkan kuliah semester depan dimulai 1 Februari.
+
+**26.2** (tunjuk: Jalur perangkat keras: uji rantai sinyal, lalu PCB)
+
+> Batang merah menunjukkan pekerjaan dengan kelonggaran maksimal satu minggu. Ada dua jalur. Yang pertama jalur perangkat keras, dari uji rantai sinyal sampai PCB.
+
+**26.3** (tunjuk: Jalur model: uji board kilang, lalu perangkat lunaknya)
+
+> Jalur yang kedua adalah model kilang dan perangkat lunaknya. Keduanya bertemu pada tahap integrasi, lalu dilanjutkan pengujian.
+
+**26.4** (tunjuk: Wajik merah W8, lalu W14)
+
+> Monev B400 kami rencanakan di sekitar UTS, dan Monev B500 di W14.
+
+**26.5** (tunjuk: Kolom Juni)
+
+> Sidang di EE Days kami perkirakan sekitar akhir Juni, seperti tahun 2025 dan 2026.
+
+**26.6** (tunjuk: Garis hijau, titik 71% lalu 96%)
+
+> Garis hijau adalah kurva S, yaitu rencana kemajuan kumulatif: 71 persen di W8 dan 96 persen di W14.
+
+**26.akhir** (penghubung ke slide 27)
+
+> Jadwal ini tetap punya risiko.
+
+Bila waktu mepet, lewati 26.5.
+
+Untuk tanya jawab, tidak ada di slide:
+
+- Kalender ITB: kuliah mulai 1 Feb., libur Idulfitri 10–16 Mar., UTS 29 Mar.–2 Apr. B300 memakai asumsi W1 = 18 Januari. Di sini 18 Januari tetap awal kerja tim, dan W1 mengikuti kalender ITB.
+- Pedoman subbab 7.3: Monev B400 minggu 7, Monev B500 minggu 14, B-series minggu 16. Minggu Idulfitri 8–12 Mar. tidak dihitung, sehingga UTS jatuh di W8. Dokumen B400 selesai di W6, jadi siap bila Monev diadakan di W7. Tanggal resminya menunggu jadwal Prodi.
+- EE Days 2025 berlangsung 23–26 Juni dan 2026 berlangsung 23–25 Juni. Tanggal 2027 belum diumumkan.
+- PCB dipesan 4 Februari, sebelum libur Imlek, dan paling lambat 12 Februari. Integrasi selesai 5 Maret, sebelum Nyepi dan Idulfitri. Daftar liburnya ada di Lampiran AP.
+- Rincian pekerjaan beserta penanggung jawab dan kelonggarannya ada di Lampiran C15 dan C16. Kurva S dihitung dari beban kerja tiap tugas, totalnya 720 jam-orang. Ini rencana, bukan capaian.
+
+## Slide 27. Risiko dan batas produk
 
 Judul di layar: Rencana Pengerjaan: risiko proyek dan batas produk  
-Waktu: 0:50 (menit 24:00–24:50), 90 kata
+Waktu: 0:50 (menit 24:50–25:40), 90 kata
 
 **Yang harus tertangkap:** Sebutkan tiga risiko teratas beserta tindakannya, lalu batas produknya.
 
-**26.1** (tunjuk: Baris pertama, nilai 20)
+**27.1** (tunjuk: Baris pertama, nilai 20)
 
 > Risiko terbesar kami adalah model dinamik, dengan nilai 20 dari 25 menurut penilaian kami. Mitigasinya, model diuji di laptop dulu dan lingkup dikurangi jika terlalu berat.
 
-**26.2** (tunjuk: Baris kedua, nilai 15)
+**27.2** (tunjuk: Baris kedua, nilai 15)
 
 > Berikutnya, Jetson mungkin tidak memenuhi batas waktu hitung. Jika terjadi, model akan kami sederhanakan.
 
-**26.3** (tunjuk: Baris ketiga, PCB terlambat)
+**27.3** (tunjuk: Baris ketiga, PCB terlambat)
 
 > Jika PCB terlambat, rantai sinyal kami rakit sementara di perfboard, atau PCB berlubang, supaya integrasi tetap bisa dimulai.
 
-**26.4** (tunjuk: Tiga kotak Batas produk)
+**27.4** (tunjuk: Tiga kotak Batas produk)
 
 > Batas produk kami tetap sama. Sasarannya teruji di lab. Alat ini tidak tersambung ke kilang dan tidak untuk keputusan operasi.
 
-**26.akhir** (penghubung ke slide 27)
+**27.akhir** (penghubung ke slide 28)
 
 > Terakhir, seberapa besar dampak ekonomi pengendali yang tidak sempurna?
 
@@ -945,34 +981,34 @@ Untuk tanya jawab, tidak ada di slide:
 - Empat risiko lain: masukan user terlambat (9), panas enclosure (8), error DAC (6), dan harga modul naik (4).
 - Risiko pada alatnya sendiri ada di DFMEA, Lampiran G. TRL 4 berarti teknologi sudah diuji di lab, dan alat ini tidak bersertifikat.
 
-## Slide 27. Perkiraan dampak
+## Slide 28. Perkiraan dampak
 
 Judul di layar: Perkiraan Dampak: pengaruh error pada biaya operasi  
-Waktu: 1:10 (menit 24:50–26:00), 127 kata
+Waktu: 1:10 (menit 25:40–26:50), 127 kata
 
 **Yang harus tertangkap:** Angka ini menunjukkan skala masalah, bukan janji penghematan. Kalimat itu wajib terucap.
 
-**27.1** (tunjuk: Angka 0,65)
+**28.1** (tunjuk: Angka 0,65)
 
 > Ini hasil simulasi, bukan data kilang. Jika hanya noise pengukuran yang dihitung, kerugian terburuknya 0,65 dolar per jam.
 
-**27.2** (tunjuk: Angka 281,4)
+**28.2** (tunjuk: Angka 281,4)
 
 > Jika suhu LNG diasumsikan meleset 0,4 kelvin dan jarak aman dari batas ikut dihitung, kerugiannya menjadi 281,4 dolar per jam.
 
-**27.3** (tunjuk: Angka merah 417,2)
+**28.3** (tunjuk: Angka merah 417,2)
 
 > Dengan error 0,6 kelvin, kerugiannya menjadi 417,2 dolar per jam. Error yang lebih besar berarti biaya yang lebih besar.
 
-**27.4** (tunjuk: Kotak kiri bawah)
+**28.4** (tunjuk: Kotak kiri bawah)
 
 > Kenaikan 0,65 ke 281,4 menunjukkan pengaruh sebab kedua tadi: pengendali yang tidak sempurna.
 
-**27.5** (tunjuk: Kalimat paling bawah)
+**28.5** (tunjuk: Kalimat paling bawah)
 
 > Angka ini menunjukkan skala dampaknya, bukan janji penghematan. Pengaruh scan, waktu tunda, dan konverter belum termasuk. Itulah yang akan kami ukur.
 
-**27.akhir** (penghubung ke slide 28)
+**28.akhir** (penghubung ke slide 29)
 
 > Saya rangkum keterkaitan B100, B200, dan B300.
 
@@ -983,75 +1019,76 @@ Untuk tanya jawab, tidak ada di slide:
 - Komposisi refrigeran: aliran yang tersedia di P&ID tidak menurunkan biaya pada titik nominal. Penghematan 163,25 USD/jam (0,90% J*) memerlukan sumber etana, propana, dan nitrogen tambahan, dan belum dikurangi biaya pengadaannya (Lampiran T).
 - Error 0,4 K adalah nilai yang diandaikan, bukan hasil ukur. Dasarnya ada di Lampiran AL.
 
-## Slide 28. Kesimpulan
+## Slide 29. Kesimpulan
 
 Judul di layar: Kesimpulan: keterkaitan B100, B200, dan B300  
-Waktu: 1:00 (menit 26:00–27:00), 105 kata
+Waktu: 1:00 (menit 26:50–27:50), 111 kata
 
 **Yang harus tertangkap:** Satu kalimat untuk tiap dokumen: mengapa, apa, dan bagaimana.
 
-**28.1** (tunjuk: Kotak B100, mengapa)
+**29.1** (tunjuk: Kotak B100, mengapa)
 
 > B100 menjelaskan mengapa alat ini diperlukan. Operasi menjauh dari optimum karena dua sebab: kondisi kilang terus berubah dan pengendalinya tidak sempurna. Untuk sebab pertama, kami memilih SOC.
 
-**28.2** (tunjuk: Kotak B200, apa)
+**29.2** (tunjuk: Kotak B200, apa)
 
 > B200 menjelaskan apa yang harus dicapai: alat uji untuk mengukur sebab kedua, dengan 45 spesifikasi dan 19 di antaranya wajib lulus.
 
-**28.3** (tunjuk: Kotak B300, bagaimana)
+**29.3** (tunjuk: Kotak B300, bagaimana)
 
 > B300 menjelaskan bagaimana alatnya dirancang: dua board dengan sinyal analog sungguhan. Menurut hitungan, error-nya 0,11 persen dan latensinya 11,1 milidetik, keduanya dalam batas.
 
-**28.4** (tunjuk: Tabel kanan, dari atas ke bawah)
+**29.4** (tunjuk: Tabel kanan, dari atas ke bawah)
 
-> Berikutnya, desain akan kami buktikan pada perangkat keras, dimulai dari PoC, implementasi sampai W7, dan pengujian sampai W14.
+> Berikutnya, desain akan kami buktikan pada perangkat keras, dimulai dari uji awal pada 18 Januari, implementasi sampai sekitar UTS, dan pengujian sampai W14.
 
-**28.akhir** (penghubung ke slide 29)
+**29.akhir** (penghubung ke slide 30)
 
 > Selanjutnya, saya tunjukkan demonstrasinya.
 
 Untuk tanya jawab, tidak ada di slide:
 
 - Daya 26,0 W dan anggaran tunai Rp1.247.500 juga di dalam batas menurut hitungan.
-- Implementasi W1–W7 juga memverifikasi pasangan kendali c dan aturan pindah daerah operasi (Lampiran X dan Lampiran Y).
+- Implementasi W1–W8 juga memverifikasi pasangan kendali c dan aturan pindah daerah operasi (Lampiran X dan Lampiran Y).
 
-## Slide 29. Demonstrasi PoC
+## Slide 30. Demonstrasi PoC
 
 Judul di layar: Demonstrasi Proof of Concept  
-Waktu: 0:20 (menit 27:00–27:20), 34 kata
+Waktu: 0:20 (menit 27:50–28:10), 35 kata
 
 **Yang harus tertangkap:** Hanya kalimat pengantar. Isi demonya mengikuti panduan demo.
 
-**29.1** (tunjuk: Tulisan di layar)
+**30.1** (tunjuk: Tulisan di layar)
 
-> Berikut demonstrasi satu loop suhu LNG. Kilangnya berupa model, dengan program pengendali terpisah. Rantai sinyal analognya belum ada, sehingga suhu dan daya pada layar berasal dari model.
+> Berikut demonstrasi PoC-nya. Semuanya simulasi: kilangnya berupa model, dengan program pengendali terpisah. Rantai sinyal analognya belum ada, sehingga suhu dan daya pada layar berasal dari model.
 
-**29.akhir** (penghubung ke slide 30)
+**30.akhir** (penghubung ke slide 31)
 
-> Demonstrasinya selesai. (Pindah ke slide 30.)
+> Demonstrasinya selesai. (Pindah ke slide 31.)
 
 Untuk tanya jawab, tidak ada di slide:
 
 - Demo memakai jatah 15 menit tersendiri, dan waktunya tidak masuk hitungan paparan.
-- Bila penguji meminta demo sesudah tanya jawab, lompat ke slide 30 dan kembali ke slide ini nanti.
-- Yang dapat dilihat di demo: loop tertutup, perpindahan mode, dan BACKUP saat kabel data putus. Yang belum dibuktikan: error sinyal analog, waktu hitung di Jetson, dan link UART.
+- Bila penguji meminta demo sesudah tanya jawab, lompat ke slide 31 dan kembali ke slide ini nanti.
+- Yang dapat dilihat di demo: loop tertutup, perpindahan mode, BACKUP saat kabel putus, serta pembandingan dengan SOC dan tanpa SOC. Yang belum dibuktikan: error sinyal analog, waktu hitung di Jetson, dan link UART.
+- Untuk pembandingan SOC, pilih gas 101,5% dengan air laut 6 °C. Pada gangguan yang lebih besar, ΔT sempat di bawah 2 K sebelum pulih, jadi sebutkan hal itu bila penguji memintanya.
 
-## Slide 30. Penutup
+## Slide 31. Penutup
 
 Judul di layar: LNG Control  
-Waktu: 0:10 (menit 27:20–27:30), 14 kata
+Waktu: 0:10 (menit 28:10–28:20), 14 kata
 
 **Yang harus tertangkap:** Slide ini tetap terbuka selama tanya jawab.
 
-**30.1** (tunjuk: Sampul)
+**31.1** (tunjuk: Sampul)
 
 > Sekian dari kami. Terima kasih, Pak Rahmat dan Pak Hilton.
 
-**30.akhir** (kalimat terakhir)
+**31.akhir** (kalimat terakhir)
 
 > Kami siap menerima pertanyaan.
 
 Untuk tanya jawab, tidak ada di slide:
 
-- Slide berikutnya, slide 31, adalah daftar semua lampiran. Setiap barisnya dapat diklik.
+- Slide berikutnya, slide 32, adalah daftar semua lampiran. Setiap barisnya dapat diklik.
 - Dari slide mana pun selain sampul dan demo, tab di bagian atas membuka daftar itu.

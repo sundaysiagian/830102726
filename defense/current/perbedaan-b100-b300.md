@@ -20,25 +20,28 @@ Semua batas S01–S45, arsitektur A3, pilihan board, skor matriks, dan anggaran 
 | 14 | B300 Subbab 2.1: isi panah menyebut file ≤ 4 kB dan tampilan di layar, LED, ponsel | level 0 hanya memuat masukan, luaran, dan batas kinerja; rinciannya ada di level 1 dan Lampiran C10 | "Level 0 menjelaskan apa yang masuk dan keluar. Bentuk file dan tampilannya baru dibahas di level 1." |
 | 17 | B300 Tabel 3: fungsi, masukan, dan luaran modul | isi yang sama diringkas, ditambah kolom alasan hardware atau software | "Pembagian modulnya sama. Alasan pembagian hardware dan software kami tuliskan supaya keputusannya jelas." |
 | 18 | B200/B300 tidak memuat gambaran SOC dalam satu halaman | satu slide tentang 17 pengukuran, c = Hy, dan 12 perintah | "Isinya rangkuman sistem kendali yang diuji, bukan spesifikasi baru." |
-| 107 (tautan dari 21) | B300: kabel putus dideteksi dengan pull-up 100 kΩ dan C 10 µF | nilai itu butuh 1,8–2,4 s, belum memenuhi S06 300 ms; usulan di Lampiran AJ | "Hitungan kami menunjukkan nilai awal itu terlalu lambat, sehingga di B400 kami usulkan 10 kΩ dan 1 µF, lalu diukur di PoC." |
+| 109 (tautan dari 21) | B300: kabel putus dideteksi dengan pull-up 100 kΩ dan C 10 µF | nilai itu butuh 1,8–2,4 s, belum memenuhi S06 300 ms; usulan di Lampiran AJ | "Hitungan kami menunjukkan nilai awal itu terlalu lambat, sehingga di B400 kami usulkan 10 kΩ dan 1 µF, lalu diukur pada uji satu kanal di awal B400." |
 | 21 | B300 Tabel B2: 11,1 ms, ditulis "frame valid → perintah" | 11,1 ms yang sama, ditulis sejak frame D1 mulai dikirim; sejak frame valid diterima 8,5 ms | "Angkanya sama; waktu kirim D1 2,6 ms ikut dihitung, jadi titik awalnya kami sebut dengan tepat." |
 | 22 | B300: MCP6002/LMV358 | MCP6002 | "MCP6002 sudah tertulis di B300; kami memilih satu tipe yang tersedia di toko lokal." |
 | 22 | B300: kedua board Rp0, milik tim | harga toko ditampilkan; nilai sistem Rp12.899.000 | "Anggaran tunai tetap Rp1.247.500; harga board kami tampilkan supaya nilai alatnya jelas." |
-| 22, 69 | B300: harga 19 Des. | harga 30 Des. juga dicantumkan, anggaran menjadi Rp1.414.789 | "Harga microSD naik, tetapi jumlahnya masih di bawah Rp1,5 juta." |
-| 25 | B300: Gantt chart tanpa kurva S | kurva S ditambahkan, dihitung dari 720 jam-orang di WBS | "Kurva S diminta di pedoman. Datanya dari beban kerja WBS yang sama." |
-| 25 | B300: jalur kritis perangkat keras | jalur kritis perangkat keras dan jalur model kilang (2.1, 3.5) | "Kedua jalur punya float satu minggu atau kurang, jadi keduanya kami pantau." |
-| 25, 26, 119 | B300: Idulfitri ≈ 9 Mar. (KHGT Muhammadiyah); PCB dipesan di W2, risiko menulis "pesan di W3" | Idulfitri 10–11 Mar., libur bersama Nyepi 8–15 Mar. menurut SKB Tiga Menteri; sasaran pesan PCB 21 Jan., paling lambat 29 Jan. | "Milestone Monev dan tanda tangan tetap; pemesanan PCB kami majukan beberapa hari karena 5–6 Februari libur Imlek." |
-| 27, 75 | B200 Lampiran C: penghematan komposisi 163,25 USD/jam | ditambah syaratnya: perlu sumber etana, propana, dan nitrogen, sebelum biaya pengadaan | "Angkanya sama; kami menyebutkan syaratnya agar tidak dibaca sebagai penghematan yang pasti." |
+| 22, 71 | B300: harga 19 Des. | harga 30 Des. juga dicantumkan, anggaran menjadi Rp1.414.789 | "Harga microSD naik, tetapi jumlahnya masih di bawah Rp1,5 juta." |
+| 26 | B300: Gantt chart tanpa kurva S | kurva S ditambahkan, dihitung dari 720 jam-orang di WBS | "Kurva S diminta di pedoman. Datanya dari beban kerja WBS yang sama." |
+| 26 | B300: jalur kritis perangkat keras | jalur kritis perangkat keras dan jalur model kilang (2.1, 3.5) | "Kedua jalur punya float satu minggu atau kurang, jadi keduanya kami pantau." |
+| 24, 25, 47 | B300 Subbab 4: PoC berupa uji perangkat keras (S01, S07, S08, S05, S12, S23 dan satu loop) | PoC berupa simulasi total; uji perangkat keras yang sama, dengan kriteria yang sama, menjadi pekerjaan awal B400 | "Pedoman meminta prototipe awal atau setidaknya simulasi total. Uji perangkat kerasnya tetap ada, dan kami mulai 18 Januari." |
+| 26, 29, 48, 49 | B300: W1 = 18 Jan. [ASUMSI]; Monev B400 di W7 | W1 = 1 Feb. menurut kalender ITB; 18 Jan. tetap awal kerja tim, disebut P1; Monev B400 sekitar UTS (W8), Monev B500 tetap W14 | "B300 memakai asumsi karena kalendernya belum kami masukkan. Tim tetap mulai 18 Januari, dan nomor minggunya mengikuti kalender ITB." |
+| 26, 49 | B300: finalisasi dan tanda tangan dokumen di W15–W16, EE Days tanpa tanggal | finalisasi di W16, sebab 17–20 Mei libur; EE Days diperkirakan 21–25 Juni | "Jadwalnya mengikuti libur Iduladha dan Waisak. Tanggal EE Days masih perkiraan dari tahun 2025 dan 2026." |
+| 26, 27, 121 | B300: Idulfitri ≈ 9 Mar. (KHGT Muhammadiyah); PCB dipesan di W2, risiko menulis "pesan di W3" | Idulfitri 10–11 Mar., libur bersama Nyepi 8–15 Mar. menurut SKB Tiga Menteri; sasaran pesan PCB 4 Feb., paling lambat 12 Feb. | "Pemesanan PCB kami majukan karena 5–6 Februari libur Imlek." |
+| 28, 77 | B200 Lampiran C: penghematan komposisi 163,25 USD/jam | ditambah syaratnya: perlu sumber etana, propana, dan nitrogen, sebelum biaya pengadaan | "Angkanya sama; kami menyebutkan syaratnya agar tidak dibaca sebagai penghematan yang pasti." |
 
 ## Lampiran
 
 | Slide | Dokumen | Deck | Jawaban satu kalimat |
 |---|---|---|---|
-| 42, 54, 60 | B300: tinggi enclosure 80 mm; Jetson 100 × 79 × 21 mm | 90 mm termasuk kaki; Jetson 103 × 90,5 × 34,8 mm termasuk pendingin | "Datasheet dengan pendingin lebih tinggi, tetapi ruang bebasnya masih 33 mm dari syarat 15 mm." |
-| 44, 62, 118 | B100: dua board Rp4 juta, satu alat Rp5,082 juta | Rp11,765 juta dan Rp13,099 juta | "B100 memakai nilai pengganti; angka terbaru memakai harga toko untuk tipe yang dipilih di B300." |
-| 46, 47 | B300: libur sampai 11 Jan. | L4 dihitung sampai 17 Jan. | "W1 tetap 18 Januari; minggu L4 dihitung penuh sampai sehari sebelumnya." |
-| 52, 116 | B200: alasan S14 adalah penyetelan SIMC, nilai TA masih asumsi | alasan dirinci; dihitung juga bahwa S38 tidak menjamin S14 | "Simulasi menunjukkan S38 tidak menjamin S14, jadi overshoot diuji langsung; batasnya tetap 15%." |
-| 41, 63 | B300: nomor frame yang melompat = tidak valid | dicatat sebagai frame hilang; BACKUP bila umur data > 200 ms | "Satu frame hilang belum berbahaya; yang memicu BACKUP adalah umur data, sesuai S06." |
-| 52, 65 | nomor dokumen Rosemount dan akurasinya | 00813-0100-4001, hlm. 76 | "Kami menunjuk halaman yang memuat angka akurasinya." |
-| 92 | B300 Subbab 2.1: respons tiap loop model dinamik sama dengan model proses | lima loop 6–67 kali lebih cepat; disesuaikan di B400 | "Nilai steady state-nya cocok, sedangkan kecepatannya belum, sehingga penyetelan ulang masuk pekerjaan B400." |
-| 107–108, 111 | tidak ada di B300 | usulan kabel putus dan jadwal hitungan 25 ms | "Ini usulan untuk B400, bukan perubahan rancangan B300." |
+| 43, 56, 62 | B300: tinggi enclosure 80 mm; Jetson 100 × 79 × 21 mm | 90 mm termasuk kaki; Jetson 103 × 90,5 × 34,8 mm termasuk pendingin | "Datasheet dengan pendingin lebih tinggi, tetapi ruang bebasnya masih 33 mm dari syarat 15 mm." |
+| 45, 64, 120 | B100: dua board Rp4 juta, satu alat Rp5,082 juta | Rp11,765 juta dan Rp13,099 juta | "B100 memakai nilai pengganti; angka terbaru memakai harga toko untuk tipe yang dipilih di B300." |
+| 48, 49, 64 | B300: bobot dan jam kerja 22 kegiatan, dimulai saat libur semester | bobot dan jam kerja sama; kegiatan 1.1 dan 1.2 selesai, sisanya dihitung mulai 18 Jan. | "Beban kerjanya sama, 720 jam-orang. Yang bergeser hanya minggunya." |
+| 54, 118 | B200: alasan S14 adalah penyetelan SIMC, nilai TA masih asumsi | alasan dirinci; dihitung juga bahwa S38 tidak menjamin S14 | "Simulasi menunjukkan S38 tidak menjamin S14, jadi overshoot diuji langsung; batasnya tetap 15%." |
+| 42, 65 | B300: nomor frame yang melompat = tidak valid | dicatat sebagai frame hilang; BACKUP bila umur data > 200 ms | "Satu frame hilang belum berbahaya; yang memicu BACKUP adalah umur data, sesuai S06." |
+| 54, 67 | nomor dokumen Rosemount dan akurasinya | 00813-0100-4001, hlm. 76 | "Kami menunjuk halaman yang memuat angka akurasinya." |
+| 94 | B300 Subbab 2.1: respons tiap loop model dinamik sama dengan model proses | lima loop 6–67 kali lebih cepat; disesuaikan di B400 | "Nilai steady state-nya cocok, sedangkan kecepatannya belum, sehingga penyetelan ulang masuk pekerjaan B400." |
+| 109–110, 113 | tidak ada di B300 | usulan kabel putus dan jadwal hitungan 25 ms | "Ini usulan untuk B400, bukan perubahan rancangan B300." |

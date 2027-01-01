@@ -1,22 +1,22 @@
 # Start here: studying for the TA2627.01.038 defense
 
-> **Current material: [`current/README.md`](current/README.md).** The slide numbers and open points below refer to the 63-slide deck as submitted; the current deck (`TA262701038_D-Day.pptx`) has 120 slides. To rewrite the spoken script, start with [`current/TUGAS-GPT-naskah.md`](current/TUGAS-GPT-naskah.md).
+> **Current material: [`current/README.md`](current/README.md).** The slide numbers and open points below refer to the 63-slide deck as submitted; the current deck (`TA262701038_D-Day.pptx`) has 122 slides. To rewrite the spoken script, start with [`current/TUGAS-GPT-naskah.md`](current/TUGAS-GPT-naskah.md).
 >
 > Points from sections 5 and 6 that the current deck answers (slide numbers of the current deck):
 >
 > | Point | Slide |
 > |---|---|
-> | Outputs in FAULT mode (6.1) | 109, a proposal for B400 |
-> | What starts a scan (6.2) | 40, 111: the arriving D1 frame |
-> | One corrupted frame (6.3) | 63: it is discarded; BACKUP starts when the last valid data is older than 200 ms |
-> | Which command each c moves (6.4) | 82, to be verified in B400 |
-> | Switching from R1 to R2 (6.5) | 85; the position of the boundary line is still to be found in B400 |
-> | How the error for 281,4 USD/h was set (6.10) | 48: accuracy limits with one sign pattern per case, not Monte Carlo |
-> | Broken analog wire, 1,8 s against 300 ms (5) | 107–108: proposed change for B400, 238 ms nominal |
+> | Outputs in FAULT mode (6.1) | 111, a proposal for B400 |
+> | What starts a scan (6.2) | 41, 113: the arriving D1 frame |
+> | One corrupted frame (6.3) | 65: it is discarded; BACKUP starts when the last valid data is older than 200 ms |
+> | Which command each c moves (6.4) | 84, to be verified in B400 |
+> | Switching from R1 to R2 (6.5) | 87; the position of the boundary line is still to be found in B400 |
+> | How the error for 281,4 USD/h was set (6.10) | 50: accuracy limits with one sign pattern per case, not Monte Carlo |
+> | Broken analog wire, 1,8 s against 300 ms (5) | 109–110: proposed change for B400, 238 ms nominal |
 > | Op-amp choice (5) | 22: MCP6002 only |
-> | MPC (5) | 86, 88 |
+> | MPC (5) | 88, 90 |
 >
-> Still open: the correction formula for the calibration (6.6; slide 110 gives the check), the rate-of-change limit (6.7), the source of extra ethane and propane (6.8; slide 75 treats it as an assumption), and the full signal list (6.9; slides 41 and 79 give part of it).
+> Still open: the correction formula for the calibration (6.6; slide 112 gives the check), the rate-of-change limit (6.7), the source of extra ethane and propane (6.8; slide 77 treats it as an assumption), and the full signal list (6.9; slides 42 and 81 give part of it).
 
 State of 27 December 2026. Written for GPT, or any other assistant, that helps Bennaya Jonathan study.
 Where an older file in this repository disagrees with this one about the product, the dates or the

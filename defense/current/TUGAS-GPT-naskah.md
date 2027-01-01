@@ -8,7 +8,7 @@ This is the brief for rewriting `naskah-presentasi.md`. Bennaya presents alone, 
 
 1. `defense/current/README.md`: the project, what is settled, and which files are current.
 2. `defense/current/naskah-presentasi.md`: the script to rewrite. It is the text of the attached `Panduan-presentasi-D-Day.pdf`; use the PDF to see what he points at.
-3. `defense/current/slides.md`: what is written on each slide. Slides 1–30 are the talk.
+3. `defense/current/slides.md`: what is written on each slide. Slides 1–31 are the talk.
 4. `context/gaya-bahasa.md`: his word choices for the slides. The same words apply in speech.
 5. When a sentence is unclear: `defense/text/b100.md`, `b200.md`, `b300.md` (the signed documents) and `perbedaan-b100-b300.md`.
 6. `komentar-teman.txt`: what another team was asked at its seminar.
@@ -28,16 +28,18 @@ This is the brief for rewriting `naskah-presentasi.md`. Bennaya presents alone, 
 - How strong a claim is. "Diharapkan", "hasil hitungan", "simulasi" and "belum diukur" stay in meaning. Nothing has been measured on the hardware yet.
 - The problem statement in 4.1. It is formulation A and is read out as written on the slide.
 - Direct quotations. The user's reply of 20 December in 13.4 supports the test bench and the plan. It is not an approval of each specification.
-- SOC is not named before slide 7. The loss figures (0,65; 281,4; 417,2 USD per hour) are not named before slide 27.
+- SOC is not named before slide 7. The loss figures (0,65; 281,4; 417,2 USD per hour) are not named before slide 28.
 - Slide 2: TRL 7 is the reference the user gave. Do not say that Equinor requires it in writing. The project aims at TRL 4 and is not for direct use at the plant.
 - Slide 3: the user is "Pak Risvan", with a Ph.D. Do not call him a professor. The professor is Sigurd Skogestad.
+- Slides 24–25: the PoC is a simulation. Say "simulasi", never "hasil ukur". The hardware tests start in B400.
+- Slide 26: the team starts on 18 January, lectures start on 1 February. Monev B400 around the midterm week and EE Days in late June are estimates.
 - SOC is the chosen method in B100 and the system under test in B200 and B300 (slide 8).
 
 Words he does not use: langkah (use tahap or urutan), pemangku kepentingan (stakeholder), mentah, salindia (slide), derau (noise), galat (error), papan (board), tertanam, lewatan, tunak, daring, luring.
 
 ## Length
 
-The script has 2.931 spoken words, about 27:30 of the 30 minutes. Keep the total between 2.600 and 2.950 words, and no slide more than 15% longer than it is now.
+The script has 3.020 spoken words, about 28:20 of the 30 minutes. Keep the total between 2.700 and 3.050 words, and no slide more than 15% longer than it is now.
 
 ## How to work
 
