@@ -44,7 +44,7 @@ function jalan() {
     const nilai = r => r.langgar.length ? 'di luar batas' : r.rugi === null ? 'tidak tersedia' : f(Math.max(0, r.rugi), 0) + ' USD/jam';
     if (h) { tx('Dengan SOC', 6, 105, 4.4, BIRU); tx(nilai(h.soc), 79, 105, 4.8, TINTA, 'right'); tx('Tanpa SOC', 6, 111.5, 4.4, JINGGA); tx(nilai(h.tetap), 79, 111.5, 4.8, h.tetap.langgar.length ? '#c0261a' : TINTA, 'right'); }
     else if (W) tx(`Menghitung, menit ${Math.floor(W.t / 60)} dari 40`, 6, 106, 4.4, ABU);
-    else { const r = M.rugi(), a = X.run && X.mode === 'AUTO'; tx('Dengan SOC', 6, 106, 4.4, BIRU); tx(!a ? 'SOC ditahan' : !tenang ? 'berubah' : nilai(r), 79, 106, 4.8, TINTA, 'right'); }
+    else { const r = M.rugi(), a = X.run && X.mode === 'AUTO'; tx('Dengan SOC', 6, 106, 4.4, BIRU); tx(!a ? 'SOC ditahan' : !tenang ? 'berubah' : r.langgar.join() === 'T_LNG' ? 'belum di setpoint' : nilai(r), 79, 106, 4.8, TINTA, 'right'); }
     tx('Laju gas masuk', 6, 119, 4.4, ABU); tx('Suhu air laut', 6, 144, 4.4, ABU);
     for (const b of tombolHp) { const on = b.on(); pc.beginPath(); pc.roundRect(...b.r, 2); pc.fillStyle = on ? TINTA : '#fff'; pc.fill(); pc.strokeStyle = TINTA; pc.lineWidth = .45; pc.stroke(); tx(b.t, b.r[0] + b.r[2] / 2, b.r[1] + 8.2, 5.2, on ? '#fff' : TINTA, 'center'); }
     tx(laju > 1.5 ? `Waktu dipercepat ${Math.round(laju)}×` : X.run ? 'Waktu normal' : 'Model berhenti', 42.5, 168.5, 4, laju > 1.5 || !X.run ? '#8a2b06' : ABU, 'center');
