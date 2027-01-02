@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Formulir konfigurasi alat uji</title>
+<style>
+/* Barlow: SIL Open Font License 1.1 */
+/*HURUF*/
+html,body{margin:0;min-height:100%;background:#eef1f3}
+</style></head><body><div id="formulir"></div>
+<script type="module">
+/*JS*/
+const unduh = (nama, teks) => {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([teks], { type: 'application/json' })); a.download = nama;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+};
+const formulir = buatFormulir(document.getElementById('formulir'), { simpan: unduh, simpanDraf: unduh });
+addEventListener('beforeunload', e => { if (formulir.berubah()) e.preventDefault(); });
+</script></body></html>

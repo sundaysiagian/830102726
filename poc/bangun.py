@@ -57,10 +57,11 @@ def main():
     for t in list(sp.rglob('tests')):
         shutil.rmtree(t, ignore_errors=True)
     for f in ('jalankan.py', 'kilang.py', 'kilang_model.py', 'pengendali.py', 'protokol.py', 'periksa.py',
-              'windows_bantu.py', 'web/index.html', 'data/awal.json', 'kendali/kendali.dll', 'kendali/kendali.c',
+              'windows_bantu.py', 'web/index.html', 'web/menu.js', 'data/awal.json', 'kendali/kendali.dll', 'kendali/kendali.c',
               'kendali/kendali.h', 'esp32/main/main.c'):
         (ap_ / f).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(SINI / f, ap_ / f)
+    shutil.copytree(SINI / 'konfigurasi', ap_ / 'konfigurasi', ignore=shutil.ignore_patterns('impor-*', '__pycache__'))
     (ap_ / 'model' / 'emulator' / 'data').mkdir(parents=True)
     (ap_ / 'model' / 'v10' / 'results').mkdir(parents=True)
     for f in ('emu.py', 'fallback.py', 'data/calibration.json', 'data/tables.npz', 'data/v10_opt.json'):

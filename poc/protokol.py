@@ -24,9 +24,13 @@ def floats(*v):
     return struct.pack('<%df' % len(v), *v)
 
 
-def data_konfig(k):
-    b = floats(*[k[n] for n in KONFIG])
-    return b + struct.pack('<I', binascii.crc32(b))
+def hash_konfig(k):
+    return binascii.crc32(floats(*[k[n] for n in KONFIG]))
+
+
+def data_konfig(k, h=None):
+    """Isi D3. h = hash bawaan file; tanpa h, hash dihitung dari nilainya."""
+    return floats(*[k[n] for n in KONFIG]) + struct.pack('<I', hash_konfig(k) if h is None else h)
 
 
 class Penerima:

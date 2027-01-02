@@ -8,7 +8,9 @@ Moves the thesis goal only indirectly: it checks the controller logic and link o
 | `kendali/kendali.c` | controller core (PI, modes, frames). Compiled for the ESP32 and as a DLL for the laptop |
 | `pengendali.py` | laptop stand-in for the ESP32: separate process, local TCP |
 | `esp32/` | ESP-IDF 5.3 firmware, USB serial 460800. `-D UJI_QEMU=1` builds for QEMU (no GPIO input there), `-D UJI_MACET=1` hangs the task after 8 s to test the watchdog |
-| `kilang.py`, `kilang_model.py` | plant side: `model/emulator` at Δt 50 ms, faults, 10 Hz log, operator page `web/` |
+| `kilang.py`, `kilang_model.py` | plant side: `model/emulator` at Δt 50 ms, faults, 10 Hz log, operator page `web/`, configuration files |
+| `web/menu.js` | knob menu state machine, shared with the 3D bench |
+| `konfigurasi/` | controller configuration files with a CRC-32 hash, made by `buat.py`; files sent from the page are saved as `impor-*.json` (not tracked) |
 | `periksa.py` | one-minute check against a running demo |
 | `bangun.py` | builds the offline Windows package |
 | `uji/` | controller tests: `python3 bangun.py && python3 -m pytest poc/uji`; bench page: `NODE_PATH=$(npm root -g) node poc/uji/uji_bangku.js` |

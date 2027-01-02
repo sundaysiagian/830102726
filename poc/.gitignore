@@ -1,4 +1,5 @@
 log/
+konfigurasi/impor-*.json
 __pycache__/
 .pytest_cache/
 esp32/build/

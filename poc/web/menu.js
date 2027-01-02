@@ -8,7 +8,7 @@ const LEBAR = 15, BATAL_S = 30;
 export function buatMenu(alat) {
   let di = 'layar', i = 0, j = 0, v = 0, sentuh = 0, modeLalu = '';
   const P = alat.perintah, isi = () => [...P, { n: 'Konfigurasi', aksi: 'file' }, { n: 'Kembali', aksi: 'kembali' }];
-  const rata = (a, b) => a + ' '.repeat(Math.max(1, LEBAR - a.length - b.length)) + b, potong = s => s.length > LEBAR ? s.slice(0, LEBAR) : s;
+  const rata = (a, b, w) => a.slice(0, w - 1 - b.length).padEnd(w - b.length) + b, potong = s => s.length > LEBAR ? s.slice(0, LEBAR) : s;
   const jendela = (a, k) => { const m = Math.min(Math.max(0, k - 1), Math.max(0, a.length - 4)); return a.slice(m, m + 4).map((s, q) => potong((m + q === k ? '>' : ' ') + s)); };
   const daftarFile = () => [...alat.file().map(z => z.nama), 'Kembali'];
   const tutup = () => { di = 'layar'; };
@@ -44,7 +44,7 @@ export function buatMenu(alat) {
     /* empat baris untuk layar kecil, atau null bila layar biasa yang tampil */
     baris(t) {
       jaga(t);
-      if (di === 'menu') return jendela(isi().map(p => p.aksi ? p.n : rata(p.n, f(p.baca(), p.d)).slice(0, LEBAR - 1)), i);
+      if (di === 'menu') return jendela(isi().map(p => p.aksi ? p.n : rata(p.n, f(p.baca(), p.d), LEBAR - 1)), i);
       if (di === 'file') return jendela(daftarFile().map((n, q) => (q === alat.file_kini() ? '*' : '') + n), j);
       if (di === 'ubah') { const p = P[i]; return [potong(p.n), 'kini ' + f(p.baca(), p.d) + ' ' + p.u, 'baru ' + f(v, p.d) + ' ' + p.u, 'tekan = kirim']; }
       return null;
