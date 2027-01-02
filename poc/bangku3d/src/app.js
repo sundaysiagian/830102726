@@ -26,7 +26,7 @@ function jalan() {
     pc.fillStyle = '#fbfcfc'; pc.fillRect(0, 0, 85, 176);
     if (!M.jet()) { tx('Menunggu board kilang', 42.5, 80, 5, ABU, 'center'); return; }
     const T = M.y.T_LNG, x0 = 6, x1 = 62, y0 = 44, y1 = 84, W = M.W, h = M.hasil, luar = T > -155;
-    tx('Suhu LNG', 6, 18, 4.6, ABU); tx(f(T) + ' °C', 6, 32, 14, luar ? '#c0261a' : TINTA, 'left', 700);
+    tx('Suhu LNG', 6, 18, 4.6, ABU); tx(f(T) + ' °C', 6, 32, 14, !X.run ? ABU : luar ? '#c0261a' : TINTA, 'left', 700);
     pc.fillStyle = '#edf1f3'; pc.fillRect(x0, y0, x1 - x0, y1 - y0);
     if (W || h) {
       const d = (W || h).d, atas = Math.max(4.5, ...d.map(z => z[1])) + .4, sx = t => x0 + (x1 - x0) * t / LAMA_BANDING, sy = v => y1 - (y1 - y0) * jepit(v, 0, atas) / atas;
@@ -47,10 +47,12 @@ function jalan() {
     else { const r = M.rugi(), a = X.run && X.mode === 'AUTO'; tx('Dengan SOC', 6, 106, 4.4, BIRU); tx(!a ? 'SOC ditahan' : !tenang ? 'berubah' : nilai(r), 79, 106, 4.8, TINTA, 'right'); }
     tx('Laju gas masuk', 6, 119, 4.4, ABU); tx('Suhu air laut', 6, 144, 4.4, ABU);
     for (const b of tombolHp) { const on = b.on(); pc.beginPath(); pc.roundRect(...b.r, 2); pc.fillStyle = on ? TINTA : '#fff'; pc.fill(); pc.strokeStyle = TINTA; pc.lineWidth = .45; pc.stroke(); tx(b.t, b.r[0] + b.r[2] / 2, b.r[1] + 8.2, 5.2, on ? '#fff' : TINTA, 'center'); }
-    tx(laju > 1.5 ? `Waktu dipercepat ${Math.round(laju)}×` : 'Waktu normal', 42.5, 168.5, 4, laju > 1.5 ? '#8a2b06' : ABU, 'center');
+    tx(laju > 1.5 ? `Waktu dipercepat ${Math.round(laju)}×` : X.run ? 'Waktu normal' : 'Model berhenti', 42.5, 168.5, 4, laju > 1.5 || !X.run ? '#8a2b06' : ABU, 'center');
   }
   /* ---------- layar kecil panel, 36 x 22 mm ---------- */
   function oled(i, baris) { const t = J.oled[i], k = JSON.stringify(baris); if (t.kunci === k) return; t.kunci = k; const c = t.userData.ctx; c.fillStyle = '#010304'; c.fillRect(0, 0, 36, 22); c.fillStyle = '#c4ecff'; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.font = '5.6px VT323, monospace'; baris.forEach((s, n) => c.fillText(s, 1.4, 5 + n * 5)); t.needsUpdate = true; }
+  /* alasan FAULT dalam dua baris berisi paling banyak 15 huruf, dipotong di antara kata */
+  const bungkus = s => { const b = ['']; for (const k of s.split(' ')) { const n = b.at(-1); if ((n + ' ' + k).trim().length <= 15) b[b.length - 1] = (n + ' ' + k).trim(); else b.push(k); } return b.slice(0, 2); };
   const mt = t => [t / 60, t % 60].map(z => String(Math.floor(z)).padStart(2, '0')).join(':');
   let vm = 0, lcdTeks = '', hasilLalu = null;
   function lukis() {
@@ -60,7 +62,7 @@ function jalan() {
     let o = []; if (on) {
       o = [m + (m === 'BACKUP' ? ' ' + Math.max(0, 10 - X.tm).toFixed(0) + ' s' : '')];
       if (m === 'INIT') o.push(!M.link() ? 'tunggu kilang' : X.cal < 0 ? 'cek hash' : 'kalibrasi ' + Math.min(X.cal + 1, 11) + '/11', M.cfg.nama.slice(0, 15), 'hash ' + M.cfg.hash);
-      else if (m === 'FAULT') o.push(X.why.slice(0, 16), X.why.slice(16, 32), 'tekan EN');
+      else if (m === 'FAULT') o.push(...bungkus(X.why), 'EN atau knob');
       else if (X.page === 0) o.push('T  ' + (M.link() ? f(M.baca[0]) + ' °C' : '--'), 'SP ' + f(M.sp) + ' °C', 'AO1 ' + f(M.perintah(), 1) + ' MW');
       else if (X.page === 1) { const s = M.soc, d = i => 'c' + (i + 1) + ' ' + f(s.c[i] - s.cs[i], 2); o = ['c − c_s', d(0), d(1) , d(2) + ' ' + d(3)]; }
       else if (X.page === 3) o = ['KONFIGURASI', M.cfg.nama.slice(0, 15), 'hash ' + M.cfg.hash, M.cfg.soc ? 'SOC  ' + M.cfg.hash_soc : 'SOC bawaan'];
@@ -70,7 +72,7 @@ function jalan() {
     const u = M.ukur(); vm += (u - vm) * .6; if (Math.abs(u - vm) < .0008) vm = u; const a = Math.abs(vm), s = (vm < -.00005 ? '-' : '') + (a < 2 ? a.toFixed(4) : a.toFixed(3)); if (s !== lcdTeks) { lcdTeks = s; tulisLcd(J.lcd, s, 'V', 'DC'); }
     if (performance.now() - tCek > 1500) { const J1 = M.y.J, T1 = M.y.T_LNG; tenang = Math.abs(J1 - Jl[0]) < 6 && Math.abs(T1 - Jl[1]) < .02; Jl = [J1, T1]; tCek = performance.now(); }
     ponsel(); J.kaca.material.map.needsUpdate = true;
-    $('mode').textContent = m; $('mode').style.background = MC[m]; $('ht').textContent = M.jet() ? 'LNG ' + f(M.y.T_LNG) + ' °C' : ''; $('sim').textContent = laju > 1.5 ? `Simulasi, waktu ${Math.round(laju)}×` : 'Simulasi';
+    $('mode').textContent = m; $('mode').style.background = MC[m]; $('ht').textContent = M.jet() ? 'LNG ' + f(M.y.T_LNG) + ' °C' + (X.run ? '' : ', model berhenti') : ''; $('sim').textContent = laju > 1.5 ? `Simulasi, waktu ${Math.round(laju)}×` : 'Simulasi';
     for (const [e, q] of tahan) { const v = String(!!q()); if (e.getAttribute('aria-pressed') !== v) e.setAttribute('aria-pressed', v); }
     if (M.hasil && M.hasil !== hasilLalu) { // ringkasan pembandingan di luar tur
       const h = M.hasil, lewat = i => h.d.filter(z => z[i] < 2).length / 3, a = lewat(1); hasilLalu = h;
@@ -136,7 +138,7 @@ function jalan() {
       if (d.ok()) { G.f = 'hasil'; G.th = performance.now(); G.tanda = null; pesan(d.h(), 1); tombol(d.b); if (J.zona !== d.hz) setTimeout(() => G.f === 'hasil' && lihat(d.hz), 500); }
       else if (d.pandu || d.langkah) arah(d.langkah?.()); else if (d.tunggu) { G.tanda = t ? null : d.p; $('pesan').textContent = t || d.t; }
     } else if (G.f === 'pulih') { if (!M.berikut()) { G.f = 'bebas'; G.tanda = null; pesan('Pulih. Suhu LNG dijaga lagi.', 1); lihat('meja'); } else arah(); }
-    else if (G.f === 'bebas') tombol(M.berikut() ? 'Pulihkan' : G.i < 0 ? 'Mulai' : G.i < D.length - 1 ? 'Lanjut' : 'Ulang dari awal');
+    else if (G.f === 'bebas') tombol(X.mode === 'MANUAL' && X.good > .3 ? X.run ? 'Kembali ke AUTO' : 'Jalankan' : M.berikut() ? 'Pulihkan' : G.i < 0 ? 'Mulai' : G.i < D.length - 1 ? 'Lanjut' : 'Ulang dari awal');
   }
   function arah(n = M.berikut()) { if (!n || n.key === G.key) return; const lama = G.z; G.key = n.key; G.z = n.z; pesan(n.t, 1); G.tanda = n.el ? () => ({ el: $(n.el) }) : n.p ? minta(n.p) : null; if (n.z !== lama || J.zona !== n.z) lihat(n.z); }
   $('lanjut').addEventListener('click', () => {
@@ -148,7 +150,7 @@ function jalan() {
   /* ---------- formulir konfigurasi: hasilnya masuk ke USB di meja ---------- */
   let formulir = null;
   function bukaForm() {
-    $('form').hidden = false; $('buat').hidden = true; if (!formulir) formulir = buatFormulir($('isiform'), { simpan: keUsb, tombol: 'Simpan ke USB', pesanSimpan: n => n + ' tersimpan di USB.' });
+    $('form').hidden = false; $('buat').hidden = true; if (!formulir) formulir = buatFormulir($('isiform'), { simpan: keUsb, tombol: 'Simpan ke USB', wajibUji: false, pesanSimpan: n => n + ' tersimpan di USB.' });
     $('isiform').style.setProperty('--tinggi-formulir', $('isiform').clientHeight + 'px'); $('tutupform').focus();
   }
   function tutupForm() { $('form').hidden = true; $('buat').hidden = J.zona !== 'meja'; $('buat').focus(); }
@@ -157,7 +159,7 @@ function jalan() {
   $('filelain').addEventListener('change', async e => { const z = e.target.files[0]; e.target.value = ''; if (z) keUsb(z.name, z.size > 65536 ? '' : await z.text()); });
 
   /* ---------- sentuhan dan tetikus: ketuk, tarik kabel, putar kamera, cubit ---------- */
-  const jari = new Map(), titik = e => { const r = kv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }, jauh = () => J.skala() < 1.45 && ['meja', 'bebas'].includes(J.zona); let tekan = null;
+  const jari = new Map(), titik = e => { const r = kv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }, jauh = () => J.zona === 'meja' || J.zona === 'bebas' && J.skala() < 1.45; let tekan = null;
   const cubit = () => { const [a, b] = [...jari.values()]; Object.assign(tekan, { jarak: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), cx: (a.clientX + b.clientX) / 2, cy: (a.clientY + b.clientY) / 2, d: J.kini.d }); };
   const geser = (dx, dy) => { const k = 1 / J.skala(), A = J.kini.az * Math.PI / 180, E = J.kini.el * Math.PI / 180, t = J.kini.t; t.x = jepit(t.x - dx * k * Math.cos(A) - dy * k * Math.sin(A) * Math.sin(E), -320, 320); t.z = jepit(t.z + dx * k * Math.sin(A) - dy * k * Math.cos(A) * Math.sin(E), -260, 380); t.y = jepit(t.y + dy * k * Math.cos(E), 0, 160); };
   kv.addEventListener('pointerdown', e => {

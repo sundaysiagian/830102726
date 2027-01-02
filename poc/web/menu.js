@@ -10,7 +10,8 @@ export function buatMenu(alat) {
   const P = alat.perintah, isi = () => [...P, { n: 'Konfigurasi', aksi: 'file' }, { n: 'Kembali', aksi: 'kembali' }];
   const rata = (a, b, w) => a.slice(0, w - 1 - b.length).padEnd(w - b.length) + b, potong = s => s.length > LEBAR ? s.slice(0, LEBAR) : s;
   const jendela = (a, k) => { const m = Math.min(Math.max(0, k - 1), Math.max(0, a.length - 4)); return a.slice(m, m + 4).map((s, q) => potong((m + q === k ? '>' : ' ') + s)); };
-  const daftarFile = () => [...alat.file().map(z => z.nama), 'Kembali'];
+  /* dua nama yang awalnya sama dibedakan dengan empat digit akhir hash */
+  const daftarFile = () => { const a = alat.file(), p = a.map(z => z.nama.slice(0, LEBAR - 2)); return [...a.map((z, q) => z.hash && p.indexOf(p[q]) !== p.lastIndexOf(p[q]) ? z.nama.slice(0, LEBAR - 7) + ' ' + z.hash.slice(-4) : z.nama), 'Kembali']; };
   const tutup = () => { di = 'layar'; };
   function jaga(t) { // mode berubah atau lama tidak disentuh: nilai yang belum dikirim dibuang
     const m = alat.mode();

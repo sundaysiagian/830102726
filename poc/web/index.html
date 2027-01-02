@@ -114,7 +114,7 @@ const konfig=()=>S?.konfig||{daftar:[],kini:-1},detik=()=>performance.now()/1e3,
 let hal=0,sudut=0,muatan='';
 const menu=buatMenu({mode:()=>S?.mode||'',file:()=>konfig().daftar,file_kini:()=>konfig().kini,pesan:t=>pesan(t),
  perintah:[{id:'W.SR1',n:'AO1 SR1',t:'daya kompresor SR',u:'MW',d:1,langkah:.5,get min(){return S.u_min},get maks(){return S.u_maks},baca:()=>S.u},
-  {id:'T_LNG',n:'SP TLNG',t:'setpoint T_LNG',u:'°C',d:1,langkah:.1,min:-158,maks:-154,baca:()=>S.sp}],
+  {id:'T_LNG',n:'SP TLNG',t:'setpoint T_LNG',u:'°C',d:1,langkah:.1,min:-158,maks:-155,baca:()=>S.sp}],
  kirim(id,x){if(S.mode!=='MANUAL')return'Perintah hanya bisa dikirim di MANUAL.';aksi(id==='T_LNG'?'sp':'mv_abs',+x.toFixed(3));return''},
  muat:async i=>{const k=konfig().daftar[i];pesan('Memuat '+k.nama+'.');if(await aksi('konfig',i))muatan=k.file},
  halaman:a=>{hal=(hal+a+2)%2}});

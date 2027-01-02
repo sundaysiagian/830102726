@@ -418,8 +418,8 @@ class Demo:
                 else:
                     return 'Daya harus %g sampai %g MW.' % (batas['u_min'], batas['u_maks'])
             elif nama == 'sp':
-                if not -158.0 <= nilai <= -154.0:
-                    return 'Setpoint harus −158 sampai −154 °C.'
+                if not -158.0 <= nilai <= -155.0:
+                    return 'Setpoint harus −158 sampai −155 °C.'
                 if self.mode in (None, 'INIT') or self.nasib.startswith('ditolak'):
                     return 'Pengendali belum punya konfigurasi yang sah.'
                 self.sp = nilai

@@ -95,7 +95,7 @@ export function buatMesin(pesan = () => { }) {
     if (!esp()) { if (X.mode !== 'OFF') { X.mode = 'OFF'; batalBanding(); } } else if (X.mode === 'OFF') { A.cfg = sah0; hidupKendali(); X.mode = 'INIT'; X.tm = 0; ev('ESP32 menyala'); }
     rantai();
     const sah = link() && !putus().length; X.bad = sah ? 0 : X.bad + dt; X.good = sah ? X.good + dt : 0;
-    if (sah) for (let k = 0; k < 4; k++) baca[k] = nilai(k, q(Vr[k], .000125));
+    if (sah && X.mode !== 'INIT') for (let k = 0; k < 4; k++) baca[k] = nilai(k, q(Vr[k], .000125));
     if (esp()) {
       if (X.mode === 'INIT' && link()) {
         if (X.cal < 0) { if (X.tm > 1.2) { if (X.tolak = tolakan(A.cfg)) { ev('Konfigurasi ' + A.cfg.nama + ' ditolak: ' + X.tolak); X.gagalKal = X.tolak; kirim(A, KD.D3, dataD3(A.cfg)); } X.cal = 0; X.tc = 0; X.salah = new Set; } }
@@ -158,7 +158,7 @@ export function buatMesin(pesan = () => { }) {
       if (!esp() || X.mode === 'INIT' || X.mode === 'FAULT') return pesan(X.mode === 'FAULT' ? 'Alat masih FAULT. Tekan EN di ESP32 dulu.' : 'Pengendali belum siap.');
       if (X.run) return pesan('Model sudah berjalan.');
       A.P.muat(hidupkan()); A.S.reset(A.P.terpakai); holdMW = A.P.terpakai('W.SR1'); holdFF = 0; Object.assign(X, { run: 1, ff: 0, man: {}, gas: 100, laut: 6, trun: 0, lost: 0 }); H.length = 0;
-      A.B.mulai(us); A.seq = 0; konfig(A); ev('Uji dimulai'); pesan('Model kilang berjalan. Tekan MODE di panel kendali untuk masuk AUTO.');
+      A.B.mulai(us); A.seq = 0; konfig(A); ev('Uji dimulai'); pesan('Model kilang berjalan dari titik awal, setpoint ' + f(A.sp, 1) + ' °C. Tekan MODE untuk masuk AUTO.');
     },
     henti() { batalBanding(); if (X.run) { X.run = 0; if (X.mode === 'AUTO') tombol(A, KD.T_MODE); ev('Uji dihentikan'); } pesan('Model berhenti. Tekan MULAI untuk menjalankannya lagi dari titik awal.'); },
     mode() {
@@ -166,14 +166,14 @@ export function buatMesin(pesan = () => { }) {
       else if (X.mode === 'MANUAL') {
         if (!X.run) return pesan('AUTO ditolak: tekan MULAI dulu.');
         if (X.good < .3) return pesan('AUTO ditolak: ada data yang tidak valid. Periksa kabel dan sakelar PUTUS.');
-        tombol(A, KD.T_MODE); pesan('AUTO: pengendali menjaga suhu LNG di ' + f(A.sp, 1) + ' °C.');
+        tombol(A, KD.T_MODE); pesan('AUTO: pengendali menjaga suhu LNG di ' + f(A.sp, 1) + ' °C.' + (X.ff ? ' FF-1 kembali ke 0%.' : ''));
       } else pesan('Tombol MODE hanya berlaku di MANUAL dan AUTO. Alat sekarang ' + X.mode + '.');
     },
     pilih() {
       if (X.mode === 'BACKUP') { if (X.good >= 2.1) { tombol(A, KD.T_KONFIRMASI); pesan('Data valid lagi, alat masuk MANUAL. Tekan MODE untuk kembali ke AUTO.'); } else pesan('Belum bisa dikonfirmasi: data harus valid selama 2 s.'); }
       else { halaman(1); }
     } };
-  function halaman(d) { X.page = (X.page + d + 4) % 4; pesan(['Layar pengendali: loop suhu LNG.', 'Layar pengendali: c = Hy, gabungan pengukuran yang dijaga tetap oleh SOC. Angkanya selisih terhadap setpoint.', 'Layar pengendali: tegangan yang terbaca di AI1–AI4.', 'Layar pengendali: file konfigurasi yang dipakai dan hash-nya.'][X.page]); }
+  function halaman(d) { if (X.mode === 'INIT' || X.mode === 'FAULT') return pesan(X.mode === 'INIT' ? 'Tunggu sampai INIT selesai.' : 'Alat masih FAULT. Tekan EN, atau tekan knob untuk memilih file lain.'); menu.tutup(); X.page = (X.page + d + 4) % 4; pesan(['Layar pengendali: loop suhu LNG.', 'Layar pengendali: c = Hy, gabungan pengukuran yang dijaga tetap oleh SOC. Angkanya selisih terhadap setpoint.', 'Layar pengendali: tegangan yang terbaca di AI1–AI4.', 'Layar pengendali: file konfigurasi yang dipakai dan hash-nya.'][X.page]); }
   /* mulai dari INIT dengan file c: cek hash, kalibrasi 11 titik, lalu MANUAL */
   function ulang(c) { batalBanding(); A.cfg = c; X.mode = 'INIT'; X.tm = 0; X.run = 0; hidupKendali(); pesan('INIT: memeriksa hash ' + c.nama + ', lalu mengalibrasi enam sinyal.'); }
   /* ---------- knob: menu perintah dan file ---------- */
@@ -184,11 +184,11 @@ export function buatMesin(pesan = () => { }) {
     { ...mv('ff.FF-1', 'AO2 FF-1', 'bukaan valve rasio FF-1', '%', 0, 0, 100, 5), baca: () => X.ff },
     mv('W.SR2', 'W SR2', 'daya kompresor SR tingkat 2', 'MW', 1, 4, 24, .5), mv('W.PR1', 'W PR1', 'daya kompresor PR tingkat 1', 'MW', 1, 6, 24, .5), mv('W.PR2', 'W PR2', 'daya kompresor PR tingkat 2', 'MW', 1, 25, 50, .5),
     mv('Ph.lr', 'P LR', 'tekanan keluaran kompresor LR', 'bar', 1, 14, 26, .2),
-    { ...mv('sp', 'SP TLNG', 'setpoint suhu LNG', '°C', 1, -158, -154, .1), baca: () => A.sp }];
+    { ...mv('sp', 'SP TLNG', 'setpoint suhu LNG', '°C', 1, -158, -155, .1), baca: () => A.sp }];
   const menu = buatMenu({ mode: () => X.mode, perintah: PERINTAH, file, file_kini: () => file().indexOf(A.cfg), halaman, pesan: t => pesan(t),
     kirim(id, v) {
-      if (id === 'sp') { tombol(A, KD.T_SETPOINT, A.sp = v); ev('Setpoint ' + f(v, 1) + ' °C'); X.nk++; return ''; }
       if (!X.run) return 'Model belum berjalan. Tekan MULAI dulu.';
+      if (id === 'sp') { tombol(A, KD.T_SETPOINT, A.sp = v); ev('Setpoint ' + f(v, 1) + ' °C'); X.nk++; return ''; }
       if (id === 'W.SR1') tombol(A, KD.T_MV, v); else if (id === 'ff.FF-1') X.ff = v; else if (!link()) return 'Kabel UART putus, perintah tidak terkirim.'; else X.man[id] = v;
       const p = PERINTAH.find(z => z.id === id); ev('Manual ' + p.n + ' ' + f(v, p.d) + ' ' + p.u); X.nk++; return '';
     },
