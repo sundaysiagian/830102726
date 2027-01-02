@@ -13,9 +13,10 @@ let gagal = 0; const cek = (n, ok, d = '') => { if (!ok) gagal++; console.log((o
   };
   const tur = async (n, o) => {
     const p = await buka(n, o), teks = i => p.textContent('#' + i); await p.foto(0);
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 8; i++) {
       await p.click('#lanjut'); const t0 = Date.now(); let ke = 0;
       while (Date.now() - t0 < 150000 && await teks('lanjut') === 'Lewati') {
+        if (await p.evaluate(() => !document.getElementById('form').hidden)) { await p.foto('form'); await p.locator('#isiform').getByLabel(/diuji di simulasi/i).check(); await p.locator('#isiform').getByText('Simpan ke USB', { exact: true }).click(); await p.waitForTimeout(300); cek(n + ' formulir tersimpan di USB', await p.evaluate(() => document.getElementById('form').hidden && !!T.M.baru), await teks('catatform')); if (await p.isVisible('#form')) break; }
         const q = await p.evaluate(() => { const e = document.getElementById('tanda'), k = document.getElementById('k').getBoundingClientRect(), m = e.style.transform.match(/-?[\d.]+/g); return !e.hidden && m && [k.left + +m[0], k.top + +m[1]]; });
         const q2 = await (await p.waitForTimeout(350), p.evaluate(() => { const e = document.getElementById('tanda'), k = document.getElementById('k').getBoundingClientRect(), m = e.style.transform.match(/-?[\d.]+/g); return !e.hidden && m && [k.left + +m[0], k.top + +m[1]]; }));
         if (q && q2 && Math.hypot(q[0] - q2[0], q[1] - q2[1]) < 1.5) { if (ke++ === 0) await p.foto(i + 1 + 'a'); await (o.hasTouch ? p.touchscreen.tap(...q2) : p.mouse.click(...q2)); await p.waitForTimeout(500); }
@@ -32,7 +33,12 @@ let gagal = 0; const cek = (n, ok, d = '') => { if (!ok) gagal++; console.log((o
     await tarik(); await p.mouse.up(); cek('tarikan mencabut kabel', await p.evaluate(() => T.X.plug[0] === null)); await p.foto('-cabut');
     await p.evaluate(() => { T.M.siap(); T.J.lihat('meja', true); }); await p.mouse.move(450, 300); await p.mouse.down(); await p.mouse.move(600, 260, { steps: 4 }); await p.mouse.up(); cek('kamera bisa diputar', await p.evaluate(() => Math.abs(T.J.kini.az - 11) > 20 && T.J.zona === 'bebas')); await p.waitForTimeout(300); await p.foto('-putar');
     await p.keyboard.press('Escape'); await p.waitForTimeout(900); cek('Escape kembali ke meja', await p.evaluate(() => T.J.zona === 'meja'));
-    for (const z of ['board', 'esp', 'colokan', 'kilang', 'kendali', 'dmm', 'ponsel']) { await p.evaluate(z => T.J.lihat(z, true), z); await p.waitForTimeout(400); await p.foto('-' + z); }
+    for (const z of ['board', 'esp', 'colokan', 'kilang', 'kendali', 'dmm', 'ponsel', 'usb']) { await p.evaluate(z => T.J.lihat(z, true), z); await p.waitForTimeout(400); await p.foto('-' + z); }
+    /* knob dengan roda tetikus dan tarikan, tanpa memutar kamera */
+    await p.evaluate(() => { T.M.siap(); T.J.lihat('kendali', true); T.M.aksi('mode'); }); await p.waitForTimeout(700); const kn = await p.evaluate(() => { const r = document.getElementById('k').getBoundingClientRect(), [x, y] = T.J.keLayar(T.J.letak('knob')); return [x + r.left, y + r.top]; }), az = await p.evaluate(() => T.J.kini.az);
+    await p.mouse.click(...kn); await p.waitForTimeout(250); await p.mouse.wheel(0, 100); await p.waitForTimeout(150); await p.mouse.wheel(0, 100); await p.waitForTimeout(150); cek('roda di atas knob menggulir menu', await p.evaluate(() => T.M.menu.di === 'menu' && T.M.menu.pilihan === 2), await p.evaluate(() => T.M.menu.di + T.M.menu.pilihan)); await p.foto('-knob');
+    await p.mouse.move(...kn); await p.mouse.down(); await p.mouse.move(kn[0] + 60, kn[1], { steps: 8 }); await p.mouse.up(); cek('tarikan memutar knob, bukan kamera dan bukan menekan', await p.evaluate(a => T.M.menu.di === 'menu' && T.M.menu.pilihan > 4 && T.J.kini.az === a, az), await p.evaluate(() => T.M.menu.di + T.M.menu.pilihan));
+    await p.keyboard.press('Escape'); await p.evaluate(() => T.M.siap()); await p.click('#buat'); await p.waitForTimeout(300); for (const [n, t, ok] of [['salah.json', '{"format":"lain"}', 0], ['asli.json', fs.readFileSync(__dirname + '/../konfigurasi/3-pi-lambat.json', 'utf8'), 1]]) { await p.setInputFiles('#filelain', { name: n, mimeType: 'application/json', buffer: Buffer.from(t) }); await p.waitForTimeout(300); cek('file .json dari komputer: ' + n, await p.isVisible('#form') === !ok, await p.textContent(ok ? '#pesan' : '#catatform')); }
     /* tiap tombol papan ketik bisa dipakai */
     const kosong = await p.evaluate(() => [...document.querySelectorAll('#akses button')].filter(b => !b.textContent.trim()).length); cek('kontrol papan ketik bernama', kosong === 0, await p.evaluate(() => document.querySelectorAll('#akses button').length)); await p.close();
   };

@@ -36,11 +36,13 @@ export function jOptimum(gas, Tsea, sp) {
 /* opts.H: 'benchmark' (bawaan) atau 'spec_screen'; opts.loop: indeks c yang ditutup, bawaan [0,1,2,3];
  * opts.batas: true = Ph.pr mengikuti batas kondensasi total ketika SOC aktif */
 export function buatSoc(opts = {}) {
-  const H = DATA.H[opts.H || 'benchmark'], pakai = opts.loop || [0, 1, 2, 3], batas = opts.batas !== false, L = opts.LOOP || LOOP;
+  const H0 = DATA.H[opts.H || 'benchmark'], H = H0.map(r => r.slice()), pakai = opts.loop || [0, 1, 2, 3], batas = opts.batas !== false, L = opts.LOOP || LOOP;
   const hitung = y => H.map(r => { let s = 0; for (let i = 0; i < r.length; i++) s += r[i] * (y[DATA.nama[i]] + (DATA.nama[i].startsWith('Tng') ? 273.15 : 0)); return s; });
-  const cs = H.map(r => r.reduce((s, a, i) => s + a * DATA.y0[i], 0));
+  const cs0 = H0.map(r => r.reduce((s, a, i) => s + a * DATA.y0[i], 0)), cs = cs0.slice();
   const S = {
     nama: ['c1', 'c2', 'c3', 'c4'], ukuran: DATA.nama, pasangan: L.map(l => l.mv), H, cs, c: cs.slice(), aktif: false, u: { ...U0 }, Ts: TS,
+    /* H dan cs dari file konfigurasi; tanpa soc kembali ke bawaan */
+    pasang(z) { for (let i = 0; i < 4; i++) { H[i].splice(0, 17, ...(z ? z.H[i] : H0[i])); cs[i] = z ? z.cs[i] : cs0[i]; } },
     /* terpakai: fungsi nama -> nilai perintah yang sedang berlaku (kilang.terpakai), supaya pindah tanpa lonjakan */
     reset(terpakai) { for (const k in U0) S.u[k] = terpakai ? terpakai(k) : U0[k]; I.fill(NaN); t0 = -Infinity; },
     /* Dipanggil sesering apa pun; menghitung tiap 1 s. t dalam s. Hasil: objek perintah untuk kilang.maju().

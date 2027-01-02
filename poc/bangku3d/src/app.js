@@ -2,6 +2,7 @@
 import { buatMesin, K, f, jepit, LAMA_BANDING } from './mesin.js';
 import { buatMeja } from './meja.js';
 import { tulisLcd } from './bagian.js';
+import { buatFormulir } from '../../formulir/formulir.mjs';
 
 const $ = i => document.getElementById(i), kv = $('k');
 const G = { i: -1, f: 'bebas', key: '', z: '', th: 0, tanda: null };
@@ -9,7 +10,7 @@ const pesan = (t, g) => { if (g || G.f === 'bebas' || G.f === 'hasil' && perform
 const gagal = t => { $('tunggu').hidden = false; $('tunggu').textContent = t; };
 const SALAM = 'Alat uji ini sedang menjaga suhu LNG. Coba ganggu.';
 const MC = { OFF: '#555', INIT: '#8a6500', MANUAL: '#44525d', AUTO: '#1c7c3c', BACKUP: '#b35300', FAULT: '#c0261a' };
-const INFO = { kotak: 'Enclosure ABS 250 × 190 × 80 mm, tutupnya dilepas.', jetson: 'Jetson Orin Nano Super: board kilang. Pada alat jadi, board ini menghitung model kilang dan mengeluarkan nilai ukur lewat DAC.', esp: 'ESP32-DevKitC V4: board pengendali. Kode C di halaman ini sama dengan kode di firmware ESP32.', daya: 'Board daya: 5 V untuk pengendali, 19 V untuk board kilang. Titik emasnya bisa diukur.', m4: 'M4, rantai sinyal analog 0–3,0 V. Empat sinyal ukur dan dua perintah lewat kabel di tengah.', dac: 'MCP4725: DAC 12 bit, mengubah angka menjadi tegangan. Satu modul untuk satu sinyal, 0,81 mV per kode.', adc: 'ADS1115: ADC 16 bit 4 kanal, membaca tegangan menjadi angka, 0,125 mV per kode.', m5: 'M5, board di belakang panel: menambahkan bias dan noise, serta membuka kontak kabel.', panel: 'Panel depan: layar, tombol, sakelar gangguan, dan lampu status.', o1: 'Layar board kilang: keadaan model dan suhu LNG yang sebenarnya.', o2: 'Layar pengendali: nilai yang terbaca pengendali. Tekan PILIH untuk ganti tampilan.', dmm: 'Multimeter 4½ digit. Ketuk titik emas mana pun untuk mengukur tegangannya.' };
+const INFO = { kotak: 'Enclosure ABS 250 × 190 × 80 mm, tutupnya dilepas.', jetson: 'Jetson Orin Nano Super: board kilang. Pada alat jadi, board ini menghitung model kilang dan mengeluarkan nilai ukur lewat DAC.', esp: 'ESP32-DevKitC V4: board pengendali. Kode C di halaman ini sama dengan kode di firmware ESP32.', daya: 'Board daya: 5 V untuk pengendali, 19 V untuk board kilang. Titik emasnya bisa diukur.', m4: 'M4, rantai sinyal analog 0–3,0 V. Empat sinyal ukur dan dua perintah lewat kabel di tengah.', dac: 'MCP4725: DAC 12 bit, mengubah angka menjadi tegangan. Satu modul untuk satu sinyal, 0,81 mV per kode.', adc: 'ADS1115: ADC 16 bit 4 kanal, membaca tegangan menjadi angka, 0,125 mV per kode.', m5: 'M5, board di belakang panel: menambahkan bias dan noise, serta membuka kontak kabel.', panel: 'Panel depan: layar, tombol, sakelar gangguan, dan lampu status.', o1: 'Layar board kilang: keadaan model dan suhu LNG yang sebenarnya.', o2: 'Layar pengendali: nilai yang terbaca pengendali. Tekan PILIH untuk ganti tampilan.', usb: 'Soket USB untuk file konfigurasi, tersambung ke port USB Jetson di dalam enclosure.', dmm: 'Multimeter 4½ digit. Ketuk titik emas mana pun untuk mengukur tegangannya.' };
 
 function jalan() {
   const M = buatMesin(pesan), { X } = M, PARKIR = [-999, -999]; X.r = PARKIR; X.b = PARKIR;
@@ -40,7 +41,7 @@ function jalan() {
       if (H.length) { const e = H[H.length - 1], a = sy(e[1]), b = sy(e[2]); if (Math.abs(a - b) > 4) { tx('sebenarnya', x1 + 1.4, a + 1.3, 3.8, BIRU); tx('terbaca', x1 + 1.4, b + 1.3, 3.8, JINGGA); } else tx('LNG', x1 + 1.4, a + 1.3, 3.8, BIRU); }
     }
     tx('Kerugian terhadap optimum', 6, 98, 4.6);
-    const nilai = r => r.langgar.length || r.rugi === null ? 'di luar batas' : f(Math.max(0, r.rugi), 0) + ' USD/jam';
+    const nilai = r => r.langgar.length ? 'di luar batas' : r.rugi === null ? 'tidak tersedia' : f(Math.max(0, r.rugi), 0) + ' USD/jam';
     if (h) { tx('Dengan SOC', 6, 105, 4.4, BIRU); tx(nilai(h.soc), 79, 105, 4.8, TINTA, 'right'); tx('Tanpa SOC', 6, 111.5, 4.4, JINGGA); tx(nilai(h.tetap), 79, 111.5, 4.8, h.tetap.langgar.length ? '#c0261a' : TINTA, 'right'); }
     else if (W) tx(`Menghitung, menit ${Math.floor(W.t / 60)} dari 40`, 6, 106, 4.4, ABU);
     else { const r = M.rugi(), a = X.run && X.mode === 'AUTO'; tx('Dengan SOC', 6, 106, 4.4, BIRU); tx(!a ? 'SOC ditahan' : !tenang ? 'berubah' : nilai(r), 79, 106, 4.8, TINTA, 'right'); }
@@ -55,14 +56,16 @@ function jalan() {
   function lukis() {
     const m = X.mode, on = M.esp();
     J.lampuPanel({ 1: X.sw && X.p5, 2: m === 'INIT', 3: m === 'MANUAL', 4: m === 'AUTO', 5: m === 'BACKUP', 6: m === 'FAULT', 7: on && (X.tog.some(Boolean) || X.bias) });
-    oled(0, !(X.p19 && X.sw) ? [] : X.boot <= 5 ? ['KILANG', 'boot ' + Math.round(X.boot * 20) + '%', '(dipercepat)'] : ['KILANG ' + (X.run ? mt(X.trun) : 'SIAP'), 'T  ' + f(M.y.T_LNG) + ' °C', 'SR ' + f(M.hold, 1) + ' MW', X.tog[5] ? 'VALVE MACET' : X.run && M.Vs[4] > 3.05 ? 'AO1 PUTUS' : 'Gas ' + f(X.gas, 1) + '%']);
+    oled(0, !(X.p19 && X.sw) ? [] : X.boot <= 5 ? ['KILANG', 'boot ' + Math.round(X.boot * 20) + '%', '(dipercepat)'] : ['KILANG ' + (X.run ? mt(X.trun) : 'SIAP'), 'T  ' + f(M.y.T_LNG) + ' °C', 'SR ' + f(M.hold, 1) + ' MW', X.tog[5] ? 'VALVE MACET' : X.run && M.Vs[4] > 3.05 ? 'AO1 PUTUS' : M.ff > .5 ? 'FF-1 ' + f(M.ff, 0) + '%' : 'Gas ' + f(X.gas, 1) + '%']);
     let o = []; if (on) {
       o = [m + (m === 'BACKUP' ? ' ' + Math.max(0, 10 - X.tm).toFixed(0) + ' s' : '')];
-      if (m === 'INIT') o.push(!M.link() ? 'tunggu kilang' : X.cal < 0 ? 'cek hash' : 'kalibrasi ' + Math.min(X.cal + 1, 11) + '/11');
+      if (m === 'INIT') o.push(!M.link() ? 'tunggu kilang' : X.cal < 0 ? 'cek hash' : 'kalibrasi ' + Math.min(X.cal + 1, 11) + '/11', M.cfg.nama.slice(0, 15), 'hash ' + M.cfg.hash);
       else if (m === 'FAULT') o.push(X.why.slice(0, 16), X.why.slice(16, 32), 'tekan EN');
-      else if (X.page === 0) o.push('T  ' + (M.link() ? f(M.baca[0]) + ' °C' : '--'), 'SP −155,40 °C', 'AO1 ' + f(M.perintah(), 1) + ' MW');
+      else if (X.page === 0) o.push('T  ' + (M.link() ? f(M.baca[0]) + ' °C' : '--'), 'SP ' + f(M.sp) + ' °C', 'AO1 ' + f(M.perintah(), 1) + ' MW');
       else if (X.page === 1) { const s = M.soc, d = i => 'c' + (i + 1) + ' ' + f(s.c[i] - s.cs[i], 2); o = ['c − c_s', d(0), d(1) , d(2) + ' ' + d(3)]; }
+      else if (X.page === 3) o = ['KONFIGURASI', M.cfg.nama.slice(0, 15), 'hash ' + M.cfg.hash, M.cfg.soc ? 'SOC  ' + M.cfg.hash_soc : 'SOC bawaan'];
       else o = [0, 1, 2, 3].map(j => 'AI' + (j + 1) + ' ' + f(M.Vr[j], 3) + ' V');
+      o = M.menu.baris(M.now) || o;
     } oled(1, o);
     const u = M.ukur(); vm += (u - vm) * .6; if (Math.abs(u - vm) < .0008) vm = u; const a = Math.abs(vm), s = (vm < -.00005 ? '-' : '') + (a < 2 ? a.toFixed(4) : a.toFixed(3)); if (s !== lcdTeks) { lcdTeks = s; tulisLcd(J.lcd, s, 'V', 'DC'); }
     if (performance.now() - tCek > 1500) { const J1 = M.y.J, T1 = M.y.T_LNG; tenang = Math.abs(J1 - Jl[0]) < 6 && Math.abs(T1 - Jl[1]) < .02; Jl = [J1, T1]; tCek = performance.now(); }
@@ -80,47 +83,78 @@ function jalan() {
   function aksi(a) {
     J.ditekan(a);
     if (a.startsWith('tp:')) { X.r = a.slice(3).split(',').map(Number); X.b = X.r[0] === 36 ? [41, 150.5] : [80, 150.5]; if (X.r[1] === 150.5 && X.r[0] === X.b[0]) X.b = X.b[0] === 80 ? [41, 150.5] : [80, 150.5]; vm = M.ukur(); pesan('Probe merah di ' + M.dekat(X.r, .5)[3] + ': ' + f(M.ukur(), 3) + ' V.'); return; }
-    M.aksi(a);
+    M.aksi(a); if (a.startsWith('knob')) lukis();
   }
   const parkir = () => { X.r = PARKIR; X.b = PARKIR; };
-  function lihat(z, cepat) { J.lihat(z, cepat); $('semua').hidden = z === 'meja'; }
+  function lihat(z, cepat) { J.lihat(z, cepat); $('semua').hidden = z === 'meja'; $('buat').hidden = z !== 'meja'; }
   $('semua').addEventListener('click', () => lihat('meja'));
   const bebas = () => { J.bebas(); $('semua').hidden = false; };
 
   /* ---------- kontrol papan ketik dan pembaca layar ---------- */
-  const tahan = [], keadaan = { sw: () => X.sw, p5: () => X.p5, p19: () => X.p19 }; for (let i = 0; i < 7; i++) keadaan['t' + i] = () => X.tog[i];
+  const tahan = [], keadaan = { usb: () => X.usb, sw: () => X.sw, p5: () => X.p5, p19: () => X.p19 }; for (let i = 0; i < 7; i++) keadaan['t' + i] = () => X.tog[i];
   const tambah = (l, z, p, lakukan, q) => { const b = document.createElement('button'); b.textContent = l; b.addEventListener('click', lakukan); b.addEventListener('focus', () => { if (!b.matches(':focus-visible')) return; if (J.zona !== z) lihat(z); G.fokus = p; }); b.addEventListener('blur', () => { G.fokus = null; }); $('akses').append(b); if (q) tahan.push([b, q]); };
   for (const h of J.hit) if (h.a) tambah(h.l, h.z, () => J.letak(h.a) || h.p, () => aksi(h.a), keadaan[h.a]); else if (h.d) tambah(h.l + ', cabut atau pasang', h.z, () => J.letak(h.d), () => M.ketukKabel(+h.d[1]), () => M.sambung(+h.d[1]));
   for (const b of tombolHp) tambah(b.l, 'ponsel', () => J.letak('layar', [b.r[0] + 11.7, b.r[1] + 6]), () => aksi(b.a), b.on);
 
   /* ---------- yang bisa dicoba ---------- */
-  const minta = a => () => J.letak(a), D = [
+  const minta = a => () => J.letak(a), N = (key, t, z, p, el) => ({ key, t, z, p, el }), kd = (key, t, p) => N(key, t, 'kendali', p);
+  /* memutar knob sampai pilihan ke-i, lalu menekannya */
+  const pilihan = (i, t) => { const k = M.menu.pilihan; return k === i ? kd('ok' + M.menu.di + i, 'Tekan knob untuk memilih ' + t + '.', 'knob') : kd('ke' + (k < i) + i + M.menu.di, 'Putar knob ke ' + (k < i ? 'kanan' : 'kiri') + ' sampai ' + t + '.', k < i ? 'knob+' : 'knob-'); };
+  function kenalKnob() {
+    const m = M.menu; if (!['MANUAL', 'AUTO'].includes(X.mode) || !X.run || X.plug.includes(null)) return M.berikut();
+    if (X.mode === 'AUTO') return kd('man', 'Tekan MODE untuk pindah ke MANUAL.', 'mode');
+    if (X.nk > G.nk && m.di !== 'ubah') return M.y.T_LNG > M.sp - .08 && M.hold > 41.5 && X.tm < 45 ? N('lihat', 'Kompresor bekerja lebih kuat, suhu LNG turun.', 'ponsel') : kd('auto', 'Tekan MODE untuk kembali ke AUTO.', 'mode');
+    if (m.di === 'layar') return kd('buka', 'Tekan knob untuk membuka menu.', 'knob'); if (m.di === 'menu') return pilihan(0, 'AO1 SR1');
+    if (m.di === 'file') return pilihan(M.file().length, 'Kembali'); if (m.id !== 'W.SR1') return kd('kirim' + m.id, 'Tekan knob.', 'knob');
+    return m.nilai < 42.9 ? kd('naik', 'Putar knob ke kanan sampai 43,0 MW.', 'knob+') : kd('kirim', 'Tekan knob untuk mengirim perintah.', 'knob');
+  }
+  function pakaiFile() {
+    const m = M.menu, b = M.baru; if (!b) return $('form').hidden ? N('form', 'Buat file konfigurasi di formulir.', 'meja', null, 'buat') : N('isi', 'Periksa isian, lalu simpan ke USB.', 'meja');
+    if (!X.usb && M.cfg !== b) return N('usb', 'Colokkan USB di sisi kanan enclosure.', 'usb', 'usb');
+    if (M.cfg === b || !['MANUAL', 'AUTO'].includes(X.mode)) return X.mode === 'INIT' ? kd('cek', 'INIT: samakan hash di layar dengan catatan, ' + b.hash + '.') : M.berikut();
+    if (X.mode === 'AUTO') return kd('man', 'Tekan MODE untuk pindah ke MANUAL.', 'mode'); if (m.di === 'layar') return kd('buka', 'Tekan knob untuk membuka menu.', 'knob');
+    if (m.di === 'menu') return pilihan(7, 'Konfigurasi'); if (m.di === 'ubah') return kd('batal', 'Tekan knob.', 'knob'); return pilihan(M.file().indexOf(b), b.nama);
+  }
+  const D = [
     { t: 'Cabut kabel AI1.', z: 'sinyal', p: minta('w0'), ok: () => X.mode === 'BACKUP', h: () => 'Kabel putus langsung terdeteksi. Perintah terakhir ditahan.', hz: 'kendali', b: 'Pulihkan' },
     { pandu: 1, ok: () => !M.berikut(), h: () => 'Pulih. Suhu LNG dijaga lagi.', hz: 'meja', b: 'Lanjut' },
     { siap: 1, t: 'Putar BIAS sampai +5.', z: 'gangguan', p: minta('bias+'), ok: () => X.bias === 2 && X.ch === 0, h: () => 'Pengendali membaca −155,4 °C, padahal suhu sebenarnya turun.', hz: 'ponsel', b: 'Lanjut' },
     { siap: 1, t: 'Naikkan gas masuk ke 101,5%.', z: 'ponsel', p: () => J.letak('layar', [42.5, 128]), ok: () => M.hasil?.gas === 101.5, tunggu: () => M.W && 'Gangguan yang sama dijalankan dua kali: dengan SOC dan tanpa SOC.', h: () => { const { soc: a, tetap: b } = M.hasil; return !a.langgar.length && b.langgar.includes('minDT') ? 'Dengan SOC, kilang tetap di dalam batas. Tanpa SOC, ΔT turun sampai ' + f(b.minDT, 1) + ' K.' : 'Hasil 40 menit ada di ponsel.'; }, hz: 'ponsel', b: 'Lanjut' },
     { siap: 1, t: 'Ketuk titik emas AI1 di sisi kanan.', z: 'sinyal', p: minta('tp:80,68'), ok: () => X.r[0] === 80 && X.r[1] === 68, h: () => 'Tegangan ini adalah suhu LNG yang dikirim lewat kabel.', hz: 'sinyal', b: 'Lanjut' },
+    { siap: 1, langkah: kenalKnob, mulai: () => { G.nk = X.nk; }, ok: () => X.nk > G.nk && X.mode === 'AUTO', h: () => 'Di MANUAL, perintah Anda yang dipakai. Di AUTO, pengendali mengembalikan suhu ke setpoint.', hz: 'ponsel', b: 'Lanjut' },
+    { siap: 1, langkah: pakaiFile, mulai: () => { M.baru = null; }, ok: () => M.baru && M.cfg === M.baru && X.mode === 'AUTO', h: () => 'Konfigurasi ' + M.cfg.nama + ' berjalan. Setpoint-nya ' + f(M.sp, 1) + ' °C.', hz: 'ponsel', b: 'Lanjut' },
     { pandu: 1, mati: 1, ok: () => !M.berikut(), h: () => 'Alat rakitan sendiri sudah berjalan.', hz: 'meja', b: 'Ulang dari awal' }];
   const tombol = (t, sepi) => { const b = $('lanjut'); if (b.textContent !== t) b.textContent = t; b.classList.toggle('sepi', !!sepi); };
   function mulai(i) {
     G.i = i; G.f = 'aksi'; G.key = ''; const d = D[i]; parkir(); if (d.siap || i === 0 && (X.mode !== 'AUTO' || X.plug[0] !== 0)) M.siap();
     if (d.mati) { M.siap(); Object.assign(X, { p5: 0, p19: 0, sw: 0, run: 0, mode: 'OFF', uart: 0, plug: Array(6).fill(null), drop: { 6: [96, 46] } }); for (let k = 0; k < 6; k++) X.drop[k] = [56 + (k % 2) * 3, M.yk(k) + 5]; M.H.length = 0; }
-    if (!d.pandu) { lihat(d.z); G.tanda = d.p; pesan(d.t, 1); } tombol('Lewati', 1);
+    d.mulai?.(); if (d.langkah) { G.tanda = null; G.z = ''; } else if (!d.pandu) { lihat(d.z); G.tanda = d.p; pesan(d.t, 1); } tombol('Lewati', 1);
   }
   function pandu() {
     if (G.f === 'aksi') {
       const d = D[G.i], t = d.tunggu?.();
       if (d.ok()) { G.f = 'hasil'; G.th = performance.now(); G.tanda = null; pesan(d.h(), 1); tombol(d.b); if (J.zona !== d.hz) setTimeout(() => G.f === 'hasil' && lihat(d.hz), 500); }
-      else if (d.pandu) arah(); else if (d.tunggu) { G.tanda = t ? null : d.p; $('pesan').textContent = t || d.t; }
+      else if (d.pandu || d.langkah) arah(d.langkah?.()); else if (d.tunggu) { G.tanda = t ? null : d.p; $('pesan').textContent = t || d.t; }
     } else if (G.f === 'pulih') { if (!M.berikut()) { G.f = 'bebas'; G.tanda = null; pesan('Pulih. Suhu LNG dijaga lagi.', 1); lihat('meja'); } else arah(); }
     else if (G.f === 'bebas') tombol(M.berikut() ? 'Pulihkan' : G.i < 0 ? 'Mulai' : G.i < D.length - 1 ? 'Lanjut' : 'Ulang dari awal');
   }
-  function arah() { const n = M.berikut(); if (!n || n.key === G.key) return; const lama = G.z; G.key = n.key; G.z = n.z; pesan(n.t, 1); G.tanda = n.p ? minta(n.p) : null; if (n.z !== lama || J.zona !== n.z) lihat(n.z); }
+  function arah(n = M.berikut()) { if (!n || n.key === G.key) return; const lama = G.z; G.key = n.key; G.z = n.z; pesan(n.t, 1); G.tanda = n.el ? () => ({ el: $(n.el) }) : n.p ? minta(n.p) : null; if (n.z !== lama || J.zona !== n.z) lihat(n.z); }
   $('lanjut').addEventListener('click', () => {
     if (G.f === 'aksi') { G.f = 'bebas'; G.tanda = null; pesan('Silakan coba apa saja, atau lanjut.', 1); tombol('Lanjut'); lihat('meja'); return; }
     if (G.f === 'bebas' && M.berikut()) { G.f = 'pulih'; G.key = ''; return; }
     const i = G.i + 1; if (i >= D.length) { M.siap(); parkir(); G.i = -1; G.f = 'bebas'; lihat('meja'); pesan(SALAM, 1); tombol('Mulai'); } else mulai(i);
   });
+
+  /* ---------- formulir konfigurasi: hasilnya masuk ke USB di meja ---------- */
+  let formulir = null;
+  function bukaForm() {
+    $('form').hidden = false; $('buat').hidden = true; if (!formulir) formulir = buatFormulir($('isiform'), { simpan: keUsb, tombol: 'Simpan ke USB', pesanSimpan: n => n + ' tersimpan di USB.' });
+    $('isiform').style.setProperty('--tinggi-formulir', $('isiform').clientHeight + 'px'); $('tutupform').focus();
+  }
+  function tutupForm() { $('form').hidden = true; $('buat').hidden = J.zona !== 'meja'; $('buat').focus(); }
+  function keUsb(nama, teks) { const tolak = M.simpanUsb(nama, teks); if (tolak) { $('catatform').textContent = 'File ditolak: ' + tolak + '.'; return; } $('catatform').textContent = ''; tutupForm(); pesan(M.baru.nama + ' tersimpan di USB, hash ' + M.baru.hash + '. Colokkan USB di sisi kanan enclosure.'); }
+  $('buat').addEventListener('click', bukaForm); $('tutupform').addEventListener('click', tutupForm);
+  $('filelain').addEventListener('change', async e => { const z = e.target.files[0]; e.target.value = ''; if (z) keUsb(z.name, z.size > 65536 ? '' : await z.text()); });
 
   /* ---------- sentuhan dan tetikus: ketuk, tarik kabel, putar kamera, cubit ---------- */
   const jari = new Map(), titik = e => { const r = kv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }, jauh = () => J.skala() < 1.45 && ['meja', 'bebas'].includes(J.zona); let tekan = null;
@@ -128,7 +162,7 @@ function jalan() {
   const geser = (dx, dy) => { const k = 1 / J.skala(), A = J.kini.az * Math.PI / 180, E = J.kini.el * Math.PI / 180, t = J.kini.t; t.x = jepit(t.x - dx * k * Math.cos(A) - dy * k * Math.sin(A) * Math.sin(E), -320, 320); t.z = jepit(t.z + dx * k * Math.sin(A) - dy * k * Math.cos(A) * Math.sin(E), -260, 380); t.y = jepit(t.y + dy * k * Math.cos(E), 0, 160); };
   kv.addEventListener('pointerdown', e => {
     if (e.pointerType === 'mouse' && e.button === 1) return; kv.setPointerCapture(e.pointerId); jari.set(e.pointerId, e); J.henti();
-    const h = J.pilih(e.clientX, e.clientY, e.pointerType === 'mouse' ? 0 : 22); tekan = { e, h, kab: h?.d && !jauh() && !e.button ? +h.d[1] : -1, geser: 0, kanan: e.button === 2, dua: jari.size > 1, x: e.clientX, y: e.clientY };
+    const h = J.pilih(e.clientX, e.clientY, e.pointerType === 'mouse' ? 0 : 22); tekan = { e, h, kab: h?.d && !jauh() && !e.button ? +h.d[1] : -1, knob: h?.a?.startsWith('knob') && !jauh() && !e.button, geser: 0, kanan: e.button === 2, dua: jari.size > 1, x: e.clientX, y: e.clientY };
     if (jari.size === 2) cubit(); if (jari.size > 1 && J.seret) J.seret = null;
   });
   kv.addEventListener('contextmenu', e => e.preventDefault());
@@ -137,6 +171,7 @@ function jalan() {
     jari.set(e.pointerId, e);
     if (jari.size === 2 && tekan.jarak) { const [a, b] = [...jari.values()], cx = (a.clientX + b.clientX) / 2, cy = (a.clientY + b.clientY) / 2; J.kini.d = jepit(tekan.d * tekan.jarak / Math.max(20, Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)), 130, 2000); geser(cx - tekan.cx, cy - tekan.cy); tekan.cx = cx; tekan.cy = cy; J.pakai(); bebas(); return; }
     if (jari.size > 2) return; if (!tekan.geser && Math.hypot(e.clientX - tekan.e.clientX, e.clientY - tekan.e.clientY) < 7) return; tekan.geser = 1; kv.classList.add('tarik');
+    if (tekan.knob) { const d = (e.clientX - tekan.x) - (e.clientY - tekan.y), n = Math.trunc(d / 14); if (n) { for (let i = 0; i < Math.abs(n); i++) M.aksi(n > 0 ? 'knob+' : 'knob-'); tekan.x = e.clientX; tekan.y = e.clientY; lukis(); } return; }
     if (tekan.kab >= 0) { const p = J.diBidang(e.clientX, e.clientY); if (p) { p.x = jepit(p.x, -112, 112); p.z = jepit(p.z, -80, 70); J.seret = { k: tekan.kab, p }; } }
     else if (!tekan.dua) { const dx = e.clientX - tekan.x, dy = e.clientY - tekan.y; if (tekan.kanan) geser(dx, dy); else { J.kini.az -= dx * .32; J.kini.el = jepit(J.kini.el + dy * .25, 6, 86); } J.pakai(); bebas(); }
     tekan.x = e.clientX; tekan.y = e.clientY;
@@ -157,12 +192,14 @@ function jalan() {
     if (J.zona === 'meja') { if (h.z !== 'meja') lihat(h.z); } else if (INFO[h.i]) pesan(INFO[h.i]);
   }
   for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) kv.addEventListener(n, selesai);
-  kv.addEventListener('wheel', e => { e.preventDefault(); J.henti(); J.kini.d = jepit(J.kini.d * jepit(Math.exp(e.deltaY * .0012), .7, 1.4), 130, 2000); J.pakai(); bebas(); }, { passive: false });
-  addEventListener('keydown', e => { if (e.key === 'Escape') { batal(); lihat('meja'); } });
+  let roda = 0; kv.addEventListener('wheel', e => { e.preventDefault();
+    if (!jauh() && J.pilih(e.clientX, e.clientY, 0)?.a?.startsWith('knob')) { roda += e.deltaY * (e.deltaMode ? 30 : 1); if (Math.abs(roda) >= 40) { M.aksi(roda > 0 ? 'knob+' : 'knob-'); roda = 0; lukis(); } return; }
+    J.henti(); J.kini.d = jepit(J.kini.d * jepit(Math.exp(e.deltaY * .0012), .7, 1.4), 130, 2000); J.pakai(); bebas(); }, { passive: false });
+  addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('form').hidden) return tutupForm(); batal(); lihat('meja'); } });
   kv.addEventListener('webglcontextlost', e => { e.preventDefault(); gagal('Gambar 3D terhenti. Muat ulang halaman ini.'); });
 
   /* ---------- putaran utama ---------- */
-  const tempel = (el, p, dx = 0, dy = 0) => { if (!p) { el.hidden = true; return; } const [x, y, ok] = J.keLayar(p); el.hidden = !ok; el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(${dx},${dy})`; };
+  const tempel = (el, p, dx = 0, dy = 0) => { if (!p) { el.hidden = true; return; } const q = p.el?.getBoundingClientRect(), k = kv.getBoundingClientRect(), [x, y, ok] = q ? [q.left + q.width / 2 - k.left, q.top + q.height / 2 - k.top, !p.el.hidden] : J.keLayar(p); el.hidden = !ok; el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(${dx},${dy})`; };
   let ta = performance.now(), tl = 0, sisa = 0, tr = 0;
   function putar(t) {
     requestAnimationFrame(putar); if (t - tr < 30) return; const nyata = t - tr; tr = t; const dt = Math.min(.5, (t - ta) / 1e3); ta = t;

@@ -22,6 +22,9 @@ footer{background:#fff;padding:12px 16px 14px;display:flex;gap:24px;align-items:
 button{flex:none;min-height:48px;padding:0 20px;border:0;border-radius:6px;background:#14202a;color:#fff;font:600 17px Barlow,Arial,sans-serif;cursor:pointer}
 button.sepi{background:none;color:#14202a;text-decoration:underline;text-underline-offset:3px;padding:0 8px}
 #semua{position:absolute;right:16px;bottom:16px;background:#fff;color:#14202a}
+#buat{position:absolute;left:16px;bottom:16px;background:#fff;color:#14202a}#buat:hover{background:#eef1f3}
+#form{position:fixed;inset:0;z-index:5;background:#eef1f3;display:flex;flex-direction:column}#form>div:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;justify-content:flex-end;padding:8px 16px;background:#fff;border-bottom:1px solid #cfd6db}#isiform{flex:1;min-height:0;overflow:auto}#catatform{color:#a8201a;font-weight:600;flex-basis:100%;margin:0}#catatform:empty{display:none}
+#filelain{position:absolute;opacity:0;width:1px;height:1px}label.sepi{padding:12px 4px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}#filelain:focus-visible+label{outline:3px solid #e07b00}
 button:hover{background:#2b3d4c}button.sepi:hover,#semua:hover{background:#eef1f3}
 button:focus-visible{outline:3px solid #e07b00;outline-offset:2px}
 [hidden]{display:none!important}
@@ -31,10 +34,11 @@ button:focus-visible{outline:3px solid #e07b00;outline-offset:2px}
 #tunggu{position:absolute;inset:0;display:grid;place-items:center;color:#fff;padding:24px;text-align:center;font-size:18px;background:#20272d}
 @keyframes p{to{border-color:#ff2d8755;width:64px;height:64px;margin:-32px}}
 @media(prefers-reduced-motion:reduce){#tanda{animation:none}}
-@media(max-height:480px){header{padding:4px 12px}footer{min-height:0;padding:6px 12px}#pesan{font-size:16px;max-width:60ch}#semua{bottom:8px;right:8px}}
+@media(max-height:480px){header{padding:4px 12px}footer{min-height:0;padding:6px 12px}#pesan{font-size:16px;max-width:60ch}#semua{bottom:8px;right:8px}#buat{bottom:8px;left:8px}}
 @media(max-width:560px){#pesan{font-size:17px;flex:1 1 auto}}
 </style></head><body>
 <header><h1>Alat uji virtual 3D</h1><span id="mode">–</span><span id="ht">–</span><span id="sim">Simulasi</span></header>
-<main><canvas id="k" aria-label="Meja lab 3D dengan alat uji, multimeter, dan ponsel"></canvas><div id="tanda" hidden></div><div id="fokus" hidden></div><div id="volt" hidden></div><button id="semua" hidden>Lihat semua</button><div id="akses" class="sr" role="group" aria-label="Semua kontrol alat"></div><div id="tunggu">Menyiapkan meja</div></main>
+<main><canvas id="k" aria-label="Meja lab 3D dengan alat uji, multimeter, dan ponsel"></canvas><div id="tanda" hidden></div><div id="fokus" hidden></div><div id="volt" hidden></div><button id="semua" hidden>Lihat semua</button><button id="buat">Formulir konfigurasi</button><div id="akses" class="sr" role="group" aria-label="Semua kontrol alat"></div><div id="tunggu">Menyiapkan meja</div></main>
 <footer><p id="pesan" aria-live="polite"></p><button id="lanjut" disabled>Mulai</button></footer>
+<div id="form" role="dialog" aria-modal="true" aria-label="Formulir konfigurasi" hidden><div><input type="file" id="filelain" accept=".json,application/json"><label class="sepi" for="filelain">Salin file .json ke USB</label><button id="tutupform">Tutup</button><p id="catatform" role="alert"></p></div><div id="isiform"></div></div>
 <script type="module">/*SKRIP*/</script></body></html>
