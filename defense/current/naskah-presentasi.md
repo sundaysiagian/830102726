@@ -1,10 +1,10 @@
 # Naskah presentasi seminar, 4 Januari 2027
 
-Isi teks dari `Panduan-presentasi-D-Day.pdf`: apa yang diucapkan di tiap slide, urutan menunjuk, dan bahan tanya jawab. Nomor slide sama dengan `slides.md` dan deck 122 slide. Slide 1–7 dibawakan Yoga, slide 8–31 dibawakan Bennaya, dalam Bahasa Indonesia.
+Isi teks dari `Panduan-presentasi-D-Day.pdf`: apa yang diucapkan di tiap slide, urutan menunjuk, dan bahan tanya jawab. Nomor slide sama dengan `slides.md` dan deck 118 slide. Slide 1–7 dibawakan Yoga, slide 8–32 dibawakan Bennaya, dalam Bahasa Indonesia.
 
 - Baris bertanda `>` adalah kalimat yang diucapkan. Kodenya, misalnya **4.2**, berarti slide 4 titik tunjuk kedua. Angka itu sama dengan angka merah di PDF.
 - "Tunjuk" hanya petunjuk bagi pembicara, tidak diucapkan.
-- Total sekitar 30:20 dari jatah 30 menit, 3235 kata yang diucapkan, dihitung pada 125 kata per menit ditambah jeda menunjuk.
+- Total sekitar 30:20 dari jatah 30 menit, 3237 kata yang diucapkan, dihitung pada 125 kata per menit ditambah jeda menunjuk.
 
 ## Slide 1. Sampul
 
@@ -69,7 +69,7 @@ Bila waktu mepet, lewati 2.3.
 Untuk tanya jawab, tidak ada di slide:
 
 - Asal acuan TRL 7: bimbingan 25 Sep. 2026. User menjelaskan bahwa Equinor memakai 7 tingkat TRL, dan pernyataan memecahkan masalah Equinor baru dapat dinilai untuk diterbitkan bila hasilnya mencapai TRL 7. Jangan menyebutnya syarat tertulis Equinor, karena dokumen publiknya tidak ditemukan.
-- Dua skala TRL (Lampiran AQ): skala API 17 di industri migas berhenti di 7, sedangkan skala umum sampai 9. TRL 4 di B200 berarti diuji di lab, yaitu arti pada skala umum. Pada skala API 17, alat uji lab setara tingkat 2.
+- Dua skala TRL: skala API 17 di industri migas berhenti di 7, sedangkan skala umum sampai 9. TRL 4 di B200 berarti diuji di lab, yaitu arti pada skala umum. Pada skala API 17, alat uji lab setara tingkat 2.
 - Angka 5%, 6,5 juta rumah tangga, dan 143 km berasal dari halaman Snøhvit milik Equinor. Kapasitas 4,3 juta ton berasal dari brosur Linde.
 - Nama Equinor dipakai sejak 2018, sebelumnya Statoil. Logo hanya menunjukkan operator kilang, bukan dukungan Equinor pada TA ini.
 
@@ -229,6 +229,8 @@ Untuk tanya jawab, tidak ada di slide:
 - HSE: tegangan paling tinggi 20 V DC (S34), kenaikan suhu di dalam enclosure paling besar 15 K, acuan IEC 61140 dan IP20 menurut IEC 60529.
 - Manufaktur: modul dipasang di soket, dua PCB dua lapis dari pabrik, tanpa penyolderan manual SMD fine-pitch.
 - Lingkungan: board dipakai ulang dan alat tidak memakai baterai. Proyek tidak mengklaim penurunan emisi (B100 hlm. 13).
+- Ponsel tersambung ke mana? Lewat Wi-Fi ke board kilang, yaitu Jetson. Jetson menjalankan dashboard web yang hanya bisa melihat, memakai password, menampilkan tren 1 Hz, dan bisa mengunduh log. Ponsel tidak bisa mengirim perintah. Wi-Fi di ESP32 dimatikan supaya tidak mengganggu waktu kendali.
+- Berarti alatnya online? Tidak. Alat tidak memerlukan internet. B300 tidak merinci asal jaringan Wi-Fi-nya, dan usulan kami untuk B400 adalah hotspot dari Jetson sendiri, jadi tidak memakai jaringan lab. Bila Wi-Fi mati, uji tetap berjalan karena dashboard hanya menampilkan data.
 
 ## Slide 7. Alternatif solusi
 
@@ -476,7 +478,7 @@ Untuk tanya jawab, tidak ada di slide:
 ## Slide 14. Konsep sistem, level 0
 
 Judul di layar: Konsep Sistem (B300): diagram level 0  
-Waktu: 0:50 (menit 13:05–13:55), 86 kata
+Waktu: 0:50 (menit 13:05–13:55), 88 kata
 
 **Yang harus tertangkap:** Alat dilihat sebagai satu kotak: apa yang masuk dan apa yang keluar.
 
@@ -486,15 +488,15 @@ Waktu: 0:50 (menit 13:05–13:55), 86 kata
 
 **14.2** (tunjuk: Panah biru di kiri)
 
-> Masukannya adalah konfigurasi struktur kendali, data model kilang, skenario proses, perintah user, dan gangguan sinyal.
+> Input-nya adalah konfigurasi struktur kendali, data model kilang, skenario proses, perintah user, dan gangguan sinyal.
 
 **14.3** (tunjuk: Panah biru di kanan)
 
-> Luarannya adalah log dan indeks kinerja, error sinyal terukur, catatan kejadian, dan status alat.
+> Output-nya adalah log dan indeks kinerja, error sinyal terukur, catatan kejadian, dan status alat.
 
 **14.4** (tunjuk: Kembali ke kiri: Skenario proses, lalu Gangguan sinyal)
 
-> Dua masukan perlu dibedakan. Skenario proses, misalnya kenaikan suhu air laut, terjadi di dalam model kilang. Sementara itu, gangguan sinyal, misalnya kabel putus, terjadi di jalur sinyal tanpa mengubah kondisi kilang di model.
+> Dua input perlu dibedakan. Skenario proses, misalnya kenaikan suhu air laut, terjadi di dalam model kilang. Sementara itu, gangguan sinyal, misalnya kabel putus, terjadi di jalur sinyal tanpa mengubah kondisi kilang di model.
 
 **14.akhir** (penghubung ke slide 15)
 
@@ -504,7 +506,7 @@ Untuk tanya jawab, tidak ada di slide:
 
 - Level 0 dibuat sebelum memilih alternatif, sesuai alur B300 di PPA07 slide 23: spesifikasi, level 0, alternatif dan pemilihan, level 1, lalu perilaku.
 - Rentang tiap panah: skenario air laut 6–9 °C, laju gas 100–103%, N₂ ±0,002; gangguan bias ±5%, noise, kabel putus, valve macet; log 10 Hz; status ≤ 1 s.
-- Panah abu-abu adalah energi, lingkungan, dan keluaran tambahan. Daya DC maksimal 2 masukan dan 30 W, suhu ruang 20–30 °C.
+- Panah abu-abu adalah energi, lingkungan, dan output tambahan. Daya DC maksimal 2 input dan 30 W, suhu ruang 20–30 °C.
 - Perkiraan kerugian hanya bahan diskusi, bukan spesifikasi.
 
 ## Slide 15. Alternatif dan konsep terpilih
@@ -583,7 +585,7 @@ Untuk tanya jawab, tidak ada di slide:
 - Rantai sinyal ukur: DAC → buffer → kabel twisted pair 1 m → filter RC → ADC. Jalur perintah berjalan ke arah sebaliknya.
 - Bias dan kabel putus terjadi pada tegangannya, sedangkan noise dan valve macet ditambahkan lewat program.
 - Frame digital: D1 ukur, D2 perintah, D3 konfigurasi, D4 log (Lampiran K).
-- Catu daya: 19 V untuk board kilang dan 5 V untuk board pengendali. Batas sistemnya sama dengan level 0. Fungsi tiap modul ada di Lampiran Q.
+- Catu daya: 19 V untuk board kilang dan 5 V untuk board pengendali. Batas sistemnya sama dengan level 0. Perjalanan satu sinyal antarmodul ada di Lampiran Q.
 - Isi file konfigurasi: matriks H, setpoint cs, daerah operasi, batas, setelan PI, dan rasio. Ukuran filenya ada di Lampiran C10.
 - Rotary knob dan soket USB-A adalah tambahan setelah B300. Knob tersambung ke board pengendali: diputar untuk memilih, ditekan untuk konfirmasi. Gunanya memilih file konfigurasi dan, saat MANUAL, memilih perintah serta mengubah nilainya.
 
@@ -596,7 +598,7 @@ Waktu: 1:00 (menit 16:35–17:35), 104 kata
 
 **17.1** (tunjuk: Seluruh tabel, lalu baris M1)
 
-> Pada slide ini kami merinci masukan, fungsi, luaran, serta realisasi setiap modul. M1 merupakan enclosure yang melindungi modul dan membuang panas.
+> Pada slide ini kami merinci input, fungsi, output, serta realisasi setiap modul. M1 merupakan enclosure yang melindungi modul dan membuang panas.
 
 **17.2** (tunjuk: Baris M2, lalu M3)
 
@@ -626,7 +628,7 @@ Bila waktu mepet, lewati 17.4.
 
 Untuk tanya jawab, tidak ada di slide:
 
-- Enam modulnya: M1 enclosure, M2 board kilang, M3 board pengendali, M4 rantai sinyal, M5 panel gangguan, dan M6 daya. Rincian submodulnya ada di Lampiran Q.
+- Enam modulnya: M1 enclosure, M2 board kilang, M3 board pengendali, M4 rantai sinyal, M5 panel gangguan, dan M6 daya. Contoh perjalanan satu sinyal ada di Lampiran Q.
 - Coupling rendah: M2 dan M3 hanya bertukar data lewat rantai sinyal dan empat jenis frame, D1 sampai D4. Karena itu, masing-masing dapat diuji sendiri dengan stub.
 - Cohesion tinggi: tiap modul memegang satu tugas. Contohnya, hitungan model hanya ada di M2, dan keputusan mode hanya ada di M3.
 - Isi dan waktu tiap frame ada di Lampiran K, dan daftar sinyalnya di Lampiran C10.
@@ -705,9 +707,10 @@ Untuk tanya jawab, tidak ada di slide:
 - Mengapa ada batas 10 detik? Kondisi kilang terus berubah, sementara perintahnya tetap.
 - Satu frame dengan CRC salah? Di PoC, alat langsung masuk BACKUP. Frame rusak itu dibuang, dan frame berikutnya ikut ditolak karena nomornya melompat, sesuai aturan B300. Umur data pun melewati 200 ms. Untuk B400 kami usulkan frame yang nomornya melompat tetap dipakai dan dicatat (Lampiran C10).
 - Konfigurasi valid berarti kode hash-nya cocok.
-- Tanpa lonjakan karena PI mengikuti keluaran manual (tracking).
-- Masuk FAULT dari mode apa pun: hash berubah, kalibrasi gagal, watchdog, tenggat hitungan model terlewat tiga kali berturut-turut, atau suhu board berlebih. Keluaran tiap sinyalnya ada di Lampiran AJ.
+- Tanpa lonjakan karena PI mengikuti output manual (tracking).
+- Masuk FAULT dari mode apa pun: hash berubah, kalibrasi gagal, watchdog, tenggat hitungan model terlewat tiga kali berturut-turut, atau suhu board berlebih. Output tiap sinyalnya ada di Lampiran AJ.
 - Diagram alir perangkat lunaknya ada di Lampiran C7 dan C8, sedangkan urutan satu siklus kendali di C9.
+- Apa yang diperiksa saat INIT? Hash file di kedua board, isi file, lalu kalibrasi 11 titik. Batas angka kalibrasinya belum ditetapkan di B300 dan baru ditetapkan di B400 (Lampiran AR).
 
 ## Slide 20. Pemilihan board dan konverter
 
@@ -740,7 +743,7 @@ Untuk tanya jawab, tidak ada di slide:
 
 - Error ADC bawaan sekitar 2,6%, sedangkan batas S07 hanya 1%. Resolusi DAC bawaan 0,43%, sedangkan batas S08 0,05%.
 - Raspberry Pi 3B dipakai hanya bila lulus S01, yaitu waktu hitung ≤ 10% dari periode model. ESP32 gugur sebagai board kilang karena memorinya tidak cukup.
-- Kriteria board: B0 akurasi model dinamik penuh, B1 periode model dan scan, B2 daya, B3 waktu nyala, B4 file konfigurasi, rekaman, dan ponsel, B5 jumlah pin masukan dan keluaran, B6 ukuran.
+- Kriteria board: B0 akurasi model dinamik penuh, B1 periode model dan scan, B2 daya, B3 waktu nyala, B4 file konfigurasi, rekaman, dan ponsel, B5 jumlah pin input dan output, B6 ukuran.
 - MCP4725 dipakai satu modul per sinyal. Error-nya sampai ±2% sebelum kalibrasi, sehingga kalibrasi 11 titik wajib dijalankan tiap kali alat dinyalakan.
 - Harga dan pembanding board ada di Lampiran AM.
 
@@ -790,6 +793,7 @@ Untuk tanya jawab, tidak ada di slide:
 - Umur frame diperiksa tiap 10 ms, sehingga dua frame yang hilang membawa alat ke BACKUP dalam ≤ 220 ms.
 - Kabel analog putus: jawab apa adanya. Dengan nilai komponen awal baru terbaca setelah sekitar 1,8–2,4 s, belum memenuhi S06, dan usulan perbaikannya untuk B400 ada di Lampiran AJ.
 - Tunda jalur ukur total sekitar 133 ms, atau 47% dari tunda loop terkecil, sehingga PI disetel dengan tunda ditambah 0,13 s.
+- Dari mana angka latensi? Frame D1 2,6 ms dan D2 1,5 ms dihitung dari ukuran frame dan baud rate. CRC 0,5 ms, SOC dan PI 5 ms, DAC 0,5 ms, dan jitter 1 ms adalah anggaran. Hitungannya ada di Lampiran AO.
 
 ## Slide 22. Daftar komponen dan biaya
 
@@ -830,6 +834,7 @@ Untuk tanya jawab, tidak ada di slide:
 - Bila harga PCB menjadi dua kali lipat, batas 1,5 juta terlewati, sehingga rantai sinyal dan panel gangguan digabung dalam satu PCB.
 - Pemilihan kedua board memakai kriteria teknis di slide 20. Ketersediaannya tidak diberi skor.
 - Harga kedua board dibaca 30 Des., harga komponen lain 19 Des. Harga Jaya Plaza adalah perkiraan dan dipastikan saat memesan. Logic analyzer dipinjam dari lab.
+- B300 menyebut Rp37,41 juta. Itu total sumber daya dari B100, termasuk jam kerja tim dan board yang dinilai dalam rupiah. Uang yang dibelanjakan hanya anggaran tunai di slide ini.
 
 ## Slide 23. Matriks ketertelusuran
 
@@ -894,7 +899,7 @@ Untuk tanya jawab, tidak ada di slide:
 - Program pengendalinya satu kode C. Di PoC kode itu dijalankan di browser, dan kode yang sama disiapkan untuk ESP32. Kodenya belum dicoba di ESP32 fisik.
 - Sembilan kombinasi itu mencakup laju gas 97–103% dan air laut 3–9 °C. Semuanya berakhir di dalam batas, dengan kerugian 109–158 USD/jam terhadap optimum menurut simulasi.
 - Batasnya sempat terlewati saat peralihan. Pada tujuh dari sembilan kombinasi, ΔT terkecil sempat di bawah 2 K selama 2 sampai 53 menit, paling lama pada gas 103% dengan air laut 9 °C. Gangguannya diberikan sekaligus, dan laju perubahan setpoint masih perlu disetel.
-- Uji awal perangkat keras, setup, dan kriteria lulusnya ada di Lampiran C14, slide 47.
+- Uji awal perangkat keras, setup, dan kriteria lulusnya ada di Lampiran C14, slide 48.
 
 ## Slide 25. PoC: empat fitur utama
 
@@ -964,7 +969,7 @@ Untuk tanya jawab, tidak ada di slide:
 - Kalender ITB: kuliah mulai 1 Feb., libur Idulfitri 10–16 Mar., UTS 29 Mar.–2 Apr. B300 memakai asumsi W1 = 18 Januari. Di sini 18 Januari tetap awal kerja tim, dan W1 mengikuti kalender ITB.
 - Pedoman subbab 7.3: Monev B400 minggu 7, Monev B500 minggu 14, B-series minggu 16. Minggu Idulfitri 8–12 Mar. tidak dihitung, sehingga UTS jatuh di W8. Dokumen B400 selesai di W6, jadi siap bila Monev diadakan di W7. Tanggal resminya menunggu jadwal Prodi.
 - EE Days 2025 berlangsung 23–26 Juni dan 2026 berlangsung 23–25 Juni. Tanggal 2027 belum diumumkan.
-- PCB dipesan 4 Februari, sebelum libur Imlek, dan paling lambat 12 Februari. Integrasi selesai 5 Maret, sebelum Nyepi dan Idulfitri. Daftar liburnya ada di Lampiran AP.
+- PCB dipesan 4 Februari, sebelum libur Imlek, dan paling lambat 12 Februari. Integrasi selesai 5 Maret, sebelum Nyepi dan Idulfitri. Jaringan pekerjaan dan jalur kritisnya ada di Lampiran AP.
 - Rincian pekerjaan beserta penanggung jawab dan kelonggarannya ada di Lampiran C15 dan C16. Kurva S dihitung dari beban kerja tiap tugas, totalnya 720 jam-orang. Ini rencana, bukan capaian.
 
 ## Slide 27. Risiko dan batas produk
@@ -1037,9 +1042,10 @@ Untuk tanya jawab, tidak ada di slide:
 - Lalu apa manfaat SOC? Lihat slide 25, gambar 4: saat gas naik 1,5%, operasi dengan SOC berakhir di dalam batas, sedangkan tanpa SOC batasnya dilanggar.
 - Dari 281,4 USD/jam, jarak aman (back-off) saja menyumbang 147,9 USD/jam (B200, Lampiran C). Jadi, jangan menyebut seluruhnya akibat error sensor.
 - Biaya terendah nominal J* = 18.219,95 USD/jam, terdiri atas bahan bakar 11.663,05 dan CO₂ 6.556,90. Jadi, 281,4 adalah 1,54% dan 417,2 adalah 2,29% dari J*.
-- Selisih 0,4 K dan 0,6 K sekitar 136 USD/jam. Bila bertahan 8.000 jam setahun, nilainya sekitar 1,09 juta USD tanpa diskonto (Lampiran AO).
+- Selisih 0,4 K dan 0,6 K sekitar 136 USD/jam. Bila bertahan 8.000 jam setahun, nilainya sekitar 1,09 juta USD tanpa diskonto (Lampiran AE).
 - Komposisi refrigeran: aliran yang tersedia di P&ID tidak menurunkan biaya pada titik nominal. Penghematan 163,25 USD/jam (0,90% J*) memerlukan sumber etana, propana, dan nitrogen tambahan, dan belum dikurangi biaya pengadaannya (Lampiran T).
 - Error 0,4 K adalah nilai yang diandaikan, bukan hasil ukur. Dasarnya ada di Lampiran AL.
+- Mengapa back-off menambah biaya? Titik termurah ada di batas proses. Supaya batas tidak terlewati, setpoint digeser menjauh, sehingga biayanya naik. Gambarnya ada di Lampiran AQ.
 
 ## Slide 29. Kesimpulan
 
@@ -1087,31 +1093,840 @@ Waktu: 0:20 (menit 29:50–30:10), 35 kata
 
 **30.akhir** (penghubung ke slide 31)
 
-> Demonstrasinya selesai. (Pindah ke slide 31.)
+> Demonstrasinya selesai. (Pindah ke slide 32.)
 
 Untuk tanya jawab, tidak ada di slide:
 
 - Demo memakai jatah 15 menit tersendiri, dan waktunya tidak masuk hitungan paparan.
-- Bila penguji meminta demo sesudah tanya jawab, lompat ke slide 31 dan kembali ke slide ini nanti.
+- Bila penguji meminta demo sesudah tanya jawab, lompat ke slide 32 dan kembali ke slide ini nanti.
 - Yang dapat dilihat di demo: loop tertutup, perpindahan mode, BACKUP saat kabel putus, serta pembandingan dengan SOC dan tanpa SOC. Yang belum dibuktikan: error sinyal analog, waktu hitung di Jetson, dan link UART.
 - Untuk pembandingan SOC, pilih gas 101,5% dengan air laut 6 °C. Pada gangguan yang lebih besar, ΔT sempat di bawah 2 K sebelum pulih, jadi sebutkan hal itu bila penguji memintanya.
 
-## Slide 31. Penutup
+## Slide 31. Video demo PoC (cadangan)
+
+Judul di layar: Proof of Concept (PoC): video demonstrasi  
+Waktu: cadangan, tidak dihitung
+
+**Yang harus tertangkap:** Video ini hanya dipakai bila demo langsung terkendala.
+
+**31.1** (tunjuk: Video)
+
+> Karena demo langsung terkendala, kami tampilkan rekamannya. Ini simulasi alat uji yang sama dengan yang kami siapkan untuk demo.
+
+**31.akhir** (penghubung ke slide 32)
+
+> Terima kasih. Kami siap menerima pertanyaan.
+
+Untuk tanya jawab, tidak ada di slide:
+
+- Bila demo langsung berjalan, lewati slide ini dan langsung ke slide 32.
+- Video sudah disisipkan di file PowerPoint, jadi tidak memerlukan internet. Klik gambarnya untuk memutar.
+- Di video, file konfigurasinya memakai setpoint suhu LNG −155,6 °C. Karena itu, saat gas naik 1,5%, kerugian dengan SOC terbaca 142 USD/jam, bukan 135 USD/jam seperti pada setpoint bawaan −155,4 °C. Tanpa SOC, kerugiannya 471 USD/jam dan ΔT terkecilnya 1,2 K. Keduanya benar untuk setpoint masing-masing.
+
+## Slide 32. Penutup
 
 Judul di layar: LNG Control  
 Waktu: 0:10 (menit 30:10–30:20), 14 kata
 
 **Yang harus tertangkap:** Slide ini tetap terbuka selama tanya jawab.
 
-**31.1** (tunjuk: Sampul)
+**32.1** (tunjuk: Sampul)
 
 > Sekian dari kami. Terima kasih, Pak Rahmat dan Pak Hilton.
 
-**31.akhir** (kalimat terakhir)
+**32.akhir** (kalimat terakhir)
 
 > Kami siap menerima pertanyaan.
 
 Untuk tanya jawab, tidak ada di slide:
 
-- Slide berikutnya, slide 32, adalah daftar semua lampiran. Setiap barisnya dapat diklik.
+- Slide berikutnya, slide 33, adalah daftar semua lampiran. Setiap barisnya dapat diklik.
 - Dari slide mana pun selain sampul dan demo, tab di bagian atas membuka daftar itu.
+
+# Penjelasan slide cadangan dan lampiran
+
+Dipakai saat tanya jawab. Di slide hanya ada gambar dan poin singkat.
+
+## Slide 34. Waktu alat uji dan sistem kendali
+
+**Enam spesifikasi waktu ini memastikan perintah selalu selesai dihitung sebelum data berikutnya datang.**
+
+Ada dua board dengan tempo yang berbeda. Periode scan loop PI adalah 100 ms, sedangkan c = Hy dihitung tiap 1 s. Mengapa c = Hy lebih lambat? Karena tugasnya memberi setpoint, dan PI butuh waktu untuk mengejar setpoint itu. Jitter adalah variasi periode scan, jadi 100 ms tidak selalu tepat 100 ms. Kata kunci: periode, jitter, latensi. Perlu saya tekankan, satu baris hanya memuat satu besaran dan satu angka supaya lulus atau gagalnya jelas. S01 sampai S36 mengatur perangkat keras, sedangkan S37 sampai S45 mengatur model kilang.
+
+- **Apa beda periode dan latensi?** Periode adalah jarak antara dua scan, yaitu 100 ms. Latensi adalah waktu dari frame ukur valid diterima sampai perintah keluar, dengan batas 100 ms.
+- **Mengapa jitter dinilai dengan persentil 99?** Supaya yang dinilai adalah hampir semua scan, bukan rata-ratanya saja. Artinya, 99% scan harus menyimpang paling banyak 10 ms.
+
+## Slide 35. Saluran sinyal
+
+**Saluran sinyal harus jauh lebih teliti daripada gangguan yang akan kita berikan.**
+
+Mengapa error saluran dibatasi 1% rentang? Misalkan pada AI1, rentang −165 sampai −145 °C dipetakan ke tegangan. Satu persennya setara 0,2 K pada suhu LNG. Resolusi 0,05% setara 0,01 K, jadi perubahan kecil masih terbaca. Kata kunci: error berbeda dengan resolusi. Error adalah seberapa jauh bacaan dari nilai sebenarnya, sedangkan resolusi adalah perubahan terkecil yang terbaca. Dari 31 sinyal ukur, minimal empat melewati konversi analog fisik dan sisanya lewat link digital. Semua angka ini adalah target, belum hasil ukur.
+
+- **Mengapa tidak semua 31 sinyal dibuat analog?** Setiap saluran analog menambah DAC, ADC, kabel, dan kalibrasi. Jadi, kami memilih sinyal yang pengaruhnya paling penting, dan alasannya ada di slide 43.
+- **Apakah resolusi yang halus berarti akurat?** Tidak. Bacaan bisa sangat halus tetapi tetap bergeser dari nilai sebenarnya, sehingga S07 dan S08 diuji terpisah.
+
+## Slide 36. Kinerja sistem kendali dan injeksi gangguan sinyal
+
+**Kelompok C menilai respons kendali, sedangkan kelompok D menilai kemampuan alat memberi gangguan sinyal.**
+
+Lima loop PI yang dinilai adalah suhu LNG dan empat superheat, yaitu PR1, PR2, LR, dan SR. Setpoint-nya adalah batas proses yang diberi back-off, yaitu jarak aman antara setpoint dan batas. Di atasnya, lapisan c = Hy bekerja tiap 1 s. Overshoot adalah seberapa jauh respons melewati setpoint. Settling time adalah waktu sampai respons menetap di sekitar nilai akhirnya. Perlu saya tekankan, settling time tidak dibatasi dalam detik, tetapi dibandingkan dengan simulasi acuan yang memakai PI yang sama. Dengan demikian, yang terlihat adalah pengaruh perangkat kerasnya.
+
+- **Mengapa S15 memakai persen, bukan detik?** Setiap loop punya kecepatan alami yang berbeda. Dengan batas 120% dari simulasi acuan, semua loop dinilai dengan aturan yang sama.
+- **Apa beda gangguan sinyal dan gangguan proses?** Gangguan sinyal terjadi di jalur elektronik, misalnya bias, noise, kabel putus, dan valve macet. Gangguan proses terjadi di kilang, misalnya perubahan suhu air laut, dan ada di slide 39.
+- **Steady-state error dibaca di mana?** Di nilai proses pada model, bukan hasil baca ADC. Itu diatur oleh S40.
+
+## Slide 37. Pengoperasian dan rekaman data
+
+**Setiap hasil uji harus bisa diulang hanya dari rekamannya.**
+
+Apa yang wajib ada di rekaman? Ada lima: hash konfigurasi, skenario, CV dan MV 10 Hz, event, dan indeks kinerja. Hash adalah sidik jari file. Kalau isi file berubah sedikit saja, hash-nya ikut berubah, sehingga kita tahu struktur kendali mana yang diuji. Pengguna cukup memuat file konfigurasi baru dalam waktu paling lama 5 menit, tanpa memprogram ulang. Tampilan, kartu petunjuk, dan log memakai Bahasa Indonesia, sedangkan istilah tekniknya bahasa Inggris. Hal ini diperiksa bersama uji S28 oleh orang luar tim.
+
+- **Mengapa pemasangan diuji oleh orang luar tim?** Karena kami sudah hafal alatnya. Orang luar tim menunjukkan apakah kartu petunjuknya benar-benar cukup untuk sampai ke mode AUTO dalam 15 menit.
+- **Apa arti selisih antara tiga percobaan ≤ 1% rentang?** CV steady state dari tiga percobaan yang sama dibandingkan dengan rata-ratanya. Selisih terbesarnya tidak boleh melewati 1% rentang, sama dengan batas error saluran ukur.
+
+## Slide 38. Fisik, daya, dan lingkungan
+
+**Alat harus aman, muat di meja lab, dan tidak terlalu panas.**
+
+Tanda bts artinya batasan dari dokumen B100, bukan kebutuhan pengguna yang berbobot. Daya dibatasi 30 W, tegangan tertinggi 20 V DC, dan massa 2,5 kg tanpa adaptor. Mengapa kenaikan suhu dibatasi 15 K? Karena panas memengaruhi board, DAC, dan komponen analog. Alat juga harus tetap memenuhi spesifikasi lainnya pada suhu ruang 20 sampai 30 °C. Kondisi penyimpanan, yaitu −10 sampai 50 °C dengan kelembapan paling tinggi 80% non-condensing, adalah nilai rancangan dan tidak diuji di B500.
+
+- **Apakah spesifikasi suhu sudah terpenuhi?** Belum dengan ventilasi pasif. Menurut hitungan, kenaikannya sekitar 18 K (slide 63), sehingga perlu aliran udara dari kipas, dan hasilnya baru diketahui saat diukur.
+- **Mengapa tegangan dibatasi 20 V DC?** Supaya di dalam enclosure hanya ada tegangan rendah. Tegangan listrik PLN diubah di adaptor, dan adaptornya berada di luar.
+
+## Slide 39. Model kilang, kinerja di model, dan gangguan proses
+
+**Kelompok G, H, dan I memeriksa model kilang, kinerja di model, dan rentang gangguan prosesnya.**
+
+Yang paling menarik adalah S42. Misalkan laju gas yang diminta 110%, padahal kapasitas maksimum model hanya sekitar 107,8% pada air laut 9 °C. Apa yang harus dilakukan pengendali? Menurunkan laju gas sampai semua batas terpenuhi, tetapi tetap mencapai minimal 95% kapasitas maksimum. Jadi, pengendali tidak boleh melanggar batas, dan tidak boleh juga terlalu menahan produksi. Perlu saya tekankan, suhu air laut, laju gas, dan nitrogen adalah gangguan. Ketiganya bukan CV ataupun MV. Error terhadap setpoint dibaca dari nilai proses di model.
+
+- **Mengapa permintaannya 110%?** Itu kondisi uji overload yang ditetapkan di dokumen B100. Permintaannya sengaja dibuat melebihi kapasitas supaya terlihat apakah pengendali menjaga batas proses.
+- **Mengapa pelanggaran batas harus nol?** Karena itu syarat gugur. S41 berlaku saat tidak ada injeksi gangguan sinyal, jadi tidak ada alasan bagi alat untuk melanggar batas.
+
+## Slide 40. DFD level 2: board pengendali (M3)
+
+**Di dalam board pengendali, data diperiksa dulu, lalu dihitung, lalu dibatasi sebelum menjadi perintah.**
+
+Alurnya dibaca dari kiri ke kanan. Input-nya 31 sinyal ukur, konfigurasi D3, dan tombol mode. Pertama, M3.1 memeriksa CRC, nomor urut, umur, dan rentang data. Kedua, M3.2 mengubah 17 pengukuran menjadi empat nilai c di R1, atau tiga di R2. Ketiga, PI dan selector menghitung perintah. Terakhir, pembatas menjaga perintah tetap di rentangnya dan membatasi perubahannya paling cepat 1% rentang per detik. Hasilnya sekitar 16 perintah, termasuk tiga setpoint rasio. Log dikirim lewat D4 dan disimpan di kartu memori board kilang.
+
+- **Apa itu anti-windup?** Anti-windup adalah cara menahan bagian integral PI saat perintah sudah mentok di batasnya. Tanpa itu, integral terus menumpuk dan pengendali terlambat berbalik arah.
+- **Apa yang terjadi bila data tidak valid?** Data itu tidak dipakai. Bila umur data valid terakhir melewati 200 ms, pengelola mode memindahkan alat ke BACKUP.
+
+## Slide 41. Isi modul M2, M4, M5, M6 dan alur program board kilang
+
+**Board kilang mengulang urutan yang sama tiap 50 ms: baca perintah, hitung model, lalu kirim sinyal ukur.**
+
+M2 adalah pengganti kilang. Tiap 50 ms, M2 membaca perintah, menghitung keadaan kilang berikutnya, lalu menulis empat sinyal analog. Frame D1 dikirim tiap 100 ms. M4 adalah rantai sinyal: DAC 12 bit, buffer op-amp, filter RC dengan frekuensi batas 15,9 Hz, lalu ADC 16 bit. M5 memberi gangguan, dan posisi sakelarnya tercatat di log. M6 membagi daya. M4 dan M6 tidak punya mode, sehingga cukup dijelaskan lewat spesifikasi tanpa state diagram. Bila hitungan melewati 50 ms, kejadiannya dicatat. Bila terjadi tiga kali berturut-turut, alat masuk FAULT.
+
+- **Mengapa tiga loop tekanan berada di board kilang?** Karena loop tekanan pc1 sampai pc3 adalah loop yang paling cepat. Pengendali yang diuji cukup memberi setpoint tekanannya.
+- **Apa fungsi buffer op-amp?** Supaya rangkaian setelahnya tidak membebani output DAC. Buffer ideal tidak mengubah tegangan, sedangkan buffer sungguhan menambah sedikit offset.
+
+## Slide 42. Urutan kejadian dalam satu siklus kendali 100 ms
+
+**Satu perintah hanya memakan sekitar 11,1 ms dari siklus 100 ms.**
+
+Urutannya begini. D1 dikirim selama 2,6 ms, diperiksa 0,5 ms, lalu c = Hy dan PI mendapat anggaran 5,0 ms. Setelah itu D2 dikirim 1,5 ms, DAC ditulis 0,5 ms, dan ada cadangan jitter 1,0 ms. Jumlahnya 11,1 ms. Sisa waktunya untuk apa? M3 menunggu frame D1 berikutnya, sedangkan M2 tetap menghitung tiap 50 ms. Perlu saya tekankan, angka ini adalah anggaran. Waktu komputasi sebenarnya bisa lebih singkat dan belum diukur.
+
+- **Bagaimana alat tahu bahwa komunikasi putus?** Umur frame diperiksa tiap 10 ms dengan batas 200 ms. Bila dua frame hilang, alat masuk BACKUP dalam paling lama 220 ms, masih di bawah batas 300 ms.
+- **Apa yang terjadi bila BACKUP terlalu lama?** Setelah 10 s di BACKUP, alat masuk FAULT, karena perintah yang ditahan sudah tidak sesuai dengan kondisi kilang.
+
+## Slide 43. Daftar sinyal
+
+**Empat sinyal dipilih untuk jalur analog karena pengaruhnya pada biaya dan batas proses paling penting.**
+
+Mengapa hanya empat? Kami menghitung kerugian bila setiap bacaan meleset 1% rentang. Suhu LNG sekitar 48 USD/jam, tekanan discharge PR sekitar 33, dan superheat SR sekitar 8. Yang keempat, daya motor LR, dipilih karena batasnya aktif. Sinyal lainnya lewat UART: D1 membawa 27 pengukuran, sedangkan D2 membawa 14 perintah. D3 membawa konfigurasi dan D4 membawa log. Jadi, totalnya 31 sinyal ukur, yaitu 4 analog dan 27 digital. Dari jumlah itu, 17 dipakai untuk menghitung c, dan semuanya ada di D1.
+
+- **Dari mana angka 48 USD/jam?** Dari shadow price simulasi, yaitu 242,1 USD/jam per K, dikalikan 1% rentang atau 0,2 K. Itu perkiraan di sekitar titik nominal.
+- **Mengapa UART dan analog memakai konektor terpisah?** Supaya jalur digital yang cepat berubah tidak berdekatan dengan sinyal analog, dan supaya kabelnya tidak tertukar.
+- **Apa itu rotary knob?** Tambahan setelah B300 untuk memilih file konfigurasi: putar untuk memilih, tekan untuk konfirmasi. Sinyalnya dua untuk arah putar dan satu untuk tekan.
+
+## Slide 44. Daya, panas, ukuran, dan massa
+
+**Daya maksimum 26,0 W masih di bawah 30 W, tetapi panasnya tetap perlu aliran udara.**
+
+Hampir semua daya dipakai Jetson, yaitu 25 W dari 26,0 W. Komponen lain sangat kecil. Mengapa panas tetap menjadi masalah? Karena seluruh daya listrik akhirnya menjadi panas di dalam kotak. Bila enclosure tertutup rapat, suhu udaranya naik sekitar 29 K, sehingga gagal S36. Supaya kenaikannya hanya 10 K, perlu aliran udara minimal 8,6 m³/jam. Oleh karena itu, udara masuk dari bawah dan keluar dari atas, lalu PCB ADC dan DAC diletakkan di sisi udara masuk. Adaptor 19 V hanya terbebani 56%. Semua angka ini hasil hitungan.
+
+- **Apa yang terjadi bila board terlalu panas?** Suhunya direkam tiap 1 s. Bila melewati batas atau CPU mengalami throttling, alat masuk FAULT supaya data yang tidak bisa dipercaya tidak dipakai.
+- **Mengapa casing-nya plastik ABS, bukan logam?** Supaya sinyal Wi-Fi tetap tembus. Konsekuensinya, panas lebih sulit keluar lewat dinding, sehingga ventilasi menjadi penting.
+
+## Slide 45. Keselamatan, keandalan, dan standar
+
+**Alat aman karena tegangannya rendah, dan kegagalannya dicari sejak perancangan.**
+
+Di dalam enclosure hanya ada 19 V, 5 V, dan 3,3 V DC. Konektornya dibuat berbeda supaya 19 V tidak masuk ke jalur 5 V. Kapan alat disebut gagal? Saat nilainya keluar dari spesifikasi, atau saat terjadi reset atau FAULT yang tidak direncanakan. M2, M3, M4, dan M6 tersusun seri, jadi satu modul gagal berarti alat berhenti. Titik lemahnya adalah kipas, kartu memori, konektor analog, dan adaptor. Standar IEC dipakai sebagai acuan, tetapi alatnya tidak disertifikasi. Perlu saya tekankan, hasil alat ini bukan dasar untuk keputusan operasi kilang.
+
+- **Mengapa kedua board tidak diisolasi secara galvanik?** Keduanya memakai tegangan rendah, kabelnya hanya 1 m, dan ground-nya bertemu di satu titik. Jadi, isolasi sengaja tidak dipakai.
+- **Apakah 8 jam operasi membuktikan alat ini andal?** Tidak. S29 hanya demonstrasi bahwa alat sanggup menjalani satu sesi kerja, bukan bukti statistik umur alat.
+
+## Slide 46. Ekonomi dan kemudahan produksi
+
+**Alat ini dibuat satu unit untuk riset, sehingga yang dihitung adalah biaya membuat dan memakainya.**
+
+Biaya dibagi dua. NRE adalah biaya sekali, yaitu waktu merancang dan menguji. Biaya per unit adalah biaya kalau alat yang sama dibuat lagi. Komponen dan board bernilai Rp12.899.000, lalu perakitan 4 jam, sehingga totalnya Rp13.099.000. Pemakaian dua tahun juga murah: listrik sekitar Rp35.000, lalu penggantian kartu memori dan kipas sekitar Rp150.000. Modulnya dipasang di soket, jadi bisa diganti tanpa solder ulang. Sekitar 74% nilai komponen dari anggaran tunai bisa dilepas dan dipakai lagi.
+
+- **Mengapa tidak ada harga jual, BEP, atau NPV?** Karena alat ini hanya dibuat satu unit untuk riset. Menghitung harga jual berarti menebak jumlah pembeli yang belum kami teliti.
+- **Apa biaya yang tidak masuk anggaran tunai?** Ruang lab, listrik, dan alat ukur, karena disediakan lab Prodi.
+
+## Slide 47. Rencana uji dan validasi
+
+**Pengujian naik bertahap dari modul, integrasi, sistem, sampai eksperimen inti.**
+
+Mengapa bertahap? Supaya kalau ada masalah, kita tahu asalnya. Saat M3 diuji sendiri, PC berperan sebagai stub yang mengirim frame D1. Eksperimen intinya menggabungkan jenis gangguan, besar bias, dan skenario proses. Setiap kombinasi diuji tiga kali dengan urutan acak. Hasilnya dibandingkan dengan uji tanpa gangguan di perangkat yang sama. Selisih baru dianggap berarti bila lebih dari dua kali keterulangan alat. Bila uji gagal, akar masalahnya dicari, diperbaiki, lalu kelompok uji terkait dijalankan lagi.
+
+- **Mengapa pembandingnya perangkat yang sama?** Supaya perbedaan yang terlihat berasal dari gangguan yang kami berikan. Kalau dibandingkan dengan simulasi PC saja, solver dan perangkat kerasnya juga ikut berbeda.
+- **Apakah tiga percobaan cukup?** Cukup untuk melihat keterulangan awal, tetapi selang kepercayaannya masih lebar. Karena itu, jumlahnya dinaikkan menjadi lima bila waktunya cukup.
+- **Apakah alat divalidasi di kilang?** Tidak. Alat tidak tersambung ke kilang, sehingga validasi lapangan berada di luar batas TA.
+
+## Slide 48. Uji awal perangkat keras dan kriteria lulus
+
+**Bagian yang paling berisiko diuji lebih dulu sebelum PCB dipesan.**
+
+Yang paling menentukan ada dua, yaitu waktu hitung model di Jetson dan rantai sinyal satu kanal. Mengapa didahulukan? Karena bila salah satunya gagal, rancangan PCB ikut berubah. Waktu hitung harus paling lama 10% dari 50 ms. Error saluran diperiksa pada 11 titik dengan batas 1% rentang. Setelah itu, link UART dijalankan selama 1 jam, lalu satu loop suhu LNG ditutup di perangkat keras. Pada uji itu, kabel sengaja dicabut untuk melihat BACKUP lalu FAULT. Perlu saya tekankan, semua uji perangkat keras ini belum dijalankan.
+
+- **Apa yang dilakukan bila rantai sinyal tidak lulus?** PCB belum dipesan, jadi rangkaiannya masih bisa diubah di board uji tanpa membuang PCB.
+- **Kapan uji ini dimulai?** Pada minggu persiapan P1, yaitu mulai 18 Januari 2027. Satu loop tertutup ditargetkan di W2.
+
+## Slide 49. Struktur rincian kerja (WBS)
+
+**WBS membagi kerja menjadi kegiatan yang punya PIC, pendahulu, dan output yang bisa diperiksa.**
+
+Cara membacanya: kolom pendahulu menunjukkan apa yang harus selesai dulu, sedangkan float adalah kelonggaran dalam minggu. Misalkan float 1, artinya kegiatan itu boleh terlambat satu minggu tanpa melewati tenggat. Bobot adalah jam-orang kegiatan dibagi total 720 jam-orang. Porsi terbesar adalah prototipe, yaitu 43,8%. Bennaya memegang rantai sinyal, PCB, dan perangkat lunak pengendali, sedangkan Yoga memegang model dan perangkat lunak board kilang.
+
+- **Berapa yang sudah selesai?** 75 dari 720 jam-orang, yaitu dokumen B200/B300 dan validasi masalah dengan pengguna.
+- **Mengapa PCB tidak langsung dikerjakan?** Desain PCB menunggu uji rantai sinyal satu kanal, supaya nilai komponennya sudah diperiksa.
+
+## Slide 50. Struktur rincian kerja (WBS)
+
+**Setelah integrasi di W5, pekerjaan bergeser dari membuat alat ke membuktikan spesifikasinya.**
+
+Integrasi adalah titik temu. Link UART, perangkat lunak M3, perangkat lunak M2, enclosure, dan PCB harus selesai sebelum W5. Verifikasi lalu dibagi dua: kelompok waktu, sinyal, dan model lebih dulu, baru kinerja kendali dan operasi. Mengapa begitu? Karena kinerja kendali baru bermakna kalau salurannya sudah terbukti teliti. Minggu Idulfitri tidak dihitung sebagai minggu kerja. Satu-satunya kegiatan dengan float 0 adalah finalisasi dokumen di W16.
+
+- **Apa risiko terbesar jadwal ini?** Integrasi di W5, karena menunggu lima kegiatan sekaligus dan float-nya hanya satu minggu.
+- **Berapa beban kerjanya?** Sekitar 18 jam per orang per minggu dari P1 sampai W16, di atas minimum Pedoman yaitu 15 jam.
+
+## Slide 51. Angka model proses
+
+**Semua angka kilang di presentasi ini berasal dari optimasi steady state pada model proses kami.**
+
+Pada kondisi nominal, biaya minimum J* adalah 18.219,95 USD/jam dengan daya poros 139,52 MW. Dari 16 derajat kebebasan, 12 terpakai oleh active constraint: suhu LNG, empat superheat, tiga batas daya dan tekanan, dan empat batas luas penukar panas. Sisanya empat, dan empat inilah yang diatur lewat c = Hy. Bila hanya ada noise, kerugian SOC rata-rata 0,20 USD/jam. Namun, saat ada back-off dan error ukur, kerugian terburuknya 281,4 USD/jam. Jadi, kualitas pengukuran sangat menentukan.
+
+- **Mengapa 10 dari 33 kasus tidak dipakai?** Kesepuluh kasus itu tidak punya optimum acuan pada perhitungan ini. Tanpa acuan, kerugiannya tidak bisa dihitung.
+- **Apakah 281,4 itu hasil Monte Carlo?** Bukan. Setiap kasus memakai satu pola tanda error, dan 281,4 adalah yang terbesar dari 23 kasus. Karena itu, tidak ada selang kepercayaannya.
+- **Mengapa kerugian relatif terhadap optimum model?** Karena optimum kilang sebenarnya tidak kita ketahui. Jadi, economic loss di sini adalah selisih terhadap optimum model.
+- **Bagaimana daya 139,52 MW menjadi 18.219,95 USD/jam?** Daya dibagi efisiensi motor 0,97 dan turbin gas 0,42, lalu dikali harga gas dan harga CO₂. Hasilnya 11.663,05 USD/jam untuk bahan bakar dan 6.556,90 USD/jam untuk CO₂.
+
+## Slide 52. Asal bobot kebutuhan dan kriteria
+
+**Bobot kriteria diturunkan dari kebutuhan pengguna, bukan ditebak.**
+
+AHP adalah cara membandingkan kebutuhan dua per dua. Misalkan C1 dinilai dua kali lebih penting daripada C2, maka selnya berisi 2, dan sel kebalikannya berisi 1/2. Hasilnya, kinerja kendali mendapat bobot terbesar, yaitu 0,394. Apakah penilaiannya konsisten? Ya, CR-nya 0,002. Bobot kebutuhan itu lalu dijumlahkan dari baris spesifikasi yang dicakup tiap kriteria konsep, kemudian dinormalkan. Kata kunci: bobot kriteria mengikuti kebutuhan. Bobot pemilihan board di slide 20 dihitung dengan cara yang sama.
+
+- **Apakah pemenangnya berubah bila bobotnya diganti?** Bila bobot hanya dihitung dari jumlah baris spesifikasi, A3 tetap teratas dengan skor 4,22.
+- **Apa arti CR 0,002?** CR mengukur apakah perbandingannya saling bertentangan. Nilai 0,002 sangat kecil, jadi penilaiannya hampir sepenuhnya konsisten.
+
+## Slide 53. Asal konsep dan perbandingan alternatif
+
+**A3 menang karena hanya dengan link analog fisik pengaruh ADC, kabel, dan jitter bisa dilihat tanpa melewati anggaran.**
+
+Alternatif disusun dari matriks morfologi, yaitu daftar pilihan untuk setiap fungsi, lalu dikembangkan dengan SCAMPER dari A3. A1 menghapus perangkat keras, jadi murah tetapi efek sinyalnya tidak ada. A2 menggabungkan kilang dan pengendali dalam satu board, sehingga keduanya berebut prosesor. A4 memakai PLC yang realistis, tetapi gagal di anggaran. A5 menghapus link analog, sehingga error konversi tidak terlihat. Dengan demikian, A3 dipilih walaupun kabel dan kalibrasinya lebih banyak.
+
+- **Mengapa tidak memakai FPGA?** Menulis model kilang di HDL diperkirakan lebih dari 32 minggu, dan tim tidak punya board-nya.
+- **Mengapa tidak memakai 4–20 mA seperti di industri?** Transmitter dan receiver arus menambah biaya dan kalibrasi. Pilihan itu dicadangkan untuk kolom Ideal.
+- **Apakah alat ini hal baru?** Tidak kami klaim begitu. Prinsip HIL sudah umum, dan kami menemukan paten US 10.331.804 yang topiknya dekat.
+
+## Slide 54. Tradeoff spesifikasi
+
+**Memperbaiki satu spesifikasi sering memperburuk spesifikasi lain, jadi yang dicari adalah nilai yang cukup.**
+
+Contoh yang paling mudah adalah filter. Kalau frekuensi batasnya diturunkan, noise makin teredam, tetapi sinyalnya makin terlambat. Kami memilih 15,9 Hz dengan konstanta waktu 10 ms. Contoh kedua adalah rerata sampel. Makin banyak sampel dirata-ratakan, error-nya makin kecil, tetapi tundanya bertambah. Dengan 6 sampel, tunda jalur ukur sekitar 0,13 s. Tunda ini ikut dihitung saat PI disetel. Dari semua pasangan, hanya siklus scan dan latensi yang saling menguntungkan: scan lebih cepat juga menurunkan latensi.
+
+- **Mengapa Δt tidak dibuat lebih kecil dari 50 ms?** Δt yang lebih kecil menambah beban CPU dan daya. Nilai 50 ms sudah separuh dari siklus scan 100 ms.
+- **Mengapa biasnya hanya 5 posisi?** Supaya besar biasnya pasti dan bisa diulang. Rentang yang lebih lebar membutuhkan sakelar dengan resolusi yang lebih halus.
+
+## Slide 55. Alasan dan sumber spesifikasi
+
+**Setiap angka target punya alasan, dan yang berupa keputusan tim ditulis jujur sebagai keputusan perancangan.**
+
+Contohnya S02. Mengapa 100 ms? Waktu tunda terkecil di model adalah 0,28 s. Scan 100 ms menambah tunda setengah periode, yaitu 0,05 s, atau sekitar 18%. Contoh lain adalah S06. Untuk frame yang hilang, alat masuk BACKUP dalam 220 ms. Untuk kabel analog putus, nilai awal B300 belum memenuhi 300 ms, sehingga usulannya ada di slide 104.
+
+- **Mana angka yang tidak punya sumber luar?** S01, S03, dan S12, misalnya, ditulis sebagai keputusan perancangan. Alasannya tetap ada, yaitu sepersepuluh Δt, sepersepuluh periode scan, dan paling banyak satu frame per 100 s.
+- **Dari mana jumlah 31 sinyal di S11?** Dari struktur kendali yang diuji, yaitu 17 pengukuran SOC ditambah 14 sinyal batas.
+
+## Slide 56. Alasan dan sumber spesifikasi
+
+**Target operasi dibuat dari satu sesi kerja lab yang wajar.**
+
+Contohnya S16, yaitu 3 s untuk pindah daerah. Dua detik dipakai untuk konfirmasi supaya noise sesaat tidak memicu perpindahan, lalu sisanya untuk eksekusi. S22 memberi 5 menit untuk mengganti konfigurasi. Mengirim file 4 kB hanya 0,09 s, jadi waktunya habis untuk memilih file, memeriksa hash, dan mengganti mode. S29 meminta 8 jam, yaitu satu hari kerja lab.
+
+- **Mengapa empat jenis gangguan di S19?** Keempatnya adalah kesalahan perangkat yang paling sering disebut di dokumen B100: bias, noise, kabel putus, dan valve macet.
+- **Mengapa bias dibatasi ±5%?** Karena itu error sensor terbesar di dokumen B100, setara ±150 mV.
+
+## Slide 57. Alasan dan sumber spesifikasi
+
+**Target fisik mengikuti meja lab, sedangkan target model mengikuti dinamika kilang tercepat.**
+
+S39 menarik untuk dijelaskan. Δt harus paling lama separuh periode scan dan paling lama seperlima waktu tunda terkecil. Seperlima dari 0,28 s adalah 56 ms, jadi 50 ms memenuhi keduanya. S36 juga penting: enclosure tertutup rapat naik sekitar 29 K, dan dengan ventilasi saja masih sekitar 18 K, di atas batas 15 K. Karena itu, kipas harus ikut membuang udara keluar.
+
+- **Mengapa laju gas hanya diuji 100–103%?** Karena bagian itulah yang punya optimum acuan di model. Kondisi overload 110% diuji terpisah di S42.
+- **Bila batas dilanggar saat ada injeksi gangguan, apakah alatnya gagal?** Tidak. Saat ada injeksi, pelanggaran itu adalah hasil ukur tentang struktur kendali yang diuji.
+
+## Slide 58. Prosedur verifikasi spesifikasi
+
+**Setiap spesifikasi punya prosedur, alat ukur, batas lulus, dan jumlah percobaan sendiri.**
+
+Spesifikasi waktu diuji selama 1 jam dengan logic analyzer. Mengapa 1 jam? Pada 10 Hz, satu jam berisi 36.000 frame, sehingga kejadian yang jarang pun punya kesempatan muncul. Saluran analog diuji di 11 titik dari 0 sampai 100% rentang dengan multimeter, lalu nilai yang dikirim dibandingkan dengan nilai yang dibaca.
+
+- **Bagaimana masuk BACKUP diuji?** Ada tiga penyebab: kabel putus, frame rusak, dan frame terlambat. Masing-masing diuji 30 kali, dan semuanya harus di bawah batas.
+- **Apakah semua uji ini sudah dijalankan?** Belum. Slide ini adalah prosedur untuk B500.
+
+## Slide 59. Prosedur verifikasi spesifikasi
+
+**Spesifikasi yang bergantung pada orang dan kejadian acak diuji berkali-kali, bukan sekali.**
+
+Pindah daerah diuji 10 kali, pindah mode 30 kali tiap arah, dan nyala dari mati 10 kali. Semua percobaan harus lulus, jadi rata-rata yang bagus saja tidak cukup. Untuk perpindahan keliru, alat dijalankan 8 jam di titik dekat batas daerah, karena di situlah noise paling mudah memicu kesalahan.
+
+- **Bagaimana indeks kinerja diperiksa?** Steady-state error, overshoot, dan J dihitung ulang dari log dengan skrip terpisah, lalu dibandingkan dengan angka di alat.
+- **Siapa yang menguji S28?** Tiga orang luar tim yang mengikuti kartu petunjuk, dan ketiganya harus selesai di bawah batas.
+
+## Slide 60. Prosedur verifikasi spesifikasi
+
+**Model kilang diuji terpisah dari perangkat kerasnya supaya sumber error-nya jelas.**
+
+Untuk S37, 10 titik gangguan dijalankan dan nilai steady state-nya dibandingkan dengan titik acuan. Untuk S38, delapan loop diuji step dalam keadaan terbuka, lalu dicocokkan dengan model orde-1 dan waktu tunda. Apakah Δt 50 ms cukup halus? Hitungannya diulang dengan Δt 25 dan 12,5 ms, dan selisih CV-nya harus paling besar 0,5% rentang.
+
+- **Mengapa delapan loop, bukan lima?** Lima loop suhu ada di pengendali, sedangkan tiga loop tekanan ada di board kilang. Dinamika semuanya perlu diperiksa.
+- **Bagaimana pelanggaran batas dihitung?** Setiap sampel 10 Hz diperiksa pada 3 skenario yang masing-masing berjalan 30 menit. Jumlah pelanggarannya harus nol.
+
+## Slide 61. Analisis mode kegagalan (DFMEA)
+
+**Kegagalan yang paling berbahaya adalah yang datanya salah tetapi masih tampak wajar.**
+
+RPN adalah perkalian severity, occurrence, dan detection. Yang tertinggi, yaitu 144, adalah kabel AI putus tetapi bacaannya masih di dalam rentang. Mengapa berbahaya? Karena pengendali percaya pada nilai yang salah. Solusinya adalah resistor pull-up, supaya kabel putus terbaca sekitar 3,3 V, jelas di atas rentang 0 sampai 3,0 V. Perlu saya tekankan, RPN rendah bukan berarti aman. Salah sambung 19 V ke 5 V hanya bernilai 54, tetapi severity-nya 9, sehingga tetap ditangani.
+
+- **Dari mana nilai S, O, dan D?** Dari penilaian tim dengan skala 1 sampai 10. Nilainya ditinjau ulang setelah uji awal B400, saat sudah ada data.
+- **Bagaimana mencegah konfigurasi yang salah ikut diuji?** Hash konfigurasi tampil di layar, dan AUTO ditolak bila hash kedua board berbeda.
+
+## Slide 62. Diagram blok rantai sinyal dan hitungan panas
+
+**Satu nilai dari model menjadi tegangan di DAC, melewati kabel dan filter, lalu kembali menjadi angka di ADC.**
+
+Jalurnya adalah MCP4725, buffer op-amp, kabel 1 m, filter RC, lalu ADS1115. Untuk perintah, arahnya dibalik. Bias ditambahkan setelah DAC oleh op-amp penjumlah dengan pembagi resistor tetap, sehingga besarnya selalu sama. Karena tidak ada catu negatif, bias negatif diuji pada sinyal minimal 0,15 V. Kedua ground bertemu di satu titik saja, yaitu star ground, supaya tidak ada ground loop. Bagian analog dan digital juga dipisah di PCB.
+
+- **Mengapa pull-up kabel putus perlu diubah?** Dengan nilai awal B300, tegangan baru mencapai ambang setelah sekitar 1,8 sampai 2,4 s, padahal S06 meminta 300 ms. Usulannya ada di slide 104.
+- **Mengapa h konveksi diambil 5,5 W/m²K?** Itu nilai lazim untuk konveksi alami. Kebenarannya diperiksa lewat uji S36.
+
+## Slide 63. Enclosure, panel depan, dan ventilasi
+
+**Enclosure disusun mengikuti arah udara: masuk dari bawah, melewati board yang panas, lalu keluar di atas.**
+
+Warna biru adalah udara masuk, sedangkan merah adalah udara keluar. Jetson, sumber panas terbesar, berada di sisi udara keluar. PCB ADC dan DAC diletakkan 29 mm darinya supaya tetap dingin. Lubang masuk dan keluar masing-masing 180 buah, atau 35,3 cm². Apakah itu cukup? Belum bila hanya mengandalkan konveksi alami, karena kenaikannya sekitar 18 K dan batasnya 15 K. Karena itu, kipas board kilang harus membantu mendorong udara. Rotary knob dan soket USB-A belum digambar, karena ditambahkan setelah B300.
+
+- **Mengapa ruang di atas board harus 15 mm?** Supaya kipas Jetson bisa mengisap udara dengan leluasa. Rancangannya menyediakan sekitar 33 mm.
+- **Bagaimana mencegah kabel tertukar?** Jenis konektornya berbeda: barrel untuk 19 V, USB-C untuk 5 V, lalu konektor analog dan UART terpisah.
+
+## Slide 64. Alur data kilang dan pembanding alat uji
+
+**Alat ini meniru susunan kilang: instrumen diganti board kilang, sedangkan DCS diganti board pengendali.**
+
+Di kilang, transmitter mengirim sinyal 4–20 mA, HART, atau fieldbus ke DCS. Di alat ini, board kilang mengirim sinyal ukur ke board pengendali. Prinsip ini juga dipakai pada FAT dan simulator pelatihan operator: kilangnya virtual, pengendalinya sungguhan. Lalu apa yang tidak ada pada pembanding lain? Simulasi PC tidak membawa error ADC, kabel, dan jitter. Rig HIL komersial bisa, tetapi di luar anggaran tunai. PLC gugur di anggaran dan terbatas untuk menjalankan c = Hy.
+
+- **Apakah alat ini yang pertama?** Tidak kami klaim. Dari pembanding yang kami periksa, tidak ada yang menguji struktur SOC kilang MFC di perangkat fisik dengan anggaran TA, tetapi penelusuran kami terbatas.
+- **Apa keterbatasan alat ini?** Ini prototipe TA dengan empat saluran ukur analog dan dua saluran perintah analog, sehingga sinyal lain lewat link digital.
+
+## Slide 65. Jam kerja dan kurva S
+
+**Porsi terbesar pengembangan adalah membuat prototipe, lalu memverifikasinya.**
+
+Yang dihitung di sini adalah jam kerja menurut WBS, bukan uang yang dibelanjakan. Dari 720 jam, prototipe memakai 315 jam, sedangkan verifikasi dan validasi 180 jam. Mengapa verifikasinya besar? Karena nilai alat uji terletak pada hasil ukurnya yang bisa dipercaya. Aliran nilainya dua arah: tim memberi alat, log, dan indeks kinerja kepada pengguna, lalu pengguna memberi struktur kendali dan umpan balik. Prodi menyediakan ruang dan alat ukur.
+
+- **B300 menyebut Rp37,41 juta. Itu apa?** Itu total sumber daya pengembangan dari B100, termasuk jam kerja tim dan board yang dinilai dalam rupiah. Yang benar-benar dibelanjakan hanya anggaran tunai, Rp1.247.500 di B300. Karena jam kerja tidak dibayar, slide ini hanya menampilkan jamnya.
+
+## Slide 66. Susunan frame data UART (ICD)
+
+**Setiap frame membawa cukup informasi untuk memeriksa apakah datanya utuh, urut, dan masih baru.**
+
+Frame dibuka dengan 0xAA 0x55, seperti tanda mulai. Setelah itu ada nomor urut, jenis, panjang, data, dan CRC. Untuk apa nomor urut? Kalau nomornya berulang, frame ditolak. Kalau nomornya melompat, berarti ada frame yang hilang. CRC memeriksa apakah isi frame rusak di perjalanan. Urutan byte data adalah little-endian, yaitu byte terkecil dikirim lebih dulu. TX dan RX terpisah, sehingga kedua board bisa mengirim bersamaan. Beban tiap arah hanya sekitar 3% pada 10 Hz.
+
+- **Apakah CRC memperbaiki data yang rusak?** Tidak. CRC hanya mendeteksi, lalu frame yang rusak dibuang. Bila data valid terakhir berumur lebih dari 200 ms, alat masuk BACKUP.
+- **Mengapa tidak memakai RS-485?** Kabelnya hanya 1 m dan kedua board berbagi star ground, jadi UART TTL 3,3 V cukup. RS-485 cocok untuk kabel yang lebih panjang.
+
+## Slide 67. Dokumen, bimbingan, dan lisensi
+
+**Dokumen, bimbingan, dan perangkat lunak dicatat supaya asal setiap keputusan bisa ditelusuri.**
+
+Alurnya: B100 menentukan masalah dan batasan, B200 menerjemahkannya menjadi spesifikasi, lalu B300 merinci desain dua board. Ketiganya sudah ditandatangani. Perangkat lunak yang dipakai bersifat open source, yaitu CasADi, IPOPT, dan ESP-IDF dengan FreeRTOS. Setiap uji nantinya punya manifest rilis: versi program, model, firmware, skematik, log, dan checksum. Jadi, kalau hasil uji dipertanyakan, kita tahu persis versi mana yang dipakai. Nilai rancangan, hasil hitungan, dan hasil ukur selalu ditulis terpisah.
+
+- **Mengapa lisensi perlu dicatat?** Karena setiap lisensi punya syarat pemakaian. Mencatatnya sejak awal memudahkan bila alat ini dibagikan ke peneliti lain.
+- **Apa bedanya manifest dan hash konfigurasi?** Hash menandai satu file konfigurasi, sedangkan manifest mencatat seluruh versi yang dipakai pada satu uji.
+
+## Slide 68. Daftar singkatan
+
+**Slide ini dipakai saat ada singkatan yang ditanyakan.**
+
+Yang paling sering tertukar adalah CV dan MV. CV adalah variabel yang sengaja dikendalikan, sedangkan MV adalah variabel yang diubah oleh pengendali. Lalu AI dan AO: AI adalah input analog, sedangkan AO adalah output analog. c adalah skor gabungan pengukuran saat ini, sedangkan cs adalah setpoint untuk skor itu. J adalah biaya operasi, sedangkan J* adalah biaya terendah menurut model. PoC di presentasi ini berarti simulasi, bukan perangkat keras.
+
+- **Apa beda PR, LR, dan SR?** Ketiganya adalah siklus pendingin. PR mendinginkan paling awal, LR mencairkan, dan SR mendinginkan paling akhir sampai suhu LNG tercapai.
+
+## Slide 69. Referensi
+
+**Kelompok pertama berisi dasar optimasi dan kendali proses.**
+
+Rujukan [1] adalah dasar SOC, sedangkan [4] adalah metode yang kami pakai untuk menghitung H. Buka slide ini hanya bila dosen menanyakan asal sebuah klaim, lalu sebutkan nomor rujukannya.
+
+- **Rujukan mana yang paling penting untuk SOC?** Rujukan [1] untuk konsepnya dan [4] untuk cara menghitung matriks H.
+
+## Slide 70. Referensi
+
+**Kelompok kedua berisi rujukan kilang LNG dan siklus pendingin.**
+
+Rujukan [22] dan [23] membahas siklus MFC dan komposisi refrigeran. Rujukan [26] adalah brosur pemasok yang memuat kapasitas Hammerfest. Angka dari sumber publik dipakai untuk memeriksa skala model, bukan untuk kalibrasi.
+
+- **Apakah ada data operasi kilang yang dipakai?** Tidak. Yang dipakai adalah literatur publik dan model tim.
+
+## Slide 71. Referensi
+
+**Kelompok terakhir berisi pedoman, datasheet, dan sumber harga.**
+
+Datasheet [47] adalah ADC ADS1115 dan [48] adalah DAC MCP4725. Keduanya menjadi dasar anggaran error di slide 21. Pedoman TA ada di [41].
+
+- **Apakah angka datasheet sama dengan hasil ukur?** Tidak. Datasheet memberi batas dari pabrik, sedangkan error alat kami baru diketahui setelah diukur pada uji satu kanal.
+
+## Slide 72. Tempat membeli komponen
+
+**Semua komponen tersedia di toko Indonesia, dan anggaran tunainya masih di bawah Rp1,5 juta.**
+
+Subtotal Rp1.286.172 berasal dari harga kali jumlah, ditambah bahan kecil sekitar Rp211.700. Dengan kontingensi 10%, anggaran tunainya menjadi Rp1.414.789. Bila rotary encoder dan kabel USB-A ikut dihitung, nilainya Rp1.479.689. Harga dibaca pada 30 Desember 2026 dan 2 Januari 2027, tanpa potongan kupon, sehingga bisa berubah. Modul ADC, DAC, dan OLED di toko lokal umumnya tanpa merek. Karena itu, tiap modul diperiksa dulu sebelum dipasang.
+
+- **Mengapa Jetson tidak masuk anggaran tunai?** Karena Jetson dan ESP32 sudah tersedia, jadi tidak perlu dibeli. Harganya tetap ditampilkan supaya nilai alat seluruhnya terlihat.
+- **Bagaimana bila modulnya palsu atau tidak akurat?** Setiap modul diuji dengan prosedur S07 pada 11 titik. Modul yang melewati batas error tidak dipakai.
+
+## Slide 73. Dasar bentuk produk
+
+**Produk TA ini harus punya perangkat keras, dan yang diuji adalah sistem kendalinya.**
+
+Mengapa bentuknya test bench, bukan simulasi saja? Karena Pedoman meminta perancangan perangkat keras, dan setidaknya bukan software murni di PC. Kilangnya cukup dimodelkan, sedangkan pengendalinya harus fisik. PPA memberi contoh yang mirip, yaitu alat eksperimen untuk kartu jaringan Intel. Pada contoh itu, yang belum diketahui adalah pengaruh lingkungan ekstrem. Pada alat kami, yang belum diketahui adalah pengaruh perangkat kendali fisik terhadap kinerja kendali. Produknya sama-sama alat dan prosedur uji.
+
+- **Apakah HIL sudah ditentukan dari awal?** Tidak. HIL adalah hasil pemilihan arsitektur di slide 15, setelah syarat dari Pedoman diterapkan.
+- **Siapa pengguna alat ini?** Peneliti yang merancang struktur kendali. Pedoman juga menyebut bahwa peneliti dapat menjadi user dari testbed.
+
+## Slide 74. Perjalanan satu sinyal antarmodul
+
+**Nilai sebenarnya ada di model, sedangkan pengendali hanya melihat nilai yang terbaca.**
+
+Misalkan suhu LNG di model −155 °C. Rentang −165 sampai −145 °C dipetakan ke 0–3 V, jadi −155 °C menjadi 1,50 V, atau kode DAC 1862. Tegangan itu lewat panel gangguan, kabel, dan filter RC, lalu ADC mengubahnya kembali menjadi angka. Board pengendali membaca −155 °C ditambah error dari semua bagian tadi. Dari nilai itu, SOC menghitung setpoint baru, PI menghitung perintah kompresor, dan perintahnya kembali ke model lewat jalur yang sama. Dengan demikian, loop-nya tertutup.
+
+- **Apa beda model kilang dan SOC?** Model kilang meniru proses fisiknya: bila perintah berubah, suhu dan tekanannya ikut berubah. SOC adalah metode untuk memilih apa yang dikendalikan. Model ada di Jetson, sedangkan hitungan c = Hy ada di ESP32.
+- **Mengapa sebagian sinyal digital saja?** Empat sinyal ukur dengan pengaruh terbesar sudah cukup untuk melihat efek sinyal fisik. Sisanya lewat UART supaya jumlah DAC, ADC, dan kabelnya tetap masuk akal.
+- **Dari mana kode 1862?** 1,50 V dibagi 3,3 V, lalu dikali 4096 kode.
+
+## Slide 75. Dua sebab kilang menjauh dari optimum
+
+**Kilang menjauh dari optimum karena dua hal: setpoint-nya sudah tidak tepat, atau setpoint itu tidak benar-benar tercapai.**
+
+Setpoint error adalah selisih antara setpoint dan nilai optimum yang sebenarnya. Ini muncul karena gangguan menggeser optimum, sedangkan setpoint tetap. Implementation error adalah selisih antara nilai aktual dan setpoint. Isinya dua: error pengukuran, yaitu sensor salah membaca, dan error kendali, yaitu PI belum sampai ke setpoint. Aksi integral menghilangkan error kendali saat steady state, tetapi error pengukuran tetap ada. Karena itu, di alat uji, error pengukuran ditiru dengan noise, bias, dan kabel putus. Seluruh respons direkam, tidak hanya nilai akhirnya.
+
+- **Apakah kerugian dari kedua sebab bisa dijumlahkan?** Tidak langsung. Yang dijumlahkan adalah error pada c, sedangkan kerugian biaya dihitung dari error totalnya.
+- **Mengapa aksi integral tidak menghilangkan error pengukuran?** Karena PI hanya melihat nilai yang terukur. Kalau sensornya bergeser, PI membawa nilai terukur ke setpoint, tetapi nilai sebenarnya tetap meleset.
+
+## Slide 76. Derajat kebebasan dan komposisi
+
+**Komposisi refrigeran termasuk derajat kebebasan, tetapi berubahnya jauh lebih lambat daripada tekanan atau daya kompresor.**
+
+Derajat kebebasan adalah jumlah besaran independen yang masih bebas kita tentukan. Jensen dan Skogestad mencatat 26 variabel manipulasi pada siklus MFC, dan sembilan di antaranya adalah komposisi tiga refrigeran. Lalu mengapa sering dianggap tetap? Karena mengubah komposisi berarti menambah atau membuang refrigeran lewat sistem make-up, dan itu perlu waktu lebih panjang. Di proyek ini, jalur make-up itulah yang diatur oleh kendali rasio FF-1, FF-2, dan FF-3. Hasil simulasinya ada di slide 77.
+
+- **Apakah 26 itu sama dengan derajat kebebasan model kami?** Tidak. Angka 26 berasal dari makalah itu. Model kami memiliki 16 derajat kebebasan operasi, dan 12 di antaranya dipakai active constraint.
+- **Mengapa jumlah komposisinya sembilan?** Karena setiap refrigeran adalah campuran beberapa komponen, dan fraksinya selalu berjumlah satu. Jadi, satu fraksi di tiap campuran tidak bebas.
+
+## Slide 77. Pengaturan komposisi refrigeran
+
+**Mengubah komposisi baru menghemat biaya bila ada aliran dengan komponen yang tepat.**
+
+Ketiga aliran make-up di P&ID kaya metana. Kalau ditambahkan pada titik nominal, apakah biayanya turun? Tidak, perubahannya 0. Penghematan baru muncul bila fraksi ringan SR dibuang, yaitu 33,56 USD/jam, atau bila etana, propana, dan nitrogen bisa ditambahkan. Dengan sekali isi, penghematannya 163,25 USD/jam atau 0,90%. Perlu saya tekankan, ini skenario steady state yang berdiri sendiri, dengan sumber tambahan sebagai asumsi model. Biaya pengadaan, penyimpanan, dan pipa belum dikurangkan. Pada alat uji, board pengendali mengirim perintah rasio, lalu model menghitung dampaknya.
+
+- **Mengapa berbeda dengan 2,22% di B100?** Yang 2,22% adalah penurunan daya poros pada model yang lebih kecil. Yang 0,90% adalah penurunan biaya bahan bakar dan CO₂, jadi keduanya tidak dibandingkan langsung.
+- **Mengapa diisi terus-menerus lebih kecil hematnya?** Skenario itu menghemat 31,26 USD/jam, sedangkan skenario sekali isi mengabaikan kebocoran refrigeran. Karena itu, angka sekali isi jangan dibaca sebagai penghematan yang pasti.
+- **Apakah kerugian SOC sudah memasukkan komposisi yang berubah?** Belum. Kerugian SOC di slide 51 dihitung dengan komposisi tetap.
+
+## Slide 78. Kendali komposisi di kilang Sakhalin
+
+**Kilang Sakhalin menunjukkan bahwa komposisi refrigeran memang bisa diatur saat kilang beroperasi.**
+
+Nemov melaporkan kendali inventori refrigeran campuran di kilang LNG Sakhalin. Yang dipakai adalah MPC multivariabel, yaitu pengendali yang menghitung perintah dari prediksi ke depan, untuk mengatur make-up tiap komponen. Hasilnya, selama satu bulan setelah commissioning, komposisi berada di jendela target sekitar 98,5% dari waktu kerja pengendali. Lebar jendelanya rata-rata ±0,3 mol%. Kami tidak meniru metodenya. Kami memakai kendali rasio make-up, sedangkan contoh ini membuktikan bahwa mengatur komposisi saat operasi adalah praktik nyata di industri.
+
+- **Mengapa tidak memakai MPC seperti Sakhalin?** MPC memerlukan model dinamik dan optimasi di setiap siklus. Kendali rasio lebih sederhana dan mengikuti jalur make-up di P&ID.
+- **Apakah 98,5% itu hasil alat kami?** Bukan. Itu hasil yang dilaporkan di kilang Sakhalin.
+
+## Slide 79. Besar noise dan jumlah pengukuran
+
+**Besar noise menentukan pengukuran mana yang layak dipakai dan berapa jumlahnya.**
+
+Studi yang paling dekat adalah Verheyleweghen dan Jäschke, yaitu SOC pada kilang LNG dengan siklus pendingin bertingkat. Mereka memakai noise suhu 1 °C dan memilih delapan dari 49 calon pengukuran. Mengapa kami memakai 17? Karena himpunan kecil yang terbaik berubah ketika besar noise-nya berubah. Grafik mereka dan grafik kami punya pola yang sama: kerugian turun tajam di awal, lalu mendatar. Kurva mereka menekuk di sekitar tiga pengukuran, sedangkan kurva kami di sekitar enam.
+
+- **Bisakah kerugian kedua studi dibandingkan?** Tidak. Kilang, refrigeran, dan satuannya berbeda, jadi yang dibandingkan hanya bentuk kurvanya.
+- **Apakah lebih banyak pengukuran selalu lebih baik?** Secara perhitungan kerugiannya tidak naik, karena H bisa memberi bobot nol. Namun, manfaat tambahannya makin kecil, sedangkan biaya dan kerumitannya bertambah.
+
+## Slide 80. Pemilihan 17 pengukuran
+
+**Kami memakai 17 pengukuran supaya pilihannya tidak bergantung pada satu asumsi noise.**
+
+Ke-17 pengukuran terdiri dari 3 suhu gas, 7 tekanan, 4 laju alir, dan 3 suhu kompresor. Seluruh kombinasi dari 4 sampai 17 pengukuran dihitung. Hasilnya, enam pengukuran terbaik untuk noise studi LNG berbeda dengan enam terbaik untuk noise transmitter. Dengan 17 pengukuran, H yang menyesuaikan bobotnya. Misalkan tekanan tinggi SR tidak membantu, maka bobotnya nol. Kerugian rata-ratanya turun dari 4,36 menjadi 2,16 USD/jam pada noise studi LNG, dan dari 0,25 menjadi 0,18 pada noise transmitter.
+
+- **Apakah 17 jumlah minimum?** Bukan. Enam pengukuran pun sudah memberi kerugian kecil, tetapi pilihannya berubah mengikuti noise.
+- **Pengukuran mana yang penting?** Laju alir SR, misalnya. Tanpa pengukuran itu, kerugian pada noise studi LNG naik menjadi 7,61 USD/jam.
+- **Apakah hasil ini berlaku di semua kondisi?** Tidak. Ini analisis lokal di sekitar titik nominal.
+
+## Slide 81. Self-optimizing control
+
+**SOC memilih variabel yang dijaga konstan, supaya operasi tetap dekat optimum tanpa optimasi ulang.**
+
+SOC adalah metode perancangan struktur kendali, bukan algoritma pengendali seperti PI. Mengapa pengukurannya digabung? Karena ada kemungkinan setiap pengukuran berubah saat terjadi gangguan, tetapi kombinasi tertentu justru relatif konstan pada kondisi optimum. H adalah matriks bobotnya, sedangkan c adalah hasil gabungannya. Board pengendali menghitung c = Hy tiap 1 s dengan H berukuran 4 × 17, lalu PI menjaga c pada cs. Baik H maupun cs dihitung sebelum operasi. Dengan demikian, operasi yang dihasilkan adalah near-optimal, bukan dijamin 100% optimal.
+
+- **Bagaimana H dihitung?** Dengan rumus Alstad dkk. Rumus itu menekan kerugian akibat gangguan dan error pengukuran sekaligus, jadi H tidak dipilih dengan coba-coba.
+- **Mengapa H punya 4 baris dan 17 kolom?** Jumlah baris mengikuti derajat kebebasan yang tersisa, yaitu 4 di R1. Jumlah kolom mengikuti jumlah pengukuran.
+- **Apakah pengendali tahu nilai c yang optimal?** Tidak. Pengendali hanya tahu c dan cs, karena tidak menjalankan optimasi ekonomi saat operasi.
+
+## Slide 82. Dari mana matriks H berasal
+
+**H dihitung offline dari tiga hal: pengaruh gangguan, besar noise, dan pengaruh perintah.**
+
+F adalah pergeseran nilai y yang optimum ketika gangguan berubah. Gʸ adalah perubahan y ketika perintah berubah. Wd dan Wn adalah besar gangguan dan besar noise. Dari ketiganya, H dipilih supaya kerugiannya paling kecil. Kata kunci: HF mendekati nol, tetapi HGʸ tidak boleh nol. Artinya, c hampir tidak terpengaruh oleh gangguan, tetapi masih bisa digerakkan oleh perintah. Oleh karena itu, setpoint c bisa dibuat tetap.
+
+- **Bagaimana noise memengaruhi H?** Pengukuran yang noise-nya besar mendapat bobot lebih kecil. Karena itu, kombinasi enam pengukuran terbaik berubah ketika asumsi noise-nya berubah.
+- **Apakah H dihitung di ESP32?** Tidak. H dihitung offline, lalu dimuat lewat file konfigurasi. ESP32 hanya mengalikan H dengan y.
+- **Mengapa HF tidak persis nol?** Karena noise ikut diperhitungkan. Bila HF dipaksa nol, pengukuran yang noise-nya besar bisa mendapat bobot besar.
+
+## Slide 83. Tugas 12 perintah dan pasangannya
+
+**Dua belas perintah terbagi menjadi lima, tiga, dan empat.**
+
+Lima perintah dipakai loop PI untuk menjaga suhu LNG dan empat superheat. Superheat dijaga supaya refrigeran yang masuk ke kompresor berupa uap, karena cairan dapat merusak kompresor. Tiga perintah menjaga batas yang aktif, yaitu daya motor LR, tekanan kondensor PR, dan tekanan keluar SR. Sisanya empat perintah, dan inilah yang dipakai SOC. Di daerah R2, satu batas lagi aktif, sehingga sisa derajat kebebasannya tiga.
+
+- **Mengapa c2 dipasangkan dengan kompresor PR1?** Karena RGA-nya 0,52, lebih besar daripada 0,48 bila ditukar. Untuk c3 pilihannya lebih jelas, yaitu 0,80 dibanding 0,20.
+- **Bukankah 0,52 berarti interaksinya kuat?** Ya. Karena itu, c2 dan c3 diuji bersama di B400. Bila interaksinya terlalu besar, kecepatan kedua loop dibedakan atau dipakai decoupling.
+- **Apakah pasangan ini ada di B300?** Lima loop PI ada di B300. Pasangan untuk c adalah analisis tambahan setelah dokumen dikumpulkan, dan masih hasil perhitungan steady state.
+
+## Slide 84. Lapisan kendali
+
+**SOC menentukan apa yang dijaga, sedangkan PI yang menjaganya, dan keduanya bekerja pada kecepatan berbeda.**
+
+Susunannya bertingkat. Paling bawah adalah tiga loop tekanan yang paling cepat, dan letaknya di board kilang. Di atasnya ada lima loop PI, yaitu kendali regulatory, tiap 100 ms. Paling atas adalah lapisan c = Hy, yaitu kendali supervisory, tiap 1 s. Mengapa harus dipisah? Karena kalau lapisan atas mengubah setpoint sebelum lapisan bawah selesai mengejar, keduanya saling mengganggu. Skogestad menganjurkan lapisan atas 4 sampai 10 kali lebih lambat, dan yang dimaksud adalah konstanta waktu loop tertutupnya.
+
+- **Apakah 1 s dan 100 ms sudah memenuhi anjuran itu?** Belum tentu. Keduanya hanya jadwal hitung. Jarak konstanta waktunya baru diukur di B400.
+- **Di mana selector berada?** Di lapisan PI. Selector adalah mekanisme yang memilih satu dari beberapa perintah untuk aktuator yang sama, misalnya saat batas lain lebih penting.
+
+## Slide 85. Daerah batas aktif
+
+**Ketika gangguan berubah, batas yang aktif bisa berubah, sehingga struktur kendalinya mungkin ikut berubah.**
+
+Active constraint adalah batas yang nilainya tepat tercapai. Misalkan batas suhu LNG −155 °C. Pada −155 °C batasnya aktif, pada −158 °C tidak aktif, dan pada −154 °C dilanggar. Setiap batas aktif memakai satu derajat kebebasan. Di R1, tersisa empat derajat kebebasan, sedangkan di R2 tersisa tiga. Karena itu, kondisi gangguan dibagi menjadi daerah. Dari 33 kasus, 20 berada di R1 dan 3 di R2. Sepuluh kasus tidak diklasifikasikan karena tidak punya optimum acuan.
+
+- **Apakah batas yang tidak aktif boleh diabaikan?** Tidak. Batas itu bisa menjadi aktif ketika ada gangguan, sehingga tetap harus dipantau.
+- **Mengapa optimizer memilih tepat di batas suhu?** Karena mendinginkan LNG lebih dingin dari yang diminta hanya menambah kerja kompresor. Namun, tidak semua batas harus aktif pada optimum.
+
+## Slide 86. Rancangan perpindahan daerah operasi
+
+**Pindah daerah dibuat sengaja hati-hati supaya noise tidak membuat pengendali bolak-balik.**
+
+Bagaimana alat tahu harus pindah? Laju gas umpan dibandingkan dengan garis batas yang bergantung pada suhu air laut. Ambang masuk dan keluarnya berbeda, dan tiga sampel berturut-turut harus memenuhi syarat. Karena itu, ada konfirmasi 2 s sebelum eksekusi, dengan batas total 3 s. Saat pindah, H dan cs ikut berganti, lalu integrator PI dihitung ulang supaya perintah tidak melonjak. Perlu saya tekankan, bila susunan fasa di model dihitung ulang, batas aktif R2 kembali sama dengan R1, dan beda biayanya kurang dari 0,2 USD/jam.
+
+- **Kalau begitu, apakah R2 masih perlu?** Itu yang diperiksa pertama di B400. Bila satu H cukup, fungsi pindah daerah tetap diuji dengan dua konfigurasi buatan untuk memeriksa logikanya.
+- **Mengapa tiga sampel hanya 2 s?** Sampelnya tiap 1 s, dan dihitung dari sampel pertama. Jarak dari sampel pertama ke sampel ketiga adalah 2 s.
+- **Kapan R2 muncul?** Pada laju gas −3% dan air laut +3 K. Kondisi itu berada di luar rentang uji laju gas 100–103%.
+
+## Slide 87. Perbandingan metode kendali
+
+**SOC dipilih karena hitungan beratnya selesai sebelum operasi, sehingga cukup dijalankan mikrokontroler.**
+
+Semua metode di tabel ini punya tujuan yang mirip, yaitu operasi yang ekonomis. Bedanya, kapan optimasinya dihitung? RTO menghitung ulang setpoint saat operasi, tetapi harus menunggu steady state. MPC menghitung prediksi di setiap siklus. Tabel setpoint sederhana, tetapi hanya merespons gangguan yang menjadi indeksnya. Dengan SOC, ESP32 hanya mengalikan matriks 4 × 17 lalu menjalankan PI. Konsekuensinya, SOC hanya berlaku di sekitar titik rancangan, selama batas aktifnya sama.
+
+- **Kapan MPC lebih baik daripada SOC?** Bila batas aktifnya sering berubah atau interaksi antarloop kuat. Karena itu, MPC tetap pembanding yang wajar.
+- **Apakah SOC pasti lebih baik daripada RTO?** Tidak. SOC menerima sedikit kerugian sebagai ganti hitungan yang lebih sederhana.
+
+## Slide 88. RTO, MPC, dan reinforcement learning
+
+**RTO, MPC, dan reinforcement learning tetap berguna, tetapi masing-masing menuntut hal yang belum tersedia di proyek ini.**
+
+RTO adalah optimasi yang menghitung ulang setpoint saat kilang beroperasi. Kendalanya, RTO menunggu steady state sebelum memperbarui modelnya. Menurut Skogestad, manfaat RTO kecil bila batas aktif tidak berubah dan variabel SOC-nya bagus. Lalu kapan MPC dianjurkan? Saat batas aktifnya dapat berubah. Economic MPC menuntut model dinamik yang akurat di beberapa skala waktu, sedangkan model dinamik kami masih perlu disesuaikan. Reinforcement learning memerlukan data yang sangat banyak, dan belajar langsung di proses nyata berisiko.
+
+- **Apakah Anda menolak RTO?** Tidak. Kesimpulan bahwa manfaatnya kecil hanya berlaku bila batas aktifnya tetap. Karena itu, perpindahan daerah kami periksa terpisah di slide 86.
+- **Bisakah alat uji ini menguji MPC?** Susunan alatnya tidak melarang, tetapi programnya belum dirancang untuk itu. Konfigurasi yang didukung adalah c = Hy dan PI.
+
+## Slide 89. Aturan penyetelan PI
+
+**Dengan SIMC, hanya satu parameter yang kita pilih sendiri, yaitu τc.**
+
+Kita menggunakan PI untuk menjalankan struktur kendali SOC. Parameternya dihitung dari gain, konstanta waktu τ₁, dan waktu tunda θ. Satu-satunya pilihan kita adalah τc, yaitu seberapa cepat respons yang diinginkan. Kalau τc kecil, respons cepat tetapi mudah berosilasi. Kalau τc besar, respons lambat tetapi lebih tahan terhadap error model. Skogestad menganjurkan τc = θ sebagai kompromi. Di alat uji, rantai sinyal menambah tunda 0,13 s, sehingga yang dipakai adalah θ + 0,13 s.
+
+- **Mengapa PI, bukan PID?** PI sudah menghilangkan error saat steady state. Aksi derivatif menanggapi perubahan cepat, sehingga noise ikut diperkuat.
+- **Apa akibatnya bila tunda 0,13 s diabaikan?** PI disetel untuk proses yang dianggap lebih cepat dari kenyataannya, sehingga overshoot dan osilasi lebih mudah muncul.
+
+## Slide 90. Respons suhu LNG pada simulasi
+
+**Pada simulasi, suhu LNG mencapai setpoint, tetapi perlu waktu lama untuk benar-benar mendatar.**
+
+Setpoint diturunkan 1 K. Suhu mencapai 90% perubahan dalam 21 s dan masuk ±0,05 K setelah 92 s. Mengapa settling time 2% sampai sekitar 311 s? Karena ada overshoot kecil, 2,6%, yang kembali dengan lambat. Saat gas umpan naik 3%, suhu hanya menyimpang 0,15 K, lalu kembali dalam 74 s. Penyetelannya masih nilai awal. Perlu saya tekankan, ini simulasi satu loop tanpa noise saluran analog dan tanpa perangkat keras. Studi kilang LNG kecil oleh He dan Ju juga melaporkan suhu kembali dalam beberapa menit, tetapi waktunya tidak kami bandingkan langsung.
+
+- **Apakah 311 s terlalu lama?** Batasnya bukan detik. S15 membandingkan settling time alat dengan simulasi acuan yang disetel sama. Meski begitu, PI tetap disetel ulang di B400.
+- **Mengapa tidak dibandingkan langsung dengan He dan Ju?** Skala kilangnya berbeda, dan konstanta waktu model dinamik kami masih disesuaikan.
+
+## Slide 91. Pemeriksaan model proses
+
+**Hitungan modelnya konsisten, tetapi dinamikanya masih harus disesuaikan sebelum pengendali disetel.**
+
+Ada dua pertanyaan. Pertama, apakah hitungannya benar? Neraca energinya hanya selisih 0,29 kW dari 270 MW, dan 30 titik awal acak menuju optimum yang sama. Kedua, apakah mirip acuan luar? Siklus dua tingkat dari tesis NTNU cocok. Kasus MFC Jensen dan Skogestad belum memenuhi batas 1%, karena selisihnya −3,2% dan +2,4%. Saya sampaikan apa adanya. Lima loop di model dinamik juga masih 6 sampai 67 kali lebih cepat daripada model proses. Karena itu, konstanta waktunya disesuaikan lebih dulu di B400.
+
+- **Bagaimana model dipercaya tanpa data kilang?** Model tidak dikalibrasi ke data lapangan, karena datanya tidak tersedia. Alat membandingkan dua uji pada model yang sama, sehingga kesalahan yang sama berkurang pengaruhnya.
+- **Mengapa kasus MFC belum cocok?** Basis feed, komposisi, dan efisiensinya belum sepenuhnya sama. Hitungan 10,55 MW bahkan memuat persilangan suhu, jadi tidak layak secara fisik. Kasus ini dihitung ulang di B400.
+- **Apakah densitas cairan yang meleset 12% memengaruhi biaya?** Tidak. Densitas cairan tidak dipakai untuk menghitung biaya.
+
+## Slide 92. Acuan pemeriksaan model
+
+**Model diperiksa dengan angka dari pustaka, sedangkan data lapangan Hammerfest memang tidak dipublikasikan.**
+
+Cara pertama adalah menghitung ulang kasus yang sudah ada jawabannya. Tesis Verheyleweghen mencantumkan COP 1,342 dan 1,629. Program kami memperoleh 1,3419 dan 1,6290. Cara kedua adalah face validation, yaitu ahli menilai apakah model masuk akal, dan ini masih direncanakan. Bagaimana bila data ukur tersedia? Contohnya unit Mini-LNG yang dilaporkan Nekså dkk., dengan hasil simulasi yang dibandingkan dengan pengukuran. Pemeriksaan seperti itu memerlukan suhu, tekanan, dan laju alir di titik yang sama.
+
+- **Apakah kecocokan COP membuktikan model Hammerfest benar?** Tidak. Itu membuktikan program kami bisa mengulang siklus dua tingkat dari tesis. Model Hammerfest-nya diperiksa lewat cara lain di slide 91.
+- **Apa itu COP?** COP adalah perbandingan kalor yang dipindahkan terhadap kerja kompresor. Makin besar nilainya, makin hemat siklusnya.
+
+## Slide 93. Data publik kilang Hammerfest
+
+**Brosur Linde cukup untuk memeriksa skala model, tetapi tidak cukup untuk kalibrasi.**
+
+Apa yang kita tahu dari sumber publik? Kapasitasnya 4,3 juta ton LNG per tahun, pendinginannya langsung dengan air laut, dan konsumsi energinya 243 kWh per ton LNG. Dari simulasi, daya poros tiga siklus pendingin adalah 139,52 MW. Jadi, kita bisa memeriksa apakah ukurannya sewajarnya kilang sebesar itu. Namun, brosur tidak memuat suhu, tekanan, atau laju alir tiap aliran. Karena itu, kata yang tepat adalah pemeriksaan skala, bukan kalibrasi.
+
+- **Apa beda kalibrasi dan pemeriksaan skala?** Kalibrasi menyesuaikan parameter model dengan data ukur. Pemeriksaan skala hanya melihat apakah besar angkanya masuk akal.
+- **Mengapa tidak meminta data ke operator?** Data operasi kilang tidak tersedia untuk proyek ini, sehingga model memakai literatur publik dan P&ID yang digambar ulang.
+
+## Slide 94. Air laut pendingin
+
+**Rentang 6–9 °C adalah skenario uji, bukan catatan suhu laut Hammerfest.**
+
+Air pendingin diambil dari kedalaman 80 m di dekat Melkøya. Rian dkk. memakai 4 °C, yang hampir tetap sepanjang tahun pada kedalaman 50 sampai 100 m. Lalu mengapa kami menguji 6 sampai 9 °C? Karena batas bawahnya mengikuti titik yang punya optimum acuan di model proses. Air laut yang lebih hangat membuat refrigeran lebih sulit melepas panas, sehingga kompresor bekerja lebih berat. Jadi, rentang ini dipakai untuk menguji respons kendali. Perubahan suhu di kilang dapat lebih kecil dari rentang ini.
+
+- **Apakah skenario ini realistis?** Sebagai uji, ya, karena rentangnya sengaja memberi gangguan yang jelas. Namun, kami tidak mengklaim bahwa suhu di kilang berubah sebesar itu.
+- **Mengapa tidak memakai 4 °C?** Karena di model kami, rentang yang punya optimum acuan mulai dari 6 °C. Tanpa acuan, kerugiannya tidak bisa dihitung.
+
+## Slide 95. Asal angka latar
+
+**Setiap angka latar punya asal yang jelas: sumber publik, simulasi, atau asumsi yang ditetapkan.**
+
+Misalkan dosen bertanya, angka ini dari mana? Kapasitas berasal dari brosur Linde. Daya motor 65, 32, dan 65 MW berasal dari data pemasok motor. Daya poros 139,52 MW berasal dari simulasi. Harga gas 9 USD/MMBtu dan harga CO₂ 86,69 EUR/ton ditetapkan untuk perhitungan. Seberapa peka hasilnya? Naik 1 USD/MMBtu menambah 1.296 USD/jam, sedangkan naik 1 EUR/ton menambah 75,6 USD/jam. Namun, harga tidak menentukan lulus atau tidaknya alat uji.
+
+- **Mengapa kerugian ekonomi bukan spesifikasi?** Karena besarnya ikut berubah bersama harga bahan bakar dan emisi. Alat uji dinilai dari ketelitian dan waktunya, bukan dari harga gas.
+- **Mengapa memakai dua tingkat error suhu?** Untuk analisis sensitivitas. Dengan 0,4 K, kerugian terburuknya 281,4 USD/jam, sedangkan dengan 0,6 K menjadi 417,2 USD/jam.
+
+## Slide 96. Instrumen ukur kompresor
+
+**Sepuluh dari 17 pengukuran memakai jenis sensor yang lazim ada di kompresor.**
+
+Pertanyaannya, apakah 17 pengukuran itu menuntut banyak sensor baru? Manual kompresor ulir Copeland menyebut empat transduser tekanan dan empat pembacaan suhu, termasuk di sisi isap dan sisi keluar. Di daftar kami, ada tujuh tekanan dan tiga suhu kompresor yang jenisnya sama. Pengukuran seperti ini lazim dipakai untuk kendali dan proteksi kompresor. Empat laju alir diperiksa terpisah. Perlu saya tekankan, ini contoh kompresor ulir tunggal. Daftar instrumen kompresor Hammerfest tidak dipublikasikan.
+
+- **Apakah ini membuktikan sensornya ada di Hammerfest?** Tidak. Ini hanya menunjukkan bahwa jenis pengukurannya lazim. Daftar instrumen kilangnya tidak tersedia.
+- **Apakah akurasi S07 diambil dari manual ini?** Tidak. Manualnya tidak mencantumkan akurasi sensor. S07 adalah nilai rancangan, dan perkiraan errornya dihitung dari datasheet komponen alat uji.
+
+## Slide 97. HIL pada sistem pendingin dan industri proses
+
+**Susunan model proses, I/O fisik, dan pengendali fisik sudah dipakai di penelitian dan industri.**
+
+HIL adalah metode pengujian dengan perangkat keras yang berinteraksi secara closed-loop dengan sistem yang disimulasikan secara real-time. Contoh yang paling mirip adalah Li dkk., yaitu refrigerator helium skala besar dengan PLC sungguhan. Contoh industrinya adalah Gao dkk., yang menghubungkan model kolom distilasi dengan DCS Siemens PCS 7. Apa bedanya dengan alat kami? Kami memakai dua embedded board di skala meja, dengan empat pengukuran dan dua perintah lewat sinyal analog. Jadi, metodenya punya landasan literatur, sedangkan ukurannya disesuaikan dengan kebutuhan riset SOC.
+
+- **Mengapa tidak memakai PLC seperti Li dkk.?** PLC melewati anggaran tunai, dan c = Hy lebih sulit dijalankan di PLC. Perbandingan lengkapnya ada di slide 53.
+- **Mana yang fisik dan mana yang virtual di alat kami?** Pengendali dan jalur sinyalnya fisik, sedangkan kilangnya virtual.
+
+## Slide 98. Selisih simulasi dan HIL
+
+**Perbedaan hasil HIL dan simulasi belum tentu berasal dari sinyal fisik, sehingga pembandingnya harus tepat.**
+
+Haggag dkk. menguji kendali pendingin udara dengan dua pengendali: satu menjalankan model, satu lagi menjalankan logika kendali. Suhu ruang pada HIL sedikit berbeda dari simulasi. Apa penyebabnya? Menurut penulis, solver numeriknya berbeda, perangkat lunaknya terbatas, dan model di HIL lebih sederhana. Pelajarannya untuk kami jelas. Kalau HIL hanya dibandingkan dengan simulasi PC, kita tidak tahu penyebab selisihnya. Oleh karena itu, pembanding utama kami adalah uji tanpa gangguan di perangkat yang sama.
+
+- **Lalu untuk apa simulasi acuan di S15?** Untuk melihat apakah alat secara keseluruhan memperlambat loop. Sementara itu, pengaruh satu gangguan dibaca dari selisih terhadap uji tanpa gangguan.
+- **Apakah solver di alat dan di simulasi acuan sama?** Ini yang harus dijaga saat B400, supaya selisih settling time tidak berasal dari solver.
+
+## Slide 99. Injeksi gangguan sinyal
+
+**Cara menilainya sederhana: jalankan tanpa gangguan, ulangi dengan gangguan, lalu bandingkan.**
+
+Short dkk. memakai cara ini pada jalur komunikasi. Kinerjanya dinyatakan dengan integral of squared error, atau ISE, yaitu jumlah kuadrat error sepanjang waktu. Kalau rasionya lebih dari 100%, artinya kinerja memburuk dibanding uji tanpa gangguan. Hasilnya 677,0% untuk metode pertama dan 319,1% untuk metode kedua, jadi metode kedua lebih tahan. Alat kami memakai pola yang sama, dan besar gangguannya diketahui. Bedanya, proses pada studi itu adalah servomotor, sehingga angkanya tidak berlaku untuk kilang LNG.
+
+- **Mengapa gangguannya harus diketahui besarnya?** Supaya sebab dan akibatnya bisa dihubungkan. Misalkan bias +2,5% menghasilkan kenaikan biaya tertentu, uji itu bisa diulang dengan besar yang sama.
+- **Apakah alat kami juga memakai ISE?** Respons utama kami adalah steady-state error, overshoot, settling time, dan pelanggaran batas.
+
+## Slide 100. Hubungan error sinyal dan suhu LNG
+
+**Error alat sekitar 0,02 K, jauh lebih kecil daripada error sensor 0,4 K yang ingin ditiru.**
+
+Cara membacanya: rentang 20 K dipetakan ke 3 V, jadi 1% adalah 30 mV atau 0,2 K. Ada dua error yang berbeda. Error 0,4 dan 0,6 K menggambarkan sensor di kilang. Error 3,24 mV adalah milik alat uji sendiri. Mengapa harus jauh berbeda? Supaya perubahan kinerja yang terlihat benar-benar berasal dari gangguan yang kita berikan. Misalkan bias disetel 2,5%, maka setara 0,5 K, tepat di antara 0,4 dan 0,6 K pada analisis kerugian. Angka 3,24 mV dihitung dari datasheet, belum diukur.
+
+- **Bagaimana bila kalibrasi tidak mengurangi INL?** Error alat menjadi 0,10 K. Itu masih di bawah batas S07, yaitu 0,2 K, dan di bawah 0,4 K.
+- **Kapan angka ini diukur?** Pada uji satu kanal di awal B400, dengan prosedur S07.
+
+## Slide 101. RGA: apa yang terjadi saat loop lain ikut bekerja
+
+**RGA menunjukkan perubahan pengaruh suatu perintah ketika loop lain ikut bekerja.**
+
+RGA adalah perbandingan gain suatu pasangan ketika loop lain terbuka terhadap gain-nya ketika loop lain tertutup. Misalkan RGA 0,50. Artinya, ketika loop lain bekerja, pengaruh perintah itu menjadi dua kali lipat, sehingga loop bisa terlalu agresif. RGA 1,00 berarti loop lain tidak berpengaruh. RGA 2,00 berarti pengaruhnya tinggal separuh. Kalau negatif, arah responsnya terbalik. Dengan demikian, kami memilih pasangan yang positif dan paling dekat dengan 1.
+
+- **Mengapa dua kompresor PR saling memengaruhi?** Karena keduanya bekerja pada aliran refrigeran siklus PR yang sama. Bila salah satunya berubah, laju alir dan tekanan di siklus itu ikut berubah.
+- **Apakah RGA sudah cukup?** Belum. RGA di sini hanya untuk steady state di satu titik operasi. Kestabilannya diperiksa di model dinamik pada B400.
+- **Apa itu indeks Niederlinski?** Syarat perlu kestabilan pasangan. Nilainya 1,93 untuk c dan 1,67 untuk PI, keduanya positif. Positif belum membuktikan stabil.
+
+## Slide 102. Perpindahan daerah
+
+**Saat batas aktif berubah, variabel yang dikendalikan berganti tanpa membuat perintah melonjak.**
+
+Selector adalah mekanisme yang memilih salah satu dari beberapa perintah kendali untuk satu aktuator. Krishnamoorthy dan Skogestad memakai selector untuk berganti variabel saat batas aktif berubah. Alat kami berbeda: daerahnya dipilih dari peta gangguan, sehingga petanya harus diperiksa di B400. Kata kunci berikutnya adalah konfirmasi dan dwell time. Konfirmasi adalah menunggu tiga sampel berturut-turut sebelum pindah, sedangkan dwell time adalah waktu minimum antara dua perpindahan. Supaya mulus, output pengendali baru disamakan dulu dengan perintah terakhir.
+
+- **Mengapa memakai peta, bukan selector saja?** Karena yang berganti adalah H dan cs sekaligus, bukan satu perintah saja. Konsekuensinya, peta yang salah membuat daerah yang dipilih ikut salah.
+- **Apa akibatnya bila perpindahannya tidak mulus?** Perintah kompresor atau valve bisa melonjak tiba-tiba. Batas lonjakannya 1% rentang.
+
+## Slide 103. Tabel setpoint
+
+**Tabel setpoint cocok bila gangguannya terukur, tetapi tabel tidak melihat hal di luar indeksnya.**
+
+Ham dkk. menghitung setpoint hemat energi untuk pendingin data center sebelum operasi. Hasilnya disimpan di tabel dengan dua indeks, yaitu beban dan suhu wet-bulb udara luar. Cara ini sederhana. Lalu mengapa kami tidak memakainya? Misalkan laju gas dan suhu air laut sama, tetapi komposisi gasnya berbeda. Tabel dua indeks tetap memberi setpoint yang sama. SOC dapat merespons, asalkan perubahan itu terlihat pada 17 pengukuran. Kata kunci: tabel membaca gangguan, sedangkan SOC membaca keadaan plant.
+
+- **Bukankah komposisi bisa ditambahkan sebagai indeks?** Bisa, tetapi komposisinya harus diukur, dan jumlah titik tabel bertambah cepat setiap kali indeks ditambah.
+- **Apakah SOC selalu menangkap perubahan komposisi?** Tidak selalu. Syaratnya, perubahan itu harus terlihat pada pengukuran yang dipakai.
+
+## Slide 104. Deteksi kabel analog putus
+
+**Nilai awal B300 terlalu lambat mendeteksi kabel putus, sehingga pull-up dan kapasitornya diperkecil di B400.**
+
+Saat kabel putus, pull-up menarik tegangan ke 3,3 V. Kalau tegangan melewati ambang, alat tahu kabelnya putus. Mengapa nilai B300 lambat? Karena resistor 100 kΩ harus mengisi kapasitor 10 µF, sehingga perlu 1,79 sampai 2,40 s. Usulannya 10 kΩ dan 1 µF, sehingga tegangan naik dalam 22 sampai 28 ms. Setelah ditambah giliran ADC, rerata 6 sampel, dan scan, BACKUP tercapai dalam 238 ms. Kondisi terburuknya 283 ms, dengan batas 300 ms. Angka ini hasil hitungan dan harus diuji sebelum PCB dipesan.
+
+- **Jadi, apakah B300 belum memenuhi S06?** Untuk kabel analog putus, belum. Untuk frame digital yang hilang, sudah. Kami menemukannya lewat hitungan dan sudah menyiapkan usulan perbaikannya.
+- **Apa yang terjadi selama tegangan naik?** Bacaannya masih tampak wajar. Karena itu, BACKUP menahan perintah dari sebelum kenaikan tersebut.
+- **Apakah semua kerusakan terdeteksi pull-up?** Tidak. Hubung singkat ke ground dan sinyal beku diperiksa lewat laju perubahan dan perbandingan dengan D1.
+
+## Slide 105. Dasar deteksi kabel putus
+
+**Nilai di luar rentang ukur dipakai sebagai tanda kerusakan, sama seperti prinsip 4–20 mA di industri.**
+
+Pada loop 4–20 mA, NAMUR NE43 memakai 3,8 sampai 20,5 mA untuk pengukuran. Di bawah 3,6 mA atau di atas 21 mA berarti ada kegagalan. Alat kami memakai prinsip yang sama pada tegangan: 0 sampai 3,0 V adalah pengukuran, sedangkan di atas 3,05 V berarti kabel putus. Apa konsekuensinya? Kapasitor yang lebih kecil menaikkan frekuensi batas filter dari 15,9 menjadi sekitar 159 Hz. Noise yang lolos lebih banyak, sehingga S07 harus diuji ulang.
+
+- **Apakah bias +5% bisa disangka kabel putus?** Bisa, bila sinyalnya di atas 2,90 V, karena bias 150 mV membawanya melewati 3,05 V. Jadi, uji bias dijalankan di bawah nilai itu.
+- **Apakah buffer sanggup mencapai 3,0 V?** Ya. Output MCP6002 dapat mencapai 25 mV dari catu, jadi pada catu 3,3 V masih ada ruang.
+
+## Slide 106. Output pada mode FAULT
+
+**Pada mode FAULT, uji dihentikan dan perintah tidak lagi ditahan.**
+
+Apa beda BACKUP dan FAULT? BACKUP menahan perintah terakhir paling lama 10 s, siapa tahu datanya kembali. Setelah itu, perintah lama sudah tidak sesuai dengan kondisi model. Karena itu, alat masuk FAULT: board kilang menghentikan model dan menolak perintah, lalu AO1 dan AO2 turun ke kode 0. D4, log, dan LED tetap berjalan supaya penyebab dan waktunya tercatat. Alat harus kembali ke INIT sebelum menerima konfigurasi lagi. Ini usulan rancangan B400.
+
+- **Bukankah perintah 0 berbahaya untuk kompresor?** Di alat ini tidak, karena modelnya sudah berhenti dan nilai 0 itu tidak dipakai. Yang dikendalikan hanya model, jadi tidak ada peralatan kilang yang ikut berhenti.
+- **Bagaimana bila ESP32 yang mati?** Board kilang mendeteksi bahwa frame berhenti datang, lalu berhenti sendiri.
+
+## Slide 107. Letak tiap error di saluran ukur
+
+**Dari 3,24 mV, sekitar 2,59 mV berasal dari DAC, terutama karena referensinya mengikuti tegangan 3,3 V.**
+
+DNL menjawab apakah tinggi suatu anak tangga sama dengan anak tangga lainnya. INL menjawab apakah posisi tangga menyimpang dari posisi ideal. Pada gambar, hanya satu anak tangga yang terlalu tinggi. Namun, semua anak tangga sesudahnya ikut bergeser, sehingga INL-nya tetap ada. Kalibrasi 11 titik mengoreksi penyimpangan di titik yang diukur. Drift VDD paling besar karena MCP4725 memakai catu 3,3 V sebagai referensi.
+
+- **Bagaimana kalau kalibrasi tidak mengurangi INL?** Error-nya menjadi 14,32 mV, atau 16,02 mV bila multimeter ikut dihitung, yaitu 0,53% rentang. Batas S07 30 mV, jadi masih lulus menurut hitungan.
+- **Apa itu drop ground?** Ground kedua board tidak persis sama karena ada arus di kabelnya. Dengan 84 mΩ dan 3 mA, bedanya 0,25 mV. Anggap saja lantai kedua ruangan berbeda tinggi, sehingga tinggi benda yang sama terbaca berbeda.
+- **Mengapa filter RC menambah error?** ADC menarik arus kecil lewat resistor 1 kΩ. Impedansi input ADC 6 MΩ, jadi tegangannya turun 0,017%.
+- **Apakah offset buffer berasal dari datasheet?** Bukan, 0,10 mV adalah nilai rancangan setelah kalibrasi. Nilai ini diperiksa pada uji satu kanal.
+
+## Slide 108. Dua detik di kedua board
+
+**Periode adalah jarak antarmulai, sedangkan lama hitung adalah waktu yang benar-benar dipakai.**
+
+Selama 2 s, model kilang dihitung 40 kali, loop PI bekerja 20 kali, dan SOC 2 kali. Perlu saya tekankan, periode 50 ms bukan berarti hitungannya memakan 50 ms. Batasnya 5 ms, sehingga sisanya untuk I/O, log, dan Wi-Fi. Kedua board bekerja bersamaan, karena masing-masing punya prosesor sendiri. Di dalam ESP32, lima loop PI dihitung bergantian dalam satu scan, bukan paralel.
+
+- **Mengapa SOC lebih lambat daripada PI?** SOC mengubah setpoint, sedangkan PI mengejarnya. Kalau setpoint berubah sebelum PI sempat mengejar, keduanya saling mengganggu.
+- **Apa yang terjadi bila hitungan model terlambat?** Keterlambatannya dicatat. Tiga kali berturut-turut melewati tenggat 50 ms, alat masuk FAULT.
+- **Dari mana 1.909 µs?** Dari pengujian Seeed Studio pada Jetson Orin Nano Super dengan kernel Linux standar. Itu bukan hasil ukur kami. Cadangannya adalah jadwal 25 ms atau kernel PREEMPT_RT.
+
+## Slide 109. Ketelitian sensor suhu LNG
+
+**Error 0,4 K masuk akal untuk sensor yang dikalibrasi, tetapi terlalu optimistis untuk sensor kelas B tanpa kalibrasi.**
+
+Angka 0,4 dan 0,6 K adalah skenario, bukan angka dari datasheet sensor tertentu. Lalu seberapa teliti sensor industri? Toleransi Pt100 kelas B membesar saat suhunya menjauh dari 0 °C. Pada −155 °C, nilainya ±1,08 K. Kelas A kumparan kawat hanya berlaku sampai −100 °C, jadi tidak mencakup suhu LNG. Namun, toleransi bukan batas terbaik sensor. NIST mengalibrasi termometer platinum industri pada −196 °C dengan ketidakpastian 2,3 mK. Dengan demikian, kalibrasi tiap sensor sangat menentukan.
+
+- **Mengapa tidak memakai 1,08 K sebagai skenario?** Itu kasus sensor kelas B tanpa kalibrasi. Skenario 0,4 K mengandaikan tiap sensor suhu LNG dikalibrasi, sehingga kalibrasi itu menjadi syaratnya.
+- **Apakah 2,3 mK berarti sensor di kilang seteliti itu?** Tidak. Itu ketidakpastian kalibrasi di laboratorium. Di lapangan masih ada pengaruh pemasangan, kabel, dan drift.
+
+## Slide 110. Harga dan pembanding board kilang
+
+**Jetson memberi ruang komputasi yang longgar, tetapi Raspberry Pi 5 layak diuji bila alat diperbanyak.**
+
+Berapa besar komputasi yang dibutuhkan? Satu hitungan model memerlukan sekitar 0,5 ms di komputer x86 2,3 GHz, sedangkan batasnya 5 ms. Artinya, board boleh sekitar sembilan kali lebih lambat daripada komputer itu. Mengapa Jetson? Enam intinya memberi ruang untuk memisahkan model, I/O, log, dan Wi-Fi. Perlu saya sampaikan juga, GPU-nya tidak dipakai oleh model kilang. Harga Raspberry Pi 5 sekitar setengahnya. Jadi, bila alat ini diperbanyak, S01 di board itu diuji dulu dengan program yang sama.
+
+- **Apakah Jetson berlebihan?** Dari sisi GPU, ya. Dari sisi CPU, belum bisa dipastikan, karena waktu hitung di ketiga board belum diukur.
+- **Mengapa Raspberry Pi 5 tidak ada di matriks B300?** Yang dinilai di B300 adalah Raspberry Pi 3 Model B, dengan skor 3,24 dibanding 4,38 untuk Jetson.
+
+## Slide 111. Mengapa bukan separuh atau dua kali nilai TA: wajib lulus
+
+**Nilai TA dipilih di tengah: separuhnya terlalu ketat, sedangkan dua kalinya mulai merusak fungsi alat.**
+
+Cara menjelaskannya adalah bertanya, bagaimana kalau angkanya diganti? Misalkan S07 menjadi 2%, setara 0,4 K. Itu sama besar dengan error sensor yang ingin ditiru, jadi alat tidak bisa membedakan keduanya. Kalau menjadi 0,5%, perkiraan terburuk 16,02 mV sudah melewatinya. Contoh lain, S06 tidak bisa 150 ms karena batas umur frame saja 200 ms.
+
+- **Bila latensi terukur 40 ms, apa yang dilaporkan?** Tetap 40 ms, dengan keterangan bahwa syarat 100 ms terpenuhi. Alat dinilai terhadap kolom TA, tetapi nilai ukurnya tidak disembunyikan.
+- **Mengapa daya tidak dibuat 15 W?** Karena mode 25 W board kilang sudah tidak muat.
+
+## Slide 112. Mengapa bukan separuh atau dua kali nilai TA: kinerja
+
+**Batas kinerja memberi ruang yang wajar tanpa menyembunyikan pengaruh gangguan.**
+
+Contohnya S14. Overshoot 15% dari step 5% rentang setara 0,15 K pada suhu LNG. Kalau dua kali lipat, menjadi 0,30 K dan jarak ke batas proses berkurang. Kalau separuh, baru satu loop yang disimulasikan, sehingga kami belum bisa menjanjikannya. Untuk S37, 10% berarti 2 K pada suhu LNG, dan itu dapat mengubah status batas dari tidak aktif menjadi aktif.
+
+- **Mengapa S29 bukan 16 jam?** Delapan jam mewakili satu sesi kerja lab. Target yang lebih panjang, yaitu 24 jam, ada di kolom Ideal.
+- **Mengapa S23 120 s?** Karena dua kalinya, yaitu 240 s, sudah memakan 27% dari jatah pemasangan 15 menit.
+
+## Slide 113. Overshoot, indeks biaya, dan durasi uji
+
+**Model yang lolos S38 belum tentu lolos batas overshoot, sehingga S14 tetap diuji langsung.**
+
+Misalkan PI disetel dengan τ 4 s dan θ 1 s. Ternyata τ sebenarnya 20% lebih kecil dan θ 20% lebih besar. Overshoot-nya menjadi 16,5%, melewati batas 15%, padahal τ-nya masih di dalam toleransi S38. Karena itu, kelima loop diuji satu per satu. Lalu soal S27: 1% dari J* nominal adalah 182 USD/jam, jauh di atas kerugian 0,65 USD/jam. Artinya, S27 hanya memeriksa kebenaran hitungan. Untuk kerugian kecil, selisih biaya dua uji dihitung langsung dari log.
+
+- **Apa yang dibuktikan oleh 8 jam tanpa kegagalan?** Hanya batas bawah waktu rata-rata antarkegagalan, yaitu 2,67 jam dengan keyakinan 95%. Jadi, S29 memeriksa satu sesi kerja, bukan umur alat.
+- **Apakah 0,1% frame hilang selalu aman?** Belum tentu. Frame yang hilang satu-satu tidak memicu BACKUP, tetapi dua yang berurutan memicunya. Karena itu, urutannya ikut dibaca dari nomor frame.
+
+## Slide 114. Asal angka latensi 11,1 ms
+
+**Hanya waktu di kabel yang dihitung. Waktu proses di board masih anggaran, belum diukur.**
+
+Frame D1 berisi 27 pengukuran, masing-masing 4 byte, jadi 108 byte. Ditambah 7 byte untuk header, nomor urut, jenis, panjang, dan CRC, totalnya 115 byte, dan kami menganggarkan 120. UART mengirim 10 bit untuk setiap byte, karena ada satu start bit dan satu stop bit. Maka, 1.200 bit dibagi 460.800 bit per detik sama dengan 2,6 ms. Dengan cara yang sama, D2 68 byte memerlukan 1,5 ms.
+
+- **Dari mana 0,5 ms, 5 ms, dan 1 ms yang lain?** Itu anggaran waktu, bukan hasil hitungan atau pengukuran. Pemeriksaan CRC dianggarkan 0,5 ms, SOC dan PI 5 ms, dan jitter 1 ms. Nilai sebenarnya diukur dengan logic analyzer di awal B400.
+- **Mengapa mengirim 27 pengukuran, padahal SOC hanya memakai 17?** Sepuluh sisanya untuk menjaga batas, superheat, dan pemantauan.
+- **Mengapa baud rate-nya 460.800?** Supaya frame D1 selesai dalam 2,6 ms, kurang dari 5% periode scan 100 ms.
+
+## Slide 115. Asal waktu tulis DAC lewat I2C
+
+**Menulis satu DAC hanya perlu 27 clock, atau 67,5 µs pada 400 kHz.**
+
+Misalkan kode yang dikirim 2048, separuh dari 4096 kode. ESP32 mengirim tiga byte lewat I2C: alamat DAC, lalu dua byte yang membawa 12 bit data. Setiap byte diikuti satu bit ACK, jadi 3 dikali 9 sama dengan 27 clock. Pada 400 kHz, lamanya 67,5 µs, dan output-nya menjadi 1,65 V. Untuk dua DAC, 135 µs. Kami menganggarkan 0,5 ms supaya ada ruang untuk start, stop, dan antrean I2C.
+
+- **Mengapa ADC tidak dihitung di 11,1 ms?** Karena 11,1 ms dihitung sejak frame D1 dikirim sampai perintah keluar. Waktu baca ADC dan filter masuk ke tunda jalur ukur, sekitar 0,13 s, dan sudah ikut diperhitungkan di penyetelan PI.
+- **Dari mana 96 ms?** ADC bekerja 250 sampel per detik, jadi 4 ms per saluran. Empat saluran dibaca bergantian dan dirata-rata enam sampel, sehingga 4 × 4 × 6 sama dengan 96 ms.
+- **Apakah kode 2048 berarti perintah 50%?** Tidak. Rentang sinyal kami 0–3,0 V, sedangkan DAC sampai 3,3 V. Perintah 50% setara 1,50 V, atau kode 1862.
+
+## Slide 116. Jaringan pekerjaan dan float
+
+**Ada dua jalur yang sama-sama kritis, yaitu PCB dan program board kilang.**
+
+Float adalah waktu yang boleh terlambat tanpa menggeser tenggat. Jalur pertama adalah rantai sinyal, desain PCB, cetak PCB, lalu perakitan. Jalur kedua adalah model kilang di board, lalu program M2. Keduanya bertemu di integrasi, kegiatan 3.8. Dengan demikian, bila salah satunya terlambat lebih dari satu minggu, integrasi dan semua kegiatan sesudahnya ikut mundur. Sebaliknya, pembelian modul masih punya float empat minggu.
+
+- **Apa arti area abu-abu di Gantt chart?** Libur nasional, cuti bersama, dan UTS. Minggu Idulfitri 8–12 Maret tidak dihitung sebagai minggu kerja.
+- **Apa arti garis tipis setelah batang?** Itu float. Batangnya adalah waktu kerja, sedangkan garisnya adalah kelonggaran.
+- **Bagaimana kalau PCB terlambat?** PCB dipesan 4 Februari dan paling lambat 12 Februari. Bila tetap terlambat, rangkaian dirakit dulu di perfboard.
+
+## Slide 117. Mengapa back-off menambah biaya
+
+**Back-off menjaga batas, tetapi membuat operasi menjauh dari titik termurah.**
+
+Back-off adalah jarak antara setpoint dan batas proses. Mengapa diperlukan? Karena nilai sebenarnya selalu bergerak di sekitar setpoint. Bila setpoint tepat di batas, sebagian waktu batasnya terlewati. Namun, titik termurahnya justru ada di batas. Oleh karena itu, makin besar back-off, makin besar pula biayanya. Dalam simulasi, back-off 0,4 K saja menambah paling besar 147,9 USD/jam. Bila error ukurnya ikut, menjadi 281,4 USD/jam.
+
+- **Kalau begitu, apa gunanya HIL?** HIL mengukur error yang sebenarnya dari perangkat keras. Bila error-nya ternyata kecil, back-off bisa dikecilkan. Bila besar, kita tahu sebelum struktur itu diajukan ke kilang.
+- **Apa gunanya SOC kalau ada back-off?** SOC mengurangi kerugian akibat gangguan, sedangkan back-off menjaga batas dari error. Simulasinya menunjukkan, dengan noise ukur saja, kerugian SOC paling besar 0,65 USD/jam.
+- **Apakah gambar gelombangnya hasil simulasi?** Bukan, gambar atas hanya ilustrasi. Angka di grafik batang adalah hasil simulasi.
+
+## Slide 118. Konfigurasi dan pemeriksaan saat INIT
+
+**Alat hanya masuk MANUAL bila file konfigurasinya utuh dan kalibrasinya lulus.**
+
+Hash adalah sidik jari file. Hash dihitung sekali saat file dibuat, lalu diperiksa dua kali, yaitu di board kilang dan di board pengendali. Bila satu angka saja di H berubah, hash-nya ikut berubah. Setelah itu, kalibrasi 11 titik dijalankan setiap alat dinyalakan. Kata kuncinya: hash memeriksa apakah file berubah, sedangkan pemeriksaan isi memastikan angkanya masuk akal.
+
+- **Berapa batas lulus kalibrasinya?** B300 belum menetapkannya. Yang sudah ada adalah batas akhir S07, 1% rentang, dan tanda waspada 0,5% rentang di daftar risiko. Angka lulus saat INIT ditetapkan di B400, setelah uji satu kanal.
+- **Kalau hash cocok, apakah struktur kendalinya pasti benar?** Tidak. Hash hanya membuktikan filenya sama dengan yang dibuat. Benar atau tidaknya struktur kendali justru yang diuji.
+- **Apa isi file konfigurasinya?** Daerah operasi, H, setpoint c, batas dan back-off, setelan PI, tiga rasio, dan hash. Ukurannya paling besar 4 kB.

@@ -442,3 +442,11 @@ Notes verbatim in `context/feedback/2026-12-17-presentasi-b200-b300-catatan.md`;
 - Slide 28 answers "Mengapa SOC perlu diuji?": almost no loss in ideal simulation, a large loss with assumed errors, unknown on hardware.
   Of the 281.4 USD/h, the back-off alone is 147.9 (B200 Lampiran C).
 - Yoga presents slides 1–7, Bennaya slides 8–31. Bennaya wrote the scripts of slides 8 and 16–20; the others follow that style.
+
+## 2 Jan 2027, evening: backup and appendix slides reworked, 118 slides
+- Bennaya: the talk slides stay as they are; backup and appendix slides must be readable at a glance (highlighted source pages, figures,
+  short takeaways), and the long explanation moves to the guide. The deck stays at or below 120 slides.
+- Cost break-even, the valued working hours and the 2027 holiday table left the deck. New appendix: where the latency numbers come from
+  (UART, I2C), the task network, why back-off costs, and the checks at INIT. Slide 31 holds a backup video of the PoC.
+- Everyday engineering English stays in English (wet-bulb, data center, input, output).
+- Number map from the 122-slide deck: `defense/current/peta-nomor-slide.md`.
