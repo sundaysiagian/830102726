@@ -703,6 +703,7 @@ Untuk tanya jawab, tidak ada di slide:
 - Data disebut tidak valid bila umurnya lebih dari 200 ms, CRC-nya salah, atau nilainya di luar rentang.
 - Hash adalah kode pemeriksa isi file. Bila satu nilai saja berubah, kodenya ikut berubah. Di MANUAL, perintahnya dipilih dan diubah dengan rotary knob, tambahan setelah B300.
 - Mengapa ada batas 10 detik? Kondisi kilang terus berubah, sementara perintahnya tetap.
+- Satu frame dengan CRC salah? Di PoC, alat langsung masuk BACKUP. Frame rusak itu dibuang, dan frame berikutnya ikut ditolak karena nomornya melompat, sesuai aturan B300. Umur data pun melewati 200 ms. Untuk B400 kami usulkan frame yang nomornya melompat tetap dipakai dan dicatat (Lampiran C10).
 - Konfigurasi valid berarti kode hash-nya cocok.
 - Tanpa lonjakan karena PI mengikuti keluaran manual (tracking).
 - Masuk FAULT dari mode apa pun: hash berubah, kalibrasi gagal, watchdog, tenggat hitungan model terlewat tiga kali berturut-turut, atau suhu board berlebih. Keluaran tiap sinyalnya ada di Lampiran AJ.
@@ -888,6 +889,7 @@ Waktu: 0:50 (menit 24:20–25:10), 86 kata
 
 Untuk tanya jawab, tidak ada di slide:
 
+- Urutan pakainya di simulasi: isi formulir konfigurasi, simpan ke USB, pasang di dinding kanan, pilih file dengan knob, tunggu INIT selesai memeriksa, atur perintah di MANUAL, lalu pindah ke AUTO. Knob dan soket USB adalah tambahan setelah B300.
 - Mengapa simulasi? Pedoman subbab 2 menyebut hasil B100 sampai B300 berupa prototipe awal atau setidaknya simulasi total. Perangkat keras dikerjakan di B400.
 - Program pengendalinya satu kode C. Di PoC kode itu dijalankan di browser, dan kode yang sama disiapkan untuk ESP32. Kodenya belum dicoba di ESP32 fisik.
 - Sembilan kombinasi itu mencakup laju gas 97–103% dan air laut 3–9 °C. Semuanya berakhir di dalam batas, dengan kerugian 109–158 USD/jam terhadap optimum menurut simulasi.

@@ -676,8 +676,8 @@ Sumber: B200 Tabel E1; B300 Tabel F1; daftar S01–S45 di C1–C6
 ## Slide 24: Proof of Concept (PoC): simulasi alat uji
 B300, Subbab 4
 Lampiran: C14 rencana uji; C14 uji awal; AB respons simulasi; AJ kabel putus; W c = Hy
-[Gambar: Tangkapan layar simulasi alat uji: ponsel, enclosure terbuka, dan multimeter]
-Tangkapan layar simulasi, bukan foto alat
+[Gambar: Tangkapan layar simulasi alat uji: ponsel, enclosure terbuka dengan rotary knob di panel depan, flash drive USB, dan multimeter]
+Tangkapan layar simulasi, bukan foto alat. * Tambahan setelah B300
 
 | Bagian alat | Yang dijalankan di PoC |
 |---|---|
@@ -685,6 +685,7 @@ Tangkapan layar simulasi, bukan foto alat
 | Pengendali | kode C yang sama dengan kode untuk ESP32 |
 | Sinyal | DAC, kabel, ADC, dan UART ditirukan |
 | SOC | c = Hy mengatur setpoint saat gas dan air laut berubah |
+| Konfigurasi* | file dari USB dipilih dengan rotary knob |
 | Mode | INIT, MANUAL, AUTO, BACKUP, FAULT |
 | Gangguan | kabel putus, bias, noise, valve macet |
 
@@ -693,7 +694,7 @@ Urutan mode dan pengaman berjalan sesuai rancangan. Pada 9 kombinasi laju gas da
 Belum dibuktikan
 Error sinyal analog, waktu hitung di board kilang, dan kestabilan UART. Ketiganya diukur di perangkat keras pada awal B400 (Lampiran C14).
 
-Sumber: simulasi tim, 1 Jan. 2027 (Lampiran AB); [41] subbab 2: PPA menghasilkan prototipe awal atau setidaknya simulasi total
+Sumber: simulasi tim, 2 Jan. 2027 (Lampiran AB); [41] subbab 2: PPA menghasilkan prototipe awal atau setidaknya simulasi total
 
 ## Slide 25: Proof of Concept (PoC): empat fitur utama
 B300, Subbab 4
@@ -712,7 +713,7 @@ Terbaca normal, tetapi suhu sebenarnya turun sekitar 1 K.
 Dengan SOC ΔT 3,3 K. Tanpa SOC ΔT 1,1 K, melanggar batas.
 Simulasi, bukan pengukuran. Tanpa SOC = semua perintah lain ditahan pada nilai awal.
 
-Sumber: tangkapan layar simulasi tim, 1 Jan. 2027; ΔT = selisih suhu terkecil di penukar panas, batas 2 K
+Sumber: tangkapan layar simulasi tim, 2 Jan. 2027; ΔT = selisih suhu terkecil di penukar panas, batas 2 K
 
 ## Slide 26: Rencana Pengerjaan: Gantt chart dan kurva S sampai EE Days
 B300, Subbab 4
