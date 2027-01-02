@@ -4,22 +4,22 @@ Isi teks dari `Panduan-presentasi-D-Day.pdf`: apa yang diucapkan di tiap slide, 
 
 - Baris bertanda `>` adalah kalimat yang diucapkan. Kodenya, misalnya **4.2**, berarti slide 4 titik tunjuk kedua. Angka itu sama dengan angka merah di PDF.
 - "Tunjuk" hanya petunjuk bagi pembicara, tidak diucapkan.
-- Total sekitar 30:10 dari jatah 30 menit, 3225 kata yang diucapkan, dihitung pada 125 kata per menit ditambah jeda menunjuk.
+- Total sekitar 30:20 dari jatah 30 menit, 3235 kata yang diucapkan, dihitung pada 125 kata per menit ditambah jeda menunjuk.
 
 ## Slide 1. Sampul
 
 Judul di layar: LNG Control  
-Waktu: 0:30 (menit 0:00–0:30), 56 kata
+Waktu: 0:35 (menit 0:00–0:35), 60 kata
 
 **Yang harus tertangkap:** Salam, nama tim, dan apa yang dibuat, dalam setengah menit.
 
 **1.1** (tunjuk: Nama tim)
 
-> Selamat pagi, Pak Rahmat dan Pak Hilton. Perkenalkan, saya Bennaya, dan rekan satu tim saya Gregorius Yoga.
+> Selamat pagi, Pak Rahmat dan Pak Hilton. Perkenalkan, saya Gregorius Yoga, dan rekan satu tim saya Bennaya.
 
 **1.2** (tunjuk: Judul)
 
-> TA kami berjudul LNG Control. Kami merancang alat uji untuk sistem kendali kilang LNG Hammerfest di Norwegia. Saya akan menjelaskan masalah di B100, spesifikasi di B200, dan desain di B300.
+> TA kami berjudul LNG Control. Kami merancang alat uji untuk sistem kendali kilang LNG Hammerfest di Norwegia. Saya akan menjelaskan masalah di B100, lalu Bennaya melanjutkan dengan spesifikasi di B200 dan desain di B300.
 
 **1.akhir** (penghubung ke slide 2)
 
@@ -32,7 +32,7 @@ Untuk tanya jawab, tidak ada di slide:
 ## Slide 2. Kilang Hammerfest LNG
 
 Judul di layar: Latar Belakang (B100): kilang Hammerfest LNG  
-Waktu: 1:20 (menit 0:30–1:50), 145 kata
+Waktu: 1:20 (menit 0:35–1:55), 145 kata
 
 **Yang harus tertangkap:** Penguji harus tahu kilang mana yang dibahas, seberapa besar, dan bahwa hasil TA tidak dipakai langsung di sana.
 
@@ -76,7 +76,7 @@ Untuk tanya jawab, tidak ada di slide:
 ## Slide 3. Profil user
 
 Judul di layar: Latar Belakang (B100): profil pengguna  
-Waktu: 0:55 (menit 1:50–2:45), 90 kata
+Waktu: 0:55 (menit 1:55–2:50), 90 kata
 
 **Yang harus tertangkap:** Permintaan dan penilaian user berasal dari ahli kendali proses yang juga berpengalaman di industri.
 
@@ -117,7 +117,7 @@ Untuk tanya jawab, tidak ada di slide:
 ## Slide 4. Rumusan masalah
 
 Judul di layar: Formulasi Masalah (B100): rumusan masalah  
-Waktu: 1:15 (menit 2:45–4:00), 135 kata
+Waktu: 1:15 (menit 2:50–4:05), 135 kata
 
 **Yang harus tertangkap:** Penguji harus bisa mengulang rumusan masalah dan dua sebabnya. Jangan menyebut SOC atau angka kerugian di sini.
 
@@ -156,7 +156,7 @@ Untuk tanya jawab, tidak ada di slide:
 ## Slide 5. Kebutuhan user dan tujuan
 
 Judul di layar: Formulasi Masalah (B100): kebutuhan pengguna dan tujuan  
-Waktu: 1:05 (menit 4:00–5:05), 120 kata
+Waktu: 1:05 (menit 4:05–5:10), 120 kata
 
 **Yang harus tertangkap:** Ada lima kebutuhan, dan dua di antaranya syarat gugur.
 
@@ -196,7 +196,7 @@ Untuk tanya jawab, tidak ada di slide:
 ## Slide 6. Analisis konstrain
 
 Judul di layar: Analisis Konstrain (B100): konstrain yang relevan  
-Waktu: 0:45 (menit 5:05–5:50), 74 kata
+Waktu: 0:45 (menit 5:10–5:55), 74 kata
 
 **Yang harus tertangkap:** Pilih empat baris saja, lalu sebutkan akibatnya bagi desain.
 
@@ -233,7 +233,7 @@ Untuk tanya jawab, tidak ada di slide:
 ## Slide 7. Alternatif solusi
 
 Judul di layar: Alternatif Solusi (B100): justifikasi solusi terpilih  
-Waktu: 1:05 (menit 5:50–6:55), 117 kata
+Waktu: 1:10 (menit 5:55–7:05), 123 kata
 
 **Yang harus tertangkap:** Di sinilah SOC pertama kali muncul, sebagai hasil perbandingan.
 
@@ -259,7 +259,7 @@ Waktu: 1:05 (menit 5:50–6:55), 117 kata
 
 **7.akhir** (penghubung ke slide 8)
 
-> Masih ada satu hal yang belum diuji secara fisik di B100.
+> Masih ada satu hal yang belum diuji secara fisik di B100. Bagian ini akan dijelaskan oleh Bennaya.
 
 Untuk tanya jawab, tidak ada di slide:
 
@@ -271,7 +271,7 @@ Untuk tanya jawab, tidak ada di slide:
 ## Slide 8. Keterkaitan B100 ke B200
 
 Judul di layar: Keterkaitan B100 ke B200: mengapa alat uji diperlukan  
-Waktu: 1:25 (menit 6:55–8:20), 162 kata
+Waktu: 1:25 (menit 7:05–8:30), 162 kata
 
 **Yang harus tertangkap:** Jembatan paling penting: di B100 SOC dipilih, di B200 dan B300 SOC diuji.
 
@@ -309,7 +309,7 @@ Untuk tanya jawab, tidak ada di slide:
 ## Slide 9. Kebutuhan, tujuan, karakteristik
 
 Judul di layar: Spesifikasi Produk (B200): kebutuhan, tujuan, dan karakteristik  
-Waktu: 1:00 (menit 8:20–9:20), 102 kata
+Waktu: 1:00 (menit 8:30–9:30), 102 kata
 
 **Yang harus tertangkap:** Alat ini mengukur kinerja sistem kendali, bukan menjanjikan penghematan.
 
@@ -347,7 +347,7 @@ Untuk tanya jawab, tidak ada di slide:
 ## Slide 10. Gambaran produk dan cara pakainya
 
 Judul di layar: Spesifikasi Produk (B200): gambaran produk dan cara pakainya  
-Waktu: 0:50 (menit 9:20–10:10), 89 kata
+Waktu: 0:50 (menit 9:30–10:20), 89 kata
 
 **Yang harus tertangkap:** Pisahkan riset dari produk, supaya penguji menilai alatnya, bukan modelnya.
 
@@ -383,7 +383,7 @@ Untuk tanya jawab, tidak ada di slide:
 ## Slide 11. Spesifikasi waktu dan keabsahan uji
 
 Judul di layar: Spesifikasi Produk (B200): target waktu dan keabsahan hasil uji  
-Waktu: 0:55 (menit 10:10–11:05), 98 kata
+Waktu: 0:55 (menit 10:20–11:15), 98 kata
 
 **Yang harus tertangkap:** Jelaskan arti tiap kelompok, lalu ambil dua atau tiga angka saja sebagai contoh.
 
@@ -414,7 +414,7 @@ Untuk tanya jawab, tidak ada di slide:
 ## Slide 12. Spesifikasi keselamatan dan kinerja
 
 Judul di layar: Spesifikasi Produk (B200): target keselamatan dan kinerja  
-Waktu: 0:40 (menit 11:05–11:45), 69 kata
+Waktu: 0:40 (menit 11:15–11:55), 69 kata
 
 **Yang harus tertangkap:** Bedakan spesifikasi yang wajib lulus dari yang dilaporkan sebagai temuan.
 
@@ -440,7 +440,7 @@ Untuk tanya jawab, tidak ada di slide:
 ## Slide 13. Metode verifikasi
 
 Judul di layar: Metode Verifikasi (B200): prosedur dan kriteria keberhasilan  
-Waktu: 1:10 (menit 11:45–12:55), 128 kata
+Waktu: 1:10 (menit 11:55–13:05), 128 kata
 
 **Yang harus tertangkap:** Kriteria lulus ditetapkan sebelum uji, dan user sudah menanggapi rencana alat ini.
 
@@ -476,7 +476,7 @@ Untuk tanya jawab, tidak ada di slide:
 ## Slide 14. Konsep sistem, level 0
 
 Judul di layar: Konsep Sistem (B300): diagram level 0  
-Waktu: 0:50 (menit 12:55–13:45), 86 kata
+Waktu: 0:50 (menit 13:05–13:55), 86 kata
 
 **Yang harus tertangkap:** Alat dilihat sebagai satu kotak: apa yang masuk dan apa yang keluar.
 
@@ -510,7 +510,7 @@ Untuk tanya jawab, tidak ada di slide:
 ## Slide 15. Alternatif dan konsep terpilih
 
 Judul di layar: Konsep Sistem (B300): alternatif dan konsep terpilih  
-Waktu: 1:15 (menit 13:45–15:00), 132 kata
+Waktu: 1:15 (menit 13:55–15:10), 132 kata
 
 **Yang harus tertangkap:** Yang terpilih menang karena sinyal analognya, dan justru pengaruh sinyal itulah yang ingin diukur.
 
@@ -550,7 +550,7 @@ Untuk tanya jawab, tidak ada di slide:
 ## Slide 16. Arsitektur dan antarmuka
 
 Judul di layar: Arsitektur Sistem (B300): subsistem dan antarmuka  
-Waktu: 1:25 (menit 15:00–16:25), 156 kata
+Waktu: 1:25 (menit 15:10–16:35), 156 kata
 
 **Yang harus tertangkap:** Dua board bertukar sinyal lewat jalur analog, dan gangguan disuntikkan di jalur itu.
 
@@ -590,7 +590,7 @@ Untuk tanya jawab, tidak ada di slide:
 ## Slide 17. Fungsi, masukan, dan luaran modul
 
 Judul di layar: Dekomposisi Sistem (B300): fungsi, masukan, dan luaran modul  
-Waktu: 1:00 (menit 16:25–17:25), 104 kata
+Waktu: 1:00 (menit 16:35–17:35), 104 kata
 
 **Yang harus tertangkap:** Setiap modul punya satu tugas, dan pembagian hardware dan software punya alasan.
 
@@ -634,7 +634,7 @@ Untuk tanya jawab, tidak ada di slide:
 ## Slide 18. Algoritma kendali di board pengendali
 
 Judul di layar: Cara Kerja Sistem (B300): algoritma board pengendali (M3)  
-Waktu: 1:15 (menit 17:25–18:40), 140 kata
+Waktu: 1:15 (menit 17:35–18:50), 140 kata
 
 **Yang harus tertangkap:** 17 pengukuran digabung menjadi 4 variabel, dan 12 perintah terbagi menjadi 5, 3, dan 4.
 
@@ -670,7 +670,7 @@ Untuk tanya jawab, tidak ada di slide:
 ## Slide 19. Mode kerja alat uji
 
 Judul di layar: Cara Kerja Sistem (B300): mode kerja alat uji  
-Waktu: 1:20 (menit 18:40–20:00), 143 kata
+Waktu: 1:20 (menit 18:50–20:10), 143 kata
 
 **Yang harus tertangkap:** Alat selalu berada di satu dari lima mode, dan tidak kembali ke AUTO sendiri setelah gangguan.
 
@@ -711,7 +711,7 @@ Untuk tanya jawab, tidak ada di slide:
 ## Slide 20. Pemilihan board dan konverter
 
 Judul di layar: Dekomposisi Sistem (B300): pemilihan board dan konverter  
-Waktu: 1:15 (menit 20:00–21:15), 142 kata
+Waktu: 1:15 (menit 20:10–21:25), 142 kata
 
 **Yang harus tertangkap:** Jetson masih bersyarat, dan konverter bawaan ESP32 tidak cukup teliti.
 
@@ -746,7 +746,7 @@ Untuk tanya jawab, tidak ada di slide:
 ## Slide 21. Verifikasi desain sebelum beli
 
 Judul di layar: Verifikasi Desain (B300): anggaran error, latensi, daya, dan suhu  
-Waktu: 1:20 (menit 21:15–22:35), 142 kata
+Waktu: 1:20 (menit 21:25–22:45), 142 kata
 
 **Yang harus tertangkap:** Desainnya sudah dihitung sebelum membeli komponen, dan hitungannya mengubah desain.
 
@@ -793,7 +793,7 @@ Untuk tanya jawab, tidak ada di slide:
 ## Slide 22. Daftar komponen dan biaya
 
 Judul di layar: Dekomposisi Sistem (B300): daftar komponen dan biaya  
-Waktu: 0:55 (menit 22:35–23:30), 97 kata
+Waktu: 0:55 (menit 22:45–23:40), 97 kata
 
 **Yang harus tertangkap:** Nilai sistem sekitar 12,9 juta, sedangkan anggaran tunainya di bawah 1,5 juta.
 
@@ -833,7 +833,7 @@ Untuk tanya jawab, tidak ada di slide:
 ## Slide 23. Matriks ketertelusuran
 
 Judul di layar: Keterkaitan B100, B200, dan B300: matriks ketertelusuran  
-Waktu: 0:40 (menit 23:30–24:10), 75 kata
+Waktu: 0:40 (menit 23:40–24:20), 75 kata
 
 **Yang harus tertangkap:** Baca satu baris saja sebagai contoh, dari kiri ke kanan.
 
@@ -862,7 +862,7 @@ Untuk tanya jawab, tidak ada di slide:
 ## Slide 24. PoC: simulasi alat uji
 
 Judul di layar: Proof of Concept (PoC): simulasi alat uji  
-Waktu: 0:50 (menit 24:10–25:00), 86 kata
+Waktu: 0:50 (menit 24:20–25:10), 86 kata
 
 **Yang harus tertangkap:** Katakan sejak awal: PoC ini seluruhnya simulasi.
 
@@ -897,7 +897,7 @@ Untuk tanya jawab, tidak ada di slide:
 ## Slide 25. PoC: empat fitur utama
 
 Judul di layar: Proof of Concept (PoC): empat fitur utama  
-Waktu: 0:40 (menit 25:00–25:40), 70 kata
+Waktu: 0:40 (menit 25:10–25:50), 70 kata
 
 **Yang harus tertangkap:** Tunjuk gambarnya satu per satu, lalu sebut akibatnya.
 
@@ -927,7 +927,7 @@ Untuk tanya jawab, tidak ada di slide:
 ## Slide 26. Jadwal: Gantt chart dan kurva S
 
 Judul di layar: Rencana Pengerjaan: Gantt chart dan kurva S sampai EE Days  
-Waktu: 0:55 (menit 25:40–26:35), 96 kata
+Waktu: 0:55 (menit 25:50–26:45), 96 kata
 
 **Yang harus tertangkap:** Mulai 18 Januari, kuliah 1 Februari, Monev B400 sekitar UTS, dan EE Days sekitar akhir Juni.
 
@@ -968,7 +968,7 @@ Untuk tanya jawab, tidak ada di slide:
 ## Slide 27. Risiko dan batas produk
 
 Judul di layar: Rencana Pengerjaan: risiko proyek dan batas produk  
-Waktu: 0:55 (menit 26:35–27:30), 93 kata
+Waktu: 0:55 (menit 26:45–27:40), 93 kata
 
 **Yang harus tertangkap:** Sebutkan tiga risiko teratas beserta tindakannya, lalu batas produknya.
 
@@ -1001,7 +1001,7 @@ Untuk tanya jawab, tidak ada di slide:
 ## Slide 28. Mengapa SOC perlu diuji?
 
 Judul di layar: Mengapa SOC perlu diuji?  
-Waktu: 1:15 (menit 27:30–28:45), 133 kata
+Waktu: 1:15 (menit 27:40–28:55), 133 kata
 
 **Yang harus tertangkap:** Di simulasi ideal SOC hampir sempurna. Error membuatnya menjauh dari optimum, dan error di perangkat keras belum diketahui, jadi harus diukur.
 
@@ -1042,7 +1042,7 @@ Untuk tanya jawab, tidak ada di slide:
 ## Slide 29. Kesimpulan
 
 Judul di layar: Kesimpulan: keterkaitan B100, B200, dan B300  
-Waktu: 0:55 (menit 28:45–29:40), 96 kata
+Waktu: 0:55 (menit 28:55–29:50), 96 kata
 
 **Yang harus tertangkap:** Satu kalimat untuk tiap dokumen: mengapa, apa, dan bagaimana.
 
@@ -1075,7 +1075,7 @@ Untuk tanya jawab, tidak ada di slide:
 ## Slide 30. Demonstrasi PoC
 
 Judul di layar: Demonstrasi Proof of Concept  
-Waktu: 0:20 (menit 29:40–30:00), 35 kata
+Waktu: 0:20 (menit 29:50–30:10), 35 kata
 
 **Yang harus tertangkap:** Hanya kalimat pengantar. Isi demonya mengikuti panduan demo.
 
@@ -1097,7 +1097,7 @@ Untuk tanya jawab, tidak ada di slide:
 ## Slide 31. Penutup
 
 Judul di layar: LNG Control  
-Waktu: 0:10 (menit 30:00–30:10), 14 kata
+Waktu: 0:10 (menit 30:10–30:20), 14 kata
 
 **Yang harus tertangkap:** Slide ini tetap terbuka selama tanya jawab.
 
