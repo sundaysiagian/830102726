@@ -1120,7 +1120,7 @@ Waktu: cadangan, tidak dihitung
 Untuk tanya jawab, tidak ada di slide:
 
 - Bila demo langsung berjalan, lewati slide ini dan langsung ke slide 32.
-- Video sudah disisipkan di file PowerPoint, jadi tidak memerlukan internet. Klik gambarnya untuk memutar.
+- Video sudah disisipkan di file PowerPoint, jadi tidak memerlukan internet. Klik gambarnya untuk memutar. Lamanya sekitar 2 menit, tanpa suara, dan diatur tampil layar penuh.
 - Di video, file konfigurasinya memakai setpoint suhu LNG −155,6 °C. Karena itu, saat gas naik 1,5%, kerugian dengan SOC terbaca 142 USD/jam, bukan 135 USD/jam seperti pada setpoint bawaan −155,4 °C. Tanpa SOC, kerugiannya 471 USD/jam dan ΔT terkecilnya 1,2 K. Keduanya benar untuk setpoint masing-masing.
 
 ## Slide 32. Penutup
