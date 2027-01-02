@@ -21,7 +21,7 @@ def rakit():
                     % (w, base64.b64encode((SINI / 'huruf' / ('Barlow-%d.woff2' % w)).read_bytes()).decode())
                     for w in (500, 600, 700))
     soc = ambil()
-    bawaan = dict(pengendali=dict(P.KONFIG, u_awal=40.8), soc=dict(H=soc['H'], cs=soc['cs']), y=soc['y'], sumber=soc['sumber'])
+    bawaan = dict(pengendali=dict(P.KONFIG, u_awal=40.8), soc=dict(H=soc['H'], cs=soc['cs']), y=soc['y'], sumber='model kilang v10')
     baca = lambda n: (SINI / n).read_text(encoding='utf-8')  # noqa: E731
     js = (baca('formulir.js').replace('/*BAWAAN*/null', json.dumps(bawaan)).replace("/*CSS*/''", json.dumps(baca('formulir.css')))
           .replace("/*ISI*/''", json.dumps(baca('formulir.isi.html'))))

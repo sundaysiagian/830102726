@@ -171,7 +171,7 @@ function bangunIsian() {
       if (jenis === 'tanggal') i.type = 'date';
       if (jenis === 'angka') i.inputMode = 'text';
       if (jenis === 'teks') i.maxLength = 80;
-      if (jenis === 'panjang') { i.maxLength = 300; i.rows = 2; }
+      if (jenis === 'panjang') { i.maxLength = 300; i.rows = 3; }
       if (satuan) { const b = el('div', undefined, 'isi'); b.append(i, el('span', satuan)); f.append(b); } else f.append(i);
     }
     const s = el('small', ket); s.id = 'k-' + k; f.append(s);
@@ -192,7 +192,7 @@ function gambarH() {
   $('asal').textContent = 'H 4 × 17 dan 4 nilai cs, dari ' + sumber;
 }
 function segarkan() {
-  const p = periksa(), salah = Object.keys(p.g), awas = Object.keys(p.w);
+  const p = periksa(), urut = o => Object.keys(INFO).filter(k => o[k]), salah = urut(p.g), awas = urut(p.w);
   for (const k in INFO) {
     const s = $('k-' + k);
     $('f-' + k).classList.toggle('salah', !!p.g[k]);
@@ -274,7 +274,7 @@ function susun(p) {
 }
 const aman = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-$/, '') || 'konfigurasi';
 function keluarkan() {
-  const p = segarkan(), k = Object.keys(p.g)[0];
+  const p = segarkan(), k = Object.keys(INFO).find(x => p.g[x]);
   if (k) { $('hasil').className = 'buruk'; $('hasil').textContent = 'File belum dibuat. Perbaiki dulu isian yang ditandai merah.'; return tuju(k); }
   const o = susun(p), teks = JSON.stringify(o, null, 1), nama = aman(o.nama) + '-v' + o.versi + '-' + o.hash + '.json';
   simpan(nama, teks);
