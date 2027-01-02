@@ -901,6 +901,7 @@ Sumber: [41] subbab 6.1, 7.2
 ## Slide 30: Demonstrasi Proof of Concept
 
 ## Slide 31: Proof of Concept (PoC): video demonstrasi
+[Video: demo PoC, sekitar 2 menit, tanpa suara, tersimpan di file PowerPoint. Di PDF hanya sampulnya.]
 
 Sumber: rekaman simulasi tim, 2 Jan. 2027. Simulasi, bukan pengukuran.
 
