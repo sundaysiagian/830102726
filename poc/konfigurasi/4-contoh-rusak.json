@@ -1,0 +1,24 @@
+{
+ "format": "konfigurasi-alat-uji",
+ "nama": "Contoh rusak",
+ "tanggal": "2027-01-02",
+ "versi": "1",
+ "alasan": "Satu nilai diubah tanpa menghitung ulang hash",
+ "pengendali": {
+  "sp": -155.4,
+  "kc": 40.0,
+  "ti": 12.0,
+  "ts": 0.1,
+  "u_min": 30.0,
+  "u_maks": 53.0,
+  "laju": 0.65,
+  "y_min": -165.0,
+  "y_maks": -145.0,
+  "umur_ms": 200.0,
+  "tahan_ms": 10000.0,
+  "pulih_ms": 2000.0,
+  "u_awal": 40.8,
+  "versi": 1.0
+ },
+ "hash": "F363957A"
+}
