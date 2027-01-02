@@ -29,7 +29,7 @@ const DAFTAR = [
   ['s-pi', 'ti', 'Waktu integral, Ti', 's', 'angka', 'Lebih dari 0'],
   ['s-u', 'u_min', 'Daya terendah', 'MW', 'angka', ''],
   ['s-u', 'u_maks', 'Daya tertinggi', 'MW', 'angka', 'Rentang sinyal 0 sampai 65 MW'],
-  ['s-u', 'laju', 'Laju perubahan', 'MW/s', 'angka', ''],
+  ['s-u', 'laju', 'Laju perubahan di AUTO', 'MW/s', 'angka', ''],
   ['s-u', 'u_awal', 'Daya awal di MANUAL', 'MW', 'angka', 'PoC menggantinya dengan daya yang sedang berjalan'],
   ['s-y', 'y_min', 'Suhu terendah', '°C', 'angka', ''],
   ['s-y', 'y_maks', 'Suhu tertinggi', '°C', 'angka', 'Rentang sensor −165 sampai −145 °C'],
@@ -77,8 +77,9 @@ function baca(s) {
 
 /* Pasang formulir di `root` (shadow root sendiri). simpan(namaFile, teksJson) dipanggil saat export.
  * awal = { namaFile, teks } untuk langsung membuka file; tombol dan pesanSimpan(namaFile) mengganti teksnya;
+ * wajibUji: false membuat centang uji simulasi tidak wajib (diuji_simulasi: false tersimpan di file);
  * tanpa simpanDraf, tombol draf disembunyikan. Tinggi area gulir bisa diisi lewat --tinggi-formulir. */
-export function buatFormulir(root, { simpan, simpanDraf, awal, tombol = 'Export file .json',
+export function buatFormulir(root, { simpan, simpanDraf, awal, wajibUji = true, tombol = 'Export file .json',
   pesanSimpan = n => n + ' dibuat. Salin dari folder unduhan ke folder config di USB.' } = {}) {
 const akar = root.shadowRoot || root.attachShadow({ mode: 'open' });
 akar.innerHTML = '<style>' + CSS + '</style>' + ISI;
@@ -105,7 +106,7 @@ function periksa() {
   for (const k in INFO) {
     const j = INFO[k].jenis;
     if (j === 'angka') { const r = baca($(k).value); if (r.galat) g[k] = r.galat; else v[k] = r.v; }
-    else if (j === 'centang') { t[k] = $(k).checked; if (!t[k]) g[k] = 'Uji dulu nilainya di simulasi, lalu centang.'; }
+    else if (j === 'centang') { t[k] = $(k).checked; if (!t[k] && wajibUji) g[k] = 'Uji dulu nilainya di simulasi, lalu centang.'; }
     else { t[k] = $(k).value.trim(); if (!t[k]) g[k] = 'Wajib diisi.'; }
   }
   const s = (k, buruk, teks) => { if (!g[k] && buruk) g[k] = teks; };
@@ -198,7 +199,7 @@ function segarkan() {
     const s = $('k-' + k);
     $('f-' + k).classList.toggle('salah', !!p.g[k]);
     $(k).setAttribute('aria-invalid', p.g[k] ? 'true' : 'false');
-    s.textContent = p.g[k] || p.w[k] || INFO[k].ket; s.className = p.g[k] ? 'galat' : p.w[k] ? 'awas' : '';
+    s.textContent = p.g[k] || p.w[k] || (k === 'diuji' && !wajibUji ? 'Boleh dikosongkan. File akan ditandai belum diuji.' : INFO[k].ket); s.className = p.g[k] ? 'galat' : p.w[k] ? 'awas' : '';
   }
   $('status').textContent = salah.length ? salah.length + ' isian perlu dilengkapi atau diperbaiki' : 'Semua isian lolos pemeriksaan' + (awas.length ? ', ' + awas.length + ' perlu dicek lagi' : '');
   $('status').className = salah.length ? 'buruk' : 'baik';
