@@ -2,7 +2,7 @@
 
 Jawaban dasar: **"Spesifikasi dan arsitektur tetap. Yang berubah adalah usulan perbaikan rinci untuk B400."**
 
-Semua batas S01–S45, arsitektur A3, pilihan board, skor matriks, dan anggaran tunai Rp1.247.500 sama dengan B200 dan B300.
+Semua batas S01–S45, arsitektur A3, pilihan board, skor matriks, dan anggaran tunai Rp1.247.500 sama dengan B200 dan B300. Rotary knob dan soket USB-A adalah tambahan setelah B300.
 
 ## Slide utama
 
@@ -24,14 +24,16 @@ Semua batas S01–S45, arsitektur A3, pilihan board, skor matriks, dan anggaran 
 | 21 | B300 Tabel B2: 11,1 ms, ditulis "frame valid → perintah" | 11,1 ms yang sama, ditulis sejak frame D1 mulai dikirim; sejak frame valid diterima 8,5 ms | "Angkanya sama; waktu kirim D1 2,6 ms ikut dihitung, jadi titik awalnya kami sebut dengan tepat." |
 | 22 | B300: MCP6002/LMV358 | MCP6002 | "MCP6002 sudah tertulis di B300; kami memilih satu tipe yang tersedia di toko lokal." |
 | 22 | B300: kedua board Rp0, milik tim | harga toko ditampilkan; nilai sistem Rp12.899.000 | "Anggaran tunai tetap Rp1.247.500; harga board kami tampilkan supaya nilai alatnya jelas." |
-| 22, 71 | B300: harga 19 Des. | harga 30 Des. juga dicantumkan, anggaran menjadi Rp1.414.789 | "Harga microSD naik, tetapi jumlahnya masih di bawah Rp1,5 juta." |
+| 22, 71 | B300: harga 19 Des. | harga 30 Des. juga dicantumkan, anggaran menjadi Rp1.414.789 tanpa tambahan di baris berikut | "Harga microSD naik, tetapi jumlahnya masih di bawah Rp1,5 juta." |
+| 16, 17, 22, 24, 42, 62, 71, 73 | B300: tombol mulai, berhenti, mode, dan pilih; file konfigurasi dimasukkan tanpa soket di dinding enclosure | ditambah rotary knob di panel depan (Rp21.000) dan soket USB-A di dinding kanan (kabel Rp38.000); anggaran dengan harga 30 Des. menjadi Rp1.479.689 | "Ini tambahan setelah B300 ditandatangani, supaya file dan perintah dapat dipilih langsung di alat. Tombol lama tetap ada, dan spesifikasinya tidak berubah." |
 | 26 | B300: Gantt chart tanpa kurva S | kurva S ditambahkan, dihitung dari 720 jam-orang di WBS | "Kurva S diminta di pedoman. Datanya dari beban kerja WBS yang sama." |
 | 26 | B300: jalur kritis perangkat keras | jalur kritis perangkat keras dan jalur model kilang (2.1, 3.5) | "Kedua jalur punya float satu minggu atau kurang, jadi keduanya kami pantau." |
 | 24, 25, 47 | B300 Subbab 4: PoC berupa uji perangkat keras (S01, S07, S08, S05, S12, S23 dan satu loop) | PoC berupa simulasi total; uji perangkat keras yang sama, dengan kriteria yang sama, menjadi pekerjaan awal B400 | "Pedoman meminta prototipe awal atau setidaknya simulasi total. Uji perangkat kerasnya tetap ada, dan kami mulai 18 Januari." |
 | 26, 29, 48, 49 | B300: W1 = 18 Jan. [ASUMSI]; Monev B400 di W7 | W1 = 1 Feb. menurut kalender ITB; 18 Jan. tetap awal kerja tim, disebut P1; Monev B400 sekitar UTS (W8), Monev B500 tetap W14 | "B300 memakai asumsi karena kalendernya belum kami masukkan. Tim tetap mulai 18 Januari, dan nomor minggunya mengikuti kalender ITB." |
 | 26, 49 | B300: finalisasi dan tanda tangan dokumen di W15–W16, EE Days tanpa tanggal | finalisasi di W16, sebab 17–20 Mei libur; EE Days diperkirakan 21–25 Juni | "Jadwalnya mengikuti libur Iduladha dan Waisak. Tanggal EE Days masih perkiraan dari tahun 2025 dan 2026." |
 | 26, 27, 121 | B300: Idulfitri ≈ 9 Mar. (KHGT Muhammadiyah); PCB dipesan di W2, risiko menulis "pesan di W3" | Idulfitri 10–11 Mar., libur bersama Nyepi 8–15 Mar. menurut SKB Tiga Menteri; sasaran pesan PCB 4 Feb., paling lambat 12 Feb. | "Pemesanan PCB kami majukan karena 5–6 Februari libur Imlek." |
-| 28, 77 | B200 Lampiran C: penghematan komposisi 163,25 USD/jam | ditambah syaratnya: perlu sumber etana, propana, dan nitrogen, sebelum biaya pengadaan | "Angkanya sama; kami menyebutkan syaratnya agar tidak dibaca sebagai penghematan yang pasti." |
+| 28 | B200 Lampiran C: 0,65, 281,4, dan 417,2 USD/jam dalam tabel dampak | angka yang sama disusun untuk menjawab mengapa SOC perlu diuji; baris perangkat keras diberi tanda tanya karena belum diukur | "Angkanya sama. Dari 281,4, jarak aman saja menyumbang 147,9 USD/jam, seperti di B200." |
+| 77 | B200 Lampiran C: penghematan komposisi 163,25 USD/jam | ditambah syaratnya: perlu sumber etana, propana, dan nitrogen, sebelum biaya pengadaan | "Angkanya sama; kami menyebutkan syaratnya agar tidak dibaca sebagai penghematan yang pasti." |
 
 ## Lampiran
 

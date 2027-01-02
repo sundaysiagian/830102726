@@ -38,6 +38,12 @@ microSD 32 GB;1;215800;215800
 Subtotal;;;1286172
 Anggaran tunai dengan kontingensi 10%;;;1414789
 
+Tambahan setelah B300 (harga 2 Jan. 2027)
+Modul rotary encoder dengan tombol tekan;1;21000;21000
+Kabel USB-A male ke female untuk panel, 60 cm (harga sebelum diskon);1;38000;38000
+Subtotal dengan tambahan;;;1345172
+Anggaran tunai dengan tambahan dan kontingensi 10%;;;1479689
+
 Kode;Komponen;Toko;Harga;Tautan
 T1;Jetson Orin Nano Super Developer Kit;Win Computech, Malang;Rp11.650.000;https://www.tokopedia.com/wincomputech/nvidia-jetson-orin-nano-super-developer-kit-1729925546369844401-1736257968867542193
 T2;ESP32-DevKitC V4 WROOM-32D;CNC Store Bandung;Rp115.000;https://www.tokopedia.com/cncstorebandung/esp32-esp-32-devkitc-v4-wroom-32d-wifi-bluetooth-plus-kabel-micro-usb
@@ -55,3 +61,5 @@ T13;Adaptor 5 V 2 A;kedaicomp;Rp24.900;https://www.tokopedia.com/kedaicomp/adapt
 T14;microSD 32 GB;SanDisk Indonesia;Rp215.800;https://www.tokopedia.com/sandisk-indonesia/sandisk-microsdhc-ultra-32gb-no-adapter-1729815418419185634
 T15;Logic analyzer 24 MHz 8 kanal;DW-Store, Kab. Bandung;Rp89.890;https://www.tokopedia.com/dw-store/usb-logic-analyzer-8-channel-analyze-8ch-24mhz-for-arduino-avr-arm-fpga-esp32-mcu-digital-debugging-tool-1733869662368466254
 T16;Raspberry Pi 5, 8 GB (pembanding);badank Electronic, Jakarta;Rp5.882.000;https://www.tokopedia.com/badank/raspberry-pi-5-8gb-ram-quad-core-processor-2-4ghz-1731250842433651854
+T17;Rotary encoder (tambahan setelah B300);toko-komponen, Kota Semarang;Rp21.000;https://www.tokopedia.com/toko-komponen/rotary-encoder-code-switch-5pin-push-button-with-pcb-breakout-board
+T18;Kabel USB-A panel 60 cm (tambahan setelah B300);MultiShopbdg, Bandung;Rp38.000;https://www.tokopedia.com/multishop/kabel-usb-a-male-to-female-panel-mount-extension-2-baut-1738728335847426041

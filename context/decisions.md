@@ -434,3 +434,11 @@ Notes verbatim in `context/feedback/2026-12-17-presentasi-b200-b300-catatan.md`;
 - Bennaya: the PoC is a full simulation. Two slides (24 and 25) explain it and show four features. The hardware tests once
   called PoC (S01, S05, S07, S08, S12, S23, one closed loop) are the first work of B400, slide 47.
 - Deck: `defense/current/`, 122 slides. The signed B300 keeps its text; the answers are in `perbedaan-b100-b300.md`.
+
+## 2 Jan 2027: rotary knob, USB socket, slide 28 and scripts
+- Bennaya: add a rotary knob (turn to choose, press to confirm) for picking a configuration file and, in MANUAL, a command and its value;
+  ignore the Rp1.5 million limit for it. Also openings in the enclosure for the Jetson's power and USB. Both are additions after the
+  signed B300. Encoder Rp21.000, panel USB-A cable Rp38.000 before discount; cash budget at current prices Rp1.479.689 (still under the limit).
+- Slide 28 answers "Mengapa SOC perlu diuji?": almost no loss in ideal simulation, a large loss with assumed errors, unknown on hardware.
+  Of the 281.4 USD/h, the back-off alone is 147.9 (B200 Lampiran C).
+- Yoga presents slides 1–7, Bennaya slides 8–31. Bennaya wrote the scripts of slides 8 and 16–20; the others follow that style.

@@ -1,4 +1,4 @@
-# D-Day seminar deck, text copy (122 slides, 1 January 2027)
+# D-Day seminar deck, text copy (122 slides, 2 January 2027)
 
 Automatic text copy of `TA262701038_D-Day.pptx` in this folder. Slide numbers here, in the deck and in the PDF are the same. The deck has no speaker notes and no hidden slides. Slides 1–31 are the talk (B100: 2–7, B200: 8–13, B300: 14–27, closing: 28–29, demo title 30, closing cover 31), 32 is the appendix index, and 33–122 are the appendix.
 
@@ -438,7 +438,7 @@ file parameter model dinamik
 Skenario gangguan proses
 air laut 6–9 °C; gas 100–103%; N₂ ±0,002
 Perintah pengguna
-tombol: mulai, berhenti, mode, pilih
+tombol mulai, berhenti, mode, pilih; knob*
 Gangguan sinyal manual
 bias ±5%, noise, kabel putus, valve macet
 Daya
@@ -458,6 +458,7 @@ untuk diskusi, bukan spesifikasi
 Panas
 ≤ 30 W ke ruang
 Cara kerja: board kilang mengirim nilai ukur lewat rantai sinyal, lalu board pengendali menghitung perintah dan mengirimnya kembali. Panel gangguan mengubah sinyal di tengah jalur, dan kejadiannya terekam di log.
+* Rotary knob, tambahan setelah B300: putar = pilih, tekan = konfirmasi
 
 Sumber: [47], [48], [35] Bab 6; fungsi tiap modul di Lampiran Q
 
@@ -469,7 +470,7 @@ Lampiran: Q fungsi modul; C7 DFD M3; C8 M2, M4–M6; C10 sinyal; K ICD
 |---|---|---|---|---|
 | M1 Enclosure | modul M2–M6 | Melindungi modul dan membuang panas | alat siap pakai di meja lab | mekanik |
 | M2 Board kilang | perintah, konfigurasi, skenario | Menghitung model tiap 50 ms, mencatat indeks kinerja | nilai ukur, log | software: parameter dan skenario dapat diganti |
-| M3 Board pengendali | nilai ukur, konfigurasi, tombol | Memeriksa data, c = Hy, PI, pengelola mode, log | perintah, status, log | software: struktur kendali dapat diganti |
+| M3 Board pengendali | nilai ukur, konfigurasi, tombol, rotary knob* | Memeriksa data, c = Hy, PI, pengelola mode, log | perintah, status, log | software: struktur kendali dapat diganti |
 | M4 Rantai sinyal | nilai digital dari board pengirim | Mengubah 4 sinyal ukur dan 2 perintah menjadi tegangan, lalu membacanya | nilai terbaca dengan error fisik | hardware: error fisiknya yang ingin diukur |
 | M5 Panel gangguan | setelan pengguna | Memberi bias, noise, kabel putus, dan valve macet | sinyal terganggu, posisi sakelar | bias dan kabel putus di hardware, lainnya software |
 | M6 Daya | listrik dari 2 adaptor | Membagi dan mengamankan daya | 19 V untuk M2, 5 V untuk M3 | hardware |
@@ -483,6 +484,7 @@ Antarmuka antarmodul
 | Data ukur dan perintah lain (D1, D2) | digital | M2 ↔ M3 | ≤ 120 B per frame | 10 Hz |
 | Konfigurasi dan log (D3, D4) | digital | M2 ↔ M3 | D3 sekali muat, D4 64 B | D4 1 Hz |
 
+* Tambahan setelah B300
 
 Sumber: dokumen B300 Tabel 3 dan Lampiran C; rincian tiap modul di Lampiran Q
 
@@ -647,10 +649,12 @@ Lampiran: C13 ekonomi; J biaya; O tempat beli; AM harga board; AP hari libur
 | Kartu microSD 32 GB | 1 | 88.000 | 88.000 | 2–3 hari | [T14] |
 | Nilai seluruh sistem |  |  | 12.899.000 |  |  |
 | Anggaran tunai, dengan kontingensi 10% |  |  | 1.247.500 |  | batas Rp1.500.000 |
+| Rotary knob (tambahan setelah B300) | 1 | 21.000 | 21.000 | 2–3 hari | [T17] |
+| Kabel USB-A untuk panel (tambahan setelah B300) | 1 | 38.000 | 38.000 | 2–3 hari | [T18] |
 
-Jetson dan ESP32 sudah tersedia. Dengan harga 30 Des. 2026, anggaran tunai menjadi Rp1.414.789 (Lampiran O).
+Jetson dan ESP32 sudah tersedia. Dengan harga 30 Des. 2026 dan dua tambahan ini, anggaran tunai Rp1.479.689 (Lampiran O).
 
-Sumber: toko T1–T16 di Lampiran O; [60], [57], [58]; (p) = harga Jaya Plaza, perkiraan
+Sumber: toko T1–T18 di Lampiran O; [60], [57], [58]; (p) = harga Jaya Plaza, perkiraan
 
 ## Slide 23: Keterkaitan B100, B200, dan B300: matriks ketertelusuran
 B200, Lampiran E; B300, Lampiran F
@@ -840,26 +844,35 @@ P = peluang, D = dampak, skala 1–5 menurut penilaian tim. PJ = penanggung jawa
 
 Sumber: [36] Bab 4, 14
 
-## Slide 28: Perkiraan Dampak: pengaruh error pada biaya operasi
+## Slide 28: Mengapa SOC perlu diuji?
 B200, Lampiran C (bukan spesifikasi)
 Lampiran: A angka model; J biaya; T komposisi; AC pemeriksaan model; AE angka latar; AH arti error; AL sensor suhu
-Kerugian terburuk SOC terhadap biaya terendah
+Seberapa jauh SOC dari biaya operasi terendah?
+Selisih biaya operasi kilang terhadap biaya terendah J*, kasus terburuk menurut simulasi
+Simulasi ideal
+hanya noise ukur
 0,65
 USD/jam
-hanya noise ukur
+hampir sama dengan biaya terendah
+Error suhu LNG 0,4 K
+diandaikan, dengan back-off
 281,4
 USD/jam
-ditambah back-off dan error suhu LNG 0,4 K (1,54% J*)
+1,54% dari J*
+Error suhu LNG 0,6 K
+diandaikan, back-off sama
 417,2
 USD/jam
-sama, dengan error suhu LNG 0,6 K (2,29% J*)
-Kenaikan 0,65 → 281,4
-berasal dari sebab 2, yaitu error instrumen dan jarak aman yang dibutuhkannya (Lampiran AL)
-≈ 1,09 juta USD per tahun
-bila error 0,6 K dan bukan 0,4 K: 136 USD/jam selama 8.000 jam (Lampiran AO)
-Komposisi: 163,25 USD/jam
-0,90% J*, dengan syarat ada sumber etana, propana, dan nitrogen (Lampiran T)
-J* = biaya terendah, 18.219,95 USD/jam. Angka simulasi ini menunjukkan skala, bukan data kilang.
+2,29% dari J*
+Perangkat keras
+error sebenarnya
+?
+Belum diketahui, jadi harus diukur
+Jadi, SOC perlu diuji di perangkat keras
+Alat uji mengukur error sinyal, waktu tunda, dan pengaruhnya pada kinerja SOC. Tanpa pengujian, selisih dari biaya terendah hanya berupa dugaan.
+Error kecil, pengaruhnya besar
+0,2 K lebih besar = 136 USD/jam, atau ≈ 1,09 juta USD per tahun (Lampiran AO)
+J* = 18.219,95 USD/jam. Back-off = jarak aman dari batas proses, dan pengaruhnya saja 147,9 USD/jam. Angka simulasi ini menunjukkan skala, bukan janji penghematan atau data kilang.
 
 Sumber: simulasi model proses (Lampiran A); harga dan waktu operasi di Lampiran AE
 
@@ -1200,6 +1213,7 @@ Frame: 0xAA 0x55 | nomor urut (1 B) | jenis (1 B) | panjang (1 B) | data float32
 batas umur frame 200 ms; nomor urut berulang = frame ditolak; nomor melompat = frame hilang dan dicatat; kabel twisted pair 1 m, TX/RX masing-masing berpasangan dengan GND; full duplex, tanpa transceiver
 M6 → M2: 19 V ≤ 25 W (konektor barrel); M6 → M3: 5 V ≤ 1,3 W (USB); konektornya tidak bisa tertukar
 Tombol → M2/M3: biner, debounce 20 ms (nilai rancangan); layar OLED I2C, ≤ 1 s (S24)
+Rotary knob (tambahan setelah B300) → M3: 2 sinyal biner untuk arah putar dan 1 untuk tekan, 3,3 V
 Analog: 6 sinyal + 6 jalur return di satu konektor; UART di konektor terpisah
 M2 → akses jarak jauh: Wi-Fi, dashboard web read-only, dengan password, tren 1 Hz, unduh log
 Pin: Jetson header 40 pin (I2C 3/5, UART 8/10); ESP32 GPIO21/22, 17/16 (pinmux dipastikan di B400)
@@ -1706,6 +1720,7 @@ Kembali: ← slide 20; ← slide 47; daftar lampiran
 [Gambar: Tata letak panel depan alat uji, ukuran dalam milimeter]
 Exploded view. Tutup, panel depan, dan board dilepas; PCB digambar sebagai kotak hijau. Biru = udara masuk, merah = keluar; garis tepi hijau di atas M2 = ruang bebas 15 mm di atas kipas.
 Konektor berkunci, jenisnya berbeda-beda. Belakang: J1 19 V DC barrel (M2), J2 5 V USB-C (M3). Kanan: J3 analog 12 kawat (6 sinyal + 6 return), J4 UART 4 pin (TX, RX, 2 × GND) terpisah.
+Belum digambar. Rotary knob dan soket USB-A, keduanya tambahan setelah B300.
 Ukuran. 250 × 190 × 80 mm + kaki karet 10 mm, ABS 3 mm, IP20 (S31 TA ≤ 350 × 250 × 120). Massa ≈ 1,11 kg (S32 ≤ 2,5 kg).
 Tata letak. Board kilang di kanan belakang (sisi udara keluar). PCB M4 100 × 100 mm datar di kiri depan, 29 mm dari board kilang. PCB M5 140 × 71 mm tegak di belakang sakelar panel gangguan, 58 mm dari board kilang. ESP32 di kiri belakang.
 Ruang bebas. ≈ 33 mm dari atas board kilang ke tutup (lantai 3 + dudukan 6 + board 34,8; tutup 3). Syarat ≥ 15 mm.
@@ -1973,7 +1988,7 @@ Harga energi, emisi, kurs, dan jadwal
 ## Slide 71: Rincian tempat membeli komponen
 Lampiran O
 Kembali: ← slide 20; ← slide 22; daftar lampiran
-Harga dibaca di Tokopedia pada 30 Des. 2026 tanpa potongan kupon, sedangkan stok dan harganya dapat berubah. Subtotal Rp1.286.172 = harga × jumlah di atas (PCB Rp1.200/cm²) + bahan kecil dari Jaya Plaza Rp211.700 (perkiraan). Dengan kontingensi 10%, anggaran tunai Rp1.414.789. Modul ADC, DAC, dan OLED di toko lokal umumnya tanpa merek, sehingga tiap modul diperiksa pada T-S07 sebelum dipasang. MCP6002-I/SN berkemasan SO-8. Box 250 × 180 × 105 mm masih di dalam batas S31.
+Harga dibaca di Tokopedia pada 30 Des. 2026 (T17 dan T18: 2 Jan. 2027) tanpa potongan kupon, sedangkan stok dan harganya dapat berubah. Subtotal Rp1.286.172 = harga × jumlah di atas (PCB Rp1.200/cm²) + bahan kecil dari Jaya Plaza Rp211.700 (perkiraan). Dengan kontingensi 10%, anggaran tunai Rp1.414.789, atau Rp1.479.689 dengan T17 dan T18. Harga T18 sebelum diskon (tampil Rp13.000). Modul ADC, DAC, dan OLED di toko lokal umumnya tanpa merek, sehingga tiap modul diperiksa pada T-S07 sebelum dipasang. MCP6002-I/SN berkemasan SO-8. Box 250 × 180 × 105 mm masih di dalam batas S31.
 
 | Kode | Komponen | Toko | Harga | Jumlah di anggaran | Tautan |
 |---|---|---|---|---|---|
@@ -1993,9 +2008,11 @@ Harga dibaca di Tokopedia pada 30 Des. 2026 tanpa potongan kupon, sedangkan stok
 | T14 | microSD 32 GB | SanDisk Indonesia | Rp215.800 | 1 | Buka halaman toko |
 | T15 | Logic analyzer 24 MHz 8 kanal | DW-Store, Kab. Bandung | Rp89.890 | – | Buka halaman toko |
 | T16 | Raspberry Pi 5, 8 GB (pembanding) | badank Electronic, Jakarta | Rp5.882.000 | – | Buka halaman toko |
+| T17 | Rotary encoder (setelah B300) | toko-komponen, Kota Semarang | Rp21.000 | 1 | Buka halaman toko |
+| T18 | Kabel USB-A panel (setelah B300) | MultiShopbdg, Bandung | Rp38.000 | 1 | Buka halaman toko |
 
 
-Sumber: Tokopedia, 30 Des. 2026; semua komponen tersedia di toko Indonesia
+Sumber: Tokopedia, 30 Des. 2026 dan 2 Jan. 2027; semua komponen tersedia di toko Indonesia
 
 ## Slide 72: Keterangan mengenai dasar bentuk produk
 Lampiran P
@@ -2032,12 +2049,13 @@ Kembali: ← slide 16; ← slide 17; daftar lampiran
 |---|---|---|---|
 | M1 Enclosure | Wadah, panel depan, ventilasi, label “Konsep, bukan data kilang” | modul M2–M6 | alat siap pakai di meja lab (S31, S32, S36) |
 | M2 Board kilang | Model dinamik Δt 50 ms (M2.1); loop tekanan pc1–pc3 (M2.2); skenario gangguan proses (M2.3); injeksi noise dan valve macet (M2.4); file, log, dashboard ponsel (M2.5); indeks kinerja J − J*, overshoot, steady-state error (M2.6) | AO1–AO2, D2, D4, D3 file, tombol menu, sakelar M5 | AI1–AI4 (lewat DAC), D1, D3, log, status |
-| M3 Board pengendali | Validasi dan kalibrasi (M3.1); c = Hy tiap 1 s (M3.2); 5 loop PI + selektor tiap 100 ms (M3.3); pembatas dan back-off (M3.4); pengelola mode (M3.5); log (M3.6); kendali rasio FF-1/2/3 (M3.7) | AI1–AI4 (lewat ADC), D1, D3, tombol | AO1–AO2 (lewat DAC), D2, D4, layar dan LED |
+| M3 Board pengendali | Validasi dan kalibrasi (M3.1); c = Hy tiap 1 s (M3.2); 5 loop PI + selektor tiap 100 ms (M3.3); pembatas dan back-off (M3.4); pengelola mode (M3.5); log (M3.6); kendali rasio FF-1/2/3 (M3.7) | AI1–AI4 (lewat ADC), D1, D3, tombol, rotary knob* | AO1–AO2 (lewat DAC), D2, D4, layar dan LED |
 | M4 Rantai sinyal | DAC 12 bit → buffer → kabel twisted pair 1 m → filter RC 1 kΩ, 10 µF, fc ≈ 16 Hz → ADC 16 bit, 250 sampel/s | nilai digital dari board pengirim | nilai terbaca di board penerima, dengan error fisik |
 | M5 Panel gangguan | 4 sakelar putus AI1–AI4, bias 5 posisi ±5% rentang, sakelar noise, valve macet, UART putus | setelan pengguna | gangguan sinyal; posisi sakelar tercatat di log (S19–S21) |
 | M6 Daya | Adaptor 19 V 45 W untuk board kilang, adaptor 5 V 2 A untuk sisi pengendali, polyfuse, sakelar utama | listrik dari 2 adaptor di luar enclosure | 19 V, 5 V, 3,3 V DC (S30, S33, S34) |
 
 Pembagian loop. Loop tekanan pc1–pc3 (konstanta waktu τ 0,92–1,19 s) dijalankan board kilang seperti pengendali lokal di lapangan, sedangkan board pengendali menutup lima loop suhu (superheat sh1–sh4 dan TLNG), lapisan SOC, selektor, dan kendali rasio.
+* Tambahan setelah B300
 
 Sumber: [45], [36] Bab 6
 

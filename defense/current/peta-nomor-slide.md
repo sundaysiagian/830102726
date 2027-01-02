@@ -24,7 +24,7 @@ Kolom kiri adalah nomor di deck 118 slide (30 Desember 2026), kolom tengah nomor
 | Uji awal perangkat keras, kriteria lulus (semula rencana PoC) | 21 | 24 | 47 (Lampiran C14) |
 | Gantt chart dan kurva S | 23 | 25 | 26 |
 | Risiko dan batas produk | 24 | 26 | 27 |
-| Perkiraan dampak | 25 | 27 | 28 |
+| Mengapa SOC perlu diuji? (dulu Perkiraan dampak) | 25 | 27 | 28 |
 | Kesimpulan | 26 | 28 | 29 |
 | Demo, penutup, daftar lampiran | 27, 28, 29 | 29, 30, 31 | 30, 31, 32 |
 | Lampiran C1–C14 | 30–43 | 32–45 | 33–46 (nomor 120 slide + 1) |
