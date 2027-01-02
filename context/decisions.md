@@ -450,3 +450,11 @@ Notes verbatim in `context/feedback/2026-12-17-presentasi-b200-b300-catatan.md`;
   (UART, I2C), the task network, why back-off costs, and the checks at INIT. Slide 31 holds a backup video of the PoC.
 - Everyday engineering English stays in English (wet-bulb, data center, input, output).
 - Number map from the 122-slide deck: `defense/current/peta-nomor-slide.md`.
+
+## 3 Jan 2027: language audit of slides 33–118 and the guide
+- Backup slides, appendices and the guide follow a language audit (`tuning PI`, `delay`, `hardware`, `software`, `cutoff frequency`). Slides 1–32 and the
+  scripts Bennaya wrote are untouched. The word `ambang` stays for a switching or detection threshold; `batas` is a process or specification limit.
+- Facts checked against B200/B300: S05 counts from the received frame (8.5 ms; 11.1 ms counts from the start of D1); the filter's 0.017% is before
+  calibration and 0.05 mV the residue after it; LR motor power loses about 13 USD/h per 1% range, so S09's choice of four analog signals holds;
+  15.9 Hz / 10 µF is the B300 filter, 1 µF a B400 proposal; accepting skipped frame numbers is a B400 proposal; the hash shows a changed file, not a wrong one.
+- Appendix M lists each abbreviation with its full name and a short meaning.

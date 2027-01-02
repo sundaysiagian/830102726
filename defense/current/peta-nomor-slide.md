@@ -9,7 +9,7 @@ Kolom kiri adalah nomor di deck 122 slide (2 Januari 2027, sebelum pukul 23.00),
 | Penutup | 31 | 32 |
 | Daftar lampiran | 32 | 33 |
 | Lampiran C1–C16 | 33–49 | 34–50 |
-| Lampiran A: Angka model proses | 50 | 51 |
+| Lampiran A: Hasil model proses | 50 | 51 |
 | Lampiran B: Asal bobot kebutuhan dan kriteria | 51 | 52 |
 | Lampiran C: Asal konsep dan perbandingan alternatif | 52 | 53 |
 | Lampiran D: Tradeoff spesifikasi | 53 | 54 |
@@ -32,7 +32,7 @@ Kolom kiri adalah nomor di deck 122 slide (2 Januari 2027, sebelum pukul 23.00),
 | Lampiran N (3/3): Referensi | 70 | 71 |
 | Lampiran O: Tempat membeli komponen | 71 | 72 |
 | Lampiran P: Dasar bentuk produk | 72 | 73 |
-| Lampiran Q: Perjalanan satu sinyal antarmodul | 73 | 74 |
+| Lampiran Q: Alur satu sinyal antarmodul | 73 | 74 |
 | Lampiran R: Dua sebab kilang menjauh dari optimum | 74, 75 | 75 |
 | Lampiran S: Derajat kebebasan dan komposisi | 76 | 76 |
 | Lampiran T (1/2): Pengaturan komposisi refrigeran | 77 | 77 |
@@ -47,13 +47,13 @@ Kolom kiri adalah nomor di deck 122 slide (2 Januari 2027, sebelum pukul 23.00),
 | Lampiran Y (2/2): Rancangan perpindahan daerah operasi | 87 | 86 |
 | Lampiran Z (1/2): Perbandingan metode kendali | 88 | 87 |
 | Lampiran Z (2/2): RTO, MPC, dan reinforcement learning | 89, 90 | 88 |
-| Lampiran AA: Aturan penyetelan PI | 91 | 89 |
+| Lampiran AA: Aturan tuning PI | 91 | 89 |
 | Lampiran AB: Respons suhu LNG pada simulasi | 92, 93 | 90 |
 | Lampiran AC (1/2): Pemeriksaan model proses | 94 | 91 |
 | Lampiran AC (2/2): Acuan pemeriksaan model | 95, 96 | 92 |
 | Lampiran AD (1/2): Data publik kilang Hammerfest | 97 | 93 |
 | Lampiran AD (2/2): Air laut pendingin | 98 | 94 |
-| Lampiran AE: Asal angka latar | 99 | 95 |
+| Lampiran AE: Sumber angka latar | 99 | 95 |
 | Lampiran AF: Instrumen ukur kompresor | 100 | 96 |
 | Lampiran AG (1/3): HIL pada sistem pendingin dan industri proses | 101, 104 | 97 |
 | Lampiran AG (2/3): Selisih simulasi dan HIL | 102 | 98 |
